@@ -1,5 +1,5 @@
 /**
- * Portal d'Apunts ETSEIB (UPC) — Frontend v1 (Vanilla JS, zero dependencies)
+ * Portal d'Apunts ETSEIB (UPC) — Frontend v1.1 (Minimalista Notion/Apple + Iconos temáticos)
  */
 
 (() => {
@@ -11,7 +11,7 @@
     ca: {
       pageTitle: "Portal d'Apunts · ETSEIB (UPC)",
       brandTitle: "Apunts ETSEIB",
-      brandSubtitle: "Enginyeria Industrial · Portal v1",
+      brandSubtitle: "UPC · Enginyeria Industrial",
       searchPlaceholder: "Cerca apunts, assignatures, temes o exàmens...",
       clearSearchAria: "Neteja la cerca",
       loading: "Carregant catàleg d'apunts...",
@@ -19,23 +19,23 @@
       loadErrorDesc:
         "Si has obert el fitxer directament amb file://, executa 'python3 -m http.server 8000' a la carpeta del repositori i obre http://localhost:8000.",
       heroEyebrow: "ETSEIB · UPC",
-      heroTitle: "Repositori unificat d'apunts i exàmens",
+      heroTitle: "Apunts, problemes i exàmens",
       heroDesc:
-        "Accés ràpid a teoria explicada, material del professorat, problemes resolts i exàmens d'anys anteriors.",
-      metricSubjects: "Assignatures",
-      metricResources: "Recursos",
-      metricInteractive: "Temes web HTML",
+        "Tot el material del grau organitzat per assignatura i bloc, amb lectura web interactiva i descàrrega directa en PDF.",
+      metricSubjects: "assignatures",
+      metricResources: "recursos",
+      metricInteractive: "temes web",
       statTopics: "Temes",
       statExercises: "Exercicis",
       statExams: "Exàmens",
-      htmlBadge: "Apunts Web",
+      htmlBadge: "Web",
       comingSoon: "Pròximament",
       comingSoonBox: "Material en preparació — Pròximament disponible.",
-      exploreCta: "Obrir assignatura",
+      exploreCta: "Obrir",
       totalResources: (n) => `${n} ${n === 1 ? "recurs" : "recursos"}`,
-      backAllSubjects: "← Totes les assignatures",
-      sidebarBlocksTitle: "Blocs de contingut",
-      sidebarOtherSubjects: "Assignatures",
+      backAllSubjects: "← Assignatures",
+      sidebarBlocksTitle: "Blocs",
+      sidebarOtherSubjects: "Canviar assignatura",
       filterAll: "Tots",
       tags: {
         enunciados: "Enunciats",
@@ -43,7 +43,7 @@
         entregables: "Entregables",
       },
       btnReadWeb: "Llegir al web",
-      btnDownloadPdf: "Descarregar PDF",
+      btnDownloadPdf: "PDF",
       btnViewPdf: "Veure PDF",
       btnDownload: "Descarregar",
       btnDownloadExt: (ext) => `Descarregar ${ext.toUpperCase()}`,
@@ -51,12 +51,13 @@
       emptyBlockDesc: "Encara no hi ha fitxers publicats en aquesta secció.",
       upcomingSubjectTitle: "Pròximament",
       upcomingSubjectDesc:
-        "Aquesta assignatura encara no té apuntes publicats al repositori. S'actualitzarà automàticament quan s'afegeixin fitxers.",
+        "Aquesta assignatura encara no té apunts publicats. S'actualitzarà automàticament quan s'afegeixin fitxers al repositori.",
       searchResultsHeading: (n, q) =>
         `${n} ${n === 1 ? "resultat" : "resultats"} per a «${q}»`,
       searchNoResultsTitle: "Cap coincidència trobada",
-      searchNoResultsDesc: "Prova amb altres paraules clau, sigles (MMC, TEQ, TMAiS, TRs) o un altre bloc.",
-      clearSearchBtnText: "Tornar a la vista anterior",
+      searchNoResultsDesc:
+        "Prova amb altres paraules clau, sigles (MMC, TEQ, TMAiS, TRs) o nom de bloc.",
+      clearSearchBtnText: "Tornar",
       generalGroup: "General",
       footerLeft: "ETSEIB · Universitat Politècnica de Catalunya (UPC)",
       footerRight: "Portal d'apunts generat automàticament",
@@ -64,7 +65,7 @@
     es: {
       pageTitle: "Portal de Apuntes · ETSEIB (UPC)",
       brandTitle: "Apuntes ETSEIB",
-      brandSubtitle: "Ingeniería Industrial · Portal v1",
+      brandSubtitle: "UPC · Ingeniería Industrial",
       searchPlaceholder: "Buscar apuntes, asignaturas, temas o exámenes...",
       clearSearchAria: "Limpiar búsqueda",
       loading: "Cargando catálogo de apuntes...",
@@ -72,23 +73,23 @@
       loadErrorDesc:
         "Si has abierto el archivo directamente con file://, ejecuta 'python3 -m http.server 8000' en la raíz del repositorio y abre http://localhost:8000.",
       heroEyebrow: "ETSEIB · UPC",
-      heroTitle: "Repositorio unificado de apuntes y exámenes",
+      heroTitle: "Apuntes, problemas y exámenes",
       heroDesc:
-        "Acceso directo a teoría explicada, material del profesorado, problemas resueltos y exámenes de convocatorias anteriores.",
-      metricSubjects: "Asignaturas",
-      metricResources: "Recursos",
-      metricInteractive: "Temas web HTML",
+        "Todo el material del grado organizado por asignatura y bloque, con lectura web interactiva y descarga directa en PDF.",
+      metricSubjects: "asignaturas",
+      metricResources: "recursos",
+      metricInteractive: "temas web",
       statTopics: "Temas",
       statExercises: "Ejercicios",
       statExams: "Exámenes",
-      htmlBadge: "Apuntes Web",
+      htmlBadge: "Web",
       comingSoon: "Próximamente",
       comingSoonBox: "Material en preparación — Próximamente disponible.",
-      exploreCta: "Abrir asignatura",
+      exploreCta: "Abrir",
       totalResources: (n) => `${n} ${n === 1 ? "recurso" : "recursos"}`,
-      backAllSubjects: "← Todas las asignaturas",
-      sidebarBlocksTitle: "Bloques de contenido",
-      sidebarOtherSubjects: "Asignaturas",
+      backAllSubjects: "← Asignaturas",
+      sidebarBlocksTitle: "Bloques",
+      sidebarOtherSubjects: "Cambiar asignatura",
       filterAll: "Todos",
       tags: {
         enunciados: "Enunciados",
@@ -96,7 +97,7 @@
         entregables: "Entregables",
       },
       btnReadWeb: "Leer en web",
-      btnDownloadPdf: "Descargar PDF",
+      btnDownloadPdf: "PDF",
       btnViewPdf: "Ver PDF",
       btnDownload: "Descargar",
       btnDownloadExt: (ext) => `Descargar ${ext.toUpperCase()}`,
@@ -104,22 +105,47 @@
       emptyBlockDesc: "Todavía no hay archivos publicados en esta sección.",
       upcomingSubjectTitle: "Próximamente",
       upcomingSubjectDesc:
-        "Esta asignatura aún no tiene apuntes publicados en el repositorio. Se actualizará automáticamente al subir archivos.",
+        "Esta asignatura aún no tiene apuntes publicados. Se actualizará automáticamente al subir archivos al repositorio.",
       searchResultsHeading: (n, q) =>
         `${n} ${n === 1 ? "resultado" : "resultados"} para «${q}»`,
       searchNoResultsTitle: "Sin resultados",
-      searchNoResultsDesc: "Prueba con otros términos, siglas (MMC, TEQ, TMAiS, TRs) o nombre de bloque.",
-      clearSearchBtnText: "Volver a la vista anterior",
+      searchNoResultsDesc:
+        "Prueba con otros términos, siglas (MMC, TEQ, TMAiS, TRs) o nombre de bloque.",
+      clearSearchBtnText: "Volver",
       generalGroup: "General",
       footerLeft: "ETSEIB · Universitat Politècnica de Catalunya (UPC)",
       footerRight: "Portal de apuntes generado automáticamente",
     },
   };
 
-  const ICONS = {
-    book: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>`,
-    eye: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
-    download: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round"/></svg>`,
+  /* Iconos temáticos SVG (estilo Apple / Lucide, trazo limpio 1.8px) */
+  const SUBJECT_ICONS = {
+    termodinamica: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.2-1.1-4.1-2.5-5.5.2 1.8-.8 3-2 3.2.8-2.2.2-4.6-1.5-6.2z"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 3.7"/></svg>`,
+    mmc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>`,
+    electrotecnia: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>`,
+    tsm: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>`,
+    tmais: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+    teq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg>`,
+  };
+
+  const BLOCK_ICONS = {
+    teoria_explicada: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>`,
+    teoria_professorat: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>`,
+    ejercicios: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+    examenes: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+    material_extra: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+  };
+
+  const TYPE_ICONS = {
+    web: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg>`,
+    pdf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>`,
+    other: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+  };
+
+  const ACTION_ICONS = {
+    book: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>`,
+    eye: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    download: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
   };
 
   const state = {
@@ -149,7 +175,7 @@
       const saved = localStorage.getItem(STORAGE_LANG_KEY);
       if (saved === "ca" || saved === "es") return saved;
     } catch (_) {
-      // Ignorar errores de almacenamiento privado
+      // Ignorar
     }
     const nav = (navigator.language || "").toLowerCase();
     return nav.startsWith("es") ? "es" : "ca";
@@ -182,6 +208,30 @@
 
   function t() {
     return I18N[state.lang] || I18N.ca;
+  }
+
+  /**
+   * Separa nombres tipo "MMC — Mecànica dels Medis Continus" en título + subtítulo
+   * para que las tarjetas y cabeceras se lean mucho más rápido.
+   */
+  function splitSubjectName(fullName) {
+    const parts = String(fullName || "").split("—");
+    if (parts.length >= 2) {
+      return {
+        primary: parts[0].trim(),
+        secondary: parts.slice(1).join("—").trim(),
+      };
+    }
+    return { primary: fullName, secondary: "" };
+  }
+
+  function getSubjectIcon(subjectId) {
+    return SUBJECT_ICONS[subjectId] || TYPE_ICONS.pdf;
+  }
+
+  function getBlockIcon(blockId, extraClass = "") {
+    const svg = BLOCK_ICONS[blockId] || BLOCK_ICONS.material_extra;
+    return extraClass ? svg.replace('class="block-nav-icon"', `class="${extraClass}"`) : svg;
   }
 
   function updateStaticChrome() {
@@ -274,7 +324,6 @@
     if (blockPart && validBlockIds.includes(blockPart)) {
       state.activeBlockId = blockPart;
     } else if (prevSubjectId !== matchedSubject.id || !validBlockIds.includes(state.activeBlockId)) {
-      // Seleccionar por defecto el primer bloque que tenga contenido
       const firstNonEmpty = state.catalog.blocksMeta.find(
         (b) => (matchedSubject.blocks[b.id] || []).length > 0
       );
@@ -292,11 +341,21 @@
     const hasPdf = Boolean(item.pdfPath);
     const hasOther = Boolean(item.filePath);
 
+    let typeClass = "type-pdf";
+    let typeIcon = TYPE_ICONS.pdf;
+    if (hasHtml) {
+      typeClass = "type-web";
+      typeIcon = TYPE_ICONS.web;
+    } else if (!hasPdf && hasOther) {
+      typeClass = "type-other";
+      typeIcon = TYPE_ICONS.other;
+    }
+
     const badges = [];
     if (hasHtml && hasPdf) {
-      badges.push(`<span class="badge badge-format-dual">HTML + PDF</span>`);
+      badges.push(`<span class="badge badge-format-dual">Web + PDF</span>`);
     } else if (hasHtml) {
-      badges.push(`<span class="badge badge-format-dual">HTML</span>`);
+      badges.push(`<span class="badge badge-format-dual">Web</span>`);
     } else if (hasPdf) {
       badges.push(`<span class="badge badge-format-pdf">PDF</span>`);
     } else if (hasOther && item.ext) {
@@ -304,7 +363,7 @@
     }
 
     if (item.lang) {
-      badges.push(`<span class="badge badge-lang">[${escapeHtml(item.lang)}]</span>`);
+      badges.push(`<span class="badge badge-lang">${escapeHtml(item.lang)}</span>`);
     }
 
     if (item.tag && tr.tags[item.tag]) {
@@ -323,32 +382,32 @@
     if (hasHtml && hasPdf) {
       actionsHtml = `
         <a class="btn-resource btn-primary-web" href="${escapeHtml(item.htmlPath)}" target="_blank" rel="noopener">
-          ${ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
+          ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
         </a>
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.pdfPath)}" download>
-          ${ICONS.download}<span>${escapeHtml(tr.btnDownloadPdf)}</span>
+          ${ACTION_ICONS.download}<span>${escapeHtml(tr.btnDownloadPdf)}</span>
         </a>
       `;
     } else if (hasHtml) {
       actionsHtml = `
         <a class="btn-resource btn-primary-web" href="${escapeHtml(item.htmlPath)}" target="_blank" rel="noopener">
-          ${ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
+          ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
         </a>
       `;
     } else if (hasPdf) {
       actionsHtml = `
         <a class="btn-resource btn-primary-pdf" href="${escapeHtml(item.pdfPath)}" target="_blank" rel="noopener">
-          ${ICONS.eye}<span>${escapeHtml(tr.btnViewPdf)}</span>
+          ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnViewPdf)}</span>
         </a>
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.pdfPath)}" download>
-          ${ICONS.download}<span>${escapeHtml(tr.btnDownload)}</span>
+          ${ACTION_ICONS.download}<span>${escapeHtml(tr.btnDownload)}</span>
         </a>
       `;
     } else if (hasOther) {
       const extLabel = tr.btnDownloadExt(item.ext || "file");
       actionsHtml = `
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.filePath)}" download>
-          ${ICONS.download}<span>${escapeHtml(extLabel)}</span>
+          ${ACTION_ICONS.download}<span>${escapeHtml(extLabel)}</span>
         </a>
       `;
     }
@@ -360,10 +419,13 @@
 
     return `
       <article class="resource-card ${hasHtml ? "has-html" : ""}" style="--subject-accent: ${escapeHtml(accentColor)}">
-        <div>
-          <div class="resource-badges">${badges.join("")}</div>
-          <h4 class="resource-title">${escapeHtml(item.title)}</h4>
-          ${contextLine}
+        <div class="resource-main-row">
+          <div class="resource-type-icon ${typeClass}" aria-hidden="true">${typeIcon}</div>
+          <div class="resource-info">
+            <div class="resource-badges">${badges.join("")}</div>
+            <h4 class="resource-title">${escapeHtml(item.title)}</h4>
+            ${contextLine}
+          </div>
         </div>
         <div class="resource-actions">
           ${actionsHtml}
@@ -379,13 +441,15 @@
     const cardsHtml = subjects
       .map((subj) => {
         const s = subj.stats;
-        const subjTitle = subj.name[state.lang] || subj.name.ca;
+        const fullName = subj.name[state.lang] || subj.name.ca;
+        const { primary, secondary } = splitSubjectName(fullName);
+        const iconSvg = getSubjectIcon(subj.id);
 
-        const topRightPill = !subj.available
+        const rightPill = !subj.available
           ? `<span class="subject-soon-pill">${escapeHtml(tr.comingSoon)}</span>`
           : s.html > 0
-          ? `<span class="subject-html-pill">${escapeHtml(tr.htmlBadge)} (${s.html})</span>`
-          : `<span class="subject-total-muted">${escapeHtml(tr.totalResources(s.total))}</span>`;
+          ? `<span class="subject-html-pill">● ${s.html} ${escapeHtml(tr.htmlBadge)}</span>`
+          : `<span class="subject-code-pill">${escapeHtml(subj.code)}</span>`;
 
         const bodyStats = subj.available
           ? `
@@ -426,14 +490,17 @@
             class="subject-card ${subj.available ? "" : "is-upcoming"}"
             style="--subject-accent: ${escapeHtml(subj.accent)}"
           >
-            <div>
+            <div class="subject-card-hero">
               <div class="subject-card-top">
-                <span class="subject-code-pill">${escapeHtml(subj.code)}</span>
-                ${topRightPill}
+                <span class="subject-icon-box">${iconSvg}</span>
+                <div class="subject-top-meta">
+                  ${rightPill}
+                </div>
               </div>
-              <h2 class="subject-card-title">${escapeHtml(subjTitle)}</h2>
+              <h2 class="subject-card-title">${escapeHtml(primary)}</h2>
+              ${secondary ? `<p class="subject-card-subtitle">${escapeHtml(secondary)}</p>` : ""}
             </div>
-            <div>
+            <div class="subject-card-body">
               ${bodyStats}
               ${footerCta}
             </div>
@@ -445,7 +512,7 @@
     els.appRoot.innerHTML = `
       <section class="hero-banner">
         <div class="hero-copy">
-          <span class="hero-eyebrow">${escapeHtml(tr.heroEyebrow)}</span>
+          <span class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>${escapeHtml(tr.heroEyebrow)}</span>
           <h1 class="hero-title">${escapeHtml(tr.heroTitle)}</h1>
           <p class="hero-desc">${escapeHtml(tr.heroDesc)}</p>
         </div>
@@ -479,7 +546,10 @@
       return;
     }
 
-    const subjTitle = subj.name[state.lang] || subj.name.ca;
+    const fullName = subj.name[state.lang] || subj.name.ca;
+    const { primary, secondary } = splitSubjectName(fullName);
+    const subjIcon = getSubjectIcon(subj.id);
+
     const blocksMeta = state.catalog.blocksMeta;
     const activeBlockMeta =
       blocksMeta.find((b) => b.id === state.activeBlockId) || blocksMeta[0];
@@ -496,7 +566,10 @@
             class="block-nav-btn ${isActive ? "active" : ""} ${count === 0 ? "is-empty" : ""}"
             data-block-id="${escapeHtml(b.id)}"
           >
-            <span>${escapeHtml(label)}</span>
+            <span class="block-nav-main">
+              ${getBlockIcon(b.id)}
+              <span>${escapeHtml(label)}</span>
+            </span>
             <span class="block-count-badge">${count}</span>
           </button>
         `;
@@ -514,6 +587,7 @@
             class="mobile-tab-btn ${isActive ? "active" : ""}"
             data-block-id="${escapeHtml(b.id)}"
           >
+            ${getBlockIcon(b.id, "")}
             <span>${escapeHtml(label)}</span>
             <span>(${count})</span>
           </button>
@@ -530,7 +604,7 @@
             class="mini-subj-link ${isCurrent ? "current" : ""}"
             style="--subject-accent: ${escapeHtml(other.accent)}"
             title="${escapeHtml(other.name[state.lang] || other.name.ca)}"
-          >${escapeHtml(other.code)}</a>
+          ><span class="mini-subj-dot"></span>${escapeHtml(other.code)}</a>
         `;
       })
       .join("");
@@ -547,7 +621,6 @@
     } else {
       const rawSubgroups = subj.blocks[activeBlockMeta.id] || [];
 
-      // Calcular qué etiquetas existen en este bloque para ofrecer filtro rápido
       const tagCounts = {};
       for (const sg of rawSubgroups) {
         for (const it of sg.items) {
@@ -612,10 +685,12 @@
           `
           : "";
 
+      const blockHeadingIcon = getBlockIcon(activeBlockMeta.id, "block-heading-icon");
+
       if (filteredSubgroups.length === 0) {
         mainBlockContentHtml = `
           <div class="block-toolbar">
-            <h3 class="block-heading">${escapeHtml(activeBlockLabel)}</h3>
+            <h3 class="block-heading">${blockHeadingIcon}<span>${escapeHtml(activeBlockLabel)}</span></h3>
             ${tagFilterHtml}
           </div>
           <div class="empty-box">
@@ -642,7 +717,7 @@
             return `
               <section class="subgroup-section" id="${escapeHtml(sg.domId)}">
                 <div class="subgroup-header">
-                  <h4 class="subgroup-title">${escapeHtml(displayTitle)}</h4>
+                  <h4 class="subgroup-title"><span class="subgroup-dot"></span>${escapeHtml(displayTitle)}</h4>
                   <span class="subgroup-count">${escapeHtml(tr.totalResources(sg.items.length))}</span>
                 </div>
                 <div class="resources-grid">${cards}</div>
@@ -653,7 +728,7 @@
 
         mainBlockContentHtml = `
           <div class="block-toolbar">
-            <h3 class="block-heading">${escapeHtml(activeBlockLabel)}</h3>
+            <h3 class="block-heading">${blockHeadingIcon}<span>${escapeHtml(activeBlockLabel)}</span></h3>
             ${tagFilterHtml}
           </div>
           ${jumpChipsHtml}
@@ -668,8 +743,11 @@
           <a href="#" class="back-home-btn">${escapeHtml(tr.backAllSubjects)}</a>
 
           <div class="sidebar-subject-box">
-            <span class="sidebar-subject-code">${escapeHtml(subj.code)}</span>
-            <h2 class="sidebar-subject-name">${escapeHtml(subjTitle)}</h2>
+            <span class="sidebar-subject-icon">${subjIcon}</span>
+            <div>
+              <span class="sidebar-subject-code">${escapeHtml(subj.code)}</span>
+              <h2 class="sidebar-subject-name">${escapeHtml(primary)}</h2>
+            </div>
           </div>
 
           <div class="sidebar-section-label">${escapeHtml(tr.sidebarBlocksTitle)}</div>
@@ -690,7 +768,13 @@
 
           <header class="subject-header-card">
             <div class="subject-header-top">
-              <h1 class="subject-view-title">${escapeHtml(subjTitle)}</h1>
+              <div class="subject-header-id">
+                <span class="subject-header-icon">${subjIcon}</span>
+                <div>
+                  <h1 class="subject-view-title">${escapeHtml(primary)}</h1>
+                  ${secondary ? `<p class="subject-view-subtitle">${escapeHtml(secondary)}</p>` : ""}
+                </div>
+              </div>
               <div class="subject-summary-pills">
                 <span class="summary-pill">${subj.stats.temas} ${escapeHtml(tr.statTopics)}</span>
                 <span class="summary-pill">${subj.stats.ejercicios} ${escapeHtml(tr.statExercises)}</span>
@@ -790,7 +874,6 @@
   }
 
   function bindEvents() {
-    // Cambio de idioma CA | ES
     els.langBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextLang = btn.dataset.lang;
@@ -801,7 +884,6 @@
       });
     });
 
-    // Buscador instantáneo
     els.searchInput.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
       renderApp();
@@ -812,7 +894,6 @@
       els.searchInput.focus();
     });
 
-    // Atajo de teclado '/' o Ctrl+K y Escape
     document.addEventListener("keydown", (e) => {
       if (
         (e.key === "/" && document.activeElement !== els.searchInput) ||
@@ -828,7 +909,6 @@
       }
     });
 
-    // Delegación de clics dentro de appRoot (bloques, filtros de tags, saltos a subgrupos)
     els.appRoot.addEventListener("click", (e) => {
       const blockBtn = e.target.closest("[data-block-id]");
       if (blockBtn) {
@@ -864,7 +944,6 @@
       }
     });
 
-    // Si pulsa el logo estando en búsqueda activa, limpiar búsqueda también
     document.getElementById("brandHomeLink").addEventListener("click", () => {
       if (state.searchQuery) {
         state.searchQuery = "";
@@ -872,7 +951,6 @@
       }
     });
 
-    // Navegación por hash (#termodinamica, #tmais, etc.)
     window.addEventListener("hashchange", () => {
       if (state.searchQuery) {
         state.searchQuery = "";
