@@ -2,6 +2,7 @@
 """
 Generador automático de catalog.json para el portal de apuntes ETSEIB (UPC).
 Usa únicamente la librería estándar de Python (os, pathlib, json, re, urllib.parse).
+Soporta fusión HTML+PDF y emparejamiento automático de Exámenes (Enunciado + Solución).
 """
 
 import json
@@ -122,6 +123,7 @@ ROOT_IGNORED_FILES = {
     "license.txt",
     ".nojekyll",
     ".gitignore",
+    "publicar.bat",
 }
 
 ALLOWED_EXTENSIONS = {
@@ -139,6 +141,11 @@ ALLOWED_EXTENSIONS = {
 ACCENT_TRANS = str.maketrans(
     "àáâäèéêëìíîïòóôöùúûüñçÀÁÂÄÈÉÊËÌÍÎÏÒÓÔÖÙÚÛÜÑÇ",
     "aaaaeeeeiiiioooouuuuncAAAAEEEEIIIIOOOOUUUUNC",
+)
+
+SOLUTION_TOKEN_RE = re.compile(
+    r"(?:^|[\s_\-.])(resueltos?|resolts?|solucions?|soluciones?|solucio|solucion)(?:$|[\s_\-.])",
+    flags=re.IGNORECASE,
 )
 
 KNOWN_ACRONYMS = {
@@ -170,159 +177,47 @@ KNOWN_ACRONYMS = {
 }
 
 CA_KEYWORDS = {
-    "estudis",
-    "estadistic",
-    "processos",
-    "capacitat",
-    "recepcio",
-    "fiabilitat",
-    "grafics",
-    "introduccio",
-    "millora",
-    "dissenys",
-    "complets",
-    "fraccionals",
-    "llibre",
-    "temes",
-    "balanc",
-    "balancos",
-    "unitats",
-    "concentracions",
-    "capitol",
-    "objectius",
-    "desenvolupament",
-    "equacions",
-    "quimiques",
-    "igualades",
-    "funcio",
-    "versio",
-    "reaccio",
-    "combustio",
-    "sostenibilitat",
-    "impacte",
-    "contaminacio",
-    "tractaments",
-    "aigues",
-    "sols",
-    "risc",
-    "residus",
-    "propietats",
-    "substancies",
-    "pures",
-    "sistemes",
-    "oberts",
-    "cicles",
-    "inversos",
-    "humit",
-    "presentacio",
-    "taules",
-    "solucio",
-    "primeres",
-    "activitats",
-    "discrepancia",
-    "analisi",
-    "detallada",
-    "tipus",
-    "refredaments",
-    "mescla",
-    "corrents",
-    "buidat",
-    "isotermic",
-    "conceptes",
-    "basics",
-    "destudi",
-    "generacio",
-    "dentropia",
-    "formulari",
-    "nova",
-    "cinematica",
-    "medi",
-    "continu",
-    "estat",
-    "tensio",
-    "constitutius",
-    "elasticitat",
-    "gener",
-    "febrer",
-    "juny",
-    "juliol",
-    "setembre",
-    "novembre",
-    "desembre",
-    "exercicis",
-    "resolts",
-    "problemes",
-    "enunciats",
-    "examens",
-    "antics",
-    "permutacio",
-    "tardor",
-    "assig",
-    "teledocencia",
-    "qualitat",
+    "estudis", "estadistic", "processos", "capacitat", "recepcio", "fiabilitat",
+    "grafics", "introduccio", "millora", "dissenys", "complets", "fraccionals",
+    "llibre", "temes", "balanc", "balancos", "unitats", "concentracions",
+    "capitol", "objectius", "desenvolupament", "equacions", "quimiques",
+    "igualades", "funcio", "versio", "reaccio", "combustio", "sostenibilitat",
+    "impacte", "contaminacio", "tractaments", "aigues", "sols", "risc",
+    "residus", "propietats", "substancies", "pures", "sistemes", "oberts",
+    "cicles", "inversos", "humit", "presentacio", "taules", "solucio",
+    "primeres", "activitats", "discrepancia", "analisi", "detallada", "tipus",
+    "refredaments", "mescla", "corrents", "buidat", "isotermic", "conceptes",
+    "basics", "destudi", "generacio", "dentropia", "formulari", "nova",
+    "cinematica", "medi", "continu", "estat", "tensio", "constitutius",
+    "elasticitat", "gener", "febrer", "juny", "juliol", "setembre", "novembre",
+    "desembre", "exercicis", "resolts", "problemes", "enunciats", "examens",
+    "antics", "permutacio", "tardor", "assig", "teledocencia", "qualitat",
 }
 
 ES_KEYWORDS = {
-    "ejercicios",
-    "resueltos",
-    "resuelto",
-    "resumen",
-    "introduccion",
-    "alimentacion",
-    "calculo",
-    "tensiones",
-    "corrientes",
-    "acoplamientos",
-    "magneticos",
-    "equivalentes",
-    "potencias",
-    "condensadores",
-    "resonancias",
-    "cargas",
-    "lineales",
-    "metodo",
-    "nudos",
-    "distribucion",
-    "transformadores",
-    "circuitos",
-    "trifasicos",
-    "trifasico",
-    "monofasico",
-    "fundamentos",
-    "termodinamica",
-    "contaminacion",
-    "atmosferica",
-    "suelos",
-    "riesgo",
-    "accidental",
-    "residuos",
-    "parte",
-    "solucion",
-    "problemas",
-    "examenes",
-    "finales",
-    "enero",
-    "junio",
-    "julio",
-    "redes",
+    "ejercicios", "resueltos", "resuelto", "resumen", "introduccion",
+    "alimentacion", "calculo", "tensiones", "corrientes", "acoplamientos",
+    "magneticos", "equivalentes", "potencias", "condensadores", "resonancias",
+    "cargas", "lineales", "metodo", "nudos", "distribucion", "transformadores",
+    "circuitos", "trifasicos", "trifasico", "monofasico", "fundamentos",
+    "termodinamica", "contaminacion", "atmosferica", "suelos", "riesgo",
+    "accidental", "residuos", "parte", "solucion", "problemas", "examenes",
+    "finales", "enero", "junio", "julio", "redes",
 }
 
 
 def normalize_token(text: str) -> str:
-    """Elimina tildes y normaliza separadores para comparaciones tolerantes."""
     clean = text.translate(ACCENT_TRANS).lower().strip()
     clean = re.sub(r"[\s\-]+", "_", clean)
     return clean
 
 
 def natural_sort_key(text: str) -> list:
-    """Clave de ordenación numérica natural (Tema 1, Tema 2... Tema 10)."""
     norm = text.translate(ACCENT_TRANS).lower()
     return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", norm)]
 
 
 def should_ignore_name(name: str, is_root: bool = False) -> bool:
-    """Determina si una carpeta o archivo debe ignorarse siempre."""
     if not name or name.startswith("_") or name.startswith("."):
         return True
     low = name.lower()
@@ -334,14 +229,12 @@ def should_ignore_name(name: str, is_root: bool = False) -> bool:
 
 
 def encode_rel_url(path: Path) -> str:
-    """Devuelve ruta relativa './...' con '/' y codificación URL segura."""
     rel_posix = path.relative_to(REPO_ROOT).as_posix()
     encoded = urllib.parse.quote(rel_posix, safe="/")
     return f"./{encoded}"
 
 
 def map_block(folder_name: str) -> str:
-    """Mapea el nombre de subcarpeta de asignatura a uno de los 5 bloques estándar."""
     norm = normalize_token(folder_name)
 
     if any(k in norm for k in ("explicad", "propia", "apunt")):
@@ -352,40 +245,40 @@ def map_block(folder_name: str) -> str:
         return "examenes"
     if any(
         k in norm
-        for k in (
-            "exercic",
-            "ejercic",
-            "exeric",
-            "problem",
-            "entregabl",
-            "lliurabl",
-            "practic",
-        )
+        for k in ("exercic", "ejercic", "exeric", "problem", "entregabl", "lliurabl", "practic")
     ):
         return "ejercicios"
     if any(
         k in norm
-        for k in (
-            "altre",
-            "otro",
-            "extra",
-            "complement",
-            "taul",
-            "tabla",
-            "formulari",
-            "bibliograf",
-        )
+        for k in ("altre", "otro", "extra", "complement", "taul", "tabla", "formulari", "bibliograf")
     ):
         return "material_extra"
     return "material_extra"
 
 
+def parse_exam_key(raw_stem: str) -> tuple[str, bool, str]:
+    """
+    Para archivos dentro de 'examenes', detecta si es solución y devuelve:
+    (clave_normalizada_emparejamiento, es_solucion, stem_limpio_sin_etiqueta_solucion)
+    """
+    norm_ascii = raw_stem.translate(ACCENT_TRANS)
+    is_sol = bool(SOLUTION_TOKEN_RE.search(norm_ascii))
+
+    # Quitar palabras de solución manteniendo separadores limpios
+    cleaned_stem = re.sub(
+        r"(?:^|[\s_\-.]+)(resueltos?|resolts?|solucions?|soluciones?|solucio|solucion)(?=$|[\s_\-.]+)",
+        " ",
+        raw_stem.strip(),
+        flags=re.IGNORECASE,
+    )
+    cleaned_stem = re.sub(r"^[\s_\-.]+|[\s_\-.]+$", "", cleaned_stem)
+    cleaned_stem = re.sub(r"[\s_]+", " ", cleaned_stem).strip() or raw_stem.strip()
+
+    base_key = re.sub(r"[^a-z0-9]+", "_", cleaned_stem.translate(ACCENT_TRANS).lower()).strip("_")
+    return base_key, is_sol, cleaned_stem
+
+
 def detect_kind_tag(block_id: str, rel_parts_in_subject: tuple[str, ...], stem: str) -> str | None:
-    """
-    Detecta la etiqueta visual según el bloque y subcarpeta/nombre:
-    - ejercicios -> 'entregables' | 'resueltos' | 'enunciados'
-    - examenes   -> 'resueltos' | 'enunciados'
-    """
     if block_id not in ("ejercicios", "examenes"):
         return None
 
@@ -401,7 +294,6 @@ def detect_kind_tag(block_id: str, rel_parts_in_subject: tuple[str, ...], stem: 
 
 
 def format_word_token(word: str, capitalize_word: bool) -> str:
-    """Formatea una palabra respetando siglas, fórmulas y mayúsculas existentes."""
     if not word:
         return word
 
@@ -414,7 +306,10 @@ def format_word_token(word: str, capitalize_word: bool) -> str:
         if idx >= 0:
             return word[:idx] + replacement + word[idx + len(low_clean) :]
 
-    # Si ya contiene mayúsculas internas o es código tipo P12, T.3, ExELE..., conservar
+    # Prefijos tipo t1 -> T1
+    if re.match(r"^t\d+$", low_clean):
+        return word.upper()
+
     if any(ch.isupper() for ch in word[1:]) or (
         len(word) >= 2 and word[0].isupper() and any(ch.isdigit() for ch in word)
     ):
@@ -429,10 +324,15 @@ def format_word_token(word: str, capitalize_word: bool) -> str:
 
 
 def humanize_title(raw_stem: str) -> str:
-    """Convierte un nombre base de archivo en un título limpio y legible."""
     text = raw_stem.strip()
+
+    # Formato limpio para t1_problemes -> T1 · Problemes
+    m_t = re.match(r"^[tT](\d+)[_-](.+)$", text)
+    if m_t:
+        rest = humanize_title(m_t.group(2))
+        return f"T{m_t.group(1)} · {rest}"
+
     text = text.replace("_", " ")
-    # Separar sufijos pegados tipo parte1 -> Parte 1
     text = re.sub(r"\b(parte|part)(\d+)\b", r"\1 \2", text, flags=re.IGNORECASE)
     text = re.sub(r"\s+", " ", text).strip()
 
@@ -445,7 +345,6 @@ def humanize_title(raw_stem: str) -> str:
         out.append(formatted)
 
         low_norm = normalize_token(w).strip("_")
-        # Capitalizar después de "Tema 8", separadores o inicio
         if w in ("-", "–", "—", ":", "·") or w.endswith(":"):
             cap_next = True
         elif (
@@ -454,8 +353,6 @@ def humanize_title(raw_stem: str) -> str:
             and normalize_token(words[i - 1]) in ("tema", "t", "capitol", "bloque", "bloc")
         ):
             cap_next = True
-        elif low_norm in ("parte", "part"):
-            cap_next = False
         else:
             cap_next = False
 
@@ -463,20 +360,16 @@ def humanize_title(raw_stem: str) -> str:
 
 
 def humanize_group_segment(seg: str) -> str:
-    """Convierte un nombre de subcarpeta en un encabezado de subgrupo limpio."""
     s = seg.strip()
-    # Rango de años 2022_2026 -> 2022–2026
     m_years = re.match(r"^(20\d{2})[_-](20\d{2})$", s)
     if m_years:
         return f"{m_years.group(1)}–{m_years.group(2)}"
 
-    # Prefijo corto de tema t0_conceptes_basics -> T0 · Conceptes basics
     m_t = re.match(r"^[tT](\d+)[_-](.+)$", s)
     if m_t:
         rest = humanize_title(m_t.group(2))
         return f"T{m_t.group(1)} · {rest}"
 
-    # Prefijo largo tema_3_contaminacion... -> Tema 3 · Contaminacion...
     m_tema = re.match(r"^tema[_-](\d+)[_-](.+)$", s, flags=re.IGNORECASE)
     if m_tema:
         rest = humanize_title(m_tema.group(2))
@@ -486,15 +379,12 @@ def humanize_group_segment(seg: str) -> str:
 
 
 def score_language_from_text(text: str) -> str | None:
-    """Infiere CA o ES por palabras clave presentes en un nombre de archivo o carpeta."""
-    # Comprobar caracteres inequívocos primero
     if any(ch in text for ch in ("à", "À", "è", "È", "ò", "Ò", "ç", "Ç", "ï", "Ï", "l·l")):
         return "CA"
     if "ñ" in text or "Ñ" in text:
         return "ES"
 
     norm = text.translate(ACCENT_TRANS).lower()
-    # Separar también números pegados (ej. parte1 -> parte)
     norm_alpha = re.sub(r"\d+", " ", norm)
     tokens = [tok for tok in re.split(r"[^a-z]+", norm_alpha) if tok]
 
@@ -509,7 +399,6 @@ def score_language_from_text(text: str) -> str | None:
 
 
 def detect_html_lang(html_path: Path) -> str | None:
-    """Lee únicamente los primeros 500 bytes de un .html para extraer <html lang='...'>."""
     try:
         with open(html_path, "rb") as fh:
             head = fh.read(500).decode("utf-8", errors="ignore")
@@ -532,7 +421,6 @@ def detect_resource_language(
     raw_stem: str,
     inner_dirs: tuple[str, ...],
 ) -> str | None:
-    """Detecta el idioma del recurso ([CA] / [ES] / null)."""
     if html_file is not None:
         html_lang = detect_html_lang(html_file)
         if html_lang:
@@ -542,7 +430,6 @@ def detect_resource_language(
     if by_name:
         return by_name
 
-    # Si el nombre de archivo es neutro (ej. Tema 1 - P12.pdf), mirar subcarpeta temática inmediata
     if inner_dirs:
         by_parent = score_language_from_text(inner_dirs[-1])
         if by_parent:
@@ -552,7 +439,6 @@ def detect_resource_language(
 
 
 def find_subject_dir(aliases: list[str]) -> Path | None:
-    """Busca la carpeta real de la asignatura en la raíz del repositorio (case-insensitive)."""
     normalized_aliases = {normalize_token(a) for a in aliases}
     for entry in sorted(REPO_ROOT.iterdir(), key=lambda p: p.name.lower()):
         if not entry.is_dir() or should_ignore_name(entry.name, is_root=True):
@@ -563,7 +449,6 @@ def find_subject_dir(aliases: list[str]) -> Path | None:
 
 
 def scan_subject(subject_cfg: dict) -> dict:
-    """Escanea recursivamente una asignatura y construye sus bloques, subgrupos y contadores."""
     subj_dir = find_subject_dir(subject_cfg["aliases"])
 
     blocks_out: dict[str, list[dict]] = {b["id"]: [] for b in BLOCKS_META}
@@ -590,13 +475,11 @@ def scan_subject(subject_cfg: dict) -> dict:
             "blocks": blocks_out,
         }
 
-    # Agrupamos primero por carpeta física exacta para fusionar pares HTML + PDF
-    # clave: (block_id, top_block_dir, inner_dirs_tuple) -> { norm_stem: record }
+    # Agrupación por (block_id, top_block_dir, inner_dirs) -> { pair_key: record }
     grouped_files: dict[tuple[str, str, tuple[str, ...]], dict[str, dict]] = {}
     block_top_dirs: dict[str, set[str]] = {b["id"]: set() for b in BLOCKS_META}
 
     for root, dirs, files in os.walk(subj_dir):
-        # Filtrar subcarpetas ignoradas in-place para no recorrerlas
         dirs[:] = sorted(
             [d for d in dirs if not should_ignore_name(d, is_root=False)],
             key=natural_sort_key,
@@ -622,19 +505,45 @@ def scan_subject(subject_cfg: dict) -> dict:
             if ext not in ALLOWED_EXTENSIONS:
                 continue
 
-            raw_stem = fpath.stem
-            pair_key = raw_stem.strip().lower()
-
+            raw_stem = fpath.stem.strip()
             if top_block_dir:
                 block_top_dirs[block_id].add(top_block_dir)
 
             folder_bucket = grouped_files.setdefault((block_id, top_block_dir, inner_dirs), {})
+
+            # Emparejamiento especial de EXÁMENES (Enunciado + Solución en la misma fila)
+            if block_id == "examenes" and ext == ".pdf":
+                exam_key, is_sol, cleaned_stem = parse_exam_key(raw_stem)
+                entry = folder_bucket.get(exam_key)
+                if entry is None:
+                    entry = {
+                        "raw_stem": cleaned_stem,
+                        "html_file": None,
+                        "pdf_file": None,
+                        "statement_file": None,
+                        "solution_file": None,
+                        "other_file": None,
+                        "other_ext": None,
+                    }
+                    folder_bucket[exam_key] = entry
+
+                if is_sol:
+                    entry["solution_file"] = fpath
+                else:
+                    entry["statement_file"] = fpath
+                    entry["raw_stem"] = raw_stem
+                continue
+
+            # Emparejamiento estándar HTML + PDF
+            pair_key = raw_stem.lower()
             entry = folder_bucket.get(pair_key)
             if entry is None:
                 entry = {
-                    "raw_stem": raw_stem.strip(),
+                    "raw_stem": raw_stem,
                     "html_file": None,
                     "pdf_file": None,
+                    "statement_file": None,
+                    "solution_file": None,
                     "other_file": None,
                     "other_ext": None,
                 }
@@ -642,20 +551,17 @@ def scan_subject(subject_cfg: dict) -> dict:
 
             if ext in (".html", ".htm"):
                 entry["html_file"] = fpath
-                # Preferir el stem del HTML si difiere en espacios
-                entry["raw_stem"] = raw_stem.strip()
+                entry["raw_stem"] = raw_stem
             elif ext == ".pdf":
                 entry["pdf_file"] = fpath
             else:
                 entry["other_file"] = fpath
                 entry["other_ext"] = ext.lstrip(".")
 
-    # Construir subgrupos ordenados por cada bloque
     for block_meta in BLOCKS_META:
         b_id = block_meta["id"]
         multiple_top_dirs = len(block_top_dirs[b_id]) > 1
 
-        # Recopilar carpetas pertenecientes a este bloque
         block_buckets = [
             (top_dir, inner_dirs, items_map)
             for (blk, top_dir, inner_dirs), items_map in grouped_files.items()
@@ -665,22 +571,30 @@ def scan_subject(subject_cfg: dict) -> dict:
         if not block_buckets:
             continue
 
-        # Detectar si todas las subcarpetas son wrappers 1-a-1 (ej. TEQ/teoria_explicada/tema_8.../tema_8...)
         all_single_self_named = (
             not multiple_top_dirs
             and len(block_buckets) > 0
             and all(
                 len(inner_dirs) == 1
                 and len(items_map) == 1
-                and normalize_token(inner_dirs[0]) == normalize_token(next(iter(items_map.values()))["raw_stem"])
+                and normalize_token(inner_dirs[0])
+                == normalize_token(next(iter(items_map.values()))["raw_stem"])
                 for (_, inner_dirs, items_map) in block_buckets
             )
+        )
+
+        # En ejercicios, si solo existe la subcarpeta 'resolts', mostrar los ítems directamente
+        single_generic_exercicis = (
+            b_id == "ejercicios"
+            and not multiple_top_dirs
+            and len(block_buckets) == 1
+            and block_buckets[0][1] in (("resolts",), ("resueltos",))
         )
 
         merged_subgroups: dict[str, dict] = {}
 
         for top_dir, inner_dirs, items_map in block_buckets:
-            if all_single_self_named:
+            if all_single_self_named or single_generic_exercicis:
                 group_segments: tuple[str, ...] = ()
             elif multiple_top_dirs and top_dir:
                 group_segments = (top_dir, *inner_dirs)
@@ -698,10 +612,12 @@ def scan_subject(subject_cfg: dict) -> dict:
 
             sg = merged_subgroups.get(group_key)
             if sg is None:
-                # Priorizar grupos de resueltos antes de enunciados cuando coexisten
                 norm_g = normalize_token(group_key)
                 if group_key == "__root__":
                     priority = 0
+                elif b_id == "examenes" and "2022" in norm_g:
+                    # Mostrar primero la convocatoria más reciente (2022-2026 antes que 2012-2020)
+                    priority = 1
                 elif b_id in ("examenes", "ejercicios") and any(
                     k in norm_g for k in ("resolt", "resuelt", "solucio")
                 ):
@@ -722,6 +638,8 @@ def scan_subject(subject_cfg: dict) -> dict:
                 raw_stem = rec["raw_stem"]
                 html_file: Path | None = rec["html_file"]
                 pdf_file: Path | None = rec["pdf_file"]
+                statement_file: Path | None = rec["statement_file"]
+                solution_file: Path | None = rec["solution_file"]
                 other_file: Path | None = rec["other_file"]
 
                 item: dict = {
@@ -729,18 +647,30 @@ def scan_subject(subject_cfg: dict) -> dict:
                     "lang": detect_resource_language(html_file, raw_stem, inner_dirs),
                 }
 
-                tag = detect_kind_tag(b_id, rel_context, raw_stem)
-                if tag:
-                    item["tag"] = tag
+                if statement_file is not None or solution_file is not None:
+                    if statement_file is not None and solution_file is not None:
+                        item["statementPath"] = encode_rel_url(statement_file)
+                        item["solutionPath"] = encode_rel_url(solution_file)
+                        item["tag"] = "resueltos"
+                    elif statement_file is not None:
+                        item["pdfPath"] = encode_rel_url(statement_file)
+                        item["tag"] = "enunciados"
+                    elif solution_file is not None:
+                        item["solutionPath"] = encode_rel_url(solution_file)
+                        item["tag"] = "resueltos"
+                else:
+                    tag = detect_kind_tag(b_id, rel_context, raw_stem)
+                    if tag:
+                        item["tag"] = tag
 
-                if html_file is not None:
-                    item["htmlPath"] = encode_rel_url(html_file)
-                    stats["html"] += 1
-                if pdf_file is not None:
-                    item["pdfPath"] = encode_rel_url(pdf_file)
-                if html_file is None and pdf_file is None and other_file is not None:
-                    item["filePath"] = encode_rel_url(other_file)
-                    item["ext"] = rec["other_ext"]
+                    if html_file is not None:
+                        item["htmlPath"] = encode_rel_url(html_file)
+                        stats["html"] += 1
+                    if pdf_file is not None:
+                        item["pdfPath"] = encode_rel_url(pdf_file)
+                    if html_file is None and pdf_file is None and other_file is not None:
+                        item["filePath"] = encode_rel_url(other_file)
+                        item["ext"] = rec["other_ext"]
 
                 item["_sort"] = natural_sort_key(raw_stem)
                 sg["items"].append(item)
@@ -748,7 +678,6 @@ def scan_subject(subject_cfg: dict) -> dict:
                 stats[b_id] += 1
                 stats["total"] += 1
 
-        # Si hay tanto archivos sueltos (__root__) como subcarpetas con nombre, titular "General" al grupo raíz
         has_named_subgroups = any(sg["title"] is not None for sg in merged_subgroups.values())
         ordered_subgroups = []
         for sg in sorted(merged_subgroups.values(), key=lambda g: g["sort_key"]):
@@ -781,7 +710,6 @@ def scan_subject(subject_cfg: dict) -> dict:
 
 
 def build_catalog() -> dict:
-    """Construye el diccionario completo del catálogo."""
     subjects_data = [scan_subject(cfg) for cfg in SUBJECTS_CONFIG]
 
     totals = {
@@ -792,7 +720,7 @@ def build_catalog() -> dict:
     }
 
     return {
-        "version": "1.0",
+        "version": "1.1",
         "school": "ETSEIB (UPC)",
         "totals": totals,
         "blocksMeta": BLOCKS_META,

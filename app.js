@@ -1,5 +1,9 @@
 /**
- * Portal d'Apunts ETSEIB (UPC) — Frontend v1.1 (Minimalista Notion/Apple + Iconos temáticos)
+ * Portal d'Apunts ETSEIB (UPC) — Frontend v1.2
+ * - Estética minimalista Notion / Apple
+ * - 1 recurso por fila en todas las secciones
+ * - Exámenes emparejados (Enunciat + Solució en la misma fila con dos botones)
+ * - Subapartados plegables (acordeones) + Expandir/Ocultar todos
  */
 
 (() => {
@@ -37,14 +41,19 @@
       sidebarBlocksTitle: "Blocs",
       sidebarOtherSubjects: "Canviar assignatura",
       filterAll: "Tots",
+      expandAll: "Expandir tots",
+      collapseAll: "Ocultar tots",
       tags: {
         enunciados: "Enunciats",
         resueltos: "Resolts",
         entregables: "Entregables",
       },
+      badgePairedExam: "Enunciat + Solució",
       btnReadWeb: "Llegir al web",
       btnDownloadPdf: "PDF",
       btnViewPdf: "Veure PDF",
+      btnStatement: "Enunciat",
+      btnSolution: "Solució",
       btnDownload: "Descarregar",
       btnDownloadExt: (ext) => `Descarregar ${ext.toUpperCase()}`,
       emptyBlockTitle: "Sense recursos en aquest bloc",
@@ -91,14 +100,19 @@
       sidebarBlocksTitle: "Bloques",
       sidebarOtherSubjects: "Cambiar asignatura",
       filterAll: "Todos",
+      expandAll: "Expandir todos",
+      collapseAll: "Ocultar todos",
       tags: {
         enunciados: "Enunciados",
         resueltos: "Resueltos",
         entregables: "Entregables",
       },
+      badgePairedExam: "Enunciado + Solución",
       btnReadWeb: "Leer en web",
       btnDownloadPdf: "PDF",
       btnViewPdf: "Ver PDF",
+      btnStatement: "Enunciado",
+      btnSolution: "Solución",
       btnDownload: "Descargar",
       btnDownloadExt: (ext) => `Descargar ${ext.toUpperCase()}`,
       emptyBlockTitle: "Sin recursos en este bloque",
@@ -118,7 +132,6 @@
     },
   };
 
-  /* Iconos temáticos SVG (estilo Apple / Lucide, trazo limpio 1.8px) */
   const SUBJECT_ICONS = {
     termodinamica: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.2-1.1-4.1-2.5-5.5.2 1.8-.8 3-2 3.2.8-2.2.2-4.6-1.5-6.2z"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 3.7"/></svg>`,
     mmc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>`,
@@ -138,6 +151,7 @@
 
   const TYPE_ICONS = {
     web: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg>`,
+    solved: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
     pdf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>`,
     other: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
   };
@@ -145,7 +159,9 @@
   const ACTION_ICONS = {
     book: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>`,
     eye: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    check: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
     download: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
+    chevron: `<svg class="subgroup-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
   };
 
   const state = {
@@ -156,6 +172,8 @@
     activeBlockId: null,
     activeTagFilter: "all",
     searchQuery: "",
+    // Mapa de subgrupos plegados: key `${subjectId}::${blockId}::${sgId}` -> boolean (true = collapsed)
+    collapsedMap: {},
   };
 
   const els = {
@@ -210,10 +228,6 @@
     return I18N[state.lang] || I18N.ca;
   }
 
-  /**
-   * Separa nombres tipo "MMC — Mecànica dels Medis Continus" en título + subtítulo
-   * para que las tarjetas y cabeceras se lean mucho más rápido.
-   */
   function splitSubjectName(fullName) {
     const parts = String(fullName || "").split("—");
     if (parts.length >= 2) {
@@ -232,6 +246,15 @@
   function getBlockIcon(blockId, extraClass = "") {
     const svg = BLOCK_ICONS[blockId] || BLOCK_ICONS.material_extra;
     return extraClass ? svg.replace('class="block-nav-icon"', `class="${extraClass}"`) : svg;
+  }
+
+  function getSubgroupCollapseState(subjectId, blockId, sgId, index, totalNamed) {
+    const key = `${subjectId}::${blockId}::${sgId}`;
+    if (Object.prototype.hasOwnProperty.call(state.collapsedMap, key)) {
+      return state.collapsedMap[key];
+    }
+    // Por defecto: si hay más de 3 subapartados, abrir solo el primero para mantener la página muy limpia
+    return totalNamed > 3 && index > 0;
   }
 
   function updateStaticChrome() {
@@ -335,10 +358,12 @@
     }
   }
 
-  function renderResourceCard(item, accentColor, extraContext = null) {
+  function renderResourceRow(item, accentColor, extraContext = null) {
     const tr = t();
     const hasHtml = Boolean(item.htmlPath);
     const hasPdf = Boolean(item.pdfPath);
+    const hasStatement = Boolean(item.statementPath);
+    const hasSolution = Boolean(item.solutionPath);
     const hasOther = Boolean(item.filePath);
 
     let typeClass = "type-pdf";
@@ -346,7 +371,10 @@
     if (hasHtml) {
       typeClass = "type-web";
       typeIcon = TYPE_ICONS.web;
-    } else if (!hasPdf && hasOther) {
+    } else if (hasStatement && hasSolution) {
+      typeClass = "type-solved";
+      typeIcon = TYPE_ICONS.solved;
+    } else if (!hasPdf && !hasStatement && !hasSolution && hasOther) {
       typeClass = "type-other";
       typeIcon = TYPE_ICONS.other;
     }
@@ -356,8 +384,8 @@
       badges.push(`<span class="badge badge-format-dual">Web + PDF</span>`);
     } else if (hasHtml) {
       badges.push(`<span class="badge badge-format-dual">Web</span>`);
-    } else if (hasPdf) {
-      badges.push(`<span class="badge badge-format-pdf">PDF</span>`);
+    } else if (hasStatement && hasSolution) {
+      badges.push(`<span class="badge badge-tag-resueltos">${escapeHtml(tr.badgePairedExam)}</span>`);
     } else if (hasOther && item.ext) {
       badges.push(`<span class="badge badge-format-other">${escapeHtml(item.ext.toUpperCase())}</span>`);
     }
@@ -366,7 +394,7 @@
       badges.push(`<span class="badge badge-lang">${escapeHtml(item.lang)}</span>`);
     }
 
-    if (item.tag && tr.tags[item.tag]) {
+    if (item.tag && tr.tags[item.tag] && !(hasStatement && hasSolution)) {
       badges.push(
         `<span class="badge badge-tag-${escapeHtml(item.tag)}">${escapeHtml(tr.tags[item.tag])}</span>`
       );
@@ -379,7 +407,26 @@
     }
 
     let actionsHtml = "";
-    if (hasHtml && hasPdf) {
+    if (hasStatement && hasSolution) {
+      // Examen emparejado: 2 botones claros en la misma fila (Enunciat + Solució)
+      actionsHtml = `
+        <a class="btn-resource btn-secondary" href="${escapeHtml(item.statementPath)}" target="_blank" rel="noopener">
+          ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnStatement)}</span>
+        </a>
+        <a class="btn-resource btn-primary-solution" href="${escapeHtml(item.solutionPath)}" target="_blank" rel="noopener">
+          ${ACTION_ICONS.check}<span>${escapeHtml(tr.btnSolution)}</span>
+        </a>
+      `;
+    } else if (hasSolution && !hasStatement) {
+      actionsHtml = `
+        <a class="btn-resource btn-primary-solution" href="${escapeHtml(item.solutionPath)}" target="_blank" rel="noopener">
+          ${ACTION_ICONS.check}<span>${escapeHtml(tr.btnSolution)}</span>
+        </a>
+        <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.solutionPath)}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
+          ${ACTION_ICONS.download}
+        </a>
+      `;
+    } else if (hasHtml && hasPdf) {
       actionsHtml = `
         <a class="btn-resource btn-primary-web" href="${escapeHtml(item.htmlPath)}" target="_blank" rel="noopener">
           ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
@@ -395,12 +442,13 @@
         </a>
       `;
     } else if (hasPdf) {
+      const openLabel = item.tag === "enunciados" ? tr.btnStatement : tr.btnViewPdf;
       actionsHtml = `
         <a class="btn-resource btn-primary-pdf" href="${escapeHtml(item.pdfPath)}" target="_blank" rel="noopener">
-          ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnViewPdf)}</span>
+          ${ACTION_ICONS.eye}<span>${escapeHtml(openLabel)}</span>
         </a>
-        <a class="btn-resource btn-secondary" href="${escapeHtml(item.pdfPath)}" download>
-          ${ACTION_ICONS.download}<span>${escapeHtml(tr.btnDownload)}</span>
+        <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.pdfPath)}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
+          ${ACTION_ICONS.download}
         </a>
       `;
     } else if (hasOther) {
@@ -418,12 +466,14 @@
         : "";
 
     return `
-      <article class="resource-card ${hasHtml ? "has-html" : ""}" style="--subject-accent: ${escapeHtml(accentColor)}">
-        <div class="resource-main-row">
+      <article class="resource-row ${hasHtml ? "has-html" : ""}" style="--subject-accent: ${escapeHtml(accentColor)}">
+        <div class="resource-row-left">
           <div class="resource-type-icon ${typeClass}" aria-hidden="true">${typeIcon}</div>
           <div class="resource-info">
-            <div class="resource-badges">${badges.join("")}</div>
-            <h4 class="resource-title">${escapeHtml(item.title)}</h4>
+            <div class="resource-title-line">
+              <h4 class="resource-title">${escapeHtml(item.title)}</h4>
+              ${badges.length ? `<div class="resource-badges">${badges.join("")}</div>` : ""}
+            </div>
             ${contextLine}
           </div>
         </div>
@@ -587,7 +637,7 @@
             class="mobile-tab-btn ${isActive ? "active" : ""}"
             data-block-id="${escapeHtml(b.id)}"
           >
-            ${getBlockIcon(b.id, "")}
+            ${getBlockIcon(b.id)}
             <span>${escapeHtml(label)}</span>
             <span>(${count})</span>
           </button>
@@ -669,6 +719,17 @@
         .filter((sg) => sg.items.length > 0);
 
       const namedSubgroups = filteredSubgroups.filter((sg) => sg.title);
+      const anyCollapsed = namedSubgroups.some((sg, idx) =>
+        getSubgroupCollapseState(subj.id, activeBlockMeta.id, sg.id, idx, namedSubgroups.length)
+      );
+
+      const toggleAllBtnHtml =
+        namedSubgroups.length > 1
+          ? `<button type="button" class="toggle-all-btn" data-toggle-all="${
+              anyCollapsed ? "expand" : "collapse"
+            }">${escapeHtml(anyCollapsed ? tr.expandAll : tr.collapseAll)}</button>`
+          : "";
+
       const jumpChipsHtml =
         namedSubgroups.length > 1
           ? `
@@ -678,7 +739,9 @@
                   const displayTitle = sg.title === "General" ? tr.generalGroup : sg.title;
                   return `<a href="#${escapeHtml(sg.domId)}" class="subgroup-jump-chip" data-scroll-target="${escapeHtml(
                     sg.domId
-                  )}">${escapeHtml(displayTitle)} (${sg.items.length})</a>`;
+                  )}" data-sg-key="${escapeHtml(sg.id)}">${escapeHtml(displayTitle)} (${
+                    sg.items.length
+                  })</a>`;
                 })
                 .join("")}
             </nav>
@@ -691,7 +754,7 @@
         mainBlockContentHtml = `
           <div class="block-toolbar">
             <h3 class="block-heading">${blockHeadingIcon}<span>${escapeHtml(activeBlockLabel)}</span></h3>
-            ${tagFilterHtml}
+            <div class="block-toolbar-right">${tagFilterHtml}</div>
           </div>
           <div class="empty-box">
             <h3>${escapeHtml(tr.emptyBlockTitle)}</h3>
@@ -699,28 +762,51 @@
           </div>
         `;
       } else {
+        let namedIdx = 0;
         const subgroupsHtml = filteredSubgroups
           .map((sg) => {
-            const cards = sg.items
-              .map((item) => renderResourceCard(item, subj.accent))
+            const rows = sg.items
+              .map((item) => renderResourceRow(item, subj.accent))
               .join("");
 
             if (!sg.title) {
               return `
-                <section class="subgroup-section">
-                  <div class="resources-grid">${cards}</div>
+                <section class="subgroup-section is-plain">
+                  <div class="resources-list">${rows}</div>
                 </section>
               `;
             }
 
+            const isCollapsed = getSubgroupCollapseState(
+              subj.id,
+              activeBlockMeta.id,
+              sg.id,
+              namedIdx,
+              namedSubgroups.length
+            );
+            namedIdx += 1;
+
             const displayTitle = sg.title === "General" ? tr.generalGroup : sg.title;
             return `
-              <section class="subgroup-section" id="${escapeHtml(sg.domId)}">
-                <div class="subgroup-header">
-                  <h4 class="subgroup-title"><span class="subgroup-dot"></span>${escapeHtml(displayTitle)}</h4>
+              <section class="subgroup-section ${isCollapsed ? "is-collapsed" : ""}" id="${escapeHtml(
+              sg.domId
+            )}">
+                <button
+                  type="button"
+                  class="subgroup-toggle"
+                  data-toggle-subgroup="${escapeHtml(sg.id)}"
+                  aria-expanded="${!isCollapsed}"
+                >
+                  <span class="subgroup-title">
+                    ${ACTION_ICONS.chevron}
+                    <span class="subgroup-dot"></span>
+                    <span>${escapeHtml(displayTitle)}</span>
+                  </span>
                   <span class="subgroup-count">${escapeHtml(tr.totalResources(sg.items.length))}</span>
+                </button>
+                <div class="subgroup-body">
+                  <div class="resources-list">${rows}</div>
                 </div>
-                <div class="resources-grid">${cards}</div>
               </section>
             `;
           })
@@ -729,7 +815,10 @@
         mainBlockContentHtml = `
           <div class="block-toolbar">
             <h3 class="block-heading">${blockHeadingIcon}<span>${escapeHtml(activeBlockLabel)}</span></h3>
-            ${tagFilterHtml}
+            <div class="block-toolbar-right">
+              ${tagFilterHtml}
+              ${toggleAllBtnHtml}
+            </div>
           </div>
           ${jumpChipsHtml}
           ${subgroupsHtml}
@@ -819,13 +908,13 @@
       return;
     }
 
-    const cardsHtml = matches
+    const rowsHtml = matches
       .map((entry) => {
         const bName = entry.blockLabel[state.lang] || entry.blockLabel.ca;
         const sgPart = entry.subgroupTitle
           ? ` · ${entry.subgroupTitle === "General" ? tr.generalGroup : entry.subgroupTitle}`
           : "";
-        return renderResourceCard(entry.item, entry.subject.accent, {
+        return renderResourceRow(entry.item, entry.subject.accent, {
           subjectCode: entry.subject.code,
           breadcrumb: `${entry.subject.name[state.lang] || entry.subject.name.ca} — ${bName}${sgPart}`,
         });
@@ -841,9 +930,11 @@
           tr.clearSearchBtnText
         )}</button>
       </div>
-      <div class="resources-grid">
-        ${cardsHtml}
-      </div>
+      <section class="subgroup-section is-plain">
+        <div class="resources-list">
+          ${rowsHtml}
+        </div>
+      </section>
     `;
   }
 
@@ -929,9 +1020,45 @@
         return;
       }
 
+      const sgToggle = e.target.closest("[data-toggle-subgroup]");
+      if (sgToggle) {
+        const sgId = sgToggle.dataset.toggleSubgroup;
+        const section = sgToggle.closest(".subgroup-section");
+        if (sgId && section) {
+          const nextCollapsed = !section.classList.contains("is-collapsed");
+          const key = `${state.activeSubjectId}::${state.activeBlockId}::${sgId}`;
+          state.collapsedMap[key] = nextCollapsed;
+          renderApp();
+        }
+        return;
+      }
+
+      const toggleAllBtn = e.target.closest("[data-toggle-all]");
+      if (toggleAllBtn) {
+        const shouldCollapse = toggleAllBtn.dataset.toggleAll === "collapse";
+        const subj = state.catalog.subjects.find((s) => s.id === state.activeSubjectId);
+        if (subj) {
+          const subgroups = subj.blocks[state.activeBlockId] || [];
+          for (const sg of subgroups) {
+            if (sg.title) {
+              const key = `${state.activeSubjectId}::${state.activeBlockId}::${sg.id}`;
+              state.collapsedMap[key] = shouldCollapse;
+            }
+          }
+          renderApp();
+        }
+        return;
+      }
+
       const jumpLink = e.target.closest("[data-scroll-target]");
       if (jumpLink) {
         e.preventDefault();
+        const sgKey = jumpLink.dataset.sgKey;
+        if (sgKey) {
+          const key = `${state.activeSubjectId}::${state.activeBlockId}::${sgKey}`;
+          state.collapsedMap[key] = false;
+          renderApp();
+        }
         const targetEl = document.getElementById(jumpLink.dataset.scrollTarget);
         if (targetEl) {
           targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
