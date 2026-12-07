@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 6 — Residuos: Minimización y Tratamientos | TMAiS (ETSEIB - UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f4c5c;
+      --primary-light: #e0f2fe;
+      --blue-bg: #eff6ff; --blue-bd: #2563eb; --blue-tx: #1e3a8a;
+      --green-bg: #ecfdf5; --green-bd: #059669; --green-tx: #065f46;
+      --amber-bg: #fffbeb; --amber-bd: #d97706; --amber-tx: #92400e;
+      --slate-bg: #f5f3ff; --slate-bd: #6d28d9; --slate-tx: #4c1d95;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: var(--ink);
+      background: var(--bg);
+      display: flex;
+    }
+    nav.toc {
+      position: fixed; top: 0; left: 0;
+      width: 260px; height: 100vh; overflow-y: auto;
+      background: #0f172a; color: #e2e8f0;
+      padding: 22px 18px; border-right: 1px solid #1e293b; font-size: 13px;
+    }
+    nav.toc .brand {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #38bdf8; font-weight: 700; margin-bottom: 4px;
+    }
+    nav.toc h1 { font-size: 15.5px; color: #fff; margin: 0 0 14px 0; line-height: 1.3; }
+    nav.toc ul { list-style: none; padding: 0; margin: 0; }
+    nav.toc li { margin-bottom: 6px; }
+    nav.toc a {
+      color: #cbd5e1; text-decoration: none; display: block;
+      padding: 5px 8px; border-radius: 6px; transition: background 0.15s;
+    }
+    nav.toc a:hover { background: #1e293b; color: #fff; }
+    nav.toc .toc-badge {
+      display: inline-block; margin-top: 16px; padding: 6px 10px;
+      background: #1e293b; border-radius: 6px; font-size: 11.5px; color: #94a3b8;
+    }
+
+    main {
+      margin-left: 260px; width: calc(100% - 260px);
+      max-width: 980px; padding: 28px 36px 50px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c5c 100%);
+      color: #fff; padding: 24px 28px; border-radius: 12px; margin-bottom: 24px;
+    }
+    header.hero .meta {
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #7dd3fc; font-weight: 600; margin-bottom: 6px;
+    }
+    header.hero h1 { margin: 0 0 6px 0; font-size: 24px; line-height: 1.2; }
+    header.hero p { margin: 0; font-size: 13.5px; color: #e2e8f0; }
+
+    section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px 24px; margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 18px; color: var(--primary);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 6px; margin: 0 0 12px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    h2 .num {
+      background: var(--primary); color: #fff; font-size: 12px;
+      padding: 2px 8px; border-radius: 5px; font-weight: 700;
+    }
+    h3 { font-size: 14.8px; color: #0f172a; margin: 14px 0 6px 0; }
+    p { margin: 0 0 9px 0; color: var(--ink-soft); }
+    ul, ol { margin: 0 0 10px 0; padding-left: 20px; color: var(--ink-soft); }
+    li { margin-bottom: 4px; }
+    code {
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #0f172a;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0 12px 0; }
+    .card {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px;
+    }
+    .card h4 { margin: 0 0 6px 0; font-size: 13.5px; color: var(--primary); }
+
+    .box {
+      border-left: 4px solid; border-radius: 0 8px 8px 0;
+      padding: 10px 14px; margin: 11px 0; font-size: 13.5px;
+    }
+    .box-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .box.industry { background: var(--blue-bg); border-color: var(--blue-bd); color: var(--blue-tx); }
+    .box.update   { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+    .box.exam     { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-tx); }
+    .box.physics  { background: var(--slate-bg); border-color: var(--slate-bd); color: var(--slate-tx); }
+    .box p, .box ul { color: inherit; margin-bottom: 4px; }
+    .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+
+    .eq-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 10px 14px; margin: 10px 0; text-align: center; overflow-x: auto;
+    }
+    .eq-note { font-size: 12.5px; color: var(--muted); margin-top: 5px; text-align: left; }
+
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 12px 0; font-size: 12.8px; }
+    th { background: #0f4c5c; color: #fff; text-align: left; padding: 6px 9px; font-weight: 600; }
+    td { padding: 5px 9px; border-bottom: 1px solid var(--border); color: var(--ink-soft); vertical-align: top; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    table.compact td, table.compact th { padding: 4px 7px; font-size: 12px; }
+
+    figure {
+      margin: 12px 0; text-align: center; background: #fff;
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px;
+    }
+    figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    .quiz { margin-top: 12px; border-top: 1px dashed #cbd5e1; padding-top: 10px; }
+    .quiz-label {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--primary); margin-bottom: 6px;
+    }
+    details {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-size: 13px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    details p { margin: 6px 0 2px 0; color: var(--ink-soft); }
+
+    .summary-sheet {
+      background: #fff; border: 2px solid var(--primary);
+      border-radius: 10px; padding: 16px 18px;
+    }
+    .summary-sheet h2 { border-bottom: 2px solid var(--primary); font-size: 16px; margin-bottom: 10px; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sum-card {
+      border: 1px solid #cbd5e1; border-radius: 7px; padding: 8px 10px;
+      background: #f8fafc; font-size: 11.8px; line-height: 1.42;
+    }
+    .sum-card h4 {
+      margin: 0 0 4px 0; font-size: 12.2px; color: var(--primary);
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 2px;
+    }
+    .sum-card ul { margin: 0; padding-left: 16px; }
+    .sum-card li { margin-bottom: 2px; }
+
+    @media (max-width: 980px) {
+      nav.toc { display: none; }
+      main { margin-left: 0; width: 100%; padding: 16px; }
+      .grid-2, .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 13mm 13mm; }
+      body {
+        background: #fff; font-size: 11.2px; line-height: 1.42; display: block;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      nav.toc { display: none !important; }
+      main { margin-left: 0 !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+      header.hero { padding: 14px 18px; margin-bottom: 12px; }
+      header.hero h1 { font-size: 18px; }
+      header.hero p { font-size: 11px; }
+      section { border: 1px solid #cbd5e1; padding: 12px 14px; margin-bottom: 11px; }
+      h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+      h2 { font-size: 14.5px; margin-bottom: 8px; }
+      h3 { font-size: 12.2px; margin: 9px 0 4px 0; }
+      .box, figure, .eq-box, .card, table.compact, .quiz { break-inside: avoid; page-break-inside: avoid; }
+      .grid-2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .summary-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+      .box { padding: 7px 10px; margin: 7px 0; font-size: 10.8px; }
+      table { font-size: 10.3px; margin: 7px 0; }
+      th, td { padding: 3.5px 6px; }
+      figure { padding: 5px; margin: 8px 0; }
+      figure img { max-height: 210px; width: auto; }
+      details { padding: 4px 8px; margin-bottom: 4px; font-size: 10.5px; }
+      .summary-sheet { break-before: page; page-break-before: always; padding: 12px 14px; border: 1.8px solid var(--primary); }
+      .summary-sheet h2 { font-size: 14px; margin-bottom: 7px; }
+      .sum-card { padding: 6px 8px; font-size: 10px; line-height: 1.35; }
+      .sum-card h4 { font-size: 10.8px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="toc">
+  <div class="brand">TMAiS · 3.º GETI · ETSEIB</div>
+  <h1>Tema 6: Residuos: Minimización y Tratamientos</h1>
+  <ul>
+    <li><a href="#s1">1. Definición y Clasificación</a></li>
+    <li><a href="#s2">2. RSU: Caracterización Física, Química y Térmica</a></li>
+    <li><a href="#s3">3. Residuos Industriales (CRC) y Jerarquía</a></li>
+    <li><a href="#s4">4. Tratamientos Biológicos (Compost y Biogás)</a></li>
+    <li><a href="#s5">5. Tratamientos Térmicos (Incineración)</a></li>
+    <li><a href="#s6">6. Disposición del Rechazo: Vertederos</a></li>
+    <li><a href="#resumen">Ficha Resumen Visual (A4)</a></li>
+  </ul>
+  <div class="toc-badge">Basado en <code>Capítol 6 v2.1</code><br>Actualizado normativa 2026</div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="meta">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · Apuntes Teóricos Sintéticos</div>
+    <h1>Tema 6 — Residuos: Minimización y Tratamientos</h1>
+    <p>Clasificación de residuos, caracterización físico-química y térmica de RSU (Dulong, PCS/PCI, bases u/wf/awf), Catálogo CRC, compostaje, digestión anaeróbica, incineración y vertederos controlados.</p>
+  </header>
+
+  <!-- SECCIÓN 1 -->
+  <section id="s1">
+    <h2><span class="num">01</span> Concepto, Gestión Integral y Clasificación de Residuos</h2>
+    <p>Según el <em>Decret Legislatiu 1/2009</em> (Generalitat de Catalunya), un <strong>residuo</strong> es cualquier sustancia u objeto del cual su poseedor se desprenda o tenga la intención u obligación de desprenderse. Una correcta gestión (enmarcada en SGA como <strong>ISO 14001</strong> y <strong>EMAS</strong>) integra: monitorización de la generación, recogida/separación/transporte, valorización y tratamiento, disposición del rechazo, vigilancia de operaciones y vertederos, financiación y subcontratación.</p>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Categoría (por origen)</th><th>Definición y Subclasificación Clave</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>RSU (Municipales)</strong></td><td>Actividades domésticas, comerciales y de servicios en una comunidad urbana.</td></tr>
+        <tr><td><strong>Industriales</strong></td><td>Procesos de fabricación/transformación/limpieza no municipales. Por el <strong>Decret 152/2017</strong> pasan de 3 a <strong>2 grupos</strong>: <strong>Peligrosos</strong> (antes <em>especials</em>, tóxicos/peligrosos con tratamiento específico) y <strong>No especiales</strong> (los antiguos <em>inerts</em> se integran en no especiales o peligrosos según lixiviación).</td></tr>
+        <tr><td><strong>Sanitarios</strong><br>(Decret 27/1999)</td><td><strong>Grupo I:</strong> asimilables a urbanos. <strong>Grupo II:</strong> sin riesgo fuera del centro, pero sí dentro (inmunodeprimidos/estético). <strong>Grupo III:</strong> infecciosos, sangre líquida, agujas/punzantes, vacunas vivas, cultivos. <strong>Grupo IV:</strong> especiales no incluidos en III (medicamentos caducados, radiactivos).</td></tr>
+        <tr><td><strong>Agrícolas y Ganaderos</strong></td><td>Fundamentalmente <strong>deyecciones ganaderas</strong> (purines de porcino: Cataluña $6\times 10^6$ cabezas → $21\times 10^6\ \text{m}^3/\text{año}$; España $19\times 10^6$ → $64\times 10^6$; Europa $120\times 10^6$ → $440\times 10^6$).</td></tr>
+        <tr><td><strong>Minería y Escombros</strong></td><td>Residuos extractivos y escombros de construcción/demolición (<em>enderrocs / runes</em>).</td></tr>
+        <tr><td><strong>Radiactivos</strong><br>($\alpha, \beta, \gamma$)</td><td><strong>Baja y Media Actividad:</strong> baja actividad específica, no generan calor, $\beta/\gamma$ con $T_{1/2} &lt; 30\ \text{años}$ y emisores $\alpha &lt; 0,37\ \text{GBq/t}$. <strong>Alta Actividad:</strong> desprenden calor, $T_{1/2} &gt; 30\ \text{años}$ (miles de años) y $\alpha &gt; 0,37\ \text{GBq/t}$.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dato actualizado (2026) — Ley 7/2022 y Objetivos UE de Economía Circular</div>
+      <p>En España rige la <strong>Ley 7/2022 de residuos y suelos contaminados para una economía circular</strong> (transpone la Directiva Marco de Residuos 2008/98/CE modificada por Dir. (UE) 2018/851). Fija metas obligatorias de preparación para reutilización y reciclaje de RSU: <strong>55% (2025)</strong>, <strong>60% (2030)</strong> y <strong>65% (2035)</strong>; un tope máximo del <strong>10% a vertedero en 2035</strong>; recogida separada obligatoria de biorresiduos y textiles; y un <strong>impuesto estatal al depósito en vertedero e incineración</strong>.</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2 -->
+  <section id="s2">
+    <h2><span class="num">02</span> Residuos Sólidos Urbanos (RSU): Caracterización</h2>
+    <p>La generación de RSU depende del <strong>nivel económico</strong>, los <strong>días de la semana / época del año</strong> y el <strong>tipo de actividad económica</strong> (en países industrializados predomina papel y envases; en economías de menor renta predomina la fracción orgánica).</p>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dato actualizado (2026) — Generación y Recogida Selectiva en Cataluña (ARC 2025)</div>
+      <p>Según la <strong>Agència de Residus de Catalunya (ARC, balance 2025)</strong>, Cataluña generó <strong>483 kg/hab·año</strong> (3,92 Mt totales), con una <strong>recogida selectiva del 48,1%</strong> y un <strong>reciclaje efectivo del 41%</strong> (aún lejos del objetivo UE del 55% para 2025). <em>(Las diapos 11–12 usan datos OCDE de 1993–1997: Cataluña 440 kg/hab·año, Barcelona 475, EE. UU. 710; composición Cataluña: 45% orgánica, 25% papel, 8% vidrio, 7% plásticos, 4% metales, 11% diversos.)</em></p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Caracterización Física</h4>
+        <ul>
+          <li><strong>Densidad</strong> ($\rho = m/V$) y <strong>densidad aparente</strong> (incluye huecos; RSU típico $\approx 100\ \text{kg/m}^3$).</li>
+          <li><strong>Capacidad de campo:</strong> % de humedad (vol. o masa) retenida contra la gravedad. <strong>Crucial para la formación de lixiviados</strong>: RSU no compactados $\approx 50\%$ vol.; compactados $\approx 30\%$ vol.</li>
+          <li><strong>Tamaño de partícula ($S_c$):</strong> filamentoso $S_c = L$; laminar $S_c = \frac{L+W}{2}$ o $(L\cdot W)^{0,5}$; volumétrico $S_c = \frac{L+W+H}{3}$ o $(L\cdot W\cdot H)^{1/3}$.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Caracterización Química: Análisis Inmediato</h4>
+        <ul>
+          <li><strong>Humedad ($W$, %):</strong> pérdida a <strong>105 °C</strong> → $W = 100(w_0 - d)/w_0$.</li>
+          <li><strong>Sólidos Volátiles ($SV$, %):</strong> pérdida a <strong>550 °C</strong> (recipiente cerrado; <em>asimilable a materia orgánica</em>) → $SV = 100(d - r)/w_0$.</li>
+          <li><strong>Carbono Fijo ($FC$, %):</strong> a <strong>950 °C</strong> (abierto; <em>despreciable en TMAiS</em>) → $FC = 100(r - a)/w_0$.</li>
+          <li><strong>Cenizas ($A$, %):</strong> residuo final (<em>materia inorgánica</em>) → $A = 100\,a/w_0$.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Análisis Elemental (AE) y Caracterización Térmica (PCS, PCI y Dulong)</h3>
+    <p>Tanto el análisis elemental (% C, H, O, N, S, Cl, F) como el poder calorífico se expresan en <strong>tres bases de referencia</strong>: muestra sin tratar (<code>u</code>), seca sin humedad (<code>wf</code>) y seca sin cenizas (<code>awf</code>).</p>
+
+    <div class="eq-box">
+      <strong>Conversión de Análisis Elemental (Diapo 70):</strong>
+      $$\%\text{AE}_{wf}(E\neq\text{H,O}) = \frac{\%\text{AE}_u\cdot 100}{100-W}, \qquad A' = \frac{100\,A}{100-W}$$
+      $$\%\text{H}_{wf} = \frac{(\%\text{H}_u - 0,1111\,W)\cdot 100}{100-W}, \qquad \%\text{O}_{wf} = \frac{(\%\text{O}_u - 0,8889\,W)\cdot 100}{100-W}$$
+      $$\%\text{AE}_{awf} = \frac{\%\text{AE}_u\cdot 100}{100-A-W} \;\;\text{(en H, O restar }0,1111W\text{ y }0,8889W\text{ antes de multiplicar)}$$
+      <strong>Poder Calorífico Superior (PCS / HHV) e Inferior (PCI / LHV) y Ecuación de Dulong:</strong>
+      $$\text{PCS}\;(\text{kJ/kg}) = 337\cdot\%\text{C} + 1419\cdot(\%\text{H} - 0,125\cdot\%\text{O}) + 23\cdot\%\text{N} + 93\cdot\%\text{S}$$
+      $$\text{PCI} = \text{PCS} - 24,42\cdot(W + 9\cdot H) \qquad\qquad \text{PCS}_{awf} = \frac{\text{PCS}_u\cdot 100}{100-W-A} = \frac{\text{PCS}_{wf}\cdot 100}{100-A'}, \qquad \text{PCS}_{wf} = \frac{\text{PCS}_u\cdot 100}{100-W}$$
+      <div class="eq-note"><strong>PCS $\ge$ PCI siempre</strong> (solo son iguales si $W=0$ y $H=0$). El PCS considera recuperable el calor latente de condensación del vapor de agua; el PCI no. Valor típico de referencia: $\text{PCS}_{awf}\text{ RSU} \approx 20.000\ \text{kJ/kg}$.</div>
+    </div>
+
+    <figure>
+      <img src="img/fig19_jerarquia_y_bases_rsu.svg" alt="Jerarquía de residuos y bases u, wf, awf">
+      <figcaption><strong>Figura 6.1.</strong> Jerarquía de gestión de residuos (izq.) y desglose visual de las bases de referencia <code>u</code>, <code>wf</code> y <code>awf</code> del análisis de RSU (der.).</figcaption>
+    </figure>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Fracción RSU (diapo 22)</th><th>$\rho_{\text{ap}}$ (kg/m³)</th><th>$W$ (%)</th><th>$SV$ (%)</th><th>$A$ (%)</th><th>$\Delta H_u$ (kJ/kg)</th><th>$\Delta H_{wf}$ (kJ/kg)</th><th>$\Delta H_{awf}$ (kJ/kg)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Comida y jardín</td><td>290</td><td>70</td><td>22</td><td>5</td><td>4.200</td><td>13.900</td><td>16.700</td></tr>
+        <tr><td>Papel / Cartón</td><td>70</td><td>10</td><td>75</td><td>6</td><td>15.700</td><td>17.600</td><td>18.700</td></tr>
+        <tr><td>Plásticos</td><td>200</td><td>2</td><td>94</td><td>2</td><td>32.700</td><td>33.400</td><td>37.100</td></tr>
+        <tr><td>Vidrio / Metales</td><td>60 / 200</td><td>1 / 2</td><td>1 / 8</td><td>98 / 90</td><td>200 / 700</td><td>200 / 700</td><td>200 / 700</td></tr>
+        <tr><td><strong>RSU mezcla típica</strong></td><td><strong>100</strong></td><td><strong>35</strong></td><td><strong>48</strong></td><td><strong>10</strong></td><td><strong>11.600</strong></td><td><strong>14.500</strong></td><td><strong>19.300</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="box exam">
+      <div class="box-title">⚠️ Clave de cálculo: el agua en el Análisis Elemental</div>
+      <p>El agua ($\text{H}_2\text{O}$) contiene $2/18 = 11,11\%$ de H y $16/18 = 88,89\%$ de O. Por eso, al convertir $\%H_u$ y $\%O_u$ a base seca (<code>wf</code> o <code>awf</code>) hay que restar primero $0,1111\,W$ y $0,8889\,W$; y en la fórmula de PCI, el $H$ es el <strong>hidrógeno intrínseco/combustible</strong> (no el del agua de humedad, que ya entra en $W$).</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3 -->
+  <section id="s3">
+    <h2><span class="num">03</span> Residuos Industriales (Catálogo CRC) y Jerarquía de Gestión</h2>
+    <p>El <strong>Catàleg de Residus de Catalunya (CRC / LER)</strong> (<code>sdr.arc.cat</code>) clasifica los residuos industriales en <strong>20 capítulos</strong> (ej. Cap. 06: procesos químicos inorgánicos; Cap. 07: orgánicos; Cap. 13: aceites; Cap. 17: construcción; Cap. 20: municipales). Cada residuo tiene un código de 6 dígitos (<code>CJR</code>), origen, clasificación (<code>ES</code> especial/peligroso o <code>NE</code>), <strong>vías de valorización</strong> (<code>V11</code>–<code>V99</code>: reciclaje papel/plástico/vidrio/metales, regeneración disolventes/ácidos, compostaje, combustible) y <strong>vías de tratamiento</strong> (<code>T11</code>–<code>T99</code>: deposición controlada, incineración halogenados/no halogenados, físico-químico, estabilización, esterilización).</p>
+    <p><strong>Jerarquía de acciones:</strong> (1) <strong>Minimización</strong> (reducción y reciclaje en origen) → (2) <strong>Valorización</strong> (<em>material</em>: reutilización, reciclaje, recuperación; y <em>energética</em>) → (3) <strong>Disposición del rechazo</strong>. En RSU, la <strong>recogida selectiva</strong> separa papel/cartón, vidrio, envases, FORM (compostaje/biogás), especiales (pilas, aceites) y fracción resto (separación mecánica, digestión, incineración o vertedero).</p>
+  </section>
+
+  <!-- SECCIÓN 4 -->
+  <section id="s4">
+    <h2><span class="num">04</span> Tratamientos Biológicos: Compostaje y Digestión Anaeróbica</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>A) Compostaje (Aeróbico · 12–16 semanas)</h4>
+        <p>Oxidación biológica <strong>exotérmica</strong> de la FORM + restos vegetales que reduce masa/volumen, elimina olores y patógenos y produce <strong>compost</strong> (abono y regeneración de suelos, mezclado habitualmente 4:1 tierra:compost).</p>
+        <ul>
+          <li><strong>1. Pretratamiento:</strong> separación de impropios (electroimanes, cribas), trituración vegetal y mezcla <strong>1/3 FORM + 2/3 vegetal</strong> para lograr <strong>C/N = 25–30</strong> (en masa).</li>
+          <li><strong>2. Descomposición:</strong> condiciones óptimas <strong>~50 °C</strong>, <strong>15–20% $\text{O}_2$</strong>, <strong>45–60% humedad</strong>. Sucesión microbiana: <em>psicrofílicos</em> (15–20 °C) → <em>mesofílicos</em> (25–35 °C) → <em>termofílicos</em> (50–60 °C). En pilas volteadas se deja subir a <strong>70–80 °C (2–3 días)</strong> para higienizar y destruir semillas.</li>
+          <li><strong>3. Maduración (1–2 meses):</strong> menos exotérmica (40–45 °C), formación de sustancias húmicas, riego con agua de red y volteo espaciado.</li>
+          <li><strong>Sistemas:</strong> <em>pilas volteadas</em> (~8 sem.), <em>pilas aireadas</em> (aire libre), <em>túneles</em> (2–4 sem., aireación forzada, biofiltro de olores, recirculación lixiviados) y <em>reactores</em>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>B) Digestión Anaeróbica (Ecoparcs)</h4>
+        <p>Fermentación en ausencia de $\text{O}_2$ y $T$ controlada de la fracción fermentable de los RSU, generando <strong>biogás (60% $\text{CH}_4$, 40% $\text{CO}_2$ + trazas)</strong> y un sólido digerido que se estabiliza posteriormente mediante compostaje aeróbico.</p>
+        <div class="eq-box" style="margin:6px 0; padding:6px;">
+          $$\text{C}_x\text{H}_y\text{O}_z\text{N}_t + \text{H}_2\text{O} \longrightarrow \frac{d\cdot f}{8}\,\text{CH}_4 + \text{resto}$$
+          $$d = 4x + y - 2z - 3t \qquad (f \approx 0,96)$$
+        </div>
+        <p style="font-size:12px;">Donde $f$ es la fracción de DBO convertida en metano. El aprovechamiento energético del $\text{CH}_4$ en motogeneradores reduce sustancialmente los costes de explotación de los <strong>Ecoparcs</strong>.</p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="img/fig20_compostaje_y_biogas.svg" alt="Perfil térmico del compostaje y digestión anaeróbica">
+      <figcaption><strong>Figura 6.2.</strong> Perfil térmico del compostaje (fases 1–4, izq.) y esquema de valorización energética + material mediante digestión anaeróbica en Ecoparcs (der.).</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECCIÓN 5 -->
+  <section id="s5">
+    <h2><span class="num">05</span> Tratamientos Térmicos: Incineración de Residuos</h2>
+    <p>La incineración oxida térmicamente los RSU o residuos industriales generando <strong>gases de combustión</strong> (que requieren depuración avanzada), <strong>cenizas volantes</strong> (peligrosas), <strong>escorias</strong> de fondo y <strong>calor</strong> (recuperable en caldera para electricidad/vapor).</p>
+
+    <div class="eq-box">
+      <strong>Reacción general de combustión orgánica (Diapo 47):</strong>
+      $$\text{C}_x\text{H}_y\text{O}_z\text{N}_t\text{S}_w\text{X}_v + \left(x + \frac{y-v}{4} - \frac{z}{2} + w\right)\text{O}_2 \longrightarrow x\,\text{CO}_2 + \frac{y-v}{2}\,\text{H}_2\text{O} + \frac{t}{2}\,\text{N}_2 + w\,\text{SO}_2 + v\,\text{HX}$$
+      <div class="eq-note">Pesos atómicos: C=12, H=1, O=16, N=14, S=32 g/mol; X = halógeno (F, Cl, Br, I). El oxígeno intrínseco ($z$) reduce el $\text{O}_2$ externo necesario ($-z/2$), y cada átomo de halógeno ($v$) captura un H formando ácido $\text{HX}$ (reduciendo el $\text{H}_2\text{O}$ formado).</div>
+    </div>
+
+    <figure>
+      <img src="img/fig21_incineracion_decision_y_hornos.svg" alt="Árbol de decisión de incineración y 3 tipos de hornos">
+      <figcaption><strong>Figura 6.3.</strong> Criterio de decisión para incinerar residuos industriales (diapo 53, izq.) y características de los 3 tipos principales de hornos (der.).</figcaption>
+    </figure>
+
+    <div class="box industry">
+      <div class="box-title">📘 En la industria real — Valorización energética (WtE) y control de dioxinas</div>
+      <p>En plantas de valorización energética de RSU (como TERSA en Sant Adrià de Besòs) se usan <strong>hornos de parrilla</strong> con recuperación de vapor/electricidad y una estricta normativa de emisiones (Directiva de Emisiones Industriales IED): temperatura mínima de <strong>850 °C durante 2 s</strong> (o <strong>1.100 °C si hay &gt;1% de halógenos</strong>) para destruir dioxinas/furanos, enfriamiento rápido para evitar su síntesis <em>de novo</em>, lavado de gases ácidos ($\text{HCl}, \text{SO}_2$), inyección de carbón activo, filtros de mangas/ESP y reducción de $\text{NO}_x$ (SNCR/SCR).</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6 -->
+  <section id="s6">
+    <h2><span class="num">06</span> Disposición del Rechazo: Vertederos Controlados (<em>Abocadors</em>)</h2>
+    <p>Frente al <em>vertedero incontrolado</em> (insalubridad, infiltración de lixiviados, emisiones volátiles), el principio básico de un <strong>vertedero controlado</strong> es la <strong>estanqueidad</strong> (impermeabilización de fondo y sellado/clausura superior) con control piezómetrico de aguas subterráneas, recogida y tratamiento de <strong>lixiviados</strong> y captación de <strong>biogás</strong>.</p>
+
+    <ul>
+      <li><strong>Clasificación (4 tipos):</strong> <strong>Escombros (<em>Runes</em>)</strong> · <strong>Clase I</strong> (residuos inertes) · <strong>Clase II</strong> (RSU y no especiales; ej. antiguo <em>Vall d'en Joan</em> en el Garraf, clausurado y restaurado) · <strong>Clase III</strong> (residuos especiales/peligrosos, ej. cenizas de incineración en <em>big bags</em> de doble capa PE/PP, doble impermeabilización con arcillas de 150 cm + lámina PEAD de 2,5 mm + drenaje de seguridad).</li>
+    </ul>
+
+    <div class="eq-box">
+      <strong>Balance Hídrico del Vertedero (Producción de Lixiviados, Clase II):</strong>
+      $$L = P - E - A - R \qquad\qquad \text{Inicio de producción de lixiviados: }\quad 0 \le P - E - A - \frac{R}{t}$$
+      <div class="eq-note">$L$: lixiviados generados; $P$: agua de lluvia infiltrada; $E$: evapotranspiración; $A$: agua consumida en reacciones anaeróbicas; $R$: agua retenida por el residuo (ligada a su <em>capacidad de campo</em>).</div>
+    </div>
+
+    <figure>
+      <img src="img/fig22_vertedero_capas_y_gases.svg" alt="Capas de vertederos y fases de producción de gases">
+      <figcaption><strong>Figura 6.4.</strong> Estructura multicapa de impermeabilización y clausura según clase de vertedero (izq.) y evolución de gases en 4 fases desde el cierre (der.).</figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Fases de Producción de Biogás en Vertederos RSU</h4>
+        <ul>
+          <li><strong>Fase I (Aeróbica, ~15 días):</strong> consumo rápido del $\text{O}_2$ ocluido; sube $\text{CO}_2$.</li>
+          <li><strong>Fase II (Ácida, ~2 meses):</strong> inicio anaeróbico; se forman ácidos orgánicos volátiles (acético, propiónico), cae $\text{N}_2$ y aparece un pico de $\text{H}_2$.</li>
+          <li><strong>Fase III (Metanogénesis inestable, 3–5 años):</strong> sube el pH hacia neutro, proliferan bacterias metanogénicas y crece el $\text{CH}_4$.</li>
+          <li><strong>Fase IV (Estacionaria, 10–50 años):</strong> producción estable de biogás (~<strong>55–60% $\text{CH}_4$</strong>, ~<strong>40% $\text{CO}_2$</strong>) vía rutas de $\text{H}_2/\text{CO}_2$, acetato, formiato, metanol y trimetilamina.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Red de Captación y Aprovechamiento de Biogás</h4>
+        <p>Para evitar explosiones y emisiones de $\text{CH}_4$ (GEI potente), el vertedero incorpora:</p>
+        <ol style="font-size:12.2px;">
+          <li><strong>Pozos de captación</strong> perforados en la masa de residuos.</li>
+          <li><strong>Tuberías colectoras</strong> y <strong>separador de condensados</strong> (enviados a la planta de tratamiento de lixiviados).</li>
+          <li><strong>Soplantes (<em>bufadors</em>)</strong> de aspiración.</li>
+          <li><strong>Antorcha de seguridad</strong> (quema de excedentes) y <strong>motogeneradores</strong> + subestación eléctrica para evacuar energía a la red.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-label">Autoevaluación conceptual — Tema 6</div>
+      <details><summary>1. ¿Por qué la compactación de RSU en un vertedero reduce su capacidad de campo (del 50% al 30%) y adelanta los lixiviados?</summary><p>Al compactar se eliminan poros y disminuye el volumen de agua que el residuo puede retener contra la gravedad ($R$). Así, el umbral $P - E - A - R/t \ge 0$ se alcanza antes y empieza a drenar lixiviado hacia el fondo.</p></details>
+      <details><summary>2. En el compostaje, ¿por qué se mezcla 1/3 de FORM con 2/3 de restos vegetales y se deja alcanzar 70–80 °C?</summary><p>La FORM es muy húmeda y rica en nitrógeno (baja C/N); los restos vegetales aportan carbono estructurante y porosidad para aireación hasta lograr el óptimo C/N = 25–30. El pico de 70–80 °C (2–3 días) asegura la higienización (destrucción de patógenos y semillas).</p></details>
+      <details><summary>3. ¿Cuándo es obligatoria la incineración de un residuo industrial según el árbol de decisión del tema?</summary><p>Cuando contiene dioxinas o furanos, o más de 50 ppm de PCBs. Si supera 1.000 ppm de halógenos sin los anteriores, se deben identificar compuestos y evaluar alternativas.</p></details>
+    </div>
+  </section>
+
+  <!-- FICHA RESUMEN VISUAL 1 PÁGINA A4 -->
+  <section id="resumen" class="summary-sheet">
+    <h2>Ficha Resumen Visual — Tema 6: Residuos: Minimización y Tratamientos (Repaso 5 min)</h2>
+    <div class="summary-grid">
+      <div class="sum-card">
+        <h4>1. Clasificación y Normativa (2026)</h4>
+        <ul>
+          <li><strong>7 orígenes (Generalitat):</strong> RSU, Industriales, Sanitarios (G.I–IV), Agrícolas/Ganaderos (purines), Minería, Escombros, Radiactivos (BMA $T_{1/2}&lt;30$ a, $\alpha&lt;0,37\ \text{GBq/t}$ vs. AA).</li>
+          <li><strong>Industriales (Decret 152/2017):</strong> 2 grupos: <em>Peligrosos</em> y <em>No especiales</em>.</li>
+          <li><strong>Ley 7/2022 / UE:</strong> reciclaje RSU 55% (2025), 60% (2030), 65% (2035); vertedero $\le 10\%$ (2035); impuesto vertedero/incineración.</li>
+          <li><strong>Cataluña 2025 (ARC):</strong> 483 kg/hab·año · 48,1% selectiva · 41% reciclaje efectivo.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>2. Caracterización de RSU (Bases u, wf, awf)</h4>
+        <ul>
+          <li><strong>Física:</strong> $\rho_{\text{ap}} \approx 100\ \text{kg/m}^3$; Cap. campo 50% (sin comp.) / 30% (comp.).</li>
+          <li><strong>Análisis inmediato:</strong> $W$ (105 °C), $SV$ (550 °C, orgánica), $FC$ (950 °C, desprec.), $A$ (cenizas).</li>
+          <li><strong>Dulong:</strong> $\text{PCS} = 337\%\text{C} + 1419(\%\text{H} - 0,125\%\text{O}) + 23\%\text{N} + 93\%\text{S}$.</li>
+          <li><strong>PCI vs PCS:</strong> $\text{PCI} = \text{PCS} - 24,42(W + 9H)$ ($\text{PCS}_{awf}\text{ RSU}\approx 20.000\ \text{kJ/kg}$).</li>
+          <li><strong>Conversión AE:</strong> en H restar $0,1111W$; en O restar $0,8889W$ antes de dividir por $(100-W)$ o $(100-W-A)$.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>3. Catálogo CRC y Jerarquía</h4>
+        <ul>
+          <li><strong>Jerarquía:</strong> 1. Minimización (origen) → 2. Valorización (material &gt; energética) → 3. Disposición del rechazo.</li>
+          <li><strong>CRC (20 capítulos):</strong> código 6 dígitos (<code>CJR</code>), clase (<code>ES</code>/<code>NE</code>), valorización (<code>V11–V99</code>) y tratamiento (<code>T11–T99</code>).</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>4. Tratamientos Biológicos (FORM)</h4>
+        <ul>
+          <li><strong>Compostaje (aeróbico, 12–16 sem.):</strong> 1/3 FORM + 2/3 vegetal → <strong>C/N = 25–30</strong>; óptimos ~50 °C, 15–20% $\text{O}_2$, 45–60% H; pico 70–80 °C (higienización); maduración 40–45 °C. Sistemas: pilas volteadas (8 sem.), aireadas, túneles (2–4 sem. + biofiltro), reactores.</li>
+          <li><strong>Digestión anaeróbica (Ecoparcs):</strong> biogás <strong>60% $\text{CH}_4$ / 40% $\text{CO}_2$</strong> + digestato. $\text{mol CH}_4 = \frac{d\cdot f}{8}$ con $d=4x+y-2z-3t$, $f\approx 0,96$.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>5. Incineración (RSU e Industriales)</h4>
+        <ul>
+          <li><strong>Combustión:</strong> $\text{O}_2 = x + \frac{y-v}{4} - \frac{z}{2} + w$; $\text{H}_2\text{O} = \frac{y-v}{2}$; $\text{HX} = v$.</li>
+          <li><strong>3 Hornos:</strong> <em>Parrilla</em> (RSU bruto: Martin/Düsseldorf), <em>Rotativo</em> (peligrosos/versátil), <em>Lecho fluidizado</em> (arena, lodos/homogéneos).</li>
+          <li><strong>Árbol decisión:</strong> Dioxinas/furanos o &gt;50 ppm PCBs → incinerar. &gt;1000 ppm halógenos → alternativas. PCI &gt;4000 (combustible) / 1500–4000 kJ/kg (auxiliar).</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>6. Vertederos Controlados (Abocadors)</h4>
+        <ul>
+          <li><strong>4 clases:</strong> Escombros, Clase I (inertes), Clase II (RSU/no esp.), Clase III (especiales: arcilla 150 cm + PEAD 2,5 mm + doble drenaje + <em>big bags</em>).</li>
+          <li><strong>Balance hídrico:</strong> $L = P - E - A - R$; inicio lixiviación $0 \le P - E - A - R/t$.</li>
+          <li><strong>Gases (4 fases):</strong> I Aeróbica (15 d) → II Ácida (2 m, $\text{H}_2$) → III Metanog. (3–5 a) → IV Estacionaria (10–50 a: ~60% $\text{CH}_4$, 40% $\text{CO}_2$). Captación → condensados → soplantes → antorcha / motogeneradores.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

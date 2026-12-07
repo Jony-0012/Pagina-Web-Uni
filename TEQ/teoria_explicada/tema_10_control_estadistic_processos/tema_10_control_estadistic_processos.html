@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 10 · Control Estadístic de Processos (SPC) — TEQ (UPC)</title>
+
+  <!-- Tipografia editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX per a expressions senzilles -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --navy: #0f172a;
+
+      /* Paleta de caixes visuals */
+      --teal-bg: #f0fdfa;   --teal-bd: #0f766e;   --teal-tx: #115e59;
+      --violet-bg: #f5f3ff; --violet-bd: #6d28d9; --violet-tx: #4c1d95;
+      --blue-bg: #eff6ff;   --blue-bd: #2563eb;   --blue-tx: #1e40af;
+      --amber-bg: #fffbeb;  --amber-bd: #d97706;  --amber-tx: #92400e;
+      --red-bg: #fef2f2;    --red-bd: #dc2626;    --red-tx: #991b1b;
+      --green-bg: #ecfdf5;  --green-bd: #059669;  --green-tx: #065f46;
+
+      --sidebar-w: 270px;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--text-main);
+      background: var(--bg-page);
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.12em 0.38em;
+      border-radius: 5px;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    nav.toc {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 24px 18px 32px;
+      border-right: 1px solid #1e293b;
+      z-index: 50;
+    }
+
+    .toc-brand {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #38bdf8; margin-bottom: 6px;
+    }
+
+    .toc-title {
+      font-size: 15px; font-weight: 700; color: #ffffff;
+      line-height: 1.35; margin: 0 0 18px; padding-bottom: 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .toc ul { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin-bottom: 4px; }
+    .toc a {
+      display: block; padding: 6px 10px; border-radius: 6px;
+      color: #cbd5e1; text-decoration: none; font-size: 13px; line-height: 1.35;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toc a:hover { background: #1e293b; color: #ffffff; }
+    .toc .toc-sub { padding-left: 20px; font-size: 12.2px; color: #94a3b8; }
+
+    .toc-footer {
+      margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e293b;
+      font-size: 11.5px; color: #64748b;
+    }
+
+    main.content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: 960px;
+      padding: 36px 46px 72px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 34px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-kicker {
+      display: inline-block; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14); padding: 4px 10px;
+      border-radius: 999px; margin-bottom: 12px;
+    }
+
+    header.hero h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+    header.hero p.lead { margin: 0 0 18px; font-size: 15.5px; color: #e2e8f0; max-width: 72ch; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-pill {
+      font-size: 12px; font-weight: 600; background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18); padding: 4px 10px;
+      border-radius: 6px; color: #f1f5f9;
+    }
+
+    section.chapter {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 26px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px; font-size: 22px; font-weight: 800; color: var(--navy);
+      letter-spacing: -0.015em; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: #0f766e; color: #ffffff; font-size: 14px; font-weight: 700; flex-shrink: 0;
+    }
+
+    h3 { margin: 22px 0 8px; font-size: 17px; font-weight: 700; color: #0f172a; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    .callout {
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin: 18px 0;
+      border-left: 4px solid;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      border-right: 1px solid rgba(0, 0, 0, 0.04);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .callout-title { font-weight: 700; font-size: 14.5px; margin: 0 0 7px; display: flex; align-items: center; gap: 7px; }
+    .callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
+
+    .callout.quan    { background: var(--teal-bg);   border-left-color: var(--teal-bd); }
+    .callout.quan .callout-title    { color: var(--teal-tx); }
+    .callout.llegir  { background: var(--violet-bg); border-left-color: var(--violet-bd); }
+    .callout.llegir .callout-title  { color: var(--violet-tx); }
+    .callout.real    { background: var(--blue-bg);   border-left-color: var(--blue-bd); }
+    .callout.real .callout-title    { color: var(--blue-tx); }
+    .callout.error   { background: var(--red-bg);    border-left-color: var(--red-bd); }
+    .callout.error .callout-title   { color: var(--red-tx); }
+    .callout.mes     { background: var(--green-bg);  border-left-color: var(--green-bd); }
+    .callout.mes .callout-title     { color: var(--green-tx); }
+
+    figure {
+      margin: 20px 0; padding: 14px; background: #ffffff;
+      border: 1px solid var(--border); border-radius: 10px; text-align: center;
+    }
+    figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
+    figcaption {
+      margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--text-muted);
+      text-align: left; padding-top: 8px; border-top: 1px solid #f1f5f9;
+    }
+    figcaption strong { color: var(--navy); }
+
+    table {
+      width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.6px;
+      background: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+    }
+    thead th { background: #0f172a; color: #ffffff; font-weight: 600; text-align: left; padding: 9px 11px; font-size: 12.8px; }
+    tbody td { padding: 8px 11px; border-top: 1px solid var(--border); vertical-align: top; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11.4px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-teal   { background: #ccfbf1; color: #115e59; }
+    .badge-blue   { background: #dbeafe; color: #1e40af; }
+    .badge-amber  { background: #fef3c7; color: #92400e; }
+    .badge-red    { background: #fee2e2; color: #991b1b; }
+    .badge-green  { background: #dcfce7; color: #166534; }
+    .badge-violet { background: #ede9fe; color: #5b21b6; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+
+    .mini-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 13px 15px;
+    }
+    .mini-card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
+    .mini-card p { margin: 0; font-size: 13.3px; color: var(--text-muted); }
+
+    .quiz-block { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #cbd5e1; }
+    .quiz-header { font-size: 15px; font-weight: 800; color: #0f172a; margin: 0 0 10px; display: flex; align-items: center; gap: 7px; }
+    details.case-check { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 12px 15px; margin-bottom: 10px; }
+    details.case-check summary { cursor: pointer; font-weight: 600; font-size: 14.2px; color: #0f172a; list-style: none; display: flex; align-items: flex-start; gap: 8px; }
+    details.case-check summary::before { content: "▸"; color: #0f766e; font-weight: 800; transition: transform 0.15s; margin-top: 1px; }
+    details.case-check[open] summary::before { transform: rotate(90deg); }
+    .case-answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 14px; color: #334155; }
+
+    section.decision-map {
+      background: #ffffff; border: 2px solid #0f766e; border-radius: 14px;
+      padding: 22px 24px; margin-top: 30px;
+    }
+    section.decision-map h2 { border-bottom-color: #99f6e4; margin-bottom: 12px; font-size: 20px; }
+
+    @media (max-width: 960px) {
+      nav.toc { display: none; }
+      main.content { margin-left: 0; padding: 20px 18px 48px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 16mm 15mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #ffffff !important; font-size: 10pt; line-height: 1.48; }
+      nav.toc { display: none !important; }
+      main.content { margin-left: 0 !important; max-width: 100% !important; padding: 0 !important; }
+      header.hero { padding: 18px 22px; margin-bottom: 16px; box-shadow: none; break-inside: avoid; }
+      header.hero h1 { font-size: 20.5pt; }
+      header.hero p.lead { font-size: 10.2pt; }
+      section.chapter { border: 1px solid #cbd5e1; box-shadow: none; padding: 14px 17px; margin-bottom: 13px; }
+      h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+      .callout, figure, .mini-card, details.case-check, table { break-inside: avoid; page-break-inside: avoid; }
+      figure { padding: 9px; margin: 10px 0; }
+      figure img { max-height: 112mm; width: auto; }
+      section.decision-map { break-before: page; page-break-before: always; padding: 15px 17px; margin-top: 0; }
+      section.decision-map table { font-size: 8.6pt; margin: 8px 0; }
+      section.decision-map td, section.decision-map th { padding: 4.5px 6.5px; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- BARRA LATERAL D'ÍNDEX -->
+  <nav class="toc" aria-label="Índex del tema">
+    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
+    <h1 class="toc-title">Tema 10 · Control Estadístic de Processos (SPC)</h1>
+    <ul>
+      <li><a href="#sec-1">1. Filosofia de l'SPC i sobreajust</a></li>
+      <li><a class="toc-sub" href="#sec-1-causes">Causes comunes vs. assignables</a></li>
+      <li><a class="toc-sub" href="#sec-1-limits">Límits de control vs. toleràncies</a></li>
+
+      <li><a href="#sec-2">2. Gràfics per a variables</a></li>
+      <li><a class="toc-sub" href="#sec-2-xbar">Gràfics X̄ – R i per què mitjanes</a></li>
+      <li><a class="toc-sub" href="#sec-2-imr">Gràfics d'individuals (I – MR)</a></li>
+
+      <li><a href="#sec-3">3. Lectura clínica: els 8 patrons</a></li>
+      <li><a class="toc-sub" href="#sec-3-actualitzar">Quan recalcular els límits</a></li>
+
+      <li><a href="#sec-4">4. Gràfics per a atributs</a></li>
+      <li><a class="toc-sub" href="#sec-4-p">Gràfics P i NP (cas tèxtil)</a></li>
+      <li><a class="toc-sub" href="#sec-4-cu">Gràfics C i U (cas visites web)</a></li>
+
+      <li><a href="#sec-5">5. Implantació a planta i món real</a></li>
+      <li><a class="toc-sub" href="#sec-5-real">Enginyeria i altres sectors</a></li>
+
+      <li><a href="#sec-6">6. Mapa de decisió (1 pàgina)</a></li>
+    </ul>
+    <div class="toc-footer">
+      Manual orientat a criteri d'enginyeria, lectura visual de gràfics i autocontrol de processos.
+    </div>
+  </nav>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main class="content">
+
+    <!-- PORTADA -->
+    <header class="hero">
+      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 10</div>
+      <h1>Control Estadístic de Processos (SPC)</h1>
+      <p class="lead">
+        Tots els processos varien, però <strong>no tota variació mereix una intervenció</strong>. L'SPC, creat per Walter
+        Shewhart i estès a la indústria moderna, és el sistema d'alerta primerenca que separa el soroll aleatori normal dels
+        canvis reals del procés —per actuar <em>abans</em> que aparegui una sola peça defectuosa i sense empitjorar allò que ja funciona bé.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Etapa Controlar (DMAIC)</span>
+        <span class="hero-pill">Variables: X̄–R · I–MR</span>
+        <span class="hero-pill">Atributs: P · NP · C · U</span>
+        <span class="hero-pill">Detecció de patrons i autocontrol</span>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         SECCIÓ 1
+         ============================================================ -->
+    <section class="chapter" id="sec-1">
+      <h2><span class="sec-num">1</span> Filosofia de l'SPC: controlar sense sobreajustar</h2>
+
+      <p>
+        El <strong>Control Estadístic de Processos (SPC)</strong> va néixer als anys 30 del segle XX de la mà de
+        <strong>W. A. Shewhart</strong> i es va revitalitzar a partir dels anys 70 (amb fites com la norma <em>Q-101</em> de
+        Ford). La seva missió no és només «vigilar» que res no falli, sinó <strong>entendre i dominar el procés</strong>:
+        detectar circumstàncies anòmales encara que no s'hagin fabricat peces defectuoses per anar-les eliminant de manera definitiva.
+      </p>
+
+      <h3 id="sec-1-causes">Causes comunes vs. causes assignables (i el perill del sobreajust)</h3>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Causes comunes (variabilitat aleatòria)</h4>
+          <p>
+            Són les petites fluctuacions inevitables i inherents al sistema (microvibracions, lleugeres diferències ambientals).
+            Quan només actuen causes comunes, diem que el procés està <strong>en estat de control estadístic</strong> (és estable i
+            previsible). <strong>No s'ha de tocar la màquina!</strong>
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Causes assignables (causes especials)</h4>
+          <p>
+            Són alteracions concretes i esporàdiques: una eina trencada, un lot de matèria primera defectuós, un error d'ajust o un
+            canvi sobtat de temperatura. Treuen el procés fora de control i <strong>exigeixen investigar i actuar</strong>.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        Un dels errors més cars a la indústria és el <strong>sobreajust (<em>tampering</em>)</strong>: ajustar constantment
+        una màquina que ja està centrada cada vegada que una peça surt lleugerament per sobre o per sota del valor nominal.
+        Com mostra la <strong>Figura 1.1 (A)</strong>, reaccionar al soroll aleatori mou la campana amunt i avall i acaba
+        <strong>augmentant la variabilitat final del procés</strong>!
+      </p>
+
+      <figure>
+        <img src="./img/t10_01_sobreajust_i_sensibilitat_mitjanes.png" alt="Efecte del sobreajust i major sensibilitat de les mitjanes respecte als valors individuals" />
+        <figcaption>
+          <strong>Figura 1.1.</strong> <em>Esquerra (A):</em> ajustar un procés estable reaccionant a cada petita desviació aleatòria
+          eixampla la variabilitat total. <em>Dreta (B):</em> avantatge estadístic dels gràfics de mitjanes ($\bar{X}$): com que les
+          mitjanes de $n=4$ tenen la meitat de dispersió que les peces individuals, detecten un descentrament de $3\sigma$ gairebé al
+          100 % a la primera mostra, enfront del 50 % amb observacions individuals.
+        </figcaption>
+      </figure>
+
+      <h3 id="sec-1-limits">La gran confusió: Límits de control vs. Límits d'especificació</h3>
+
+      <!-- SVG 1: Límits de control vs Toleràncies -->
+      <figure>
+        <svg viewBox="0 0 820 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diferència entre límits de control i límits d'especificació">
+          <rect x="12" y="10" width="386" height="114" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="205" y="34" text-anchor="middle" fill="#115e59" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">LÍMITS DE CONTROL (LCI / LCS)</text>
+          <text x="205" y="54" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">«La veu del procés» · Calculats amb les dades (±3σ)</text>
+          <text x="205" y="77" text-anchor="middle" fill="#334155" font-size="11" font-family="Inter, sans-serif">Ens diuen si el procés és ESTABLE i previsible.</text>
+          <text x="205" y="96" text-anchor="middle" fill="#334155" font-size="11" font-family="Inter, sans-serif">Es dibuixen als gràfics de control (X̄, R, P, C...).</text>
+          <text x="205" y="114" text-anchor="middle" fill="#115e59" font-size="10.4" font-weight="600" font-family="Inter, sans-serif">Un punt fora = ha aparegut una causa assignable!</text>
+
+          <rect x="422" y="10" width="386" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="615" y="34" text-anchor="middle" fill="#1e40af" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">LÍMITS D'ESPECIFICACIÓ (LIE / LSE)</text>
+          <text x="615" y="54" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">«La veu del client» · Fixats al plànol (toleràncies)</text>
+          <text x="615" y="77" text-anchor="middle" fill="#334155" font-size="11" font-family="Inter, sans-serif">Ens diuen si una PEÇA INDIVIDUAL és bona o dolenta.</text>
+          <text x="615" y="96" text-anchor="middle" fill="#334155" font-size="11" font-family="Inter, sans-serif">Es comparen amb la capacitat del procés (Tema 11).</text>
+          <text x="615" y="114" text-anchor="middle" fill="#1e40af" font-size="10.4" font-weight="600" font-family="Inter, sans-serif">MAI s'han de posar sobre un gràfic de mitjanes X̄!</text>
+        </svg>
+        <figcaption>
+          <strong>Figura 1.2.</strong> Un procés pot estar perfectament «en control» (estable) i fabricar peces fora de toleràncies,
+          i també pot sortir «fora de control» sense haver fabricat encara cap peça defectuosa (justament la virtut preventiva de l'SPC!).
+        </figcaption>
+      </figure>
+
+      <div class="callout error">
+        <div class="callout-title">🚨 Errors habituals i trampes estadístiques</div>
+        <p>
+          <strong>Dibuixar les toleràncies del plànol en un gràfic $\bar{X}$:</strong> és una trampa molt perillosa. Les
+          toleràncies apliquen a <em>peces individuals</em>, mentre que el gràfic $\bar{X}$ representa <em>mitjanes</em> (que
+          sempre varien menys que les peces). Si una mitjana queda dins de toleràncies, pot fer-te creure que tot va bé quan en
+          realitat diverses peces individuals ja estan sortint defectuoses!
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 2
+         ============================================================ -->
+    <section class="chapter" id="sec-2">
+      <h2><span class="sec-num">2</span> Gràfics de control per a variables contínues</h2>
+
+      <p>
+        Quan la característica de qualitat es pot mesurar en una escala contínua (pes, diàmetre, gruix, resistència, temperatura),
+        els gràfics per a variables són l'opció més potent perquè proporcionen molta informació amb molt poques peces i
+        <strong>avisen abans que es produeixin defectes</strong>.
+      </p>
+
+      <h3 id="sec-2-xbar">Gràfics $\bar{X} - R$ (Mitjanes i Rangs): el tàndem clàssic</h3>
+
+      <p>
+        Consisteix a prendre periòdicament una petita mostra (subgrup) de $n$ peces consecutives (habitualment <strong>$n = 3$ a $5$</strong>)
+        i representar dos gràfics sincronitzats:
+      </p>
+      <ul>
+        <li><strong>Gràfic de Rangs ($R = \text{Màx} - \text{Mín}$):</strong> vigila la <strong>variabilitat</strong> (dispersió) del procés. <em>Sempre s'ha de mirar primer!</em> (Si la mida de mostra fos gran, $n > 8$–$10$, el rang perd eficiència i se substitueix per la desviació típica, en un gràfic $\bar{X} - S$).</li>
+        <li><strong>Gràfic de Mitjanes ($\bar{X}$):</strong> vigila el <strong>centratge</strong> del procés. Com hem vist a la Figura 1.1 (B), controlar mitjanes fa que el gràfic sigui molt més sensible a petits descentraments que controlar peces individuals.</li>
+      </ul>
+
+      <figure>
+        <img src="./img/t10_02_xbar_r_tres_fases.png" alt="Resposta del gràfic Xbarra-R davant un descentrament i un augment de variabilitat" />
+        <figcaption>
+          <strong>Figura 2.1.</strong> Com diagnosticar què li passa al procés mirant els dos gràfics alhora:
+          a la <em>Fase 1</em> el procés és estable; a la <em>Fase 2</em> hi ha un descentrament pur (només salta $\bar{X}$, mentre
+          $R$ segueix tranquil); a la <em>Fase 3</em> el procés torna a estar centrat però amb el doble de dispersió (salten tant $R$ com $\bar{X}$!).
+        </figcaption>
+      </figure>
+
+      <div class="callout llegir">
+        <div class="callout-title">📊 Com llegir els resultats — El cas original dels sacs de pinso i el càlcul de límits</div>
+        <p>
+          Per establir els límits de control inicials (<strong>Fase I</strong>) cal recollir almenys <strong>30 subgrups</strong>
+          amb el procés en estat de control. En l'exemple dels apunts (<strong>envasament de sacs de pinso</strong>, 30 mostres de
+          $n=4$ sacs), la mitjana global resulta $\bar{\bar{X}} = 20{,}01\text{ kg}$ i el rang mitjà $\bar{R} = 0{,}22\text{ kg}$.
+          A partir d'aquesta variabilitat interna es fixen els límits a $\pm 3\sigma$ de les mitjanes: <code>LCI = 19,85 kg</code> i
+          <code>LCS = 20,17 kg</code> (vegeu Figura 2.2 A). Mentre totes les mitjanes futures caiguin aleatòriament dins aquesta
+          banda, el procés d'envasament és estable i <strong>no s'ha de tocar la bàscula</strong>.
+        </p>
+      </div>
+
+      <h3 id="sec-2-imr">Gràfics d'Observacions Individuals i Rang Mòbil ($I - MR$)</h3>
+
+      <p>
+        Hi ha situacions on <strong>no té sentit agrupar 4 mesures consecutives</strong> en un subgrup:
+      </p>
+      <ul>
+        <li><strong>Variables de procés:</strong> la temperatura d'un forn o la pressió d'un reactor en un instant determinat té un únic valor real.</li>
+        <li><strong>Processos en flux continu:</strong> com el cas dels apunts de la <strong>densitat d'un pinso en flux continu</strong> (o la humitat d'un aliment extrudit). Si agaféssim 4 cullerades seguides del mateix flux, les diferències només reflectirien l'error de mesura, no la variabilitat del producte!</li>
+        <li><strong>Producció molt lenta o assaigs destructius cars:</strong> quan cada peça triga hores a fabricar-se o costa massa provar-ne diverses alhora.</li>
+      </ul>
+      <p>
+        En tots aquests casos utilitzem un <strong>gràfic d'individuals ($I$)</strong> combinat amb un gràfic de
+        <strong>rang mòbil ($MR$)</strong> (la diferència entre observacions consecutives, normalment de 2, 3 o 4 lectures seguides)
+        per estimar la variabilitat.
+      </p>
+
+      <figure>
+        <img src="./img/t10_04_cas_pinso_xbar_r_i_imr.png" alt="Comparativa del cas dels sacs de pinso amb Xbarra i de la densitat en flux continu amb Individuals" />
+        <figcaption>
+          <strong>Figura 2.2.</strong> <em>Esquerra (A):</em> els 30 subgrups de 4 sacs de pinso (gràfic $\bar{X}$), tots dins de control.
+          <em>Dreta (B):</em> control de la densitat del pinso en flux continu amb gràfic d'observacions individuals ($I$), prenent una
+          única mostra a cada instant.
+        </figcaption>
+      </figure>
+
+      <div class="callout quan">
+        <div class="callout-title">🧭 Quan i per què fer servir X̄–R vs. I–MR?</div>
+        <p>
+          Fes servir <strong>$\bar{X}-R$</strong> sempre que puguis obtenir subgrups de 3–5 peces discretes consecutives de
+          manera ràpida i econòmica (més sensibilitat davant descentraments). Fes servir <strong>$I-MR$</strong> quan cada
+          mesura sigui única (flux continu, variables de procés com temperatura/pressió, mètriques financeres mensuals o peces
+          molt lentes/destructives).
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 3
+         ============================================================ -->
+    <section class="chapter" id="sec-3">
+      <h2><span class="sec-num">3</span> Lectura clínica: els 8 patrons no aleatoris</h2>
+
+      <p>
+        Un punt fora dels límits de $\pm 3\sigma$ és l'alarma més evident (quan el procés és estable, la probabilitat que passi
+        per pur atzar és només d'un <strong>3 per mil</strong>). Però un enginyer atent no espera que un punt trenqui el límit:
+        dividint l'espai entre la línia central i els límits en <strong>tres zones iguals ($C$, $B$ i $A$ de dins cap enfora,
+        corresponents a $1\sigma$, $2\sigma$ i $3\sigma$)</strong>, podem detectar patrons no aleatoris molt abans!
+      </p>
+
+      <figure>
+        <img src="./img/t10_03_regles_patrons_no_aleatoris.png" alt="Galeria dels 8 símptomes típics de causes assignables en gràfics de control" />
+        <figcaption>
+          <strong>Figura 3.1.</strong> Els 8 patrons d'alerta (regles clàssiques d'interpretació). Els punts ressaltats indiquen
+          situacions estadísticament molt improbables per pur atzar que exigeixen investigar què ha canviat al procés.
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Patró detectat</th>
+            <th>Què sol indicar al món real?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Punt fora de límits</strong> (&gt; $\pm 3\sigma$)</td>
+            <td>Canvi brusc o error puntual greu: trencament d'eina, error de lectura, canvi sobtat de material.</td>
+          </tr>
+          <tr>
+            <td><strong>2. 9 punts seguits al mateix costat</strong><br>(o <strong>2 de 3 a zona A</strong> · <strong>4 de 5 a A/B</strong>)</td>
+            <td><strong>Descentrament mantingut</strong> (més suau que un salt de $3\sigma$): nou operari, nou lot de proveïdor o reajustament lleugerament desplaçat.</td>
+          </tr>
+          <tr>
+            <td><strong>3. 6 punts creixent o decreixent</strong></td>
+            <td><strong>Tendència / deriva progressiva:</strong> desgast d'eina, escalfament de màquina, acumulació de brutícia o degradació d'un bany químic.</td>
+          </tr>
+          <tr>
+            <td><strong>4. 14 punts alternant amunt i avall</strong></td>
+            <td><strong>Dent de serra:</strong> sovint delata <em>dues fonts alternades</em> (dues màquines, dos operaris, dues cavitats) o un operari fent <em>sobreajust</em> constant!</td>
+          </tr>
+          <tr>
+            <td><strong>7. Comportament periòdic / cíclic</strong></td>
+            <td>Efectes repetitius: canvi de temperatura dia/nit, rotació de torns o cicles de manteniment/neteja.</td>
+          </tr>
+          <tr>
+            <td><strong>8. 15 punts seguits dins zona C</strong></td>
+            <td><span class="badge badge-green">Menció especial!</span> <strong>Disminució sobtada de variabilitat:</strong> comprova primer que no hi hagi un error de mesura (o dades inventades!); si és real, és una <strong>causa especial positiva</strong> (p. ex. un millor material) que cal descobrir i <em>integrar</em> al procés!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="sec-3-actualitzar">Quan s'han de recalcular els límits de control?</h3>
+
+      <p>
+        Els límits de control no són fixos per sempre: <strong>s'han d'actualitzar quan hem aconseguit una millora real i
+        sostinguda</strong> del procés (per exemple, després de reduir la variabilitat o d'un patró de 15 punts a la zona C
+        confirmat). En estrenyir els límits, causes més petites que abans quedaven amagades dins del soroll surten a la llum i
+        podem seguir millorant. <em>Mai no s'han d'eixamplar els límits només perquè el procés vagi malament!</em>
+      </p>
+
+      <!-- Mini-casos Bloc 1-3 -->
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+
+        <details class="case-check">
+          <summary>Cas 1 · En un gràfic X̄ – R apareixen de sobte 16 punts seguits molt enganxats a la línia central (tots dins la zona C). El cap de torn ho celebra i no fa res. Què faries tu?</summary>
+          <div class="case-answer">
+            <strong>Investigar immediatament!</strong> Aquesta situació és estadísticament tan rara com un punt fora de límits.
+            Hi ha dues possibilitats: (1) una <em>fallada del sistema de mesura</em> (sensor encallat o operari arrodonint/copiant
+            dades), o (2) una <em>millora inesperada</em> (nou proveïdor, petit canvi d'ajust) que ha reduït dràsticament la
+            variabilitat. En el segon cas, cal identificar què ha causat la millora per estandarditzar-ho i <strong>recalcular uns
+            límits de control més estrets</strong>.
+          </div>
+        </details>
+
+        <details class="case-check">
+          <summary>Cas 2 · Un operari veu que una mostra d'un gràfic X̄ queda una mica per sobre de la línia central (dins la zona C) i gira el comandament de la màquina cap avall per «tornar al centre». És correcte?</summary>
+          <div class="case-answer">
+            <strong>No! Està fent sobreajust (tampering).</strong> Una oscil·lació dins la zona C és pur soroll aleatori normal
+            (causes comunes). Si corregeix cada cop que una lectura surt lleugerament alta o baixa, acabarà desestabilitzant el
+            procés i augmentant la dispersió total de les peces fabricades.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 4
+         ============================================================ -->
+    <section class="chapter" id="sec-4">
+      <h2><span class="sec-num">4</span> Gràfics de control per a atributs (dades discretes)</h2>
+
+      <p>
+        Sovint no mesurem una magnitud contínua, sinó que comptem <strong>quantes unitats són defectuoses</strong> (passa / no
+        passa) o <strong>quants defectes/ocurrències</strong> apareixen en un període o superfície. Els gràfics per a atributs
+        són més ràpids i barats d'implantar, però tenen una limitació fonamental respecte a $\bar{X}-R$: <strong>quan donen
+        l'alarma, els defectes ja s'han produït</strong> (no prevenen abans que surti la primera peça dolenta).
+      </p>
+
+      <h3 id="sec-4-p">Gràfics $P$ (proporció) i $NP$ (nombre d'unitats defectuoses)</h3>
+
+      <p>
+        Els <strong>gràfics $P$</strong> controlen el percentatge de peces defectuoses en cada mostra; els <strong>gràfics $NP$</strong>
+        són equivalents però mostren directament el <em>nombre</em> de peces defectuoses (i per això exigeixen que la mida de mostra
+        $n$ sigui constant).
+      </p>
+      <ul>
+        <li><strong>Requisit operatiu núm. 1:</strong> definir de forma absolutament clara i objectiva què és «defectuós» i què és «acceptable» (en moltes fàbriques s'emporten una sorpresa en veure que dos inspectors tenen criteris diferents!).</li>
+        <li><strong>Requisit de mida de mostra:</strong> la mostra $n$ ha de ser prou gran perquè s'esperin almenys 5 defectes de mitjana ($n\bar{p} > 5$). Si la taxa de defectes és molt baixa (p. ex. 0,5 %), calen mostres grans ($n \ge 1000$).</li>
+      </ul>
+
+      <figure>
+        <img src="./img/t10_05_cas_textil_grafic_p.png" alt="Gràfic P del cas original de la indústria tèxtil i desglossament de defectes" />
+        <figcaption>
+          <strong>Figura 4.1.</strong> <em>Cas original de la indústria tèxtil:</em> control diari (~500 peces/dia) durant 30 dies
+          classificant defectes de Costura, Taques, Teixit i Etiquetat. Amb una mitjana $\bar{p} = 2{,}44\,\%$ i límits
+          <code>0,37 % – 4,51 %</code>, tots els dies estan en control (fins i tot el pic del dia 9, <code>4,31 %</code>, és
+          variació esperada). Per baixar aquest 2,44 % no serveix «renyar» un dia dolent: cal un projecte de millora sobre el sistema!
+        </figcaption>
+      </figure>
+
+      <h3 id="sec-4-cu">Gràfics $C$ i $U$ (recomptes d'ocurrències o defectes per unitat)</h3>
+
+      <p>
+        Quan no comptem «peces dolentes» sobre un total, sinó el <strong>nombre d'esdeveniments o defectes per unitat de temps o
+        d'espai</strong> (parades setmanals d'una màquina, trucades per hora, visites diàries a una web, punts d'òxid en una xapa),
+        fem servir:
+      </p>
+      <ul>
+        <li><strong>Gràfic $C$:</strong> quan la unitat d'inspecció (temps o àrea) és <strong>sempre constant</strong> (p. ex. visites per dia, defectes per metre quadrat fix).</li>
+        <li><strong>Gràfic $U$:</strong> quan la unitat d'inspecció <strong>varia d'una mostra a una altra</strong> (p. ex. taques per $\text{m}^2$ quan cada peça de tela té una superfície diferent).</li>
+      </ul>
+
+      <figure>
+        <img src="./img/t10_06_cas_web_grafic_c.png" alt="Gràfic C del cas original de visites diàries a una pàgina web amb caps de setmana i campanya" />
+        <figcaption>
+          <strong>Figura 4.2.</strong> <em>Cas original de les visites diàries a una pàgina web (Gràfic C):</em>
+          <em>Esquerra (A):</em> els caps de setmana baixen clarament (7–16 visites vs. ~41 en laborables), per la qual cosa s'han
+          d'<strong>estratificar</strong> i calcular els límits només amb dies laborables (<code>LCI = 21,58</code>; <code>LCS = 59,88</code>).
+          <em>Dreta (B):</em> en llançar un anunci a xarxes socials el dia 6, el gràfic salta a <code>215 visites</code> (molt per
+          sobre del <code>LCS</code>), demostrant objectivament que la promoció ha tingut un impacte real que dura 3 dies!
+        </figcaption>
+      </figure>
+
+      <div class="callout mes">
+        <div class="callout-title">💡 Per anar més enllà — Quan un «punt fora de control» és una bona notícia</div>
+        <p>
+          El cas de la pàgina web (Figura 4.2 B) i la reducció sostinguda de defectes en un gràfic $P$ recorden una idea essencial:
+          <strong>«fora de control» no vol dir necessàriament «dolent»</strong>, vol dir «ha passat alguna cosa diferent del
+          comportament habitual». L'SPC també serveix per verificar si una campanya de màrqueting, una formació o una millora de
+          procés ha tingut efecte real o ha estat pura casualitat! <em>Precaució en gràfics $P$:</em> abans de celebrar que els
+          defectes han caigut per sota del <code>LCI</code>, assegura't que no s'hagi relaxat l'exigència de la inspecció!
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 5
+         ============================================================ -->
+    <section class="chapter" id="sec-5">
+      <h2><span class="sec-num">5</span> Implantació real de l'SPC a planta i aplicacions</h2>
+
+      <p>
+        La tècnica estadística de l'SPC és senzilla; el veritable repte és implantar-la amb èxit a la fàbrica o empresa.
+        L'experiència industrial resumeix sis regles pràctiques fonamentals:
+      </p>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. Per on començar?</h4>
+          <p>Tria primer paràmetres <strong>fàcils de mesurar i amb alt impacte econòmic</strong>. Els èxits ràpids generen confiança a l'equip per estendre l'SPC a cotes més complexes.</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. Mida i freqüència</h4>
+          <p>En $\bar{X}-R$, usa <strong>$n = 3$–$5$</strong> (més enllà de 8–10 guanyes poc). Pren mostres cada <strong>30–60 min</strong> en processos estables o cada <strong>10–15 min</strong> si canvien ràpid.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. On col·locar el gràfic?</h4>
+          <p>Al <strong>lloc de control a peu de màquina</strong>, ben il·luminat i visible per a qui fabrica. Un gràfic guardat en una oficina o en un PDF setmanal no controla res.</p>
+        </div>
+        <div class="mini-card">
+          <h4>4. A mà o amb ordinador?</h4>
+          <p>Comença <strong>dibuixant i interpretant a mà</strong> per «conviure» amb el procés i entendre'l; després automatitza. Evita programar eines SPC «a mida» (acaben sent més cares i menys fiables).</p>
+        </div>
+        <div class="mini-card">
+          <h4>5. Qui és el responsable?</h4>
+          <p><strong>Producció</strong> (els operaris) ha d'executar i gestionar l'SPC com a eina d'<em>autocontrol</em>. <strong>Qualitat</strong> forma i assessora, però qui fabrica és qui controla.</p>
+        </div>
+        <div class="mini-card">
+          <h4>6. Pla de reacció clar</h4>
+          <p>Cada gràfic ha de tenir al costat un protocol curt: <em>«Si salta un punt fora de control, què faig exactament?»</em> (aturar, segregar lot des de l'última mostra bona, avisar manteniment).</p>
+        </div>
+      </div>
+
+      <div class="callout real" id="sec-5-real">
+        <div class="callout-title">🏭 Al món real (Enginyeria i altres sectors)</div>
+        <ul>
+          <li><strong>Automoció i aeronàutica:</strong> gràfics $\bar{X}-R$ en temps real a peu de màquina CNC per detectar el desgast d'eina (patró de tendència) i canviar la plaqueta <em>abans</em> que cap peça surti de tolerància.</li>
+          <li><strong>Alimentació i farmacèutica:</strong> gràfics $\bar{X}-R$ en línies d'envasament (com els sacs de pinso o càpsules) per complir la llei de pes net sense regalar producte, i gràfics $I-MR$ en processos continus (humitat, temperatura d'esterilització, pH).</li>
+          <li><strong>Indústria 4.0 / Manteniment predictiu:</strong> sensors IIoT de vibració o temperatura de rodaments connectats a gràfics $I-MR$ automàtics per detectar degradació abans d'una avaria catastròfica.</li>
+          <li><strong>Màrqueting digital i producte web:</strong> gràfics $C$ sobre visites diàries (com el cas dels apunts), altes d'usuaris o incidències d'una app, estratificant sempre laborables vs. caps de setmana per avaluar campanyes o detectar caigudes tècniques.</li>
+          <li><strong>Sanitat:</strong> gràfics $P$ i $U$ als hospitals per monitoritzar taxes d'infeccions nosocomials (per cada 1.000 dies-pacient) o temps d'espera a urgències, distingint variacions normals de brots reals.</li>
+          <li><strong>Serveis i operacions IT:</strong> gràfics $C$ o $U$ per seguir tiquets d'incidències setmanals o errors per cada 10.000 transaccions en passarel·les de pagament.</li>
+        </ul>
+      </div>
+
+      <!-- Mini-casos Bloc 4-5 -->
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+
+        <details class="case-check">
+          <summary>Cas 3 · Una empresa vol controlar el gruix d'una peça metàl·lica crítica (mesurable amb micròmetre). El supervisor proposa usar un calibre «Passa / No passa» i fer un gràfic P perquè és més ràpid. Què n'opines?</summary>
+          <div class="case-answer">
+            <strong>És una mala decisió per a una cota crítica!</strong> Tot i que un gràfic $P$ és més fàcil d'aplicar, perd tota
+            la informació de tendència i centratge: només t'avisarà quan <em>ja estiguis fabricant peces defectuoses</em> (i a més
+            necessitaràs mostres molt grans perquè $n\bar{p} > 5$). Amb un gràfic $\bar{X}-R$ de només 4–5 peces detectaràs una
+            deriva molt abans que cap peça arribi al límit de tolerància.
+          </div>
+        </details>
+
+        <details class="case-check">
+          <summary>Cas 4 · En una planta de pintura industrial inspeccionen el nombre de defectes superficials (bombolles/taques) en carrosseries de diferents mides (cotxes petits, SUVs i furgonetes). Quin gràfic d'atributs tries: P, NP, C o U?</summary>
+          <div class="case-answer">
+            <strong>Un gràfic U!</strong> Com que comptem el <em>nombre de defectes per unitat de superfície</em> (una mateixa
+            carrosseria pot tenir 0, 1, 2 o 5 defectes), descartem $P$ i $NP$ (que només compten unitats «bones/dolentes»). I com
+            que l'àrea pintada <em>varia</em> entre un cotxe petit i una furgoneta, no podem usar un gràfic $C$ (àrea constant):
+            necessitem un <strong>gràfic $U$</strong> (defectes per $\text{m}^2$ pintat).
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 6: MAPA DE DECISIÓ I RESUM VISUAL D'1 PÀGINA (PDF)
+         ============================================================ -->
+    <section class="chapter decision-map" id="sec-6">
+      <h2><span class="sec-num">6</span> Mapa de decisió i resum visual — Control Estadístic (SPC)</h2>
+
+      <!-- SVG 2: Arbre de decisió "Quin gràfic de control trio?" -->
+      <figure style="margin: 8px 0 12px; padding: 10px;">
+        <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbre de selecció del gràfic de control adequat">
+          <defs>
+            <marker id="ar10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+          </defs>
+
+          <!-- Arrel -->
+          <rect x="245" y="6" width="330" height="34" rx="8" fill="#0f172a"/>
+          <text x="410" y="27" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="Inter, sans-serif">Quin tipus de dada vols controlar?</text>
+
+          <!-- Branques nivell 1 -->
+          <path d="M 320 40 L 195 66" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ar10)"/>
+          <path d="M 500 40 L 625 66" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar10)"/>
+
+          <!-- Variables vs Atributs -->
+          <rect x="55" y="70" width="280" height="34" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="195" y="91" text-anchor="middle" fill="#115e59" font-size="11.6" font-weight="800" font-family="Inter, sans-serif">VARIABLE CONTÍNUA (mm, kg, °C...)</text>
+
+          <rect x="485" y="70" width="280" height="34" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="625" y="91" text-anchor="middle" fill="#1e40af" font-size="11.6" font-weight="800" font-family="Inter, sans-serif">ATRIBUT / RECOMPTE (discret)</text>
+
+          <!-- Sub-branques Variables -->
+          <path d="M 135 104 L 98 134" fill="none" stroke="#0f766e" stroke-width="1.5" marker-end="url(#ar10)"/>
+          <path d="M 255 104 L 292 134" fill="none" stroke="#0f766e" stroke-width="1.5" marker-end="url(#ar10)"/>
+
+          <rect x="10" y="138" width="176" height="118" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="98" y="159" text-anchor="middle" fill="#065f46" font-size="12" font-weight="800" font-family="Inter, sans-serif">Gràfic X̄ – R</text>
+          <text x="98" y="176" text-anchor="middle" fill="#047857" font-size="10" font-weight="600" font-family="Inter, sans-serif">(o X̄ – S si n &gt; 8)</text>
+          <text x="98" y="196" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">Subgrups de 3–5 peces</text>
+          <text x="98" y="211" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">discretes consecutives.</text>
+          <text x="98" y="232" text-anchor="middle" fill="#065f46" font-size="9.6" font-weight="700" font-family="Inter, sans-serif">Ex.: sacs pinso, eixos CNC</text>
+          <text x="98" y="246" text-anchor="middle" fill="#065f46" font-size="9.4" font-family="Inter, sans-serif">Màxima sensibilitat!</text>
+
+          <rect x="204" y="138" width="176" height="118" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="292" y="159" text-anchor="middle" fill="#115e59" font-size="12" font-weight="800" font-family="Inter, sans-serif">Gràfic I – MR</text>
+          <text x="292" y="176" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="600" font-family="Inter, sans-serif">(Individuals · n = 1)</text>
+          <text x="292" y="196" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">Flux continu, variables de</text>
+          <text x="292" y="211" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">procés o mostres lentes.</text>
+          <text x="292" y="232" text-anchor="middle" fill="#115e59" font-size="9.6" font-weight="700" font-family="Inter, sans-serif">Ex.: Tª forn, densitat flux</text>
+          <text x="292" y="246" text-anchor="middle" fill="#115e59" font-size="9.4" font-family="Inter, sans-serif">Rang mòbil (3–4 dades)</text>
+
+          <!-- Sub-branques Atributs -->
+          <path d="M 560 104 L 516 134" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar10)"/>
+          <path d="M 690 104 L 724 134" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar10)"/>
+
+          <rect x="424" y="138" width="184" height="118" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="516" y="159" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="800" font-family="Inter, sans-serif">Gràfics P / NP</text>
+          <text x="516" y="176" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="600" font-family="Inter, sans-serif">(Unitats defectuoses)</text>
+          <text x="516" y="196" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">Classificació: Bo / Dolent.</text>
+          <text x="516" y="211" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">P: proporció (n variable/fix).</text>
+          <text x="516" y="226" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">NP: recompte (només n fix).</text>
+          <text x="516" y="246" text-anchor="middle" fill="#1e40af" font-size="9.6" font-weight="700" font-family="Inter, sans-serif">Requisit: n·p̄ &gt; 5</text>
+
+          <rect x="626" y="138" width="184" height="118" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+          <text x="718" y="159" text-anchor="middle" fill="#4c1d95" font-size="12" font-weight="800" font-family="Inter, sans-serif">Gràfics C / U</text>
+          <text x="718" y="176" text-anchor="middle" fill="#6d28d9" font-size="10" font-weight="600" font-family="Inter, sans-serif">(Ocurrències / defectes)</text>
+          <text x="718" y="196" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">Recomptes per temps o àrea.</text>
+          <text x="718" y="211" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">C: àrea/temps constant.</text>
+          <text x="718" y="226" text-anchor="middle" fill="#334155" font-size="9.8" font-family="Inter, sans-serif">U: àrea/temps variable.</text>
+          <text x="718" y="246" text-anchor="middle" fill="#4c1d95" font-size="9.6" font-weight="700" font-family="Inter, sans-serif">Ex.: visites web, taques/m²</text>
+        </svg>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Regla d'or de lectura</th>
+            <th>Significat pràctic</th>
+            <th>Acció recomanada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tot aleatori dins límits</strong></td>
+            <td>Procés en control estadístic (només causes comunes)</td>
+            <td><strong>NO tocar la màquina</strong> (evitar sobreajust).</td>
+          </tr>
+          <tr>
+            <td><strong>Punt fora límits / 9 seguits / tendència</strong></td>
+            <td>Causa assignable activa (descentrament, desgast o avaria)</td>
+            <td>Investigar causa arrel, corregir i verificar el lot recent.</td>
+          </tr>
+          <tr>
+            <td><strong>14 punts alternant (dent de serra)</strong></td>
+            <td>Dues fonts barrejades (màquines/operaris) o sobreajust</td>
+            <td>Estratificar les fonts o aturar el sobreajust manual.</td>
+          </tr>
+          <tr>
+            <td><strong>15 punts seguits dins zona C</strong></td>
+            <td>Reducció brusca de variabilitat (o error de mesura)</td>
+            <td>Verificar aparell; si és millora real, integrar-la i <strong>recalcular límits</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="mini-card">
+          <h4>Recordatori clau abans de fixar límits</h4>
+          <p>
+            1) Mínim ~30 mostres en estat de control · 2) Estratificar si hi ha patrons diferents (ex. caps de setmana vs.
+            laborables) · 3) En $\bar{X}-R$, mirar <strong>sempre primer el gràfic $R$</strong>.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Claus d'èxit a planta</h4>
+          <p>
+            No confondre mai <code>LCI/LCS</code> (veu del procés) amb <code>LIE/LSE</code> (toleràncies). El responsable de
+            l'SPC és <strong>Producció</strong> (autocontrol a peu de màquina), amb suport de Qualitat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

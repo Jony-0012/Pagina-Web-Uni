@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 3 (Parte 2) — Dispersión Atmosférica | TMAiS · ETSEIB (UPC)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-main: #1e293b;
+      --text-heading: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --blue-bg: #eff6ff; --blue-border: #2563eb; --blue-text: #1e3a8a;
+      --green-bg: #f0fdf4; --green-border: #16a34a; --green-text: #14532d;
+      --amber-bg: #fffbeb; --amber-border: #d97706; --amber-text: #78350f;
+      --violet-bg: #f5f3ff; --violet-border: #6d28d9; --violet-text: #4c1d95;
+      --sidebar-w: 265px;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 14.5px; }
+    body {
+      margin: 0; font-family: var(--font-sans); color: var(--text-main);
+      background: var(--bg-page); line-height: 1.58; -webkit-font-smoothing: antialiased;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
+      overflow-y: auto; background: #0f172a; color: #cbd5e1;
+      padding: 20px 16px 28px; border-right: 1px solid #1e293b; z-index: 100;
+    }
+    .sidebar-brand { border-bottom: 1px solid #1e293b; padding-bottom: 12px; margin-bottom: 14px; }
+    .sidebar-brand .tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #5eead4; background: rgba(20, 184, 166, 0.14);
+      padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .sidebar-brand h2 { margin: 0; font-size: 0.96rem; font-weight: 700; color: #f8fafc; line-height: 1.3; }
+    .sidebar-brand p { margin: 4px 0 0; font-size: 0.74rem; color: #94a3b8; }
+
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list > li { margin-bottom: 5px; }
+    .toc-list a {
+      display: block; text-decoration: none; color: #cbd5e1; font-size: 0.81rem;
+      font-weight: 600; padding: 5px 8px; border-radius: 6px;
+    }
+    .toc-list a:hover { background: #1e293b; color: #5eead4; }
+    .toc-sub { list-style: none; margin: 2px 0 5px 10px; padding-left: 8px; border-left: 1px solid #334155; }
+    .toc-sub a { font-size: 0.75rem; font-weight: 400; color: #94a3b8; padding: 3px 8px; }
+
+    .toc-print-btn {
+      margin-top: 16px; width: 100%; padding: 9px 12px; background: var(--accent);
+      color: #fff; border: none; border-radius: 7px; font-family: var(--font-sans);
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .toc-print-btn:hover { background: #115e59; }
+
+    /* Main */
+    .main { margin-left: var(--sidebar-w); flex: 1; padding: 28px 40px 60px; max-width: calc(960px + var(--sidebar-w)); }
+    .paper {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 34px 44px 46px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .doc-header { border-bottom: 2px solid var(--accent); padding-bottom: 16px; margin-bottom: 24px; }
+    .doc-kicker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge {
+      display: inline-flex; align-items: center; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px;
+      border-radius: 999px; background: var(--accent-light); color: var(--accent); border: 1px solid #99f6e4;
+    }
+    .badge-slate { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .doc-header h1 { margin: 0 0 6px; font-size: 1.85rem; font-weight: 800; color: var(--text-heading); letter-spacing: -0.02em; line-height: 1.2; }
+    .doc-subtitle { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+
+    h2.sec-title {
+      margin: 30px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border);
+      font-size: 1.3rem; font-weight: 800; color: var(--text-heading);
+      display: flex; align-items: baseline; gap: 9px; break-after: avoid; page-break-after: avoid;
+    }
+    h2.sec-title .sec-num {
+      font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700;
+      color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 6px;
+    }
+    h3 { margin: 18px 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--accent); break-after: avoid; page-break-after: avoid; }
+    h4 { margin: 12px 0 5px; font-size: 0.93rem; font-weight: 700; color: var(--text-heading); break-after: avoid; page-break-after: avoid; }
+
+    p { margin: 0 0 9px; }
+    ul, ol { margin: 0 0 10px; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    code, .mono { font-family: var(--font-mono); font-size: 0.87em; background: #f1f5f9; color: #0f172a; padding: 1px 5px; border-radius: 4px; }
+    .cat-term { color: #475569; font-style: italic; }
+
+    /* Callouts */
+    .box {
+      border-radius: 8px; padding: 11px 15px; margin: 12px 0 14px;
+      border-left: 4px solid; break-inside: avoid; page-break-inside: avoid; font-size: 0.92rem;
+    }
+    .box-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+    .box-industry { background: var(--blue-bg); border-color: var(--blue-border); }
+    .box-industry .box-title { color: var(--blue-text); }
+    .box-update { background: var(--green-bg); border-color: var(--green-border); }
+    .box-update .box-title { color: var(--green-text); }
+    .box-exam { background: var(--amber-bg); border-color: var(--amber-border); }
+    .box-exam .box-title { color: var(--amber-text); }
+    .box-physics { background: var(--violet-bg); border-color: var(--violet-border); }
+    .box-physics .box-title { color: var(--violet-text); }
+
+    .eq-card {
+      background: #f8fafc; border: 1px solid var(--border-strong); border-radius: 8px;
+      padding: 11px 15px; margin: 10px 0 12px; text-align: center;
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .eq-label {
+      display: block; text-align: left; font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 10px 0 14px; break-inside: avoid; page-break-inside: avoid; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: #fff; }
+    thead th { background: #0f172a; color: #f8fafc; font-weight: 600; text-align: left; padding: 7px 9px; border: 1px solid #1e293b; }
+    tbody td { padding: 6px 9px; border: 1px solid var(--border); vertical-align: top; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    td.num, th.num { text-align: center; font-family: var(--font-mono); font-size: 0.81rem; }
+
+    figure {
+      margin: 14px 0 16px; padding: 10px 12px 8px; background: #fff;
+      border: 1px solid var(--border); border-radius: 9px; break-inside: avoid; page-break-inside: avoid;
+    }
+    figure img, figure svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 6px; font-size: 0.78rem; color: var(--text-muted); text-align: center; line-height: 1.4; }
+    figcaption strong { color: var(--text-heading); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 12px; }
+    .mini-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; break-inside: avoid; page-break-inside: avoid;
+    }
+    .mini-card h4 { margin-top: 0; color: var(--accent); }
+
+    /* Quiz */
+    .quiz-block {
+      margin: 16px 0 22px; padding: 12px 15px; background: #f8fafc;
+      border: 1px solid var(--border-strong); border-radius: 9px; break-inside: avoid; page-break-inside: avoid;
+    }
+    .quiz-block h4 { margin: 0 0 8px; font-size: 0.9rem; }
+    .quiz-block details { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 7px 11px; margin-bottom: 6px; }
+    .quiz-block details:last-child { margin-bottom: 0; }
+    .quiz-block summary { cursor: pointer; font-weight: 600; font-size: 0.84rem; color: var(--text-heading); }
+    .quiz-ans { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-strong); font-size: 0.82rem; color: #334155; }
+
+    /* Summary Sheet */
+    .summary-sheet { margin-top: 34px; padding-top: 12px; border-top: 3px solid var(--accent); break-before: page; page-break-before: always; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    .sum-box {
+      border: 1px solid var(--border-strong); border-radius: 7px; padding: 8px 10px;
+      background: #f8fafc; font-size: 0.78rem; line-height: 1.4; break-inside: avoid;
+    }
+    .sum-box h4 { margin: 0 0 4px; font-size: 0.82rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
+    .sum-box ul { margin: 0; padding-left: 15px; }
+    .sum-box li { margin-bottom: 2px; }
+
+    @media (max-width: 980px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 16px; }
+      .paper { padding: 20px; }
+      .grid-2, .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 15mm 14mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html { font-size: 9.8pt; }
+      body { background: #fff !important; }
+      .sidebar, .toc-print-btn { display: none !important; }
+      .layout { display: block; }
+      .main { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
+      .paper { border: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+      h1, h2, h3, h4 { break-after: avoid !important; page-break-after: avoid !important; }
+      .box, .eq-card, figure, .mini-card, .quiz-block, .sum-box, .table-wrap { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .grid-2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .summary-sheet { break-before: page !important; page-break-before: always !important; margin-top: 0 !important; padding-top: 2px !important; }
+      .summary-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin-bottom: 8px !important; }
+      .sum-box { padding: 7px 9px !important; font-size: 7.7pt !important; line-height: 1.36 !important; }
+      .quiz-block details summary { list-style: none; }
+      .quiz-block details summary::-webkit-details-marker { display: none; }
+      .quiz-block details:not([open]) .quiz-ans { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TMAiS · ETSEIB (UPC)</span>
+      <h2>Tema 3 (Parte 2)<br/>Dispersión Atmosférica</h2>
+      <p>Edición sintética · Teoría diap. 65–97</p>
+    </div>
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Atmósfera y Estabilidad</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Capas de la atmósfera</a></li>
+          <li><a href="#s1-2">1.2 Gradiente térmico y penachos</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-2">2. Pasquill y Perfil de Viento</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Clases de Pasquill (A–F)</a></li>
+          <li><a href="#s2-2">2.2 Velocidad del viento u_z</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-3">3. Sobreelevación del Penacho</a></li>
+      <li><a href="#sec-4">4. Modelo Gaussiano de Dispersión</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Tipos de modelos e hipótesis</a></li>
+          <li><a href="#s4-2">4.2 Ecuación general y variantes</a></li>
+          <li><a href="#s4-3">4.3 Coeficientes σ_y y σ_z</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-5">5. Casos Especiales</a>
+        <ul class="toc-sub">
+          <li><a href="#s5-1">5.1 Emisiones en línea y área</a></li>
+          <li><a href="#s5-2">5.2 Capa de inversión térmica</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">6. Ficha Resumen Visual (1 pág.)</a></li>
+    </ul>
+    <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TMAiS · Tema 3 · Parte 2</span>
+          <span class="badge badge-slate">ETSEIB — UPC (3.º GETI)</span>
+          <span class="badge badge-slate">Versión sintética</span>
+        </div>
+        <h1>Dispersión Atmosférica de Contaminantes</h1>
+        <p class="doc-subtitle">
+          Meteorología de la dispersión, estabilidad de Pasquill, perfil de viento, sobreelevación de penachos (Davidson–Bryant) y Modelo Gaussiano (fuentes puntuales, lineales e inversión térmica).
+        </p>
+      </header>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 1 -->
+      <!-- ===================================================================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Estructura atmosférica, gradiente térmico y estabilidad</h2>
+
+        <h3 id="s1-1">1.1. Factores meteorológicos y capas de la atmósfera</h3>
+        <p>
+          Una vez emitidos, los contaminantes se diluyen y transportan hacia el receptor (emisión → inmisión) gobernados por dos mecanismos: el <strong>viento</strong> (dirección y velocidad) y la <strong>turbulencia atmosférica</strong> (<em>mecánica</em>, por rozamiento con el terreno, y <em>térmica</em>, por calentamiento/enfriamiento del suelo).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capa atmosférica</th>
+                <th class="num">Altitud</th>
+                <th>Perfil térmico y relevancia ambiental (Diap. 67–72)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Troposfera</strong></td><td class="num">0 – 12 km</td><td>Contiene ~80% de la masa del aire. $T$ <strong>decrece</strong> con la altura. Ocurren los fenómenos meteorológicos y casi toda la emisión y dispersión contaminante.</td></tr>
+              <tr><td><strong>Estratosfera</strong></td><td class="num">12 – 50 km</td><td>$T$ casi constante abajo y luego <strong>aumenta</strong> (por absorción UV). Poca mezcla vertical (acumula contaminantes). Aloja la <strong>capa de ozono</strong> (máx. ~22 km).</td></tr>
+              <tr><td><strong>Mesosfera</strong></td><td class="num">50 – 80 km</td><td>$T$ <strong>decrece</strong> hasta los valores más bajos de toda la atmósfera ($\approx -90\ ^\circ\text{C}$).</td></tr>
+              <tr><td><strong>Ionosfera / Termosfera</strong></td><td class="num">80 – 600 km</td><td>$T$ vuelve a subir hasta $\sim 1000\ ^\circ\text{C}$. Capas ionizadas (reflexión ondas de radio y auroras boreales). Por encima está la <em>exosfera</em> (hasta 8000 km).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s1-2">1.2. Gradiente térmico adiabático, estabilidad y formas del penacho</h3>
+        <p>
+          La variación vertical real de temperatura en la troposfera es el <strong>gradiente térmico ambiental ($dT/dz$)</strong>. Para saber si una parcela de aire ascenderá o se frenará, se compara con el <strong>gradiente térmico adiabático</strong> (enfriamiento por expansión de una parcela de aire que asciende sin intercambiar calor):
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Gradiente térmico adiabático de referencia (Diap. 73–74)</span>
+          $$\left(\frac{dT}{dz}\right)_{\text{adiab. seco}} = -\frac{g}{C_p} = -9{,}8\ ^\circ\text{C/km} \qquad;\qquad \left(\frac{dT}{dz}\right)_{\text{adiab. húmedo}} \approx -7\ ^\circ\text{C/km}$$
+        </div>
+
+        <ul>
+          <li><strong>$dT/dz$ más negativo que $-9{,}8\ ^\circ\text{C/km}$ (Superadiabático):</strong> atmósfera <strong>inestable</strong> → fuerte movimiento vertical y dilución rápida (penacho tipo <em>Looping</em>).</li>
+          <li><strong>$dT/dz \approx -9{,}8\ ^\circ\text{C/km}$ (Adiabático):</strong> atmósfera <strong>neutra</strong> (penacho simétrico tipo <em>Coning</em>).</li>
+          <li><strong>$dT/dz$ menos negativo que $-9{,}8\ ^\circ\text{C/km}$ (Subadiabático / Isotérmico) o positivo ($dT/dz &gt; 0$, Inversión térmica):</strong> atmósfera <strong>estable</strong> → movimiento vertical frenado y dilución muy lenta (penacho <em>Fanning</em>).</li>
+        </ul>
+
+        <figure>
+          <img src="img/fig7_perfil_atmosfera_gradientes.svg" alt="Perfil térmico atmosférico y gradientes de estabilidad" />
+          <figcaption><strong>Figura 1.1.</strong> Perfil térmico vertical de la atmósfera (izquierda) y clasificación de gradientes térmicos respecto al adiabático seco (derecha).</figcaption>
+        </figure>
+
+        <figure>
+          <img src="img/fig8_penachos_estabilidad.svg" alt="Formas de penachos según gradiente térmico" />
+          <figcaption><strong>Figura 1.2.</strong> Cuatro comportamientos clásicos del penacho (<span class="cat-term">plomall</span>): <em>Looping</em>, <em>Coning</em>, <em>Fanning</em> y <em>Fumigation</em> (diap. 75).</figcaption>
+        </figure>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clave conceptual — Peligro del penacho tipo <em>Fumigation</em></div>
+          <p>
+            En <strong>Fumigation</strong> existe una <strong>capa de inversión arriba</strong> (que actúa como techo impidiendo que el humo suba) y una <strong>capa inestable debajo</strong> (por calentamiento solar matinal del suelo): el resultado es que toda la contaminación queda atrapada y se dispersa rápidamente <strong>hacia abajo</strong>, disparando la inmisión a nivel del suelo.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Bloque 1</h4>
+          <details>
+            <summary>1. Si el gradiente térmico ambiental medido es de $-12\ ^\circ\text{C/km}$, ¿la atmósfera es estable o inestable y qué forma adopta el penacho?</summary>
+            <div class="quiz-ans">Es <strong>inestable</strong> (superadiabática, más negativa que $-9{,}8\ ^\circ\text{C/km}$): favorece la mezcla vertical rápida y genera un penacho ondulante tipo <strong>Looping</strong>.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué en condiciones de inversión térmica ($dT/dz &gt; 0$) el penacho adopta forma de abanico (<em>Fanning</em>)?</summary>
+            <div class="quiz-ans">Porque el aire superior es más cálido (menos denso) que el inferior, lo que bloquea completamente el movimiento vertical: el humo apenas se diluye en $z$ y se extiende como una cinta estrecha horizontal.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 2 -->
+      <!-- ===================================================================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Estabilidad de Pasquill y perfil vertical del viento</h2>
+
+        <h3 id="s2-1">2.1. Clases de estabilidad de Pasquill (A–F)</h3>
+        <p>
+          La <strong>estabilidad atmosférica</strong> mide la <strong>turbulencia global</strong> (térmica + mecánica). Pasquill define 6 clases: <strong>A</strong> (muy inestable), <strong>B</strong> (inestable), <strong>C</strong> (ligeramente inestable), <strong>D</strong> (neutra), <strong>E</strong> (ligeramente estable) y <strong>F</strong> (estable). Puede determinarse por tres criterios (diap. 77–78):
+        </p>
+
+        <div class="grid-2">
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">Clase</th>
+                  <th class="num">Gradiente ($^\circ\text{C/100 m}$)</th>
+                  <th class="num">Fluctuación viento ($^\circ$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num"><strong>A</strong></td><td class="num">$&lt; -1{,}9$</td><td class="num">25,0</td></tr>
+                <tr><td class="num"><strong>B</strong></td><td class="num">$-1{,}9\text{ a }-1{,}7$</td><td class="num">20,0</td></tr>
+                <tr><td class="num"><strong>C</strong></td><td class="num">$-1{,}7\text{ a }-1{,}5$</td><td class="num">15,0</td></tr>
+                <tr><td class="num"><strong>D</strong></td><td class="num">$-1{,}5\text{ a }-0{,}5$</td><td class="num">10,0</td></tr>
+                <tr><td class="num"><strong>E</strong></td><td class="num">$-0{,}5\text{ a }+1{,}5$</td><td class="num">5,0</td></tr>
+                <tr><td class="num"><strong>F</strong></td><td class="num">$&gt; +1{,}5$</td><td class="num">2,5</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2" class="num">$u_{10}$ (m/s)</th>
+                  <th colspan="3" class="num">Día (Radiación solar)</th>
+                  <th colspan="2" class="num">Noche (Nubosidad)</th>
+                </tr>
+                <tr>
+                  <th class="num">Alta</th><th class="num">Mod.</th><th class="num">Baja</th>
+                  <th class="num">$&gt;50\%$</th><th class="num">$&lt;50\%$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">$&lt; 2$</td><td class="num">A</td><td class="num">A-B</td><td class="num">B</td><td class="num">E</td><td class="num">F</td></tr>
+                <tr><td class="num">2–3</td><td class="num">A-B</td><td class="num">B</td><td class="num">C</td><td class="num">E</td><td class="num">F</td></tr>
+                <tr><td class="num">3–5</td><td class="num">B</td><td class="num">B-C</td><td class="num">C</td><td class="num">D</td><td class="num">E</td></tr>
+                <tr><td class="num">5–6</td><td class="num">C</td><td class="num">C-D</td><td class="num">D</td><td class="num">D</td><td class="num">D</td></tr>
+                <tr><td class="num">$&gt; 6$</td><td class="num">C</td><td class="num">D</td><td class="num">D</td><td class="num">D</td><td class="num">D</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Reglas clave de la tabla de Pasquill (Diap. 78)</div>
+          <ul>
+            <li><strong>Cielo totalmente cubierto (100% nubosidad):</strong> siempre se asigna <strong>estabilidad D (neutra)</strong>, tanto de día como de noche y con independencia de la velocidad del viento.</li>
+            <li><strong>Definición de «noche»:</strong> desde 1 hora antes de la puesta del sol hasta 1 hora después de la salida.</li>
+            <li><strong>Vientos fuertes ($&gt;6\ \text{m/s}$):</strong> la turbulencia mecánica domina sobre la térmica y tiende a neutralizar la atmósfera (clase <strong>D</strong>).</li>
+          </ul>
+        </div>
+
+        <h3 id="s2-2">2.2. Variación vertical de la velocidad del viento ($u_z$)</h3>
+        <p>
+          Por rozamiento con la superficie, la velocidad del viento crece con la altura $z$ y depende de la rugosidad del terreno (rural vs. urbano) y de la estabilidad (diap. 79). Dado el viento medido en torre meteorológica a $z_{10} = 10\ \text{m}$, la velocidad a la altura de la chimenea $z$ es:
+        </p>
+
+        <div class="grid-2">
+          <div class="eq-card" style="margin:0;display:flex;flex-direction:column;justify-content:center;">
+            <span class="eq-label">Ley potencial del perfil de viento (Diap. 79)</span>
+            $$u_z = u_{10}\cdot \left(\frac{z}{z_{10}}\right)^p$$
+            <p style="font-size:0.8rem;color:#64748b;margin:6px 0 0;">$z_{10} = 10\ \text{m}$ · $z$: altura de chimenea ($H$)</p>
+          </div>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">Clase Pasquill</th>
+                  <th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">E</th><th class="num">F</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>$p$ (Entorno rural)</strong></td><td class="num">0,07</td><td class="num">0,07</td><td class="num">0,10</td><td class="num">0,15</td><td class="num">0,35</td><td class="num">0,55</td></tr>
+                <tr><td><strong>$p$ (Entorno urbano)</strong></td><td class="num">0,15</td><td class="num">0,15</td><td class="num">0,20</td><td class="num">0,25</td><td class="num">0,55</td><td class="num">0,55</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 3 -->
+      <!-- ===================================================================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Sobreelevación del penacho ($\Delta H$) y altura efectiva ($H_e$)</h2>
+        <p>
+          Al salir por la chimenea (altura geométrica $H$, diámetro interior $d$), el gas asciende inicialmente por <strong>impulso cinético</strong> (velocidad de salida $u_f$) y <strong>flotabilidad térmica</strong> (menor densidad por estar a temperatura $T_f &gt; T_a$), hasta que el viento horizontal $u$ lo inclina. La suma de $H$ y esta sobreelevación $\Delta H$ define la <strong>altura efectiva del penacho</strong>:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Altura efectiva y Ecuación de Davidson–Bryant (Diap. 82)</span>
+          $$H_e = H + \Delta H \qquad;\qquad \Delta H = d\cdot \left(\frac{u_f}{u}\right)^{1{,}4}\cdot \left(1 + \frac{T_f - T_a}{T_f}\right)$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuición física y criterio de diseño de chimeneas</div>
+          <ul>
+            <li><strong>Variables y unidades:</strong> $d$ diámetro interno boca de chimenea ($\text{m}$); $u_f$ velocidad de salida de humos ($\text{m/s}$); $u$ velocidad del viento a altura $H$ ($\text{m/s}$); $T_f$ temperatura de humos y $T_a$ temperatura ambiente <strong>en Kelvin ($\text{K}$)</strong>.</li>
+            <li><strong>Efecto del viento $u$:</strong> cuanto mayor es $u$, menor es $\Delta H$ (el viento «tumba» antes el penacho), aunque un mayor $u$ también diluye más el contaminante ($C \propto 1/u$).</li>
+            <li><strong>Regla de edificios cercanos (diap. 82):</strong> para evitar turbulencias de estela (<em>building downwash</em>) que arrastren el humo al suelo, <strong>$H$ debe ser $2\text{ a }2{,}5$ veces la altura del edificio más próximo</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 4 -->
+      <!-- ===================================================================== -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Modelo Gaussiano de dispersión atmosférica</h2>
+
+        <h3 id="s4-1">4.1. Clasificación de modelos e hipótesis del Modelo Gaussiano</h3>
+        <p>
+          Un <strong>modelo de dispersión</strong> es una representación matemática del transporte y dilución atmosférica. Se distinguen dos familias: <strong>modelos climatológicos</strong> (largos periodos y cientos de km, mesoescala — fuera del alcance de TMAiS) y <strong>modelos a corto plazo</strong> (microescala, <strong>$&lt;10\ \text{km}$</strong>), cuyo estándar clásico es el <strong>Modelo Gaussiano</strong>.
+        </p>
+        <p>
+          <strong>Seis hipótesis fundamentales del Modelo Gaussiano (diap. 86–87):</strong>
+        </p>
+        <ol>
+          <li><strong>Emisión continua y constante:</strong> caudal másico $Q$ constante en el tiempo.</li>
+          <li><strong>Conservación de la masa:</strong> no hay sedimentación, lluvia ni reacción química; el contaminante que toca el suelo se <strong>refleja totalmente</strong> hacia la atmósfera.</li>
+          <li><strong>Condiciones meteorológicas estacionarias:</strong> viento $u$ y estabilidad constantes entre foco y receptor.</li>
+          <li><strong>Densidad neutra:</strong> densidad de la emisión igual a la del aire (tras la sobreelevación $\Delta H$).</li>
+          <li><strong>Transporte puro en $x$:</strong> el contaminante avanza a la velocidad del viento $u$ sin difusión longitudinal en $x$.</li>
+          <li><strong>Perfiles gaussianos (media de 1 hora):</strong> en los planos perpendiculares al viento ($y$ horizontal y $z$ vertical) la concentración sigue distribuciones gaussianas con desviaciones típicas $\sigma_y$ y $\sigma_z$. Convencionalmente, el <strong>límite visible del penacho</strong> se toma en $0{,}1\,C_{\max}$ (a $\pm 2{,}15\,\sigma_y$ y $\pm 2{,}15\,\sigma_z$).</li>
+        </ol>
+
+        <h3 id="s4-2">4.2. Ecuación general y variantes operativas (Diap. 90–95)</h3>
+        <p>
+          Con origen $(0,0,0)$ en la base de la chimenea, eje $x$ en dirección del viento, $y$ perpendicular horizontal y $z$ vertical hacia arriba, la concentración de inmisión $C(x,y,z,H_e)$ (en $\text{g/m}^3$ si $Q$ está en $\text{g/s}$) viene dada por:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuación general del Modelo Gaussiano (con reflexión en el suelo)</span>
+          $$C(x,y,z,H_e) = \frac{Q}{2\pi\,u\,\sigma_y\,\sigma_z}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]\cdot \left\{\exp\!\left[-\frac{1}{2}\left(\frac{z - H_e}{\sigma_z}\right)^2\right] + \exp\!\left[-\frac{1}{2}\left(\frac{z + H_e}{\sigma_z}\right)^2\right]\right\}$$
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:32%;">Caso particular (Diap. 95)</th>
+                <th style="width:68%;">Ecuación simplificada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A nivel del suelo ($z = 0$)</strong></td>
+                <td>$$C(x,y,0,H_e) = \frac{Q}{\pi\,u\,\sigma_y\,\sigma_z}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]\cdot \exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$</td>
+              </tr>
+              <tr>
+                <td><strong>Suelo y eje del penacho ($y=0, z=0$)</strong></td>
+                <td>$$C(x,0,0,H_e) = \frac{Q}{\pi\,u\,\sigma_y\,\sigma_z}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$</td>
+              </tr>
+              <tr>
+                <td><strong>Máxima concentración en el suelo</strong><br/><small>(siempre a sotavento sobre $y = 0$)</small></td>
+                <td>
+                  1) Condición: $\displaystyle \sigma_z(x_{C_{\max}}) = \frac{H_e}{\sqrt{2}} \;\longrightarrow\;$ despejar $x_{C_{\max}}$ y calcular $\sigma_y(x_{C_{\max}})$.<br/>
+                  2) Valor máximo: $\displaystyle C(x_{C_{\max}},0,0,H_e) = \frac{Q}{\pi\,u\,e\,\sigma_y\,\sigma_z}$ &nbsp;($e \approx 2{,}7183$)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Emisión a nivel del suelo ($H_e = 0$)</strong></td>
+                <td>
+                  General: $\displaystyle C(x,y,z,0) = \frac{Q}{\pi\,u\,\sigma_y\,\sigma_z}\exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]\exp\!\left[-\frac{1}{2}\left(\frac{z}{\sigma_z}\right)^2\right]$<br/>
+                  En el eje ($y=0, z=0$): $\displaystyle C(x,0,0,0) = \frac{Q}{\pi\,u\,\sigma_y\,\sigma_z}$
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s4-3">4.3. Coeficientes de dispersión de Pasquill-Gifford ($\sigma_y, \sigma_z$)</h3>
+        <p>
+          $\sigma_y$ (dispersión horizontal) y $\sigma_z$ (dispersión vertical) crecen con la distancia sotavento $x$ y con la inestabilidad atmosférica. En TMAiS se emplean habitualmente las <strong>correlaciones numéricas</strong> (diap. 94, con <strong>$x$ en metros</strong> para obtener $\sigma_y, \sigma_z$ en metros):
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">Estabilidad</th>
+                <th class="num">$a$ ($\sigma_y = a\cdot x^b$)</th>
+                <th class="num">$b$</th>
+                <th class="num">$c$ ($\sigma_z = c\cdot x^d$)</th>
+                <th class="num">$d$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num"><strong>A</strong> (Muy inestable)</td><td class="num">0,527</td><td class="num">0,865</td><td class="num">0,28</td><td class="num">0,90</td></tr>
+              <tr><td class="num"><strong>B</strong> (Inestable)</td><td class="num">0,371</td><td class="num">0,866</td><td class="num">0,23</td><td class="num">0,85</td></tr>
+              <tr><td class="num"><strong>C</strong> (Lig. inestable)</td><td class="num">0,209</td><td class="num">0,897</td><td class="num">0,22</td><td class="num">0,80</td></tr>
+              <tr><td class="num"><strong>D</strong> (Neutra)</td><td class="num">0,128</td><td class="num">0,905</td><td class="num">0,20</td><td class="num">0,76</td></tr>
+              <tr><td class="num"><strong>E</strong> (Lig. estable)</td><td class="num">0,098</td><td class="num">0,902</td><td class="num">0,15</td><td class="num">0,73</td></tr>
+              <tr><td class="num"><strong>F</strong> (Estable)</td><td class="num">0,065</td><td class="num">0,902</td><td class="num">0,12</td><td class="num">0,67</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="img/fig9_pasquill_gifford_sigmas.svg" alt="Coeficientes de dispersión de Pasquill-Gifford" />
+          <figcaption><strong>Figura 4.1.</strong> Correlaciones de Pasquill-Gifford para $\sigma_y$ y $\sigma_z$ en escala log-log (clases A–F).</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuición física — ¿Cómo afecta cambiar $H_e$, $u$ o la estabilidad?</div>
+          <ul>
+            <li><strong>Aumentar $H_e$ (chimenea más alta o gases más calientes):</strong> reduce drásticamente el pico $C_{\max}$ en el suelo (aprox. $\propto 1/H_e^2$) y aleja $x_{C_{\max}}$ del foco.</li>
+            <li><strong>Atmósfera más inestable (A frente a F):</strong> $\sigma_z$ crece mucho más rápido → el penacho toca el suelo mucho <strong>más cerca</strong> ($x_{C_{\max}}$ menor), pero se diluye rápido a largas distancias. En clase <strong>F</strong> el penacho tarda kilómetros en bajar.</li>
+            <li><strong>¡Ojo con el factor $2$ al pasar a $z=0$!:</strong> En la ecuación general aparece $2\pi$ en el denominador, pero al evaluar en $z=0$ las dos exponenciales en $z$ se suman ($e^{-\dots} + e^{-\dots} = 2\,e^{-\dots}$), cancelando el $2$ y dejando <strong>$\pi\,u\,\sigma_y\,\sigma_z$</strong> (efecto de la reflexión total en el suelo).</li>
+          </ul>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — Modelos de dispersión en ingeniería ambiental actual</div>
+          <p>
+            Aunque el <strong>Modelo Gaussiano de Pasquill-Gifford</strong> sigue siendo la base conceptual de toda la ingeniería atmosférica, los estudios regulatorios actuales (EIA y Autorizaciones Ambientales Integradas) utilizan software de nueva generación que reemplaza las clases discretas A–F por parámetros continuos de capa límite (longitud de Monin-Obukhov) y considera terreno complejo y edificios: <strong>AERMOD</strong> (estándar regulatorio US EPA para corto alcance), <strong>CALPUFF</strong> (modelo lagrangiano de soplos para terreno complejo y $&gt;50\ \text{km}$), <strong>ADMS</strong> (Europa) y simulaciones <strong>CFD</strong> en entornos urbanos densos.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 5 -->
+      <!-- ===================================================================== -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Casos especiales: emisiones en línea y capa de inversión</h2>
+
+        <h3 id="s5-1">5.1. Emisiones en línea y emisiones superficiales (Diap. 96)</h3>
+        <p>
+          Para una <strong>fuente lineal infinita</strong> (ej. una autopista con tráfico continuo, caracterizada por una tasa de emisión lineal $q$ en $\text{g/(m}\cdot\text{s)}$), la dispersión lateral en $y$ se compensa a lo largo de la línea y desaparece $\sigma_y$. Para <strong>emisiones superficiales</strong> (ej. una ciudad o zona industrial) se aplica el <strong>principio de superposición</strong> (sumando focos elementales).
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Concentración a nivel del suelo ($z=0$) por fuente lineal infinita (Diap. 96)</span>
+          $$\text{Viento perpendicular:}\quad C(x,0,H_e) = \frac{2\,q}{\sqrt{2\pi}\,\sigma_z\,u}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$
+          $$\text{Viento oblicuo (ángulo }\phi\text{ con la línea):}\quad C(x,0,H_e) = \frac{2\,q}{\sin\phi\cdot \sqrt{2\pi}\,\sigma_z\,u}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$
+        </div>
+
+        <h3 id="s5-2">5.2. Dispersión bajo una capa de inversión térmica a altura $L$ (Diap. 97)</h3>
+        <p>
+          Si existe una <strong>capa de inversión térmica</strong> actuando como techo impermeable a una altura $L &gt; H_e$, el penacho se refleja hacia abajo al alcanzarla. Se definen <strong>3 zonas</strong> según la distancia crítica $x_L$ (donde $\sigma_z(x_L) = 0{,}47\,(L - H_e)$):
+        </p>
+        <ul>
+          <li><strong>Zona 1 ($x &lt; x_L$):</strong> el penacho aún no nota el techo → <strong>dispersión gaussiana normal</strong>.</li>
+          <li><strong>Zona 2 ($x_L &lt; x &lt; 2x_L$):</strong> zona de transición con reflexiones múltiples (interpolación entre zona 1 y 3).</li>
+          <li><strong>Zona 3 ($x &gt; 2x_L$):</strong> mezcla vertical completa entre el suelo y $L$ (<strong>no hay dispersión en $z$</strong>; distribución uniforme en altura $L$, solo gaussiana en $y$).</li>
+        </ul>
+
+        <div class="eq-card">
+          <span class="eq-label">Distancia crítica $x_L$ y concentración en zona totalmente mezclada ($x &gt; 2x_L$)</span>
+          $$x_L = \left(\frac{0{,}47\cdot(L - H_e)}{c}\right)^{1/d} \qquad;\qquad C(x,y,L) = \frac{Q}{\sqrt{2\pi}\,u\,\sigma_y\,L}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]$$
+        </div>
+
+        <figure>
+          <img src="img/fig10_dispersion_gaussiana_inversion.svg" alt="Curva gaussiana y dispersión bajo capa de inversión" />
+          <figcaption><strong>Figura 5.1.</strong> Efecto de $\sigma$ sobre la campana gaussiana (izquierda) y esquema de las 3 zonas de dispersión bajo una capa de inversión a altura $L$ (derecha).</figcaption>
+        </figure>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 En la industria real — ¿Por qué diseñar la chimenea sigue siendo clave junto a la depuración?</div>
+          <p>
+            La filosofía ambiental moderna prioriza siempre <strong>depurar en foco</strong> (la dilución no sustituye al tratamiento), pero el diseño de chimenea ($H$, diámetro $d$, velocidad $u_f \ge 15\text{–}20\ \text{m/s}$ para evitar <em>stack-tip downwash</em> y regla $H \ge 2\text{–}2{,}5\,H_{\text{edif}}$) sigue siendo obligatorio en proyectos industriales para garantizar que las emisiones residuales tras los filtros no generen episodios locales de inmisión ni malos olores bajo inversiones térmicas.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Bloques 2 a 5</h4>
+          <details>
+            <summary>1. En la ecuación de Davidson–Bryant, ¿qué error grave ocurre si introducimos $T_f$ y $T_a$ en grados Celsius en lugar de Kelvin?</summary>
+            <div class="quiz-ans">El denominador $T_f$ en $\frac{T_f - T_a}{T_f}$ cambiaría completamente el valor del cociente (¡incluso podría anularse o ser negativo!). Siempre deben usarse temperaturas absolutas en <strong>Kelvin ($\text{K}$)</strong>.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué en el Modelo Gaussiano para $z = 0$ desaparece el factor $2$ que figuraba en $2\pi u \sigma_y \sigma_z$?</summary>
+            <div class="quiz-ans">Por la hipótesis de <strong>reflexión total en el suelo</strong>: al sustituir $z = 0$, los dos términos verticales $\exp[-\frac{1}{2}(-H_e/\sigma_z)^2] + \exp[-\frac{1}{2}(H_e/\sigma_z)^2]$ son idénticos y suman $2\,\exp[-\frac{1}{2}(H_e/\sigma_z)^2]$, cancelando el $2$ del denominador.</div>
+          </details>
+          <details>
+            <summary>3. Bajo una capa de inversión a altura $L$, ¿por qué la concentración para $x &gt; 2x_L$ ya no depende de $z$ ni de $\sigma_z$?</summary>
+            <div class="quiz-ans">Porque tras múltiples reflexiones entre el suelo y el techo de inversión $L$, el contaminante queda <strong>uniformemente mezclado en toda la altura $L$</strong>; a partir de $2x_L$ solo sigue diluyéndose horizontalmente ($\sigma_y$).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 6: FICHA RESUMEN VISUAL 1 PÁGINA A4 -->
+      <!-- ===================================================================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:5px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+          <span class="badge badge-slate">TMAiS · Tema 3 (Parte 2 — Dispersión)</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:2px;margin-bottom:8px;font-size:1.2rem;">
+          <span class="sec-num">06</span> Mapa condensado de Dispersión Atmosférica (repaso 5 min)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Estabilidad y Penachos</h4>
+            <ul>
+              <li><strong>Adiabático seco:</strong> $-9{,}8\ ^\circ\text{C/km}$ ($-g/C_p$); <strong>húmedo:</strong> $\approx -7\ ^\circ\text{C/km}$.</li>
+              <li><strong>Superadiabático</strong> ($&lt;-9{,}8$) → inestable → <em>Looping</em> (dilución rápida).</li>
+              <li><strong>Subadiabático / Isotérmico</strong> → estable → <em>Coning</em> (dilución lenta).</li>
+              <li><strong>Inversión ($dT/dz&gt;0$)</strong> → muy estable → <em>Fanning</em> (sin mezcla $z$).</li>
+              <li><strong>Fumigation:</strong> inversión arriba + inestable abajo → humo al suelo (peligroso).</li>
+              <li><strong>Pasquill:</strong> A (muy inest.) → D (neutra) → F (estable). <strong>100% nuboso = D</strong> siempre.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Viento y Sobreelevación</h4>
+            <ul>
+              <li><strong>Perfil de viento:</strong> $u_z = u_{10}\,(z/10)^p$ (rural: $p=0{,}07\text{–}0{,}55$; urbano: $p=0{,}15\text{–}0{,}55$).</li>
+              <li><strong>Altura efectiva:</strong> $H_e = H + \Delta H$.</li>
+              <li><strong>Davidson–Bryant:</strong> $\Delta H = d\left(\dfrac{u_f}{u}\right)^{1{,}4}\left(1 + \dfrac{T_f - T_a}{T_f}\right)$ ($T$ en <strong>K</strong>!).</li>
+              <li><strong>Edificios cercanos:</strong> $H = 2\text{ a }2{,}5 \times H_{\text{edificio}}$.</li>
+              <li><strong>Límite penacho:</strong> $0{,}1\,C_{\max}$ a $\pm 2{,}15\sigma_y$ y $\pm 2{,}15\sigma_z$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Hipótesis y Ecuaciones Gaussianas</h4>
+            <ul>
+              <li><strong>6 hipótesis:</strong> $Q$ continua/constante; masa conservada + reflexión suelo; meteo estacionaria; $\rho_{\text{em}}=\rho_{\text{aire}}$; sin difusión en $x$; perfiles gaussianos (media 1 h) en $y,z$.</li>
+              <li><strong>Suelo ($z=0$):</strong> $C(x,y,0,H_e)=\dfrac{Q}{\pi u \sigma_y \sigma_z}e^{-\frac{1}{2}(y/\sigma_y)^2}e^{-\frac{1}{2}(H_e/\sigma_z)^2}$.</li>
+              <li><strong>Máximo suelo ($y=0$):</strong> $\sigma_z(x_{C_{\max}})=\dfrac{H_e}{\sqrt{2}} \Rightarrow C_{\max}=\dfrac{Q}{\pi u e \sigma_y \sigma_z}$.</li>
+              <li><strong>Emisión en suelo ($H_e=0, y=z=0$):</strong> $C=\dfrac{Q}{\pi u \sigma_y \sigma_z}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Línea e Inversión Térmica ($L$)</h4>
+            <ul>
+              <li><strong>Fuente lineal infinita ($z=0$):</strong> $C = \dfrac{2q}{\sin\phi\,\sqrt{2\pi}\,\sigma_z\,u}\exp\!\left[-\dfrac{1}{2}\left(\dfrac{H_e}{\sigma_z}\right)^2\right]$ ($\sin\phi=1$ si perpendicular).</li>
+              <li><strong>Área:</strong> principio de superposición.</li>
+              <li><strong>Inversión a altura $L$:</strong> $x_L = \left(\dfrac{0{,}47(L-H_e)}{c}\right)^{1/d}$.</li>
+              <li>$x&lt;x_L$: normal · $x_L&lt;x&lt;2x_L$: transición · $x&gt;2x_L$: uniforme en $z$:
+                $C(x,y,L)=\dfrac{Q}{\sqrt{2\pi}\,u\,\sigma_y\,L}\exp\!\left[-\dfrac{1}{2}\left(\dfrac{y}{\sigma_y}\right)^2\right]$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin:6px 0 0;">
+          <table style="font-size:0.76rem;">
+            <thead>
+              <tr>
+                <th class="num">Pasquill</th>
+                <th class="num">$p$ rural</th>
+                <th class="num">$p$ urbano</th>
+                <th class="num">$a$ ($\sigma_y=ax^b$)</th>
+                <th class="num">$b$</th>
+                <th class="num">$c$ ($\sigma_z=cx^d$)</th>
+                <th class="num">$d$</th>
+                <th class="num">$dT/dz$ ($^\circ\text{C/100m}$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num"><strong>A</strong></td><td class="num">0,07</td><td class="num">0,15</td><td class="num">0,527</td><td class="num">0,865</td><td class="num">0,28</td><td class="num">0,90</td><td class="num">$&lt; -1{,}9$</td></tr>
+              <tr><td class="num"><strong>B</strong></td><td class="num">0,07</td><td class="num">0,15</td><td class="num">0,371</td><td class="num">0,866</td><td class="num">0,23</td><td class="num">0,85</td><td class="num">$-1{,}9\text{ a }-1{,}7$</td></tr>
+              <tr><td class="num"><strong>C</strong></td><td class="num">0,10</td><td class="num">0,20</td><td class="num">0,209</td><td class="num">0,897</td><td class="num">0,22</td><td class="num">0,80</td><td class="num">$-1{,}7\text{ a }-1{,}5$</td></tr>
+              <tr><td class="num"><strong>D</strong></td><td class="num">0,15</td><td class="num">0,25</td><td class="num">0,128</td><td class="num">0,905</td><td class="num">0,20</td><td class="num">0,76</td><td class="num">$-1{,}5\text{ a }-0{,}5$</td></tr>
+              <tr><td class="num"><strong>E</strong></td><td class="num">0,35</td><td class="num">0,55</td><td class="num">0,098</td><td class="num">0,902</td><td class="num">0,15</td><td class="num">0,73</td><td class="num">$-0{,}5\text{ a }+1{,}5$</td></tr>
+              <tr><td class="num"><strong>F</strong></td><td class="num">0,55</td><td class="num">0,55</td><td class="num">0,065</td><td class="num">0,902</td><td class="num">0,12</td><td class="num">0,67</td><td class="num">$&gt; +1{,}5$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

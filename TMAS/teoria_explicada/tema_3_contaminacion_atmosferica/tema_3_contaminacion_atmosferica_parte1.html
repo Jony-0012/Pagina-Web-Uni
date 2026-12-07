@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 3 (Parte 1) — Contaminación Atmosférica | TMAiS · ETSEIB (UPC)</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-main: #1e293b;
+      --text-heading: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --accent-mid: #14b8a6;
+
+      --blue-bg: #eff6ff;
+      --blue-border: #2563eb;
+      --blue-text: #1e3a8a;
+
+      --green-bg: #f0fdf4;
+      --green-border: #16a34a;
+      --green-text: #14532d;
+
+      --amber-bg: #fffbeb;
+      --amber-border: #d97706;
+      --amber-text: #78350f;
+
+      --violet-bg: #f5f3ff;
+      --violet-border: #6d28d9;
+      --violet-text: #4c1d95;
+
+      --sidebar-w: 275px;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: var(--bg-page);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Fixed Sidebar TOC */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 22px 18px 32px;
+      border-right: 1px solid #1e293b;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-brand .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.14);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .sidebar-brand p {
+      margin: 4px 0 0;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list > li {
+      margin-bottom: 6px;
+    }
+
+    .toc-list a {
+      display: block;
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toc-list a:hover {
+      background: #1e293b;
+      color: #5eead4;
+    }
+
+    .toc-sub {
+      list-style: none;
+      margin: 2px 0 6px 10px;
+      padding-left: 8px;
+      border-left: 1px solid #334155;
+    }
+
+    .toc-sub a {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: #94a3b8;
+      padding: 3px 8px;
+    }
+
+    .toc-print-btn {
+      margin-top: 18px;
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toc-print-btn:hover {
+      background: #115e59;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 32px 44px 70px;
+      max-width: calc(980px + var(--sidebar-w));
+    }
+
+    .paper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 48px 54px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Hero Header */
+    .doc-header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 22px;
+      margin-bottom: 30px;
+    }
+
+    .doc-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+    }
+
+    .badge-slate {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .doc-header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .doc-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Headings */
+    h2.sec-title {
+      margin: 40px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h2.sec-title .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h4 {
+      margin: 16px 0 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 12px;
+      text-align: left;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .cat-term {
+      color: #475569;
+      font-style: italic;
+    }
+
+    /* Callout Boxes */
+    .box {
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0 18px;
+      border-left: 4px solid;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .box-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0.01em;
+    }
+
+    .box p:last-child, .box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .box-industry {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+    }
+    .box-industry .box-title { color: var(--blue-text); }
+
+    .box-update {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+    .box-update .box-title { color: var(--green-text); }
+
+    .box-exam {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+    .box-exam .box-title { color: var(--amber-text); }
+
+    .box-physics {
+      background: var(--violet-bg);
+      border-color: var(--violet-border);
+    }
+    .box-physics .box-title { color: var(--violet-text); }
+
+    /* Equation Block */
+    .eq-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .eq-label {
+      display: block;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .table-wrap.allow-break {
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #ffffff;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #f8fafc;
+      font-weight: 600;
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid #1e293b;
+    }
+
+    tbody td {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    td.num, th.num {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+    }
+
+    /* Figures */
+    figure {
+      margin: 18px 0 22px;
+      padding: 12px 14px 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    figure img, figure svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    figcaption strong {
+      color: var(--text-heading);
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0 16px;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .mini-card h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    /* Self-assessment Details */
+    .quiz-block {
+      margin: 22px 0 28px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .quiz-block h4 {
+      margin: 0 0 10px;
+      color: var(--text-heading);
+      font-size: 0.94rem;
+    }
+
+    .quiz-block details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+    }
+
+    .quiz-block details:last-child {
+      margin-bottom: 0;
+    }
+
+    .quiz-block summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text-heading);
+    }
+
+    .quiz-ans {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.84rem;
+      color: #334155;
+    }
+
+    /* Summary Sheet (1-page A4) */
+    .summary-sheet {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 3px solid var(--accent);
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sum-box {
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 9px 11px;
+      background: #f8fafc;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      break-inside: avoid;
+    }
+
+    .sum-box h4 {
+      margin: 0 0 5px;
+      font-size: 0.84rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .sum-box ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .sum-box li {
+      margin-bottom: 2px;
+    }
+
+    /* ICQA Pill Colors */
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pill-green { background: #dcfce7; color: #166534; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-gray  { background: #e2e8f0; color: #334155; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 18px; }
+      .paper { padding: 22px 20px; }
+      .grid-2, .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Strict Print / PDF A4 Rules */
+    @page {
+      size: A4;
+      margin: 16mm 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html { font-size: 10pt; }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a;
+      }
+
+      .sidebar, .toc-print-btn {
+        display: none !important;
+      }
+
+      .layout { display: block; }
+
+      .main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .paper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+      }
+
+      h1, h2, h3, h4 {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .box, .eq-card, figure, .mini-card, .quiz-block, .sum-box {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .table-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .table-wrap.allow-break {
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      thead { display: table-header-group; }
+
+      .grid-2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+      }
+
+      .summary-sheet {
+        break-before: page !important;
+        page-break-before: always !important;
+        margin-top: 0 !important;
+        padding-top: 2px !important;
+      }
+
+      .summary-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        margin-bottom: 8px !important;
+      }
+
+      .sum-box {
+        padding: 7px 9px !important;
+        font-size: 7.8pt !important;
+        line-height: 1.38 !important;
+      }
+
+      .sum-box h4 {
+        font-size: 8.2pt !important;
+        margin-bottom: 3px !important;
+      }
+
+      .quiz-block details {
+        border: 1px solid #cbd5e1;
+      }
+
+      .quiz-block details summary {
+        list-style: none;
+      }
+
+      .quiz-block details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .quiz-block details:not([open]) .quiz-ans {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR TOC -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TMAiS · ETSEIB (UPC)</span>
+      <h2>Tema 3 (Parte 1)<br/>Contaminación Atmosférica</h2>
+      <p>3.º GETI · Apuntes teóricos visuales + datos 2026</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Fundamentos y Normativa</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Combustión y origen</a></li>
+          <li><a href="#s1-2">1.2 Aire limpio y fuentes</a></li>
+          <li><a href="#s1-3">1.3 Emisión vs. Inmisión</a></li>
+          <li><a href="#s1-4">1.4 Marco normativo</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Principales Contaminantes y Smog</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 SO₂, NOₓ y O₃</a></li>
+          <li><a href="#s2-2">2.2 H₂S, CO, PST y COV</a></li>
+          <li><a href="#s2-3">2.3 Smog fotoquímico vs. sulfuroso</a></li>
+          <li><a href="#s2-4">2.4 Metales pesados, HCl y Cl₂</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Efectos a Meso y Macroescala</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Lluvia ácida</a></li>
+          <li><a href="#s3-2">3.2 Capa de ozono</a></li>
+          <li><a href="#s3-3">3.3 Efecto invernadero y clima</a></li>
+          <li><a href="#s3-4">3.4 Kioto, París y Fit for 55</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Vigilancia (XVPCA) e ICQA</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Técnicas de medición</a></li>
+          <li><a href="#s4-2">4.2 Red XVPCA</a></li>
+          <li><a href="#s4-3">4.3 Índice ICQA e ICA 2026</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-5">5. Sistemas de Depuración de Gases</a>
+        <ul class="toc-sub">
+          <li><a href="#s5-1">5.1 Clasificación global</a></li>
+          <li><a href="#s5-2">5.2 Cámaras de sedimentación</a></li>
+          <li><a href="#s5-3">5.3 Ciclones (Zenz y Lapple)</a></li>
+          <li><a href="#s5-4">5.4 Lavadores (Scrubbers)</a></li>
+          <li><a href="#s5-5">5.5 Filtros de tejido (mangas)</a></li>
+          <li><a href="#s5-6">5.6 Electrofiltros (ESP)</a></li>
+          <li><a href="#s5-7">5.7 Comparativa de partículas</a></li>
+          <li><a href="#s5-8">5.8 Absorción de gases</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">6. Ficha Resumen Visual (1 pág.)</a></li>
+    </ul>
+
+    <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+  </aside>
+
+  <!-- MAIN DOCUMENT -->
+  <main class="main">
+    <article class="paper">
+
+      <!-- HEADER -->
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TMAiS · Tema 3 · Parte 1</span>
+          <span class="badge badge-slate">ETSEIB — UPC (3.º GETI)</span>
+          <span class="badge badge-slate">Actualizado 2026</span>
+        </div>
+        <h1>Contaminación Atmosférica: Prevención y Tratamientos (Parte 1)</h1>
+        <p class="doc-subtitle">
+          Fundamentos de contaminación del aire, contaminantes criterio, smog, efectos globales, vigilancia (XVPCA / ICQA) y sistemas industriales de depuración de partículas y absorción de gases.
+        </p>
+      </header>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 1 -->
+      <!-- ===================================================================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Introducción, definiciones y marco normativo</h2>
+
+        <h3 id="s1-1">1.1. La combustión como origen principal y la autodepuración atmosférica</h3>
+        <p>
+          La contaminación del aire es un fenómeno inherente a la sociedad industrial moderna cuya causa antropogénica principal es la <strong>combustión</strong>. En una <strong>combustión perfecta o estequiométrica</strong>, el carbono y el hidrógeno de un combustible ideal reaccionan con el oxígeno del aire para producir únicamente calor, luz, dióxido de carbono ($\text{CO}_2$) y vapor de agua ($\text{H}_2\text{O}$).
+        </p>
+        <p>
+          Sin embargo, en la práctica industrial nunca se produce una combustión ideal. Tres factores generan <strong>productos secundarios contaminantes</strong>: (1) las <strong>impurezas del combustible</strong> (azufre, cenizas, metales), (2) una <strong>relación aire/combustible incorrecta</strong> (defecto de oxígeno o mala mezcla), y (3) <strong>temperaturas de combustión demasiado altas o demasiado bajas</strong>. Como resultado se emiten $\text{CO}$, $\text{SO}_x$, $\text{NO}_x$, cenizas volantes e hidrocarburos inquemados.
+        </p>
+        <p>
+          Aunque las emisiones globales totales de origen <strong>natural</strong> (incendios forestales, descomposición de vegetación, tormentas de polvo, erupciones volcánicas) superan en masa total a las antropogénicas para muchos gases y partículas, se dispersan por todo el planeta y generan concentraciones medias muy bajas. La atmósfera posee capacidad de <strong>autodepuración</strong> mediante tres mecanismos principales: <strong>precipitación</strong> (lavado por lluvia), <strong>oxidación química</strong> y <strong>absorción en océanos y suelos</strong>.
+        </p>
+        <p>
+          Por el contrario, las emisiones <strong>antropogénicas</strong> se concentran en regiones geográficas reducidas (ciudades, corredores industriales y puertos), superando la capacidad local de dilución y provocando impactos graves sobre la salud humana, ecosistemas, cultivos y patrimonio arquitectónico.
+        </p>
+
+        <h3 id="s1-2">1.2. Definición de contaminación, aire «limpio» y clasificación de fuentes</h3>
+        <p>
+          Se define la <strong>contaminación atmosférica</strong> como <em>la presencia en la atmósfera exterior de uno o más contaminantes, o de sus combinaciones, en cantidades y durante un tiempo tales que puedan afectar a la vida humana, animal o vegetal, al patrimonio o al bienestar y ejercicio de las actividades</em>.
+        </p>
+        <p>
+          Por su parte, un <strong>contaminante atmosférico</strong> es <em>cualquier sustancia presente en la atmósfera en concentraciones superiores a las naturales, tanto si es ajena al aire como si forma parte de su composición habitual</em>. Para establecer esta línea base, los apuntes definen la composición del <strong>aire atmosférico seco «neto» o «normal»</strong> (área rural u oceánica alejada de focos):
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente del aire seco</th>
+                <th class="num">Volumen (%) — Diap. 6</th>
+                <th class="num">Concentración (ppm) — Diap. 6</th>
+                <th>Observación / Estado 2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Nitrógeno ($\text{N}_2$)</strong></td><td class="num">78,090 ± 0,004</td><td class="num">780 900</td><td>Gas inerte mayoritario (forma $\text{NO}_x$ térmicos a alta $T$)</td></tr>
+              <tr><td><strong>Oxígeno ($\text{O}_2$)</strong></td><td class="num">20,940 ± 0,002</td><td class="num">209 400</td><td>Comburente esencial</td></tr>
+              <tr><td><strong>Argón ($\text{Ar}$)</strong></td><td class="num">0,930 ± 0,001</td><td class="num">9 300</td><td>Gas noble inerte</td></tr>
+              <tr><td><strong>Dióxido de carbono ($\text{CO}_2$)</strong></td><td class="num">0,039 ± 0,001</td><td class="num">390</td><td><strong>Actual 2025–2026: ~427 ppm (0,0427%)</strong></td></tr>
+              <tr><td>Neón ($\text{Ne}$) / Helio ($\text{He}$)</td><td class="num">—</td><td class="num">18 / 5,2</td><td>Gases traza nobles</td></tr>
+              <tr><td><strong>Metano ($\text{CH}_4$)</strong></td><td class="num">—</td><td class="num">1,2</td><td><strong>Actual 2025: 1,948 ppm (1 948 ppb)</strong></td></tr>
+              <tr><td>Kriptón ($\text{Kr}$) / Hidrógeno ($\text{H}_2$) / Xenón ($\text{Xe}$)</td><td class="num">—</td><td class="num">0,5 / 0,5 / 0,08</td><td>Trazas estables</td></tr>
+              <tr><td>Dióxido de nitrógeno ($\text{NO}_2$) / Ozono ($\text{O}_3$)</td><td class="num">—</td><td class="num">0,02 / 0,01–0,04</td><td>Fondo rural natural</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — Concentración real de $\text{CO}_2$ y $\text{CH}_4$ en el aire</div>
+          <p>
+            Según el <strong>Boletín de Gases de Efecto Invernadero n.º 22 de la OMM (WMO, octubre 2026)</strong> y el observatorio de Mauna Loa (<strong>NOAA</strong>), la media superficial global en 2025 alcanzó <strong>$426{,}8\ \text{ppm}$ de $\text{CO}_2$</strong> (media anual de Mauna Loa en 2025: $427{,}35\ \text{ppm}$, con pico estacional de $432{,}34\ \text{ppm}$ en mayo de 2026) y <strong>$1{,}948\ \text{ppm}$ ($1948\ \text{ppb}$) de $\text{CH}_4$</strong>. <em>(En la diapositiva 6 de los apuntes aparecen $390\ \text{ppm}$ de $\text{CO}_2$ —valor de ~2010— y $1{,}2\ \text{ppm}$ de $\text{CH}_4$.)</em>
+          </p>
+        </div>
+
+        <h3 id="s1-3">1.3. Cadena Emisión → Transmisión → Inmisión y tipos de contaminantes</h3>
+        <p>
+          La física de la contaminación atmosférica se estructura en tres fases bien diferenciadas que nunca deben confundirse:
+        </p>
+        <ul>
+          <li><strong>Emisión (<span class="cat-term">emissió</span>):</strong> liberación directa de contaminantes desde una fuente (chimenea, tubo de escape, foco difuso) hacia la atmósfera. Se controla en origen mediante límites de emisión y equipos de depuración.</li>
+          <li><strong>Transmisión (<span class="cat-term">transmissió</span>):</strong> conjunto de procesos que sufren los contaminantes una vez liberados: transporte por el viento, dispersión turbulenta, acumulación, degradación y <strong>reacciones fisicoquímicas</strong> condicionadas por la meteorología y la topografía.</li>
+          <li><strong>Inmisión (<span class="cat-term">immissió</span>):</strong> concentración de cada contaminante medida en un punto determinado de la atmósfera ambiente, <strong>con independencia de la fuente de procedencia</strong>. Son los niveles de inmisión los que determinan el efecto real sobre la salud, los ecosistemas y el patrimonio.</li>
+        </ul>
+
+        <!-- SVG DIAGRAM 1: EMISIÓN -> TRANSMISIÓN -> INMISIÓN + FUENTES -->
+        <figure>
+          <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+            </defs>
+            <rect width="820" height="265" rx="8" fill="#f8fafc"/>
+            <text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">Proceso integral de la contaminación atmosférica y clasificación de fuentes (Diap. 7–8)</text>
+
+            <!-- Col 1: Fuentes / Emisión -->
+            <rect x="20" y="42" width="242" height="205" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+            <rect x="20" y="42" width="242" height="28" rx="7" fill="#0f766e"/>
+            <text x="141" y="61" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1. EMISIÓN (Fuentes)</text>
+
+            <rect x="30" y="78" width="222" height="84" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="38" y="93" font-size="10.5" font-weight="700" fill="#1e3a8a">Artificiales (Antropogénicas)</text>
+            <text x="38" y="108" font-size="9.5" fill="#334155">• <tspan font-weight="600">Móviles:</tspan> coches, buses, camiones,</text>
+            <text x="45" y="120" font-size="9.5" fill="#334155">trenes, barcos, aviación.</text>
+            <text x="38" y="135" font-size="9.5" fill="#334155">• <tspan font-weight="600">Fijas:</tspan> químicas, refinerías, térmicas,</text>
+            <text x="45" y="147" font-size="9.5" fill="#334155">fundiciones, gasolineras, hogares.</text>
+
+            <rect x="30" y="168" width="222" height="70" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+            <text x="38" y="183" font-size="10.5" font-weight="700" fill="#166534">Naturales</text>
+            <text x="38" y="198" font-size="9.5" fill="#334155">• Erosión (polvo), incendios forestales,</text>
+            <text x="45" y="211" font-size="9.5" fill="#334155">volcanes (SO₂, H₂SO₄, cenizas),</text>
+            <text x="45" y="224" font-size="9.5" fill="#334155">descomposición orgánica (CO₂, CH₄, H₂S).</text>
+
+            <!-- Arrow 1 -->
+            <line x1="264" y1="145" x2="298" y2="145" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+
+            <!-- Col 2: Transmisión -->
+            <rect x="304" y="42" width="212" height="205" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+            <rect x="304" y="42" width="212" height="28" rx="7" fill="#d97706"/>
+            <text x="410" y="61" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2. TRANSMISIÓN (Atmósfera)</text>
+
+            <text x="316" y="92" font-size="10.5" font-weight="700" fill="#92400e">Factores condicionantes:</text>
+            <text x="316" y="110" font-size="10" fill="#334155">• Meteorología (viento, estabilidad,</text>
+            <text x="324" y="123" font-size="10" fill="#334155">inversión térmica, radiación UV)</text>
+            <text x="316" y="140" font-size="10" fill="#334155">• Topografía (valles, costas, islas</text>
+            <text x="324" y="153" font-size="10" fill="#334155">de calor urbanas)</text>
+            <text x="316" y="170" font-size="10" fill="#334155">• Reacciones fisicoquímicas:</text>
+            <rect x="316" y="180" width="188" height="54" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+            <text x="410" y="197" font-size="9.8" font-weight="700" fill="#78350f" text-anchor="middle">Primarios → Secundarios</text>
+            <text x="410" y="212" font-size="9.2" fill="#334155" text-anchor="middle">SO₂ → H₂SO₄ · NOₓ+COV+hν → O₃</text>
+            <text x="410" y="226" font-size="9.2" fill="#334155" text-anchor="middle">Transporte, dilución, deposición</text>
+
+            <!-- Arrow 2 -->
+            <line x1="518" y1="145" x2="552" y2="145" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+
+            <!-- Col 3: Inmisión -->
+            <rect x="558" y="42" width="242" height="205" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+            <rect x="558" y="42" width="242" height="28" rx="7" fill="#dc2626"/>
+            <text x="679" y="61" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">3. INMISIÓN (Receptores)</text>
+
+            <text x="570" y="92" font-size="10.2" font-weight="700" fill="#991b1b">Concentración ambiente real</text>
+            <text x="570" y="106" font-size="9.5" fill="#475569">(independiente de la fuente de origen)</text>
+
+            <rect x="570" y="118" width="218" height="116" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="580" y="136" font-size="10" font-weight="700" fill="#991b1b">Efectos evaluados:</text>
+            <text x="580" y="154" font-size="9.8" fill="#334155">• Salud humana y animal</text>
+            <text x="580" y="172" font-size="9.8" fill="#334155">• Vegetación, cultivos y aguas</text>
+            <text x="580" y="190" font-size="9.8" fill="#334155">• Patrimonio y edificaciones</text>
+            <text x="580" y="212" font-size="9.5" font-weight="600" fill="#0f766e">→ Se evalúa frente a valores límite</text>
+            <text x="588" y="225" font-size="9.5" font-weight="600" fill="#0f766e">de calidad del aire (XVPCA / ICQA)</text>
+          </svg>
+          <figcaption><strong>Figura 1.1.</strong> Cadena emisión–transmisión–inmisión y clasificación de fuentes de contaminación atmosférica.</figcaption>
+        </figure>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clave conceptual — Emisión vs. Inmisión y Primarios vs. Secundarios</div>
+          <ul>
+            <li><strong>Emisión ≠ Inmisión:</strong> La emisión se mide <em>en la chimenea o foco</em> (p. ej., $\text{mg/Nm}^3$ o $\text{kg/h}$); la inmisión es la concentración <em>en el aire que respiramos</em> (p. ej., $\mu\text{g/m}^3$), sin distinguir qué foco la produjo. La normativa de calidad del aire fija valores límite de <strong>inmisión</strong>.</li>
+            <li><strong>Contaminante primario vs. secundario:</strong> Un contaminante <strong>primario</strong> se emite directamente desde la fuente ($\text{SO}_2$, $\text{NO}$, $\text{CO}$, $\text{PST}$, $\text{H}_2\text{S}$). Un contaminante <strong>secundario</strong> no se emite como tal, sino que se forma mediante reacciones químicas en la atmósfera (ejemplos prototípicos: <strong>ozono troposférico $\text{O}_3$</strong>, $\text{H}_2\text{SO}_4$, $\text{HNO}_3$, PAN y gran parte del $\text{NO}_2$).</li>
+          </ul>
+        </div>
+
+        <h3 id="s1-4">1.4. Marco normativo: niveles de emisión e inmisión</h3>
+        <p>
+          En las diapositivas 9 y 10 se presentan dos tablas de referencia históricas que ilustran cómo la legislación separa el control en foco (emisión) del control en aire ambiente (inmisión):
+        </p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Niveles de emisión (legislación española clásica, Diap. 9)</h4>
+            <p style="font-size:0.83rem;margin-bottom:6px;">Valores límite genéricos de referencia histórica (Decreto 833/1975):</p>
+            <ul style="font-size:0.82rem;margin-bottom:0;">
+              <li>Partículas sólidas: <code>150 mg/Nm³</code></li>
+              <li>$\text{SO}_2$: <code>4300 mg/Nm³</code></li>
+              <li>$\text{CO}$: <code>500 ppm</code> · $\text{NO}_x$: <code>300 ppm</code></li>
+              <li>Flúor total: <code>40 mg/Nm³</code> (húmedas) / <code>80 mg/Nm³</code> (secas)</li>
+              <li>$\text{Cl}_2$: <code>230 mg/Nm³</code> · $\text{HCl}$: <code>460 mg/Nm³</code> · $\text{H}_2\text{S}$: <code>10 mg/Nm³</code></li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Estándares primarios EPA históricos (Diap. 10)</h4>
+            <p style="font-size:0.83rem;margin-bottom:6px;"><em>Estándar primario = nivel necesario para proteger la salud pública con margen de seguridad:</em></p>
+            <ul style="font-size:0.82rem;margin-bottom:0;">
+              <li>$\text{CO}$: <code>10 000 µg/m³</code> (8 h, 9 ppm) / <code>40 000 µg/m³</code> (1 h, 35 ppm)</li>
+              <li>Hidrocarburos: <code>160 µg/m³</code> (3 h) · $\text{Pb}$: <code>1,5 µg/m³</code> (mensual)</li>
+              <li>$\text{NO}_2$: <code>100 µg/m³</code> (anual) / <code>500 µg/m³</code> (1 h)</li>
+              <li>Oxidantes fotoquímicos: <code>240 µg/m³</code> (1 h)</li>
+              <li>$\text{SO}_2$: <code>80 µg/m³</code> (anual) / <code>365 µg/m³</code> (24 h)</li>
+              <li>PST: <code>75 µg/m³</code> (geom. anual) / <code>260 µg/m³</code> (24 h)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — Normativa vigente en Europa, España y EE. UU.</div>
+          <ul>
+            <li><strong>Emisiones industriales (UE / España):</strong> El antiguo Decreto 833/1975 fue sustituido por la <strong>Ley 34/2007</strong> (y RD 100/2011) y, para grandes instalaciones, por la <strong>Directiva de Emisiones Industriales revisada (IED 2.0, Directiva (UE) 2024/1785)</strong>. Hoy los límites de emisión son muchísimo más estrictos y se fijan por sector mediante las <strong>MTD/BAT</strong> (Mejores Técnicas Disponibles, documentos BREF): p. ej., en grandes instalaciones de combustión o incineradoras, partículas $&lt; 5\text{–}10\ \text{mg/Nm}^3$ y $\text{SO}_2$ $&lt; 50\text{–}200\ \text{mg/Nm}^3$.</li>
+            <li><strong>Calidad del aire / Inmisión (UE):</strong> La nueva <strong>Directiva (UE) 2024/2881</strong> (en vigor desde dic. 2024, sustituyendo a la 2008/50/CE) establece límites vinculantes para <strong>2030</strong> mucho más próximos a las Guías OMS 2021:
+              <strong>$\text{PM}_{2.5}$ anual $\le 10\ \mu\text{g/m}^3$</strong> (antes 25), <strong>$\text{PM}_{10}$ anual $\le 20\ \mu\text{g/m}^3$</strong> (antes 40), <strong>$\text{NO}_2$ anual $\le 20\ \mu\text{g/m}^3$</strong> (antes 40), y <strong>$\text{SO}_2$ diario $\le 50\ \mu\text{g/m}^3$</strong> (máx. 18 superaciones/año).</li>
+            <li><strong>Estándares primarios EPA (NAAQS 2024–2026):</strong> Sustituyeron las PST por $\text{PM}_{2.5}$ (<strong>$9{,}0\ \mu\text{g/m}^3$ anual</strong> tras la reforma de 2024; $35\ \mu\text{g/m}^3$ en 24 h) y $\text{PM}_{10}$ ($150\ \mu\text{g/m}^3$ en 24 h), $\text{O}_3$ a $0{,}070\ \text{ppm}$ (8 h) y $\text{Pb}$ a $0{,}15\ \mu\text{g/m}^3$ (media móvil 3 meses, 10 veces más estricto que la tabla histórica).</li>
+          </ul>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 En la industria real — ¿Qué significa el «Nm³» y por qué importa?</div>
+          <p>
+            Los límites de emisión se expresan en <code>mg/Nm³</code> (miligramos por metro cúbico en <strong>condiciones normales</strong>: $0\ ^\circ\text{C}$ y $1\ \text{atm}$, normalmente <strong>base seca</strong> y referidos a un porcentaje fijo de $\text{O}_2$, p. ej. $6\%$ o $11\%$). ¿Por qué se fija el $\% \text{O}_2$ de referencia? Para impedir que una planta «haga trampas» inyectando aire limpio en la chimenea para diluir la concentración sin reducir los $\text{kg/h}$ reales de contaminante.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Bloque 1</h4>
+          <details>
+            <summary>1. ¿Por qué las emisiones antropogénicas causan más problemas de contaminación que las naturales si estas últimas tienen una masa global superior?</summary>
+            <div class="quiz-ans">Porque las emisiones naturales se distribuyen y dispersan a escala planetaria dando concentraciones medias muy bajas que la atmósfera autodepura (precipitación, oxidación y absorción), mientras que las antropogénicas se concentran en zonas geográficas reducidas (ciudades e industrias), superando la capacidad local de dilución.</div>
+          </details>
+          <details>
+            <summary>2. Verdadero o Falso: «El nivel de inmisión de $\text{NO}_2$ en el Eixample de Barcelona es la concentración que sale por el tubo de escape de los vehículos».</summary>
+            <div class="quiz-ans"><strong>Falso.</strong> Lo que sale por el tubo de escape es la <em>emisión</em>. La <em>inmisión</em> es la concentración medida en la atmósfera ambiente del Eixample como resultado de todas las emisiones y su transmisión/transformación, con independencia de la fuente concreta de procedencia.</div>
+          </details>
+          <details>
+            <summary>3. ¿Qué diferencia hay entre un contaminante primario y uno secundario?</summary>
+            <div class="quiz-ans">Un contaminante <strong>primario</strong> es emitido directamente por una fuente (ej. $\text{SO}_2$, $\text{CO}$, $\text{NO}$), mientras que uno <strong>secundario</strong> se genera en la atmósfera mediante reacciones químicas a partir de precursores (ej. $\text{O}_3$ troposférico, $\text{H}_2\text{SO}_4$, PAN).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 2 -->
+      <!-- ===================================================================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Principales contaminantes atmosféricos y episodios de smog</h2>
+
+        <h3 id="s2-1">2.1. Dióxido de azufre ($\text{SO}_2$), óxidos de nitrógeno ($\text{NO}_x$) y ozono ($\text{O}_3$)</h3>
+
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:15%;">Contaminante</th>
+                <th style="width:52%;">Características fisicoquímicas y efectos clave</th>
+                <th style="width:33%;">Fuentes antropogénicas principales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>$\text{SO}_2$</strong><br/><span class="cat-term">Diòxid de sofre</span><br/><small>(Primario)</small></td>
+                <td>
+                  • Gas incoloro de olor fuerte y sofocante ($&gt;3\ \text{ppm}$).<br/>
+                  • En atmósfera húmeda se oxida a $\text{H}_2\text{SO}_4$ (deposición ácida):
+                  $$\text{SO}_2 + \text{OH}^\bullet \to \text{HOSO}_2^\bullet \xrightarrow{+\text{O}_2} \text{SO}_3 + \text{HO}_2^\bullet \xrightarrow{+\text{H}_2\text{O}} \text{H}_2\text{SO}_4$$
+                  • Reduce la visibilidad a partir de $&gt;0{,}1\ \text{ppm}$ (a $10\ \text{ppm}$ y $50\%$ HR, visibilidad $\approx 8\ \text{km}$).<br/>
+                  • Los sulfatos ($\text{SO}_4^{2-}$) forman partículas finas ($&lt;2\ \mu\text{m}$, pico $0{,}2\text{–}0{,}9\ \mu\text{m}$) que penetran en las vías respiratorias.<br/>
+                  • Daña la vegetación (umbral $0{,}3\ \text{ppm}$, 8 h), corroe metales y ataca carbonatos (mármoles) transformándolos en sulfatos solubles. Interviene en el <strong>smog sulfuroso</strong>.
+                </td>
+                <td>
+                  • Refinerías de petróleo<br/>
+                  • Transporte (históricamente gasoil; hoy sobre todo transporte marítimo)<br/>
+                  • Centrales térmicas y combustión de carbón/fuelóleo<br/>
+                  • Cementeras, siderurgia no férrica y producción de $\text{H}_2\text{SO}_4$
+                </td>
+              </tr>
+              <tr>
+                <td><strong>$\text{NO}_x$ ($\text{NO}, \text{NO}_2$)</strong><br/><span class="cat-term">Òxids de nitrogen</span><br/><small>(NO: primario;<br/>NO₂: sobre todo secundario)</small></td>
+                <td>
+                  • De los 7 óxidos conocidos ($\text{NO}, \text{NO}_2, \text{NO}_3, \text{N}_2\text{O}_3, \text{N}_2\text{O}, \text{N}_2\text{O}_4, \text{N}_2\text{O}_5$), destacan $\text{NO}$ y $\text{NO}_2$. El $\text{NO}$ supone ~95% de las emisiones pero se oxida rápido a $\text{NO}_2$; por ello los límites se expresan como $\text{NO}_2$.<br/>
+                  • $\text{NO}_2$: gas <strong>marrón-rojizo</strong>, olor irritante, tóxico a altas concentraciones.<br/>
+                  • Precursor clave del <strong>smog fotoquímico</strong>: $\text{Hidrocarburos} + \text{NO}_x + \text{luz} \to \text{Smog fotoquímico}$.<br/>
+                  • Con $\text{OH}^\bullet$ forma <strong>ácido nítrico ($\text{HNO}_3$)</strong> (lluvia ácida y corrosión metálica).<br/>
+                  • Absorbe luz visible (reduce visibilidad desde $0{,}25\ \text{ppm}$; a $8\text{–}10\ \text{ppm}$, visibilidad $1{,}5\text{–}2\ \text{km}$). Afecta cultivos ($0{,}25\text{–}1\ \text{ppm}$).
+                </td>
+                <td>
+                  • Transporte rodado (diésel y gasolina)<br/>
+                  • Centrales térmicas y calderas (gas natural, líquidos y sólidos)<br/>
+                  • Incineradoras, cementeras, fábricas de vidrio y refinerías
+                </td>
+              </tr>
+              <tr>
+                <td><strong>$\text{O}_3$</strong><br/><span class="cat-term">Ozó troposfèric</span><br/><small>(Secundario)</small></td>
+                <td>
+                  • Gas incoloro de olor característico («agradable» en trazas), <strong>fuertemente oxidante e irritante</strong> (ojos, nariz, garganta, cefalea y disnea $&gt;200\ \mu\text{g/m}^3$).<br/>
+                  • Fondo rural en Cataluña: $50\ \mu\text{g/m}^3$ (invierno) y $70\ \mu\text{g/m}^3$ (verano). Concentraciones europeas 3–4× superiores a la era preindustrial.<br/>
+                  • <strong>Umbrales en apuntes (diap. 13):</strong> vegetación $65\ \mu\text{g/m}^3$ (24 h) o $200\ \mu\text{g/m}^3$ (1 h); salud $110\ \mu\text{g/m}^3$ (8 h); información $180\ \mu\text{g/m}^3$ (1 h); alerta $360\ \mu\text{g/m}^3$ (1 h, antiguo).
+                </td>
+                <td>
+                  • <strong>Sin fuente emisora directa</strong> (100% secundario).<br/>
+                  • Origen fotoquímico por acción de la radiación solar UV sobre $\text{NO}_x$ y COV/hidrocarburos.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — Umbrales legales actuales de $\text{O}_3$ en la UE</div>
+          <p>
+            Bajo la normativa europea vigente (Directiva 2008/50/CE y nueva <strong>Directiva (UE) 2024/2881</strong>), el <strong>umbral de información</strong> a la población se mantiene en <strong>$180\ \mu\text{g/m}^3$ (media horaria)</strong>, pero el <strong>umbral de alerta</strong> es <strong>$240\ \mu\text{g/m}^3$ (medido o previsto durante 3 h consecutivas)</strong> —no $360\ \mu\text{g/m}^3$ como indicaba la directiva antigua recogida en la diap. 13— y el valor objetivo de protección de la salud es <strong>$120\ \mu\text{g/m}^3$</strong> (máxima diaria de medias móviles octohorarias).
+          </p>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clave conceptual — Los dos rostros del ozono ($\text{O}_3$)</div>
+          <p>
+            Nunca confundas el <strong>ozono estratosférico</strong> (entre 19 y 23 km de altitud, filtro natural beneficioso frente a la radiación UV-B) con el <strong>ozono troposférico</strong> (a nivel del suelo, contaminante secundario tóxico, oxidante y gas de efecto invernadero). Además, el ozono suele alcanzar máximos <strong>a sotavento de las ciudades y en áreas rurales</strong> (p. ej., Plana de Vic), porque en el centro urbano el exceso de $\text{NO}$ fresco destruye parte del $\text{O}_3$ ($\text{NO} + \text{O}_3 \to \text{NO}_2 + \text{O}_2$).
+          </p>
+        </div>
+
+        <h3 id="s2-2">2.2. $\text{H}_2\text{S}$, $\text{CO}$, Materia Particulada (PST / $\text{PM}_{10}$ / $\text{PM}_{2.5}$) y COV</h3>
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:16%;">Contaminante</th>
+                <th style="width:50%;">Características y efectos</th>
+                <th style="width:34%;">Fuentes antropogénicas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>$\text{H}_2\text{S}$</strong><br/><span class="cat-term">Sulfur d'hidrogen</span></td>
+                <td>Gas incoloro de olor muy fuerte a «huevos podridos» con <strong>umbral olfativo bajísimo ($2\ \text{ppb}$)</strong>. Altamente tóxico en concentraciones elevadas y exposiciones cortas.</td>
+                <td>Pasta de papel, refinerías, curtido de pieles (<span class="cat-term">adobament de pells</span>), depuradoras de aguas residuales (EDAR).</td>
+              </tr>
+              <tr>
+                <td><strong>$\text{CO}$</strong><br/><span class="cat-term">Monòxid de carboni</span></td>
+                <td>Gas incoloro e inodoro, muy estable (vida media atmosférica: <strong>2–4 meses</strong>). Tóxico $&gt;100\ \text{ppm}$ (mareos, cefalea, fatiga) y <strong>mortal $&gt;750\ \text{ppm}$</strong> (bloquea la hemoglobina). Excelente indicador de tráfico urbano.</td>
+                <td>Transporte (principalmente vehículos de gasolina en combustión incompleta), térmicas, incineradoras, quemas agrícolas, refinerías, cementeras, vidrio y cerámica.</td>
+              </tr>
+              <tr>
+                <td><strong>PST / PM</strong><br/><span class="cat-term">Partícules en suspensió</span></td>
+                <td>Materia sólida o líquida suspendida en el aire:<br/>
+                  • <strong>ST:</strong> $d_p &lt; 30\ \mu\text{m}$ · <strong>$\text{PM}_{10}$:</strong> $d_p &lt; 10\ \mu\text{m}$ (torácicas)<br/>
+                  • <strong>$\text{PM}_{2.5}$:</strong> $d_p &lt; 2{,}5\ \mu\text{m}$ (respirables, llegan a alvéolos)<br/>
+                  • <strong>FN (<span class="cat-term">fums negres</span>):</strong> $d_p &lt; 1\ \mu\text{m}$</td>
+                <td>Térmicas, fundiciones, molienda (<span class="cat-term">molturació</span>), incineradoras, plantas asfálticas, vidrio, cerámica, combustión, transporte, cementeras, minería, áridos, quemas agrícolas.</td>
+              </tr>
+              <tr>
+                <td><strong>HCT / COV</strong><br/><span class="cat-term">Hidrocarburs / VOC</span></td>
+                <td>Compuestos de $\text{C}$ e $\text{H}$ (y derivados orgánicos volátiles). Precursores clave del <strong>smog fotoquímico</strong>; combinados con otros compuestos causan malos olores.</td>
+                <td>Evaporaciones y combustiones orgánicas, transporte, pinturas, fugas de procesos, refinerías, industria química, EDAR, curtidurías y uso de disolventes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s2-3">2.3. Smog (<span class="cat-term">smoke + fog</span>): niebla fotoquímica vs. niebla sulfurosa</h3>
+        <p>
+          El término <strong>smog</strong> agrupa dos episodios atmosféricos de naturaleza fisicoquímica y estacional opuesta. Dominar esta tabla comparativa (diap. 17) es imprescindible:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Niebla fotoquímica (<span class="cat-term">Boira fotoquímica</span> / Smog de Los Ángeles)</th>
+                <th>Niebla sulfurosa (<span class="cat-term">Boira sulfurosa</span> / Smog de Londres)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Temperatura</strong></td><td>Alta: <strong>$24\text{ a }32\ ^\circ\text{C}$</strong></td><td>Fría: <strong>$-1\text{ a }+4\ ^\circ\text{C}$</strong></td></tr>
+              <tr><td><strong>Humedad relativa</strong></td><td>Baja: <strong>$&lt; 50\%$</strong></td><td>Muy alta: <strong>$\approx 85\%$</strong></td></tr>
+              <tr><td><strong>Visibilidad</strong></td><td>$0{,}8\text{ a }1{,}6\ \text{km}$ (bruma parduzca)</td><td>Muy reducida: <strong>$\approx 30\ \text{m}$</strong> (niebla densa)</td></tr>
+              <tr><td><strong>Época típica</strong></td><td>Verano (<strong>agosto – septiembre</strong>, máxima radiación solar)</td><td>Invierno (<strong>diciembre – enero</strong>, calefacciones + inversión)</td></tr>
+              <tr><td><strong>Componentes y tipo</strong></td><td>$\text{O}_3$, $\text{NO}_2$, $\text{NO}$, $\text{CO}$, COV, PAN.<br/><strong>Mayoritariamente contaminantes secundarios</strong> (ambiente oxidante).</td><td>$\text{SO}_2$, $\text{CO}$, partículas, materia orgánica.<br/><strong>Mayoritariamente contaminantes primarios</strong> (ambiente reductor).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="img/fig2_ciclo_smog_fotoquimico.svg" alt="Ciclo diurno del smog fotoquímico" />
+          <figcaption><strong>Figura 2.1.</strong> Evolución diurna del smog fotoquímico: los picos matinales de $\text{NO}$ e hidrocarburos (primarios del tráfico) son transformados por la luz solar en $\text{NO}_2$, $\text{O}_3$ y nitratos de peroxiacilo (PAN) al mediodía y por la tarde.</figcaption>
+        </figure>
+
+        <h3 id="s2-4">2.4. Metales pesados, plomo ($\text{Pb}$), $\text{HCl}$ y $\text{Cl}_2$</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Metales pesados y Plomo ($\text{Pb}$)</h4>
+            <p style="font-size:0.85rem;">Son sólidos que permanecen <strong>en suspensión asociados a las partículas</strong>, con toxicidad variable según el metal (bioacumulables). Fuentes: fábricas de vidrio, fundiciones e incineradoras; para el $\text{Pb}$, fundiciones de recuperación de plomo y fábricas de cerámica (su eliminación de la gasolina redujo drásticamente el $\text{Pb}$ urbano).</p>
+          </div>
+          <div class="mini-card">
+            <h4>Cloruro de hidrógeno ($\text{HCl}$) y Cloro ($\text{Cl}_2$)</h4>
+            <p style="font-size:0.85rem;"><strong>$\text{HCl}$:</strong> gas incoloro de olor intenso e irritante (petroquímica, química, decapado de metales, incineración de residuos clorados como PVC).<br/><strong>$\text{Cl}_2$:</strong> gas amarillo-verdoso de olor sofocante y muy tóxico (petroquímica e industria química).</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Bloque 2</h4>
+          <details>
+            <summary>1. ¿Por qué el pico máximo de ozono ($\text{O}_3$) en un episodio de smog fotoquímico ocurre horas después de la hora punta del tráfico matinal?</summary>
+            <div class="quiz-ans">Porque el $\text{O}_3$ es un contaminante secundario: primero deben acumularse los precursores primarios ($\text{NO}$ y COV) emitidos en la punta matinal y después actuar la radiación solar UV (máxima a mediodía/primera hora de la tarde) para oxidar el $\text{NO}$ a $\text{NO}_2$ y generar $\text{O}_3$ y PAN.</div>
+          </details>
+          <details>
+            <summary>2. Compara el smog fotoquímico y el smog sulfuroso según su carácter primario/secundario y sus condiciones meteorológicas.</summary>
+            <div class="quiz-ans">El <strong>fotoquímico</strong> es estival ($24\text{–}32\ ^\circ\text{C}$, HR $&lt;50\%$, fuerte insolación) y está dominado por contaminantes <strong>secundarios</strong> ($\text{O}_3$, $\text{NO}_2$, PAN). El <strong>sulfuroso</strong> es invernal ($-1\text{ a }+4\ ^\circ\text{C}$, HR $\approx 85\%$) y está dominado por contaminantes <strong>primarios</strong> ($\text{SO}_2$, partículas, $\text{CO}$).</div>
+          </details>
+          <details>
+            <summary>3. ¿Por qué los valores límite de $\text{NO}_x$ en inmisión se expresan como $\text{NO}_2$ si el 95% de la emisión en combustión es $\text{NO}$?</summary>
+            <div class="quiz-ans">Porque el $\text{NO}$ emitido se oxida rápidamente en la atmósfera a $\text{NO}_2$, que es la especie estable más relevante por su toxicidad respiratoria, absorción de luz visible y papel precursor en lluvia ácida y smog.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 3 -->
+      <!-- ===================================================================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Efectos a meso y macroescala</h2>
+
+        <h3 id="s3-1">3.1. Lluvia ácida (<span class="cat-term">Pluja àcida</span>)</h3>
+        <p>
+          El agua de lluvia en entornos no contaminados ya es ligeramente ácida (<strong>$\text{pH} \approx 5{,}5\text{–}5{,}6$</strong>) debido a la disolución natural del $\text{CO}_2$ atmosférico formando ácido carbónico ($\text{H}_2\text{CO}_3$). Hablamos de <strong>lluvia ácida</strong> cuando la presencia de contaminantes ácidos rebaja el pH por debajo de ese umbral natural.
+        </p>
+        <p>
+          El fenómeno ocurre por transporte a mesoescala (cientos o miles de km) de $\text{SO}_2$ y $\text{NO}_x$, que en presencia de humedad y oxidantes atmosféricos generan <strong>ácido sulfúrico ($\text{H}_2\text{SO}_4$)</strong> y <strong>ácido nítrico ($\text{HNO}_3$)</strong>, retornando al suelo como <strong>deposición seca</strong> (gases y partículas ácidas) o <strong>deposición húmeda</strong> (lluvia, nieve o niebla ácida).
+        </p>
+        <p>
+          <strong>Efectos principales:</strong> afectación a la salud humana, acidificación de bosques y lixiviación de nutrientes del suelo, daño a cultivos, acidificación de lagos y aguas subterráneas (muerte de fauna acuática) y degradación de construcciones, mármoles, metales y pinturas. <strong>Solución a largo plazo:</strong> reducción estructural de emisiones de $\text{SO}_2$ y $\text{NO}_x$ en origen (desulfuración de gases, combustibles bajos en azufre y transición energética).
+        </p>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — Evolución de la lluvia ácida en Europa</div>
+          <p>
+            El mapa de la diap. 21 reflejaba la grave acidificación de Europa Central y Escandinavia de finales del siglo XX. Gracias a la Directiva de Techos Nacionales de Emisión (Dir. (UE) 2016/2284) y la desulfuración obligatoria en centrales térmicas, las emisiones de $\text{SO}_2$ en la UE se han reducido en <strong>más de un 80–90% desde 1990</strong> (EEA), logrando una notable recuperación del pH en lagos y suelos europeos, aunque persisten excesos de deposición nitrogenada ($\text{NO}_x$ y $\text{NH}_3$ agrícola).
+          </p>
+        </div>
+
+        <h3 id="s3-2">3.2. Agujero de la capa de ozono (<span class="cat-term">Forat de la capa d'ozó</span>)</h3>
+        <p>
+          El ozono estratosférico forma una capa protectora entre <strong>19 y 23 km de altitud</strong> (máxima concentración en la estratosfera). Se genera por acción de la radiación UV ($h\nu$) sobre el $\text{O}_2$ y es el único gas atmosférico capaz de absorber eficazmente la radiación UV-B perjudicial del Sol.
+        </p>
+        <p>
+          Desde 1974 se demostró que compuestos halogenados sintéticos de vida muy larga —principalmente los <strong>clorofluorocarbonos (CFC)</strong>— ascienden a la estratosfera, donde la radiación UV rompe sus enlaces liberando radicales cloro ($\text{Cl}^\bullet$) que destruyen el ozono en un <strong>ciclo catalítico</strong> (un solo átomo de $\text{Cl}$ destruye miles de moléculas de $\text{O}_3$ antes de ser retirado):
+        </p>
+        <div class="eq-card">
+          <span class="eq-label">Mecanismo catalítico de destrucción del ozono por CFC (Diap. 23)</span>
+          $$\text{CCl}_3\text{F} + h\nu \to \text{Cl}^\bullet + \text{CCl}_2\text{F}^\bullet$$
+          $$2\,\text{Cl}^\bullet + 2\,\text{O}_3 \to 2\,\text{ClO}^\bullet + 2\,\text{O}_2 \quad;\quad 2\,\text{ClO}^\bullet + 2\,\text{O} \to 2\,\text{Cl}^\bullet + 2\,\text{O}_2$$
+          $$\text{Reacción neta:}\quad 2\,\text{O}_3 \longrightarrow 3\,\text{O}_2$$
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — Estado de recuperación de la capa de ozono (WMO / UNEP / Copernicus)</div>
+          <p>
+            El <strong>Protocolo de Montreal (1987)</strong> ha eliminado más del <strong>99%</strong> de las sustancias agotadoras de la capa de ozono (SAO). Según las evaluaciones científicas de la <strong>OMM y PNUMA (WMO/UNEP)</strong> y el seguimiento satelital de <strong>NASA y Copernicus (CAMS)</strong>, la capa de ozono está en clara recuperación y volverá a niveles de 1980 hacia <strong>2040 a escala global</strong>, <strong>2045 en el Ártico</strong> y <strong>2066 en la Antártida</strong> (con variabilidad anual meteorológica, como el cierre temprano del agujero de 2025). Además, la <strong>Enmienda de Kigali</strong> regula ahora la reducción progresiva de los <strong>HFC</strong> (sustitutos sin cloro pero muy potentes como GEI). <em>(La diap. 22–23 mostraba un mapa de septiembre de 1995 y una estimación genérica de «unos 50 años».)</em>
+          </p>
+        </div>
+
+        <h3 id="s3-3">3.3. Efecto invernadero (<span class="cat-term">Efecte hivernacle</span>) y Cambio Climático</h3>
+        <p>
+          El <strong>efecto invernadero</strong> es un <strong>fenómeno natural</strong> causado principalmente por el vapor de agua ($\text{H}_2\text{O}$) y el $\text{CO}_2$: estos gases son transparentes a la <strong>radiación solar de onda corta</strong> entrante, pero absorben y reemiten parte de la <strong>radiación infrarroja (onda larga)</strong> emitida por la superficie terrestre. Gracias a este balance natural, la temperatura media superficial del planeta es de unos <strong>$+15\ ^\circ\text{C}$</strong> en lugar de unos <strong>$-18\ ^\circ\text{C}$</strong>.
+        </p>
+        <p>
+          El <strong>cambio climático antropogénico</strong> se produce por el <em>reforzamiento</em> de este efecto al aumentar la concentración de GEI naturales y verter GEI sintéticos inexistentes de forma natural. Sus dos causas principales son: (1) la <strong>quema de combustibles fósiles</strong> y (2) la <strong>deforestación</strong> (que reduce los sumideros del ciclo del carbono).
+        </p>
+
+        <!-- SVG DIAGRAM 2: LLUVIA ÁCIDA + EFECTO INVERNADERO -->
+        <figure>
+          <svg viewBox="0 0 820 235" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#334155"/></marker>
+              <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#d97706"/></marker>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+            </defs>
+            <rect width="820" height="235" rx="8" fill="#f8fafc"/>
+
+            <!-- Left panel: Acid Rain -->
+            <rect x="14" y="14" width="388" height="207" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="28" y="34" font-size="12" font-weight="700" fill="#0f172a">A. Mecanismo de la lluvia ácida (Diap. 20)</text>
+            <!-- Sky & ground -->
+            <rect x="26" y="176" width="230" height="32" rx="4" fill="#e2e8f0"/>
+            <rect x="256" y="176" width="134" height="32" rx="4" fill="#bae6fd"/>
+            <text x="323" y="196" font-size="9.5" font-weight="600" fill="#0369a1" text-anchor="middle">Lago / Escorrentía</text>
+            <!-- Factory -->
+            <rect x="34" y="146" width="44" height="30" fill="#475569" rx="2"/>
+            <rect x="42" y="122" width="10" height="24" fill="#334155"/>
+            <rect x="58" y="128" width="10" height="18" fill="#334155"/>
+            <text x="56" y="196" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">Emisión</text>
+            <!-- Plume & reactions -->
+            <path d="M 48 120 Q 95 62 195 64 Q 295 66 365 82 Q 375 110 315 114 Q 210 116 115 112 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="215" y="79" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">SO₂ + H₂O / O₂ → H₂SO₄ (2H⁺ + SO₄²⁻)</text>
+            <text x="215" y="95" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">NO₂ + OH• / H₂O → HNO₃ + HNO₂</text>
+            <!-- Dry deposition -->
+            <line x1="125" y1="114" x2="125" y2="170" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrDark)"/>
+            <text x="125" y="196" font-size="9" fill="#475569" text-anchor="middle">Dep. seca</text>
+            <!-- Wet deposition -->
+            <line x1="215" y1="115" x2="205" y2="168" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrDark)"/>
+            <line x1="255" y1="115" x2="245" y2="168" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrDark)"/>
+            <line x1="295" y1="115" x2="285" y2="168" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrDark)"/>
+            <text x="242" y="145" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">Lluvia ácida (pH &lt; 5,5)</text>
+            <text x="200" y="196" font-size="8.8" fill="#7f1d1d" text-anchor="middle">Lixiviado suelo</text>
+
+            <!-- Right panel: Greenhouse Effect -->
+            <rect x="418" y="14" width="388" height="207" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="432" y="34" font-size="12" font-weight="700" fill="#0f172a">B. Balance radiativo del efecto invernadero (Diap. 24–25)</text>
+            <!-- Sun -->
+            <circle cx="460" cy="70" r="17" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+            <text x="460" y="74" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="middle">Sol</text>
+            <!-- Atmosphere arc -->
+            <path d="M 432 130 Q 612 72 792 130" fill="none" stroke="#0d9488" stroke-width="14" stroke-opacity="0.22"/>
+            <path d="M 432 130 Q 612 72 792 130" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="615" y="96" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">Capa de GEI: H₂O, CO₂, CH₄, N₂O, O₃, gases fluorados</text>
+            <!-- Earth surface -->
+            <rect x="432" y="182" width="360" height="26" rx="4" fill="#334155"/>
+            <text x="612" y="199" font-size="10" font-weight="600" fill="#f8fafc" text-anchor="middle">Superficie terrestre (T media ≈ +15 °C con GEI; −18 °C sin GEI)</text>
+            <!-- Shortwave incoming -->
+            <line x1="474" y1="86" x2="532" y2="178" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrAmber)"/>
+            <text x="466" y="145" font-size="9" font-weight="700" fill="#b45309">Onda corta</text>
+            <text x="466" y="156" font-size="8.5" fill="#78350f">(pasa la atm.)</text>
+            <!-- Longwave IR emitted -->
+            <line x1="590" y1="180" x2="625" y2="112" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrRed)"/>
+            <text x="604" y="156" font-size="9" font-weight="700" fill="#b91c1c" text-anchor="middle">IR (onda larga)</text>
+            <!-- Re-emitted back to Earth -->
+            <line x1="635" y1="112" x2="675" y2="178" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrRed)"/>
+            <text x="722" y="150" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">Retenida y reemitida</text>
+            <text x="722" y="162" font-size="8.5" fill="#7f1d1d" text-anchor="middle">hacia la superficie</text>
+            <!-- Escaping IR -->
+            <line x1="635" y1="100" x2="660" y2="54" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arrRed)"/>
+            <text x="720" y="64" font-size="8.8" fill="#64748b" text-anchor="middle">Parte escapa al espacio</text>
+          </svg>
+          <figcaption><strong>Figura 3.1.</strong> Esquemas conceptuales de la lluvia ácida (izquierda) y del balance radiativo del efecto invernadero (derecha).</figcaption>
+        </figure>
+
+        <p>
+          La siguiente tabla recoge íntegramente los datos de los apuntes (diap. 26) y los contrasta con los valores oficiales actualizados (WMO 2026 e IPCC AR6):
+        </p>
+
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th>Parámetro</th>
+                <th class="num">$\text{CO}_2$</th>
+                <th class="num">$\text{CH}_4$</th>
+                <th class="num">$\text{N}_2\text{O}$ <small>(diap: $\text{NO}_x$)*</small></th>
+                <th class="num">CFC</th>
+                <th class="num">$\text{CF}_4$</th>
+                <th class="num">$\text{O}_3$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Vida media — Diap. 26 (años)</td><td class="num">50–200</td><td class="num">7–10</td><td class="num">150</td><td class="num">75–110</td><td class="num">50 000</td><td class="num">Horas–días</td></tr>
+              <tr><td>Conc. preindustrial (ppm)</td><td class="num">275</td><td class="num">0,7</td><td class="num">0,228</td><td class="num">0</td><td class="num">0</td><td class="num">0,015</td></tr>
+              <tr><td>Conc. troposfera — Diap. 26 (ppm)</td><td class="num">356</td><td class="num">1,714</td><td class="num">0,275</td><td class="num">0,00026–0,00044</td><td class="num">0,00007</td><td class="num">0,035</td></tr>
+              <tr><td><strong>Conc. global 2025 (WMO 2026)</strong></td><td class="num"><strong>426,8 ppm</strong></td><td class="num"><strong>1,948 ppm</strong></td><td class="num"><strong>0,339 ppm</strong></td><td class="num">En descenso</td><td class="num">~0,000088</td><td class="num">Variable</td></tr>
+              <tr><td>Contribución efecto inv. — Diap. 26 (%)</td><td class="num">53</td><td class="num">13</td><td class="num">6–7</td><td class="num" colspan="2">20 (conjunta)</td><td class="num">5–8</td></tr>
+              <tr><td>PCA / GWP-100 — Diap. 26 (eq. $\text{CO}_2$)</td><td class="num">1</td><td class="num">25</td><td class="num">21–230</td><td class="num">12 000</td><td class="num">12 000</td><td class="num">—</td></tr>
+              <tr><td><strong>PCA / GWP-100 — IPCC AR6</strong></td><td class="num"><strong>1</strong></td><td class="num"><strong>27,0–29,8</strong></td><td class="num"><strong>273</strong></td><td class="num">4 660–13 900</td><td class="num"><strong>7 380</strong></td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="img/fig1_evolucion_co2_noaa.svg" alt="Evolución del CO2 atmosférico 1959-2026" />
+          <figcaption><strong>Figura 3.2.</strong> Curva de Keeling actualizada hasta 2026 (NOAA Mauna Loa) comparada con las cifras históricas de las diapositivas 6 y 26.</figcaption>
+        </figure>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — Proyecciones climáticas IPCC AR6 vs. Diap. 27</div>
+          <ul>
+            <li><strong>Nota técnica sobre la tabla de diap. 26:</strong> La columna etiquetada como «$\text{NO}_x$» con vida media de 150 años y $0{,}275\ \text{ppm}$ corresponde en realidad al <strong>óxido nitroso ($\text{N}_2\text{O}$)</strong>, potente GEI regulado en Kioto (GWP-100 = <strong>273</strong> en AR6). En el $\text{CH}_4$, el AR6 distingue origen biogénico ($27{,}0$) y fósil ($29{,}8$).</li>
+            <li><strong>Proyecciones al año 2100 (IPCC AR6):</strong> En lugar del rango del informe TAR 2001 citado en la diap. 27 ($+1{,}4\text{ a }+5{,}8\ ^\circ\text{C}$ y subida del mar de $9\text{ a }88\ \text{cm}$), el <strong>IPCC AR6</strong> proyecta para 2081–2100 (respecto a 1850–1900): desde <strong>$+1{,}4\ ^\circ\text{C}$</strong> (escenario muy bajo SSP1-1.9) y <strong>$+2{,}7\ ^\circ\text{C}$</strong> (intermedio SSP2-4.5) hasta <strong>$+4{,}4\ ^\circ\text{C}$</strong> (muy alto SSP5-8.5), con una subida del nivel del mar probable de <strong>$0{,}28\text{–}0{,}55\ \text{m}$</strong> (SSP1-1.9) a <strong>$0{,}63\text{–}1{,}01\ \text{m}$</strong> (SSP5-8.5, sin descartar $&gt;2\ \text{m}$ por inestabilidad de mantos de hielo).</li>
+          </ul>
+        </div>
+
+        <h3 id="s3-4">3.4. Gobernanza climática: Protocolo de Kioto y marco actual (París / Fit for 55)</h3>
+        <p>
+          El <strong>Protocolo de Kioto</strong> (adoptado bajo la UNFCCC en 1997 tras el 2.º informe del IPCC de 1995 y en vigor desde el <strong>16 de febrero de 2005</strong>) fue el primer tratado vinculante de reducción de GEI. Comprometía a los países desarrollados a reducir en el periodo <strong>2008–2012</strong> al menos un <strong>5,2%</strong> respecto a 1990 las emisiones de <strong>6 gases</strong>: $\text{CO}_2$, $\text{CH}_4$, $\text{N}_2\text{O}$, <strong>HFC</strong> (<em>en la diap. 28 figura por errata «HCFC», que en realidad se regulan en Montreal</em>), $\text{PFC}$ y $\text{SF}_6$.
+        </p>
+        <ul>
+          <li><strong>Reparto destacado:</strong> Unión Europea <strong>$-8\%$</strong> en conjunto (la llamada <em>Burbuja Europea / Bombolla Europea</em>, donde a España se le permitió $+15\%$), EE. UU. $-7\%$ (firmó pero no ratificó), Japón $-6\%$, Rusia y Ucrania estabilización ($0\%$).</li>
+          <li><strong>Tres mecanismos de flexibilidad:</strong> (1) <strong>Comercio Internacional de Emisiones</strong> (arts. 6 y 17), (2) <strong>Mecanismo de Desarrollo Limpio — MDL</strong> (art. 12: proyectos en países en desarrollo) y (3) <strong>Aplicación Conjunta — AC</strong> (art. 6: proyectos entre países desarrollados).</li>
+        </ul>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — Del Protocolo de Kioto al Acuerdo de París, Fit for 55 y EU ETS</div>
+          <ul>
+            <li><strong>Acuerdo de París (2015, universal):</strong> Sustituye el enfoque de Kioto con compromisos nacionales (NDC) de casi todos los países del mundo para mantener el calentamiento global muy por debajo de <strong>$2\ ^\circ\text{C}$</strong> y proseguir esfuerzos para limitarlo a <strong>$1{,}5\ ^\circ\text{C}$</strong>.</li>
+            <li><strong>Unión Europea — Fit for 55 y objetivos 2030/2040/2050:</strong> La Ley Europea del Clima fija legalmente <strong>$-55\%$ de emisiones netas en 2030</strong> (respecto a 1990), un nuevo objetivo intermedio de <strong>$-90\%$ neto en 2040</strong> y <strong>neutralidad climática en 2050</strong>.</li>
+            <li><strong>EU ETS y CBAM:</strong> El mercado europeo de derechos de emisión (<strong>EU ETS 1</strong>) exige $-62\%$ para 2030 (vs. 2005) en industria pesada, electricidad y aviación, complementado con <strong>ETS 2</strong> (transporte por carretera y edificios) y el <strong>Mecanismo de Ajuste en Frontera por Carbono (CBAM)</strong>, que grava importaciones intensivas en carbono (acero, cemento, aluminio, fertilizantes, electricidad, hidrógeno) para evitar la fuga de carbono.</li>
+          </ul>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 En la industria real — Impacto directo del EU ETS y CBAM en planta</div>
+          <p>
+            En sectores como el <strong>cemento, siderurgia, refino, papel o vidrio</strong>, cada tonelada de $\text{CO}_2$ emitida tiene un coste directo de mercado (derechos EUA). Esto convierte la eficiencia energética, la electrificación de hornos, el hidrógeno renovable y la captura de carbono (CCUS) en decisiones de rentabilidad económica (CAPEX vs. OPEX de carbono), no solo de cumplimiento ambiental.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Bloque 3</h4>
+          <details>
+            <summary>1. ¿Por qué el agua de lluvia «limpia» tiene un pH cercano a 5,5 y no a 7,0?</summary>
+            <div class="quiz-ans">Porque el $\text{CO}_2$ atmosférico natural se disuelve en el agua de lluvia formando ácido carbónico ($\text{H}_2\text{CO}_3$), que acidifica ligeramente el pH hasta $\approx 5{,}5\text{–}5{,}6$. Solo se habla de lluvia ácida cuando contaminantes como $\text{H}_2\text{SO}_4$ o $\text{HNO}_3$ rebajan el pH por debajo de ese valor natural.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué una sola molécula de CFC puede destruir miles de moléculas de ozono estratosférico?</summary>
+            <div class="quiz-ans">Porque el radical cloro ($\text{Cl}^\bullet$) liberado por fotólisis UV actúa como <strong>catalizador</strong>: reacciona con $\text{O}_3$ formando $\text{ClO}^\bullet + \text{O}_2$, y el $\text{ClO}^\bullet$ reacciona con $\text{O}$ regenerando el $\text{Cl}^\bullet$ intacto para repetir el ciclo miles de veces.</div>
+          </details>
+          <details>
+            <summary>3. ¿Cuál es la diferencia física clave entre el efecto invernadero y la radiación solar entrante?</summary>
+            <div class="quiz-ans">Los gases de efecto invernadero dejan pasar la radiación solar de <strong>onda corta</strong> (visible/UV), pero absorben y reemiten la radiación terrestre de <strong>onda larga (infrarroja)</strong>, reteniendo calor en la baja atmósfera.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 4 -->
+      <!-- ===================================================================== -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Vigilancia de la calidad del aire (XVPCA) e ICQA</h2>
+
+        <h3 id="s4-1">4.1. ¿Qué se mide y cómo se mide? (Emisión e Inmisión)</h3>
+        <p>
+          La vigilancia atmosférica requiere técnicas analíticas distintas según la fase física del contaminante (diap. 31):
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">Parámetro</th>
+                <th style="width:80%;">Método de medición y principio físico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Partículas</strong></td>
+                <td><strong>Muestreo isocinético (<span class="cat-term">mostreig isocinètic</span>):</strong> se aspira una muestra del gas exactamente a la misma velocidad a la que circula por el conducto (evitando distorsionar la proporción de partículas finas/gruesas por inercia) y se hace pasar por un filtro; posteriormente se determina la concentración por <strong>gravimetría</strong> (diferencia de peso).</td>
+              </tr>
+              <tr>
+                <td><strong>Gases (manual)</strong></td>
+                <td>Se hace pasar una muestra de gas a través de un <strong>medio captador específico</strong> (solución absorbente o tubo adsorbente) que retiene el contaminante; luego se analiza en laboratorio.</td>
+              </tr>
+              <tr>
+                <td><strong>Gases (automático)</strong></td>
+                <td>Aspiración continua hacia analizadores en tiempo real basados en <strong>absorción de radiación</strong> (infrarrojo no dispersivo NDIR, UV), fluorescencia o <strong>celda electroquímica</strong> para $\text{CO}$, $\text{NO}$, $\text{NO}_2$, $\text{SO}_2$, $\text{CO}_2$, $\text{O}_2$ y $\text{O}_3$. Los <strong>COV</strong> se determinan con un <strong>detector de ionización de llama (FID)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Opacidad</strong></td>
+                <td>Comparación visual u óptica del grado de ennegrecimiento de un filtro atravesado por una muestra de humos frente a un patrón normalizado (<strong>escala Bacharach</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>Metales pesados y dioxinas</strong></td>
+                <td>Como se reparten entre la <strong>fase gaseosa y la fase particulada</strong>, su determinación en emisión <strong>combina ambas técnicas</strong>: muestreo isocinético en filtro (partículas) + tren de solución captadora (gases).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s4-2">4.2. Red de Vigilancia y Previsión de la Contaminación Atmosférica (XVPCA)</h3>
+        <p>
+          La <strong>XVPCA</strong> (<span class="cat-term">Xarxa de Vigilància i Previsió de la Contaminació Atmosfèrica</span>) es la red pública de la Generalitat de Catalunya que monitoriza los niveles de inmisión en todo el territorio mediante <strong>estaciones fijas automáticas</strong> (datos en tiempo real), <strong>estaciones manuales</strong> (muestreo diario/periódico analizado en laboratorio) y <strong>unidades móviles</strong>.
+        </p>
+
+        <!-- SVG DIAGRAM 3: ARQUITECTURA XVPCA -->
+        <figure>
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+            </defs>
+            <rect width="820" height="190" rx="8" fill="#f8fafc"/>
+            <text x="18" y="24" font-size="12.5" font-weight="700" fill="#0f172a">Arquitectura y flujo de datos de la red XVPCA en Cataluña (Diap. 32–33)</text>
+
+            <!-- Box 1 -->
+            <rect x="18" y="40" width="175" height="132" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+            <rect x="18" y="40" width="175" height="24" rx="6" fill="#0f766e"/>
+            <text x="105" y="56" font-size="10.2" font-weight="700" fill="#fff" text-anchor="middle">1. Estaciones Remotas</text>
+            <text x="28" y="80" font-size="9.5" fill="#334155">• Estaciones automáticas</text>
+            <text x="28" y="95" font-size="9.5" fill="#334155">• Estaciones manuales</text>
+            <text x="28" y="110" font-size="9.5" fill="#334155">• Unidades móviles</text>
+            <text x="28" y="130" font-size="8.8" fill="#64748b">(Generalitat, Diputació BCN,</text>
+            <text x="28" y="142" font-size="8.8" fill="#64748b">Ayuntamientos y otros)</text>
+            <text x="28" y="160" font-size="8.6" font-weight="600" fill="#0f766e">Diap. 32: 69 aut. + 265 man.</text>
+
+            <line x1="194" y1="106" x2="220" y2="106" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+            <!-- Box 2 -->
+            <rect x="224" y="40" width="160" height="132" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+            <rect x="224" y="40" width="160" height="24" rx="6" fill="#2563eb"/>
+            <text x="304" y="56" font-size="10.2" font-weight="700" fill="#fff" text-anchor="middle">2. Centros de Análisis</text>
+            <text x="234" y="82" font-size="9.5" fill="#334155">• Recepción de datos</text>
+            <text x="234" y="98" font-size="9.5" fill="#334155">• Análisis de muestras</text>
+            <text x="234" y="114" font-size="9.5" fill="#334155">• Validación de calidad</text>
+            <text x="234" y="130" font-size="9.5" fill="#334155">• Tratamiento inicial</text>
+
+            <line x1="385" y1="106" x2="411" y2="106" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+            <!-- Box 3 -->
+            <rect x="415" y="40" width="180" height="132" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <rect x="415" y="40" width="180" height="24" rx="6" fill="#1d4ed8"/>
+            <text x="505" y="56" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3. Centro Coordinador</text>
+            <text x="425" y="80" font-size="9.5" font-weight="700" fill="#1e3a8a">Departament de Medi Ambient</text>
+            <text x="425" y="96" font-size="9.2" fill="#334155">• Supervisión y homologación</text>
+            <text x="425" y="111" font-size="9.2" fill="#334155">• Base de datos y consolidación</text>
+            <text x="425" y="126" font-size="9.2" fill="#334155">• Procesamiento e ICQA</text>
+            <text x="425" y="141" font-size="9.2" fill="#334155">• Avisos de episodios (O₃, PM)</text>
+
+            <line x1="596" y1="78" x2="622" y2="78" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)"/>
+            <line x1="596" y1="138" x2="622" y2="138" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+            <!-- Box 4A: Destinatarios -->
+            <rect x="626" y="40" width="176" height="60" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+            <text x="636" y="57" font-size="9.8" font-weight="700" fill="#0f766e">Destinatarios</text>
+            <text x="636" y="72" font-size="8.8" fill="#334155">Medios, municipios, instituciones</text>
+            <text x="636" y="85" font-size="8.8" fill="#334155">y ciudadanía (acceso público)</text>
+
+            <!-- Box 4B: Acciones -->
+            <rect x="626" y="108" width="176" height="64" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+            <text x="636" y="125" font-size="9.8" font-weight="700" fill="#b45309">Acciones y Estudios</text>
+            <text x="636" y="140" font-size="8.8" fill="#334155">ICQA, cumplimiento normativo,</text>
+            <text x="636" y="153" font-size="8.8" fill="#334155">prevención, mapas vulnerabilidad</text>
+            <text x="636" y="165" font-size="8.8" fill="#334155">y planes de saneamiento</text>
+          </svg>
+          <figcaption><strong>Figura 4.1.</strong> Estructura operativa de la XVPCA: captación remota, validación, coordinación central y difusión/gestión.</figcaption>
+        </figure>
+
+        <h3 id="s4-3">4.3. Índice Catalán de Calidad del Aire (ICQA)</h3>
+        <p>
+          El <strong>ICQA</strong> (<span class="cat-term">Índex Català de Qualitat de l'Aire</span>), implantado en Cataluña en enero de 1995, traduce las concentraciones técnicas de los contaminantes en una <strong>cifra única, adimensional (sin unidades)</strong> y comprensible para la ciudadanía. Frente a los informes técnicos convencionales, aporta cinco ventajas (diap. 34): es <em>fácilmente comprensible</em>, se centra en la <em>calidad global del aire</em>, integra los contaminantes en <em>un solo valor</em>, ofrece resolución <em>diaria además de semanal</em> e incorpora directamente los <em>valores límite comunitarios</em>.
+        </p>
+        <p>
+          <strong>Método de cálculo (diap. 35–36):</strong> A partir de las concentraciones medidas de los <strong>5 contaminantes principales</strong> ($\text{CO}$, $\text{NO}_2$, $\text{SO}_2$, $\text{O}_3$ y $\text{PM}_{10}$), se obtiene el ICQA individual de cada uno interpolando linealmente en la tabla siguiente y <strong>se escoge el ICQA más bajo</strong>:
+        </p>
+        <div class="eq-card">
+          <span class="eq-label">Regla de determinación del ICQA diario (Diap. 35–36)</span>
+          $$\text{ICQA}_{\text{día}} = \min\big(\text{ICQA}_{\text{CO}},\ \text{ICQA}_{\text{NO}_2},\ \text{ICQA}_{\text{SO}_2},\ \text{ICQA}_{\text{O}_3},\ \text{ICQA}_{\text{PM}_{10}}\big)$$
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">ICQA</th>
+                <th class="num">$\text{CO}$<br/>$\text{mg/m}^3$ (8 h)</th>
+                <th class="num">$\text{NO}_2$<br/>$\mu\text{g/m}^3$ (1 h)</th>
+                <th class="num">$\text{SO}_2$<br/>$\mu\text{g/m}^3$ (1 h)</th>
+                <th class="num">$\text{O}_3$<br/>$\mu\text{g/m}^3$ (1 h)</th>
+                <th class="num">$\text{PM}_{10}$<br/>$\mu\text{g/m}^3$* (24 h)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num"><strong>100</strong></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+              <tr><td class="num"><strong>50</strong></td><td class="num">6</td><td class="num">115</td><td class="num">200</td><td class="num">90</td><td class="num">35</td></tr>
+              <tr><td class="num"><strong>0</strong></td><td class="num">10</td><td class="num">200</td><td class="num">350</td><td class="num">180</td><td class="num">50</td></tr>
+              <tr><td class="num"><strong>−100</strong></td><td class="num">17</td><td class="num">1 130</td><td class="num">1 500</td><td class="num">400</td><td class="num">350</td></tr>
+              <tr><td class="num"><strong>−200</strong></td><td class="num">34</td><td class="num">2 260</td><td class="num">3 000</td><td class="num">800</td><td class="num">420</td></tr>
+              <tr><td class="num"><strong>−300</strong></td><td class="num">46</td><td class="num">3 000</td><td class="num">3 750</td><td class="num">990</td><td class="num">500</td></tr>
+              <tr><td class="num"><strong>−400</strong></td><td class="num">58</td><td class="num">3 750</td><td class="num">4 900</td><td class="num">1 200</td><td class="num">600</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>Significado de la frontera $\text{ICQA} = 0$ (diap. 37):</strong> Cuanto más alto es el ICQA, mejor es la calidad del aire. Un <strong>ICQA positivo ($\ge 0$)</strong> indica que <em>todos</em> los contaminantes evaluados están por debajo del valor límite normativo; un <strong>ICQA negativo ($&lt; 0$)</strong> indica que <em>al menos un contaminante</em> ha superado el límite legal de inmisión. Escala cualitativa clásica:
+        </p>
+        <ul>
+          <li><span class="pill pill-green">Bona ($50 \le \text{ICQA} \le 100$)</span>: <em>Excelente</em> ($75\text{–}100$) y <em>Satisfactoria</em> ($50\text{–}75$).</li>
+          <li><span class="pill pill-amber">Millorable ($0 \le \text{ICQA} &lt; 50$)</span>: <em>Aceptable</em> ($25\text{–}50$) y <em>Baja</em> ($0\text{–}25$).</li>
+          <li><span class="pill pill-gray">Pobra ($\text{ICQA} &lt; 0$)</span>: <em>Deficiente</em> ($-50 \le \text{ICQA} &lt; 0$) y <em>Muy deficiente</em> ($\text{ICQA} &lt; -50$).</li>
+        </ul>
+
+        <figure>
+          <img src="img/fig3_icqa_ejemplo_calculo.svg" alt="Cálculo del ICQA y categorías del ICA vigente" />
+          <figcaption><strong>Figura 4.2.</strong> Determinación gráfica del ICQA mediante el criterio del mínimo (izquierda, diap. 36) y escala de 6 categorías del ICA vigente en España y la UE (derecha).</figcaption>
+        </figure>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clave conceptual — Tres detalles críticos del ICQA en los apuntes</div>
+          <ul>
+            <li><strong>NO es una media aritmética:</strong> el ICQA del día es el valor <em>más bajo</em> de todos los contaminantes medidos (manda el peor contaminante). Además, se calcula en todas las estaciones automáticas aunque alguna no mida los 5 contaminantes.</li>
+            <li><strong>Atención a la errata de unidades en la diap. 35:</strong> en la cabecera de $\text{PM}_{10}$ aparece impreso <code>mg/m³</code> por error tipográfico, pero los valores ($35, 50, 350\dots$) corresponden claramente a <strong>$\mu\text{g/m}^3$</strong> (el valor límite diario de $\text{PM}_{10}$ es $50\ \mu\text{g/m}^3$, correspondiente a $\text{ICQA} = 0$).</li>
+            <li><strong>¿5 o 6 contaminantes?</strong> La diap. 35 lista 5 contaminantes ($\text{CO}, \text{NO}_2, \text{SO}_2, \text{O}_3, \text{PM}_{10}$), mientras que la diap. 37 menciona «els 6 contaminants» heredado de cuando también se incluían las PST.</li>
+          </ul>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — XVPCA actual e Índice de Calidad del Aire (ICA / EAQI)</div>
+          <p>
+            Hoy la XVPCA opera alrededor de un <strong>centenar de estaciones automáticas y puntos de medición</strong> (priorizando analizadores continuos en tiempo real sobre las antiguas 265 manuales) y el índice público en España y Cataluña se ha armonizado con el <strong>Índice de Calidad del Aire (ICA / EAQI europeo, MITECO)</strong> de <strong>6 categorías</strong> (<em>Buena, Razonablemente buena, Regular, Desfavorable, Muy desfavorable y Extremadamente desfavorable</em>), que sustituye el $\text{CO}$ por las partículas finas <strong>$\text{PM}_{2.5}$</strong> (evaluando $\text{PM}_{2.5}$, $\text{PM}_{10}$, $\text{NO}_2$, $\text{O}_3$ y $\text{SO}_2$) manteniendo siempre la regla del <strong>peor contaminante</strong>.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Bloque 4</h4>
+          <details>
+            <summary>1. ¿Por qué el muestreo de partículas en chimenea debe ser «isocinético»?</summary>
+            <div class="quiz-ans">Porque si la velocidad de aspiración de la sonda difiere de la velocidad del gas en el conducto, las líneas de corriente se desvían y, por inercia, las partículas gruesas quedan sobre- o subrepresentadas en la muestra, falseando la concentración gravimétrica.</div>
+          </details>
+          <details>
+            <summary>2. Si un día el $\text{NO}_2$ da un ICQA de 72, el $\text{SO}_2$ de 85 y las $\text{PM}_{10}$ de $-10$, ¿cuál es el ICQA de ese día y qué significa?</summary>
+            <div class="quiz-ans">El ICQA del día es <strong>$-10$</strong> (el valor mínimo, nunca la media). Al ser negativo, la calidad del aire es <strong>Pobra (Deficiente)</strong> porque al menos un contaminante ($\text{PM}_{10}$) ha superado su valor límite normativo de inmisión ($50\ \mu\text{g/m}^3$).</div>
+          </details>
+          <details>
+            <summary>3. ¿Por qué la medición de metales pesados y dioxinas en emisión combina técnicas de partículas y de gases?</summary>
+            <div class="quiz-ans">Porque a la temperatura de los gases de chimenea estos compuestos coexisten tanto adsorbidos en la <strong>fase particulada</strong> (requieren muestreo isocinético en filtro) como en la <strong>fase gaseosa</strong> (requieren tren de solución captadora).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 5 -->
+      <!-- ===================================================================== -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Sistemas de depuración de gases: partículas y absorción</h2>
+
+        <h3 id="s5-1">5.1. Clasificación global de los sistemas de depuración</h3>
+        <p>
+          Los equipos de tratamiento de emisiones gaseosas industriales se dividen según eliminen <strong>polvo y partículas sólidas</strong> o <strong>gases contaminantes</strong> (diap. 39). En esta Parte 1 se estudian todos los equipos de partículas y el primer bloque de gases (<strong>absorción</strong>):
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Objetivo</th>
+                <th>Principio de operación</th>
+                <th>Equipos industriales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="4"><strong>Polvo y partículas</strong><br/><em>(Parte 1)</em></td>
+                <td>Mecánicos (vía seca)</td>
+                <td>Cámaras de sedimentación (<span class="cat-term">cambres de sedimentació</span>), separadores de inercia, separadores centrífugos (ciclones)</td>
+              </tr>
+              <tr>
+                <td>Mecánicos (vía húmeda)</td>
+                <td>Torres de pulverización (<span class="cat-term">polvorització</span>), lavadores centrífugos, lavadores Venturi (<em>Scrubbers</em>)</td>
+              </tr>
+              <tr>
+                <td>Filtración</td>
+                <td>Filtros de tejido / mangas (<span class="cat-term">filtres de mànigues</span>)</td>
+              </tr>
+              <tr>
+                <td>Precipitación electrostática</td>
+                <td>Electrofiltros / precipitadores electrostáticos (ESP)</td>
+              </tr>
+              <tr>
+                <td rowspan="4"><strong>Gases contaminantes</strong></td>
+                <td><strong>Absorción</strong> <em>(Parte 1)</em></td>
+                <td>Columnas de relleno (<span class="cat-term">rebliment</span>) o de platos (<span class="cat-term">plats</span>)</td>
+              </tr>
+              <tr>
+                <td>Adsorción <em>(Parte 2)</em></td>
+                <td>Lechos de carbón activo, alúmina, zeolitas</td>
+              </tr>
+              <tr>
+                <td>Condensación <em>(Parte 2)</em></td>
+                <td>Torres de enfriamiento, intercambiadores</td>
+              </tr>
+              <tr>
+                <td>Combustión <em>(Parte 2)</em></td>
+                <td>Combustión directa (térmica) y combustión catalítica</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.2 CÁMARAS DE SEDIMENTACIÓN -->
+        <h3 id="s5-2">5.2. Cámaras de sedimentación (<span class="cat-term">Cambres de sedimentació</span>)</h3>
+        <p>
+          Son los equipos mecánicos más simples: una ampliación brusca de sección (longitud $L$, anchura $B$, altura $H$, normalmente de sección cuadrada $B = H$) que reduce drásticamente la velocidad horizontal del gas $u_x$ para que las partículas caigan por <strong>gravedad</strong> hacia las tolvas inferiores antes de llegar a la salida.
+        </p>
+
+        <!-- SVG DIAGRAM 4: CÁMARA DE SEDIMENTACIÓN + MULTISAFATES + DEFLECTORES -->
+        <figure>
+          <svg viewBox="0 0 820 215" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#334155"/></marker>
+              <marker id="arrRed2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+            </defs>
+            <rect width="820" height="215" rx="8" fill="#f8fafc"/>
+
+            <!-- A: Cámara convencional -->
+            <text x="20" y="22" font-size="11.5" font-weight="700" fill="#0f172a">A. Cámara de sedimentación convencional</text>
+            <!-- Duct in -->
+            <rect x="16" y="70" width="38" height="26" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+            <line x1="20" y1="83" x2="50" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+            <text x="16" y="63" font-size="9" fill="#475569">Gas sucio</text>
+            <!-- Main chamber -->
+            <polygon points="54,70 84,44 268,44 298,70 298,96 268,122 84,122 54,96" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+            <!-- Hoppers -->
+            <polygon points="84,122 145,122 126,174 103,174" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <polygon points="145,122 206,122 187,174 164,174" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <polygon points="206,122 268,122 249,174 225,174" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <text x="176" y="195" font-size="9" fill="#475569" text-anchor="middle">Tolvas de recogida de partículas</text>
+            <!-- Duct out -->
+            <rect x="298" y="70" width="38" height="26" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+            <line x1="302" y1="83" x2="332" y2="83" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+            <text x="317" y="63" font-size="9" fill="#15803d" text-anchor="middle">Gas limpio</text>
+            <!-- Dimensions L, H and vectors ux, ut -->
+            <line x1="84" y1="36" x2="268" y2="36" stroke="#dc2626" stroke-width="1.2"/>
+            <text x="176" y="33" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">L (longitud)</text>
+            <line x1="254" y1="46" x2="254" y2="120" stroke="#dc2626" stroke-width="1.2"/>
+            <text x="247" y="87" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="end">H</text>
+            <!-- Particle trajectory -->
+            <circle cx="110" cy="64" r="3.5" fill="#0f172a"/>
+            <line x1="110" y1="64" x2="155" y2="64" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arrRed2)"/>
+            <text x="135" y="59" font-size="10" font-weight="700" fill="#dc2626">uₓ</text>
+            <line x1="110" y1="64" x2="110" y2="104" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arrRed2)"/>
+            <text x="103" y="92" font-size="10" font-weight="700" fill="#dc2626" text-anchor="end">uₜ</text>
+            <line x1="110" y1="64" x2="188" y2="120" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4,2"/>
+
+            <!-- B: Multi-bandeja (Howard) -->
+            <text x="372" y="22" font-size="11.5" font-weight="700" fill="#0f172a">B. Cámara multibandeja (Howard)</text>
+            <rect x="372" y="42" width="196" height="84" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+            <polygon points="372,126 568,126 510,176 430,176" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <line x1="392" y1="62" x2="548" y2="62" stroke="#2563eb" stroke-width="2"/>
+            <line x1="392" y1="82" x2="548" y2="82" stroke="#2563eb" stroke-width="2"/>
+            <line x1="392" y1="102" x2="548" y2="102" stroke="#2563eb" stroke-width="2"/>
+            <line x1="354" y1="82" x2="386" y2="82" stroke="#334155" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+            <line x1="554" y1="82" x2="584" y2="82" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+            <text x="470" y="195" font-size="9" fill="#1e3a8a" text-anchor="middle">Reduce la altura de caída H → mayor η</text>
+
+            <!-- C: Separador de inercia (deflectores) -->
+            <text x="606" y="22" font-size="11.5" font-weight="700" fill="#0f172a">C. Cámara con deflectores (inercia)</text>
+            <rect x="606" y="42" width="196" height="84" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+            <polygon points="606,126 802,126 744,176 664,176" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <!-- Baffles -->
+            <line x1="658" y1="42" x2="658" y2="96" stroke="#d97706" stroke-width="3"/>
+            <line x1="704" y1="126" x2="704" y2="68" stroke="#d97706" stroke-width="3"/>
+            <line x1="750" y1="42" x2="750" y2="96" stroke="#d97706" stroke-width="3"/>
+            <!-- Zigzag flow -->
+            <path d="M 616 70 L 648 70 L 648 108 L 692 108 L 692 56 L 738 56 L 738 108 L 792 84" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrSlate)"/>
+            <text x="704" y="195" font-size="9" fill="#92400e" text-anchor="middle">Cambios bruscos de dirección → impacto</text>
+          </svg>
+          <figcaption><strong>Figura 5.1.</strong> Cámara de sedimentación gravitacional (A), cámara multibandeja o Howard (B) y separador de inercia con deflectores (C).</figcaption>
+        </figure>
+
+        <p>
+          La eficacia de captación $\eta$ es proporcional al cociente entre el tiempo disponible para recorrer la longitud $L$ y el tiempo necesario para caer la altura $H$. Operando en <strong>régimen laminar</strong> (donde rige la <strong>ley de Stokes</strong>) y cumpliéndose $\rho_p \gg \rho$, se obtiene:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones de diseño de cámaras de sedimentación (Diap. 41–43)</span>
+          $$\eta \propto \frac{L/u_x}{H/u_t} = \frac{L\cdot u_t}{H\cdot u_x} \qquad;\qquad u_t = \frac{g\cdot d_p^2\cdot(\rho_p - \rho)}{18\cdot \mu} \approx \frac{g\cdot d_p^2\cdot \rho_p}{18\cdot \mu} \qquad;\qquad u_x = \frac{Q}{B\cdot H\cdot N_c}$$
+          $$\eta = 0{,}6\cdot \frac{L\cdot d_p^2\cdot \rho_p\cdot g\cdot B\cdot N_c}{18\cdot Q\cdot \mu} \qquad;\qquad \eta_T = \sum_{i=1}^{n} (\eta_i\cdot m_i) \qquad;\qquad \text{Relación de diseño} = \frac{L}{H}$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuición física y criterios de diseño — Cámaras de sedimentación</div>
+          <ul>
+            <li><strong>Variables y unidades (SI):</strong> $L, B, H$ dimensiones de la cámara ($\text{m}$); $u_x$ velocidad horizontal del gas ($\text{m/s}$); $u_t$ velocidad terminal de sedimentación ($\text{m/s}$); $d_p$ diámetro de partícula ($\text{m}$); $\rho_p, \rho$ densidades de partícula y gas ($\text{kg/m}^3$); $\mu$ viscosidad dinámica del gas ($\text{Pa}\cdot\text{s}$); $Q$ caudal volumétrico ($\text{m}^3/\text{s}$); $N_c$ número de cámaras en paralelo; $m_i$ fracción másica del tamaño $i$.</li>
+            <li><strong>Factor empírico $0{,}6$:</strong> corrige las desviaciones reales respecto al flujo pistón ideal (turbulencias en entrada/salida y re-arrastre).</li>
+            <li><strong>¡Ojo con la altura $H$!:</strong> Al sustituir $u_x = Q/(B\cdot H\cdot N_c)$, la altura $H$ se cancela algebraicamente en $\eta$: lo que gobierna la eficacia para un caudal $Q$ dado es el <strong>área horizontal en planta ($L\cdot B\cdot N_c$)</strong>. Por eso las <strong>cámaras multibandeja (<span class="cat-term">multi-safates</span>)</strong> multiplican la superficie de sedimentación y reducen la altura efectiva de caída, mejorando notablemente $\eta$.</li>
+            <li><strong>Ventana operativa y límites:</strong> $u_x$ debe mantenerse entre <strong>$0{,}5\text{ y }3\ \text{m/s}$</strong> (para garantizar régimen laminar y evitar re-arrastre del polvo depositado). Solo son eficaces para partículas gruesas (<strong>$d_p &gt; 50\ \mu\text{m}$</strong>), con pérdida de carga bajísima ($\Delta P &lt; 50\ \text{Pa}$), construcción sencilla y gran necesidad de espacio.</li>
+          </ul>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clave conceptual — Límite físico en cámaras de sedimentación</div>
+          <ul>
+            <li><strong>Régimen laminar obligatorio:</strong> si el flujo es turbulento, los remolinos impiden la sedimentación gravitacional.</li>
+            <li><strong>$\rho_p &gt; \rho$ imprescindible:</strong> si la densidad de la partícula fuera igual a la del gas ($\rho_p = \rho$), entonces $u_t = 0$ y la partícula jamás sedimentaría por muy larga que fuera la cámara.</li>
+            <li><strong>Distribución granulométrica:</strong> si para alguna fracción gruesa la fórmula arroja $\eta_i &gt; 1$, físicamente se satura en $\eta_i = 1$ ($100\%$) antes de sumar $\eta_T = \sum \eta_i m_i$.</li>
+          </ul>
+        </div>
+
+        <!-- 5.3 CICLONES -->
+        <h3 id="s5-3">5.3. Ciclones (<span class="cat-term">Ciclons</span> — Separadores centrífugos)</h3>
+        <p>
+          Un ciclón sustituye la gravedad por <strong>fuerza centrífuga</strong> (entre <strong>5 veces $g$</strong> en equipos grandes y hasta <strong>2500 veces $g$</strong> en unidades pequeñas a alta presión). El gas entra <strong>tangencialmente</strong> por la parte superior cilíndrica, desciende en una <strong>espiral exterior</strong> lanzando las partículas contra la pared (donde caen por el cono hacia la descarga inferior) y en el fondo invierte el giro ascendiendo por una <strong>espiral interior</strong> de menor diámetro hasta salir por el tubo coaxial superior.
+        </p>
+        <p>
+          <strong>Características clave:</strong> coste e inversión bajos, construcción simple, <strong>sin partes móviles</strong>, aptos para <strong>altas temperaturas y presiones</strong> y altas cargas de polvo. Su límite práctico son las partículas finas: <strong>no son adecuados para $d_p &lt; 5\ \mu\text{m}$</strong> (eficacia $&lt;50\%$ en convencionales; $50\text{–}80\%$ en alta eficacia).
+        </p>
+
+        <!-- SVG DIAGRAM 5: CICLÓN DOBLE ESPIRAL + COTAS GEOMÉTRICAS -->
+        <figure>
+          <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrT2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker>
+              <marker id="arrB2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+              <marker id="arrR2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+            </defs>
+            <rect width="820" height="265" rx="8" fill="#f8fafc"/>
+
+            <!-- Left: Double vortex flow -->
+            <text x="20" y="24" font-size="12" font-weight="700" fill="#0f172a">A. Principio de funcionamiento (doble espiral)</text>
+            <!-- Inlet -->
+            <rect x="34" y="64" width="66" height="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+            <line x1="40" y1="76" x2="90" y2="76" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR2)"/>
+            <text x="66" y="57" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">Gas sucio (u_c)</text>
+            <!-- Cyclone body -->
+            <path d="M 100 58 L 210 58 L 210 142 L 172 226 L 138 226 L 100 142 Z" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+            <!-- Outlet vortex finder -->
+            <rect x="135" y="34" width="40" height="58" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+            <line x1="155" y1="68" x2="155" y2="38" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB2)"/>
+            <text x="205" y="45" font-size="9.5" font-weight="700" fill="#1d4ed8">Gas limpio</text>
+            <!-- Outer descending spiral -->
+            <path d="M 106 86 C 145 96, 202 96, 202 108 C 202 120, 108 122, 108 134 C 108 146, 196 148, 192 160 C 188 172, 122 174, 126 186 C 130 198, 178 198, 172 210" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrT2)"/>
+            <!-- Inner ascending spiral -->
+            <path d="M 155 212 C 142 200, 168 188, 155 174 C 142 160, 168 146, 155 130 C 142 114, 168 100, 155 82" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrB2)"/>
+            <!-- Bottom dust discharge -->
+            <line x1="155" y1="226" x2="155" y2="246" stroke="#334155" stroke-width="2" marker-end="url(#arrT2)"/>
+            <text x="155" y="259" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">Descarga de partículas</text>
+            <!-- Labels -->
+            <text x="220" y="122" font-size="9.5" font-weight="700" fill="#0f766e">Espiral descendente</text>
+            <text x="220" y="135" font-size="8.8" fill="#475569">(partículas → pared)</text>
+            <text x="220" y="164" font-size="9.5" font-weight="700" fill="#2563eb">Espiral ascendente</text>
+            <text x="220" y="177" font-size="8.8" fill="#475569">(núcleo central rápido)</text>
+
+            <!-- Right: Geometric dimensions -->
+            <text x="380" y="24" font-size="12" font-weight="700" fill="#0f172a">B. Cotas geométricas estándar (referidas a D)</text>
+            <path d="M 445 58 L 545 58 L 545 142 L 508 226 L 482 226 L 445 142 Z" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+            <rect x="470" y="58" width="50" height="44" fill="#f1f5f9" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <rect x="424" y="58" width="21" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <!-- Dimension lines -->
+            <!-- a -->
+            <line x1="414" y1="58" x2="414" y2="94" stroke="#d97706" stroke-width="1.3"/>
+            <text x="408" y="80" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="end">a</text>
+            <!-- b -->
+            <line x1="424" y1="48" x2="445" y2="48" stroke="#d97706" stroke-width="1.3"/>
+            <text x="434" y="44" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">b</text>
+            <!-- De -->
+            <line x1="470" y1="48" x2="520" y2="48" stroke="#2563eb" stroke-width="1.3"/>
+            <text x="495" y="44" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Dₑ</text>
+            <!-- D -->
+            <line x1="445" y1="126" x2="545" y2="126" stroke="#0f766e" stroke-width="1.4"/>
+            <text x="495" y="122" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">D</text>
+            <!-- S -->
+            <line x1="556" y1="58" x2="556" y2="102" stroke="#2563eb" stroke-width="1.3"/>
+            <text x="562" y="84" font-size="10.5" font-weight="700" fill="#1d4ed8">S</text>
+            <!-- h -->
+            <line x1="576" y1="58" x2="576" y2="142" stroke="#334155" stroke-width="1.3"/>
+            <text x="582" y="104" font-size="10.5" font-weight="700" fill="#334155">h</text>
+            <!-- H -->
+            <line x1="598" y1="58" x2="598" y2="226" stroke="#dc2626" stroke-width="1.4"/>
+            <text x="604" y="146" font-size="10.5" font-weight="700" fill="#dc2626">H</text>
+            <!-- B -->
+            <line x1="482" y1="238" x2="508" y2="238" stroke="#334155" stroke-width="1.3"/>
+            <text x="495" y="252" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">B</text>
+
+            <!-- Mini legend -->
+            <rect x="630" y="54" width="176" height="172" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="640" y="72" font-size="9.8" font-weight="700" fill="#0f172a">Significado de cotas:</text>
+            <text x="640" y="90" font-size="9.2" fill="#334155"><tspan font-weight="700">D</tspan>: diámetro cilindro</text>
+            <text x="640" y="106" font-size="9.2" fill="#334155"><tspan font-weight="700">a, b</tspan>: alto y ancho entrada</text>
+            <text x="640" y="122" font-size="9.2" fill="#334155"><tspan font-weight="700">S</tspan>: profundidad tubo salida</text>
+            <text x="640" y="138" font-size="9.2" fill="#334155"><tspan font-weight="700">Dₑ</tspan>: diámetro salida gas</text>
+            <text x="640" y="154" font-size="9.2" fill="#334155"><tspan font-weight="700">h</tspan>: altura zona cilíndrica</text>
+            <text x="640" y="170" font-size="9.2" fill="#334155"><tspan font-weight="700">H</tspan>: altura total del ciclón</text>
+            <text x="640" y="186" font-size="9.2" fill="#334155"><tspan font-weight="700">B</tspan>: diámetro descarga polvo</text>
+            <text x="640" y="206" font-size="8.8" font-weight="600" fill="#0f766e">N_H: factor pérdida carga</text>
+            <text x="640" y="218" font-size="8.8" font-weight="600" fill="#0f766e">n: vueltas espiral exterior</text>
+          </svg>
+          <figcaption><strong>Figura 5.2.</strong> Flujo en doble espiral de un ciclón tangencial (izquierda) y proporciones geométricas adimensionales (derecha, diap. 47 y 49).</figcaption>
+        </figure>
+
+        <h4>Proporciones geométricas estándar de ciclones (Diap. 49)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parámetro</th>
+                <th class="num">Stairmand<br/><small>(Alta ef.)</small></th>
+                <th class="num">Swift<br/><small>(Alta ef.)</small></th>
+                <th class="num">Lapple<br/><small>(Conv.)</small></th>
+                <th class="num">Swift<br/><small>(Conv.)</small></th>
+                <th class="num">Peterson-Whitby<br/><small>(Conv.)</small></th>
+                <th class="num">Zenz<br/><small>(Conv.)</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>$a/D$ (alto entrada)</td><td class="num">0,5</td><td class="num">0,44</td><td class="num">0,5</td><td class="num">0,5</td><td class="num">0,583</td><td class="num">0,5</td></tr>
+              <tr><td>$b/D$ (ancho entrada)</td><td class="num">0,2</td><td class="num">0,21</td><td class="num">0,25</td><td class="num">0,25</td><td class="num">0,208</td><td class="num">0,25</td></tr>
+              <tr><td>$S/D$ / $D_e/D$</td><td class="num">0,5 / 0,5</td><td class="num">0,5 / 0,4</td><td class="num">0,625 / 0,5</td><td class="num">0,6 / 0,5</td><td class="num">0,583 / 0,5</td><td class="num">0,75 / 0,5</td></tr>
+              <tr><td>$h/D$ / $H/D$ / $B/D$</td><td class="num">1,5 / 4,0 / 0,375</td><td class="num">1,4 / 3,9 / 0,4</td><td class="num">2,0 / 4,0 / 0,25</td><td class="num">1,75 / 3,75 / 0,4</td><td class="num">1,333 / 3,17 / 0,5</td><td class="num">2,0 / 4,0 / 0,25</td></tr>
+              <tr><td><strong>$N_H$</strong> (pérdida de carga)</td><td class="num"><strong>6,4</strong></td><td class="num"><strong>9,24</strong></td><td class="num"><strong>8,0</strong></td><td class="num"><strong>8,0</strong></td><td class="num"><strong>7,76</strong></td><td class="num"><strong>8,0</strong></td></tr>
+              <tr><td><strong>$n$</strong> (n.º vueltas espiral)</td><td class="num"><strong>3</strong></td><td class="num"><strong>3,2</strong></td><td class="num"><strong>4</strong></td><td class="num"><strong>3,5</strong></td><td class="num"><strong>2,3</strong></td><td class="num"><strong>gráfico $n(u_c)$</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Ecuaciones de diseño, diámetro de corte ($d_{50}$) y ciclones en paralelo</h4>
+        <p>
+          El <strong>diámetro límite ($d_l$)</strong> es el diámetro teórico más pequeño captado al $100\%$, correspondiente a igualar el tiempo de recorrido radial hasta la pared ($t_r$) con el tiempo de residencia en la espiral exterior ($t_s$). En la práctica, por turbulencia y distribución radial de entrada, la curva real es suavizada y se caracteriza mediante el <strong>diámetro de corte ($d_{50}$)</strong>, que es el diámetro captado con una eficacia exacta del <strong>$50\%$</strong>:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones fundamentales de ciclones (Diap. 50–55 y Anexo Lapple)</span>
+          $$u_c = \frac{Q}{a\cdot b\cdot N_c} \qquad;\qquad \Delta P = 0{,}5\cdot \rho\cdot u_c^2\cdot N_H \qquad;\qquad d_l = \sqrt{\frac{9\cdot b\cdot \mu}{n\cdot(\rho_p - \rho)\cdot \pi\cdot u_c}}$$
+          $$\text{Zenz:}\quad d_{50} = d_l \qquad\Big|\qquad \text{Lapple:}\quad d_{50} = \frac{d_l}{\sqrt{2}} \quad\text{y}\quad \eta_i = \frac{1}{1 + \left(\dfrac{d_i}{d_{50}}\right)^{-2}}$$
+          $$\text{Ciclones en paralelo ($N_c$):}\quad \Delta P_1 = \Delta P_2 = \dots = \Delta P_{N_c} = \Delta P_{\text{TOT}} \qquad;\qquad \eta_T = \sum_{i=1}^{n}(\eta_i\cdot m_i)$$
+        </div>
+
+        <figure>
+          <img src="img/fig4_ciclon_ventana_operativa.svg" alt="Ventana operativa del ciclón y parámetro n de Zenz" />
+          <figcaption><strong>Figura 5.3.</strong> Ventana operativa de velocidad de entrada ($15 &lt; u_c &lt; 30\ \text{m/s}$) mostrando la caída de eficacia por re-arrastre al superar $30\ \text{m/s}$ (izquierda) y parámetro $n$ para el ciclón de Zenz (derecha, diap. 50).</figcaption>
+        </figure>
+
+        <figure>
+          <img src="img/fig5_ciclon_curvas_lapple_zenz.svg" alt="Curvas de eficacia fraccional Lapple y Zenz" />
+          <figcaption><strong>Figura 5.4.</strong> Desviación entre la curva teórica ideal y la experimental (izquierda, diap. 52) y representación exacta de la función matemática de Lapple (derecha, diap. 53 + anexo).</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuición física y criterios de diseño — Ciclones</div>
+          <ul>
+            <li><strong>Sensibilidad de $d_{50}$ (cuanto menor $d_{50}$, mayor eficacia):</strong> la eficacia <strong>aumenta</strong> si sube $\rho_p$, sube $d_p$, sube $n$, disminuye el tamaño del ciclón ($b$ menor → mayor aceleración centrífuga $u_c^2/r$) o disminuye la viscosidad $\mu$ del gas (es decir, gases muy calientes tienen mayor $\mu$ y reducen ligeramente la eficacia).</li>
+            <li><strong>Efecto de la concentración de partículas (diap. 54):</strong> a <strong>mayor concentración de polvo</strong> ($c$, en $\text{g/m}^3$ o $\text{grain/ft}^3$, siendo $1\ \text{grain/ft}^3 = 2{,}4\ \text{g/m}^3$), la eficacia corregida $\eta_c$ <strong>aumenta</strong> porque las partículas gruesas arrastran y aglomeran a las finas hacia la pared (efecto de barrido).</li>
+            <li><strong>¿Por qué usar $N_c$ ciclones pequeños en paralelo (multiciclón)?</strong> Para un caudal $Q$ grande, un solo ciclón enorme tendría un $b$ grande (baja fuerza centrífuga → mal $d_{50}$). Dividiendo $Q$ entre $N_c$ ciclones más pequeños en paralelo se mantiene $u_c$ en ventana ($15\text{–}30\ \text{m/s}$), se reduce $b$ (mejorando la eficacia) y se mantiene la misma pérdida de carga $\Delta P_{\text{TOT}} = \Delta P_i$.</li>
+          </ul>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clave conceptual — El límite de velocidad $u_c$ en ciclones</div>
+          <p>
+            Aunque en la fórmula de $d_l$ aparece $u_c$ en el denominador, <strong>NO es cierto que la eficacia aumente siempre al subir $u_c$</strong>. Al superar <strong>$u_c &gt; 30\ \text{m/s}$</strong> (o $\Delta P &gt; 2500\ \text{Pa}$), la turbulencia excesiva provoca el <strong>re-arrastre (<span class="cat-term">re-arrossegament</span>)</strong> de partículas ya depositadas en la pared y la eficacia cae bruscamente (Figura 5.3). Además, no confundas la relación entre $d_{50}$ y $d_l$: en <strong>Zenz</strong> $d_{50} = d_l$, mientras que en <strong>Lapple</strong> $d_{50} = d_l / \sqrt{2}$.
+          </p>
+        </div>
+
+        <!-- 5.4 LAVADORES -->
+        <h3 id="s5-4">5.4. Lavadores de gases (<span class="cat-term">Rentadors de gasos / Scrubbers</span>)</h3>
+        <p>
+          Captan partículas ($0{,}5\ \mu\text{m} \le d_p \le 10\ \mu\text{m}$) mediante el impacto e interceptación con gotas de un líquido (normalmente agua), y poseen la gran ventaja de poder <strong>eliminar simultáneamente partículas y gases ácidos contaminantes</strong> (neutralizándolos), además de reducir el riesgo de explosión en polvos inflamables. Se clasifican según su <strong>pérdida de carga $\Delta P$</strong> (diap. 57–58):
+        </p>
+        <ul>
+          <li><strong>Baja energía ($\Delta P &lt; 1250\ \text{Pa}$):</strong> <em>Torres de pulverización</em> (<span class="cat-term">torres de polvorització</span>). El gas asciende en contracorriente frente a boquillas que pulverizan agua a $34{,}5\text{–}103\ \text{kPa}$ relativos. $d_p \ge 10\ \mu\text{m}$, eficacia $&lt;80\%$.</li>
+          <li><strong>Media energía ($1250 &lt; \Delta P &lt; 3750\ \text{Pa}$):</strong> <em>Lavadores centrífugos</em> (<span class="cat-term">rentadors centrífugs</span>). Combinan entrada tangencial ciclónica con inyección radial de agua.</li>
+          <li><strong>Alta energía ($\Delta P &gt; 3750\ \text{Pa}$):</strong> <em>Lavadores de chorro o Venturi («Scrubbers»)</em> (<span class="cat-term">rentadors de doll</span>). El gas se acelera en la garganta Venturi a <strong>$u_{\text{venturi}} = 60\text{–}250\ \text{m/s}$</strong> atomizando agua (relación $10\text{–}15\ \text{L H}_2\text{O/m}^3\ \text{gas}$; presión en eyector $690\ \text{kPa}$ rel.). Captan hasta $d_p &gt; 0{,}5\ \mu\text{m}$ con eficacia hasta $&lt;99\%$, a costa de un elevado consumo energético de ventilación.</li>
+          <li><strong>Lavadores vía seca / semiseca:</strong> eliminan gases ácidos ($\text{SO}_2$, $\text{HCl}$, $\text{HF}$) inyectando lechada o polvo alcalino de <strong>$\text{Ca(OH)}_2$</strong> (evitando generar efluente líquido).</li>
+        </ul>
+        <p>
+          <strong>Inconvenientes principales:</strong> erosión y corrosión, transferencia de la contaminación a un <strong>efluente líquido (lodos) que debe tratarse</strong> posteriormente, y baja eficacia en partículas submicrónicas salvo con $\Delta P$ muy altas.
+        </p>
+
+        <!-- 5.5 FILTROS DE TEJIDO -->
+        <h3 id="s5-5">5.5. Filtros de tejido o mangas (<span class="cat-term">Filtres de teixit / mànigues</span>)</h3>
+        <p>
+          El gas cargado atraviesa un medio filtrante textil dispuesto en bolsas o mangas tubulares en paralelo. La propia capa de polvo retenida sobre el tejido (<strong>torta filtrante</strong>) actúa como filtro principal, logrando captar partículas submicrónicas (<strong>$d_p \le 1\ \mu\text{m}$</strong>) con eficacias muy elevadas (<strong>$\eta \approx 99\%$</strong> o superiores).
+        </p>
+        <ul>
+          <li><strong>Velocidad de paso (velocidad de filtración):</strong> muy baja, entre <strong>$0{,}005\text{ y }0{,}03\ \text{m/s}$</strong> (para evitar rotura de fibras y pérdida de carga excesiva).</li>
+          <li><strong>Materiales del tejido:</strong> algodón, lana, fibra de vidrio, nailon, polipropileno, polietileno o teflón (PTFE), elegidos según temperatura (máx. <strong>$100\text{–}450\ ^\circ\text{C}$</strong> según fibra) y resistencia química.</li>
+          <li><strong>Ventaja operativa:</strong> es fácil detectar pérdidas de eficacia (caída brusca de $\Delta P$ indica rotura de una manga). <strong>Inconvenientes:</strong> muy sensibles a la velocidad del gas, ataque químico, temperatura máxima y <strong>humedad relativa</strong> (si el gas condensa por debajo del punto de rocío, el polvo forma barro y colmata las mangas).</li>
+        </ul>
+
+        <!-- 5.6 PRECIPITADORES ELECTROSTÁTICOS -->
+        <h3 id="s5-6">5.6. Precipitadores electrostáticos (<span class="cat-term">Electrofiltres / ESP</span>)</h3>
+        <p>
+          Utilizan un campo eléctrico intenso para cargar eléctricamente las partículas mediante <strong>descarga en corona</strong> (electrodos de descarga/ionización a alta tensión) y atraerlas hacia <strong>electrodos colectores conectados a tierra</strong> (en configuración de <em>tubos</em> o <em>placas paralelas</em>). Posteriormente los electrodos se limpian mediante <strong>vibradores/golpeo mecánico, rascado o irrigación con aceite/agua</strong>, cayendo el polvo a las tolvas inferiores.
+        </p>
+        <ul>
+          <li><strong>Parámetros operativos (diap. 61–62):</strong> $d_p \le 1\ \mu\text{m}$, eficacia <strong>$\approx 99\%$</strong>, diferencia de potencial <strong>$10\,000\text{–}60\,000\ \text{V}$</strong>, velocidad de paso del gas <strong>$0{,}6\text{–}3\ \text{m/s}$</strong>, tiempo de contacto <strong>$\approx 2\ \text{s}$</strong>, grandes caudales (hasta $50\ \text{m}^3/\text{s}$ por módulo) y pérdida de carga <strong>muy baja ($50 &lt; \Delta P &lt; 250\ \text{Pa}$)</strong>.</li>
+          <li><strong>Acondicionamiento del gas:</strong> puede añadirse <strong>vapor de agua</strong> para aumentar la conductividad eléctrica del gas/polvo y mejorar la captación.</li>
+          <li><strong>Inconvenientes:</strong> <strong>CAPEX (coste inicial) muy alto</strong>, gran volumen, sensibilidad a variaciones de caudal/carga y dificultad para detectar una degradación gradual de la eficacia.</li>
+        </ul>
+
+        <!-- SVG DIAGRAM 6: LAVADORES, FILTRO MANGAS Y ELECTROFILTRO -->
+        <figure>
+          <svg viewBox="0 0 820 215" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrS3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#334155"/></marker>
+            </defs>
+            <rect width="820" height="215" rx="8" fill="#f8fafc"/>
+
+            <!-- Panel 1: Venturi Scrubber -->
+            <text x="18" y="22" font-size="11.2" font-weight="700" fill="#0f172a">A. Lavador Venturi (alta energía)</text>
+            <path d="M 54 44 L 114 44 L 96 90 L 96 106 L 118 148 L 50 148 L 72 106 L 72 90 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="44" y="148" width="175" height="38" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+            <rect x="172" y="96" width="32" height="52" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+            <!-- Water spray -->
+            <line x1="84" y1="32" x2="84" y2="96" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2"/>
+            <text x="122" y="56" font-size="9" fill="#0369a1">Entrada H₂O</text>
+            <text x="122" y="68" font-size="8.5" fill="#475569">(10–15 L/m³)</text>
+            <text x="122" y="102" font-size="9" font-weight="700" fill="#dc2626">Garganta Venturi</text>
+            <text x="122" y="114" font-size="8.5" fill="#dc2626">u = 60–250 m/s</text>
+            <line x1="188" y1="130" x2="188" y2="82" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrS3)"/>
+            <text x="188" y="76" font-size="8.8" font-weight="700" fill="#15803d" text-anchor="middle">Gas limpio</text>
+            <text x="130" y="201" font-size="9" fill="#475569" text-anchor="middle">ΔP &gt; 3750 Pa · Separa polvo y gases</text>
+
+            <!-- Panel 2: Baghouse Filter -->
+            <text x="290" y="22" font-size="11.2" font-weight="700" fill="#0f172a">B. Filtro de mangas (tejido)</text>
+            <rect x="306" y="42" width="184" height="106" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+            <polygon points="306,148 490,148 426,184 370,184" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+            <!-- Tube sheet -->
+            <line x1="306" y1="68" x2="490" y2="68" stroke="#7c3aed" stroke-width="2"/>
+            <!-- Bags -->
+            <rect x="328" y="68" width="18" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+            <rect x="362" y="68" width="18" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+            <rect x="396" y="68" width="18" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+            <rect x="430" y="68" width="18" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+            <line x1="274" y1="126" x2="304" y2="126" stroke="#334155" stroke-width="1.8" marker-end="url(#arrS3)"/>
+            <line x1="490" y1="54" x2="520" y2="54" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrS3)"/>
+            <text x="398" y="201" font-size="9" fill="#5b21b6" text-anchor="middle">v = 0,005–0,03 m/s · η ≈ 99% (d_p ≤ 1 µm)</text>
+
+            <!-- Panel 3: Electrostatic Precipitator -->
+            <text x="562" y="22" font-size="11.2" font-weight="700" fill="#0f172a">C. Electrofiltro (ESP — Corona)</text>
+            <rect x="576" y="42" width="206" height="106" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+            <polygon points="576,148 782,148 720,184 638,184" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+            <!-- Grounded collector plates -->
+            <line x1="606" y1="56" x2="606" y2="136" stroke="#334155" stroke-width="3"/>
+            <line x1="654" y1="56" x2="654" y2="136" stroke="#334155" stroke-width="3"/>
+            <line x1="702" y1="56" x2="702" y2="136" stroke="#334155" stroke-width="3"/>
+            <line x1="750" y1="56" x2="750" y2="136" stroke="#334155" stroke-width="3"/>
+            <!-- Discharge wires (-) -->
+            <line x1="630" y1="52" x2="630" y2="138" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <line x1="678" y1="52" x2="678" y2="138" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <line x1="726" y1="52" x2="726" y2="138" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <text x="630" y="50" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">−HV</text>
+            <text x="678" y="50" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">−HV</text>
+            <text x="726" y="50" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">−HV</text>
+            <text x="606" y="146" font-size="8.5" font-weight="700" fill="#166534" text-anchor="middle">⏚</text>
+            <text x="654" y="146" font-size="8.5" font-weight="700" fill="#166534" text-anchor="middle">⏚</text>
+            <text x="702" y="146" font-size="8.5" font-weight="700" fill="#166534" text-anchor="middle">⏚</text>
+            <line x1="548" y1="96" x2="574" y2="96" stroke="#334155" stroke-width="1.8" marker-end="url(#arrS3)"/>
+            <line x1="782" y1="96" x2="808" y2="96" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrS3)"/>
+            <text x="679" y="201" font-size="9" fill="#166534" text-anchor="middle">10–60 kV · ΔP = 50–250 Pa · η ≈ 99%</text>
+          </svg>
+          <figcaption><strong>Figura 5.5.</strong> Esquemas constructivos de lavador Venturi (A), filtro de mangas (B) y precipitador electrostático de placas (C).</figcaption>
+        </figure>
+
+        <!-- 5.7 COMPARATIVA GLOBAL -->
+        <h3 id="s5-7">5.7. Comparativa global de equipos de captación de partículas</h3>
+        <figure>
+          <img src="img/fig6_comparativa_equipos_particulas.svg" alt="Mapa comparativo de equipos de depuración de partículas" />
+          <figcaption><strong>Figura 5.6.</strong> Mapa de selección tecnológica: tamaño mínimo de partícula captada ($d_p$) frente a pérdida de carga ($\Delta P$).</figcaption>
+        </figure>
+
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th>Equipo</th>
+                <th class="num">$d_p$ mín. ($\mu\text{m}$)</th>
+                <th class="num">$\eta$ (%) a $d_p$ mín.</th>
+                <th>Ventajas clave (Diap. 62)</th>
+                <th>Inconvenientes clave (Diap. 62)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cámaras de sedimentación</strong></td>
+                <td class="num">&gt; 50</td>
+                <td class="num">&lt; 50</td>
+                <td>$\Delta P &lt; 50\ \text{Pa}$; diseño y mantenimiento muy sencillos.</td>
+                <td>Requieren mucho espacio; baja eficacia (solo pretratamiento).</td>
+              </tr>
+              <tr>
+                <td><strong>Ciclones</strong></td>
+                <td class="num">&gt; 5</td>
+                <td class="num">50</td>
+                <td>$\Delta P &lt; 2500\ \text{Pa}$; simples, recogida continua, grandes caudales, alta $T/P$.</td>
+                <td>Baja eficacia para partículas finas ($&lt;5\ \mu\text{m}$); sensibles a cambios de caudal/carga.</td>
+              </tr>
+              <tr>
+                <td><strong>Lavadores:</strong><br/>• Torre pulv.<br/>• <em>Scrubber</em> Venturi</td>
+                <td class="num"><br/>10<br/>&gt; 0,5</td>
+                <td class="num"><br/>&lt; 80<br/>&lt; 99</td>
+                <td>Eliminan <strong>gases y polvo a la vez</strong>; neutralizan gases ácidos; menor riesgo de explosión.</td>
+                <td>Erosión y corrosión; <strong>efluente líquido contaminado</strong>; alta $\Delta P$ en Venturi ($&gt;3750\ \text{Pa}$).</td>
+              </tr>
+              <tr>
+                <td><strong>Electrofiltros (ESP)</strong></td>
+                <td class="num">&lt; 1</td>
+                <td class="num">≈ 99</td>
+                <td>Alta eficacia en submicrónicas (húmedas o secas); <strong>$50 &lt; \Delta P &lt; 250\ \text{Pa}$</strong>; poco mantenimiento.</td>
+                <td><strong>CAPEX muy alto</strong>; sensibles a caudal/carga; la pérdida de eficacia puede pasar inadvertida.</td>
+              </tr>
+              <tr>
+                <td><strong>Filtros de tejido (mangas)</strong></td>
+                <td class="num">&lt; 1</td>
+                <td class="num">≈ 99</td>
+                <td>Alta eficacia en submicrónicas; fácil detección de pérdida de rendimiento.</td>
+                <td>Sensibles a $v_{\text{paso}}$, $T_{\text{máx}}$ ($100\text{–}450\ ^\circ\text{C}$), ataque químico y condensaciones (HR).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 En la industria real — Trenes de depuración en serie y compromiso CAPEX/OPEX</div>
+          <p>
+            En plantas reales (<strong>cementeras, valorización energética de RSU, calderas de biomasa, fundiciones</strong>), rara vez se instala un solo equipo: suele colocarse primero un <strong>ciclón</strong> (pre-separador robusto que retira las partículas gruesas abrasivas e incandescentes) y después un <strong>filtro de mangas</strong> o un <strong>electrofiltro</strong> para cumplir los límites MTD ($&lt;5\text{–}10\ \text{mg/Nm}^3$).
+          </p>
+          <p>
+            <strong>Criterio económico real:</strong> un <em>electrofiltro</em> exige un CAPEX altísimo pero tiene un OPEX de ventilación bajísimo ($\Delta P \approx 100\text{–}200\ \text{Pa}$), por lo que domina en <strong>grandes caudales continuos</strong> (centrales térmicas, grandes hornos de cemento). Un <em>filtro de mangas</em> cuesta menos inicialmente y logra emisiones más estables frente a cambios de resistividad del polvo, siendo hoy la MTD preferida en incineradoras y media industria (con inyección previa de cal y carbón activo). Un <em>Venturi</em> solo se elige cuando hay que enfriar/lavar gases muy corrosivos o explosivos a la vez que se captan partículas, asumiendo el coste eléctrico de $\Delta P$ y la depuradora de purgas líquidas.
+          </p>
+        </div>
+
+        <!-- 5.8 ABSORCIÓN DE GASES -->
+        <h3 id="s5-8">5.8. Absorción de gases (<span class="cat-term">Absorció de gasos</span>)</h3>
+        <p>
+          La <strong>absorción</strong> consiste en la transferencia de materia de un gas contaminante soluble (soluto) desde una corriente gaseosa (acompañada de gases inertes) hacia un <strong>líquido absorbente (disolvente)</strong> en el que se disuelve (absorción física) o reacciona (absorción química, p. ej., $\text{SO}_2$ o $\text{HCl}$ con disolución alcalina de $\text{NaOH}$ o $\text{Ca(OH)}_2$).
+        </p>
+        <p>
+          El equipo industrial más habitual es la <strong>columna de relleno (<span class="cat-term">columna de rebliment</span>)</strong> operando en <strong>contracorriente</strong> (el gas entra por abajo y sale limpio por arriba; el líquido entra por arriba y sale cargado por abajo), aunque también existen <strong>columnas de platos (<span class="cat-term">columnes de plats</span>)</strong>.
+        </p>
+
+        <!-- SVG DIAGRAM 7: COLUMNA DE ABSORCIÓN + RELLENOS -->
+        <figure>
+          <svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrAb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker>
+              <marker id="arrLiq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+            </defs>
+            <rect width="820" height="225" rx="8" fill="#f8fafc"/>
+
+            <!-- Left: Packed Column -->
+            <text x="20" y="22" font-size="11.8" font-weight="700" fill="#0f172a">A. Columna de absorción de relleno en contracorriente (Diap. 63)</text>
+            <!-- Column shell -->
+            <rect x="132" y="38" width="90" height="164" rx="16" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+            <!-- Packing beds -->
+            <rect x="136" y="72" width="82" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="177" y="98" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">Lecho de relleno</text>
+            <rect x="136" y="130" width="82" height="42" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="177" y="155" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">Lecho de relleno</text>
+            <!-- Redistributor -->
+            <line x1="136" y1="123" x2="218" y2="123" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="232" y="126" font-size="9" font-weight="600" fill="#1d4ed8">← Redistribuidor (cada 4–5 m)</text>
+            <!-- Distributor top -->
+            <line x1="92" y1="56" x2="177" y2="56" stroke="#2563eb" stroke-width="2" marker-end="url(#arrLiq)"/>
+            <text x="88" y="59" font-size="9.2" font-weight="700" fill="#1d4ed8" text-anchor="end">Entrada líquido</text>
+            <!-- Gas out top -->
+            <line x1="177" y1="42" x2="177" y2="26" stroke="#0f766e" stroke-width="2" marker-end="url(#arrAb)"/>
+            <text x="232" y="42" font-size="9.2" font-weight="700" fill="#0f766e">Salida gas limpio</text>
+            <!-- Gas in bottom -->
+            <line x1="258" y1="184" x2="224" y2="184" stroke="#dc2626" stroke-width="2" marker-end="url(#arrAb)"/>
+            <text x="264" y="187" font-size="9.2" font-weight="700" fill="#dc2626">Entrada gas sucio</text>
+            <!-- Liquid out bottom -->
+            <line x1="177" y1="202" x2="177" y2="218" stroke="#2563eb" stroke-width="2" marker-end="url(#arrLiq)"/>
+            <text x="122" y="214" font-size="9.2" font-weight="700" fill="#1d4ed8" text-anchor="end">Salida líquido cargado</text>
+            <!-- Support plate -->
+            <text x="122" y="176" font-size="8.5" fill="#475569" text-anchor="end">Placa soporte →</text>
+            <text x="122" y="76" font-size="8.5" fill="#475569" text-anchor="end">Placa retención →</text>
+
+            <!-- Right: Packings & Design rules -->
+            <text x="448" y="22" font-size="11.8" font-weight="700" fill="#0f172a">B. Tipos de relleno y reglas de diseño (Diap. 64)</text>
+            <!-- Raschig -->
+            <rect x="448" y="38" width="108" height="84" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+            <ellipse cx="502" cy="58" rx="18" ry="7" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+            <line x1="484" y1="58" x2="484" y2="90" stroke="#334155" stroke-width="1.6"/>
+            <line x1="520" y1="58" x2="520" y2="90" stroke="#334155" stroke-width="1.6"/>
+            <path d="M 484 90 A 18 7 0 0 0 520 90" fill="none" stroke="#334155" stroke-width="1.6"/>
+            <text x="502" y="114" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Anillos Raschig</text>
+            <!-- Berl -->
+            <rect x="568" y="38" width="108" height="84" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+            <path d="M 600 84 C 600 58, 620 52, 622 72 C 624 92, 644 86, 644 62 C 636 74, 610 92, 600 84 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+            <text x="622" y="114" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Sillas Berl</text>
+            <!-- Pall -->
+            <rect x="688" y="38" width="114" height="84" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+            <ellipse cx="745" cy="58" rx="18" ry="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="727" y1="58" x2="727" y2="90" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="763" y1="58" x2="763" y2="90" stroke="#1d4ed8" stroke-width="1.6"/>
+            <path d="M 727 90 A 18 7 0 0 0 763 90" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+            <rect x="733" y="68" width="8" height="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
+            <rect x="748" y="68" width="8" height="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
+            <text x="745" y="114" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Anillos Pall</text>
+
+            <!-- Rules box -->
+            <rect x="448" y="132" width="354" height="78" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+            <text x="460" y="150" font-size="9.8" font-weight="700" fill="#1e3a8a">Reglas clave de diseño de columnas de relleno:</text>
+            <text x="460" y="166" font-size="9.2" fill="#334155">• Evitar canalización del líquido: <tspan font-weight="700">D_columna ≥ 8 · d_relleno</tspan></text>
+            <text x="460" y="181" font-size="9.2" fill="#334155">• Columnas altas: instalar <tspan font-weight="700">redistribuidores cada 4–5 m</tspan>.</text>
+            <text x="460" y="196" font-size="9.2" fill="#334155">• Relleno: al azar (col. pequeñas) u ordenado (col. grandes).</text>
+          </svg>
+          <figcaption><strong>Figura 5.7.</strong> Columna de absorción de relleno en contracorriente y geometrías clásicas de relleno (Raschig, Berl y Pall).</figcaption>
+        </figure>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Criterios de selección del disolvente (Diap. 63)</h4>
+            <ul style="font-size:0.84rem;margin-bottom:0;">
+              <li><strong>Alta solubilidad</strong> del gas contaminante (favorece la transferencia y reduce el caudal líquido necesario).</li>
+              <li><strong>Baja volatilidad</strong> (evita pérdidas de disolvente por evaporación en el gas de salida).</li>
+              <li><strong>Bajo efecto corrosivo</strong> y <strong>bajo coste</strong>.</li>
+              <li>Baja viscosidad, no inflamable y baja toxicidad.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Características del relleno (<span class="cat-term">rebliment</span>, Diap. 64)</h4>
+            <ul style="font-size:0.84rem;margin-bottom:0;">
+              <li><strong>Gran superficie específica activa</strong> y <strong>gran sección transversal libre</strong> (alta transferencia con baja $\Delta P$).</li>
+              <li><strong>Baja densidad</strong> y <strong>elevada resistencia mecánica</strong>.</li>
+              <li><strong>Bajo coste</strong> y <strong>químicamente inertes</strong> (cerámica, acero inoxidable, plástico, vidrio).</li>
+              <li>Disposición: <em>al azar</em> (columnas pequeñas) u <em>ordenada/estructurada</em> (columnas grandes).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuición física — Variables operacionales que gobiernan la absorción</div>
+          <p>
+            La transferencia de materia gas–líquido en una columna de absorción depende críticamente de cuatro parámetros: (1) <strong>temperatura</strong> (al bajar $T$, aumenta la solubilidad del gas según la ley de Henry), (2) <strong>presión</strong> (al subir $P$, aumenta la solubilidad y la fuerza impulsora), (3) <strong>superficie activa del relleno</strong> (mayor área interfacial gas–líquido = mayor transferencia) y (4) <strong>concentración del contaminante en el gas</strong> (mayor gradiente de concentración).
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Bloque 5</h4>
+          <details>
+            <summary>1. ¿Por qué una cámara multibandeja (Howard) es más eficiente que una cámara convencional del mismo volumen exterior?</summary>
+            <div class="quiz-ans">Porque las bandejas internas dividen el caudal en secciones paralelas, multiplicando el área horizontal de deposición y reduciendo drásticamente la distancia vertical ($H$) que debe recorrer cada partícula hasta sedimentar.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué no podemos aumentar indefinidamente la velocidad de entrada $u_c$ en un ciclón para captar partículas cada vez más finas?</summary>
+            <div class="quiz-ans">Porque por encima de $u_c \approx 30\ \text{m/s}$ la turbulencia intensa re-arrastra las partículas ya separadas en la pared hacia la espiral ascendente (haciendo caer la eficacia) y dispara la pérdida de carga ($\Delta P \propto u_c^2 &gt; 2500\ \text{Pa}$).</div>
+          </details>
+          <details>
+            <summary>3. Si una corriente industrial contiene partículas submicrónicas ($&lt;1\ \mu\text{m}$) y gases ácidos corrosivos a alta temperatura, ¿qué ventajas e inconvenientes tiene un lavador Venturi frente a un filtro de mangas?</summary>
+            <div class="quiz-ans">El <strong>Venturi</strong> puede eliminar gases ácidos y partículas a la vez, enfriar el gas y reducir el riesgo de explosión, pero consume mucha energía ($\Delta P &gt; 3750\ \text{Pa}$) y genera un efluente líquido contaminado. El <strong>filtro de mangas</strong> trabaja en seco con menor $\Delta P$ y $\eta \approx 99\%$, pero es vulnerable a altas temperaturas, ataque químico y condensaciones ácidas (y por sí solo no elimina gases salvo inyección seca de reactivo).</div>
+          </details>
+          <details>
+            <summary>4. ¿Para qué sirven la relación $D_{\text{col}} \ge 8\,d_{\text{relleno}}$ y los redistribuidores cada $4\text{–}5\ \text{m}$ en una columna de absorción?</summary>
+            <div class="quiz-ans">Para evitar la <strong>canalización del líquido</strong> hacia las paredes de la columna, garantizando que toda la superficie activa del relleno permanezca mojada y en contacto íntimo con el gas ascendente.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 6: FICHA RESUMEN VISUAL DE 1 PÁGINA (A4) -->
+      <!-- ===================================================================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+          <span class="badge badge-slate">TMAiS · Tema 3 (Parte 1)</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">06</span> Mapa condensado de repaso rápido (5 minutos)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Conceptos clave y Smog</h4>
+            <ul>
+              <li><strong>Emisión</strong> (en chimenea, $\text{mg/Nm}^3$) $\xrightarrow{\text{transmisión}}$ <strong>Inmisión</strong> (en aire ambiente, $\mu\text{g/m}^3$, independiente del foco).</li>
+              <li><strong>Primarios</strong> (emitidos: $\text{SO}_2, \text{NO}, \text{CO}, \text{PST}, \text{H}_2\text{S}$) vs. <strong>Secundarios</strong> (reacción atm.: $\text{O}_3, \text{H}_2\text{SO}_4, \text{HNO}_3, \text{PAN}$).</li>
+              <li><strong>Smog fotoquímico:</strong> verano ($24\text{–}32\ ^\circ\text{C}$), HR $&lt;50\%$, luz UV, dominado por <em>secundarios</em> ($\text{O}_3, \text{NO}_2, \text{PAN}$).</li>
+              <li><strong>Smog sulfuroso:</strong> invierno ($-1\text{ a }+4\ ^\circ\text{C}$), HR $\approx 85\%$, vis. $30\ \text{m}$, dominado por <em>primarios</em> ($\text{SO}_2, \text{CO}$, partículas).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Efectos globales y Datos 2026</h4>
+            <ul>
+              <li><strong>Lluvia ácida:</strong> lluvia limpia $\text{pH} \approx 5{,}5$ ($\text{CO}_2$); ácida por $\text{H}_2\text{SO}_4$ y $\text{HNO}_3$. Emisiones $\text{SO}_2$ UE: $-80\text{–}90\%$ desde 1990.</li>
+              <li><strong>Capa de ozono ($19\text{–}23\ \text{km}$):</strong> $\text{Cl}^\bullet$ catalítico de CFC ($2\text{O}_3 \to 3\text{O}_2$). Recuperación WMO: ~2040 global / ~2066 Antártida.</li>
+              <li><strong>GEI (WMO 2026 / AR6):</strong> $\text{CO}_2 \approx 427\ \text{ppm}$ (diap: 356/390); $\text{CH}_4 \approx 1{,}95\ \text{ppm}$ (GWP 27–30); $\text{N}_2\text{O}$ (GWP 273).</li>
+              <li><strong>Normativa UE 2026:</strong> Dir. Calidad Aire 2024/2881 (2030: $\text{PM}_{2.5}\le 10$, $\text{PM}_{10}\le 20$, $\text{NO}_2\le 20\ \mu\text{g/m}^3$); Fit for 55 ($-55\%$ 2030, $-90\%$ 2040, neutro 2050); IED 2.0 (MTD).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Vigilancia (XVPCA) e ICQA</h4>
+            <ul>
+              <li><strong>Partículas:</strong> muestreo <em>isocinético</em> + gravimetría. <strong>COV:</strong> detector FID. <strong>Opacidad:</strong> escala Bacharach. <strong>Metales/dioxinas:</strong> filtro + solución captadora.</li>
+              <li><strong>ICQA clásico (ETSEIB):</strong> adimensional, 5 contaminantes ($\text{CO}, \text{NO}_2, \text{SO}_2, \text{O}_3, \text{PM}_{10}$). <strong>NO es una media:</strong> $\text{ICQA} = \min(\text{ICQA}_i)$.</li>
+              <li><strong>Frontera 0:</strong> $\text{ICQA} \ge 0$ cumple límites (Bona $\ge 50$, Millorable $0\text{–}50$); $\text{ICQA} &lt; 0$ (Pobra) supera al menos un límite.</li>
+              <li><strong>ICA vigente:</strong> 6 categorías (Buena → Extremadamente desfavorable), añade $\text{PM}_{2.5}$, misma regla del peor contaminante.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Fórmulas clave de depuración</h4>
+            <ul>
+              <li><strong>Cámara sed.:</strong> $u_t = \dfrac{g d_p^2 \rho_p}{18\mu}$, $u_x = \dfrac{Q}{B H N_c}$ ($0{,}5\text{–}3\ \text{m/s}$), $\eta = 0{,}6\dfrac{L d_p^2 \rho_p g B N_c}{18 Q \mu}$, rel. diseño $= L/H$.</li>
+              <li><strong>Ciclón:</strong> $u_c = \dfrac{Q}{a b N_c}$ ($15\text{–}30\ \text{m/s}$), $\Delta P = 0{,}5\rho u_c^2 N_H &lt; 2500\ \text{Pa}$, $d_l = \sqrt{\dfrac{9 b \mu}{n(\rho_p-\rho)\pi u_c}}$.</li>
+              <li><strong>Corte:</strong> Zenz $d_{50}=d_l$; Lapple $d_{50}=d_l/\sqrt{2}$ y $\eta_i = [1+(d_i/d_{50})^{-2}]^{-1}$. Total: $\eta_T = \sum \eta_i m_i$.</li>
+              <li><strong>Absorción:</strong> $D_{\text{col}} \ge 8\,d_{\text{relleno}}$, redistribuidores cada $4\text{–}5\ \text{m}$; mejora al bajar $T$ y subir $P$ y área activa.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin:8px 0 10px;">
+          <table style="font-size:0.78rem;">
+            <thead>
+              <tr>
+                <th>Equipo de partículas</th>
+                <th class="num">$d_p$ mín.</th>
+                <th class="num">$\Delta P$ típica</th>
+                <th class="num">$v$ gas</th>
+                <th class="num">$\eta$ típica</th>
+                <th>Límite crítico / Trampa habitual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cámara sedimentación</strong></td>
+                <td class="num">$&gt;50\ \mu\text{m}$</td>
+                <td class="num">$&lt;50\ \text{Pa}$</td>
+                <td class="num">$0{,}5\text{–}3\ \text{m/s}$</td>
+                <td class="num">$&lt;50\%$</td>
+                <td>Requiere <strong>régimen laminar</strong> y $\rho_p &gt; \rho$; gran espacio.</td>
+              </tr>
+              <tr>
+                <td><strong>Ciclón</strong></td>
+                <td class="num">$&gt;5\ \mu\text{m}$</td>
+                <td class="num">$&lt;2500\ \text{Pa}$</td>
+                <td class="num">$15\text{–}30\ \text{m/s}$</td>
+                <td class="num">$50\text{–}95\%$</td>
+                <td>Si $u_c &gt; 30\ \text{m/s}$ cae $\eta$ por <strong>re-arrastre</strong>; mayor conc. polvo sube $\eta$.</td>
+              </tr>
+              <tr>
+                <td><strong>Torre pulv. / Venturi</strong></td>
+                <td class="num">$10$ / $&gt;0{,}5\ \mu\text{m}$</td>
+                <td class="num">$&lt;1250$ / $&gt;3750\ \text{Pa}$</td>
+                <td class="num">$60\text{–}250\ \text{m/s}$ (Vent.)</td>
+                <td class="num">$&lt;80$ / $&lt;99\%$</td>
+                <td>Capta polvo + gases ácidos, pero genera <strong>efluente líquido</strong> y corrosión.</td>
+              </tr>
+              <tr>
+                <td><strong>Filtro de mangas</strong></td>
+                <td class="num">$&lt;1\ \mu\text{m}$</td>
+                <td class="num">$500\text{–}2000\ \text{Pa}$</td>
+                <td class="num">$0{,}005\text{–}0{,}03\ \text{m/s}$</td>
+                <td class="num">$\approx 99\%$</td>
+                <td>Sensible a $T_{\text{máx}}$ ($100\text{–}450\ ^\circ\text{C}$), ataque químico y <strong>condensación</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Electrofiltro (ESP)</strong></td>
+                <td class="num">$&lt;1\ \mu\text{m}$</td>
+                <td class="num">$50\text{–}250\ \text{Pa}$</td>
+                <td class="num">$0{,}6\text{–}3\ \text{m/s}$</td>
+                <td class="num">$\approx 99\%$</td>
+                <td>$10\text{–}60\ \text{kV}$, CAPEX muy alto; vapor $\text{H}_2\text{O}$ mejora conductividad.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 12 · Inspecció per Mostreig i Control de Recepció — TEQ (UPC)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc; --bg-card: #ffffff; --text-main: #1e293b; --text-muted: #475569;
+      --border: #e2e8f0; --navy: #0f172a;
+      --teal-bg: #f0fdfa; --teal-bd: #0f766e; --teal-tx: #115e59;
+      --violet-bg: #f5f3ff; --violet-bd: #6d28d9; --violet-tx: #4c1d95;
+      --blue-bg: #eff6ff; --blue-bd: #2563eb; --blue-tx: #1e40af;
+      --amber-bg: #fffbeb; --amber-bd: #d97706; --amber-tx: #92400e;
+      --red-bg: #fef2f2; --red-bd: #dc2626; --red-tx: #991b1b;
+      --green-bg: #ecfdf5; --green-bd: #059669; --green-tx: #065f46;
+      --sidebar-w: 270px; --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15.5px; line-height: 1.68; color: var(--text-main); background: var(--bg-page); }
+    code, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1f5f9; color: #0f172a; padding: 0.12em 0.38em; border-radius: 5px; }
+    .layout { display: flex; min-height: 100vh; }
+
+    nav.toc { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; overflow-y: auto; background: #0f172a; color: #cbd5e1; padding: 24px 18px 32px; border-right: 1px solid #1e293b; z-index: 50; }
+    .toc-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #38bdf8; margin-bottom: 6px; }
+    .toc-title { font-size: 15px; font-weight: 700; color: #ffffff; line-height: 1.35; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #1e293b; }
+    .toc ul { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin-bottom: 4px; }
+    .toc a { display: block; padding: 6px 10px; border-radius: 6px; color: #cbd5e1; text-decoration: none; font-size: 13px; line-height: 1.35; transition: background 0.15s, color 0.15s; }
+    .toc a:hover { background: #1e293b; color: #ffffff; }
+    .toc .toc-sub { padding-left: 20px; font-size: 12.2px; color: #94a3b8; }
+    .toc-footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e293b; font-size: 11.5px; color: #64748b; }
+
+    main.content { margin-left: var(--sidebar-w); flex: 1; max-width: 960px; padding: 36px 46px 72px; }
+
+    header.hero { background: linear-gradient(135deg, #0f172a 0%, #b45309 100%); color: #ffffff; border-radius: 14px; padding: 32px 36px; margin-bottom: 34px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12); }
+    .hero-kicker { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; background: rgba(255, 255, 255, 0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    header.hero h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+    header.hero p.lead { margin: 0 0 18px; font-size: 15.5px; color: #fef3c7; max-width: 72ch; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-pill { font-size: 12px; font-weight: 600; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.18); padding: 4px 10px; border-radius: 6px; color: #f1f5f9; }
+
+    section.chapter { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin-bottom: 26px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
+    h2 { margin: 0 0 14px; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.015em; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center; gap: 10px; }
+    .sec-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #b45309; color: #ffffff; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    h3 { margin: 22px 0 8px; font-size: 17px; font-weight: 700; color: #0f172a; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    .callout { border-radius: var(--radius); padding: 15px 18px; margin: 18px 0; border-left: 4px solid; border-top: 1px solid rgba(0,0,0,0.04); border-right: 1px solid rgba(0,0,0,0.04); border-bottom: 1px solid rgba(0,0,0,0.04); }
+    .callout-title { font-weight: 700; font-size: 14.5px; margin: 0 0 7px; display: flex; align-items: center; gap: 7px; }
+    .callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
+    .callout.quan    { background: var(--teal-bg);   border-left-color: var(--teal-bd); } .callout.quan .callout-title    { color: var(--teal-tx); }
+    .callout.llegir  { background: var(--violet-bg); border-left-color: var(--violet-bd); } .callout.llegir .callout-title  { color: var(--violet-tx); }
+    .callout.real    { background: var(--blue-bg);   border-left-color: var(--blue-bd); } .callout.real .callout-title    { color: var(--blue-tx); }
+    .callout.error   { background: var(--red-bg);    border-left-color: var(--red-bd); } .callout.error .callout-title   { color: var(--red-tx); }
+    .callout.mes     { background: var(--green-bg);  border-left-color: var(--green-bd); } .callout.mes .callout-title     { color: var(--green-tx); }
+
+    figure { margin: 20px 0; padding: 14px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+    figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
+    figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--text-muted); text-align: left; padding-top: 8px; border-top: 1px solid #f1f5f9; }
+    figcaption strong { color: var(--navy); }
+
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.6px; background: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    thead th { background: #0f172a; color: #ffffff; font-weight: 600; text-align: left; padding: 9px 11px; font-size: 12.8px; }
+    tbody td { padding: 8px 11px; border-top: 1px solid var(--border); vertical-align: top; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.4px; font-weight: 700; white-space: nowrap; }
+    .badge-green  { background: #dcfce7; color: #166534; }
+    .badge-amber  { background: #fef3c7; color: #92400e; }
+    .badge-red    { background: #fee2e2; color: #991b1b; }
+    .badge-blue   { background: #dbeafe; color: #1e40af; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+    .mini-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 13px 15px; }
+    .mini-card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
+    .mini-card p { margin: 0; font-size: 13.3px; color: var(--text-muted); }
+
+    .quiz-block { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #cbd5e1; }
+    .quiz-header { font-size: 15px; font-weight: 800; color: #0f172a; margin: 0 0 10px; display: flex; align-items: center; gap: 7px; }
+    details.case-check { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 12px 15px; margin-bottom: 10px; }
+    details.case-check summary { cursor: pointer; font-weight: 600; font-size: 14.2px; color: #0f172a; list-style: none; display: flex; align-items: flex-start; gap: 8px; }
+    details.case-check summary::before { content: "▸"; color: #b45309; font-weight: 800; transition: transform 0.15s; margin-top: 1px; }
+    details.case-check[open] summary::before { transform: rotate(90deg); }
+    .case-answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 14px; color: #334155; }
+
+    section.decision-map { background: #ffffff; border: 2px solid #b45309; border-radius: 14px; padding: 22px 24px; margin-top: 30px; }
+    section.decision-map h2 { border-bottom-color: #fde68a; margin-bottom: 12px; font-size: 20px; }
+
+    @media (max-width: 960px) {
+      nav.toc { display: none; }
+      main.content { margin-left: 0; padding: 20px 18px 48px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 16mm 15mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #ffffff !important; font-size: 10pt; line-height: 1.48; }
+      nav.toc { display: none !important; }
+      main.content { margin-left: 0 !important; max-width: 100% !important; padding: 0 !important; }
+      header.hero { padding: 18px 22px; margin-bottom: 16px; box-shadow: none; break-inside: avoid; }
+      header.hero h1 { font-size: 20.5pt; }
+      header.hero p.lead { font-size: 10.2pt; }
+      section.chapter { border: 1px solid #cbd5e1; box-shadow: none; padding: 14px 17px; margin-bottom: 13px; }
+      h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+      .callout, figure, .mini-card, details.case-check, table { break-inside: avoid; page-break-inside: avoid; }
+      figure { padding: 9px; margin: 10px 0; }
+      figure img { max-height: 110mm; width: auto; }
+      section.decision-map { break-before: page; page-break-before: always; padding: 15px 17px; margin-top: 0; }
+      section.decision-map table { font-size: 8.6pt; margin: 8px 0; }
+      section.decision-map td, section.decision-map th { padding: 4.5px 6.5px; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <nav class="toc" aria-label="Índex del tema">
+    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
+    <h1 class="toc-title">Tema 12 · Inspecció per Mostreig i Control de Recepció</h1>
+    <ul>
+      <li><a href="#sec-1">1. El paper real de la inspecció</a></li>
+      <li><a class="toc-sub" href="#sec-1-100">0 %, 100 % o mostreig?</a></li>
+      <li><a href="#sec-2">2. Pla de mostreig, lot i aleatorietat</a></li>
+      <li><a class="toc-sub" href="#sec-2-brou">L'analogia del brou i la cullera</a></li>
+      <li><a href="#sec-3">3. Riscos α, β i Corba Característica (OC)</a></li>
+      <li><a href="#sec-4">4. Dos mites que enganyen la intuïció</a></li>
+      <li><a href="#sec-5">5. Disseny (AQL/RQL) i norma ISO 2859</a></li>
+      <li><a class="toc-sub" href="#sec-5-rigor">Sistema dinàmic de rigor</a></li>
+      <li><a href="#sec-6">6. Mapa de decisió (1 pàgina)</a></li>
+    </ul>
+    <div class="toc-footer">Manual orientat a criteri d'enginyeria, lectura de corbes OC i gestió de proveïdors.</div>
+  </nav>
+
+  <main class="content">
+
+    <header class="hero">
+      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 12</div>
+      <h1>Inspecció per Mostreig · Control de Recepció</h1>
+      <p class="lead">
+        La inspecció no millora el procés, però continua sent indispensable per auditar lots, recepcionar compres esporàdiques
+        o avaluar proveïdors nous. En aquest terreny <strong>la intuïció acostuma a fallar estrepitosament</strong>: aquí
+        aprendràs a llegir les corbes característiques i a evitar els paranys clàssics del mostreig.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Plans simples (n, c)</span>
+        <span class="hero-pill">Risc del venedor (α) i comprador (β)</span>
+        <span class="hero-pill">Corbes característiques (OC)</span>
+        <span class="hero-pill">AQL · RQL · ISO 2859 / MIL-STD-105E</span>
+      </div>
+    </header>
+
+    <!-- SECCIÓ 1 -->
+    <section class="chapter" id="sec-1">
+      <h2><span class="sec-num">1</span> El paper real de la inspecció: actor secundari, mai protagonista</h2>
+
+      <p>
+        Basar la qualitat d'una empresa en inspeccionar el producte acabat té tres inconvenients greus:
+        (1) <strong>separa el bo del dolent però no redueix els defectes</strong>; (2) provoca
+        <strong>retroalimentació desfasada</strong> (descobreixes un error sistemàtic quan ja has fabricat milers de peces);
+        i (3) <strong>separa quantitat i qualitat</strong>, fent creure a producció que la qualitat «és cosa dels inspectors».
+      </p>
+
+      <h3 id="sec-1-100">Quan inspeccionar al 0 %, al 100 % o per mostreig?</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Estratègia</th>
+            <th>Quan té sentit aplicar-la?</th>
+            <th>Límits i advertències clau</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0 % (No inspeccionar)</strong></td>
+            <td>Proveïdor homologat amb procés capaç i estable (SPC), o quan el cost d'inspeccionar supera molt el cost d'un defecte.</td>
+            <td>Requereix confiança contrastada i certificació prèvia del procés del proveïdor.</td>
+          </tr>
+          <tr>
+            <td><strong>Inspecció al 100 %</strong></td>
+            <td>Cost de fallada catastròfic (pròtesis mèdiques, seguretat aèria) o inspecció automàtica i barata (ex. escanejar un ordinador amb antivirus o visió artificial).</td>
+            <td><strong>Mite:</strong> feta per humans, la inspecció al 100 % <em>mai</em> detecta el 100 % (fatiga i monotonia). A més, és <strong>impossible en assaigs destructius</strong>!</td>
+          </tr>
+          <tr>
+            <td><strong>Inspecció per mostreig</strong></td>
+            <td>Compres esporàdiques, proveïdors no homologats, auditories finals o assaigs destructius on volem riscos controlats a baix cost.</td>
+            <td>Sempre comporta un risc d'error estadístic ($\alpha$ i $\beta$) que cal conèixer abans de signar un contracte.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECCIÓ 2 -->
+    <section class="chapter" id="sec-2">
+      <h2><span class="sec-num">2</span> Anatomia d'un pla de mostreig: lot i mostra aleatòria</h2>
+
+      <p>
+        Un <strong>pla de mostreig simple per atributs</strong> queda definit per dos números —<strong>$n$</strong> (mida de la
+        mostra a inspeccionar) i <strong>$c$</strong> (nombre màxim de defectes permesos a la mostra)— i un tercer element sovint
+        oblidat però decisiu: <strong>el procediment escrit de com s'agafa la mostra a l'atzar</strong>. Si trobem $\le c$
+        defectes, acceptem <strong>tot el lot</strong>; si en trobem $> c$, rebutgem <strong>tot el lot</strong> (devolució,
+        selecció al 100 % a càrrec del proveïdor o el que s'hagi pactat).
+      </p>
+
+      <h3 id="sec-2-brou">Lot homogeni vs. comanda — L'analogia del brou i la cullera</h3>
+
+      <p>
+        Un <strong>lot</strong> és un conjunt <em>homogeni</em> de material (fabricat en les mateixes condicions). No s'ha de
+        confondre mai amb una <em>comanda</em>, que pot barrejar peces de màquines o dies diferents.
+      </p>
+
+      <p>
+        Si el lot és homogeni, <strong>com més gran és el lot, més econòmic surt el mostreig</strong>, perquè la mida de la
+        mostra $n$ <em>no creix proporcionalment</em> amb la mida del lot! Pensa en quan cuines un brou: si fas el triple de
+        quantitat perquè tens convidats, no agafes una cullera tres vegades més gran per tastar-ne el punt de sal; simplement
+        <strong>remenes bé (homogeneïtzes)</strong> i en tastes la mateixa cullerada representativa.
+      </p>
+
+      <div class="callout error">
+        <div class="callout-title">🚨 Errors habituals en triar la mostra: el cas de les 4 cantonades</div>
+        <p>
+          Prendre una mostra «a ull» acostuma a esbiaixar-la (agafar només les caixes de dalt, evitar el fons del contenidor o
+          triar peces que «tenen bona/mala pinta»). Com recull el cas real dels apunts, un inspector de recepció agafava sempre
+          les peces de les <strong>4 cantonades i el centre de cada safata</strong>; quan l'operari del proveïdor se'n va adonar,
+          es va dedicar a col·locar peces impecables just en aquelles 5 posicions! Solució: <strong>numerar i usar taules
+          aleatòries reproduïbles</strong> (per exemple, vinculades al número d'albarà).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 3 -->
+    <section class="chapter" id="sec-3">
+      <h2><span class="sec-num">3</span> Els dos riscos inevitables ($\alpha$ i $\beta$) i la Corba Característica (OC)</h2>
+
+      <p>
+        Sempre que decidim sobre tot un lot mirant només una mostra, l'atzar pot jugar-nos dues males passades inevitables:
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Risc del venedor ($\alpha$ · Error tipus I)</h4>
+          <p>Probabilitat de <strong>rebutjar injustament un lot bo</strong> que compleix els requisits pactats, perquè per mala sort han caigut massa defectes a la mostra.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Risc del comprador ($\beta$ · Error tipus II)</h4>
+          <p>Probabilitat d'<strong>acceptar injustament un lot dolent</strong> que supera el % de defectes pactat, perquè a la mostra han sortit menys defectes dels esperats.</p>
+        </div>
+      </div>
+
+      <p>
+        La millor eina per veure amb total transparència com protegeix un pla de mostreig és la seva <strong>Corba Característica
+        (OC, <em>Operating Characteristic</em>)</strong>: representa la probabilitat d'acceptar el lot per a cada possible
+        percentatge real de defectes. (En rigor es calcula sense reposició amb la distribució <em>hipergeomètrica</em>, però quan
+        la mostra és petita respecte al lot, $n < 10\,\% N$, la <em>binomial</em> dona gairebé el mateix resultat).
+      </p>
+
+      <figure>
+        <img src="./img/t12_01_corba_oc_cas_25_1.png" alt="Corba característica OC del pla n=25, c=1 amb risc del venedor i comprador" />
+        <figcaption>
+          <strong>Figura 3.1.</strong> <em>Cas original dels apunts:</em> pactem acceptar fins a un 4 % de defectes i triem un pla
+          aparentment «raonable» de <code>n = 25, c = 1</code> (màxim 1/25 = 4 % a la mostra). Mira la sorpresa real: un lot
+          <strong>bo</strong> (3 % de defectes) té un <strong>17,2 %</strong> de probabilitat de ser rebutjat ($\alpha$), i un lot
+          <strong>dolent</strong> (5 % de defectes) s'acceptarà un esgarrifós <strong>64,2 %</strong> de les vegades ($\beta$)!
+        </figcaption>
+      </figure>
+
+      <div class="callout llegir">
+        <div class="callout-title">📊 Com llegir qualsevol Corba Característica (OC)</div>
+        <p>
+          Una inspecció 100 % perfecta tindria una corba en forma d'<strong>esglaó vertical</strong> (100 % d'acceptació fins al
+          límit pactat i 0 % just després). Com més s'acosti una corba OC a una paret vertical, <strong>més poder de discriminació</strong>
+          té el pla; com més plana i inclinada sigui, més fàcilment deixarà passar lots dolents i rebutjarà lots bons.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 4 -->
+    <section class="chapter" id="sec-4">
+      <h2><span class="sec-num">4</span> Dos mites que enganyen la intuïció en el mostreig</h2>
+
+      <p>
+        Com hem vist a la Figura 3.1, una mostra petita discrimina molt malament. Si mantenim exacta la proporció permesa a la
+        mostra (per exemple, un 2 %), però augmentem la mida absoluta de la mostra de <code>n = 50 (c = 1)</code> a
+        <code>n = 100 (c = 2)</code> i <code>n = 400 (c = 8)</code>, la corba es torna cada cop més vertical i protectora:
+      </p>
+
+      <figure>
+        <img src="./img/t12_02_efecte_mida_mostra_oc.png" alt="Efecte d'augmentar la mida de mostra en la corba característica" />
+        <figcaption>
+          <strong>Figura 4.1.</strong> Tots tres plans admeten exactament un 2 % de defectes a la mostra, però el pla gran
+          (<code>n = 400, c = 8</code>) separa molt millor els lots bons dels dolents que el petit (<code>n = 50, c = 1</code>).
+        </figcaption>
+      </figure>
+
+      <p>
+        Aquest comportament tomba <strong>dos mites molt estesos a les empreses</strong>:
+      </p>
+
+      <figure>
+        <img src="./img/t12_03_mite_c_zero_i_regla_10pct.png" alt="Desmuntant els mites de c=0 i de la regla d'inspeccionar sempre el 10 per cent" />
+        <figcaption>
+          <strong>Figura 4.2.</strong> <em>Esquerra (Mite 1):</em> un pla «zero defectes» amb mostra petita (<code>n = 10, c = 0</code>)
+          és <strong>molt més tou</strong> que <code>n = 100, c = 2</code>! Amb un 5 % de defectes al lot, <code>(10, 0)</code> deixa
+          passar el 60 % dels lots dolents, mentre <code>(100, 2)</code> només n'accepta un 12 %. <em>Dreta (Mite 2):</em>
+          inspeccionar sempre «el 10 % del lot» <strong>no protegeix igual</strong>: un lot de 50 (<code>n = 5</code>) queda
+          pràcticament desprotegit comparat amb un lot de 1.000 (<code>n = 100</code>).
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECCIÓ 5 -->
+    <section class="chapter" id="sec-5">
+      <h2><span class="sec-num">5</span> Disseny de plans (AQL / RQL) i la norma ISO 2859</h2>
+
+      <p>
+        En lloc d'inventar un pla a ull (com «el 10 %» o «$n = 25, c = 1$»), un pla de mostreig rigorós es dissenya fixant
+        <strong>4 paràmetres contractuals</strong> que ancoren dos punts de pas de la corba OC:
+      </p>
+
+      <ul>
+        <li><strong>AQL (Nivell de Qualitat Acceptable)</strong> i <strong>$\alpha$ (risc del venedor):</strong> % de defectes considerat bo que volem acceptar gairebé sempre (típicament $1 - \alpha = 95\,\%$, és a dir $\alpha = 5\,\%$).</li>
+        <li><strong>RQL (Nivell de Qualitat Rebutjable)</strong> i <strong>$\beta$ (risc del comprador):</strong> % de defectes considerat intolerable que volem rebutjar gairebé sempre (típicament $\beta = 10\,\%$).</li>
+      </ul>
+
+      <figure>
+        <img src="./img/t12_04_aql_rql_alpha_beta.png" alt="Corba OC del pla n=135, c=3 amb els quatre paràmetres AQL, RQL, alfa i beta" />
+        <figcaption>
+          <strong>Figura 5.1.</strong> Com els 4 paràmetres fixen el pla de mostreig (exemple dels apunts: <code>n = 135, c = 3</code>
+          per a <code>AQL = 1 %</code> amb $\alpha \approx 5\,\%$ i <code>RQL = 5 %</code> amb $\beta \approx 10\,\%$).
+        </figcaption>
+      </figure>
+
+      <h3 id="sec-5-rigor">La norma universal: ISO 2859 / MIL-STD-105E (i el canvi dinàmic de rigor)</h3>
+
+      <p>
+        Per evitar discussions entre proveïdors i clients, la indústria utilitza les taules estandarditzades
+        <strong>ISO 2859-1</strong> (antigament <em>MIL-STD-105E</em> i <em>UNE 66020</em>). Aquesta norma destaca per dues idees brillants:
+      </p>
+      <ol>
+        <li><strong>Nivells d'inspecció (I, II, III i S1–S4):</strong> adapten la mida de mostra al cost d'inspecció (nivell II és l'estàndard; I per inspeccions cares; III per més discriminació; S1–S4 per a assaigs destructius).</li>
+        <li><strong>Sistema dinàmic de rigor (Normal ↔ Reduïda ↔ Rigorosa):</strong> premia els proveïdors bons inspeccionant-los menys i endureix automàticament el control quan un proveïdor comença a fallar!</li>
+      </ol>
+
+      <!-- SVG 1: Diagrama de canvi de rigor ISO 2859 / MIL-STD-105E -->
+      <figure>
+        <svg viewBox="0 0 820 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Criteri de canvi de rigor en la norma ISO 2859 / MIL-STD-105E">
+          <defs>
+            <marker id="ar12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+          </defs>
+
+          <!-- Inici -->
+          <rect x="275" y="6" width="120" height="24" rx="12" fill="#0f172a"/>
+          <text x="335" y="22" text-anchor="middle" fill="#fff" font-size="10.2" font-weight="700" font-family="Inter, sans-serif">INICI AQUÍ ↓</text>
+
+          <!-- 3 Estats -->
+          <rect x="14" y="64" width="190" height="62" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="109" y="90" text-anchor="middle" fill="#065f46" font-size="13" font-weight="800" font-family="Inter, sans-serif">REDUÏDA</text>
+          <text x="109" y="109" text-anchor="middle" fill="#047857" font-size="10.3" font-family="Inter, sans-serif">Mostres més petites (estalvi)</text>
+
+          <rect x="260" y="64" width="190" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+          <text x="355" y="90" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="800" font-family="Inter, sans-serif">NORMAL</text>
+          <text x="355" y="109" text-anchor="middle" fill="#1d4ed8" font-size="10.3" font-family="Inter, sans-serif">Punt de partida estàndard</text>
+
+          <rect x="506" y="64" width="180" height="62" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="596" y="90" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="800" font-family="Inter, sans-serif">RIGOROSA</text>
+          <text x="596" y="109" text-anchor="middle" fill="#b91c1c" font-size="10.3" font-family="Inter, sans-serif">Més exigent (protegeix client)</text>
+
+          <rect x="722" y="64" width="88" height="62" rx="10" fill="#991b1b"/>
+          <text x="766" y="91" text-anchor="middle" fill="#fff" font-size="11.2" font-weight="800" font-family="Inter, sans-serif">ATURAR</text>
+          <text x="766" y="108" text-anchor="middle" fill="#fecaca" font-size="9.5" font-family="Inter, sans-serif">recepció!</text>
+
+          <!-- Fletxes Normal <-> Reduïda -->
+          <path d="M 260 78 L 208 78" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#ar12)"/>
+          <text x="234" y="54" text-anchor="middle" fill="#065f46" font-size="9" font-weight="700" font-family="Inter, sans-serif">10 lots seguits OK</text>
+          <text x="234" y="66" text-anchor="middle" fill="#047857" font-size="8.5" font-family="Inter, sans-serif">(+ estable i aprovat)</text>
+
+          <path d="M 204 112 L 256 112" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#ar12)"/>
+          <text x="230" y="143" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700" font-family="Inter, sans-serif">1 lot rebutjat o</text>
+          <text x="230" y="155" text-anchor="middle" fill="#92400e" font-size="8.5" font-family="Inter, sans-serif">procés inestable</text>
+
+          <!-- Fletxes Normal <-> Rigorosa -->
+          <path d="M 450 78 L 502 78" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#ar12)"/>
+          <text x="478" y="54" text-anchor="middle" fill="#991b1b" font-size="9" font-weight="700" font-family="Inter, sans-serif">2 de 5 lots</text>
+          <text x="478" y="66" text-anchor="middle" fill="#991b1b" font-size="8.5" font-family="Inter, sans-serif">consecutius KO</text>
+
+          <path d="M 506 112 L 454 112" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar12)"/>
+          <text x="480" y="143" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700" font-family="Inter, sans-serif">5 lots seguits OK</text>
+
+          <!-- Fletxa Rigorosa -> Aturar -->
+          <path d="M 686 95 L 718 95" fill="none" stroke="#991b1b" stroke-width="2" marker-end="url(#ar12)"/>
+          <text x="702" y="143" text-anchor="middle" fill="#991b1b" font-size="8.8" font-weight="700" font-family="Inter, sans-serif">10 lots</text>
+          <text x="702" y="155" text-anchor="middle" fill="#991b1b" font-size="8.5" font-family="Inter, sans-serif">seguits KO</text>
+        </svg>
+        <figcaption>
+          <strong>Figura 5.2.</strong> Regles de canvi de rigor de la norma <strong>ISO 2859 / MIL-STD-105E</strong>. La inspecció
+          s'adapta automàticament a la fiabilitat demostrada pel proveïdor.
+        </figcaption>
+      </figure>
+
+      <div class="callout mes">
+        <div class="callout-title">💡 Per anar més enllà — Mostreig simple vs. doble o múltiple</div>
+        <p>
+          La norma permet triar plans <strong>simples</strong> (1 mostra), <strong>dobles</strong> (si la 1a mostra queda en zona
+          dubtosa, s'agafa una 2a mostra) o <strong>múltiples</strong> (fins a 7). <em>Efecte òptic habitual:</em> sembla que un
+          pla doble «doni una segona oportunitat al proveïdor», però no és veritat —la norma els construeix perquè tinguin la
+          <strong>mateixa corba OC</strong>! L'avantatge real del doble/múltiple és que, de mitjana, inspeccionen <em>menys unitats</em>
+          (si el lot és molt bo o molt dolent, decideixen de seguida); en canvi, el pla <strong>simple</strong> és molt més fàcil
+          d'administrar i d'explicar a planta.
+        </p>
+      </div>
+
+      <div class="callout real">
+        <div class="callout-title">🏭 Al món real (Enginyeria i altres sectors)</div>
+        <ul>
+          <li><strong>Electrònica i automoció:</strong> recepció de lots de connectors, cargols o plaques PCB de proveïdors nous seguint ISO 2859-1 (AQL típics de <code>0,65 %</code> a <code>1,5 %</code> per defectes majors i <code>0,1 %</code> per crítics).</li>
+          <li><strong>Indústria farmacèutica i alimentària:</strong> control de lots d'envasos, taps o blisters (i nivells especials S1–S4 quan la prova de tancament o laboratori destrueix la mostra).</li>
+          <li><strong>Auditoria financera i comptable:</strong> revisar una mostra aleatòria de factures o pòlisses d'un exercici per decidir si els comptes d'una empresa són fiables dins d'un error tolerable (AQL financer).</li>
+          <li><strong>Moderar continguts i QA digital:</strong> mostreig de lots d'etiquetes d'IA o lots de tiquets de suport al client per auditar la qualitat d'un proveïdor extern de BPO / atenció al client.</li>
+        </ul>
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+
+        <details class="case-check">
+          <summary>Cas 1 · Un proveïdor t'envia una comanda de 1.000 peces. El teu cap proposa: «Sempre inspeccionem el 10 % i rebutgem si surt 1 defecte (c = 0)». Per què aquesta regla és perillosa quan arribin comandes petites de 50 peces?</summary>
+          <div class="case-answer">
+            <strong>Perquè la protecció depèn de la mida absoluta $n$, no del percentatge del lot!</strong> En un lot de 1.000
+            peces, el 10 % són $n = 100$ (pla molt estricte). En un lot de 50 peces, el 10 % són només $n = 5$: amb $n = 5, c = 0$,
+            un lot dolent amb un 10 % de defectes s'acceptarà el <strong>59 % de les vegades</strong>! Cal fixar el pla segons
+            l'AQL/RQL (o taules ISO 2859), mai amb un «% fix del lot».
+          </div>
+        </details>
+
+        <details class="case-check">
+          <summary>Cas 2 · Entre el pla A (n = 100, c = 2) i el pla B (n = 10, c = 0), quin protegeix millor el comprador davant d'un proveïdor que envia lots amb un 5 % de defectes?</summary>
+          <div class="case-answer">
+            <strong>El pla A (<code>n = 100, c = 2</code>), de llarg!</strong> Tot i que «zero defectes» sona més dur, amb només 10
+            peces la probabilitat de no ensopegar amb cap defecte quan n'hi ha un 5 % és del <code>60 %</code> ($\beta = 0{,}60$).
+            Amb el pla A, en canvi, el risc d'acceptar aquest lot dolent baixa a només un <code>12 %</code> ($\beta = 0{,}12$).
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 6: MAPA DE DECISIÓ D'1 PÀGINA -->
+    <section class="chapter decision-map" id="sec-6">
+      <h2><span class="sec-num">6</span> Mapa de decisió i resum visual — Control de Recepció</h2>
+
+      <figure style="margin: 8px 0 12px; padding: 10px;">
+        <svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbre de decisió per triar l'estratègia d'inspecció">
+          <defs>
+            <marker id="ar12b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+          </defs>
+
+          <rect x="205" y="6" width="410" height="34" rx="8" fill="#0f172a"/>
+          <text x="410" y="27" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="Inter, sans-serif">Quina estratègia d'inspecció aplico a un lot rebut?</text>
+
+          <path d="M 290 40 L 138 72" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#ar12b)"/>
+          <path d="M 410 40 L 410 72" fill="none" stroke="#dc2626" stroke-width="1.7" marker-end="url(#ar12b)"/>
+          <path d="M 530 40 L 682 72" fill="none" stroke="#b45309" stroke-width="1.7" marker-end="url(#ar12b)"/>
+
+          <rect x="12" y="76" width="252" height="138" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="138" y="98" text-anchor="middle" fill="#065f46" font-size="12" font-weight="800" font-family="Inter, sans-serif">0 % (Sense inspecció)</text>
+          <text x="138" y="118" text-anchor="middle" fill="#334155" font-size="10.1" font-family="Inter, sans-serif">Proveïdor homologat amb procés</text>
+          <text x="138" y="133" text-anchor="middle" fill="#334155" font-size="10.1" font-family="Inter, sans-serif">estable (SPC) i capaç (Cpk ≥ 1,33),</text>
+          <text x="138" y="148" text-anchor="middle" fill="#334155" font-size="10.1" font-family="Inter, sans-serif">o inspecció més cara que el defecte.</text>
+          <text x="138" y="176" text-anchor="middle" fill="#059669" font-size="10" font-weight="700" font-family="Inter, sans-serif">→ Confiança basada en dades</text>
+          <text x="138" y="194" text-anchor="middle" fill="#047857" font-size="9.5" font-family="Inter, sans-serif">(auditories periòdiques lleugeres)</text>
+
+          <rect x="284" y="76" width="252" height="138" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+          <text x="410" y="98" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800" font-family="Inter, sans-serif">100 % (Totes les unitats)</text>
+          <text x="410" y="118" text-anchor="middle" fill="#334155" font-size="10.1" font-family="Inter, sans-serif">Risc crític de seguretat (pròtesis,</text>
+          <text x="410" y="133" text-anchor="middle" fill="#334155" font-size="10.1" font-family="Inter, sans-serif">frens) O inspecció automàtica</text>
+          <text x="410" y="148" text-anchor="middle" fill="#334155" font-size="10.1" font-family="Inter, sans-serif">molt barata i no destructiva.</text>
+          <text x="410" y="176" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700" font-family="Inter, sans-serif">→ Automatitzar sempre que es pugui</text>
+          <text x="410" y="194" text-anchor="middle" fill="#991b1b" font-size="9.5" font-family="Inter, sans-serif">(la humana mai és 100 % fiable!)</text>
+
+          <rect x="556" y="76" width="252" height="138" rx="9" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+          <text x="682" y="98" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800" font-family="Inter, sans-serif">MOSTREIG (ISO 2859)</text>
+          <text x="682" y="118" text-anchor="middle" fill="#334155" font-size="10.1" font-family="Inter, sans-serif">Compres puntuals, proveïdors nous,</text>
+          <text x="682" y="133" text-anchor="middle" fill="#334155" font-size="10.1" font-family="Inter, sans-serif">auditories o assaigs destructius.</text>
+          <text x="682" y="148" text-anchor="middle" fill="#334155" font-size="10.1" font-family="Inter, sans-serif">Definir AQL + nivell + mostra aleatòria.</text>
+          <text x="682" y="176" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700" font-family="Inter, sans-serif">→ Aplicar canvi dinàmic de rigor</text>
+          <text x="682" y="194" text-anchor="middle" fill="#92400e" font-size="9.5" font-family="Inter, sans-serif">(Normal ↔ Reduïda ↔ Rigorosa)</text>
+        </svg>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Concepte clau</th>
+            <th>Significat pràctic</th>
+            <th>Regla d'or / Parany a evitar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AQL i $\alpha$</strong></td>
+            <td>% defectes acceptable i risc del <em>venedor</em> de rebuig injust</td>
+            <td>AQL <strong>no</strong> és el màxim absolut de defectes que pot entrar; és el nivell que s'accepta gairebé sempre (~95 %).</td>
+          </tr>
+          <tr>
+            <td><strong>RQL i $\beta$</strong></td>
+            <td>% defectes intolerable i risc del <em>comprador</em> d'acceptació injusta</td>
+            <td>Comprova sempre $\beta$ a la corba OC: plans amb $n$ petit tenen un $\beta$ enorme!</td>
+          </tr>
+          <tr>
+            <td><strong>Mida de mostra $n$</strong></td>
+            <td>Determina el pendent (discriminació) de la corba OC</td>
+            <td><strong>No</strong> facis mai «el 10 % del lot». Mana la mida absoluta $n$ (analogia del brou).</td>
+          </tr>
+          <tr>
+            <td><strong>Plans $c = 0$</strong></td>
+            <td>No toleren cap defecte a la mostra</td>
+            <td>Només són estrictes si $n$ és gran; amb $n$ petit són enganyosament tous.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="mini-card">
+          <h4>Checklist abans d'acceptar o rebutjar un lot</h4>
+          <p>
+            1) El lot és homogeni? · 2) Està definit per escrit què és «defectuós»? · 3) La mostra s'ha pres a l'atzar de tot
+            el lot (mai només de les cantonades o de dalt)? · 4) Què es fa si es rebutja el lot?
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Connexió amb els altres temes</h4>
+          <p>
+            El control de recepció és un <strong>filtre temporal</strong>. L'objectiu estratègic és ajudar el proveïdor a tenir
+            un sistema de mesura fiable (<strong>T8</strong>), estable (<strong>T10</strong>) i capaç (<strong>T11</strong>) per
+            reduir o eliminar la inspecció.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

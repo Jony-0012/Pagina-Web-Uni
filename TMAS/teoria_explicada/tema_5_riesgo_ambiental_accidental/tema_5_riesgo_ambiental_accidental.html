@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 5 — Impacto Ambiental Accidental | TMAiS (ETSEIB - UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f4c5c;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --blue-bg: #eff6ff; --blue-bd: #2563eb; --blue-tx: #1e3a8a;
+      --green-bg: #ecfdf5; --green-bd: #059669; --green-tx: #065f46;
+      --amber-bg: #fffbeb; --amber-bd: #d97706; --amber-tx: #92400e;
+      --slate-bg: #f5f3ff; --slate-bd: #6d28d9; --slate-tx: #4c1d95;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: var(--ink);
+      background: var(--bg);
+      display: flex;
+    }
+    /* Sidebar TOC */
+    nav.toc {
+      position: fixed;
+      top: 0; left: 0;
+      width: 260px; height: 100vh;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 22px 18px;
+      border-right: 1px solid #1e293b;
+      font-size: 13px;
+    }
+    nav.toc .brand {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #38bdf8; font-weight: 700; margin-bottom: 4px;
+    }
+    nav.toc h1 {
+      font-size: 15.5px; color: #fff; margin: 0 0 14px 0; line-height: 1.3;
+    }
+    nav.toc ul { list-style: none; padding: 0; margin: 0; }
+    nav.toc li { margin-bottom: 6px; }
+    nav.toc a {
+      color: #cbd5e1; text-decoration: none; display: block;
+      padding: 5px 8px; border-radius: 6px; transition: background 0.15s;
+    }
+    nav.toc a:hover { background: #1e293b; color: #fff; }
+    nav.toc .toc-badge {
+      display: inline-block; margin-top: 16px; padding: 6px 10px;
+      background: #1e293b; border-radius: 6px; font-size: 11.5px; color: #94a3b8;
+    }
+
+    /* Main content */
+    main {
+      margin-left: 260px;
+      width: calc(100% - 260px);
+      max-width: 980px;
+      padding: 28px 36px 50px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c5c 100%);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+    header.hero .meta {
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #7dd3fc; font-weight: 600; margin-bottom: 6px;
+    }
+    header.hero h1 { margin: 0 0 6px 0; font-size: 24px; line-height: 1.2; }
+    header.hero p { margin: 0; font-size: 13.5px; color: #e2e8f0; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 18px; color: var(--primary);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 6px; margin: 0 0 12px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    h2 .num {
+      background: var(--primary); color: #fff; font-size: 12px;
+      padding: 2px 8px; border-radius: 5px; font-weight: 700;
+    }
+    h3 { font-size: 14.8px; color: #0f172a; margin: 14px 0 6px 0; }
+    p { margin: 0 0 9px 0; color: var(--ink-soft); }
+    ul, ol { margin: 0 0 10px 0; padding-left: 20px; color: var(--ink-soft); }
+    li { margin-bottom: 4px; }
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 10px 0 12px 0;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .card h4 { margin: 0 0 6px 0; font-size: 13.5px; color: var(--primary); }
+
+    /* Callouts */
+    .box {
+      border-left: 4px solid;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 11px 0;
+      font-size: 13.5px;
+    }
+    .box-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .box.industry { background: var(--blue-bg); border-color: var(--blue-bd); color: var(--blue-tx); }
+    .box.update   { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+    .box.exam     { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-tx); }
+    .box.physics  { background: var(--slate-bg); border-color: var(--slate-bd); color: var(--slate-tx); }
+    .box p, .box ul { color: inherit; margin-bottom: 4px; }
+    .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+
+    /* Formula block */
+    .eq-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .eq-note { font-size: 12.5px; color: var(--muted); margin-top: 5px; text-align: left; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px 0;
+      font-size: 12.8px;
+    }
+    th {
+      background: #0f4c5c;
+      color: #fff;
+      text-align: left;
+      padding: 6px 9px;
+      font-weight: 600;
+    }
+    td {
+      padding: 5px 9px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-soft);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    table.compact td, table.compact th { padding: 4px 7px; font-size: 12px; }
+
+    /* Figures */
+    figure {
+      margin: 12px 0;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Self-check details */
+    .quiz {
+      margin-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+    }
+    .quiz-label {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--primary); margin-bottom: 6px;
+    }
+    details {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    details p { margin: 6px 0 2px 0; color: var(--ink-soft); }
+
+    /* Summary Sheet */
+    .summary-sheet {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .summary-sheet h2 {
+      border-bottom: 2px solid var(--primary);
+      font-size: 16px; margin-bottom: 10px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sum-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      font-size: 11.8px;
+      line-height: 1.42;
+    }
+    .sum-card h4 {
+      margin: 0 0 4px 0; font-size: 12.2px; color: var(--primary);
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 2px;
+    }
+    .sum-card ul { margin: 0; padding-left: 16px; }
+    .sum-card li { margin-bottom: 2px; }
+
+    @media (max-width: 980px) {
+      nav.toc { display: none; }
+      main { margin-left: 0; width: 100%; padding: 16px; }
+      .grid-2, .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 13mm 13mm; }
+      body {
+        background: #fff;
+        font-size: 11.2px;
+        line-height: 1.42;
+        display: block;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      nav.toc { display: none !important; }
+      main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      header.hero { padding: 14px 18px; margin-bottom: 12px; }
+      header.hero h1 { font-size: 18px; }
+      header.hero p { font-size: 11px; }
+      section {
+        border: 1px solid #cbd5e1;
+        padding: 12px 14px;
+        margin-bottom: 11px;
+      }
+      h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+      h2 { font-size: 14.5px; margin-bottom: 8px; }
+      h3 { font-size: 12.2px; margin: 9px 0 4px 0; }
+      .box, figure, .eq-box, .card, table.compact, .quiz {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .grid-2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+      }
+      .summary-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+      .box { padding: 7px 10px; margin: 7px 0; font-size: 10.8px; }
+      table { font-size: 10.4px; margin: 7px 0; }
+      th, td { padding: 3.5px 6px; }
+      figure { padding: 5px; margin: 8px 0; }
+      figure img { max-height: 215px; width: auto; }
+      details { padding: 4px 8px; margin-bottom: 4px; font-size: 10.5px; }
+      .summary-sheet {
+        break-before: page;
+        page-break-before: always;
+        padding: 12px 14px;
+        border: 1.8px solid var(--primary);
+      }
+      .summary-sheet h2 { font-size: 14px; margin-bottom: 7px; }
+      .sum-card { padding: 6px 8px; font-size: 10px; line-height: 1.35; }
+      .sum-card h4 { font-size: 10.8px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="toc">
+  <div class="brand">TMAiS · 3.º GETI · ETSEIB</div>
+  <h1>Tema 5: Impacto Ambiental Accidental</h1>
+  <ul>
+    <li><a href="#s1">1. Riesgo, FAR y FAM</a></li>
+    <li><a href="#s2">2. Marco Legal (Seveso)</a></li>
+    <li><a href="#s3">3. Tipología, HAZOP y FTA</a></li>
+    <li><a href="#s4">4. Incendios y BLEVE</a></li>
+    <li><a href="#s5">5. Explosiones (TNT)</a></li>
+    <li><a href="#s6">6. Fugas Tóxicas y Confinamiento</a></li>
+    <li><a href="#s7">7. Vulnerabilidad (Probit) e Inertes</a></li>
+    <li><a href="#resumen">Ficha Resumen Visual (A4)</a></li>
+  </ul>
+  <div class="toc-badge">Basado en <code>Capítol 5 (12-13)</code><br>Actualizado normativa 2026</div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="meta">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · Apuntes Teóricos Sintéticos</div>
+    <h1>Tema 5 — Impacto Ambiental Accidental</h1>
+    <p>Análisis cuantitativo de riesgos (QRA), legislación Seveso, HAZOP, árboles de falladas, modelos de incendios, BLEVE, explosiones, fugas tóxicas, vulnerabilidad Probit y anoxia por gases inerts.</p>
+  </header>
+
+  <!-- SECCIÓN 1 -->
+  <section id="s1">
+    <h2><span class="num">01</span> Riesgo Ambiental Accidental y Parámetros de Medida</h2>
+    <p>El crecimiento de los inventarios de productos químicos en plantas industriales y en el transporte incrementa la probabilidad de <strong>grandes accidentes</strong>. Frente al impacto ambiental <strong>estacionario o crónico</strong> (continuo/semicontinuo, baja concentración, fácil previsión, medidas ordinarias), el impacto <strong>accidental o agudo</strong> es eventual, de altísima concentración o intensidad, difícil previsión y exige medidas extraordinarias. Genera <em>efectos directos</em> (personas, bienes, contaminación directa/secundaria) e <em>indirectos</em> (miedo, angustia social).</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Peligro (<em>Perill</em>) vs. Riesgo (<em>Risc</em>)</h4>
+        <ul>
+          <li><strong>Peligro:</strong> situación física con potencial intrínseco de causar daño (ej. depósito de cloro).</li>
+          <li><strong>Riesgo:</strong> peligro incierto; combina probabilidad de ocurrencia y gravedad:</li>
+        </ul>
+        <div class="eq-box" style="margin:6px 0 0 0; padding:6px;">
+          $$\text{Riesgo} = \text{Frecuencia}\;\left(\frac{\text{acc}}{\text{año}}\right) \times \text{Magnitud consecuencias}\;\left(\frac{\text{daño}}{\text{acc}}\right)$$
+        </div>
+      </div>
+      <div class="card">
+        <h4>Parámetros cuantitativos: FAR y FAM</h4>
+        <ul>
+          <li><strong>FAR (<em>Fatal Accident Rate</em>):</strong> n.º de muertes por accidente cada $10^8\ \text{horas}\cdot\text{persona}$ de actividad (equivale a 1.000 trabajadores durante toda su vida laboral).</li>
+          <li><strong>FAM (<em>Freqüència d'Accidents Mortals</em>):</strong> muertes por persona y año:</li>
+        </ul>
+        <div class="eq-box" style="margin:6px 0 0 0; padding:6px;">
+          $$\text{FAM} = \frac{\text{Muertes}}{\text{Población}\cdot\text{años}} = \frac{\text{FAR}}{10^8}\cdot\frac{\text{h trabajadas/persona}}{1\;\text{año}}$$
+        </div>
+      </div>
+    </div>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Industria Química (País)</th><th>FAR</th><th>Otras Industrias (G.B.)</th><th>FAR</th><th>Otras Actividades</th><th>FAR</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Gran Bretaña</td><td>4</td><td>Confección / Estar en casa / Automóvil</td><td>0,15 / 1 / 1,13</td><td>Autobús / Tren</td><td>3 / 5</td></tr>
+        <tr><td>Alemania / EE. UU.</td><td>5 / 5</td><td>Agricultura / Minería</td><td>10 / 12</td><td>Automóvil / Avión</td><td>57 / 240</td></tr>
+        <tr><td>Francia</td><td>8,5</td><td>Construcción</td><td>64</td><td>Moto / Piragüismo / Escalada</td><td>660 / 1000 / 4000</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box exam">
+      <div class="box-title">⚠️ Clave conceptual: FAR vs. horas de exposición</div>
+      <p>El <strong>FAR depende fuertemente de las horas de exposición</strong>: escalar ($\text{FAR}=4000$) o viajar en avión ($\text{FAR}=240$) presentan FAR muy superiores a la industria química ($\text{FAR}=4$), pero su riesgo anual real ($\text{FAM}$) es bajo si se practican pocas horas al año.</p>
+    </div>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dato actualizado (2026) — Siniestralidad vial en España (DGT)</div>
+      <p>En el balance consolidado de la <strong>DGT de 2025</strong> se registraron <strong>1.775 fallecidos</strong> totales (vías interurbanas + urbanas a 30 días), equivalente a una tasa de <strong>36 fallecidos por millón de habitantes</strong> ($\text{FAM} \approx 3,6\times 10^{-5}\ \text{muertes/pax}\cdot\text{año}$; 1.279 en carreteras interurbanas). <em>(En la diapo 7 aparece el ejemplo de 2018 con 1.098 fallecidos en vías interurbanas, $\text{FAM} = 2,3\times 10^{-5}\ \text{muertes/pax}\cdot\text{año}$.)</em></p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2 -->
+  <section id="s2">
+    <h2><span class="num">02</span> Riesgos Graves y Marco Legal (Normativa Seveso)</h2>
+    <p>Se define <strong>Accidente Grave (<em>accident greu</em>)</strong> como cualquier suceso (emisión en forma de fuga o vertido, incendio o explosión importantes) consecuencia de un proceso no controlado durante el funcionamiento de un establecimiento, que suponga una situación de riesgo grave, inmediato o diferido, para las personas, los bienes y el medio ambiente (interior o exterior), con intervención de una o varias sustancias peligrosas.</p>
+    <p><strong>Ámbito y exclusiones:</strong> aplica a instalaciones nuevas y existentes, pero <strong>no comprende</strong> instalaciones nucleares/radiactivas, instalaciones militares, fabricación/almacenamiento de explosivos, gestión de residuos tóxicos y peligrosos ni el transporte de sustancias peligrosas fuera del establecimiento.</p>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dato actualizado (2026) — Legislación Seveso vigente en UE, España y Cataluña</div>
+      <ul>
+        <li><strong>Unión Europea:</strong> rige la <strong>Directiva Seveso III — Directiva 2012/18/UE</strong> (alineada con el Reglamento CLP de clasificación química, con umbrales de nivel inferior y superior). <em>(Nota: la diapo 6 cita erróneamente la Directiva 2003/105/CE como "Seveso III", cuando en realidad fue la modificación de Seveso II.)</em></li>
+        <li><strong>España:</strong> el <strong>Real Decreto 840/2015</strong> transpone Seveso III y <strong>deroga el RD 1254/1999</strong> (y sus modificaciones RD 119/2005 y 948/2005). Exige Política de Prevención de Accidentes Graves (PPAG), Sistema de Gestión de Seguridad (SGS), Informe de Seguridad y Plan de Emergencia Interior (PEI). Sigue como referencia de protección civil el <strong>RD 1196/2003</strong> (Directriz Básica).</li>
+        <li><strong>Cataluña:</strong> además de la <strong>Llei 12/2008 de seguretat industrial</strong> (y el histórico Decret 174/2001), operan los planes especiales de emergencia exterior <strong>PLASEQCAT</strong> (resto de Cataluña) y <strong>PLASEQTA</strong> (polígono petroquímico de Tarragona), actualizados en 2025–2026 con red perimetral de sensores químicos y alertas masivas móviles <strong>ES-Alert</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3 -->
+  <section id="s3">
+    <h2><span class="num">03</span> Tipología de Accidentes, HAZOP y Árboles de Falladas (FTA)</h2>
+    <p>Una pérdida de contención evoluciona según el estado físico del fluido y su cinética de descarga:</p>
+    <ul>
+      <li><strong>Fuga (<em>fuita</em>) de líquido:</strong> evaporación → combustión (<em>incendio de charco</em>) o formación de nube inflamable (<em>llamarada / explosión</em>) o nube tóxica.</li>
+      <li><strong>Líquido + vapor (bifásico):</strong> formación directa de nube inflamable o tóxica.</li>
+      <li><strong>Gas/vapor:</strong> a velocidad <strong>$&lt; 20\ \text{m/s}$</strong> tiende a incendio o nube; a velocidad <strong>$&gt; 20\ \text{m/s}$</strong> (chorro turbulento) favorece la dispersión tóxica o incendio en chorro (<em>jet fire</em>).</li>
+      <li><strong>Polvo (<em>pols</em>):</strong> dispersión tóxica o explosión de nube de polvo.</li>
+      <li><strong>Estallido (<em>esclat</em>) de recipiente a presión:</strong> <strong>BLEVE</strong> con <strong>bola de fuego</strong>.</li>
+    </ul>
+
+    <h3>Flujo del Análisis Cuantitativo de Riesgos (QRA) y Metodologías</h3>
+    <p>El análisis sigue una secuencia cerrada: <strong>(1) Identificación de eventos no deseados</strong> (análisis histórico, eventos externos, HAZOP) → bifurcación en <strong>(2a) Cuantificación de efectos</strong> (modelos de accidentes) → <strong>(3a) Cuantificación de consecuencias</strong> (modelos de vulnerabilidad) y <strong>(2b) Estimación de frecuencias</strong> (árboles de falladas/sucesos) → <strong>(4) Estimación de riesgos</strong> → <strong>Alteración del proyecto</strong> si el riesgo es inaceptable.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Clasificación de metodologías de identificación</h4>
+        <ul>
+          <li><strong>Comparativos:</strong> códigos/normas de diseño, <em>checklists</em>, análisis histórico de accidentes (también estima frecuencias).</li>
+          <li><strong>Índices de riesgo privados:</strong> Dow FEI (incendio/explosión), Mond FETI (+ toxicidad), IFAL (UK).</li>
+          <li><strong>Generalizados:</strong> <strong>HAZOP</strong>, <strong>FMEA</strong> (modos de fallo y efectos), <strong>FTA</strong> (árbol de falladas, estima frecuencias) y <strong>ETA</strong> (árbol de eventos).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Análisis HAZOP (<em>Hazard and Operability</em>)</h4>
+        <p>Técnica sistemática tipo <em>"¿qué pasa si...?"</em> aplicable en diseño, post-diseño o planta en marcha. Parte de dos <strong>suposiciones</strong>: la planta está bien diseñada y los equipos cumplen especificaciones.</p>
+        <p>Opera en <strong>3 bucles anidados</strong> sobre el P&amp;ID: <strong>Nodo</strong> (equipo/tubería + intención) → <strong>Parámetro</strong> ($F, P, T, L\dots$) → <strong>Palabra guía</strong> (<code>NO</code> negación, <code>MÉS</code> incremento, <code>MENYS</code> disminución, <code>ALTRE</code> sustitución) = <strong>Desviación</strong>. Para cada una se listan: <em>Causas, Consecuencias, Salvaguardas y Acciones de mejora</em>.</p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="img/fig15_arbol_falladas_hazop.svg" alt="Árbol de falladas del reactor R">
+      <figcaption><strong>Figura 5.1.</strong> Árbol de Falladas (FTA) del Reactor R (diapositiva 16). Puerta <code>OR</code>: basta un fallo ($P_{\text{OR}} \approx \sum P_i$); puerta <code>AND</code>: requieren coincidir todos ($P_{\text{AND}} = \prod P_i$).</figcaption>
+    </figure>
+
+    <div class="box industry">
+      <div class="box-title">📘 En la industria real — Capas de protección (LOPA) y HAZOP</div>
+      <p>En plantas químicas y refinerías, las salvaguardas detectadas en el HAZOP (ej. <code>TIC-2</code> con fluido de extinción, disco de ruptura, columna de absorción y antorcha en el Reactor R) deben ser <strong>independientes</strong> para evitar fallos de causa común (ej. un fallo eléctrico que tumbe a la vez <code>TIC-1</code> y <code>TIC-2</code>). Si un FTA muestra frecuencias por encima del criterio tolerable (típicamente $10^{-5}\text{–}10^{-6}\ \text{año}^{-1}$ para accidentes graves), se añaden salvaguardas instrumentadas (SIS/SIL) o redundancia de bombas.</p>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-label">Autoevaluación conceptual — Bloques 1 a 3</div>
+      <details><summary>1. ¿Por qué en un FTA añadir una salvaguarda independiente con puerta AND reduce drásticamente el riesgo?</summary><p>Porque las probabilidades se multiplican ($P_{\text{AND}} = \prod P_i$). Añadir una columna de absorción ($10^{-3}$) y una antorcha ($10^{-3}$) en paralelo de seguridad reduce la frecuencia de $8,92\times 10^{-3}$ a $8,92\times 10^{-9}\ \text{año}^{-1}$.</p></details>
+      <details><summary>2. En el ejemplo HAZOP del Reactor R (nodo agua de refrigeración), ¿qué provoca la desviación "NO + CAUDAL"?</summary><p>Causas: bomba averiada, válvula V-1/TIC-1 cerrados o averiados, u obstrucción. Consecuencia: pérdida de refrigeración, aumento de $T$ y $P$, posible explosión o fuga. Salvaguardas: TIC-2 (extinción), disco de ruptura y antorcha.</p></details>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4 -->
+  <section id="s4">
+    <h2><span class="num">04</span> Modelos de Accidentes: Incendios y BLEVE (Radiación Térmica)</h2>
+    <p>Aunque el incendio suele tener un radio de acción más reducido que una explosión o nube tóxica, su radiación térmica puede desencadenar <strong>efecto dominó</strong> sobre equipos vecinos. El riesgo de incendio se rige por el <strong>triángulo del fuego</strong> (combustible + comburente + fuente de ignición) y tres propiedades clave:</p>
+    <ul>
+      <li><strong>Temperatura de inflamación (T.I. / <em>Flash point</em>):</strong> mínima $T$ a la que el líquido genera vapor suficiente para inflamarse en presencia de llama.</li>
+      <li><strong>Temperatura de autoignición (T.A.):</strong> $T$ a la que arde espontáneamente sin fuente de ignición externa.</li>
+      <li><strong>Límites de inflamabilidad (LFL / UFL):</strong> concentraciones mínima y máxima (% vol. vapor en aire) entre las que la llama se propaga.</li>
+    </ul>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Sustancia</th><th>T.I. (°C)</th><th>T.A. (°C)</th><th>LFL (% vol)</th><th>UFL (% vol)</th><th>Poder emisivo $E$ típico (kW/m²)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Gasolina</strong></td><td>$-43$</td><td>$225$</td><td>$1,6$</td><td>$7,6$</td><td>$100$ (otros líquidos $T_{eb} &gt; T_a$)</td></tr>
+        <tr><td><strong>Metano (GN)</strong></td><td>$-188$</td><td>$537$</td><td>$5,0$</td><td>$14,0$</td><td>$95$ (butano 94, propileno 93, propano 92, etileno 89)</td></tr>
+        <tr><td><strong>Acetona / Etanol</strong></td><td>$-9$ / $+12$</td><td>$465$ / $363$</td><td>$2,3$ / $3,3$</td><td>$13,0$ / $19,0$</td><td>Benzè 70 · Metanol 15 · Amoníaco 13 · Acrilonitrilo 26</td></tr>
+        <tr><td><strong>Gas-oil</strong></td><td>$+60$</td><td>$210$</td><td>$0,6$</td><td>$7,5$</td><td>Catalogado no inflamable en diapo ($T.I. &gt; 55\ ^\circ\text{C}$)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dato actualizado (2026) — Criterio CLP de líquidos inflamables</div>
+      <p>Bajo el <strong>Reglamento (CE) 1272/2008 (CLP / SGA)</strong> vigente, el umbral superior de <em>Líquido inflamable Categoría 3</em> es <strong>$T.I. \le 60\ ^\circ\text{C}$</strong> (antes era $55\ ^\circ\text{C}$ según la derogada Directiva 67/548/CEE citada en la diapo 20). El gasóleo comercial ($T.I. \ge 55\text{–}60\ ^\circ\text{C}$) queda justo en la frontera regulatoria.</p>
+    </div>
+
+    <h3>Modelo del Cuerpo Sólido: Incendio de Charco vs. BLEVE (Bola de Fuego)</h3>
+    <p>Ambos fenómenos estiman el flujo de radiación térmica incidente $Q$ ($\text{kW/m}^2$) mediante el <strong>Modelo del Cuerpo Sólido (<em>Model del cos sòlid</em>)</strong>, que sirve para calcular daños, distancias de seguridad y caudales de agua de refrigeración:</p>
+
+    <div class="eq-box">
+      $$Q = \tau \cdot F \cdot E \qquad\text{con}\qquad \tau = 2,02\cdot(P_w \cdot x)^{-0,09}, \quad P_w = \frac{\text{HR}\cdot P_{\text{sat}}}{100}$$
+      <div class="eq-note">$\tau$: transmisividad atmosférica (adim., $\le 1$; disminuye al aumentar humedad relativa $\text{HR}$ o distancia $x$ en m, con $P_w$ en Pa); $F$: factor de vista geométrico; $E$: poder emissiu mitjà de la flama ($\text{kW/m}^2$).</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>A) Incendio de charco cilíndrico (<em>Pool fire</em>)</h4>
+        <p>La llama se modela como un cilindro vertical de radio $b$ y altura $a$ (Thomas):</p>
+        $$a = 84\cdot b\cdot\left(\frac{\dot{m}''}{\rho_a \cdot \sqrt{2\cdot g\cdot b}}\right)^{0,61}$$
+        <p style="font-size:12.5px; margin-top:4px;">Donde $\dot{m}''$ es la velocidad de combustión másica ($\text{kg}\cdot\text{s}^{-1}\cdot\text{m}^{-2}$). Con $a/b$ y $c/b$ (siendo $c = b + x$) se obtienen $F_h$ y $F_v$ de tablas, y:</p>
+        $$F_{\max} = \sqrt{F_v^2 + F_h^2}$$
+      </div>
+      <div class="card">
+        <h4>B) BLEVE — Bola de fuego</h4>
+        <p><em>Boiling Liquid Expanding Vapor Explosion</em>: rotura catastrófica de un recipiente con líquido sobrecalentado a presión (butano, propano, cloruro de vinilo, cloro). Si es inflamable forma bola de fuego (efectos: <strong>radiación térmica, onda de sobrepresión, fragmentos y lluvia de combustible</strong>):</p>
+        $$D = 2R = 6,14\cdot M^{0,325}\;\text{(m)}, \quad H = 0,75\cdot D, \quad t = 0,41\cdot M^{0,34}\;\text{(s)}$$
+        $$F = \frac{D^2}{4\cdot(x+R)^2}, \qquad E = \frac{f\cdot M\cdot H_c}{\pi\cdot D^2\cdot t}\quad (f \approx 0,25)$$
+      </div>
+    </div>
+
+    <figure>
+      <img src="img/fig16_inflamabilidad_y_bleve.svg" alt="Diagrama de inflamabilidad y geometría de incendio y BLEVE">
+      <figcaption><strong>Figura 5.2.</strong> Diagrama de inflamabilidad (T.I., T.A., LFL, UFL) y variables geométricas del Modelo del Cuerpo Sólido para incendio cilíndrico ($a, b, c, x$) y BLEVE ($D, R, H, x, d$).</figcaption>
+    </figure>
+
+    <div class="box physics">
+      <div class="box-title">⚙️ Intuición física: ¿por qué ocurre una BLEVE y qué significa $x$?</div>
+      <ul>
+        <li><strong>Mecanismo BLEVE:</strong> un fuego externo calienta un depósito de gas licuado a presión → sube la presión y abre la válvula de alivio → baja el nivel de líquido → la pared metálica en contacto con la <em>fase vapor</em> deja de refrigerarse, pierde resistencia mecánica y estalla → despresurización súbita y vaporización instantánea (<em>flash</em>).</li>
+        <li><strong>Cuidado con $x$ vs. $c$ y $d$:</strong> en la transmisividad $\tau$, $x$ es siempre la distancia desde la <strong>superficie de la llama</strong> hasta el observador. En el cilindro, $c = b + x$ (desde el eje); en la BLEVE, $x + R = \sqrt{H^2 + d^2}$ (desde el centro de la esfera).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5 -->
+  <section id="s5">
+    <h2><span class="num">05</span> Modelos de Accidentes: Explosiones (Método TNT Equivalente)</h2>
+    <p>Una <strong>explosión</strong> es una liberación súbita y concentrada de energía que genera una <strong>onda de sobrepresión</strong> audible que se atenúa con la distancia. Según su velocidad de propagación se distingue:</p>
+    <ul>
+      <li><strong>Detonación:</strong> onda <strong>supersónica</strong> ($&gt; 340\ \text{m/s}$), salto instantáneo de presión (frente de choque muy destructivo) seguido de fase negativa de succión.</li>
+      <li><strong>Deflagración:</strong> onda <strong>subsónica</strong> ($&lt; 340\ \text{m/s}$), incremento de presión más gradual y pico menor (típica de nubes de vapor no confinadas).</li>
+    </ul>
+    <p><strong>Tipos de explosiones accidentales:</strong> (1) En espacios cerrados: <strong>CVE</strong> (<em>Confined Vapor Cloud Explosion</em>) e ignición de polvo combustible en suspensión; (2) En espacios abiertos: <strong>UVCE</strong> (<em>Unconfined Vapor Cloud Explosion</em>); (3) Explosión de recipientes: gas comprimido, <strong>BLEVE</strong> o reacciones fuera de control (<em>runaway</em>).</p>
+
+    <div class="eq-box">
+      $$M_{\text{TNT}} = \alpha \cdot M \cdot \frac{H_c}{H_{\text{TNT}}} \qquad\qquad d_n = \frac{d}{\sqrt[3]{M_{\text{TNT}}}}$$
+      <div class="eq-note">$M$: masa de combustible involucrado (kg); $H_c$: calor de combustión del combustible (J/kg); $H_{\text{TNT}} = 4,6\times 10^6\ \text{J/kg}$; $\alpha$: rendimiento energético de la explosión (típicamente $\alpha \approx 3\% = 0,03$); $d$: distancia al epicentro (m); $d_n$: distancia normalizada ($\text{m}\cdot\text{kg}^{-1/3}$) para entrar en la curva de sobrepresión $\Delta P$ (bar).</div>
+    </div>
+
+    <figure>
+      <img src="img/fig17_explosiones_tnt_y_ondas.svg" alt="Detonación vs deflagración y curva TNT equivalente">
+      <figcaption><strong>Figura 5.3.</strong> Perfiles de presión $P(t)$ de detonación y deflagración (izq.) y curva log-log del Método del TNT equivalente (der., diapo 34) con umbrales de daño estructural.</figcaption>
+    </figure>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Sobrepresión $\Delta P$ (mbar)</th><th>Daño estructural asociado</th><th>Sobrepresión $\Delta P$ (mbar)</th><th>Daño estructural asociado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>10 / 40</strong></td><td>Rotura del 50 % / 90 % de los vidrios</td><td><strong>170 / 400</strong></td><td>Destrucción 50 % casas / Daños irrecuperables</td></tr>
+        <tr><td><strong>50</strong></td><td>Daños estructurales menores</td><td><strong>480</strong></td><td>Destrucción completa de viviendas</td></tr>
+        <tr><td><strong>140 / 150</strong></td><td>Destrucción parcial muros / Daños graves recuperables</td><td><strong>700 / 800</strong></td><td>Destrucción maquinaria pesada / Demolición total</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECCIÓN 6 -->
+  <section id="s6">
+    <h2><span class="num">06</span> Fugas Tóxicas a la Atmósfera (Dispersión y Confinamiento)</h2>
+    <p>Los modelos de dispersión atmosférica se dividen en <strong>climatológicos</strong> (medias a largo plazo) y de <strong>corto plazo</strong> (accidentales), subdivididos en <strong>gases neutros</strong> ($\rho \approx \rho_{\text{aire}}$, modelo gaussiano) y <strong>gases pesados</strong> ($\rho &gt; \rho_{\text{aire}}$).</p>
+
+    <div class="box physics">
+      <div class="box-title">⚙️ Criterio Fuga Instantánea (<em>Puff</em>) vs. Fuga Continua (<em>Plume</em>)</div>
+      <p>Toda fuga real tiene duración finita $t_{df}$ (formación → régimen estacionario → dilución). Un observador a distancia $x$ con velocidad de viento $u$ la percibe como:</p>
+      <ul>
+        <li><strong>Instantánea:</strong> si $x \ge 1,8\cdot u\cdot t_{df}$ (o $t_{df} \le \frac{x}{1,8\cdot u}$) — la nube ya se ha desprendido del origen antes de llegar.</li>
+        <li><strong>Continua:</strong> si $x &lt; 1,8\cdot u\cdot t_{df}$ (o $t_{df} &gt; \frac{x}{1,8\cdot u}$) — la fuga sigue activa cuando el frente alcanza al observador.</li>
+      </ul>
+    </div>
+
+    <h3>Modelo Gaussiano para Gases Neutros</h3>
+    <p><strong>Hipótesis:</strong> conservación de masa del vapor tóxico, meteorología estacionaria, distribuciones gaussianas, densidad del gas igual a la del aire, y transporte a la velocidad del viento $u$ con dispersión también en el eje $x$ (en fuga instantánea).</p>
+
+    <div class="eq-box">
+      <strong>Fuga continua ($Q$ en kg/s):</strong>
+      $$C(x,y,z,H_e) = \frac{Q}{2\pi u \sigma_y \sigma_z}\exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]\left\{\exp\!\left[-\frac{1}{2}\left(\frac{z-H_e}{\sigma_z}\right)^2\right] + \exp\!\left[-\frac{1}{2}\left(\frac{z+H_e}{\sigma_z}\right)^2\right]\right\}$$
+      <strong>Fuga instantánea ($M$ en kg):</strong>
+      $$C(x,y,z,H_e,t) = \frac{M}{(2\pi)^{3/2}\sigma_{xi}\sigma_{yi}\sigma_{zi}}\exp\!\left[-\frac{(x-ut)^2}{2\sigma_{xi}^2}-\frac{y^2}{2\sigma_{yi}^2}\right]\left\{\exp\!\left[-\frac{1}{2}\left(\frac{z-H_e}{\sigma_{zi}}\right)^2\right] + \exp\!\left[-\frac{1}{2}\left(\frac{z+H_e}{\sigma_{zi}}\right)^2\right]\right\}$$
+      <div class="eq-note"><strong>Máximo a ras de suelo ($z=0, y=0, H_e=0$) en el centro de la nube ($x=ut$):</strong><br>
+      • Continua: $C(x,0,0,0) = \dfrac{Q}{\pi u\, a\, c\, x^{(b+d)}}$ &nbsp;&nbsp;|&nbsp;&nbsp; • Instantánea: $C(x,0,0,0,x/u) = \dfrac{2M}{(2\pi)^{3/2}\cdot 0,13\cdot 0,5\cdot a\cdot c\cdot x^{(1+b+d)}}$</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Coeficientes de dispersión ($100\ \text{m} \le x \le 10\ \text{km}$, $z_0 = 0,1\ \text{m}$)</h4>
+        <p style="font-size:12px;">Instantáneos: $\sigma_{xi} = 0,13 x$, $\sigma_{yi} = 0,5\sigma_y$, $\sigma_{zi} = \sigma_z$. Con $\sigma_y = a x^b$ y $\sigma_z = c x^d$:</p>
+        <table class="compact" style="margin:4px 0 0 0;">
+          <thead><tr><th>Estab.</th><th>$a$</th><th>$b$</th><th>$c$</th><th>$d$</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>0,527</td><td>0,865</td><td>0,28</td><td>0,90</td></tr>
+            <tr><td><strong>B</strong></td><td>0,371</td><td>0,866</td><td>0,23</td><td>0,85</td></tr>
+            <tr><td><strong>C</strong></td><td>0,209</td><td>0,897</td><td>0,22</td><td>0,80</td></tr>
+            <tr><td><strong>D</strong></td><td>0,128</td><td>0,905</td><td>0,20</td><td>0,76</td></tr>
+            <tr><td><strong>E</strong></td><td>0,098</td><td>0,902</td><td>0,15</td><td>0,73</td></tr>
+            <tr><td><strong>F</strong></td><td>0,065</td><td>0,902</td><td>0,12</td><td>0,67</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h4>Gases Pesados y Protección por Confinamiento</h4>
+        <ul>
+          <li><strong>Gases pesados:</strong> dependen de masa molecular, temperatura (gases criogénicos), aerosoles y reacciones. Atraviesan <strong>3 fases</strong>: (1) <em>flotabilidad</em> inicial, (2) <em>dispersión estable y estratificada</em> a ras de suelo ($\rho_{\text{nube}} &gt; \rho_{\text{aire}}$), y (3) <em>dispersión neutra/gaussiana</em> al diluirse ($\rho_{\text{nube}} \approx \rho_{\text{aire}}$).</li>
+          <li><strong>Confinamiento:</strong> medida de protección civil más eficaz frente a nubes tóxicas (ej. $\text{Cl}_2$). Cerrar puertas/ventanas y apagar climatización reduce la tasa de renovación de aire, manteniendo la concentración interior muy por debajo del umbral <strong>IPVS</strong> (<em>Inmediatamente Peligroso para la Vida y la Salud</em>) mientras pasa el pico exterior.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 7 -->
+  <section id="s7">
+    <h2><span class="num">07</span> Vulnerabilidad (Función Probit) y Peligro de Gases Inerts</h2>
+    <p>Los <strong>modelos de vulnerabilidad</strong> relacionan la intensidad o dosis física recibida ($V$) con la probabilidad $P$ (% de población expuesta) que sufre un daño específico (muerte, quemaduras, rotura de tímpano). El método estándar es la <strong>función Probit</strong>:</p>
+
+    <div class="eq-box">
+      $$Y = a + b\cdot\ln(V) \qquad\qquad P = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{Y-5}\exp\!\left(-\frac{u^2}{2}\right)du = \frac{1}{2}\left[1 + \operatorname{erf}\!\left(\frac{Y-5}{\sqrt{2}}\right)\right]$$
+      <div class="eq-note"><strong>Puntos clave de la tabla Probit:</strong> $1\% \leftrightarrow Y=2,67$ · $10\% \leftrightarrow 3,72$ · $20\% \leftrightarrow 4,16$ · <strong>$50\% \leftrightarrow 5,00$</strong> · $80\% \leftrightarrow 5,84$ · $90\% \leftrightarrow 6,28$ · $99\% \leftrightarrow 7,33$.</div>
+    </div>
+
+    <figure>
+      <img src="img/fig18_probit_y_confinamiento.svg" alt="Curva Probit y efecto del confinamiento">
+      <figcaption><strong>Figura 5.4.</strong> Curva sigmoide Probit ($Y$ vs. % de afectados, izq.) y atenuación de una nube de $\text{Cl}_2$ a 9 km mediante confinamiento interior frente al umbral IPVS (der.).</figcaption>
+    </figure>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Fenómeno</th><th>Definición de Dosis $V$ y Unidades Obligatorias</th><th>Ecuaciones Probit ($Y = a + b\ln V$) y Umbrales Clave</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Radiación térmica</strong><br>(Incendios / BLEVE)</td>
+          <td>$V = \displaystyle\int_{t_i}^{t_f} Q^{4/3}\,dt$<br><strong>$Q$ en $\text{W/m}^2$</strong> (¡no $\text{kW/m}^2$!) · $t$ en $\text{s}$</td>
+          <td>• Quemaduras 1.º grado: $Y = -39,83 + 3,0186\ln V$<br>• Quemaduras 2.º grado: $Y = -43,14 + 3,0186\ln V$<br>• Letalidad sin protección: $Y = -36,38 + 2,56\ln V$<br><em>Umbrales:</em> $1,4$ inofensivo · $4,0$ dolor 20 s / 1.º gr · $12,5$ 100% letal / madera arde · $37,5\ \text{kW/m}^2$ colapso equipos.</td>
+        </tr>
+        <tr>
+          <td><strong>Explosiones</strong><br>(Daños directos $\Delta P$)</td>
+          <td>$V = \Delta P$<br><strong>$\Delta P$ en $\text{Pa}$</strong> ($1\ \text{bar} = 10^5\ \text{Pa}$)<br><em>(Daños indirectos: fragmentos y choque del cuerpo)</em></td>
+          <td>• Muerte por hemorragia pulmonar: $Y = -77,1 + 6,91\ln(\Delta P)$<br>&nbsp;&nbsp;($1\%\to 1\ \text{bar}$, $50\%\to 1,4\ \text{bar}$, $99\%\to 2\ \text{bar}$)<br>• Rotura de tímpano: $Y = -12,6 + 1,524\ln(\Delta P)$<br>&nbsp;&nbsp;($1\%\to 0,2\ \text{bar}$, $10\%\to 0,4\ \text{bar}$, $50\%\to 1\ \text{bar}$)</td>
+        </tr>
+        <tr>
+          <td><strong>Sustancias tóxicas</strong><br>(Inhalación)</td>
+          <td>$V = \displaystyle\int_{t_i}^{t_f} [C(t)]^n\,dt$<br><strong>$C$ en $\text{mL/m}^3$ (ppm)</strong> · $t$ en $\text{min}$<br>$[\text{ppm}] = [\text{mg/m}^3]\cdot\dfrac{24,45}{M}$ ($25\ ^\circ\text{C}$)</td>
+          <td>Ejemplos clave $(a,\; b,\; n)$: <strong>Cloro</strong> $(-8,29;\; 0,92;\; 2)$, <strong>Amoníaco</strong> $(-35,9;\; 1,85;\; 2)$, <strong>CO</strong> $(-37,98;\; 3,7;\; 1)$, <strong>HCl</strong> $(-16,85;\; 2,00;\; 1)$, <strong>$\text{H}_2\text{S}$</strong> $(-31,42;\; 3,008;\; 1,43)$, <strong>Isocianato de metilo</strong> $(-5,642;\; 1,637;\; 0,653)$, <strong>Fosgeno</strong> $(-19,274;\; 3,686;\; 1)$, <strong>$\text{SO}_2$</strong> $(-15,67;\; 2,1;\; 1)$.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="box exam">
+      <div class="box-title">⚠️ Trampa clásica de unidades en Probit</div>
+      <p>Cada ecuación Probit exige unas unidades estrictas distintas a las habituales de los modelos de efectos: en <strong>radiación</strong> pasar $\text{kW/m}^2 \to \text{W/m}^2$ ($\times 10^3$); en <strong>explosiones</strong> pasar $\text{bar} \to \text{Pa}$ ($\times 10^5$); en <strong>tóxicos</strong> pasar $\text{mg/m}^3 \to \text{ppm}$ y segundos $\to$ <strong>minutos</strong>.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Gases tóxicos frecuentes en incendios</h4>
+        <ul>
+          <li><strong>$\text{CO}, \text{CO}_2$:</strong> todo combustible carbonoso.</li>
+          <li><strong>$\text{HCN}$ / $\text{NH}_3$:</strong> lana, seda, poliacrilonitrilo, nailon, poliuretano (melamina para $\text{NH}_3$).</li>
+          <li><strong>$\text{HCl}$ / $\text{HBr}$ / $\text{HF}$:</strong> PVC y retardantes clorados / retardantes bromados / resinas fluoradas.</li>
+          <li><strong>$\text{SO}_2$ / $\text{NO}_x$:</strong> caucho vulcanizado / tejidos y celulosa.</li>
+          <li><strong>Acroleína:</strong> pirólisis a baja $T$ ($&lt;400\ ^\circ\text{C}$) de poliolefinas, aceites y grasas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>El peligro de los gases inerts (Anoxia por $\text{O}_2$)</h4>
+        <p style="font-size:12px;">Nitrógeno, argón o $\text{CO}_2$ desplazan el $\text{O}_2$ sin olor ni aviso en espacios confinados:</p>
+        <table class="compact" style="margin:4px 0 0 0;">
+          <thead><tr><th>% $\text{O}_2$</th><th>Efecto fisiológico</th></tr></thead>
+          <tbody>
+            <tr><td><strong>16–19 %</strong></td><td>Menor capacidad de trabajo; síntomas en vulnerables.</td></tr>
+            <tr><td><strong>11–16 %</strong></td><td>Situación peligrosa (16%); merma física/intelectual.</td></tr>
+            <tr><td><strong>8–11 %</strong></td><td>Inconsciencia rápida; a <strong>8%</strong>: 6 min 50% muerte, 8 min 100%.</td></tr>
+            <tr><td><strong>&lt; 6 % / 4 %</strong></td><td>Inconsciencia inmediata; a <strong>4%</strong>: coma en 40 s y muerte.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-label">Autoevaluación conceptual — Bloques 4 a 7</div>
+      <details><summary>1. ¿Una BLEVE produce siempre una bola de fuego?</summary><p>No. En rigor, una BLEVE es una explosión física por vaporización instantánea de un líquido sobrecalentado (puede ocurrir con agua o cloro). Solo genera bola de fuego si la sustancia es combustible/inflamable.</p></details>
+      <details><summary>2. En un accidente químico con fuga de cloro, ¿por qué se ordena confinamiento en vez de evacuación masiva?</summary><p>Porque la evacuación expone a la población al pico exterior de la nube (muy superior al IPVS), mientras que un edificio cerrado con baja tasa de ventilación amortigua el pico y mantiene concentraciones interiores seguras.</p></details>
+      <details><summary>3. ¿Por qué el nitrógeno gaseoso (inerte y no tóxico) provoca accidentes mortales en mantenimiento industrial?</summary><p>Porque desplaza el oxígeno del aire en espacios confinados (reactores, depósitos inertizados) sin dar señales de alarma sensorial; por debajo del 6–8 % de $\text{O}_2$ causa inconsciencia en segundos y muerte en minutos.</p></details>
+    </div>
+  </section>
+
+  <!-- FICHA RESUMEN VISUAL 1 PÁGINA A4 -->
+  <section id="resumen" class="summary-sheet">
+    <h2>Ficha Resumen Visual — Tema 5: Impacto Ambiental Accidental (Repaso 5 min)</h2>
+    <div class="summary-grid">
+      <div class="sum-card">
+        <h4>1. Riesgo, FAR, FAM y Normativa Seveso (2026)</h4>
+        <ul>
+          <li>$\text{Riesgo} = \text{Frecuencia} \times \text{Consecuencias}$ (Peligro = potencial; Riesgo = peligro incierto).</li>
+          <li>$\text{FAR}$: muertes / $10^8\ \text{h}\cdot\text{pax}$. $\text{FAM} = \dfrac{\text{FAR}}{10^8}\cdot h_{\text{año}}$.</li>
+          <li><strong>Seveso III:</strong> <strong>Dir. 2012/18/UE</strong> → España <strong>RD 840/2015</strong> (deroga RD 1254/1999) + RD 1196/2003.</li>
+          <li><strong>Cataluña:</strong> Llei 12/2008, <strong>PLASEQCAT</strong> y <strong>PLASEQTA</strong> (sensores + ES-Alert).</li>
+          <li><strong>Excluye:</strong> nuclear, militar, explosivos, residuos peligrosos y transporte exterior.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>2. Identificación de Peligros (HAZOP y FTA)</h4>
+        <ul>
+          <li><strong>Métodos:</strong> Comparativos (códigos, <em>checklists</em>, histórico), Índices (Dow FEI, Mond FETI, IFAL), Generalizados (HAZOP, FMEA, FTA, ETA).</li>
+          <li><strong>HAZOP:</strong> Nodo → Parámetro → Palabra guía (<code>NO</code>, <code>MÉS</code>, <code>MENYS</code>, <code>ALTRE</code>) = Desviación → Causas, Consecuencias, Salvaguardas, Mejoras.</li>
+          <li><strong>FTA (Árbol de falladas):</strong> puerta <code>OR</code> suma ($\approx \sum P_i$); puerta <code>AND</code> multiplica ($\prod P_i$).</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>3. Incendios y BLEVE — Modelo del Cuerpo Sólido</h4>
+        <ul>
+          <li>$Q = \tau\cdot F\cdot E$, con $\tau = 2,02(P_w x)^{-0,09}$ y $P_w = \frac{\text{HR}\cdot P_{\text{sat}}}{100}$.</li>
+          <li><strong>Charco cilíndrico:</strong> $a = 84b\left(\frac{\dot{m}''}{\rho_a\sqrt{2gb}}\right)^{0,61}$; $F_{\max} = \sqrt{F_v^2+F_h^2}$ (tablas $a/b, c/b$; $c=b+x$).</li>
+          <li><strong>BLEVE (bola de fuego):</strong> $D=2R=6,14M^{0,325}$, $H=0,75D$, $t=0,41M^{0,34}$, $F=\frac{D^2}{4(x+R)^2}$, $E=\frac{fMH_c}{\pi D^2 t}$ ($f\approx 0,25$).</li>
+          <li><strong>Inflamabilidad:</strong> T.I. (llama), T.A. (espontánea), LFL–UFL. CLP Cat. 3: $T.I. \le 60\ ^\circ\text{C}$.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>4. Explosiones — Método TNT Equivalente</h4>
+        <ul>
+          <li><strong>Detonación:</strong> onda supersónica (frente choque). <strong>Deflagración:</strong> subsónica (suave, UVCE).</li>
+          <li><strong>Tipos:</strong> Cerrados (CVE, polvo), Abiertos (UVCE), Recipientes (gas comp., BLEVE, <em>runaway</em>).</li>
+          <li>$M_{\text{TNT}} = \alpha M \frac{H_c}{H_{\text{TNT}}}$ ($\alpha\approx 3\%$, $H_{\text{TNT}}=4,6\cdot 10^6\ \text{J/kg}$); $d_n = \frac{d}{\sqrt[3]{M_{\text{TNT}}}}$.</li>
+          <li><strong>Umbrales $\Delta P$:</strong> 10/40 mbar (50%/90% vidrios), 140 mbar (muros), 480 mbar (viviendas), 800 mbar (demolición total).</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>5. Fugas Tóxicas (Gaussiano, Pesados, Confinamiento)</h4>
+        <ul>
+          <li><strong>Instantánea:</strong> $x \ge 1,8\,u\,t_{df}$ | <strong>Continua:</strong> $x &lt; 1,8\,u\,t_{df}$.</li>
+          <li><strong>Máx. suelo ($H_e=0$):</strong> Cont. $\frac{Q}{\pi u a c x^{b+d}}$ · Inst. $\frac{2M}{(2\pi)^{3/2}\cdot 0,13\cdot 0,5\, a c x^{1+b+d}}$.</li>
+          <li><strong>Dispersión inst.:</strong> $\sigma_{xi}=0,13x$, $\sigma_{yi}=0,5\sigma_y$, $\sigma_{zi}=\sigma_z$ ($100\ \text{m}\text{–}10\ \text{km}$).</li>
+          <li><strong>Gases pesados:</strong> Flotabilidad → Estratificación densa → Dispersión neutra/gaussiana.</li>
+          <li><strong>Confinamiento:</strong> reduce drásticamente el pico interior por debajo del <strong>IPVS</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>6. Vulnerabilidad Probit y Gases Inerts</h4>
+        <ul>
+          <li>$Y = a + b\ln V$; $P = \frac{1}{2}[1+\operatorname{erf}((Y-5)/\sqrt{2})]$. Claves: $Y=5 \leftrightarrow 50\%$, $2,67 \leftrightarrow 1\%$, $7,33 \leftrightarrow 99\%$.</li>
+          <li><strong>Unidades críticas:</strong> Radiación $V=\int Q^{4/3}dt$ (<strong>W/m²</strong>, s); Explosión $\Delta P$ (<strong>Pa</strong>); Tóxicos $V=\int C^n dt$ (<strong>ppm</strong>, <strong>min</strong>; $[\text{ppm}]=[\text{mg/m}^3]\cdot 24,45/M$).</li>
+          <li><strong>Radiación:</strong> $1,4$ inofensivo · $4,0$ 1.º gr · $12,5$ 100% letal · $37,5\ \text{kW/m}^2$ colapso.</li>
+          <li><strong>Anoxia ($\text{O}_2$):</strong> $16\%$ peligro · $8\%$ muerte en 8 min · $&lt;6\%$ inconsciencia inmediata · $4\%$ coma 40 s.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

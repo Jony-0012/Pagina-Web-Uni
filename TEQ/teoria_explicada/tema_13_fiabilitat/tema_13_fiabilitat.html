@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 13 · Fiabilitat — TEQ (UPC)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc; --bg-card: #ffffff; --text-main: #1e293b; --text-muted: #475569;
+      --border: #e2e8f0; --navy: #0f172a;
+      --teal-bg: #f0fdfa; --teal-bd: #0f766e; --teal-tx: #115e59;
+      --violet-bg: #f5f3ff; --violet-bd: #6d28d9; --violet-tx: #4c1d95;
+      --blue-bg: #eff6ff; --blue-bd: #2563eb; --blue-tx: #1e40af;
+      --amber-bg: #fffbeb; --amber-bd: #d97706; --amber-tx: #92400e;
+      --red-bg: #fef2f2; --red-bd: #dc2626; --red-tx: #991b1b;
+      --green-bg: #ecfdf5; --green-bd: #059669; --green-tx: #065f46;
+      --sidebar-w: 270px; --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15.5px; line-height: 1.68; color: var(--text-main); background: var(--bg-page); }
+    code, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1f5f9; color: #0f172a; padding: 0.12em 0.38em; border-radius: 5px; }
+    .layout { display: flex; min-height: 100vh; }
+
+    nav.toc { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; overflow-y: auto; background: #0f172a; color: #cbd5e1; padding: 24px 18px 32px; border-right: 1px solid #1e293b; z-index: 50; }
+    .toc-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #38bdf8; margin-bottom: 6px; }
+    .toc-title { font-size: 15px; font-weight: 700; color: #ffffff; line-height: 1.35; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #1e293b; }
+    .toc ul { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin-bottom: 4px; }
+    .toc a { display: block; padding: 6px 10px; border-radius: 6px; color: #cbd5e1; text-decoration: none; font-size: 13px; line-height: 1.35; transition: background 0.15s, color 0.15s; }
+    .toc a:hover { background: #1e293b; color: #ffffff; }
+    .toc .toc-sub { padding-left: 20px; font-size: 12.2px; color: #94a3b8; }
+    .toc-footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e293b; font-size: 11.5px; color: #64748b; }
+
+    main.content { margin-left: var(--sidebar-w); flex: 1; max-width: 960px; padding: 36px 46px 72px; }
+
+    header.hero { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #ffffff; border-radius: 14px; padding: 32px 36px; margin-bottom: 34px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12); }
+    .hero-kicker { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; background: rgba(255, 255, 255, 0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    header.hero h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+    header.hero p.lead { margin: 0 0 18px; font-size: 15.5px; color: #e0f2fe; max-width: 72ch; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-pill { font-size: 12px; font-weight: 600; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.18); padding: 4px 10px; border-radius: 6px; color: #f1f5f9; }
+
+    section.chapter { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin-bottom: 26px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
+    h2 { margin: 0 0 14px; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.015em; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center; gap: 10px; }
+    .sec-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #0369a1; color: #ffffff; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    h3 { margin: 22px 0 8px; font-size: 17px; font-weight: 700; color: #0f172a; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    .eq-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0369a1; border-radius: 8px; padding: 13px 18px; margin: 16px 0; text-align: center; }
+    .eq-caption { font-size: 13px; color: var(--text-muted); margin-top: 6px; text-align: left; }
+
+    .callout { border-radius: var(--radius); padding: 15px 18px; margin: 18px 0; border-left: 4px solid; border-top: 1px solid rgba(0,0,0,0.04); border-right: 1px solid rgba(0,0,0,0.04); border-bottom: 1px solid rgba(0,0,0,0.04); }
+    .callout-title { font-weight: 700; font-size: 14.5px; margin: 0 0 7px; display: flex; align-items: center; gap: 7px; }
+    .callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
+    .callout.quan    { background: var(--teal-bg);   border-left-color: var(--teal-bd); } .callout.quan .callout-title    { color: var(--teal-tx); }
+    .callout.llegir  { background: var(--violet-bg); border-left-color: var(--violet-bd); } .callout.llegir .callout-title  { color: var(--violet-tx); }
+    .callout.real    { background: var(--blue-bg);   border-left-color: var(--blue-bd); } .callout.real .callout-title    { color: var(--blue-tx); }
+    .callout.error   { background: var(--red-bg);    border-left-color: var(--red-bd); } .callout.error .callout-title   { color: var(--red-tx); }
+    .callout.mes     { background: var(--green-bg);  border-left-color: var(--green-bd); } .callout.mes .callout-title     { color: var(--green-tx); }
+
+    figure { margin: 20px 0; padding: 14px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+    figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
+    figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--text-muted); text-align: left; padding-top: 8px; border-top: 1px solid #f1f5f9; }
+    figcaption strong { color: var(--navy); }
+
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.6px; background: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    thead th { background: #0f172a; color: #ffffff; font-weight: 600; text-align: left; padding: 9px 11px; font-size: 12.8px; }
+    tbody td { padding: 8px 11px; border-top: 1px solid var(--border); vertical-align: top; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.4px; font-weight: 700; white-space: nowrap; }
+    .badge-green  { background: #dcfce7; color: #166534; }
+    .badge-amber  { background: #fef3c7; color: #92400e; }
+    .badge-red    { background: #fee2e2; color: #991b1b; }
+    .badge-blue   { background: #dbeafe; color: #1e40af; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+    .mini-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 13px 15px; }
+    .mini-card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
+    .mini-card p { margin: 0; font-size: 13.3px; color: var(--text-muted); }
+
+    .quiz-block { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #cbd5e1; }
+    .quiz-header { font-size: 15px; font-weight: 800; color: #0f172a; margin: 0 0 10px; display: flex; align-items: center; gap: 7px; }
+    details.case-check { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 12px 15px; margin-bottom: 10px; }
+    details.case-check summary { cursor: pointer; font-weight: 600; font-size: 14.2px; color: #0f172a; list-style: none; display: flex; align-items: flex-start; gap: 8px; }
+    details.case-check summary::before { content: "▸"; color: #0369a1; font-weight: 800; transition: transform 0.15s; margin-top: 1px; }
+    details.case-check[open] summary::before { transform: rotate(90deg); }
+    .case-answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 14px; color: #334155; }
+
+    section.decision-map { background: #ffffff; border: 2px solid #0369a1; border-radius: 14px; padding: 22px 24px; margin-top: 30px; }
+    section.decision-map h2 { border-bottom-color: #bae6fd; margin-bottom: 12px; font-size: 20px; }
+
+    @media (max-width: 960px) {
+      nav.toc { display: none; }
+      main.content { margin-left: 0; padding: 20px 18px 48px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 16mm 15mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #ffffff !important; font-size: 10pt; line-height: 1.48; }
+      nav.toc { display: none !important; }
+      main.content { margin-left: 0 !important; max-width: 100% !important; padding: 0 !important; }
+      header.hero { padding: 18px 22px; margin-bottom: 16px; box-shadow: none; break-inside: avoid; }
+      header.hero h1 { font-size: 20.5pt; }
+      header.hero p.lead { font-size: 10.2pt; }
+      section.chapter { border: 1px solid #cbd5e1; box-shadow: none; padding: 14px 17px; margin-bottom: 13px; }
+      h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+      .callout, figure, .eq-box, .mini-card, details.case-check, table { break-inside: avoid; page-break-inside: avoid; }
+      figure { padding: 9px; margin: 10px 0; }
+      figure img { max-height: 110mm; width: auto; }
+      section.decision-map { break-before: page; page-break-before: always; padding: 15px 17px; margin-top: 0; }
+      section.decision-map table { font-size: 8.6pt; margin: 8px 0; }
+      section.decision-map td, section.decision-map th { padding: 4.5px 6.5px; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <nav class="toc" aria-label="Índex del tema">
+    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
+    <h1 class="toc-title">Tema 13 · Fiabilitat</h1>
+    <ul>
+      <li><a href="#sec-1">1. Què és la fiabilitat i tipus de fallades</a></li>
+      <li><a href="#sec-2">2. Funcions clau, MTTF/MTBF i Kaplan-Meier</a></li>
+      <li><a href="#sec-3">3. La Corba de Banyera i taxa de fallades</a></li>
+      <li><a href="#sec-4">4. Model Exponencial vs. Model de Weibull</a></li>
+      <li><a class="toc-sub" href="#sec-4-paper">Paper Probabilístic de Weibull</a></li>
+      <li><a href="#sec-5">5. Aplicacions al món real i criteri</a></li>
+      <li><a href="#sec-6">6. Mapa de decisió (1 pàgina)</a></li>
+    </ul>
+    <div class="toc-footer">Manual orientat a criteri d'enginyeria, garanties, manteniment i lectura de gràfics Weibull.</div>
+  </nav>
+
+  <main class="content">
+
+    <header class="hero">
+      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 13</div>
+      <h1>Fiabilitat: la qualitat al llarg del temps</h1>
+      <p class="lead">
+        Que un producte surti perfecte de fàbrica no serveix de res si falla al cap de tres mesos. La <strong>fiabilitat</strong>
+        és la probabilitat que un producte, màquina o servei funcioni correctament durant un temps determinat —la base científica
+        per fixar <strong>garanties</strong>, planificar el <strong>manteniment preventiu</strong> i validar nous dissenys.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">R(t) · F(t) · Taxa de fallades h(t)</span>
+        <span class="hero-pill">MTTF vs. MTBF · Kaplan-Meier</span>
+        <span class="hero-pill">Corba de Banyera</span>
+        <span class="hero-pill">Exponencial vs. Weibull (α, β)</span>
+      </div>
+    </header>
+
+    <!-- SECCIÓ 1 -->
+    <section class="chapter" id="sec-1">
+      <h2><span class="sec-num">1</span> Què és la fiabilitat i com definim una fallada?</h2>
+
+      <p>
+        La <strong>fiabilitat $R(t)$</strong> és la probabilitat que un dispositiu funcioni correctament sota les condicions
+        d'operació previstes durant un temps especificat $t$. Tot i que parlem sempre de «temps», a la pràctica la durada
+        es pot mesurar en <strong>quilòmetres rodats</strong> (pneumàtics), <strong>cicles d'obertura</strong> (una porta
+        d'avió) o <strong>hores d'ús</strong> (una ràdio o un motor).
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Fallada contundent vs. gradual</h4>
+          <p>
+            <strong>Contundent:</strong> l'equip deixa de funcionar de cop (ex. una bombeta que es fon).<br>
+            <strong>Gradual:</strong> es degrada a poc a poc (ex. desgast d'un pneumàtic o pèrdua de capacitat d'una bateria); cal fixar un límit de tolerància clar per declarar la fallada.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>No reparable vs. reparable</h4>
+          <p>
+            <strong>No reparable:</strong> només té sentit el temps fins a la 1a fallada (<strong>MTTF</strong> — ex. bombeta, xip, rodament).<br>
+            <strong>Reparable:</strong> ens interessa el temps entre fallades consecutives (<strong>MTBF</strong> — ex. un servidor o una màquina industrial).
+          </p>
+        </div>
+      </div>
+
+      <div class="callout quan">
+        <div class="callout-title">🧭 Quan i per què fer estudis de fiabilitat?</div>
+        <p>
+          La fiabilitat es construeix <strong>des de la fase de disseny</strong> i es valida amb <em>proves de vida</em> abans de
+          fabricar en sèrie. Serveix per: (1) <strong>predir costos de garantia</strong> (quin % fallarà abans de 2 anys?),
+          (2) <strong>decidir quan fer manteniment preventiu</strong>, (3) <strong>comparar dos proveïdors o materials</strong>, i
+          (4) complir regulacions de seguretat.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 2 -->
+    <section class="chapter" id="sec-2">
+      <h2><span class="sec-num">2</span> Funcions clau, MTTF / MTBF i estimació empírica</h2>
+
+      <p>
+        En fiabilitat treballem amb tres corbes molt intuïtives: la <strong>fallada acumulada $F(t)$</strong> (% d'unitats que ja
+        han fallat en arribar a $t$), la <strong>fiabilitat $R(t) = 1 - F(t)$</strong> (% que encara funcionen a $t$) i la
+        <strong>taxa de fallades $h(t)$</strong> («velocitat instantània» a la qual fallen les unitats que segueixen vives).
+      </p>
+
+      <figure>
+        <img src="./img/t13_01_funcions_fiabilitat_R_F.png" alt="Relació entre densitat f(t), fallada acumulada F(t) i fiabilitat R(t)" />
+        <figcaption>
+          <strong>Figura 2.1.</strong> $F(t)$ i $R(t)$ són sempre complementàries ($F(t) + R(t) = 100\,\%$). A l'instant $t = 2{,}2$,
+          un 31 % d'unitats ja han fallat i un 69 % continuen funcionant.
+        </figcaption>
+      </figure>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>MTTF (No reparables)</h4>
+          <p>Temps total de funcionament de totes les unitats provades dividit pel nombre de fallades observades. No exigeix esperar que fallin totes les unitats!</p>
+        </div>
+        <div class="mini-card">
+          <h4>MTBF (Reparables)</h4>
+          <p>Mateixa fórmula que l'MTTF, però <strong>només és vàlid</strong> si la reparació deixa l'equip «com nou» i la probabilitat de fallada no depèn de l'edat.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Mètode de Kaplan-Meier</h4>
+          <p>Permet dibuixar una corba de fiabilitat empírica directament a partir de les dades <strong>sense assumir cap distribució</strong> (i funciona fins i tot amb dades censurades!).</p>
+        </div>
+      </div>
+
+      <div class="callout error">
+        <div class="callout-title">🚨 Errors habituals: confondre MTTF / MTBF amb «vida garantida»!</div>
+        <p>
+          Si un disc dur té un <code>MTTF = 10 anys</code> (model exponencial), això <strong>NO</strong> vol dir que durarà 10 anys!
+          En una distribució exponencial, al cap d'exactament 1 vida mitjana ($\theta = 10\text{ anys}$) ja ha fallat el
+          <strong>63,2 %</strong> de les unitats! Per fixar garanties mai no s'usa la mitjana, sinó un <strong>percentil baix</strong>
+          (com la vida <strong>$B_{10}$</strong>, el temps al qual només ha fallat el 10 %).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 3 -->
+    <section class="chapter" id="sec-3">
+      <h2><span class="sec-num">3</span> La Corba de Banyera: les 3 etapes de la vida d'un producte</h2>
+
+      <p>
+        Si dibuixem la <strong>taxa de fallades $h(t)$</strong> al llarg de tota la vida d'un producte, sovint apareix la
+        cèlebre <strong>corba de banyera</strong>, que divideix la vida en tres etapes amb solucions d'enginyeria radicalment diferents:
+      </p>
+
+      <figure>
+        <img src="./img/t13_02_corba_banyera_3_etapes.png" alt="Corba de banyera amb les 3 etapes i accions d'enginyeria" />
+        <figcaption>
+          <strong>Figura 3.1.</strong> La Corba de Banyera connecta directament la física de fallades amb el model estadístic de
+          Weibull ($\beta < 1$, $\beta = 1$, $\beta > 1$) i amb la decisió d'enginyeria correcta a cada etapa.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECCIÓ 4 -->
+    <section class="chapter" id="sec-4">
+      <h2><span class="sec-num">4</span> Model Exponencial vs. Model de Weibull</h2>
+
+      <p>
+        Quan volem ajustar un model estadístic als temps de fallada, hi ha dos grans protagonistes:
+      </p>
+
+      <ul>
+        <li><strong>Model Exponencial ($R(t) = e^{-\lambda t}$):</strong> descriu la zona plana de la banyera (taxa constant $\lambda = 1/\theta$). Té la famosa propietat de <strong>manca de memòria</strong>: una peça de 5 anys té exactament la mateixa probabilitat de fallar demà que una de nova. Útil per a electrònica o sistemes complexos sense desgast, però <em>erroni</em> si hi ha envelliment!</li>
+        <li><strong>Model de Weibull:</strong> la «navalla suïssa» de la fiabilitat (inclou l'exponencial com a cas particular!). Es defineix amb només dos paràmetres superintuïtius:
+          <ul>
+            <li><strong>$\alpha$ (Vida característica / escala):</strong> el temps al qual ha fallat exactament el <strong>63,2 %</strong> de les unitats.</li>
+            <li><strong>$\beta$ (Paràmetre de forma):</strong> indica en quina zona de la corba de banyera estem! <code>β &lt; 1</code> (fallada precoç), <code>β = 1</code> (exponencial / taxa constant), <code>β &gt; 1</code> (desgast / envelliment; entre 3 i 4 s'assembla a una Normal).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <figure>
+        <img src="./img/t13_03_weibull_forma_i_risc.png" alt="Densitat i funció de risc del model de Weibull segons alfa i beta" />
+        <figcaption>
+          <strong>Figura 4.1.</strong> <em>Esquerra:</em> com canvien la forma ($\beta$) i l'escala ($\alpha$) de la distribució de
+          Weibull. <em>Dreta:</em> la seva funció de risc $h(t)$ pot ser decreixent ($\beta < 1$), constant ($\beta = 1$) o
+          creixent ($\beta > 1$).
+        </figcaption>
+      </figure>
+
+      <h3 id="sec-4-paper">Com llegir un Paper Probabilístic de Weibull en 10 segons</h3>
+
+      <p>
+        Igual que el Paper Probabilístic Normal del Tema 11, el <strong>Paper Probabilístic de Weibull</strong> transforma la
+        corba en una <strong>línia recta</strong>. Si els temps de fallada observats queden alineats, el model Weibull és adequat
+        i pots llegir els paràmetres directament sobre el gràfic:
+      </p>
+
+      <figure>
+        <img src="./img/t13_04_paper_probabilistic_weibull.png" alt="Lectura clínica d'un Paper Probabilístic de Weibull amb beta, alfa i vida B10" />
+        <figcaption>
+          <strong>Figura 4.2.</strong> Exemple de 20 rodaments en prova de vida. (1) Els punts s'alineen → el model Weibull encaixa.
+          (2) El pendent dona $\beta \approx 2{,}4 > 1$ → hi ha <strong>desgast per envelliment</strong> (cal manteniment preventiu!).
+          (3) A l'alçada del <code>63,2 %</code> llegim la vida característica $\alpha \approx 1.200\text{ h}$. (4) A l'alçada del
+          <code>10 %</code> llegim la <strong>vida $B_{10} \approx 470\text{ h}$</strong> (base per fixar la garantia o el recanvi preventiu!).
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECCIÓ 5 -->
+    <section class="chapter" id="sec-5">
+      <h2><span class="sec-num">5</span> Aplicacions al món real i criteri d'enginyer</h2>
+
+      <div class="callout real">
+        <div class="callout-title">🏭 Al món real (Enginyeria i altres sectors)</div>
+        <ul>
+          <li><strong>Automoció i aeronàutica:</strong> assaigs de vida en rodaments, turbines i pneumàtics amb Weibull per definir intervals de revisió preventiva (si $\beta > 1$) i calcular la vida $B_{10}$ o $B_{1}$.</li>
+          <li><strong>Electrònica i semiconductors:</strong> proves de <em>burn-in</em> (estrès tèrmic/elèctric a fàbrica) per filtrar fallades prematures ($\beta < 1$) abans d'enviar plaques o xips als clients.</li>
+          <li><strong>Energia (aerogeneradors i plaques solars):</strong> modelització de la vida de multiplicadores i inversors per estimar costos de manteniment a 20 anys.</li>
+          <li><strong>Medicina i bioestadística (Anàlisi de supervivència):</strong> el mètode de <strong>Kaplan-Meier</strong> és exactament l'eina estàndard en assaigs clínics d'oncologia per comparar la supervivència de pacients amb dos tractaments diferents!</li>
+          <li><strong>Negocis digitals (SaaS / Subscripcions):</strong> la «retenció de clients» (<em>churn analysis</em>) és matemàticament una corba de fiabilitat $R(t)$: si $\beta < 1$, la majoria de baixes passen el primer mes (cal millorar l'<em>onboarding</em>!).</li>
+        </ul>
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+
+        <details class="case-check">
+          <summary>Cas 1 · Un estudi Weibull d'uns sensors electrònics dona β = 0,65. El cap de manteniment proposa canviar tots els sensors preventivament cada 6 mesos. Bona idea o error greu?</summary>
+          <div class="case-answer">
+            <strong>Error greu!</strong> Amb $\beta = 0{,}65 < 1$, la taxa de fallades és <em>decreixent</em> (mortalitat infantil):
+            els sensors que han sobreviscut 6 mesos són més fiables que els nous! Canviar-los per unitats noves tornaria a introduir
+            fallades prematures. La solució correcta és fer un <strong>envelliment previ (<em>burn-in</em>) a fàbrica</strong> o
+            millorar la qualitat del muntatge.
+          </div>
+        </details>
+
+        <details class="case-check">
+          <summary>Cas 2 · Un proveïdor de bombes hidràuliques et presumeix d'un MTTF = 5.000 hores (model exponencial, β = 1). Quina probabilitat hi ha que una bomba falli abans de les 5.000 hores?</summary>
+          <div class="case-answer">
+            <strong>Un 63,2 %!</strong> Com que en un model exponencial la taxa de fallades és constant ($\lambda = 1/5000$), en
+            arribar exactament al temps $t = \theta = 5000\text{ h}$, la fiabilitat és $R(\theta) = e^{-1} \approx 36{,}8\,\%$, i per
+            tant gairebé dos terços de les bombes ja hauran fallat abans de l'MTTF!
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 6: MAPA DE DECISIÓ D'1 PÀGINA -->
+    <section class="chapter decision-map" id="sec-6">
+      <h2><span class="sec-num">6</span> Mapa de decisió i resum visual — Fiabilitat</h2>
+
+      <figure style="margin: 8px 0 12px; padding: 10px;">
+        <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbre de decisió de fiabilitat segons el paràmetre beta de Weibull">
+          <defs>
+            <marker id="ar13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+          </defs>
+
+          <rect x="200" y="6" width="420" height="34" rx="8" fill="#0f172a"/>
+          <text x="410" y="27" text-anchor="middle" fill="#ffffff" font-size="11.8" font-weight="700" font-family="Inter, sans-serif">Quin valor pren el paràmetre de forma β (Paper de Weibull)?</text>
+
+          <path d="M 290 40 L 138 72" fill="none" stroke="#dc2626" stroke-width="1.7" marker-end="url(#ar13)"/>
+          <path d="M 410 40 L 410 72" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#ar13)"/>
+          <path d="M 530 40 L 682 72" fill="none" stroke="#d97706" stroke-width="1.7" marker-end="url(#ar13)"/>
+
+          <rect x="12" y="76" width="252" height="134" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+          <text x="138" y="98" text-anchor="middle" fill="#991b1b" font-size="12.2" font-weight="800" font-family="Inter, sans-serif">β &lt; 1 · Fallada precoç</text>
+          <text x="138" y="117" text-anchor="middle" fill="#b91c1c" font-size="10.2" font-weight="600" font-family="Inter, sans-serif">Taxa h(t) DECREIXENT</text>
+          <text x="138" y="138" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter, sans-serif">Defectes de fabricació o muntatge.</text>
+          <text x="138" y="153" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter, sans-serif">NO facis manteniment preventiu!</text>
+          <text x="138" y="182" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700" font-family="Inter, sans-serif">→ Acció: Burn-in + control qualitat</text>
+
+          <rect x="284" y="76" width="252" height="134" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="410" y="98" text-anchor="middle" fill="#065f46" font-size="12.2" font-weight="800" font-family="Inter, sans-serif">β = 1 · Vida útil (Exponencial)</text>
+          <text x="410" y="117" text-anchor="middle" fill="#047857" font-size="10.2" font-weight="600" font-family="Inter, sans-serif">Taxa h(t) = λ CONSTANT</text>
+          <text x="410" y="138" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter, sans-serif">Fallades aleatòries (sense memòria).</text>
+          <text x="410" y="153" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter, sans-serif">Canviar peces sanes NO ajuda.</text>
+          <text x="410" y="182" text-anchor="middle" fill="#059669" font-size="10" font-weight="700" font-family="Inter, sans-serif">→ Acció: Redundància o redisseny</text>
+
+          <rect x="556" y="76" width="252" height="134" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="682" y="98" text-anchor="middle" fill="#92400e" font-size="12.2" font-weight="800" font-family="Inter, sans-serif">β &gt; 1 · Desgast / Envelliment</text>
+          <text x="682" y="117" text-anchor="middle" fill="#b45309" font-size="10.2" font-weight="600" font-family="Inter, sans-serif">Taxa h(t) CREIXENT</text>
+          <text x="682" y="138" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter, sans-serif">Fatiga, fricció, corrosió o ús.</text>
+          <text x="682" y="153" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter, sans-serif">El risc creix clarament amb l'edat.</text>
+          <text x="682" y="182" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700" font-family="Inter, sans-serif">→ Acció: Manteniment preventiu!</text>
+        </svg>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Indicador / Eina</th>
+            <th>Què mesura?</th>
+            <th>Quan utilitzar-lo?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>$R(t)$ i $F(t)$</strong></td>
+            <td>Probabilitat de sobreviure ($R$) o haver fallat ($F = 1 - R$) a l'instant $t$</td>
+            <td>Sempre: base per a garanties i especificacions de fiabilitat.</td>
+          </tr>
+          <tr>
+            <td><strong>MTTF / MTBF</strong></td>
+            <td>Temps mitjà fins a fallada (no reparable) / entre fallades (reparable)</td>
+            <td>Resum ràpid (recordant que en Exponencial el 63,2 % falla abans!).</td>
+          </tr>
+          <tr>
+            <td><strong>Kaplan-Meier</strong></td>
+            <td>Estimació empírica de $R(t)$ sense assumir cap distribució</td>
+            <td>Quan no vols (o no pots) assumir Exponencial/Weibull, o hi ha dades censurades.</td>
+          </tr>
+          <tr>
+            <td><strong>Paper de Weibull</strong></td>
+            <td>Ajust visual en línia recta: pendent = $\beta$, al 63,2 % = $\alpha$, al 10 % = $B_{10}$</td>
+            <td>Eina principal d'enginyeria per diagnosticar el tipus de fallada i predir garanties.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="mini-card">
+          <h4>Checklist abans d'una prova de vida</h4>
+          <p>
+            1) Definir amb precisió què és «fallada» (especialment si és gradual) · 2) Decidir si acaba quan fallen totes o per
+            temps/recompte · 3) Reproduir les condicions reals d'operació.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Clau d'or per fixar garanties</h4>
+          <p>
+            No fixis mai una garantia a partir de la vida mitjana ($\theta$). Utilitza un percentil baix com la <strong>vida
+            $B_{10}$</strong> o <strong>$B_{5}$</strong> llegit directament al Paper Probabilístic de Weibull.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

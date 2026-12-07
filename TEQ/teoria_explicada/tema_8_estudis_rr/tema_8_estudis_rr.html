@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 8 · Estudis de Repetibilitat i Reproducibilitat (R&amp;R) — TEQ (UPC)</title>
+
+  <!-- Tipografia editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX per a equacions intuïtives -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --navy: #0f172a;
+
+      /* Paleta de caixes visuals */
+      --teal-bg: #f0fdfa;   --teal-bd: #0f766e;   --teal-tx: #115e59;
+      --violet-bg: #f5f3ff; --violet-bd: #6d28d9; --violet-tx: #4c1d95;
+      --blue-bg: #eff6ff;   --blue-bd: #2563eb;   --blue-tx: #1e40af;
+      --amber-bg: #fffbeb;  --amber-bd: #d97706;  --amber-tx: #92400e;
+      --red-bg: #fef2f2;    --red-bd: #dc2626;    --red-tx: #991b1b;
+      --green-bg: #ecfdf5;  --green-bd: #059669;  --green-tx: #065f46;
+
+      --sidebar-w: 270px;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--text-main);
+      background: var(--bg-page);
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.12em 0.38em;
+      border-radius: 5px;
+    }
+
+    /* Layout amb barra lateral fixa */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    nav.toc {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 24px 18px 32px;
+      border-right: 1px solid #1e293b;
+      z-index: 50;
+    }
+
+    .toc-brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+
+    .toc-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc li { margin-bottom: 4px; }
+
+    .toc a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.35;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toc a:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .toc .toc-sub {
+      padding-left: 20px;
+      font-size: 12.2px;
+      color: #94a3b8;
+    }
+
+    .toc-footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #1e293b;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    main.content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: 960px;
+      padding: 36px 46px 72px;
+    }
+
+    /* Capçalera editorial */
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 34px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: 29px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header.hero p.lead {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      color: #e2e8f0;
+      max-width: 72ch;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-pill {
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #f1f5f9;
+    }
+
+    /* Jerarquia de títols */
+    section.chapter {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 26px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    /* Bloc d'equació intuïtiva */
+    .eq-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f766e;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .eq-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-align: left;
+    }
+
+    /* Les 5 caixes visuals diferenciades */
+    .callout {
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin: 18px 0;
+      border-left: 4px solid;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      border-right: 1px solid rgba(0, 0, 0, 0.04);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin: 0 0 7px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+    .callout.quan    { background: var(--teal-bg);   border-left-color: var(--teal-bd); }
+    .callout.quan .callout-title    { color: var(--teal-tx); }
+
+    .callout.llegir  { background: var(--violet-bg); border-left-color: var(--violet-bd); }
+    .callout.llegir .callout-title  { color: var(--violet-tx); }
+
+    .callout.real    { background: var(--blue-bg);   border-left-color: var(--blue-bd); }
+    .callout.real .callout-title    { color: var(--blue-tx); }
+
+    .callout.error   { background: var(--red-bg);    border-left-color: var(--red-bd); }
+    .callout.error .callout-title   { color: var(--red-tx); }
+
+    .callout.mes     { background: var(--green-bg);  border-left-color: var(--green-bd); }
+    .callout.mes .callout-title     { color: var(--green-tx); }
+
+    /* Figures i SVGs */
+    figure {
+      margin: 20px 0;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+
+    figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      text-align: left;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    figcaption strong { color: var(--navy); }
+
+    /* Taules comparatives */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13.8px;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    tbody td {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .num {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-green  { background: #dcfce7; color: #166534; }
+    .badge-amber  { background: #fef3c7; color: #92400e; }
+    .badge-red    { background: #fee2e2; color: #991b1b; }
+    .badge-blue   { background: #dbeafe; color: #1e40af; }
+
+    /* Graella de targetes */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 15px;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Mini-casos "Posa a prova el teu criteri" */
+    .quiz-block {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px dashed #cbd5e1;
+    }
+
+    .quiz-header {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    details.case-check {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+    }
+
+    details.case-check summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14.2px;
+      color: #0f172a;
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    details.case-check summary::before {
+      content: "▸";
+      color: #0f766e;
+      font-weight: 800;
+      transition: transform 0.15s;
+      margin-top: 1px;
+    }
+
+    details.case-check[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .case-answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    /* Mapa de decisió final (1 pàgina en PDF) */
+    section.decision-map {
+      background: #ffffff;
+      border: 2px solid #0f766e;
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-top: 30px;
+    }
+
+    section.decision-map h2 {
+      border-bottom-color: #99f6e4;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    /* Responsive pantalla petita */
+    @media (max-width: 960px) {
+      nav.toc { display: none; }
+      main.content { margin-left: 0; padding: 20px 18px 48px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       REGLES ESTRICTES D'@media print (EXPORTACIÓ A PDF A4)
+       ============================================================ */
+    @page {
+      size: A4;
+      margin: 16mm 15mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+        line-height: 1.5;
+      }
+
+      nav.toc { display: none !important; }
+
+      main.content {
+        margin-left: 0 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      header.hero {
+        padding: 20px 24px;
+        margin-bottom: 18px;
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      header.hero h1 { font-size: 21pt; }
+      header.hero p.lead { font-size: 10.5pt; }
+
+      section.chapter {
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+      }
+
+      h1, h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .callout, figure, .eq-box, .mini-card, details.case-check, table {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      figure {
+        padding: 10px;
+        margin: 12px 0;
+      }
+
+      figure img {
+        max-height: 118mm;
+        width: auto;
+      }
+
+      section.decision-map {
+        break-before: page;
+        page-break-before: always;
+        padding: 16px 18px;
+        margin-top: 0;
+      }
+
+      section.decision-map table {
+        font-size: 8.8pt;
+        margin: 8px 0;
+      }
+
+      section.decision-map td, section.decision-map th {
+        padding: 5px 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- BARRA LATERAL D'ÍNDEX (TOC) -->
+  <nav class="toc" aria-label="Índex del tema">
+    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
+    <h1 class="toc-title">Tema 8 · Estudis de Repetibilitat i Reproducibilitat (R&amp;R)</h1>
+    <ul>
+      <li><a href="#sec-1">1. Per què validar un sistema de mesura?</a></li>
+      <li><a class="toc-sub" href="#sec-1-descomp">Descomposició de la variabilitat</a></li>
+      <li><a class="toc-sub" href="#sec-1-riscos">Risc de falsos acceptats i rebutjats</a></li>
+
+      <li><a href="#sec-2">2. Conceptes clau de l'MSA</a></li>
+      <li><a class="toc-sub" href="#sec-2-dianes">Exactitud, precisió i biaix</a></li>
+      <li><a class="toc-sub" href="#sec-2-rr">Repetibilitat, reproducibilitat i interacció</a></li>
+      <li><a class="toc-sub" href="#sec-2-requisits">Resolució, linealitat i estabilitat</a></li>
+
+      <li><a href="#sec-3">3. Com dissenyar un estudi R&amp;R</a></li>
+      <li><a class="toc-sub" href="#sec-3-fases">Les 4 fases operatives</a></li>
+      <li><a class="toc-sub" href="#sec-3-alternatives">Quan NO serveix l'R&amp;R creuat</a></li>
+
+      <li><a href="#sec-4">4. Com interpretar els resultats</a></li>
+      <li><a class="toc-sub" href="#sec-4-metriques">Indicadors numèrics i llindars</a></li>
+      <li><a class="toc-sub" href="#sec-4-panell">Lectura del panell de 6 gràfics</a></li>
+      <li><a class="toc-sub" href="#sec-4-cas">Cas original resolt (90 mesures)</a></li>
+
+      <li><a href="#sec-5">5. Pla d'acció i món real</a></li>
+      <li><a class="toc-sub" href="#sec-5-accions">Què fer quan l'R&amp;R suspèn</a></li>
+      <li><a class="toc-sub" href="#sec-5-i40">Indústria 4.0 i altres sectors</a></li>
+
+      <li><a href="#sec-6">6. Mapa de decisió (1 pàgina)</a></li>
+    </ul>
+    <div class="toc-footer">
+      Manual orientat a criteri d'enginyeria, lectura visual de resultats i aplicació real.
+    </div>
+  </nav>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main class="content">
+
+    <!-- PORTADA / HERO -->
+    <header class="hero">
+      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 8</div>
+      <h1>Estudis de Repetibilitat i Reproducibilitat (R&amp;R)</h1>
+      <p class="lead">
+        Abans d'analitzar un procés, ajustar una màquina o rebutjar un lot, un enginyer sempre fa la mateixa pregunta:
+        <strong>«Aquestes dades reflecteixen la realitat de les peces o el soroll de la meva manera de mesurar?»</strong>
+        Aquest tema t'ensenya a auditar i diagnosticar qualsevol sistema de mesura amb ull clínic.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Etapa Mesurar (DMAIC / Sis Sigma)</span>
+        <span class="hero-pill">Anàlisi de Sistemes de Mesura (MSA)</span>
+        <span class="hero-pill">Lectura de gràfics i taules</span>
+        <span class="hero-pill">Criteri d'enginyeria aplicada</span>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         SECCIÓ 1
+         ============================================================ -->
+    <section class="chapter" id="sec-1">
+      <h2><span class="sec-num">1</span> Per què cal validar un sistema de mesura abans de decidir?</h2>
+
+      <p>
+        Les dades són la matèria primera de qualsevol decisió en enginyeria. Si prenem decisions de fabricació, control
+        de qualitat o recerca a partir de mesures poc fiables, acabarem perseguint fantasmes: ajustant màquines que
+        funcionaven bé, descartant peces correctes o enviant defectes al client.
+      </p>
+
+      <p>
+        Dins d'un projecte de millora <strong>Sis Sigma (metodologia DMAIC)</strong>, els estudis R&amp;R són una
+        peça indispensable de l'etapa <strong>Mesurar</strong>. Validar el sistema de mesura és el pas previ obligatori
+        abans de recollir dades massives, fer un estudi de capacitat o plantejar un disseny d'experiments (DOE).
+      </p>
+
+      <h3 id="sec-1-descomp">La idea fonamental: tota mesura barreja realitat i soroll</h3>
+
+      <p>
+        Cap instrument ni cap persona mesura de manera perfecta. Quan llegim un número en un micròmetre, una bàscula o
+        un sensor làser, la variabilitat que observem no prové només de les diferències reals entre les peces fabricades:
+        sempre hi ha una part afegida pel propi sistema de mesura.
+      </p>
+
+      <div class="eq-box">
+        $$\sigma^2_{\text{Total observada}} \;=\; \sigma^2_{\text{Entre peces}} \;+\; \sigma^2_{\text{Sistema de mesura}}$$
+        $$\sigma^2_{\text{Sistema de mesura}} \;=\; \sigma^2_{\text{Repetibilitat}} \;+\; \sigma^2_{\text{Reproducibilitat}}$$
+        <div class="eq-caption">
+          <strong>Intuïció clau:</strong> les fonts de variabilitat independents se sumen en <em>variàncies</em> ($\sigma^2$).
+          Com més gran sigui $\sigma^2_{\text{Sistema de mesura}}$, més «borrosa» veurem la realitat del procés productiu.
+        </div>
+      </div>
+
+      <!-- SVG 1: Descomposició de la variabilitat total -->
+      <figure>
+        <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Descomposició de la variabilitat total en un estudi R&R">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            </marker>
+          </defs>
+          <!-- Caixa 1: Variació Total -->
+          <rect x="14" y="96" width="160" height="72" rx="10" fill="#0f172a"/>
+          <text x="94" y="126" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700" font-family="Inter, sans-serif">VARIACIÓ TOTAL</text>
+          <text x="94" y="147" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">El que veiem a les dades</text>
+
+          <!-- Connexions Nivell 1 -->
+          <path d="M 174 120 C 208 120, 208 55, 240 55" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M 174 144 C 208 144, 208 192, 240 192" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Nivell 2A: Entre peces -->
+          <rect x="246" y="18" width="215" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="353" y="45" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700" font-family="Inter, sans-serif">Variabilitat entre peces</text>
+          <text x="353" y="64" text-anchor="middle" fill="#047857" font-size="11.2" font-family="Inter, sans-serif">Realitat del procés productiu</text>
+          <text x="353" y="80" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">(Volem que sigui la gran majoria)</text>
+
+          <!-- Nivell 2B: Sistema de mesura -->
+          <rect x="246" y="156" width="215" height="72" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="353" y="183" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="700" font-family="Inter, sans-serif">Sistema de mesura (R&amp;R)</text>
+          <text x="353" y="202" text-anchor="middle" fill="#b91c1c" font-size="11.2" font-family="Inter, sans-serif">Incertesa o «soroll» afegit</text>
+          <text x="353" y="218" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">(Volem que sigui mínima)</text>
+
+          <!-- Connexions Nivell 2 -->
+          <path d="M 461 178 C 494 178, 494 128, 526 128" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M 461 206 C 494 206, 494 218, 526 218" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Nivell 3A: Repetibilitat -->
+          <rect x="532" y="90" width="274" height="70" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          <text x="669" y="114" text-anchor="middle" fill="#92400e" font-size="13" font-weight="700" font-family="Inter, sans-serif">REPETIBILITAT (Aparell)</text>
+          <text x="669" y="133" text-anchor="middle" fill="#78350f" font-size="11" font-family="Inter, sans-serif">Mateixa peça · Mateix operari · Mateix aparell</text>
+          <text x="669" y="149" text-anchor="middle" fill="#b45309" font-size="10.5" font-family="Inter, sans-serif">Variabilitat interna de l'instrument</text>
+
+          <!-- Nivell 3B: Reproducibilitat -->
+          <rect x="532" y="176" width="274" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="669" y="199" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="700" font-family="Inter, sans-serif">REPRODUCIBILITAT (Procediment)</text>
+          <text x="669" y="218" text-anchor="middle" fill="#1e3a8a" font-size="11" font-family="Inter, sans-serif">Diferències entre operaris, mètodes o entorn</text>
+          <text x="669" y="236" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Inclou: Efecte Operari + Interacció Operari × Peça</text>
+        </svg>
+        <figcaption>
+          <strong>Figura 1.1.</strong> Anatomia de la variabilitat total observada. Un estudi R&amp;R separa la variació real
+          de les peces del soroll del sistema de mesura, i alhora identifica si el problema prové de l'aparell o de com s'utilitza.
+        </figcaption>
+      </figure>
+
+      <h3 id="sec-1-riscos">Què passa si mesurem una cota amb una incertesa massa gran?</h3>
+
+      <p>
+        Imagina una peça metàl·lica amb una cota de <code>10 ± 0,1 mm</code> (ha d'estar entre <code>9,90 mm</code> i
+        <code>10,10 mm</code>). Si la mesurem amb un instrument que té una incertesa de <code>± 0,1 mm</code>, el sistema
+        és completament inútil per classificar peces prop dels límits: una peça realment bona (<code>9,93 mm</code>) pot
+        donar una lectura de <code>9,88 mm</code> i acabar a la ferralla (<strong>fals rebuig</strong>), mentre que una peça
+        defectuosa (<code>10,12 mm</code>) pot llegir-se com <code>10,08 mm</code> i arribar al client (<strong>fals acceptat</strong>).
+      </p>
+
+      <figure>
+        <img src="./img/t8_02_impacte_mesura_tolerancies.png" alt="Impacte de la incertesa de mesura en toleràncies i variabilitat observada" />
+        <figcaption>
+          <strong>Figura 1.2.</strong> <em>Esquerra:</em> prop dels límits d'especificació (<code>LIE</code> i <code>LSE</code>),
+          la incertesa del sistema crea «zones grises» de falsos rebutjos (cost intern) i falsos acceptats (reclamacions de client).
+          <em>Dreta:</em> el soroll de mesura eixampla la campana aparent del procés i fa semblar menys capaç una màquina que en realitat fabrica bé.
+        </figcaption>
+      </figure>
+
+      <div class="callout quan">
+        <div class="callout-title">🧭 Quan i per què fer-ho servir?</div>
+        <p>
+          Fes sempre un estudi R&amp;R quan <strong>introdueixes un instrument nou</strong>, quan <strong>s'incorpora un
+          operari o un nou mètode d'inspecció</strong>, després d'una <strong>reparació o canvi d'ubicació</strong> de l'equip,
+          i obligatòriament <strong>abans d'iniciar qualsevol projecte de millora</strong> (control estadístic de processos,
+          estudis de capacitat o disseny d'experiments). Si les dades no són fiables, cap anàlisi posterior tindrà valor.
+        </p>
+      </div>
+
+      <div class="callout mes">
+        <div class="callout-title">💡 Per anar més enllà — Zones de guarda (ISO 14253-1)</div>
+        <p>
+          En metrologia industrial avançada, quan la incertesa de mesura no és negligible respecte a la tolerància,
+          no es pot acceptar una peça només perquè la lectura caigui a una micra del límit. La norma <strong>ISO 14253-1</strong>
+          estableix les <em>zones de guarda</em> (<em>guardbanding</em>): s'estreny internament la zona d'acceptació restant
+          la incertesa de mesura als límits d'especificació per protegir el client dels falsos acceptats. Com millor és el teu
+          estudi R&amp;R, més petita és aquesta zona de guarda i menys peces bones perds.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 2
+         ============================================================ -->
+    <section class="chapter" id="sec-2">
+      <h2><span class="sec-num">2</span> Conceptes clau d'un sistema de mesura</h2>
+
+      <h3 id="sec-2-dianes">Exactitud, precisió i biaix: per què no són sinònims?</h3>
+
+      <p>
+        En el llenguatge quotidià sovint barregem «exacte» i «precís», però en enginyeria de la qualitat designen
+        propietats totalment diferents —i amb solucions molt diferents quan fallen:
+      </p>
+
+      <ul>
+        <li><strong>Exactitud (<em>Accuracy</em>):</strong> proximitat entre el valor mitjà de les mesures i el valor veritable (patró).</li>
+        <li><strong>Biaix (<em>Bias</em>):</strong> desviació sistemàtica entre la mitjana mesurada i el valor veritable. Si hi ha biaix, l'aparell és inexacte. <strong>Es corregeix calibrant l'instrument.</strong></li>
+        <li><strong>Precisió (<em>Precision</em>):</strong> grau d'agrupació (poca dispersió) de les mesures repetides al voltant del seu propi valor mitjà. <strong>No es resol calibrant.</strong></li>
+      </ul>
+
+      <figure>
+        <img src="./img/t8_01_dianes_exactitud_precisio.png" alt="Les quatre situacions d'exactitud, precisió i biaix en dianes" />
+        <figcaption>
+          <strong>Figura 2.1.</strong> Comparativa de les 4 situacions possibles. Observa la diferència estratègica entre el cas 2
+          i el cas 3: és molt preferible tenir un aparell molt precís amb biaix (cas 2, fàcil de centrar amb una calibració) que
+          un aparell centrat en mitjana però imprevisible en cada mesura individual (cas 3).
+        </figcaption>
+      </figure>
+
+      <div class="callout error">
+        <div class="callout-title">🚨 Errors habituals i trampes estadístiques</div>
+        <p>
+          <strong>Creure que «calibrat» vol dir «fiable»:</strong> tenir el certificat de calibració al dia només garanteix
+          que el <em>biaix</em> és petit quan un tècnic expert mesura un patró ideal al laboratori. No garanteix en absolut que
+          l'aparell tingui bona <em>repetibilitat</em> ni que diferents operaris a planta obtinguin resultats consistents
+          (<em>reproducibilitat</em>). Calibració i R&amp;R són complementaris, mai substitutius.
+        </p>
+      </div>
+
+      <h3 id="sec-2-rr">Repetibilitat, reproducibilitat i la interacció Operari × Peça</h3>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>Repetibilitat (Aparell)</h4>
+          <p>
+            Variació que apareix quan <strong>una mateixa persona</strong> mesura <strong>la mateixa peça</strong> diverses
+            vegades amb <strong>el mateix instrument</strong> en condicions idèntiques. Reflecteix el soroll intern de l'equip
+            (jocs mecànics, sensor, fixació inestable).
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Reproducibilitat (Mètode / Operari)</h4>
+          <p>
+            Variació deguda al <strong>procediment de mesura</strong>: diferències entre operaris (pressió aplicada, angle de
+            lectura, criteri d'alineació) o entre condicions ambientals, torns o equips equivalents.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Interacció Operari × Peça</h4>
+          <p>
+            Apareix quan la diferència entre operaris <strong>no és constant</strong>, sinó que depèn de la peça concreta.
+            Per exemple, l'Operari A mesura més alt que en B en peces grans o toves, però més baix en peces petites o rígides.
+          </p>
+        </div>
+      </div>
+
+      <h3 id="sec-2-requisits">Tres requisits previs abans de fer un R&amp;R: resolució, linealitat i estabilitat</h3>
+
+      <p>
+        Abans d'invertir temps en un estudi R&amp;R complet, convé assegurar-se que el sistema compleix tres condicions bàsiques.
+        Si alguna d'aquestes falla, l'estudi R&amp;R sortirà distorsionat o directament inservible:
+      </p>
+
+      <figure>
+        <img src="./img/t8_03_requisits_previs_msa.png" alt="Resolució insuficient, manca de linealitat i inestabilitat temporal" />
+        <figcaption>
+          <strong>Figura 2.2.</strong> <em>A) Resolució:</em> si la divisió mínima de l'aparell és massa gran, les dades queden
+          «esglaonades» (cal aplicar la <strong>regla del 10:1</strong>: l'aparell ha de discriminar com a mínim una dècima part
+          de la tolerància o de la variació del procés). <em>B) Linealitat:</em> el biaix ha de ser constant en tot el rang de
+          mesura. <em>C) Estabilitat:</em> mesurant el mateix patró al llarg dels dies, la lectura no ha de derivar.
+        </figcaption>
+      </figure>
+
+      <!-- Mini-casos Bloc 1-2 -->
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+
+        <details class="case-check">
+          <summary>Cas 1 · Un peu de rei digital llegeix fins a 0,01 mm, però ha de controlar una cota amb tolerància de ±0,02 mm (amplada total 0,04 mm). Cal fer un estudi R&amp;R?</summary>
+          <div class="case-answer">
+            <strong>No encara — falla la resolució.</strong> L'amplada total de la tolerància és de <code>0,04 mm</code> i el peu de rei
+            només té 4 increments dins de tota la tolerància (incompleix de lluny la regla del 10:1, que exigiria una resolució de
+            <code>0,004 mm</code> o millor, com un micròmetre de mil·lèsimes). Si fas l'R&amp;R amb aquest peu de rei, obtindràs dades
+            esglaonades i conclusions poc fiables. Cal canviar primer d'instrument.
+          </div>
+        </details>
+
+        <details class="case-check">
+          <summary>Cas 2 · Dos bàscules noves pesen un patró de 100,0 g deu vegades. La bàscula A dona lectures entre 103,1 i 103,2 g; la bàscula B dona lectures entre 97,5 i 102,4 g (mitjana 100,0 g). Quina tries?</summary>
+          <div class="case-answer">
+            <strong>La bàscula A, sens dubte.</strong> La bàscula A té un biaix clar de <code>+3,15 g</code>, però una precisió
+            excel·lent (només <code>0,1 g</code> de dispersió): una simple calibració o tara la deixarà perfecta. La bàscula B és
+            exacta en mitjana, però tan imprecisa (<code>±2,5 g</code>) que cada pesada individual és una loteria que la calibració
+            no pot arreglar.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 3
+         ============================================================ -->
+    <section class="chapter" id="sec-3">
+      <h2><span class="sec-num">3</span> Com dissenyar i executar un estudi R&amp;R sense contaminar-lo</h2>
+
+      <p>
+        Un estudi R&amp;R clàssic (anomenat <strong>disseny creuat</strong>) consisteix en el fet que <strong>diverses
+        persones</strong> mesurin <strong>diverses vegades</strong> un mateix conjunt de <strong>diverses peces</strong>.
+        La configuració estàndard a la indústria acostuma a ser de <strong>10 peces × 3 operaris × 3 repeticions = 90 mesures</strong>
+        (o com a mínim 10 × 2 × 2 = 40 mesures si hi ha restriccions de temps).
+      </p>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>Per què diverses peces?</h4>
+          <p>Si mesuréssim una sola peça, mai no podríem estimar la variabilitat real del procés productiu per comparar-la amb el soroll de mesura.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Per què diversos operaris?</h4>
+          <p>Amb una sola persona és impossible detectar si el procediment està mal definit o si cada operari aplica l'aparell de forma diferent (<strong>reproducibilitat</strong>).</p>
+        </div>
+        <div class="mini-card">
+          <h4>Per què diverses repeticions?</h4>
+          <p>Sense tornar a mesurar la mateixa peça amb el mateix operari, no podem aïllar la variabilitat interna de l'aparell (<strong>repetibilitat</strong>).</p>
+        </div>
+      </div>
+
+      <h3 id="sec-3-fases">Les 4 fases operatives per a un estudi fiable</h3>
+
+      <ol>
+        <li><strong>Calibrar l'aparell de mesura:</strong> verificar-lo prèviament contra un patró certificat per eliminar biaixos coneguts abans d'avaluar la precisió.</li>
+        <li><strong>Definir el mètode de mesura per escrit:</strong> especificar exactament on s'agafa la peça, quanta pressió s'aplica, com es col·loca i quan es fa la lectura. Si cal, fer un entrenament breu previ.</li>
+        <li><strong>Identificar cada peça de manera cega:</strong> numerar les peces amb una etiqueta oculta perquè l'operari <em>no sàpiga quina peça està mesurant</em> ni recordi el valor que li havia sortit a la ronda anterior.</li>
+        <li><strong>Mesurar en ordre aleatori i en condicions normals:</strong> cada operari mesura totes les peces en ordre aleatoritzat per a cada repetició, a la planta habitual (no en un laboratori «artificialment perfecte») i amb l'entorn normal de temperatura, il·luminació i ritme de treball.</li>
+      </ol>
+
+      <div class="callout error">
+        <div class="callout-title">🚨 Errors habituals i trampes estadístiques en la recollida de dades</div>
+        <ul>
+          <li><strong>No fer l'estudi cec:</strong> si l'operari sap que torna a tenir la peça núm. 4 i recorda que abans marcava <code>7,468</code>, inconscientment ajustarà la mà fins a veure un valor semblant. La repetibilitat sortirà artificialment perfecta.</li>
+          <li><strong>Mesurar una peça 3 vegades seguides sense deixar-la anar:</strong> això subestima brutalment la repetibilitat perquè no inclou la variació de tornar a posicionar la peça a l'instrument.</li>
+          <li><strong>Triar 10 peces consecutives de la màquina (massa iguals):</strong> si les 10 peces tenen gairebé la mateixa mida, la variació entre peces serà minúscula i el sistema de mesura semblarà pitjor del que és. Les peces han de representar el <em>rang habitual real</em> de producció (per exemple, recollides en diferents torns o dies).</li>
+          <li><strong>Efecte Hawthorne (mesurar «massa bé»):</strong> si els operaris se senten examinats i triguen el triple del temps habitual, validaràs un procés de laboratori, no el sistema de mesura real de la fàbrica.</li>
+        </ul>
+      </div>
+
+      <h3 id="sec-3-alternatives">Quan NO serveix l'R&amp;R clàssic (creuat)? Alternatives reals</h3>
+
+      <p>
+        El disseny creuat exigeix dues condicions: que la variable sigui <strong>contínua</strong> (mm, grams, segons, ohms...)
+        i que la peça <strong>no es destrueixi ni s'alteri</strong> en ser mesurada. Quan alguna d'aquestes dues condicions no es
+        compleix, un enginyer canvia d'estratègia:
+      </p>
+
+      <!-- SVG 2: Disseny Creuat vs Disseny Niat -->
+      <figure>
+        <svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativa entre disseny creuat i disseny niat per assaigs destructius">
+          <!-- Panell esquerre: Creuat -->
+          <rect x="10" y="10" width="388" height="205" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="204" y="34" text-anchor="middle" fill="#115e59" font-size="13.5" font-weight="700" font-family="Inter, sans-serif">DISSENY CREUAT (No destructiu)</text>
+          <text x="204" y="52" text-anchor="middle" fill="#0f766e" font-size="11.2" font-family="Inter, sans-serif">Tots els operaris mesuren les MATEIXES peces</text>
+
+          <!-- Operaris -->
+          <rect x="42" y="70" width="84" height="30" rx="6" fill="#2563eb"/><text x="84" y="89" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Operari 1</text>
+          <rect x="162" y="70" width="84" height="30" rx="6" fill="#0f766e"/><text x="204" y="89" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Operari 2</text>
+          <rect x="282" y="70" width="84" height="30" rx="6" fill="#d97706"/><text x="324" y="89" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Operari 3</text>
+
+          <!-- Línies creuades -->
+          <line x1="84" y1="100" x2="90" y2="146" stroke="#2563eb" stroke-width="1.4" opacity="0.7"/>
+          <line x1="84" y1="100" x2="204" y2="146" stroke="#2563eb" stroke-width="1.4" opacity="0.7"/>
+          <line x1="84" y1="100" x2="318" y2="146" stroke="#2563eb" stroke-width="1.4" opacity="0.7"/>
+          <line x1="204" y1="100" x2="90" y2="146" stroke="#0f766e" stroke-width="1.4" opacity="0.7"/>
+          <line x1="204" y1="100" x2="204" y2="146" stroke="#0f766e" stroke-width="1.4" opacity="0.7"/>
+          <line x1="204" y1="100" x2="318" y2="146" stroke="#0f766e" stroke-width="1.4" opacity="0.7"/>
+          <line x1="324" y1="100" x2="90" y2="146" stroke="#d97706" stroke-width="1.4" opacity="0.7"/>
+          <line x1="324" y1="100" x2="204" y2="146" stroke="#d97706" stroke-width="1.4" opacity="0.7"/>
+          <line x1="324" y1="100" x2="318" y2="146" stroke="#d97706" stroke-width="1.4" opacity="0.7"/>
+
+          <!-- Peces -->
+          <rect x="46" y="148" width="88" height="28" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><text x="90" y="166" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600" font-family="Inter, sans-serif">Peça 1 (×3)</text>
+          <rect x="160" y="148" width="88" height="28" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><text x="204" y="166" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600" font-family="Inter, sans-serif">Peça 2 (×3)</text>
+          <rect x="274" y="148" width="88" height="28" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><text x="318" y="166" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600" font-family="Inter, sans-serif">... Peça 10 (×3)</text>
+          <text x="204" y="198" text-anchor="middle" fill="#334155" font-size="10.8" font-family="Inter, sans-serif">Ex.: diàmetres, pesos, gruixos, resistència elèctrica</text>
+
+          <!-- Panell dret: Niat -->
+          <rect x="422" y="10" width="388" height="205" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="616" y="34" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="700" font-family="Inter, sans-serif">DISSENY NIAT / JERÀRQUIC (Destructiu)</text>
+          <text x="616" y="52" text-anchor="middle" fill="#b45309" font-size="11.2" font-family="Inter, sans-serif">Cada operari assaja lots/peces DIFERENTS però homogenis</text>
+
+          <rect x="454" y="70" width="84" height="30" rx="6" fill="#2563eb"/><text x="496" y="89" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Operari 1</text>
+          <rect x="574" y="70" width="84" height="30" rx="6" fill="#0f766e"/><text x="616" y="89" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Operari 2</text>
+          <rect x="694" y="70" width="84" height="30" rx="6" fill="#d97706"/><text x="736" y="89" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Operari 3</text>
+
+          <!-- Línies verticals (niades) -->
+          <line x1="496" y1="100" x2="496" y2="146" stroke="#2563eb" stroke-width="2"/>
+          <line x1="616" y1="100" x2="616" y2="146" stroke="#0f766e" stroke-width="2"/>
+          <line x1="736" y1="100" x2="736" y2="146" stroke="#d97706" stroke-width="2"/>
+
+          <rect x="444" y="148" width="104" height="28" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/><text x="496" y="166" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="600" font-family="Inter, sans-serif">Lots A1–A5</text>
+          <rect x="564" y="148" width="104" height="28" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/><text x="616" y="166" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="600" font-family="Inter, sans-serif">Lots B1–B5</text>
+          <rect x="684" y="148" width="104" height="28" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/><text x="736" y="166" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="600" font-family="Inter, sans-serif">Lots C1–C5</text>
+          <text x="616" y="198" text-anchor="middle" fill="#334155" font-size="10.8" font-family="Inter, sans-serif">Ex.: tracció fins a trencament, soldadura, tests químics</text>
+        </svg>
+        <figcaption>
+          <strong>Figura 3.1.</strong> Quan mesurar destrueix la peça (com trencar una soldadura o fondre una mostra), no es pot
+          fer un disseny creuat. S'utilitza un <strong>disseny niat</strong> agrupant peces fabricades consecutivament que se
+          suposen homogènies. <em>Limitació:</em> no permet estimar la interacció Operari × Peça.
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipus de dada / situació</th>
+            <th>Estudi adequat</th>
+            <th>Què avalua?</th>
+            <th>Exemple típic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Variable contínua, no destructiva</strong></td>
+            <td>R&amp;R Creuat (estàndard)</td>
+            <td>Repetibilitat, Reproducibilitat i Interacció Operari × Peça</td>
+            <td>Mesurar el diàmetre d'un eix amb micròmetre</td>
+          </tr>
+          <tr>
+            <td><strong>Variable contínua, destructiva</strong></td>
+            <td>R&amp;R Niat (jeràrquic)</td>
+            <td>Repetibilitat i Reproducibilitat assumint homogeneïtat dins cada sublot</td>
+            <td>Força de ruptura d'un adhesiu o càpsula de cafè</td>
+          </tr>
+          <tr>
+            <td><strong>Variable categòrica (Passa / No passa)</strong></td>
+            <td>R&amp;R per Atributs (concordança / índex Kappa $\kappa$)</td>
+            <td>Coincidència d'un inspector amb si mateix, entre inspectors i contra un «estàndard d'or»</td>
+            <td>Inspecció visual de ratllades en carrosseries o defectes en plaques PCB</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout quan">
+        <div class="callout-title">🧭 Quan i per què fer servir un R&amp;R per atributs?</div>
+        <p>
+          A moltes plantes (i en serveis), les inspeccions no donen un número, sinó un judici: <em>«Acceptat / Rebutjat»</em>,
+          <em>«Color correcte / Incorrecte»</em> o <em>«Apte / No apte»</em>. En aquests casos s'agafen entre 30 i 50 mostres
+          (incloent-hi peces clarament bones, clarament dolentes i <strong>peces límit / dubtoses</strong>) i cada inspector les
+          avalua dues vegades a cegues. Es mira tant el <strong>% d'acord</strong> com l'<strong>índex Kappa ($\kappa$)</strong>,
+          que descompta les coincidències per pur atzar (en general es busca $\kappa > 0{,}75$ com a mínim i $\kappa > 0{,}90$ com a excel·lent).
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 4
+         ============================================================ -->
+    <section class="chapter" id="sec-4">
+      <h2><span class="sec-num">4</span> Com interpretar els resultats d'un estudi R&amp;R</h2>
+
+      <p>
+        Qualsevol anàlisi estadística d'un estudi R&amp;R (basada en l'Anàlisi de la Variància, o ANOVA) proporciona dues
+        sortides complementàries: unes <strong>taules numèriques resum</strong> i un <strong>panell visual de 6 gràfics</strong>.
+        Saber llegir totes dues amb criteri d'enginyer és la clau per diagnosticar el problema en menys de dos minuts.
+      </p>
+
+      <h3 id="sec-4-metriques">Lectura dels indicadors numèrics principals</h3>
+
+      <p>
+        A les taules de sortida d'un estudi R&amp;R sempre trobaràs tres maneres d'expressar com de gran és l'error del sistema
+        de mesura. És fonamental no confondre-les:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th>Què mesura intuïtivament?</th>
+            <th>Característica clau</th>
+            <th>Quan el fem servir?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>% Contribució</strong><br><span class="mono">(en variància, $\sigma^2$)</span></td>
+            <td>Quin % de la variància total observada és culpa del sistema de mesura.</td>
+            <td><strong>Sí que suma 100 %</strong><br>(R&amp;R + Entre peces = 100 %).</td>
+            <td>Per veure ràpidament quina part del «pastís» de variància ve de l'aparell vs. els operaris.</td>
+          </tr>
+          <tr>
+            <td><strong>% Variació d'Estudi (%SV)</strong><br><span class="mono">(en desv. típica, $6\sigma$)</span></td>
+            <td>Amplada de la campana de mesura ($6\sigma_{\text{R\&amp;R}}$) comparada amb la variació total observada ($6\sigma_{\text{Total}}$).</td>
+            <td><strong>NO suma 100 %</strong> (perquè les desviacions típiques no se sumen linealment, ho fan al quadrat).</td>
+            <td>Per saber si el sistema serveix per <strong>controlar i millorar el procés</strong> (distingir unes peces d'altres).</td>
+          </tr>
+          <tr>
+            <td><strong>% Tolerància (Ràtio P/T)</strong><br><span class="mono">$6\sigma_{\text{R\&amp;R}} / (\text{LSE} - \text{LIE})$</span></td>
+            <td>Quin % de l'amplada de tolerància del producte «es menja» la incertesa de mesura.</td>
+            <td>Només depèn de l'instrument i les toleràncies (no depèn de les peces triades!).</td>
+            <td>Per saber si el sistema serveix per <strong>inspeccionar i classificar producte</strong> (bo vs. dolent).</td>
+          </tr>
+          <tr>
+            <td><strong>Categories distintes (<code>ndc</code>)</strong></td>
+            <td>Quants «esglaons» o grups de peces diferents és capaç de distingir el sistema dins la variació del procés.</td>
+            <td>Número enter ($\ge 1$). Com més alt, millor discriminació.</td>
+            <td>Com a comprovació ràpida: un <code>ndc = 1</code> vol dir que l'aparell és «cec» a les diferències entre peces.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout llegir">
+        <div class="callout-title">📊 Com llegir els resultats — Criteris estàndard d'acceptació (AIAG)</div>
+        <p>Els llindars de referència utilitzats universalment a la indústria (per a <code>%SV</code> i <code>%Tolerància</code>) són:</p>
+        <ul>
+          <li><span class="badge badge-green">&lt; 10 %</span> <strong>Sistema adequat (excel·lent):</strong> l'error de mesura és molt petit. Apte per prendre decisions amb confiança. (Equival a <code>%Contribució &lt; 1 %</code> i <code>ndc ≥ 5</code>).</li>
+          <li><span class="badge badge-amber">10 % – 30 %</span> <strong>Sistema marginal (acceptable amb reserves):</strong> pot ser tolerable segons el cost de millorar-lo, la criticitat de la cota o el risc per al client. Convé vigilar-lo o millorar el procediment. (Equival a <code>%Contribució</code> entre <code>1 %</code> i <code>9 %</code>).</li>
+          <li><span class="badge badge-red">&gt; 30 %</span> <strong>Sistema inacceptable:</strong> el soroll de mesura és massa gran. <strong>No prenguis decisions sobre el procés ni sobre peces</strong> abans d'investigar i corregir el sistema de mesura.</li>
+        </ul>
+      </div>
+
+      <div class="callout error">
+        <div class="callout-title">🚨 Errors habituals i trampes estadístiques: %SV vs. %Tolerància</div>
+        <p>
+          <strong>Una trampa clàssica:</strong> un sistema de mesura pot donar un <code>%SV</code> horrible (p. ex. 60 %) però un
+          <code>%Tolerància</code> excel·lent (p. ex. 6 %) quan el procés de fabricació és tan bo que totes les peces surten
+          gairebé idèntiques al centre de la tolerància. En aquest cas, l'instrument <em>sí que serveix per dir si una peça està
+          dins de toleràncies</em>, però <em>no serveix per controlar ni millorar un procés tan fi</em>.
+        </p>
+        <p>
+          <strong>I a l'inrevés:</strong> si tries peces molt disperses (fins i tot fora de tolerància), el <code>%SV</code>
+          semblarà falsament bo, però el <code>%Tolerància</code> delatarà que l'aparell ocupa massa part de l'especificació i
+          provocarà falsos acceptats i falsos rebutjos!
+        </p>
+      </div>
+
+      <h3 id="sec-4-panell">Com llegir el panell diagnòstic de 6 gràfics amb ull clínic</h3>
+
+      <p>
+        Els números et diuen <em>si</em> el sistema aprova o suspèn; els <strong>6 gràfics diagnòstics</strong> et diuen
+        exactament <em>per què</em> falla i <em>on</em> has d'actuar:
+      </p>
+
+      <ol>
+        <li><strong>Components de la variació (barres):</strong> en un bon sistema, la barra més alta amb diferència ha de ser <em>Entre peces</em>, i les barres d'<em>R&amp;R Total</em>, <em>Repetibilitat</em> i <em>Reproducibilitat</em> han de quedar baixes (idealment sota el 10 %).</li>
+        <li><strong>Mesures per peça:</strong> mostra la variació real entre peces. Volem que els punts de cada peça estiguin ben agrupats verticalment (poca dispersió) i que la línia de mitjanes pugi i baixi clarament d'una peça a l'altra.</li>
+        <li><strong>Gràfic de rangs ($R$) per operari — Diagnòstic de Repetibilitat:</strong> mostra la diferència entre la lectura màxima i mínima quan un operari repeteix la mateixa peça. <strong>Volem tots els punts sota el límit de control superior (<code>LCS</code>)</strong> i a una alçada semblant entre operaris. Si un operari té pics fora del límit, té dificultats consistents per mesurar algunes peces.</li>
+        <li><strong>Mesures per operari — Diagnòstic de Biaix entre persones:</strong> compara la mitjana global de cada operari. <strong>Volem una línia pràcticament horitzontal.</strong> Si un operari queda clarament per sobre o per sota dels altres, hi ha un problema de mètode o pressió (reproducibilitat).</li>
+        <li><strong>Gràfic de mitjanes ($\bar{X}$) per operari — Capacitat de discriminació:</strong> <em>atenció a la gran paradoxa!</em> A diferència d'un gràfic de control de procés normal, aquí els límits (<code>LCI</code>–<code>LCS</code>) representen el <em>soroll de repetibilitat</em>. Per tant, <strong>VOLEM que més del 50 % dels punts surtin FORA dels límits</strong>: això vol dir que les diferències entre peces sobresurten clarament per sobre del soroll de l'aparell!</li>
+        <li><strong>Gràfic d'interacció Operari × Peça:</strong> dibuixa el perfil de les peces vist per cada operari. <strong>Volem que les línies se superposin</strong> gairebé una damunt l'altra. Línies paral·leles però separades indiquen biaix d'operari; línies que es creuen indiquen interacció (un operari mesura diferent segons la geometria o mida de cada peça).</li>
+      </ol>
+
+      <figure>
+        <img src="./img/t8_05_patrons_diagnostics_rr.png" alt="Quatre patrons diagnòstics en el gràfic Operari per Peça" />
+        <figcaption>
+          <strong>Figura 4.1.</strong> Entrena l'ull clínic: d'una sola ullada al gràfic <em>Operari × Peça</em> pots distingir un
+          sistema excel·lent (<strong>A</strong>), un biaix sistemàtic d'operari (<strong>B</strong>), una interacció creuada
+          (<strong>C</strong>) o un soroll greu de repetibilitat (<strong>D</strong>).
+        </figcaption>
+      </figure>
+
+      <h3 id="sec-4-cas">Cas pràctic resolt: les 90 mesures del cas original dels apunts</h3>
+
+      <p>
+        Apliquem tot el que hem vist al conjunt de dades real dels apunts (<strong>3 operaris × 10 peces × 3 repeticions</strong>,
+        valors al voltant de <code>7,46 mm</code>). La taula resum i el panell de 6 gràfics següents corresponen a l'anàlisi
+        completa d'aquestes 90 mesures:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Font de variació</th>
+            <th class="num">% Contribució (variància)</th>
+            <th class="num">Desv. típica (SD)</th>
+            <th class="num">Amplada 6 × SD (mm)</th>
+            <th class="num">% Variació Estudi (%SV)</th>
+            <th>Lectura clínica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Total R&amp;R (Sistema de mesura)</strong></td>
+            <td class="num"><strong>84,9 %</strong></td>
+            <td class="num">0,01131</td>
+            <td class="num">0,0679</td>
+            <td class="num"><strong>92,1 %</strong></td>
+            <td><span class="badge badge-red">Inacceptable (&gt; 30 %)</span></td>
+          </tr>
+          <tr>
+            <td>&nbsp;&nbsp;↳ Repetibilitat (Aparell)</td>
+            <td class="num">46,7 %</td>
+            <td class="num">0,00839</td>
+            <td class="num">0,0504</td>
+            <td class="num">68,4 %</td>
+            <td>Soroll intern molt alt</td>
+          </tr>
+          <tr>
+            <td>&nbsp;&nbsp;↳ Reproducibilitat (Operaris)</td>
+            <td class="num">38,2 %</td>
+            <td class="num">0,00758</td>
+            <td class="num">0,0455</td>
+            <td class="num">61,8 %</td>
+            <td>Diferència clara entre operaris</td>
+          </tr>
+          <tr>
+            <td><strong>Entre peces (Procés real)</strong></td>
+            <td class="num"><strong>15,1 %</strong></td>
+            <td class="num">0,00478</td>
+            <td class="num">0,0287</td>
+            <td class="num"><strong>38,9 %</strong></td>
+            <td>Queda tapada pel soroll (<code>ndc = 1</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Variació Total Observada</strong></td>
+            <td class="num">100,0 %</td>
+            <td class="num">0,01228</td>
+            <td class="num">0,0737</td>
+            <td class="num">100,0 %</td>
+            <td>Interacció Op × Peça: no significativa</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <img src="./img/t8_04_cas_original_panell_6grafics.png" alt="Panell diagnòstic complet de 6 gràfics del cas original dels apunts" />
+        <figcaption>
+          <strong>Figura 4.2.</strong> Panell diagnòstic de les 90 mesures originals (3 operaris × 10 peces × 3 repeticions).
+          Fixa't en el diagnòstic claríssim que emergeix combinant els sis gràfics: l'Operari 1 mesura sistemàticament més baix
+          que els altres dos, i el soroll de repetibilitat tapa gairebé totes les diferències entre peces.
+        </figcaption>
+      </figure>
+
+      <div class="callout llegir">
+        <div class="callout-title">📊 Com llegir els resultats del cas original — Diagnòstic d'enginyer</div>
+        <ol>
+          <li><strong>Veredicte global:</strong> el sistema de mesura <strong>suspèn de manera contundent</strong>. Un <code>84,9 %</code> de la variància observada (<code>%SV = 92,1 %</code>) prové del sistema de mesura i només un <code>15,1 %</code> són diferències reals entre peces (<code>ndc = 1</code>). No podem distingir quina peça és més gran que una altra.</li>
+          <li><strong>Què ens diu el gràfic 4 (Operaris) i el 6 (Interacció)?</strong> Els Operaris 2 i 3 mesuren gairebé idèntic (mitjanes <code>7,4694</code> i <code>7,4696 mm</code>), mentre que <strong>l'Operari 1 llegeix sistemàticament 0,013 mm més baix</strong> (<code>7,4561 mm</code>) en gairebé totes les peces! Les línies no es creuen significativament: és un biaix pur de procediment de l'Operari 1 (p. ex., prem massa el micròmetre o subjecta la peça en un altre punt).</li>
+          <li><strong>Què ens diu el gràfic 3 (Rangs) i el 5 (Mitjanes $\bar{X}$)?</strong> Al gràfic de rangs cap punt supera el <code>LCS</code>, però la repetibilitat mitjana (<code>R̄ = 0,0144 mm</code>) és enorme comparada amb les peces (especialment en els Operaris 1 i 2; l'Operari 3 és molt més consistent). Conseqüència al gràfic 5: gairebé tots els punts cauen <em>dins</em> de la banda vermella de soroll (<code>LCI–LCS</code>).</li>
+          <li><strong>Decisió d'enginyeria:</strong> abans de tocar la màquina de producció, cal (1) <strong>reentrenar i estandarditzar el mètode</strong> de l'Operari 1 observant què fa diferent respecte a l'Operari 3 (guany ràpid i barat en reproducibilitat) i (2) <strong>revisar o millorar l'aparell/fixació</strong> per reduir la repetibilitat. <em>Nota:</em> si a més la tolerància del plànol fos molt ampla (p. ex. <code>±0,35 mm</code>), comprovaríem el <code>%Tolerància</code> abans de gastar diners en un instrument nou.</li>
+        </ol>
+      </div>
+
+      <!-- Mini-casos Bloc 4 -->
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+
+        <details class="case-check">
+          <summary>Cas 3 · Un company et mostra un gràfic X̄ d'un estudi R&amp;R on el 95 % dels punts cauen dins dels límits de control i et diu content: «Genial, el sistema està sota control estadístic!». Què li respons?</summary>
+          <div class="case-answer">
+            <strong>Just al contrari: és una molt mala notícia!</strong> Al gràfic $\bar{X}$ d'un estudi R&amp;R, els límits de control
+            es calculen a partir de l'error de repetibilitat de l'aparell. Si el 95 % de les mitjanes de les peces cauen <em>dins</em>
+            d'aquesta banda, vol dir que el soroll de l'aparell és tan gran que emmascara completament les diferències reals entre
+            les peces. En un bon estudi R&amp;R volem veure molts punts <em>fora</em> dels límits del gràfic $\bar{X}$ (i tots
+            <em>dins</em> al gràfic de rangs $R$).
+          </div>
+        </details>
+
+        <details class="case-check">
+          <summary>Cas 4 · En una taula de resultats llegeixes: Repetibilitat (%SV) = 60 % i Reproducibilitat (%SV) = 80 %, i el Total R&amp;R (%SV) = 100 %? Com és que 60 % + 80 % no dona 140 %?</summary>
+          <div class="case-answer">
+            <strong>Perquè el <code>%SV</code> es calcula amb desviacions típiques, no amb variàncies.</strong> Les variàncies sí
+            que se sumen directament ($\sigma^2_{\text{R\&amp;R}} = \sigma^2_{\text{Rep}} + \sigma^2_{\text{Reprod}}$), de manera que
+            les desviacions típiques es combinen per Pitàgores: $\sqrt{60^2 + 80^2} = \sqrt{3600 + 6400} = 100\,\%$. Per això
+            <code>%Contribució</code> sempre suma 100 %, però <code>%SV</code> mai no suma 100 %.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 5
+         ============================================================ -->
+    <section class="chapter" id="sec-5">
+      <h2><span class="sec-num">5</span> Què fem quan el sistema de mesura suspèn? Pla d'acció i món real</h2>
+
+      <h3 id="sec-5-accions">Full de ruta d'enginyeria segons el diagnòstic</h3>
+
+      <p>
+        Un estudi R&amp;R fallit no és un fracàs: és un descobriment molt valuós que t'evita prendre decisions a cegues.
+        L'acció correcta depèn directament de <strong>quina component domina l'error</strong>:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Símptoma dominant</th>
+            <th>Causes arrel habituals</th>
+            <th>Accions correctives d'enginyeria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Domina la Repetibilitat</strong><br>(l'aparell no repeteix)</td>
+            <td>Instrument desgastat o amb jocs; fixació/utillatge poc rígid; peces brutes o deformables; vibracions; manca de manteniment.</td>
+            <td>Revisar o substituir l'aparell; dissenyar un <strong>utillatge de fixació (<em>fixture</em>)</strong> que posicioni la peça sempre igual; controlar vibracions o temperatura; com a solució temporal, fer la mitjana de $n$ lectures (redueix l'error de repetibilitat en un factor $\sqrt{n}$).</td>
+          </tr>
+          <tr>
+            <td><strong>Domina la Reproducibilitat</strong><br>(operaris diferents)</td>
+            <td>Mètode de mesura ambigu; força aplicada diferent (p. ex. micròmetre sense trinquet); interpretació visual subjectiva; torns amb condicions diferents.</td>
+            <td>Redactar un <strong>procediment estàndard visual (SOP)</strong>; formar els operaris comparant el mètode del més consistent; incorporar topalls mecànics o sensors digitals automàtics per reduir la dependència humana.</td>
+          </tr>
+          <tr>
+            <td><strong>Interacció Operari × Peça</strong><br>(línies creuades)</td>
+            <td>Certs operaris tenen problemes amb peces d'una mida, forma o material concret (p. ex. peces grans difícils de subjectar o superfícies brillants).</td>
+            <td>Observar en directe com mesura cada operari les peces conflictives; millorar l'ergonomia i l'utillatge per a tot el rang de mides.</td>
+          </tr>
+          <tr>
+            <td><strong>Falla la Resolució</strong><br>(dades esglaonades)</td>
+            <td>L'instrument no té prou decimals respecte a la tolerància (incompleix la regla 10:1).</td>
+            <td>Canviar a un instrument amb més resolució (cap entrenament ni calibració pot crear decimals que l'aparell no té).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout mes" id="sec-5-i40">
+        <div class="callout-title">💡 Per anar més enllà — Estudis R&amp;R en Indústria 4.0 i sistemes automàtics</div>
+        <p>
+          <em>«Si tinc una càmera de visió artificial o un sensor làser en línia i ja no hi ha operari humà, encara cal fer un
+          estudi R&amp;R?»</em> <strong>Sí, absolutament!</strong> En sistemes automatitzats, la <strong>repetibilitat</strong>
+          mesura el soroll electrònic/òptic del sensor passant la mateixa peça diverses vegades, i la <strong>reproducibilitat</strong>
+          canvia de protagonista: passa a avaluar les diferències entre <strong>càmeres o línies paral·leles</strong>, entre
+          <strong>condicions d'il·luminació</strong> (dia vs. nit), entre <strong>versions d'algorisme</strong> o entre
+          <strong>velocitats de la cinta</strong>. Moltes «fallades de qualitat» en fàbriques 4.0 acaben sent un reflex de llum
+          solar sobre una càmera a les 16 h!
+        </p>
+      </div>
+
+      <div class="callout real">
+        <div class="callout-title">🏭 Al món real (Enginyeria i altres sectors)</div>
+        <ul>
+          <li><strong>Automoció (norma IATF 16949):</strong> cap proveïdor pot començar a subministrar pistons, frens o injectors sense entregar un estudi MSA/R&amp;R aprovat (<code>%SV &lt; 10 %</code> o justificat sota el 30 %) per a cada cota crítica de seguretat.</li>
+          <li><strong>Indústria farmacèutica i laboratori:</strong> en cromatografia (HPLC) o pesades de principis actius, la validació de mètodes analítics exigeix demostrar repetibilitat (mateix analista i equip) i precisió intermèdia / reproducibilitat (diferents analistes, dies i columnes) abans de poder alliberar un lot de medicaments.</li>
+          <li><strong>Aeronàutica i energia:</strong> en inspecció per ultrasons de pales d'aerogeneradors o fuselatges de fibra de carboni, l'R&amp;R detecta si dos tècnics interpreten igual la mida d'una microfissura interna.</li>
+          <li><strong>Sanitat (Radiologia i diagnòstic clínic):</strong> abans d'implantar un protocol de cribratge de mamografies o TACs, es fan estudis d'acord intra-observador (repetibilitat) i inter-observador (reproducibilitat, amb índex Kappa) per reduir diagnòstics contradictoris entre metges.</li>
+          <li><strong>Intel·ligència Artificial i producte digital:</strong> abans d'entrenar un model de classificació (p. ex. moderació de continguts o detecció de frau), els equips de dades mesuren l'<em>inter-annotator agreement</em> entre etiquetadors humans. És literalment un <strong>estudi R&amp;R per atributs</strong>: si els humans no es posen d'acord en les etiquetes, el model d'IA aprendrà soroll!</li>
+          <li><strong>Finances i serveis:</strong> en valoració d'immobles o auditoria de risc creditici, comparar com dos taxadors o analistes puntuen una mateixa cartera de casos a cegues revela biaixos de criteri i millora la consistència de les decisions.</li>
+        </ul>
+      </div>
+
+      <!-- Mini-casos Bloc 5 -->
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+
+        <details class="case-check">
+          <summary>Cas 5 · Una planta d'injecció de plàstic descobreix que el seu R&amp;R és del 42 % (%SV), repartit en 39 % de reproducibilitat i 15 % de repetibilitat. El director vol comprar un equip òptic automàtic de 60.000 €. Què li recomanaries abans?</summary>
+          <div class="case-answer">
+            <strong>Aturar la compra i atacar primer el procediment (reproducibilitat).</strong> Com que gairebé tot l'error ve de
+            diferències entre operaris (i la repetibilitat de l'aparell és raonablement baixa), probablement n'hi haurà prou amb
+            estandarditzar com se subjecta la peça, definir un punt de mesura únic o fabricar un petit utillatge de fixació de pocs
+            centenars d'euros i reentrenar els operaris. Si després de repetir l'R&amp;R el problema desapareix, hauràs estalviat
+            60.000 € a l'empresa.
+          </div>
+        </details>
+
+        <details class="case-check">
+          <summary>Cas 6 · Tens un laboratori que fa assaigs de resistència a la ruptura de cables d'acer (la mostra es trenca en cada prova). Com validaries si els tres tècnics i la màquina de tracció són consistents?</summary>
+          <div class="case-answer">
+            <strong>Amb un estudi R&amp;R niat (jeràrquic), mai creuat.</strong> Com que el cable es destrueix en mesurar-lo, no es
+            pot tornar a provar la mateixa mostra. Hauries de tallar mostres consecutives de diversos bobinatges homogenis (p. ex.
+            15 segments seguits d'un mateix tram molt uniforme), assignar-ne grups aleatoris a cada tècnic i analitzar si hi ha
+            diferències sistemàtiques entre tècnics (p. ex. en com estrenyen les mordasses) o una dispersió excessiva dins de cada grup.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓ 6: MAPA DE DECISIÓ I RESUM VISUAL D'1 PÀGINA (PDF)
+         ============================================================ -->
+    <section class="chapter decision-map" id="sec-6">
+      <h2><span class="sec-num">6</span> Mapa de decisió i resum visual — Estudis R&amp;R (MSA)</h2>
+
+      <!-- SVG 3: Arbre de decisió diagnòstic -->
+      <figure style="margin: 8px 0 12px; padding: 10px;">
+        <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbre de decisió per triar i diagnosticar un estudi R&R">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+          </defs>
+
+          <!-- Node inicial -->
+          <rect x="255" y="6" width="310" height="38" rx="8" fill="#0f172a"/>
+          <text x="410" y="29" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">PAS 1 · Quina dada dona el sistema de mesura?</text>
+
+          <!-- Branques Pas 1 -->
+          <path d="M 320 44 L 145 72" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr2)"/>
+          <path d="M 410 44 L 410 72" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr2)"/>
+          <path d="M 500 44 L 675 72" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+          <!-- 3 tipus d'estudi -->
+          <rect x="20" y="76" width="248" height="50" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="144" y="97" text-anchor="middle" fill="#115e59" font-size="11.8" font-weight="700" font-family="Inter, sans-serif">Contínua · No destructiva</text>
+          <text x="144" y="115" text-anchor="middle" fill="#0f766e" font-size="10.8" font-family="Inter, sans-serif">→ R&amp;R Creuat (p. ex. 10 × 3 × 3)</text>
+
+          <rect x="286" y="76" width="248" height="50" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="410" y="97" text-anchor="middle" fill="#92400e" font-size="11.8" font-weight="700" font-family="Inter, sans-serif">Contínua · Destructiva</text>
+          <text x="410" y="115" text-anchor="middle" fill="#b45309" font-size="10.8" font-family="Inter, sans-serif">→ R&amp;R Niat (sublots homogenis)</text>
+
+          <rect x="552" y="76" width="248" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="676" y="97" text-anchor="middle" fill="#1e40af" font-size="11.8" font-weight="700" font-family="Inter, sans-serif">Categòrica (Passa / No passa)</text>
+          <text x="676" y="115" text-anchor="middle" fill="#1d4ed8" font-size="10.8" font-family="Inter, sans-serif">→ R&amp;R Atributs (% acord + Kappa κ)</text>
+
+          <!-- Pas 2 -->
+          <path d="M 144 126 L 144 150 L 410 150 L 410 164" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <path d="M 410 126 L 410 164" fill="none" stroke="#475569" stroke-width="1.5"/>
+
+          <rect x="190" y="168" width="440" height="32" rx="7" fill="#1e293b"/>
+          <text x="410" y="188" text-anchor="middle" fill="#ffffff" font-size="11.8" font-weight="700" font-family="Inter, sans-serif">PAS 2 · Si l'R&amp;R suspèn (&gt; 30 % o marginal &gt; 10 %), on és el problema?</text>
+
+          <!-- 4 accions finals -->
+          <path d="M 240 200 L 105 218" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr2)"/>
+          <path d="M 355 200 L 308 218" fill="none" stroke="#d97706" stroke-width="1.4" marker-end="url(#arr2)"/>
+          <path d="M 465 200 L 512 218" fill="none" stroke="#6366f1" stroke-width="1.4" marker-end="url(#arr2)"/>
+          <path d="M 580 200 L 715 218" fill="none" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arr2)"/>
+
+          <rect x="10" y="220" width="190" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+          <text x="105" y="235" text-anchor="middle" fill="#991b1b" font-size="10.2" font-weight="700" font-family="Inter, sans-serif">Domina Repetibilitat</text>
+          <text x="105" y="249" text-anchor="middle" fill="#7f1d1d" font-size="9.5" font-family="Inter, sans-serif">Revisar aparell / utillatge / mitjana</text>
+
+          <rect x="213" y="220" width="190" height="36" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+          <text x="308" y="235" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="700" font-family="Inter, sans-serif">Domina Reproducibilitat</text>
+          <text x="308" y="249" text-anchor="middle" fill="#78350f" font-size="9.5" font-family="Inter, sans-serif">Estandarditzar SOP i formar operaris</text>
+
+          <rect x="417" y="220" width="190" height="36" rx="6" fill="#f5f3ff" stroke="#6366f1" stroke-width="1.3"/>
+          <text x="512" y="235" text-anchor="middle" fill="#4c1d95" font-size="10.2" font-weight="700" font-family="Inter, sans-serif">Interacció Op × Peça</text>
+          <text x="512" y="249" text-anchor="middle" fill="#5b21b6" font-size="9.5" font-family="Inter, sans-serif">Revisar ergonomia / subjecció per mida</text>
+
+          <rect x="620" y="220" width="190" height="36" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>
+          <text x="715" y="235" text-anchor="middle" fill="#115e59" font-size="10.2" font-weight="700" font-family="Inter, sans-serif">Biaix o Resolució</text>
+          <text x="715" y="249" text-anchor="middle" fill="#134e4a" font-size="9.5" font-family="Inter, sans-serif">Calibrar (biaix) o canviar aparell (10:1)</text>
+        </svg>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Objectiu de l'enginyer</th>
+            <th>Indicador clau a mirar</th>
+            <th>Adequats</th>
+            <th>Marginals</th>
+            <th>Inacceptables</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Controlar o millorar un procés</strong> (SPC, DOE, capacitat)</td>
+            <td><code>%Variació Estudi (%SV)</code> i <code>ndc</code></td>
+            <td><span class="badge badge-green">&lt; 10 %</span> · <code>ndc ≥ 5</code></td>
+            <td><span class="badge badge-amber">10 – 30 %</span></td>
+            <td><span class="badge badge-red">&gt; 30 %</span> · <code>ndc ≤ 2</code></td>
+          </tr>
+          <tr>
+            <td><strong>Inspeccionar producte</strong> (bo vs. dolent dins toleràncies)</td>
+            <td><code>%Tolerància</code> ($6\sigma_{\text{R\&amp;R}} / \text{Amplada tol.}$)</td>
+            <td><span class="badge badge-green">&lt; 10 %</span></td>
+            <td><span class="badge badge-amber">10 – 30 %</span></td>
+            <td><span class="badge badge-red">&gt; 30 %</span></td>
+          </tr>
+          <tr>
+            <td><strong>Inspecció visual / atributs</strong> (Passa / No passa)</td>
+            <td>Índex <code>Kappa (κ)</code> i % d'acord contra patró</td>
+            <td><span class="badge badge-green">κ &gt; 0,90</span></td>
+            <td><span class="badge badge-amber">0,75 – 0,90</span></td>
+            <td><span class="badge badge-red">κ &lt; 0,75</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="mini-card">
+          <h4>Checklist ràpida abans d'executar un R&amp;R</h4>
+          <p>
+            1) Resolució ≥ 10:1 · 2) Aparell calibrat · 3) Procediment escrit · 4) Peces representatives del procés real ·
+            5) Etiquetes ocultes (estudi cec) · 6) Ordre aleatori en condicions normals de planta.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Regla d'or de lectura visual (6 gràfics)</h4>
+          <p>
+            <strong>Gràfic $R$:</strong> tots els punts <em>dins</em> dels límits (bona repetibilitat).<br>
+            <strong>Gràfic $\bar{X}$:</strong> &gt; 50 % dels punts <em>fora</em> dels límits (distingeix peces).<br>
+            <strong>Operari × Peça:</strong> línies superposades (sense biaix ni interacció).
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

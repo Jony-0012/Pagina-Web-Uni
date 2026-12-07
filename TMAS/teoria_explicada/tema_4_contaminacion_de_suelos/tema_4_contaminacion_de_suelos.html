@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 4 — Contaminación de Suelos y Aguas Subterráneas | TMAiS · ETSEIB (UPC)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc; --bg-surface: #ffffff; --text-main: #1e293b;
+      --text-heading: #0f172a; --text-muted: #64748b; --border: #e2e8f0; --border-strong: #cbd5e1;
+      --accent: #0f766e; --accent-light: #f0fdfa;
+      --blue-bg: #eff6ff; --blue-border: #2563eb; --blue-text: #1e3a8a;
+      --green-bg: #f0fdf4; --green-border: #16a34a; --green-text: #14532d;
+      --amber-bg: #fffbeb; --amber-border: #d97706; --amber-text: #78350f;
+      --violet-bg: #f5f3ff; --violet-border: #6d28d9; --violet-text: #4c1d95;
+      --sidebar-w: 265px;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 14.5px; }
+    body { margin: 0; font-family: var(--font-sans); color: var(--text-main); background: var(--bg-page); line-height: 1.56; -webkit-font-smoothing: antialiased; }
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
+      overflow-y: auto; background: #0f172a; color: #cbd5e1;
+      padding: 20px 16px 28px; border-right: 1px solid #1e293b; z-index: 100;
+    }
+    .sidebar-brand { border-bottom: 1px solid #1e293b; padding-bottom: 12px; margin-bottom: 14px; }
+    .sidebar-brand .tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #5eead4; background: rgba(20, 184, 166, 0.14);
+      padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .sidebar-brand h2 { margin: 0; font-size: 0.96rem; font-weight: 700; color: #f8fafc; line-height: 1.3; }
+    .sidebar-brand p { margin: 4px 0 0; font-size: 0.74rem; color: #94a3b8; }
+
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list > li { margin-bottom: 5px; }
+    .toc-list a { display: block; text-decoration: none; color: #cbd5e1; font-size: 0.81rem; font-weight: 600; padding: 5px 8px; border-radius: 6px; }
+    .toc-list a:hover { background: #1e293b; color: #5eead4; }
+    .toc-sub { list-style: none; margin: 2px 0 5px 10px; padding-left: 8px; border-left: 1px solid #334155; }
+    .toc-sub a { font-size: 0.75rem; font-weight: 400; color: #94a3b8; padding: 3px 8px; }
+
+    .toc-print-btn {
+      margin-top: 16px; width: 100%; padding: 9px 12px; background: var(--accent);
+      color: #fff; border: none; border-radius: 7px; font-family: var(--font-sans);
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .toc-print-btn:hover { background: #115e59; }
+
+    /* Main */
+    .main { margin-left: var(--sidebar-w); flex: 1; padding: 28px 40px 60px; max-width: calc(960px + var(--sidebar-w)); }
+    .paper { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 34px 44px 46px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04); }
+
+    .doc-header { border-bottom: 2px solid var(--accent); padding-bottom: 16px; margin-bottom: 24px; }
+    .doc-kicker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge { display: inline-flex; align-items: center; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--accent-light); color: var(--accent); border: 1px solid #99f6e4; }
+    .badge-slate { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .doc-header h1 { margin: 0 0 6px; font-size: 1.82rem; font-weight: 800; color: var(--text-heading); letter-spacing: -0.02em; line-height: 1.2; }
+    .doc-subtitle { margin: 0; font-size: 0.94rem; color: var(--text-muted); }
+
+    h2.sec-title { margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); font-size: 1.28rem; font-weight: 800; color: var(--text-heading); display: flex; align-items: baseline; gap: 9px; break-after: avoid; page-break-after: avoid; }
+    h2.sec-title .sec-num { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 6px; }
+    h3 { margin: 16px 0 7px; font-size: 1.04rem; font-weight: 700; color: var(--accent); break-after: avoid; page-break-after: avoid; }
+    h4 { margin: 12px 0 5px; font-size: 0.92rem; font-weight: 700; color: var(--text-heading); break-after: avoid; page-break-after: avoid; }
+
+    p { margin: 0 0 9px; }
+    ul, ol { margin: 0 0 10px; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    code, .mono { font-family: var(--font-mono); font-size: 0.87em; background: #f1f5f9; color: #0f172a; padding: 1px 5px; border-radius: 4px; }
+    .cat-term { color: #475569; font-style: italic; }
+
+    /* Callouts */
+    .box { border-radius: 8px; padding: 11px 15px; margin: 12px 0 14px; border-left: 4px solid; break-inside: avoid; page-break-inside: avoid; font-size: 0.91rem; }
+    .box-title { font-weight: 700; font-size: 0.87rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+    .box-industry { background: var(--blue-bg); border-color: var(--blue-border); } .box-industry .box-title { color: var(--blue-text); }
+    .box-update { background: var(--green-bg); border-color: var(--green-border); } .box-update .box-title { color: var(--green-text); }
+    .box-exam { background: var(--amber-bg); border-color: var(--amber-border); } .box-exam .box-title { color: var(--amber-text); }
+    .box-physics { background: var(--violet-bg); border-color: var(--violet-border); } .box-physics .box-title { color: var(--violet-text); }
+
+    .eq-card { background: #f8fafc; border: 1px solid var(--border-strong); border-radius: 8px; padding: 11px 15px; margin: 10px 0 12px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+    .eq-label { display: block; text-align: left; font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 10px 0 14px; break-inside: avoid; page-break-inside: avoid; }
+    .table-wrap.allow-break { break-inside: auto; page-break-inside: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: #fff; }
+    thead th { background: #0f172a; color: #f8fafc; font-weight: 600; text-align: left; padding: 7px 9px; border: 1px solid #1e293b; }
+    tbody td { padding: 6px 9px; border: 1px solid var(--border); vertical-align: top; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    td.num, th.num { text-align: center; font-family: var(--font-mono); font-size: 0.8rem; }
+
+    figure { margin: 13px 0 15px; padding: 10px 12px 8px; background: #fff; border: 1px solid var(--border); border-radius: 9px; break-inside: avoid; page-break-inside: avoid; }
+    figure img, figure svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 6px; font-size: 0.78rem; color: var(--text-muted); text-align: center; line-height: 1.4; }
+    figcaption strong { color: var(--text-heading); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 12px; }
+    .mini-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; break-inside: avoid; page-break-inside: avoid; font-size: 0.86rem; }
+    .mini-card h4 { margin-top: 0; color: var(--accent); }
+
+    /* Quiz */
+    .quiz-block { margin: 14px 0 20px; padding: 12px 15px; background: #f8fafc; border: 1px solid var(--border-strong); border-radius: 9px; break-inside: avoid; page-break-inside: avoid; }
+    .quiz-block h4 { margin: 0 0 8px; font-size: 0.9rem; }
+    .quiz-block details { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 7px 11px; margin-bottom: 6px; }
+    .quiz-block details:last-child { margin-bottom: 0; }
+    .quiz-block summary { cursor: pointer; font-weight: 600; font-size: 0.83rem; color: var(--text-heading); }
+    .quiz-ans { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-strong); font-size: 0.81rem; color: #334155; }
+
+    /* Summary Sheet */
+    .summary-sheet { margin-top: 30px; padding-top: 12px; border-top: 3px solid var(--accent); break-before: page; page-break-before: always; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .sum-box { border: 1px solid var(--border-strong); border-radius: 7px; padding: 8px 10px; background: #f8fafc; font-size: 0.77rem; line-height: 1.38; break-inside: avoid; }
+    .sum-box h4 { margin: 0 0 4px; font-size: 0.81rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
+    .sum-box ul { margin: 0; padding-left: 15px; }
+    .sum-box li { margin-bottom: 2px; }
+
+    @media (max-width: 980px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 16px; }
+      .paper { padding: 20px; }
+      .grid-2, .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 15mm 14mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html { font-size: 9.7pt; }
+      body { background: #fff !important; }
+      .sidebar, .toc-print-btn { display: none !important; }
+      .layout { display: block; }
+      .main { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
+      .paper { border: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+      h1, h2, h3, h4 { break-after: avoid !important; page-break-after: avoid !important; }
+      .box, .eq-card, figure, .mini-card, .quiz-block, .sum-box { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .table-wrap { break-inside: avoid; page-break-inside: avoid; }
+      .table-wrap.allow-break { break-inside: auto !important; page-break-inside: auto !important; }
+      tr { break-inside: avoid; page-break-inside: avoid; }
+      thead { display: table-header-group; }
+      .grid-2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .summary-sheet { break-before: page !important; page-break-before: always !important; margin-top: 0 !important; padding-top: 2px !important; }
+      .summary-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 7px !important; margin-bottom: 7px !important; }
+      .sum-box { padding: 6px 8px !important; font-size: 7.5pt !important; line-height: 1.34 !important; }
+      .quiz-block details summary { list-style: none; }
+      .quiz-block details summary::-webkit-details-marker { display: none; }
+      .quiz-block details:not([open]) .quiz-ans { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TMAiS · ETSEIB (UPC)</span>
+      <h2>Tema 4<br/>Suelos y Aguas Subterráneas</h2>
+      <p>Edición sintética · Diap. 1–46 + 2026</p>
+    </div>
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Suelo y Aguas Subterráneas</a></li>
+      <li><a href="#sec-2">2. Impactos, Marco Legal y NGR</a></li>
+      <li><a href="#sec-3">3. Transporte en Aguas Subterráneas</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Mecanismos y Ley de Darcy</a></li>
+          <li><a href="#s3-2">3.2 Difusión, dispersión y 4 casos 1D</a></li>
+          <li><a href="#s3-3">3.3 Retardo (K_d, F) vs. Atenuación</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-4">4. Tecnologías de Recuperación</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Líneas de actuación</a></li>
+          <li><a href="#s4-2">4.2 Comparativa de tecnologías</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">5. Ficha Resumen Visual (1 pág.)</a></li>
+    </ul>
+    <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TMAiS · Tema 4</span>
+          <span class="badge badge-slate">ETSEIB — UPC (3.º GETI)</span>
+          <span class="badge badge-slate">Versión sintética · Actualizado 2026</span>
+        </div>
+        <h1>Contaminación de Suelos y Aguas Subterráneas</h1>
+        <p class="doc-subtitle">
+          Estructura edáfica y de acuíferos, criterios de calidad y NGR, transporte de contaminantes (Darcy, Fick, advección–dispersión, retardo y atenuación) y tecnologías de remediación.
+        </p>
+      </header>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 1 -->
+      <!-- ===================================================================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> El suelo y las aguas subterráneas</h2>
+        <p>
+          El <strong>suelo</strong> es la capa más externa de la corteza terrestre sobre tierras emergidas: actúa como sustrato biológico, soporte de actividades humanas y filtro hacia las <strong>aguas subterráneas</strong> (situadas a decenas o centenares de metros de profundidad, con <em>mayor contenido de sales disueltas</em> y <em>menor actividad biológica</em> que las aguas superficiales).
+        </p>
+        <p>
+          El agua de lluvia y superficial se infiltra por gravedad hacia el subsuelo hasta alcanzar una capa impermeable en un proceso llamado <strong>percolación</strong>. La capacidad real de un terreno para transmitir agua no la mide su porosidad ($n$), sino su <strong>permeabilidad o conductividad hidráulica ($K$, en $\text{m/s}$)</strong>.
+        </p>
+
+        <figure>
+          <img src="img/fig11_perfil_suelo_acuifero.svg" alt="Horizontes del suelo y estructura del acuífero" />
+          <figcaption><strong>Figura 1.1.</strong> Horizontes edáficos (A, B, C, R) y estructura vertical de un acuífero (zona vadosa, franja capilar, nivel freático, zona saturada y roca madre).</figcaption>
+        </figure>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clave conceptual — Porosidad ($n$) ≠ Permeabilidad ($K$)</div>
+          <p>
+            Un terreno muy poroso <strong>no</strong> implica alta percolación: si los poros no están interconectados (como en la <strong>arcilla</strong>, $n = 0{,}34\text{–}0{,}60$ pero $K \sim 10^{-10}\ \text{m/s}$), el agua apenas circula. Inversamente, una roca poco porosa pero muy <strong>fracturada</strong> puede permitir un flujo elevado.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 2 -->
+      <!-- ===================================================================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Impactos ambientales, marco legal y calidad del suelo</h2>
+
+        <p>
+          Los dos grandes impactos sobre el suelo son la <strong>erosión</strong> (efecto mecánico de pérdida de material por lluvia, viento o nieve; depende de la <em>cubierta vegetal</em> y el <em>desnivel</em>) y la <strong>contaminación</strong> (vertido incontrolado de sustancias nocivas). En el suelo los contaminantes se mueven <strong>muy lentamente</strong> (persistencia larga), gobernados por su <strong>solubilidad en agua</strong> y la <strong>porosidad/permeabilidad</strong> del medio, generando riesgos <em>toxicológicos</em> (inhalación, ingestión, contacto), <em>ecotoxicológicos</em> y de transferencia a otros compartimentos (acuíferos, ríos, atmósfera).
+        </p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Contaminación Inorgánica (Diap. 8–9)</h4>
+            <p><strong>Fuentes:</strong> centrales térmicas, energía nuclear (radionúclidos), metalurgia/pigmentos/farma, purines, residuos domésticos y minería.</p>
+            <p style="margin-bottom:0;"><strong>Compuestos:</strong> metales pesados ($\text{Hg, Pb, Cu, Cr, Ni, Cd, Zn, As, Ba, Co, Mo}$), nitratos/nitritos (fertilizantes), cianuros, tiocianatos.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Contaminación Orgánica (Diap. 8–9)</h4>
+            <p><strong>Fuentes:</strong> térmicas, industrias con disolventes, hidrocarburos (gasolineras, aeropuertos), purines/pesticidas y lixiviados de vertederos.</p>
+            <p style="margin-bottom:0;"><strong>Compuestos:</strong> BTEX (benceno, tolueno, etilbenceno, xilenos), fenol/cresol, <strong>disolventes clorados</strong> (TCE, PCE, clorobencenos), <strong>PAH</strong> (3–6 anillos), <strong>PCB</strong>, pesticidas y plásticos.</p>
+          </div>
+        </div>
+
+        <h3>Marco legal, enfoque basado en el RIESGO y NGR (Diap. 10–13)</h3>
+        <p>
+          El <strong>Real Decreto 9/2005</strong> (y en Cataluña la Llei 6/1993 / Decret Legislatiu 1/2009) adopta un concepto de suelo contaminado basado en el <strong>RIESGO</strong> (probabilidad de que un contaminante entre en contacto con un receptor causando efectos adversos), promoviendo técnicas de recuperación <strong><em>in situ</em></strong>. Define los <strong>Niveles Genéricos de Referencia (NGR)</strong> en <code>mg/kg materia seca</code> (diferenciados por uso: <em>Industrial &gt; Urbano &gt; Otros usos</em>) como la concentración por debajo de la cual no existe riesgo inaceptable.
+        </p>
+        <p>
+          <strong>Procedimiento en 4 fases (diap. 11):</strong>
+          <strong>1.ª Reconocimiento preliminar</strong> (información e indicios) →
+          <strong>2.ª Evaluación preliminar</strong> (muestreo y comparación con NGR) →
+          <strong>3.ª Evaluación detallada</strong> (<em>Análisis Cuantitativo de Riesgos</em> obligatorio si se superan los NGR → determina si el riesgo es inaceptable) →
+          <strong>4.ª Recuperación</strong> (redacción de proyecto, ejecución y monitorización).
+        </p>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dato actualizado (2026) — Legislación vigente en España, Cataluña y la UE</div>
+          <ul>
+            <li><strong>España y Cataluña:</strong> La antigua Ley 10/1998 (diap. 10) fue derogada y sustituida por la <strong>Ley 7/2022 de Residuos y Suelos Contaminados para una Economía Circular</strong> (Título VIII), que mantiene vigente el <strong>RD 9/2005</strong> (NGR y análisis de riesgos) y amplía la obligación de declarar actividades potencialmente contaminantes (APCS) a obra nueva y operaciones urbanísticas. En Cataluña, la <strong>Agència de Residus de Catalunya (ARC)</strong> gestiona el Inventario de Suelos Contaminados y los NGR autonómicos de metales (adaptados al fondo geoquímico catalán).</li>
+            <li><strong>Unión Europea (2025–2026):</strong> En diciembre de 2025 entró en vigor la primera <strong>Directiva Europea de Vigilancia y Resiliencia del Suelo — Directiva (UE) 2025/2360</strong> (objetivo: suelos sanos en 2050, incorporando seguimiento de erosión, sellado y <strong>PFAS</strong>). Además, en abril de 2026 se publicó la <strong>Directiva (UE) 2026/805</strong> que actualiza la Directiva de Aguas Subterráneas (2006/118/CE), fijando límites estrictos para <strong>PFAS</strong> ($0{,}0044\ \mu\text{g/L}$ para la suma de 4 PFAS clave y $0{,}1\ \mu\text{g/L}$ para suma de 20 PFAS), fármacos y bisfenol A.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 3 -->
+      <!-- ===================================================================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Transporte de contaminantes en aguas subterráneas</h2>
+
+        <h3 id="s3-1">3.1. Mecanismos de transporte y Ley de Darcy (Advección)</h3>
+        <p>
+          Los mecanismos que gobiernan el destino de un contaminante en el subsuelo se agrupan en cuatro categorías (diap. 14–15):
+          <strong>Mecánicos</strong> (<em>advección, dispersión, difusión</em>),
+          <strong>Fisicoquímicos</strong> (<em>adsorción, desorción, volatilización, disolución</em>),
+          <strong>Químicos</strong> (<em>intercambio iónico, precipitación, complexación, redox, degradación</em>) y
+          <strong>Biológicos</strong> (<em>biodegradación aerobia y anaerobia</em>).
+        </p>
+        <p>
+          La <strong>advección</strong> es el arrastre del contaminante disuelto a la velocidad media del agua subterránea, descrita por la <strong>Ley de Darcy</strong> (diap. 16):
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ley de Darcy y velocidad lineal media del fluido (Diap. 16)</span>
+          $$Q = K_i\cdot A\cdot \frac{\Delta h}{\Delta L} \qquad;\qquad q_{fi} = \frac{Q}{A} \qquad;\qquad v_{fi} = \frac{q_{fi}}{n} = \frac{K_i}{n}\cdot \frac{\Delta h}{\Delta L}$$
+        </div>
+
+        <figure>
+          <img src="img/fig12_conductividad_hidraulica.svg" alt="Conductividad hidráulica y porosidad según tipo de suelo" />
+          <figcaption><strong>Figura 3.1.</strong> Rangos de conductividad hidráulica $K$, porosidad $n$ y velocidad de flujo para $\Delta h/\Delta L = 10^{-3}$ (diap. 17).</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuición física — Velocidad de Darcy ($q_{fi}$) vs. velocidad real ($v_{fi}$)</div>
+          <p>
+            $q_{fi} = Q/A$ es el flujo aparente referido a toda la sección $A$ del terreno. Como el agua solo puede circular por los poros (fracción $n = V_{\text{poros}}/V_{\text{total}} &lt; 1$), la <strong>velocidad lineal media real del fluido</strong> $v_{fi} = q_{fi}/n$ es siempre <strong>mayor</strong> que $q_{fi}$. En gravas/arenas domina la advección ($v \sim 0{,}1\text{–}10\ \text{m/día}$); en arcillas ($v \sim 10^{-7}\ \text{m/día}$) domina la <strong>difusión molecular</strong>.
+          </p>
+        </div>
+
+        <h3 id="s3-2">3.2. Difusión, dispersión y los 4 modelos analíticos 1D</h3>
+        <ul>
+          <li><strong>Difusión molecular (1.ª Ley de Fick, diap. 18):</strong> movimiento de mayor a menor concentración: $f_x = -D_d\dfrac{\partial C}{\partial x}$, donde $D_d \approx 1\text{–}2\times 10^{-9}\ \text{m}^2/\text{s}$ a $25\ ^\circ\text{C}$. Solo es dominante a velocidades muy pequeñas (arcillas).</li>
+          <li><strong>Dispersión mecánica (diap. 19):</strong> mezcla y dilución en el frente de avance por heterogeneidades del medio debido a <strong>(1)</strong> distintas velocidades entre canales, <strong>(2)</strong> longitudes de camino variables (tortuosidad) y <strong>(3)</strong> fricción en las paredes de los poros. Se modela igual que Fick con $D_x = \alpha_x\cdot v_{fx}$ ($\alpha_x$: dispersividad longitudinal, $\text{m}$), siendo $D_x$ varios órdenes de magnitud superior a $D_d$.</li>
+        </ul>
+
+        <p>
+          En un <strong>medio poroso homogéneo y saturado</strong> en régimen estacionario (Darcy), la ecuación diferencial 1D de advección–dispersión con retardo $F$ ($F=1$ sin adsorción) es:
+        </p>
+        <div class="eq-card">
+          <span class="eq-label">Ecuación 1D de transporte (Diap. 20 y 30) y relación de concentraciones (Diap. 33)</span>
+          $$D_x\frac{\partial^2 C}{\partial x^2} - v_{fx}\frac{\partial C}{\partial x} = F\frac{\partial C}{\partial t} \qquad;\qquad C^s(x,t)\ \left(\frac{\text{kg}}{\text{m}^3\text{ suelo}}\right) = C(x,t)\ \left(\frac{\text{kg}}{\text{m}^3\text{ agua}}\right)\cdot n$$
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:27%;">Modelo 1D (Diap. 21–32)</th>
+                <th style="width:73%;">Solución analítica $C(x,t)$ (en $\text{kg/m}^3$ agua)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Caso 1: Fuente continua</strong><br/><small>Sin retardo ($F=1$); $C(0,t)=C_0$</small></td>
+                <td>
+                  $$\frac{C(x,t)}{C_0} = \frac{1}{2}\left(\text{erfc}\!\left[\frac{x - v_{fx}t}{2\sqrt{D_x t}}\right] + \exp\!\left(\frac{v_{fx}x}{D_x}\right)\text{erfc}\!\left[\frac{x + v_{fx}t}{2\sqrt{D_x t}}\right]\right)$$
+                  <small>Si $\dfrac{v_{fx}x}{D_x} \le 500$ (error $&lt;3\%$): $\displaystyle C(x,t) \approx \frac{C_0}{2}\,\text{erfc}\!\left[\frac{x - v_{fx}t}{2\sqrt{D_x t}}\right]$</small>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Caso 2: Fuente instantánea (pulso)</strong><br/><small>Sin retardo ($F=1$); masa/área $M$ ($\text{kg/m}^2$ suelo)</small></td>
+                <td>$$C(x,t) = \frac{M}{n\sqrt{4\pi D_x t}}\cdot \exp\!\left(-\frac{(x - v_{fx}t)^2}{4 D_x t}\right)$$</td>
+              </tr>
+              <tr>
+                <td><strong>Caso 3: Fuente continua + retardo</strong><br/><small>Con adsorción ($F &gt; 1$)</small></td>
+                <td>$$C(x,t) \approx \frac{C_0}{2}\,\text{erfc}\!\left[\frac{F x - v_{fx}t}{2\sqrt{F D_x t}}\right] \qquad \left(\text{si } \frac{v_{fx}x}{D_x} \le 500\right)$$</td>
+              </tr>
+              <tr>
+                <td><strong>Caso 4: Pulso instantáneo + retardo</strong><br/><small>Con adsorción ($F &gt; 1$)</small></td>
+                <td>$$C(x,t) = \frac{M}{n\sqrt{4\pi t F D_x}}\cdot \exp\!\left(-\frac{(F x - v_{fx}t)^2}{4 F D_x t}\right)$$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-size:0.86rem;">
+          <strong>Propiedades de la función error (diap. 22 y 46):</strong> $\text{erf}(-Z) = -\text{erf}(Z)$, $\text{erfc}(Z) = 1 - \text{erf}(Z)$, $\text{erfc}(-Z) = 1 + \text{erf}(Z)$. Aproximaciones prácticas: si $Z \ge 0$, $\ln(\text{erfc}(Z)) \approx -1{,}1 Z - 0{,}81 Z^2$; si $Z \le 0$, $\ln(2 - \text{erfc}(Z)) \approx +1{,}1 Z - 0{,}81 Z^2$.
+        </p>
+
+        <figure>
+          <img src="img/fig13_curvas_transporte_1d.svg" alt="Modelos 1D de fuente continua y pulso" />
+          <figcaption><strong>Figura 3.2.</strong> Curvas de llegada en fuente continua (flujo pistón, dispersión y retardo, izquierda) y evolución de un pulso instantáneo en el tiempo (derecha).</figcaption>
+        </figure>
+
+        <h3 id="s3-3">3.3. Retardo (adsorción) vs. Atenuación (transformación y volatilización)</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Retardo (procesos REVERSIBLES)</h4>
+            <p>Retiene temporalmente el contaminante en la fase sólida, frenando su avance <strong>sin reducir su masa total</strong>.</p>
+            <p style="margin-bottom:0;">• <strong>Orgánicos no polares (adsorción sobre humus):</strong>
+              $$C_{\text{sòl}} = K_d\cdot C \quad;\quad K_d = K_{oc}\cdot f_{oc}$$
+              $$F = \frac{v_{fx}}{v_{cx}} = 1 + \frac{\rho_p}{n}\,K_d \qquad (F \in [1,\ 10^3\text{–}10^4])$$
+              <small>$\rho_p$: densidad suelo seco; $f_{oc}$: fracción orgánica; $K_{oc}$: cte. reparto M.O./agua ($\text{m}^3/\text{kg}$).</small><br/>
+              • <strong>Inorgánicos:</strong> precipitación e intercambio iónico.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h4>Atenuación (procesos IRREVERSIBLES)</h4>
+            <p>Reduce realmente la masa del contaminante en el agua por <strong>eliminación</strong> o <strong>transformación estructural</strong>:</p>
+            <p style="margin-bottom:0;">• <strong>Abióticos:</strong> precipitación, redox, radioquímica.<br/>
+              • <strong>Bióticos (mineralización a $\text{CO}_2, \text{H}_2\text{O}$ o biotransformación):</strong> cinética de 1.er orden:
+              $$C = C_0\cdot e^{-K t}$$
+              • <strong>Volatilización (paso a fase gas):</strong> Ley de Henry:
+              $$P_c = H_c\cdot C_c$$
+              • <em>Nota:</em> la <strong>disolución</strong> produce el efecto contrario (<em>movilización</em>).
+            </p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Bloques 1 a 3</h4>
+          <details>
+            <summary>1. ¿Cuál es la diferencia fundamental entre «retardo» y «atenuación» en el subsuelo?</summary>
+            <div class="quiz-ans">El <strong>retardo</strong> es un proceso <em>reversible</em> (p. ej., adsorción o intercambio iónico) que frena la velocidad del soluto ($v_{cx} = v_{fx}/F$) <strong>sin reducir su masa total</strong>. La <strong>atenuación</strong> es <em>irreversible</em> y sí elimina o transforma la masa del contaminante (biodegradación, redox, volatilización).</div>
+          </details>
+          <details>
+            <summary>2. Si un suelo tiene un alto contenido en materia orgánica ($f_{oc}$ alto), ¿cómo afecta a la pluma de un pesticida con $K_{oc}$ elevado?</summary>
+            <div class="quiz-ans">Aumenta $K_d = K_{oc}\cdot f_{oc}$ y, por tanto, el factor de retardo $F = 1 + (\rho_p/n)K_d$: la pluma avanza mucho más lentamente y queda más corta y concentrada cerca del foco.</div>
+          </details>
+          <details>
+            <summary>3. ¿Qué indica que en un suelo arcilloso $v_{fx}$ sea del orden de $10^{-7}\ \text{m/día}$ respecto al mecanismo de transporte dominante?</summary>
+            <div class="quiz-ans">Que el transporte por advección es despreciable y el movimiento del contaminante queda controlado por la <strong>difusión molecular</strong> (1.ª Ley de Fick).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 4 -->
+      <!-- ===================================================================== -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Tecnologías de tratamiento y recuperación de suelos</h2>
+
+        <h3 id="s4-1">4.1. Cinco líneas generales de actuación (Diap. 36–37)</h3>
+        <ol>
+          <li><strong>Excavación y traslado a depósito controlado (vertedero):</strong> retira el suelo como residuo (rápido, pero no descontamina y consume capacidad de vertedero).</li>
+          <li><strong>Excavación y tratamiento <em>OFF-SITE</em>:</strong> transporte del suelo a una planta fija externa de descontaminación.</li>
+          <li><strong>Excavación y tratamiento <em>ON-SITE</em>:</strong> tratamiento en el propio emplazamiento con equipos móviles y posterior relleno con el suelo limpio.</li>
+          <li><strong>Confinamiento y cobertura:</strong> aislamiento físico (barreras + piezómetros de control) para cortar la vía de exposición sin eliminar el foco.</li>
+          <li><strong>Tratamiento sin excavación (<em>IN-SITU</em>):</strong> descontaminación o fijación directa en el subsuelo sin mover tierras (priorizado por el RD 9/2005).</li>
+        </ol>
+
+        <figure>
+          <img src="img/fig14_tecnologias_remediacion.svg" alt="Tecnologías de remediación in situ" />
+          <figcaption><strong>Figura 4.1.</strong> Esquemas operativos de tres técnicas <em>in situ</em> clave: Extracción de Vapores + Aireación a Presión (A), Bombeo y Tratamiento (B) y Barrera Permeable Reactiva (C).</figcaption>
+        </figure>
+
+        <h3 id="s4-2">4.2. Resumen comparativo de tecnologías de recuperación (Diap. 38–45)</h3>
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">Tecnología</th>
+                <th style="width:12%;">Modalidad</th>
+                <th style="width:38%;">Principio de funcionamiento</th>
+                <th style="width:30%;">Aplicación, ventajas y límites</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lavado de suelos</strong><br/><span class="cat-term">Rentat / Desorció</span></td>
+                <td>Típicamente <strong>ON-SITE</strong></td>
+                <td>Tamizado y lavado con agente químico para separar las <strong>fracciones finas (limos y arcillas)</strong> donde se concentran los contaminantes; tratamiento posterior de efluentes.</td>
+                <td>Metalls, hidrocarburos, pesticidas. <strong>Reduce el volumen de suelo a tratar</strong>. Más eficiente en suelos de <strong>granulometría gruesa</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Desorción térmica</strong></td>
+                <td><strong>ON-SITE / OFF-SITE</strong></td>
+                <td>Trituración, secado y calentamiento en horno para volatilizar el contaminante a gas (gases tratados en cámara de combustión/depuración); tierra enfriada y humedecida.</td>
+                <td>Suelos secos con <strong>alta contaminación</strong> de fuel, alquitranes, creosota y disolventes. <strong>Muy rápida</strong> y menor coste que otras técnicas térmicas.</td>
+              </tr>
+              <tr>
+                <td><strong>Extracción de Vapores (EV) / Aireación a Presión (AP)</strong></td>
+                <td><strong>IN-SITU</strong></td>
+                <td><strong>EV:</strong> vacío sobre el nivel freático (zona vadosa). <strong>AP:</strong> inyección de aire bajo el nivel freático para transferir volátiles a la zona vadosa y extraerlos con EV (tratamiento de gases en superficie).</td>
+                <td>Compuestos volátiles en suelos <strong>poco compactos (arenas y gravas)</strong>. Alcanza grandes profundidades y el $\text{O}_2$ inyectado <strong>estimula la biodegradación</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Tratamiento térmico in-situ</strong></td>
+                <td><strong>IN-SITU</strong></td>
+                <td>Inyección de vapor, aire caliente, agua caliente o calentamiento eléctrico/radiofrecuencia para evaporar/degradar y bombear hacia superficie.</td>
+                <td>Fases líquidas <strong>no miscibles con agua (NAPL)</strong> y contaminaciones muy profundas (meses–años). <strong>Costoso</strong> según n.º de pozos.</td>
+              </tr>
+              <tr>
+                <td><strong>Bombeo y tratamiento</strong><br/><em>(Pump &amp; Treat)</em></td>
+                <td><strong>IN-SITU</strong></td>
+                <td>Extracción de agua subterránea contaminada por pozos, depuración en superficie y posible reinyección al acuífero.</td>
+                <td>Tratamiento seguro cuando no hay otra técnica viable; muy usado para <strong>contención y protección de pozos de agua potable</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Lavado por percolación</strong><br/><em>(In-situ flushing)</em></td>
+                <td><strong>IN-SITU</strong></td>
+                <td>Aspersión/inyección de un agente solubilizante que arrastra el contaminante al acuífero y bombeo del lixiviado a planta superficial.</td>
+                <td>Mejora el bombeo y tratamiento en contaminantes <strong>poco solubles en agua</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Biorremediación</strong></td>
+                <td><strong>IN-SITU</strong></td>
+                <td>Estimulación metabólica (pH, nutrientes, $\text{O}_2$) de bacterias autóctonas o inyección de <strong>inóculos especializados</strong> para degradar compuestos orgánicos.</td>
+                <td>Económica y sostenible para hidrocarburos y orgánicos biodegradables; evitar subproductos tóxicos intermedios.</td>
+              </tr>
+              <tr>
+                <td><strong>Barreras Permeables Reactivas (BPR)</strong></td>
+                <td><strong>IN-SITU</strong><br/><em>(pasiva)</em></td>
+                <td>Zanja rellena de material reactivo en el camino del acuífero: <strong>adsorción</strong> (carbón activo), <strong>precipitación</strong> (caliza), <strong>redox</strong> ($\text{Fe}^0$ para organoclorados o $\text{Cr(VI)}$) o <strong>biológicas</strong> (C, N, P).</td>
+                <td>Bajo OPEX (sin bombeo continuo); intercepta y trata la pluma pasivamente a lo largo de décadas.</td>
+              </tr>
+              <tr>
+                <td><strong>Atenuación natural</strong></td>
+                <td><strong>IN-SITU</strong><br/><em>(pasiva)</em></td>
+                <td>Seguimiento (monitorización) de procesos naturales: biodegradación, adsorción, dilución y evaporación/fotodegradación.</td>
+                <td>Sin excavación ni obra; solo recomendable <strong>una vez eliminada la fuente</strong> y con riesgo controlado (proceso lento).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 En la industria real — Selección económica y técnica de remediación</div>
+          <p>
+            En emplazamientos industriales reales (antiguas gasolineras, químicas, refinerías o reconversión de solares industriales a uso residencial), la elección suele ser un <strong>tren combinado</strong>: excavación selectiva de los «puntos calientes» (<em>hotspots</em>) con envío <em>off-site</em> o desorción térmica, seguida de <strong>EV + AP</strong> o <strong>biorremediación</strong> para la pluma residual en arenas, y finalmente <strong>atenuación natural monitorizada</strong> con red de piezómetros hasta demostrar ante la ARC que el riesgo es aceptable.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Bloque 4</h4>
+          <details>
+            <summary>1. ¿Qué diferencia hay entre Extracción de Vapores (EV) y Aireación a Presión (AP) respecto al nivel freático?</summary>
+            <div class="quiz-ans">La <strong>EV</strong> actúa por vacío <em>por encima</em> del nivel freático (zona vadosa), mientras que la <strong>AP</strong> inyecta aire a presión <em>por debajo</em> del nivel freático (zona saturada) para transferir los volátiles disueltos hacia la zona vadosa, donde son captados por la EV.</div>
+          </details>
+          <details>
+            <summary>2. ¿Qué tipo de Barrera Permeable Reactiva (BPR) elegirías para una pluma de disolventes organoclorados (TCE/PCE) o $\text{Cr(VI)}$?</summary>
+            <div class="quiz-ans">Una <strong>barrera redox con hierro metálico ($\text{Fe}^0$)</strong>, que reduce los organoclorados a compuestos inocuos y el $\text{Cr(VI)}$ tóxico y soluble a $\text{Cr(III)}$ insoluble que precipita.</div>
+          </details>
+          <details>
+            <summary>3. ¿Por qué el lavado de suelos (<em>soil washing</em>) es más eficiente en suelos de granulometría gruesa?</summary>
+            <div class="quiz-ans">Porque los contaminantes suelen concentrarse en la fracción fina (limos y arcillas) adherida a gravas y arenas; en suelos mayoritariamente gruesos, separar la fracción fina permite limpiar la mayor parte del volumen y reducir drásticamente los residuos a gestionar.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓN 5: FICHA RESUMEN VISUAL 1 PÁGINA A4 -->
+      <!-- ===================================================================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:5px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+          <span class="badge badge-slate">TMAiS · Tema 4 (Suelos y Aguas Subterráneas)</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:2px;margin-bottom:8px;font-size:1.2rem;">
+          <span class="sec-num">05</span> Mapa condensado de Suelos y Aguas Subterráneas (repaso 5 min)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Suelo, Acuífero y Normativa</h4>
+            <ul>
+              <li><strong>Horizontes:</strong> A (cm, muy poroso/M.O.) → B (~50 cm) → C (~1 m, compactado) → R (&gt;2 m, roca inerte).</li>
+              <li><strong>Acuífero:</strong> zona vadosa (aire) → franja capilar → <em>nivel freático</em> → zona saturada → roca impermeable.</li>
+              <li><strong>Trampa $n$ vs. $K$:</strong> alta porosidad ≠ alta permeabilidad (arcilla: $n=0{,}34\text{–}0{,}60$, $K\sim 10^{-10}\ \text{m/s}$).</li>
+              <li><strong>Marco legal:</strong> enfoque de <strong>RIESGO</strong> (RD 9/2005 + Ley 7/2022 + ARC). <strong>NGR</strong> ($\text{mg/kg m.s.}$): Industrial &gt; Urbano &gt; Otros. 4 fases: Rec. prelim. → Eval. prelim. (NGR) → Eval. detallada (Riesgo) → Recuperación.</li>
+              <li><strong>UE 2025–2026:</strong> Dir. Suelos (UE) 2025/2360 y Dir. Aguas Subt. (UE) 2026/805 (incluyen <strong>PFAS</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Darcy, Fick, Retardo y Atenuación</h4>
+            <ul>
+              <li><strong>Darcy (Advección):</strong> $Q = K_i A \dfrac{\Delta h}{\Delta L}$; $q_{fi}=\dfrac{Q}{A}$; $v_{fi}=\dfrac{q_{fi}}{n}=\dfrac{K_i}{n}\dfrac{\Delta h}{\Delta L}$.</li>
+              <li><strong>Fick (Difusión):</strong> $f_x = -D_d \dfrac{\partial C}{\partial x}$ ($D_d\sim 10^{-9}\ \text{m}^2/\text{s}$, domina en arcillas).</li>
+              <li><strong>Dispersión:</strong> $D_x = \alpha_x v_{fx}$ (3 causas: canales, tortuosidad, fricción).</li>
+              <li><strong>Retardo (reversible, sin pérdida de masa):</strong> adsorción orgánicos $C_{\text{sòl}}=K_d C$, $K_d=K_{oc}f_{oc}$, $F = \dfrac{v_{fx}}{v_{cx}} = 1 + \dfrac{\rho_p}{n}K_d$.</li>
+              <li><strong>Atenuación (irreversible):</strong> degradación ($C=C_0 e^{-Kt}$), redox, volatilización (Henry $P_c=H_c C_c$).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Ecuaciones de Transporte 1D ($C$ en $\text{kg/m}^3$ agua)</h4>
+            <ul>
+              <li><strong>Conversión a suelo:</strong> $C^s\ (\text{kg/m}^3\text{ suelo}) = C\ (\text{kg/m}^3\text{ agua})\cdot n$.</li>
+              <li><strong>Continua (Casos 1 y 3, $\frac{v_{fx}x}{D_x}\le 500$):</strong> $C(x,t) = \dfrac{C_0}{2}\,\text{erfc}\!\left[\dfrac{F x - v_{fx}t}{2\sqrt{F D_x t}}\right]$ ($F=1$ sin retardo).</li>
+              <li><strong>Pulso (Casos 2 y 4):</strong> $C(x,t) = \dfrac{M}{n\sqrt{4\pi t F D_x}}\exp\!\left(-\dfrac{(F x - v_{fx}t)^2}{4 F D_x t}\right)$.</li>
+              <li><strong>Func. error:</strong> $\text{erfc}(Z)=1-\text{erf}(Z)$; $\text{erfc}(-Z)=1+\text{erf}(Z)$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Procesos Naturales en el Subsuelo (Diap. 26)</h4>
+            <ul>
+              <li><strong>Adsorción</strong> (orgánicos) → <strong>Retardo</strong>.</li>
+              <li><strong>Precipitación / Intercambio iónico</strong> (inorgánicos) → <strong>Retardo</strong>.</li>
+              <li><strong>Redox</strong> (org./inorg.) → <strong>Atenuación / Retardo</strong>.</li>
+              <li><strong>Degradación / Biodegradación / Volatilización</strong> (orgánicos) → <strong>Atenuación</strong>.</li>
+              <li><strong>Disolución</strong> (org./inorg.) → <strong>Movilización</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin:6px 0 0;">
+          <table style="font-size:0.74rem;">
+            <thead>
+              <tr>
+                <th>Tecnología de remediación</th>
+                <th>Modo</th>
+                <th>Contaminante / Suelo ideal</th>
+                <th>Clave operativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Lavado de suelos</strong></td><td>On-site</td><td>Metales, HC, pesticidas · <strong>Gruesos</strong></td><td>Separa limos/arcillas; reduce volumen a tratar.</td></tr>
+              <tr><td><strong>Desorción térmica</strong></td><td>On/Off-site</td><td>Fuel, alquitranes, creosota, disolv. · <strong>Secos</strong></td><td>Muy rápida; para concentraciones elevadas.</td></tr>
+              <tr><td><strong>EV / Aireación a Presión (AP)</strong></td><td>In-situ</td><td><strong>Volátiles</strong> · Arenas y gravas</td><td>EV sobre freático (vacío), AP bajo freático (aire → aporta $\text{O}_2$).</td></tr>
+              <tr><td><strong>Térmico in-situ</strong></td><td>In-situ</td><td><strong>No miscibles (NAPL)</strong> · Profundos</td><td>Vapor, aire/agua caliente o eléctrico + bombeo; costoso.</td></tr>
+              <tr><td><strong>Bombeo y trat. / Percolación</strong></td><td>In-situ</td><td>Acuíferos contaminados (flushing: insolubles)</td><td>Protege pozos potables; flushing añade agente extractor.</td></tr>
+              <tr><td><strong>Biorremediación / Aten. natural</strong></td><td>In-situ</td><td>Orgánicos biodegradables</td><td>Biorrem.: nutrientes/inóculos. Aten. nat.: solo sin fuente activa.</td></tr>
+              <tr><td><strong>Barreras Permeables (BPR)</strong></td><td>In-situ pasiva</td><td>Organoclorados, metales ($\text{Cr(VI)}$), org.</td><td>Zanja reactiva: carbón activo, caliza, $\text{Fe}^0$ (redox) o bio.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
