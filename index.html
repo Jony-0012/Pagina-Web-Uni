@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal d'Apunts · ETSEIB (UPC)</title>
+  <meta name="description" content="Portal unificat d'apunts universitaris, exercicis i exàmens de l'ETSEIB (UPC)." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Barra superior oscura fija -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" id="brandHomeLink" aria-label="Inici">
+        <span class="brand-mark">UPC</span>
+        <div class="brand-text">
+          <span class="brand-title" id="uiBrandTitle">Apunts ETSEIB</span>
+          <span class="brand-subtitle" id="uiBrandSubtitle">Enginyeria Industrial · Portal v1</span>
+        </div>
+      </a>
+
+      <div class="search-wrapper" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="M20 20l-3.8-3.8" stroke-linecap="round"></path>
+        </svg>
+        <input
+          type="search"
+          id="globalSearchInput"
+          class="search-input"
+          placeholder="Cerca apunts, assignatures, temes o exàmens..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd class="search-Shortcut" id="searchKbdHint" aria-hidden="true">/</kbd>
+        <button type="button" id="clearSearchBtn" class="search-clear" hidden aria-label="Neteja la cerca">✕</button>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Selector d'idioma">
+          <button type="button" class="lang-btn active" data-lang="ca">CA</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal dinámico -->
+  <main id="appRoot" class="app-main">
+    <div class="loading-state" id="initialLoader">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loadingText">Carregant catàleg d'apunts...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span id="uiFooterLeft">ETSEIB · Universitat Politècnica de Catalunya (UPC)</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span id="uiFooterRight">Portal d'apunts generat automàticament</span>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
