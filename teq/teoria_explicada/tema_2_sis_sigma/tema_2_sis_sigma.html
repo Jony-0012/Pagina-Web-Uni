@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 2 · Introducció a Sis Sigma — TEQ (UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root { --bg-page:#f8fafc; --bg-card:#fff; --text-main:#1e293b; --text-muted:#475569; --border:#e2e8f0; --navy:#0f172a;
+      --teal-bg:#f0fdfa; --teal-bd:#0f766e; --teal-tx:#115e59; --violet-bg:#f5f3ff; --violet-bd:#6d28d9; --violet-tx:#4c1d95;
+      --blue-bg:#eff6ff; --blue-bd:#2563eb; --blue-tx:#1e40af; --red-bg:#fef2f2; --red-bd:#dc2626; --red-tx:#991b1b;
+      --green-bg:#ecfdf5; --green-bd:#059669; --green-tx:#065f46; --sidebar-w:270px; --radius:10px; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15.5px;line-height:1.68;color:var(--text-main);background:var(--bg-page)}
+    .layout{display:flex;min-height:100vh}
+    nav.toc{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;overflow-y:auto;background:#0f172a;color:#cbd5e1;padding:24px 18px 32px;border-right:1px solid #1e293b;z-index:50}
+    .toc-brand{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#38bdf8;margin-bottom:6px}
+    .toc-title{font-size:15px;font-weight:700;color:#fff;line-height:1.35;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #1e293b}
+    .toc ul{list-style:none;margin:0;padding:0} .toc li{margin-bottom:4px}
+    .toc a{display:block;padding:6px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;font-size:13px;line-height:1.35}
+    .toc a:hover{background:#1e293b;color:#fff}
+    .toc-footer{margin-top:22px;padding-top:14px;border-top:1px solid #1e293b;font-size:11.5px;color:#64748b}
+    main.content{margin-left:var(--sidebar-w);flex:1;max-width:960px;padding:36px 46px 72px}
+    header.hero{background:linear-gradient(135deg,#0f172a 0%,#065f46 100%);color:#fff;border-radius:14px;padding:32px 36px;margin-bottom:34px;box-shadow:0 10px 28px rgba(15,23,42,.12)}
+    .hero-kicker{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+    header.hero h1{margin:0 0 10px;font-size:29px;line-height:1.2;font-weight:800}
+    header.hero p.lead{margin:0 0 18px;font-size:15.5px;color:#d1fae5;max-width:72ch}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+    .hero-pill{font-size:12px;font-weight:600;background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:6px;color:#f1f5f9}
+    section.chapter{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:28px 32px;margin-bottom:26px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+    h2{margin:0 0 14px;font-size:22px;font-weight:800;color:var(--navy);padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px}
+    .sec-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#059669;color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+    h3{margin:22px 0 8px;font-size:17px;font-weight:700;color:#0f172a}
+    p{margin:0 0 12px} ul,ol{margin:0 0 14px;padding-left:22px} li{margin-bottom:6px}
+    .callout{border-radius:var(--radius);padding:15px 18px;margin:18px 0;border-left:4px solid;border-top:1px solid rgba(0,0,0,.04);border-right:1px solid rgba(0,0,0,.04);border-bottom:1px solid rgba(0,0,0,.04)}
+    .callout-title{font-weight:700;font-size:14.5px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+    .callout p:last-child,.callout ul:last-child{margin-bottom:0}
+    .callout.quan{background:var(--teal-bg);border-left-color:var(--teal-bd)} .callout.quan .callout-title{color:var(--teal-tx)}
+    .callout.llegir{background:var(--violet-bg);border-left-color:var(--violet-bd)} .callout.llegir .callout-title{color:var(--violet-tx)}
+    .callout.real{background:var(--blue-bg);border-left-color:var(--blue-bd)} .callout.real .callout-title{color:var(--blue-tx)}
+    .callout.error{background:var(--red-bg);border-left-color:var(--red-bd)} .callout.error .callout-title{color:var(--red-tx)}
+    .callout.mes{background:var(--green-bg);border-left-color:var(--green-bd)} .callout.mes .callout-title{color:var(--green-tx)}
+    figure{margin:20px 0;padding:14px;background:#fff;border:1px solid var(--border);border-radius:10px;text-align:center}
+    figure img,figure svg{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px}
+    figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--text-muted);text-align:left;padding-top:8px;border-top:1px solid #f1f5f9}
+    figcaption strong{color:var(--navy)}
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.6px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+    thead th{background:#0f172a;color:#fff;font-weight:600;text-align:left;padding:9px 11px;font-size:12.8px}
+    tbody td{padding:8px 11px;border-top:1px solid var(--border);vertical-align:top}
+    tbody tr:nth-child(even){background:#f8fafc}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+    .mini-card{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:13px 15px}
+    .mini-card h4{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--navy)}
+    .mini-card p{margin:0;font-size:13.3px;color:var(--text-muted)}
+    .quiz-block{margin-top:22px;padding-top:16px;border-top:2px dashed #cbd5e1}
+    .quiz-header{font-size:15px;font-weight:800;color:#0f172a;margin:0 0 10px}
+    details.case-check{background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:12px 15px;margin-bottom:10px}
+    details.case-check summary{cursor:pointer;font-weight:600;font-size:14.2px;color:#0f172a;list-style:none;display:flex;gap:8px}
+    details.case-check summary::before{content:"▸";color:#059669;font-weight:800}
+    details.case-check[open] summary::before{transform:rotate(90deg)}
+    .case-answer{margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:14px;color:#334155}
+    section.decision-map{background:#fff;border:2px solid #059669;border-radius:14px;padding:22px 24px;margin-top:30px}
+    section.decision-map h2{border-bottom-color:#a7f3d0;margin-bottom:12px;font-size:20px}
+    @media(max-width:960px){nav.toc{display:none} main.content{margin-left:0;padding:20px 18px 48px} .grid-2,.grid-3{grid-template-columns:1fr}}
+    @page{size:A4;margin:16mm 15mm}
+    @media print{
+      *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+      body{background:#fff!important;font-size:10pt;line-height:1.48}
+      nav.toc{display:none!important} main.content{margin-left:0!important;max-width:100%!important;padding:0!important}
+      header.hero{padding:18px 22px;margin-bottom:16px;box-shadow:none;break-inside:avoid}
+      section.chapter{border:1px solid #cbd5e1;box-shadow:none;padding:14px 17px;margin-bottom:13px}
+      h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+      .callout,figure,.mini-card,details.case-check,table{break-inside:avoid;page-break-inside:avoid}
+      figure{padding:9px;margin:10px 0} figure img{max-height:108mm;width:auto}
+      section.decision-map{break-before:page;page-break-before:always;padding:15px 17px;margin-top:0}
+      section.decision-map table{font-size:8.6pt;margin:8px 0}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
+    <h1 class="toc-title">Tema 2 · Introducció a Sis Sigma</h1>
+    <ul>
+      <li><a href="#sec-1">1. La Trilogia de Juran i els 3 fonaments</a></li>
+      <li><a href="#sec-2">2. Sis Sigma: euros, client i variabilitat</a></li>
+      <li><a href="#sec-3">3. Organització (Champions, BB, GB)</a></li>
+      <li><a href="#sec-4">4. La metodologia DMAIC pas a pas</a></li>
+      <li><a href="#sec-5">5. Mapa de decisió (1 pàgina)</a></li>
+    </ul>
+    <div class="toc-footer">Manual orientat a criteri d'enginyeria, millora sistemàtica i reducció de variabilitat.</div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 2</div>
+      <h1>Els Programes de Millora Sis Sigma</h1>
+      <p class="lead">
+        Com deia Eiji Toyoda, <strong>«per millorar utilitza el teu cap, no la teva butxaca»</strong>. Sis Sigma transforma la
+        millora de la qualitat en una disciplina científica, organitzada i mesurada en euros: atacar problemes crònics reduint la
+        variabilitat mitjançant el mètode <strong>DMAIC</strong>.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Trilogia de Juran</span>
+        <span class="hero-pill">Y = f(X) · Reducció de variabilitat</span>
+        <span class="hero-pill">Champions · Black Belts · Green Belts</span>
+        <span class="hero-pill">Metodologia DMAIC</span>
+      </div>
+    </header>
+
+    <section class="chapter" id="sec-1">
+      <h2><span class="sec-num">1</span> La Trilogia de Juran i els 3 fonaments de la millora</h2>
+      <p>
+        Joseph Juran va resumir la gestió de la qualitat en tres processos: <strong>Planificar</strong> (dissenyar bé abans de
+        fabricar), <strong>Controlar</strong> (apagar focs quan salta un <em>problema esporàdic</em>) i <strong>Millorar</strong>
+        (atacar els <em>problemes crònics</em> amb els quals l'empresa ha après a conviure sense que soni cap alarma).
+      </p>
+      <figure>
+        <img src="./img/t2_01_trilogia_juran.png" alt="La Trilogia de Juran: problemes esporàdics vs crònics" />
+        <figcaption>
+          <strong>Figura 1.1.</strong> El control (SPC) resol pics esporàdics per tornar al nivell habitual; la <strong>millora</strong>
+          (Sis Sigma) trenca el nivell crònic de defectes per baixar definitivament el cost de la no qualitat.
+        </figcaption>
+      </figure>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. Sistemes (80–95 %)</h4>
+          <p>Gairebé tots els problemes crònics són culpa de processos mal dissenyats, no de manca de motivació de les persones.</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. Interdepartamentals</h4>
+          <p>Els grans problemes neixen a les «fronteres» entre àrees (p. ex. Compres vol comprar barat i Producció pateix aturades).</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. Projectes concrets</h4>
+          <p>Els eslògans genèrics («millorem tots junts!») no funcionen: només es millora atacant projectes concrets i prioritzats.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="sec-2">
+      <h2><span class="sec-num">2</span> Sis Sigma: focus en euros, $Y = f(X)$ i variabilitat</h2>
+      <p>
+        Nascut a <strong>Motorola</strong> (anys 80) i popularitzat per <strong>General Electric</strong> (anys 90), Sis Sigma
+        aporta dues idees diferenciadores: (1) centrar tots els projectes en <strong>satisfacció del client i estalvi en euros</strong>,
+        i (2) entendre científicament com les variables del procés ($X$) afecten els resultats ($Y = f(X)$), amb obsessió per
+        <strong>reduir la variabilitat</strong>.
+      </p>
+
+      <figure>
+        <img src="./img/t2_02_cas_proveidors_variabilitat.png" alt="Cas original dels proveïdors A i B mostrant que el client percep la variació" />
+        <figcaption>
+          <strong>Figura 2.1.</strong> <em>Cas original dels apunts:</em> el Proveïdor A té millor mitjana (<code>4,25 dies</code>),
+          però entrega entre 2 i 7 dies (imprevisible!). El Proveïdor B triga <code>5,75 dies</code> de mitjana, però sempre entre
+          5 i 6 dies. Com deia Jack Welch (GE): <strong>«El client percep la variació, no la mitjana»</strong>.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" id="sec-3">
+      <h2><span class="sec-num">3</span> Organització i metodologia DMAIC</h2>
+      <p>
+        Per canviar sistemes interdepartamentals cal una estructura amb autoritat i formació: <strong>Direcció</strong> (fixa
+        objectius), <strong>Champions</strong> (alts directius «padrins» que eliminen barreres), <strong>Master Black Belts</strong>
+        (experts interns), <strong>Black Belts</strong> (líders de projectes amb formació intensiva) i <strong>Green Belts</strong>
+        (tècnics membres dels equips).
+      </p>
+
+      <table id="sec-4">
+        <thead>
+          <tr><th>Etapa DMAIC</th><th>Objectiu principal</th><th>Eines habituals</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>D · Definir</strong></td><td>Concretar el problema, el client, les característiques crítiques ($Y$) i l'impacte econòmic (€).</td><td>Project Charter, SIPOC, Veu del Client (VOC)</td></tr>
+          <tr><td><strong>M · Mesurar</strong></td><td>Validar el sistema de mesura i quantificar la situació actual amb dades fiables.</td><td>Estudis R&amp;R (T8), Histogrames, Pareto, Capacitat (T11)</td></tr>
+          <tr><td><strong>A · Analitzar</strong></td><td>Descobrir i demostrar científicament les causes arrel ($X$ crítiques).</td><td>Causa-efecte, Multi-vari (T9), Contrast d'hipòtesis, DOE (T4–T7)</td></tr>
+          <tr><td><strong>I · Millorar</strong></td><td>Dissenyar i implantar solucions de baix cost («cap, no butxaca») que eliminin la causa arrel.</td><td>DOE d'optimització, Disseny robust, Matriu esforç-impacte</td></tr>
+          <tr><td><strong>C · Controlar</strong></td><td>Estandarditzar el nou mètode, vigilar que el problema no torni i quantificar l'estalvi final.</td><td>SPC (T10), Procediments (SOP), Quadre de comandament</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout error">
+        <div class="callout-title">🚨 Error habitual: «saltar» directament de Definir a Millorar</div>
+        <p>
+          La temptació humana més forta és proposar solucions el primer dia («comprem una màquina nova!»). El secret de l'èxit
+          de DMAIC és forçar-se a <strong>mesurar i diagnosticar amb dades</strong> abans de tocar res: així les solucions són
+          més ràpides, definitives i molt més barates.
+        </p>
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <details class="case-check">
+          <summary>Cas 1 · El departament de compres canvia a un proveïdor un 5 % més barat, però a producció augmenten les aturades de màquina un 15 %. Quin dels 3 fonaments de millora il·lustra això?</summary>
+          <div class="case-answer">
+            <strong>El segon fonament (problemes interdepartamentals):</strong> optimitzar localment un departament («comprar barat»)
+            empitjora el resultat global de l'empresa. Cal un equip interdepartamental (Compres + Producció + Qualitat) amb un objectiu comú.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter decision-map" id="sec-5">
+      <h2><span class="sec-num">5</span> Mapa de decisió i resum visual — Sis Sigma (DMAIC)</h2>
+      <figure style="margin:8px 0 12px;padding:10px;">
+        <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flux DMAIC">
+          <rect x="8" y="18" width="148" height="84" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="82" y="42" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="800" font-family="Inter,sans-serif">D · DEFINIR</text>
+          <text x="82" y="64" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">Problema, client,</text>
+          <text x="82" y="79" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">mètrica Y i euros</text>
+
+          <rect x="172" y="18" width="148" height="84" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="246" y="42" text-anchor="middle" fill="#115e59" font-size="13" font-weight="800" font-family="Inter,sans-serif">M · MESURAR</text>
+          <text x="246" y="64" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">Validar R&amp;R i</text>
+          <text x="246" y="79" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">línia base real</text>
+
+          <rect x="336" y="18" width="148" height="84" rx="9" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+          <text x="410" y="42" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="800" font-family="Inter,sans-serif">A · ANALITZAR</text>
+          <text x="410" y="64" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">Trobar i demostrar</text>
+          <text x="410" y="79" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">les X crítiques</text>
+
+          <rect x="500" y="18" width="148" height="84" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="574" y="42" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800" font-family="Inter,sans-serif">I · MILLORAR</text>
+          <text x="574" y="64" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">Implantar solucions</text>
+          <text x="574" y="79" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">(cap, no butxaca)</text>
+
+          <rect x="664" y="18" width="148" height="84" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="738" y="42" text-anchor="middle" fill="#065f46" font-size="13" font-weight="800" font-family="Inter,sans-serif">C · CONTROLAR</text>
+          <text x="738" y="64" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">Estandarditzar,</text>
+          <text x="738" y="79" text-anchor="middle" fill="#334155" font-size="10" font-family="Inter,sans-serif">SPC i tancar €</text>
+        </svg>
+      </figure>
+      <div class="grid-2">
+        <div class="mini-card"><h4>Quan obrir un projecte Sis Sigma?</h4><p>Quan el problema és <strong>crònic</strong>, la solució <strong>no és trivial</strong> i té impacte clar en <strong>satisfacció del client o estalvi en euros</strong>.</p></div>
+        <div class="mini-card"><h4>Diferència Control vs. Millora</h4><p><strong>Control (SPC):</strong> apaga pics esporàdics.<br><strong>Millora (Sis Sigma):</strong> redueix el nivell crònic de variabilitat i defectes.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

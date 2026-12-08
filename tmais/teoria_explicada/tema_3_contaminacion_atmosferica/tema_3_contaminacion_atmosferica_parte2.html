@@ -51,12 +51,40 @@
 
     .layout { display: flex; min-height: 100vh; }
 
+    /* Floating UI controls */
+    .ui-controls {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+    }
+    .ui-btn {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.16);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ui-btn:hover { background: #1e293b; }
+    .ui-btn.lang-btn { background: var(--accent); border-color: #115e59; }
+    .ui-btn.lang-btn:hover { background: #115e59; }
+
     /* Sidebar */
     .sidebar {
       position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
       overflow-y: auto; background: #0f172a; color: #cbd5e1;
       padding: 20px 16px 28px; border-right: 1px solid #1e293b; z-index: 100;
+      transition: transform 0.22s ease;
     }
+    body.toc-hidden .sidebar { transform: translateX(-100%); }
     .sidebar-brand { border-bottom: 1px solid #1e293b; padding-bottom: 12px; margin-bottom: 14px; }
     .sidebar-brand .tag {
       display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
@@ -84,7 +112,8 @@
     .toc-print-btn:hover { background: #115e59; }
 
     /* Main */
-    .main { margin-left: var(--sidebar-w); flex: 1; padding: 28px 40px 60px; max-width: calc(960px + var(--sidebar-w)); }
+    .main { margin-left: var(--sidebar-w); flex: 1; padding: 28px 40px 60px; max-width: calc(960px + var(--sidebar-w)); transition: margin-left 0.22s ease, max-width 0.22s ease; }
+    body.toc-hidden .main { margin-left: auto; margin-right: auto; max-width: 960px; }
     .paper {
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
       padding: 34px 44px 46px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
@@ -203,7 +232,7 @@
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html { font-size: 9.8pt; }
       body { background: #fff !important; }
-      .sidebar, .toc-print-btn { display: none !important; }
+      .sidebar, .toc-print-btn, .ui-controls { display: none !important; }
       .layout { display: block; }
       .main { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
       .paper { border: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
@@ -220,9 +249,13 @@
   </style>
 </head>
 <body>
+<div class="ui-controls">
+  <button id="toggle-toc-btn" class="ui-btn" type="button">☰ Ocultar índice</button>
+  <button id="toggle-lang-btn" class="ui-btn lang-btn" type="button">🌐 Català (CA)</button>
+</div>
 <div class="layout">
 
-  <aside class="sidebar">
+  <aside class="sidebar" id="toc-nav">
     <div class="sidebar-brand">
       <span class="tag">TMAiS · ETSEIB (UPC)</span>
       <h2>Tema 3 (Parte 2)<br/>Dispersión Atmosférica</h2>
@@ -260,7 +293,7 @@
     <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
   </aside>
 
-  <main class="main">
+  <main class="main" id="main-content">
     <article class="paper">
 
       <header class="doc-header">
@@ -731,5 +764,564 @@
     </article>
   </main>
 </div>
+
+<template id="tpl-ca-toc">
+    <div class="sidebar-brand">
+      <span class="tag">TMAiS · ETSEIB (UPC)</span>
+      <h2>Tema 3 (Part 2)<br/>Dispersió Atmosfèrica</h2>
+      <p>Edició sintètica · Teoria diap. 65–97</p>
+    </div>
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Atmosfera i Estabilitat</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Capes de l'atmosfera</a></li>
+          <li><a href="#s1-2">1.2 Gradient tèrmic i plomalls</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-2">2. Pasquill i Perfil de Vent</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Classes de Pasquill (A–F)</a></li>
+          <li><a href="#s2-2">2.2 Velocitat del vent u_z</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-3">3. Sobreelevació del Plomall</a></li>
+      <li><a href="#sec-4">4. Model Gaussià de Dispersió</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Tipus de models i hipòtesis</a></li>
+          <li><a href="#s4-2">4.2 Equació general i variants</a></li>
+          <li><a href="#s4-3">4.3 Coeficients σ_y i σ_z</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-5">5. Casos Especials</a>
+        <ul class="toc-sub">
+          <li><a href="#s5-1">5.1 Emissions en línia i àrea</a></li>
+          <li><a href="#s5-2">5.2 Capa d'inversió tèrmica</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">6. Fitxa Resum Visual (1 pàg.)</a></li>
+    </ul>
+    <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+</template>
+
+<template id="tpl-ca-main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TMAiS · Tema 3 · Part 2</span>
+          <span class="badge badge-slate">ETSEIB — UPC (3r GETI)</span>
+          <span class="badge badge-slate">Versió sintètica</span>
+        </div>
+        <h1>Dispersió Atmosfèrica de Contaminants</h1>
+        <p class="doc-subtitle">
+          Meteorologia de la dispersió, estabilitat de Pasquill, perfil de vent, sobreelevació de plomalls (Davidson–Bryant) i Model Gaussià (fonts puntuals, lineals i inversió tèrmica).
+        </p>
+      </header>
+
+      <!-- SECCIÓ 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Estructura atmosfèrica, gradient tèrmic i estabilitat</h2>
+
+        <h3 id="s1-1">1.1. Factors meteorològics i capes de l'atmosfera</h3>
+        <p>
+          Un cop emesos, els contaminants es dilueixen i es transporten cap al receptor (emissió → immissió) governats per dos mecanismes: el <strong>vent</strong> (direcció i velocitat) i la <strong>turbulència atmosfèrica</strong> (<em>mecànica</em>, per fregament amb el terreny, i <em>tèrmica</em>, per escalfament/refredament del sòl).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capa atmosfèrica</th>
+                <th class="num">Altitud</th>
+                <th>Perfil tèrmic i rellevància ambiental (Diap. 67–72)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Troposfera</strong></td><td class="num">0 – 12 km</td><td>Conté ~80% de la massa de l'aire. $T$ <strong>decreix</strong> amb l'alçada. Hi ocorren els fenòmens meteorològics i gairebé tota l'emissió i dispersió contaminant.</td></tr>
+              <tr><td><strong>Estratosfera</strong></td><td class="num">12 – 50 km</td><td>$T$ gairebé constant a baix i després <strong>augmenta</strong> (per absorció UV). Poca mescla vertical (acumula contaminants). Allotja la <strong>capa d'ozó</strong> (màx. ~22 km).</td></tr>
+              <tr><td><strong>Mesosfera</strong></td><td class="num">50 – 80 km</td><td>$T$ <strong>decreix</strong> fins als valors més baixos de tota l'atmosfera ($\approx -90\ ^\circ\text{C}$).</td></tr>
+              <tr><td><strong>Ionosfera / Termosfera</strong></td><td class="num">80 – 600 km</td><td>$T$ torna a pujar fins a $\sim 1000\ ^\circ\text{C}$. Capes ionitzades (reflexió d'ones de ràdio i aurores boreals). Per sobre hi ha l'<em>exosfera</em> (fins a 8000 km).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s1-2">1.2. Gradient tèrmic adiabàtic, estabilitat i formes del plomall</h3>
+        <p>
+          La variació vertical real de temperatura a la troposfera és el <strong>gradient tèrmic ambiental ($dT/dz$)</strong>. Per saber si una parcel·la d'aire ascendirà o es frenarà, es compara amb el <strong>gradient tèrmic adiabàtic</strong> (refredament per expansió d'una parcel·la d'aire que ascendeix sense intercanviar calor):
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Gradient tèrmic adiabàtic de referència (Diap. 73–74)</span>
+          $$\left(\frac{dT}{dz}\right)_{\text{adiab. sec}} = -\frac{g}{C_p} = -9{,}8\ ^\circ\text{C/km} \qquad;\qquad \left(\frac{dT}{dz}\right)_{\text{adiab. humit}} \approx -7\ ^\circ\text{C/km}$$
+        </div>
+
+        <ul>
+          <li><strong>$dT/dz$ més negatiu que $-9{,}8\ ^\circ\text{C/km}$ (Superadiabàtic):</strong> atmosfera <strong>inestable</strong> → fort moviment vertical i dilució ràpida (plomall tipus <em>Looping</em>).</li>
+          <li><strong>$dT/dz \approx -9{,}8\ ^\circ\text{C/km}$ (Adiabàtic):</strong> atmosfera <strong>neutra</strong> (plomall simètric tipus <em>Coning</em>).</li>
+          <li><strong>$dT/dz$ menys negatiu que $-9{,}8\ ^\circ\text{C/km}$ (Subadiabàtic / Isotèrmic) o positiu ($dT/dz &gt; 0$, Inversió tèrmica):</strong> atmosfera <strong>estable</strong> → moviment vertical frenat i dilució molt lenta (plomall <em>Fanning</em>).</li>
+        </ul>
+
+        <figure>
+          <img src="img/fig7_perfil_atmosfera_gradientes.svg" alt="Perfil tèrmic atmosfèric i gradients d'estabilitat" />
+          <figcaption><strong>Figura 1.1.</strong> Perfil tèrmic vertical de l'atmosfera (esquerra) i classificació de gradients tèrmics respecte a l'adiabàtic sec (dreta).</figcaption>
+        </figure>
+
+        <figure>
+          <img src="img/fig8_penachos_estabilidad.svg" alt="Formes de plomalls segons gradient tèrmic" />
+          <figcaption><strong>Figura 1.2.</strong> Quatre comportaments clàssics del plomall: <em>Looping</em>, <em>Coning</em>, <em>Fanning</em> i <em>Fumigation</em> (diap. 75).</figcaption>
+        </figure>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clau conceptual — Perill del plomall tipus <em>Fumigation</em></div>
+          <p>
+            En <strong>Fumigation</strong> existeix una <strong>capa d'inversió a dalt</strong> (que actua com a sostre impedint que el fum pugi) i una <strong>capa inestable a sota</strong> (per escalfament solar matinal del sòl): el resultat és que tota la contaminació queda atrapada i es dispersa ràpidament <strong>cap avall</strong>, disparant la immissió a nivell del sòl.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoavaluació ràpida — Bloc 1</h4>
+          <details>
+            <summary>1. Si el gradient tèrmic ambiental mesurat és de $-12\ ^\circ\text{C/km}$, l'atmosfera és estable o inestable i quina forma adopta el plomall?</summary>
+            <div class="quiz-ans">És <strong>inestable</strong> (superadiabàtica, més negativa que $-9{,}8\ ^\circ\text{C/km}$): afavoreix la mescla vertical ràpida i genera un plomall ondulant tipus <strong>Looping</strong>.</div>
+          </details>
+          <details>
+            <summary>2. Per què en condicions d'inversió tèrmica ($dT/dz &gt; 0$) el plomall adopta forma de ventall (<em>Fanning</em>)?</summary>
+            <div class="quiz-ans">Perquè l'aire superior és més càlid (menys dens) que l'inferior, fet que bloqueja completament el moviment vertical: el fum amb prou feines es dilueix en $z$ i s'estén com una cinta estreta horitzontal.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Estabilitat de Pasquill i perfil vertical del vent</h2>
+
+        <h3 id="s2-1">2.1. Classes d'estabilitat de Pasquill (A–F)</h3>
+        <p>
+          L'<strong>estabilitat atmosfèrica</strong> mesura la <strong>turbulència global</strong> (tèrmica + mecànica). Pasquill defineix 6 classes: <strong>A</strong> (molt inestable), <strong>B</strong> (inestable), <strong>C</strong> (lleugerament inestable), <strong>D</strong> (neutra), <strong>E</strong> (lleugerament estable) i <strong>F</strong> (estable). Es pot determinar per tres criteris (diap. 77–78):
+        </p>
+
+        <div class="grid-2">
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">Classe</th>
+                  <th class="num">Gradient ($^\circ\text{C/100 m}$)</th>
+                  <th class="num">Fluctuació vent ($^\circ$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num"><strong>A</strong></td><td class="num">$&lt; -1{,}9$</td><td class="num">25,0</td></tr>
+                <tr><td class="num"><strong>B</strong></td><td class="num">$-1{,}9\text{ a }-1{,}7$</td><td class="num">20,0</td></tr>
+                <tr><td class="num"><strong>C</strong></td><td class="num">$-1{,}7\text{ a }-1{,}5$</td><td class="num">15,0</td></tr>
+                <tr><td class="num"><strong>D</strong></td><td class="num">$-1{,}5\text{ a }-0{,}5$</td><td class="num">10,0</td></tr>
+                <tr><td class="num"><strong>E</strong></td><td class="num">$-0{,}5\text{ a }+1{,}5$</td><td class="num">5,0</td></tr>
+                <tr><td class="num"><strong>F</strong></td><td class="num">$&gt; +1{,}5$</td><td class="num">2,5</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2" class="num">$u_{10}$ (m/s)</th>
+                  <th colspan="3" class="num">Dia (Radiació solar)</th>
+                  <th colspan="2" class="num">Nit (Nuvolositat)</th>
+                </tr>
+                <tr>
+                  <th class="num">Alta</th><th class="num">Mod.</th><th class="num">Baixa</th>
+                  <th class="num">$&gt;50\%$</th><th class="num">$&lt;50\%$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">$&lt; 2$</td><td class="num">A</td><td class="num">A-B</td><td class="num">B</td><td class="num">E</td><td class="num">F</td></tr>
+                <tr><td class="num">2–3</td><td class="num">A-B</td><td class="num">B</td><td class="num">C</td><td class="num">E</td><td class="num">F</td></tr>
+                <tr><td class="num">3–5</td><td class="num">B</td><td class="num">B-C</td><td class="num">C</td><td class="num">D</td><td class="num">E</td></tr>
+                <tr><td class="num">5–6</td><td class="num">C</td><td class="num">C-D</td><td class="num">D</td><td class="num">D</td><td class="num">D</td></tr>
+                <tr><td class="num">$&gt; 6$</td><td class="num">C</td><td class="num">D</td><td class="num">D</td><td class="num">D</td><td class="num">D</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Regles clau de la taula de Pasquill (Diap. 78)</div>
+          <ul>
+            <li><strong>Cel totalment cobert (100% nuvolositat):</strong> sempre s'assigna <strong>estabilitat D (neutra)</strong>, tant de dia com de nit i amb independència de la velocitat del vent.</li>
+            <li><strong>Definició de «nit»:</strong> des d'1 hora abans de la posta de sol fins a 1 hora després de la sortida.</li>
+            <li><strong>Vents forts ($&gt;6\ \text{m/s}$):</strong> la turbulència mecànica domina sobre la tèrmica i tendeix a neutralitzar l'atmosfera (classe <strong>D</strong>).</li>
+          </ul>
+        </div>
+
+        <h3 id="s2-2">2.2. Variació vertical de la velocitat del vent ($u_z$)</h3>
+        <p>
+          Per fregament amb la superfície, la velocitat del vent creix amb l'alçada $z$ i depèn de la rugositat del terreny (rural vs. urbà) i de l'estabilitat (diap. 79). Donat el vent mesurat en torre meteorològica a $z_{10} = 10\ \text{m}$, la velocitat a l'alçada de la xemeneia $z$ és:
+        </p>
+
+        <div class="grid-2">
+          <div class="eq-card" style="margin:0;display:flex;flex-direction:column;justify-content:center;">
+            <span class="eq-label">Llei potencial del perfil de vent (Diap. 79)</span>
+            $$u_z = u_{10}\cdot \left(\frac{z}{z_{10}}\right)^p$$
+            <p style="font-size:0.8rem;color:#64748b;margin:6px 0 0;">$z_{10} = 10\ \text{m}$ · $z$: alçada de xemeneia ($H$)</p>
+          </div>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">Classe Pasquill</th>
+                  <th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">E</th><th class="num">F</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>$p$ (Entorn rural)</strong></td><td class="num">0,07</td><td class="num">0,07</td><td class="num">0,10</td><td class="num">0,15</td><td class="num">0,35</td><td class="num">0,55</td></tr>
+                <tr><td><strong>$p$ (Entorn urbà)</strong></td><td class="num">0,15</td><td class="num">0,15</td><td class="num">0,20</td><td class="num">0,25</td><td class="num">0,55</td><td class="num">0,55</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Sobreelevació del plomall ($\Delta H$) i alçada efectiva ($H_e$)</h2>
+        <p>
+          En sortir per la xemeneia (alçada geomètrica $H$, diàmetre interior $d$), el gas ascendeix inicialment per <strong>impuls cinètic</strong> (velocitat de sortida $u_f$) i <strong>flotabilitat tèrmica</strong> (menor densitat per estar a temperatura $T_f &gt; T_a$), fins que el vent horitzontal $u$ l'inclina. La suma de $H$ i aquesta sobreelevació $\Delta H$ defineix l'<strong>alçada efectiva del plomall</strong>:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Alçada efectiva i Equació de Davidson–Bryant (Diap. 82)</span>
+          $$H_e = H + \Delta H \qquad;\qquad \Delta H = d\cdot \left(\frac{u_f}{u}\right)^{1{,}4}\cdot \left(1 + \frac{T_f - T_a}{T_f}\right)$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuïció física i criteri de disseny de xemeneies</div>
+          <ul>
+            <li><strong>Variables i unitats:</strong> $d$ diàmetre intern boca de xemeneia ($\text{m}$); $u_f$ velocitat de sortida de fums ($\text{m/s}$); $u$ velocitat del vent a alçada $H$ ($\text{m/s}$); $T_f$ temperatura de fums i $T_a$ temperatura ambient <strong>en Kelvin ($\text{K}$)</strong>.</li>
+            <li><strong>Efecte del vent $u$:</strong> com més gran és $u$, menor és $\Delta H$ (el vent «tomba» abans el plomall), tot i que un major $u$ també dilueix més el contaminant ($C \propto 1/u$).</li>
+            <li><strong>Regla d'edificis propers (diap. 82):</strong> per evitar turbulències d'estela (<em>building downwash</em>) que arrosseguin el fum al sòl, <strong>$H$ ha de ser $2\text{ a }2{,}5$ vegades l'alçada de l'edifici més pròxim</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Model Gaussià de dispersió atmosfèrica</h2>
+
+        <h3 id="s4-1">4.1. Classificació de models i hipòtesis del Model Gaussià</h3>
+        <p>
+          Un <strong>model de dispersió</strong> és una representació matemàtica del transport i dilució atmosfèrica. Es distingeixen dues famílies: <strong>models climatològics</strong> (llargs períodes i centenars de km, mesoescala — fora de l'abast de TMAiS) i <strong>models a curt termini</strong> (microescala, <strong>$&lt;10\ \text{km}$</strong>), l'estàndard clàssic dels quals és el <strong>Model Gaussià</strong>.
+        </p>
+        <p>
+          <strong>Sis hipòtesis fonamentals del Model Gaussià (diap. 86–87):</strong>
+        </p>
+        <ol>
+          <li><strong>Emissió contínua i constant:</strong> cabal màssic $Q$ constant en el temps.</li>
+          <li><strong>Conservació de la massa:</strong> no hi ha sedimentació, pluja ni reacció química; el contaminant que toca el sòl es <strong>reflecteix totalment</strong> cap a l'atmosfera.</li>
+          <li><strong>Condicions meteorològiques estacionàries:</strong> vent $u$ i estabilitat constants entre focus i receptor.</li>
+          <li><strong>Densitat neutra:</strong> densitat de l'emissió igual a la de l'aire (després de la sobreelevació $\Delta H$).</li>
+          <li><strong>Transport pur en $x$:</strong> el contaminant avança a la velocitat del vent $u$ sense difusió longitudinal en $x$.</li>
+          <li><strong>Perfils gaussians (mitjana d'1 hora):</strong> en els plans perpendiculars al vent ($y$ horitzontal i $z$ vertical) la concentració segueix distribucions gaussianes amb desviacions típiques $\sigma_y$ i $\sigma_z$. Convencionalment, el <strong>límit visible del plomall</strong> es pren en $0{,}1\,C_{\max}$ (a $\pm 2{,}15\,\sigma_y$ i $\pm 2{,}15\,\sigma_z$).</li>
+        </ol>
+
+        <h3 id="s4-2">4.2. Equació general i variants operatives (Diap. 90–95)</h3>
+        <p>
+          Amb origen $(0,0,0)$ a la base de la xemeneia, eix $x$ en direcció del vent, $y$ perpendicular horitzontal i $z$ vertical cap amunt, la concentració d'immissió $C(x,y,z,H_e)$ (en $\text{g/m}^3$ si $Q$ està en $\text{g/s}$) ve donada per:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Equació general del Model Gaussià (amb reflexió al sòl)</span>
+          $$C(x,y,z,H_e) = \frac{Q}{2\pi\,u\,\sigma_y\,\sigma_z}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]\cdot \left\{\exp\!\left[-\frac{1}{2}\left(\frac{z - H_e}{\sigma_z}\right)^2\right] + \exp\!\left[-\frac{1}{2}\left(\frac{z + H_e}{\sigma_z}\right)^2\right]\right\}$$
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:32%;">Cas particular (Diap. 95)</th>
+                <th style="width:68%;">Equació simplificada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A nivell del sòl ($z = 0$)</strong></td>
+                <td>$$C(x,y,0,H_e) = \frac{Q}{\pi\,u\,\sigma_y\,\sigma_z}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]\cdot \exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$</td>
+              </tr>
+              <tr>
+                <td><strong>Sòl i eix del plomall ($y=0, z=0$)</strong></td>
+                <td>$$C(x,0,0,H_e) = \frac{Q}{\pi\,u\,\sigma_y\,\sigma_z}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$</td>
+              </tr>
+              <tr>
+                <td><strong>Màxima concentració al sòl</strong><br/><small>(sempre a sotavent sobre $y = 0$)</small></td>
+                <td>
+                  1) Condició: $\displaystyle \sigma_z(x_{C_{\max}}) = \frac{H_e}{\sqrt{2}} \;\longrightarrow\;$ aïllar $x_{C_{\max}}$ i calcular $\sigma_y(x_{C_{\max}})$.<br/>
+                  2) Valor màxim: $\displaystyle C(x_{C_{\max}},0,0,H_e) = \frac{Q}{\pi\,u\,e\,\sigma_y\,\sigma_z}$ &nbsp;($e \approx 2{,}7183$)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Emissió a nivell del sòl ($H_e = 0$)</strong></td>
+                <td>
+                  General: $\displaystyle C(x,y,z,0) = \frac{Q}{\pi\,u\,\sigma_y\,\sigma_z}\exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]\exp\!\left[-\frac{1}{2}\left(\frac{z}{\sigma_z}\right)^2\right]$<br/>
+                  A l'eix ($y=0, z=0$): $\displaystyle C(x,0,0,0) = \frac{Q}{\pi\,u\,\sigma_y\,\sigma_z}$
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s4-3">4.3. Coeficients de dispersió de Pasquill-Gifford ($\sigma_y, \sigma_z$)</h3>
+        <p>
+          $\sigma_y$ (dispersió horitzontal) i $\sigma_z$ (dispersió vertical) creixen amb la distància sotavent $x$ i amb la inestabilitat atmosfèrica. A TMAiS s'empren habitualment les <strong>correlacions numèriques</strong> (diap. 94, amb <strong>$x$ en metres</strong> per obtenir $\sigma_y, \sigma_z$ en metres):
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">Estabilitat</th>
+                <th class="num">$a$ ($\sigma_y = a\cdot x^b$)</th>
+                <th class="num">$b$</th>
+                <th class="num">$c$ ($\sigma_z = c\cdot x^d$)</th>
+                <th class="num">$d$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num"><strong>A</strong> (Molt inestable)</td><td class="num">0,527</td><td class="num">0,865</td><td class="num">0,28</td><td class="num">0,90</td></tr>
+              <tr><td class="num"><strong>B</strong> (Inestable)</td><td class="num">0,371</td><td class="num">0,866</td><td class="num">0,23</td><td class="num">0,85</td></tr>
+              <tr><td class="num"><strong>C</strong> (Lleug. inestable)</td><td class="num">0,209</td><td class="num">0,897</td><td class="num">0,22</td><td class="num">0,80</td></tr>
+              <tr><td class="num"><strong>D</strong> (Neutra)</td><td class="num">0,128</td><td class="num">0,905</td><td class="num">0,20</td><td class="num">0,76</td></tr>
+              <tr><td class="num"><strong>E</strong> (Lleug. estable)</td><td class="num">0,098</td><td class="num">0,902</td><td class="num">0,15</td><td class="num">0,73</td></tr>
+              <tr><td class="num"><strong>F</strong> (Estable)</td><td class="num">0,065</td><td class="num">0,902</td><td class="num">0,12</td><td class="num">0,67</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="img/fig9_pasquill_gifford_sigmas.svg" alt="Coeficients de dispersió de Pasquill-Gifford" />
+          <figcaption><strong>Figura 4.1.</strong> Correlacions de Pasquill-Gifford per a $\sigma_y$ i $\sigma_z$ en escala log-log (classes A–F).</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuïció física — Com afecta canviar $H_e$, $u$ o l'estabilitat?</div>
+          <ul>
+            <li><strong>Augmentar $H_e$ (xemeneia més alta o gasos més calents):</strong> redueix dràsticament el pic $C_{\max}$ al sòl (aprox. $\propto 1/H_e^2$) i allunya $x_{C_{\max}}$ del focus.</li>
+            <li><strong>Atmosfera més inestable (A enfront d'F):</strong> $\sigma_z$ creix molt més ràpid → el plomall toca el sòl molt <strong>més a prop</strong> ($x_{C_{\max}}$ menor), però es dilueix ràpidament a llargues distàncies. En classe <strong>F</strong> el plomall triga quilòmetres a baixar.</li>
+            <li><strong>Compte amb el factor $2$ en passar a $z=0$!:</strong> A l'equació general apareix $2\pi$ al denominador, però en avaluar en $z=0$ les dues exponencials en $z$ se sumen ($e^{-\dots} + e^{-\dots} = 2\,e^{-\dots}$), cancel·lant el $2$ i deixant <strong>$\pi\,u\,\sigma_y\,\sigma_z$</strong> (efecte de la reflexió total al sòl).</li>
+          </ul>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — Models de dispersió en enginyeria ambiental actual</div>
+          <p>
+            Tot i que el <strong>Model Gaussià de Pasquill-Gifford</strong> continua sent la base conceptual de tota l'enginyeria atmosfèrica, els estudis regulatoris actuals (EIA i Autoritzacions Ambientals Integrades) utilitzen programari de nova generació que substitueix les classes discretes A–F per paràmetres continus de capa límit (longitud de Monin-Obukhov) i considera terreny complex i edificis: <strong>AERMOD</strong> (estàndard regulatori US EPA per a curt abast), <strong>CALPUFF</strong> (model lagrangià de bufades per a terreny complex i $&gt;50\ \text{km}$), <strong>ADMS</strong> (Europa) i simulacions <strong>CFD</strong> en entorns urbans densos.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 5 -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Casos especials: emissions en línia i capa d'inversió</h2>
+
+        <h3 id="s5-1">5.1. Emissions en línia i emissions superficials (Diap. 96)</h3>
+        <p>
+          Per a una <strong>font lineal infinita</strong> (ex. una autopista amb trànsit continu, caracteritzada per una taxa d'emissió lineal $q$ en $\text{g/(m}\cdot\text{s)}$), la dispersió lateral en $y$ es compensa al llarg de la línia i desapareix $\sigma_y$. Per a <strong>emissions superficials</strong> (ex. una ciutat o zona industrial) s'aplica el <strong>principi de superposició</strong> (sumant focus elementals).
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Concentració a nivell del sòl ($z=0$) per font lineal infinita (Diap. 96)</span>
+          $$\text{Vent perpendicular:}\quad C(x,0,H_e) = \frac{2\,q}{\sqrt{2\pi}\,\sigma_z\,u}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$
+          $$\text{Vent oblic (angle }\phi\text{ amb la línia):}\quad C(x,0,H_e) = \frac{2\,q}{\sin\phi\cdot \sqrt{2\pi}\,\sigma_z\,u}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$
+        </div>
+
+        <h3 id="s5-2">5.2. Dispersió sota una capa d'inversió tèrmica a alçada $L$ (Diap. 97)</h3>
+        <p>
+          Si existeix una <strong>capa d'inversió tèrmica</strong> actuant com a sostre impermeable a una alçada $L &gt; H_e$, el plomall es reflecteix cap avall en assolir-la. Es defineixen <strong>3 zones</strong> segons la distància crítica $x_L$ (on $\sigma_z(x_L) = 0{,}47\,(L - H_e)$):
+        </p>
+        <ul>
+          <li><strong>Zona 1 ($x &lt; x_L$):</strong> el plomall encara no nota el sostre → <strong>dispersió gaussiana normal</strong>.</li>
+          <li><strong>Zona 2 ($x_L &lt; x &lt; 2x_L$):</strong> zona de transició amb reflexions múltiples (interpolació entre zona 1 i 3).</li>
+          <li><strong>Zona 3 ($x &gt; 2x_L$):</strong> mescla vertical completa entre el sòl i $L$ (<strong>no hi ha dispersió en $z$</strong>; distribució uniforme en alçada $L$, només gaussiana en $y$).</li>
+        </ul>
+
+        <div class="eq-card">
+          <span class="eq-label">Distància crítica $x_L$ i concentració en zona totalment mesclada ($x &gt; 2x_L$)</span>
+          $$x_L = \left(\frac{0{,}47\cdot(L - H_e)}{c}\right)^{1/d} \qquad;\qquad C(x,y,L) = \frac{Q}{\sqrt{2\pi}\,u\,\sigma_y\,L}\cdot \exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]$$
+        </div>
+
+        <figure>
+          <img src="img/fig10_dispersion_gaussiana_inversion.svg" alt="Corba gaussiana i dispersió sota capa d'inversió" />
+          <figcaption><strong>Figura 5.1.</strong> Efecte de $\sigma$ sobre la campana gaussiana (esquerra) i esquema de les 3 zones de dispersió sota una capa d'inversió a alçada $L$ (dreta).</figcaption>
+        </figure>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 A la indústria real — Per què dissenyar la xemeneia continua sent clau juntament amb la depuració?</div>
+          <p>
+            La filosofia ambiental moderna prioritza sempre <strong>depurar en focus</strong> (la dilució no substitueix el tractament), però el disseny de xemeneia ($H$, diàmetre $d$, velocitat $u_f \ge 15\text{–}20\ \text{m/s}$ per evitar <em>stack-tip downwash</em> i regla $H \ge 2\text{–}2{,}5\,H_{\text{edif}}$) continua sent obligatori en projectes industrials per garantir que les emissions residuals després dels filtres no generin episodis locals d'immissió ni males olors sota inversions tèrmiques.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoavaluació ràpida — Blocs 2 a 5</h4>
+          <details>
+            <summary>1. A l'equació de Davidson–Bryant, quin error greu ocorre si introduïm $T_f$ i $T_a$ en graus Celsius en lloc de Kelvin?</summary>
+            <div class="quiz-ans">El denominador $T_f$ a $\frac{T_f - T_a}{T_f}$ canviaria completament el valor del quocient (fins i tot podria anul·lar-se o ser negatiu!). Sempre s'han d'usar temperatures absolutes en <strong>Kelvin ($\text{K}$)</strong>.</div>
+          </details>
+          <details>
+            <summary>2. Per què al Model Gaussià per a $z = 0$ desapareix el factor $2$ que figurava a $2\pi u \sigma_y \sigma_z$?</summary>
+            <div class="quiz-ans">Per la hipòtesi de <strong>reflexió total al sòl</strong>: en substituir $z = 0$, els dos termes verticals $\exp[-\frac{1}{2}(-H_e/\sigma_z)^2] + \exp[-\frac{1}{2}(H_e/\sigma_z)^2]$ són idèntics i sumen $2\,\exp[-\frac{1}{2}(H_e/\sigma_z)^2]$, cancel·lant el $2$ del denominador.</div>
+          </details>
+          <details>
+            <summary>3. Sota una capa d'inversió a alçada $L$, per què la concentració per a $x &gt; 2x_L$ ja no depèn de $z$ ni de $\sigma_z$?</summary>
+            <div class="quiz-ans">Perquè després de múltiples reflexions entre el sòl i el sostre d'inversió $L$, el contaminant queda <strong>uniformement mesclat en tota l'alçada $L$</strong>; a partir de $2x_L$ només continua diluint-se horitzontalment ($\sigma_y$).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 6: FITXA RESUM VISUAL 1 PÀGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:5px;">
+          <span class="badge">Fitxa Resum Visual · 1 Pàgina A4</span>
+          <span class="badge badge-slate">TMAiS · Tema 3 (Part 2 — Dispersió)</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:2px;margin-bottom:8px;font-size:1.2rem;">
+          <span class="sec-num">06</span> Mapa condensat de Dispersió Atmosfèrica (repàs 5 min)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Estabilitat i Plomalls</h4>
+            <ul>
+              <li><strong>Adiabàtic sec:</strong> $-9{,}8\ ^\circ\text{C/km}$ ($-g/C_p$); <strong>humit:</strong> $\approx -7\ ^\circ\text{C/km}$.</li>
+              <li><strong>Superadiabàtic</strong> ($&lt;-9{,}8$) → inestable → <em>Looping</em> (dilució ràpida).</li>
+              <li><strong>Subadiabàtic / Isotèrmic</strong> → estable → <em>Coning</em> (dilució lenta).</li>
+              <li><strong>Inversió ($dT/dz&gt;0$)</strong> → molt estable → <em>Fanning</em> (sense mescla $z$).</li>
+              <li><strong>Fumigation:</strong> inversió a dalt + inestable a baix → fum al sòl (perillós).</li>
+              <li><strong>Pasquill:</strong> A (molt inest.) → D (neutra) → F (estable). <strong>100% nuvolós = D</strong> sempre.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Vent i Sobreelevació</h4>
+            <ul>
+              <li><strong>Perfil de vent:</strong> $u_z = u_{10}\,(z/10)^p$ (rural: $p=0{,}07\text{–}0{,}55$; urbà: $p=0{,}15\text{–}0{,}55$).</li>
+              <li><strong>Alçada efectiva:</strong> $H_e = H + \Delta H$.</li>
+              <li><strong>Davidson–Bryant:</strong> $\Delta H = d\left(\dfrac{u_f}{u}\right)^{1{,}4}\left(1 + \dfrac{T_f - T_a}{T_f}\right)$ ($T$ en <strong>K</strong>!).</li>
+              <li><strong>Edificis propers:</strong> $H = 2\text{ a }2{,}5 \times H_{\text{edifici}}$.</li>
+              <li><strong>Límit plomall:</strong> $0{,}1\,C_{\max}$ a $\pm 2{,}15\sigma_y$ i $\pm 2{,}15\sigma_z$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Hipòtesis i Equacions Gaussianes</h4>
+            <ul>
+              <li><strong>6 hipòtesis:</strong> $Q$ contínua/constant; massa conservada + reflexió sòl; meteo estacionària; $\rho_{\text{em}}=\rho_{\text{aire}}$; sense difusió en $x$; perfils gaussians (mitjana 1 h) en $y,z$.</li>
+              <li><strong>Sòl ($z=0$):</strong> $C(x,y,0,H_e)=\dfrac{Q}{\pi u \sigma_y \sigma_z}e^{-\frac{1}{2}(y/\sigma_y)^2}e^{-\frac{1}{2}(H_e/\sigma_z)^2}$.</li>
+              <li><strong>Màxim sòl ($y=0$):</strong> $\sigma_z(x_{C_{\max}})=\dfrac{H_e}{\sqrt{2}} \Rightarrow C_{\max}=\dfrac{Q}{\pi u e \sigma_y \sigma_z}$.</li>
+              <li><strong>Emissió al sòl ($H_e=0, y=z=0$):</strong> $C=\dfrac{Q}{\pi u \sigma_y \sigma_z}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Línia i Inversió Tèrmica ($L$)</h4>
+            <ul>
+              <li><strong>Font lineal infinita ($z=0$):</strong> $C = \dfrac{2q}{\sin\phi\,\sqrt{2\pi}\,\sigma_z\,u}\exp\!\left[-\dfrac{1}{2}\left(\dfrac{H_e}{\sigma_z}\right)^2\right]$ ($\sin\phi=1$ si perpendicular).</li>
+              <li><strong>Àrea:</strong> principi de superposició.</li>
+              <li><strong>Inversió a alçada $L$:</strong> $x_L = \left(\dfrac{0{,}47(L-H_e)}{c}\right)^{1/d}$.</li>
+              <li>$x&lt;x_L$: normal · $x_L&lt;x&lt;2x_L$: transició · $x&gt;2x_L$: uniforme en $z$:
+                $C(x,y,L)=\dfrac{Q}{\sqrt{2\pi}\,u\,\sigma_y\,L}\exp\!\left[-\dfrac{1}{2}\left(\dfrac{y}{\sigma_y}\right)^2\right]$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin:6px 0 0;">
+          <table style="font-size:0.76rem;">
+            <thead>
+              <tr>
+                <th class="num">Pasquill</th>
+                <th class="num">$p$ rural</th>
+                <th class="num">$p$ urbà</th>
+                <th class="num">$a$ ($\sigma_y=ax^b$)</th>
+                <th class="num">$b$</th>
+                <th class="num">$c$ ($\sigma_z=cx^d$)</th>
+                <th class="num">$d$</th>
+                <th class="num">$dT/dz$ ($^\circ\text{C/100m}$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num"><strong>A</strong></td><td class="num">0,07</td><td class="num">0,15</td><td class="num">0,527</td><td class="num">0,865</td><td class="num">0,28</td><td class="num">0,90</td><td class="num">$&lt; -1{,}9$</td></tr>
+              <tr><td class="num"><strong>B</strong></td><td class="num">0,07</td><td class="num">0,15</td><td class="num">0,371</td><td class="num">0,866</td><td class="num">0,23</td><td class="num">0,85</td><td class="num">$-1{,}9\text{ a }-1{,}7$</td></tr>
+              <tr><td class="num"><strong>C</strong></td><td class="num">0,10</td><td class="num">0,20</td><td class="num">0,209</td><td class="num">0,897</td><td class="num">0,22</td><td class="num">0,80</td><td class="num">$-1{,}7\text{ a }-1{,}5$</td></tr>
+              <tr><td class="num"><strong>D</strong></td><td class="num">0,15</td><td class="num">0,25</td><td class="num">0,128</td><td class="num">0,905</td><td class="num">0,20</td><td class="num">0,76</td><td class="num">$-1{,}5\text{ a }-0{,}5$</td></tr>
+              <tr><td class="num"><strong>E</strong></td><td class="num">0,35</td><td class="num">0,55</td><td class="num">0,098</td><td class="num">0,902</td><td class="num">0,15</td><td class="num">0,73</td><td class="num">$-0{,}5\text{ a }+1{,}5$</td></tr>
+              <tr><td class="num"><strong>F</strong></td><td class="num">0,55</td><td class="num">0,55</td><td class="num">0,065</td><td class="num">0,902</td><td class="num">0,12</td><td class="num">0,67</td><td class="num">$&gt; +1{,}5$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </article>
+</template>
+
+<script>
+  (function () {
+    const tocNav = document.getElementById('toc-nav');
+    const mainEl = document.getElementById('main-content');
+    const tocBtn = document.getElementById('toggle-toc-btn');
+    const langBtn = document.getElementById('toggle-lang-btn');
+
+    const esTocHTML = tocNav.innerHTML;
+    const esMainHTML = mainEl.innerHTML;
+    let currentLang = 'es';
+
+    function renderMath() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function updateTocBtnLabel() {
+      const hidden = document.body.classList.contains('toc-hidden');
+      if (currentLang === 'es') {
+        tocBtn.textContent = hidden ? '☰ Mostrar índice' : '☰ Ocultar índice';
+      } else {
+        tocBtn.textContent = hidden ? '☰ Mostrar índex' : '☰ Ocultar índex';
+      }
+    }
+
+    tocBtn.addEventListener('click', () => {
+      document.body.classList.toggle('toc-hidden');
+      updateTocBtnLabel();
+    });
+
+    langBtn.addEventListener('click', () => {
+      if (currentLang === 'es') {
+        tocNav.innerHTML = document.getElementById('tpl-ca-toc').innerHTML;
+        mainEl.innerHTML = document.getElementById('tpl-ca-main').innerHTML;
+        document.documentElement.lang = 'ca';
+        currentLang = 'ca';
+        langBtn.textContent = '🌐 Español (ES)';
+      } else {
+        tocNav.innerHTML = esTocHTML;
+        mainEl.innerHTML = esMainHTML;
+        document.documentElement.lang = 'es';
+        currentLang = 'es';
+        langBtn.textContent = '🌐 Català (CA)';
+      }
+      updateTocBtnLabel();
+      renderMath();
+    });
+
+    window.addEventListener('DOMContentLoaded', renderMath);
+    window.addEventListener('load', renderMath);
+  })();
+</script>
 </body>
 </html>

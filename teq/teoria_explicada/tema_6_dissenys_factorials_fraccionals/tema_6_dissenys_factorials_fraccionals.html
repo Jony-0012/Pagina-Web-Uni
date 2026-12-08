@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 6 · Dissenys Factorials Fraccionals — TEQ (UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root { --bg-page:#f8fafc; --bg-card:#fff; --text-main:#1e293b; --text-muted:#475569; --border:#e2e8f0; --navy:#0f172a;
+      --teal-bg:#f0fdfa; --teal-bd:#0f766e; --teal-tx:#115e59; --violet-bg:#f5f3ff; --violet-bd:#6d28d9; --violet-tx:#4c1d95;
+      --blue-bg:#eff6ff; --blue-bd:#2563eb; --blue-tx:#1e40af; --red-bg:#fef2f2; --red-bd:#dc2626; --red-tx:#991b1b;
+      --green-bg:#ecfdf5; --green-bd:#059669; --green-tx:#065f46; --sidebar-w:270px; --radius:10px; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15.5px;line-height:1.68;color:var(--text-main);background:var(--bg-page)}
+    code,.mono{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#f1f5f9;color:#0f172a;padding:.12em .38em;border-radius:5px}
+    .layout{display:flex;min-height:100vh}
+    nav.toc{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;overflow-y:auto;background:#0f172a;color:#cbd5e1;padding:24px 18px 32px;border-right:1px solid #1e293b;z-index:50}
+    .toc-brand{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#38bdf8;margin-bottom:6px}
+    .toc-title{font-size:15px;font-weight:700;color:#fff;line-height:1.35;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #1e293b}
+    .toc ul{list-style:none;margin:0;padding:0} .toc li{margin-bottom:4px}
+    .toc a{display:block;padding:6px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;font-size:13px;line-height:1.35}
+    .toc a:hover{background:#1e293b;color:#fff}
+    .toc-footer{margin-top:22px;padding-top:14px;border-top:1px solid #1e293b;font-size:11.5px;color:#64748b}
+    main.content{margin-left:var(--sidebar-w);flex:1;max-width:960px;padding:36px 46px 72px}
+    header.hero{background:linear-gradient(135deg,#0f172a 0%,#0e7490 100%);color:#fff;border-radius:14px;padding:32px 36px;margin-bottom:34px;box-shadow:0 10px 28px rgba(15,23,42,.12)}
+    .hero-kicker{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+    header.hero h1{margin:0 0 10px;font-size:29px;line-height:1.2;font-weight:800}
+    header.hero p.lead{margin:0 0 18px;font-size:15.5px;color:#cffafe;max-width:72ch}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+    .hero-pill{font-size:12px;font-weight:600;background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:6px;color:#f1f5f9}
+    section.chapter{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:28px 32px;margin-bottom:26px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+    h2{margin:0 0 14px;font-size:22px;font-weight:800;color:var(--navy);padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px}
+    .sec-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#0e7490;color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+    h3{margin:22px 0 8px;font-size:17px;font-weight:700;color:#0f172a}
+    p{margin:0 0 12px} ul,ol{margin:0 0 14px;padding-left:22px} li{margin-bottom:6px}
+    .callout{border-radius:var(--radius);padding:15px 18px;margin:18px 0;border-left:4px solid;border-top:1px solid rgba(0,0,0,.04);border-right:1px solid rgba(0,0,0,.04);border-bottom:1px solid rgba(0,0,0,.04)}
+    .callout-title{font-weight:700;font-size:14.5px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+    .callout p:last-child,.callout ul:last-child{margin-bottom:0}
+    .callout.quan{background:var(--teal-bg);border-left-color:var(--teal-bd)} .callout.quan .callout-title{color:var(--teal-tx)}
+    .callout.error{background:var(--red-bg);border-left-color:var(--red-bd)} .callout.error .callout-title{color:var(--red-tx)}
+    .callout.mes{background:var(--green-bg);border-left-color:var(--green-bd)} .callout.mes .callout-title{color:var(--green-tx)}
+    figure{margin:20px 0;padding:14px;background:#fff;border:1px solid var(--border);border-radius:10px;text-align:center}
+    figure img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px}
+    figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--text-muted);text-align:left;padding-top:8px;border-top:1px solid #f1f5f9}
+    figcaption strong{color:var(--navy)}
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.6px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+    thead th{background:#0f172a;color:#fff;font-weight:600;text-align:left;padding:9px 11px;font-size:12.8px}
+    tbody td{padding:8px 11px;border-top:1px solid var(--border);vertical-align:top}
+    tbody tr:nth-child(even){background:#f8fafc}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.4px;font-weight:700}
+    .badge-amber{background:#fef3c7;color:#92400e} .badge-blue{background:#dbeafe;color:#1e40af} .badge-green{background:#dcfce7;color:#166534}
+    .quiz-block{margin-top:22px;padding-top:16px;border-top:2px dashed #cbd5e1}
+    .quiz-header{font-size:15px;font-weight:800;color:#0f172a;margin:0 0 10px}
+    details.case-check{background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:12px 15px;margin-bottom:10px}
+    details.case-check summary{cursor:pointer;font-weight:600;font-size:14.2px;color:#0f172a;list-style:none;display:flex;gap:8px}
+    details.case-check summary::before{content:"▸";color:#0e7490;font-weight:800}
+    details.case-check[open] summary::before{transform:rotate(90deg)}
+    .case-answer{margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:14px;color:#334155}
+    section.decision-map{background:#fff;border:2px solid #0e7490;border-radius:14px;padding:22px 24px;margin-top:30px}
+    section.decision-map h2{border-bottom-color:#a5f3fc;margin-bottom:12px;font-size:20px}
+    @media(max-width:960px){nav.toc{display:none} main.content{margin-left:0;padding:20px 18px 48px}}
+    @page{size:A4;margin:16mm 15mm}
+    @media print{
+      *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+      body{background:#fff!important;font-size:10pt;line-height:1.48}
+      nav.toc{display:none!important} main.content{margin-left:0!important;max-width:100%!important;padding:0!important}
+      header.hero{padding:18px 22px;margin-bottom:16px;box-shadow:none;break-inside:avoid}
+      section.chapter{border:1px solid #cbd5e1;box-shadow:none;padding:14px 17px;margin-bottom:13px}
+      h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+      .callout,figure,details.case-check,table{break-inside:avoid;page-break-inside:avoid}
+      figure{padding:9px;margin:10px 0} figure img{max-height:108mm;width:auto}
+      section.decision-map{break-before:page;page-break-before:always;padding:15px 17px;margin-top:0}
+      section.decision-map table{font-size:8.6pt;margin:8px 0}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
+    <h1 class="toc-title">Tema 6 · Factorials Fraccionals ($2^{k-p}$)</h1>
+    <ul>
+      <li><a href="#sec-1">1. Per què fraccionar? (Principi d'escassetat)</a></li>
+      <li><a href="#sec-2">2. Confusió (aliasing) i Resolució (III, IV, V)</a></li>
+      <li><a href="#sec-3">3. Com desconfondre i projectar un disseny</a></li>
+      <li><a href="#sec-4">4. Mapa de decisió (1 pàgina)</a></li>
+    </ul>
+    <div class="toc-footer">Avaluar 7 factors en només 8 o 16 proves en lloc de 128!</div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 6</div>
+      <h1>Dissenys Factorials Fraccionals ($2^{k-p}$)</h1>
+      <p class="lead">
+        Quan tens 7 factors sospitosos, un factorial complet exigiria $2^7 = 128$ proves —sovint massa car i lent. Els
+        <strong>dissenys factorials fraccionals</strong> aprofiten el principi de Pareto per testar tots 7 factors en només
+        <strong>8 o 16 experiments</strong>, pagant un preu controlat: la <em>confusió (aliasing)</em>.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Principi d'escassetat d'efectes</span>
+        <span class="hero-pill">Confusió (Aliasing)</span>
+        <span class="hero-pill">Resolució III · IV · V</span>
+        <span class="hero-pill">Projecció i desconfusió</span>
+      </div>
+    </header>
+
+    <section class="chapter" id="sec-1">
+      <h2><span class="sec-num">1</span> La idea genial: per què no cal fer totes les $2^k$ proves?</h2>
+      <p>
+        En un factorial complet de 7 factors (128 proves), més de 100 graus de llibertat es malgasten estimant interaccions de
+        3, 4, 5, 6 o 7 factors que a la pràctica gairebé mai no existeixen! Pel <strong>principi d'escassetat d'efectes</strong>
+        (Pareto aplicat al DOE), només uns pocs efectes principals i interaccions dobles governen el procés.
+      </p>
+      <figure>
+        <img src="./img/t6_01_cub_complet_vs_fraccional.png" alt="Comparativa entre cub complet 2^3 i mitja fracció 2^{3-1}" />
+        <figcaption><strong>Figura 1.1.</strong> En un disseny $2^{3-1}$ (4 proves en lloc de 8), triant les 4 cantonades alternades mantenim un equilibri perfecte: cada cara del cub conté exactament 2 proves!</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" id="sec-2">
+      <h2><span class="sec-num">2</span> El preu a pagar: Confusió (Aliasing) i Resolució (III, IV, V)</h2>
+      <p>
+        En reduir el nombre de proves a la meitat (o a un quart), alguns efectes queden «enganxats» junts (<strong>confosos</strong>):
+        només podem estimar la seva suma. La <strong>Resolució</strong> del disseny ens diu com de «net» és aquest compromís:
+      </p>
+      <table>
+        <thead><tr><th>Resolució</th><th>Què es confon?</th><th>Quan utilitzar-la?</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-amber">Resolució III</span></td><td>Efectes principals confosos amb <strong>interaccions dobles</strong> (ex. $A + BC$).</td><td>Només per a <strong>cribratge ultra-ràpid</strong> quan sospitem poques interaccions (ex. $2^{7-4}$ en 8 proves).</td></tr>
+          <tr><td><span class="badge badge-blue">Resolució IV</span></td><td>Efectes principals <strong>lliures</strong> d'interaccions dobles! (Només es confonen interaccions dobles entre si: $AB + CD$).</td><td><strong>El punt dolç industrial</strong> per a cribratge segur (ex. $2^{7-3}$ o $2^{6-2}$ en 16 proves).</td></tr>
+          <tr><td><span class="badge badge-green">Resolució V</span></td><td>Tant efectes principals com interaccions dobles queden <strong>nets</strong> (només confosos amb triples o superiors).</td><td>Quan volem un model complet amb interaccions dobles sense fer el disseny complet (ex. $2^{5-1}$ en 16 proves).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="chapter" id="sec-3">
+      <h2><span class="sec-num">3</span> Projecció i com desconfondre (estratègia seqüencial)</h2>
+      <p>
+        El superpoder dels dissenys fraccionals és la <strong>projecció</strong>: si estudies 7 factors en 16 proves (Resolució IV)
+        i descobreixes que 4 factors són inerts, en eliminar-los les mateixes 16 proves es converteixen automàticament en un
+        <strong>factorial complet replicat</strong> dels 3 factors actius! I si queda alguna confusió dubtosa (com <code>AB + CE</code>),
+        podem fer una petita segona ronda d'experiments addicionals (<em>fold-over</em> o canvi de signe d'un factor) per desconfondre'ls.
+      </p>
+
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <details class="case-check">
+          <summary>Cas 1 · Vols estudiar 5 factors i pots fer fins a 16 proves. Fas un disseny complet (32 proves) o un fraccional 2⁵⁻¹ de 16 proves (Resolució V)?</summary>
+          <div class="case-answer">
+            <strong>El fraccional $2^{5-1}$ de 16 proves (Resolució V)!</strong> Estalvies la meitat de temps i diners i, com que
+            és Resolució V, tots els 5 efectes principals i totes les 10 interaccions dobles queden completament nets (només
+            confosos amb interaccions triples o quàdruples, que gairebé mai no existeixen).
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter decision-map" id="sec-4">
+      <h2><span class="sec-num">4</span> Mapa de decisió i resum visual — Factorials Fraccionals</h2>
+      <table>
+        <thead><tr><th>Nombre de factors ($k$)</th><th>8 proves</th><th>16 proves</th><th>32 proves</th></tr></thead>
+        <tbody>
+          <tr><td><strong>4 factors</strong></td><td>$2^{4-1}$ (Res. IV)</td><td><strong>Complet $2^4$</strong></td><td>—</td></tr>
+          <tr><td><strong>5 factors</strong></td><td>$2^{5-2}$ (Res. III)</td><td><strong>$2^{5-1}$ (Res. V)</strong></td><td>Complet $2^5$</td></tr>
+          <tr><td><strong>6 factors</strong></td><td>$2^{6-3}$ (Res. III)</td><td><strong>$2^{6-2}$ (Res. IV)</strong></td><td>$2^{6-1}$ (Res. VI)</td></tr>
+          <tr><td><strong>7 factors</strong></td><td>$2^{7-4}$ (Res. III)</td><td><strong>$2^{7-3}$ (Res. IV)</strong></td><td>$2^{7-2}$ (Res. IV)</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

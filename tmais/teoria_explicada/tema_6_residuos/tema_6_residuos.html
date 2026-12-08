@@ -36,12 +36,41 @@
       background: var(--bg);
       display: flex;
     }
+    /* Top-right UI controls */
+    .ui-controls {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+    }
+    .ui-btn {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.16);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ui-btn:hover { background: #1e293b; }
+    .ui-btn.lang-btn { background: var(--primary); border-color: #0c3d4a; }
+    .ui-btn.lang-btn:hover { background: #0c3d4a; }
+
     nav.toc {
       position: fixed; top: 0; left: 0;
       width: 260px; height: 100vh; overflow-y: auto;
       background: #0f172a; color: #e2e8f0;
       padding: 22px 18px; border-right: 1px solid #1e293b; font-size: 13px;
+      transition: transform 0.22s ease;
+      z-index: 900;
     }
+    body.toc-hidden nav.toc { transform: translateX(-100%); }
     nav.toc .brand {
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
       color: #38bdf8; font-weight: 700; margin-bottom: 4px;
@@ -62,6 +91,13 @@
     main {
       margin-left: 260px; width: calc(100% - 260px);
       max-width: 980px; padding: 28px 36px 50px;
+      transition: margin-left 0.22s ease, width 0.22s ease, max-width 0.22s ease;
+    }
+    body.toc-hidden main {
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+      max-width: 980px;
     }
     header.hero {
       background: linear-gradient(135deg, #0f172a 0%, #0f4c5c 100%);
@@ -176,7 +212,7 @@
         background: #fff; font-size: 11.2px; line-height: 1.42; display: block;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
-      nav.toc { display: none !important; }
+      nav.toc, .ui-controls { display: none !important; }
       main { margin-left: 0 !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; }
       header.hero { padding: 14px 18px; margin-bottom: 12px; }
       header.hero h1 { font-size: 18px; }
@@ -203,7 +239,12 @@
 </head>
 <body>
 
-<nav class="toc">
+<div class="ui-controls">
+  <button id="toggle-toc-btn" class="ui-btn" type="button">☰ Ocultar índice</button>
+  <button id="toggle-lang-btn" class="ui-btn lang-btn" type="button">🌐 Català (CA)</button>
+</div>
+
+<nav class="toc" id="toc-nav">
   <div class="brand">TMAiS · 3.º GETI · ETSEIB</div>
   <h1>Tema 6: Residuos: Minimización y Tratamientos</h1>
   <ul>
@@ -218,7 +259,7 @@
   <div class="toc-badge">Basado en <code>Capítol 6 v2.1</code><br>Actualizado normativa 2026</div>
 </nav>
 
-<main>
+<main id="main-content">
   <header class="hero">
     <div class="meta">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · Apuntes Teóricos Sintéticos</div>
     <h1>Tema 6 — Residuos: Minimización y Tratamientos</h1>
@@ -490,6 +531,354 @@
     </div>
   </section>
 </main>
+
+<template id="tpl-ca-toc">
+  <div class="brand">TMAiS · 3r GETI · ETSEIB</div>
+  <h1>Tema 6: Residus: Minimització i Tractaments</h1>
+  <ul>
+    <li><a href="#s1">1. Definició i Classificació</a></li>
+    <li><a href="#s2">2. RSU: Caracterització Física, Química i Tèrmica</a></li>
+    <li><a href="#s3">3. Residus Industrials (CRC) i Jerarquia</a></li>
+    <li><a href="#s4">4. Tractaments Biològics (Compost i Biogàs)</a></li>
+    <li><a href="#s5">5. Tractaments Tèrmics (Incineració)</a></li>
+    <li><a href="#s6">6. Disposició del Rebuig: Abocadors</a></li>
+    <li><a href="#resumen">Fitxa Resum Visual (A4)</a></li>
+  </ul>
+  <div class="toc-badge">Basat en <code>Capítol 6 v2.1</code><br>Actualitzat normativa 2026</div>
+</template>
+
+<template id="tpl-ca-main">
+  <header class="hero">
+    <div class="meta">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · Apunts Teòrics Sintètics</div>
+    <h1>Tema 6 — Residus: Minimització i Tractaments</h1>
+    <p>Classificació de residus, caracterització fisicoquímica i tèrmica d'RSU (Dulong, PCS/PCI, bases u/wf/awf), Catàleg CRC, compostatge, digestió anaeròbica, incineració i abocadors controlats.</p>
+  </header>
+
+  <!-- SECCIÓ 1 -->
+  <section id="s1">
+    <h2><span class="num">01</span> Concepte, Gestió Integral i Classificació de Residus</h2>
+    <p>Segons el <em>Decret Legislatiu 1/2009</em> (Generalitat de Catalunya), un <strong>residu</strong> és qualsevol substància o objecte del qual el seu posseïdor es desprengui o tingui la intenció o l'obligació de desprendre's. Una correcta gestió (emmarcada en SGA com <strong>ISO 14001</strong> i <strong>EMAS</strong>) integra: monitorització de la generació, recollida/separació/transport, valorització i tractament, disposició del rebuig, vigilància d'operacions i abocadors, finançament i subcontractació.</p>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Categoria (per origen)</th><th>Definició i Subclassificació Clau</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>RSU (Municipals)</strong></td><td>Activitats domèstiques, comercials i de serveis en una comunitat urbana.</td></tr>
+        <tr><td><strong>Industrials</strong></td><td>Processos de fabricació/transformació/neteja no municipals. Pel <strong>Decret 152/2017</strong> passen de 3 a <strong>2 grups</strong>: <strong>Perillosos</strong> (abans <em>especials</em>, tòxics/perillosos amb tractament específic) i <strong>No especials</strong> (els antics <em>inerts</em> s'integren en no especials o perillosos segons lixiviació).</td></tr>
+        <tr><td><strong>Sanitaris</strong><br>(Decret 27/1999)</td><td><strong>Grup I:</strong> assimilables a urbans. <strong>Grup II:</strong> sense risc fora del centre, però sí dins (immunodeprimits/estètic). <strong>Grup III:</strong> infecciosos, sang líquida, agulles/punxants, vacunes vives, cultius. <strong>Grup IV:</strong> especials no inclosos en III (medicaments caducats, radioactius).</td></tr>
+        <tr><td><strong>Agrícoles i Ramaders</strong></td><td>Fonamentalment <strong>dejeccions ramaderes</strong> (purins de porcí: Catalunya $6\times 10^6$ caps → $21\times 10^6\ \text{m}^3/\text{any}$; Espanya $19\times 10^6$ → $64\times 10^6$; Europa $120\times 10^6$ → $440\times 10^6$).</td></tr>
+        <tr><td><strong>Mineria i Runes</strong></td><td>Residus extractius i runes de construcció/demolició (<em>enderrocs / runes</em>).</td></tr>
+        <tr><td><strong>Radioactius</strong><br>($\alpha, \beta, \gamma$)</td><td><strong>Baixa i Mitjana Activitat:</strong> baixa activitat específica, no generen calor, $\beta/\gamma$ amb $T_{1/2} &lt; 30\ \text{anys}$ i emissors $\alpha &lt; 0,37\ \text{GBq/t}$. <strong>Alta Activitat:</strong> desprenen calor, $T_{1/2} &gt; 30\ \text{anys}$ (milers d'anys) i $\alpha &gt; 0,37\ \text{GBq/t}$.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dada actualitzada (2026) — Llei 7/2022 i Objectius UE d'Economia Circular</div>
+      <p>A Espanya regeix la <strong>Llei 7/2022 de residus i sòls contaminats per a una economia circular</strong> (transposa la Directiva Marc de Residus 2008/98/CE modificada per Dir. (UE) 2018/851). Fixa metes obligatòries de preparació per a reutilització i reciclatge d'RSU: <strong>55% (2025)</strong>, <strong>60% (2030)</strong> i <strong>65% (2035)</strong>; un topall màxim del <strong>10% a abocador el 2035</strong>; recollida separada obligatòria de bioresidus i tèxtils; i un <strong>impost estatal al dipòsit en abocador i incineració</strong>.</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓ 2 -->
+  <section id="s2">
+    <h2><span class="num">02</span> Residus Sòlids Urbans (RSU): Caracterització</h2>
+    <p>La generació d'RSU depèn del <strong>nivell econòmic</strong>, els <strong>dies de la setmana / època de l'any</strong> i el <strong>tipus d'activitat econòmica</strong> (en països industrialitzats predomina paper i envasos; en economies de menor renda predomina la fracció orgànica).</p>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dada actualitzada (2026) — Generació i Recollida Selectiva a Catalunya (ARC 2025)</div>
+      <p>Segons l'<strong>Agència de Residus de Catalunya (ARC, balanç 2025)</strong>, Catalunya va generar <strong>483 kg/hab·any</strong> (3,92 Mt totals), amb una <strong>recollida selectiva del 48,1%</strong> i un <strong>reciclatge efectiu del 41%</strong> (encara lluny de l'objectiu UE del 55% per al 2025). <em>(Les diapos 11–12 usen dades OCDE de 1993–1997: Catalunya 440 kg/hab·any, Barcelona 475, EUA 710; composició Catalunya: 45% orgànica, 25% paper, 8% vidre, 7% plàstics, 4% metalls, 11% diversos.)</em></p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Caracterització Física</h4>
+        <ul>
+          <li><strong>Densitat</strong> ($\rho = m/V$) i <strong>densitat aparent</strong> (inclou buits; RSU típic $\approx 100\ \text{kg/m}^3$).</li>
+          <li><strong>Capacitat de camp:</strong> % d'humitat (vol. o massa) retinguda contra la gravetat. <strong>Crucial per a la formació de lixiviats</strong>: RSU no compactats $\approx 50\%$ vol.; compactats $\approx 30\%$ vol.</li>
+          <li><strong>Mida de partícula ($S_c$):</strong> filamentós $S_c = L$; laminar $S_c = \frac{L+W}{2}$ o $(L\cdot W)^{0,5}$; volumètric $S_c = \frac{L+W+H}{3}$ o $(L\cdot W\cdot H)^{1/3}$.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Caracterització Química: Anàlisi Immediata</h4>
+        <ul>
+          <li><strong>Humitat ($W$, %):</strong> pèrdua a <strong>105 °C</strong> → $W = 100(w_0 - d)/w_0$.</li>
+          <li><strong>Sòlids Volàtils ($SV$, %):</strong> pèrdua a <strong>550 °C</strong> (recipient tancat; <em>assimilable a matèria orgànica</em>) → $SV = 100(d - r)/w_0$.</li>
+          <li><strong>Carboni Fix ($FC$, %):</strong> a <strong>950 °C</strong> (obert; <em>menyspreable a TMAiS</em>) → $FC = 100(r - a)/w_0$.</li>
+          <li><strong>Cendres ($A$, %):</strong> residu final (<em>matèria inorgànica</em>) → $A = 100\,a/w_0$.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Anàlisi Elemental (AE) i Caracterització Tèrmica (PCS, PCI i Dulong)</h3>
+    <p>Tant l'anàlisi elemental (% C, H, O, N, S, Cl, F) com el poder calorífic s'expressen en <strong>tres bases de referència</strong>: mostra sense tractar (<code>u</code>), seca sense humitat (<code>wf</code>) i seca sense cendres (<code>awf</code>).</p>
+
+    <div class="eq-box">
+      <strong>Conversió d'Anàlisi Elemental (Diapo 70):</strong>
+      $$\%\text{AE}_{wf}(E\neq\text{H,O}) = \frac{\%\text{AE}_u\cdot 100}{100-W}, \qquad A' = \frac{100\,A}{100-W}$$
+      $$\%\text{H}_{wf} = \frac{(\%\text{H}_u - 0,1111\,W)\cdot 100}{100-W}, \qquad \%\text{O}_{wf} = \frac{(\%\text{O}_u - 0,8889\,W)\cdot 100}{100-W}$$
+      $$\%\text{AE}_{awf} = \frac{\%\text{AE}_u\cdot 100}{100-A-W} \;\;\text{(en H, O restar }0,1111W\text{ i }0,8889W\text{ abans de multiplicar)}$$
+      <strong>Poder Calorífic Superior (PCS / HHV) i Inferior (PCI / LHV) i Equació de Dulong:</strong>
+      $$\text{PCS}\;(\text{kJ/kg}) = 337\cdot\%\text{C} + 1419\cdot(\%\text{H} - 0,125\cdot\%\text{O}) + 23\cdot\%\text{N} + 93\cdot\%\text{S}$$
+      $$\text{PCI} = \text{PCS} - 24,42\cdot(W + 9\cdot H) \qquad\qquad \text{PCS}_{awf} = \frac{\text{PCS}_u\cdot 100}{100-W-A} = \frac{\text{PCS}_{wf}\cdot 100}{100-A'}, \qquad \text{PCS}_{wf} = \frac{\text{PCS}_u\cdot 100}{100-W}$$
+      <div class="eq-note"><strong>PCS $\ge$ PCI sempre</strong> (només són iguals si $W=0$ i $H=0$). El PCS considera recuperable la calor latent de condensació del vapor d'aigua; el PCI no. Valor típic de referència: $\text{PCS}_{awf}\text{ RSU} \approx 20.000\ \text{kJ/kg}$.</div>
+    </div>
+
+    <figure>
+      <img src="img/fig19_jerarquia_y_bases_rsu.svg" alt="Jerarquia de residus i bases u, wf, awf">
+      <figcaption><strong>Figura 6.1.</strong> Jerarquia de gestió de residus (esq.) i desglossament visual de les bases de referència <code>u</code>, <code>wf</code> i <code>awf</code> de l'anàlisi d'RSU (dreta).</figcaption>
+    </figure>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Fracció RSU (diapo 22)</th><th>$\rho_{\text{ap}}$ (kg/m³)</th><th>$W$ (%)</th><th>$SV$ (%)</th><th>$A$ (%)</th><th>$\Delta H_u$ (kJ/kg)</th><th>$\Delta H_{wf}$ (kJ/kg)</th><th>$\Delta H_{awf}$ (kJ/kg)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Menjar i jardí</td><td>290</td><td>70</td><td>22</td><td>5</td><td>4.200</td><td>13.900</td><td>16.700</td></tr>
+        <tr><td>Paper / Cartró</td><td>70</td><td>10</td><td>75</td><td>6</td><td>15.700</td><td>17.600</td><td>18.700</td></tr>
+        <tr><td>Plàstics</td><td>200</td><td>2</td><td>94</td><td>2</td><td>32.700</td><td>33.400</td><td>37.100</td></tr>
+        <tr><td>Vidre / Metalls</td><td>60 / 200</td><td>1 / 2</td><td>1 / 8</td><td>98 / 90</td><td>200 / 700</td><td>200 / 700</td><td>200 / 700</td></tr>
+        <tr><td><strong>RSU mescla típica</strong></td><td><strong>100</strong></td><td><strong>35</strong></td><td><strong>48</strong></td><td><strong>10</strong></td><td><strong>11.600</strong></td><td><strong>14.500</strong></td><td><strong>19.300</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="box exam">
+      <div class="box-title">⚠️ Clau de càlcul: l'aigua en l'Anàlisi Elemental</div>
+      <p>L'aigua ($\text{H}_2\text{O}$) conté $2/18 = 11,11\%$ d'H i $16/18 = 88,89\%$ d'O. Per això, en convertir $\%H_u$ i $\%O_u$ a base seca (<code>wf</code> o <code>awf</code>) cal restar primer $0,1111\,W$ i $0,8889\,W$; i en la fórmula de PCI, l'$H$ és l'<strong>hidrogen intrínsec/combustible</strong> (no el de l'aigua d'humitat, que ja entra en $W$).</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓ 3 -->
+  <section id="s3">
+    <h2><span class="num">03</span> Residus Industrials (Catàleg CRC) i Jerarquia de Gestió</h2>
+    <p>El <strong>Catàleg de Residus de Catalunya (CRC / LER)</strong> (<code>sdr.arc.cat</code>) classifica els residus industrials en <strong>20 capítols</strong> (ex. Cap. 06: processos químics inorgànics; Cap. 07: orgànics; Cap. 13: olis; Cap. 17: construcció; Cap. 20: municipals). Cada residu té un codi de 6 dígits (<code>CJR</code>), origen, classificació (<code>ES</code> especial/perillós o <code>NE</code>), <strong>vies de valorització</strong> (<code>V11</code>–<code>V99</code>: reciclatge paper/plàstic/vidre/metalls, regeneració dissolvents/àcids, compostatge, combustible) i <strong>vies de tractament</strong> (<code>T11</code>–<code>T99</code>: deposició controlada, incineració halogenats/no halogenats, fisicoquímic, estabilització, esterilització).</p>
+    <p><strong>Jerarquia d'accions:</strong> (1) <strong>Minimització</strong> (reducció i reciclatge en origen) → (2) <strong>Valorització</strong> (<em>material</em>: reutilització, reciclatge, recuperació; i <em>energètica</em>) → (3) <strong>Disposició del rebuig</strong>. En RSU, la <strong>recollida selectiva</strong> separa paper/cartró, vidre, envasos, FORM (compostatge/biogàs), especials (piles, olis) i fracció resta (separació mecànica, digestió, incineració o abocador).</p>
+  </section>
+
+  <!-- SECCIÓ 4 -->
+  <section id="s4">
+    <h2><span class="num">04</span> Tractaments Biològics: Compostatge i Digestió Anaeròbica</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>A) Compostatge (Aeròbic · 12–16 setmanes)</h4>
+        <p>Oxidació biològica <strong>exotèrmica</strong> de la FORM + restes vegetals que redueix massa/volum, elimina olors i patògens i produeix <strong>compost</strong> (adob i regeneració de sòls, mesclat habitualment 4:1 terra:compost).</p>
+        <ul>
+          <li><strong>1. Pretractament:</strong> separació d'impropis (electroimants, garbells), trituració vegetal i mescla <strong>1/3 FORM + 2/3 vegetal</strong> per aconseguir <strong>C/N = 25–30</strong> (en massa).</li>
+          <li><strong>2. Descomposició:</strong> condicions òptimes <strong>~50 °C</strong>, <strong>15–20% $\text{O}_2$</strong>, <strong>45–60% humitat</strong>. Successió microbiana: <em>psicrofílics</em> (15–20 °C) → <em>mesofílics</em> (25–35 °C) → <em>termofílics</em> (50–60 °C). En piles voltejades es deixa pujar a <strong>70–80 °C (2–3 dies)</strong> per higienitzar i destruir llavors.</li>
+          <li><strong>3. Maduració (1–2 mesos):</strong> menys exotèrmica (40–45 °C), formació de substàncies húmiques, reg amb aigua de xarxa i volteig espaiat.</li>
+          <li><strong>Sistemes:</strong> <em>piles voltejades</em> (~8 setm.), <em>piles airejades</em> (aire lliure), <em>túnels</em> (2–4 setm., aireació forçada, biofiltre d'olors, recirculació lixiviats) i <em>reactors</em>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>B) Digestió Anaeròbica (Ecoparcs)</h4>
+        <p>Fermentació en absència d'$\text{O}_2$ i $T$ controlada de la fracció fermentable dels RSU, generant <strong>biogàs (60% $\text{CH}_4$, 40% $\text{CO}_2$ + traces)</strong> i un sòlid digerit que s'estabilitza posteriorment mitjançant compostatge aeròbic.</p>
+        <div class="eq-box" style="margin:6px 0; padding:6px;">
+          $$\text{C}_x\text{H}_y\text{O}_z\text{N}_t + \text{H}_2\text{O} \longrightarrow \frac{d\cdot f}{8}\,\text{CH}_4 + \text{resta}$$
+          $$d = 4x + y - 2z - 3t \qquad (f \approx 0,96)$$
+        </div>
+        <p style="font-size:12px;">On $f$ és la fracció de DBO convertida en metà. L'aprofitament energètic del $\text{CH}_4$ en motogeneradors redueix substancialment els costos d'explotació dels <strong>Ecoparcs</strong>.</p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="img/fig20_compostaje_y_biogas.svg" alt="Perfil tèrmic del compostatge i digestió anaeròbica">
+      <figcaption><strong>Figura 6.2.</strong> Perfil tèrmic del compostatge (fases 1–4, esq.) i esquema de valorització energètica + material mitjançant digestió anaeròbica en Ecoparcs (dreta).</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECCIÓ 5 -->
+  <section id="s5">
+    <h2><span class="num">05</span> Tractaments Tèrmics: Incineració de Residus</h2>
+    <p>La incineració oxida tèrmicament els RSU o residus industrials generant <strong>gasos de combustió</strong> (que requereixen depuració avançada), <strong>cendres volants</strong> (perilloses), <strong>escòries</strong> de fons i <strong>calor</strong> (recuperable en caldera per a electricitat/vapor).</p>
+
+    <div class="eq-box">
+      <strong>Reacció general de combustió orgànica (Diapo 47):</strong>
+      $$\text{C}_x\text{H}_y\text{O}_z\text{N}_t\text{S}_w\text{X}_v + \left(x + \frac{y-v}{4} - \frac{z}{2} + w\right)\text{O}_2 \longrightarrow x\,\text{CO}_2 + \frac{y-v}{2}\,\text{H}_2\text{O} + \frac{t}{2}\,\text{N}_2 + w\,\text{SO}_2 + v\,\text{HX}$$
+      <div class="eq-note">Pesos atòmics: C=12, H=1, O=16, N=14, S=32 g/mol; X = halogen (F, Cl, Br, I). L'oxigen intrínsec ($z$) redueix l'$\text{O}_2$ extern necessari ($-z/2$), i cada àtom d'halogen ($v$) captura un H formant àcid $\text{HX}$ (reduint l'$\text{H}_2\text{O}$ format).</div>
+    </div>
+
+    <figure>
+      <img src="img/fig21_incineracion_decision_y_hornos.svg" alt="Arbre de decisió d'incineració i 3 tipus de forns">
+      <figcaption><strong>Figura 6.3.</strong> Criteri de decisió per incinerar residus industrials (diapo 53, esq.) i característiques dels 3 tipus principals de forns (dreta).</figcaption>
+    </figure>
+
+    <div class="box industry">
+      <div class="box-title">📘 A la indústria real — Valorització energètica (WtE) i control de dioxines</div>
+      <p>En plantes de valorització energètica d'RSU (com TERSA a Sant Adrià de Besòs) s'usen <strong>forns de graella</strong> amb recuperació de vapor/electricitat i una estricta normativa d'emissions (Directiva d'Emissions Industrials IED): temperatura mínima de <strong>850 °C durant 2 s</strong> (o <strong>1.100 °C si hi ha &gt;1% d'halògens</strong>) per destruir dioxines/furans, refredament ràpid per evitar-ne la síntesi <em>de novo</em>, rentat de gasos àcids ($\text{HCl}, \text{SO}_2$), injecció de carbó actiu, filtres de mànegues/ESP i reducció de $\text{NO}_x$ (SNCR/SCR).</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓ 6 -->
+  <section id="s6">
+    <h2><span class="num">06</span> Disposició del Rebuig: Abocadors Controlats</h2>
+    <p>Enfront de l'<em>abocador incontrolat</em> (insalubritat, infiltració de lixiviats, emissions volàtils), el principi bàsic d'un <strong>abocador controlat</strong> és l'<strong>estanquitat</strong> (impermeabilització de fons i segellat/clausura superior) amb control piezomètric d'aigües subterrànies, recollida i tractament de <strong>lixiviats</strong> i captació de <strong>biogàs</strong>.</p>
+
+    <ul>
+      <li><strong>Classificació (4 tipus):</strong> <strong>Runes</strong> · <strong>Classe I</strong> (residus inerts) · <strong>Classe II</strong> (RSU i no especials; ex. antic <em>Vall d'en Joan</em> al Garraf, clausurat i restaurat) · <strong>Classe III</strong> (residus especials/perillosos, ex. cendres d'incineració en <em>big bags</em> de doble capa PE/PP, doble impermeabilització amb argiles de 150 cm + làmina PEAD de 2,5 mm + drenatge de seguretat).</li>
+    </ul>
+
+    <div class="eq-box">
+      <strong>Balanç Hídric de l'Abocador (Producció de Lixiviats, Classe II):</strong>
+      $$L = P - E - A - R \qquad\qquad \text{Inici de producció de lixiviats: }\quad 0 \le P - E - A - \frac{R}{t}$$
+      <div class="eq-note">$L$: lixiviats generats; $P$: aigua de pluja infiltrada; $E$: evapotranspiració; $A$: aigua consumida en reaccions anaeròbiques; $R$: aigua retinguda pel residu (lligada a la seva <em>capacitat de camp</em>).</div>
+    </div>
+
+    <figure>
+      <img src="img/fig22_vertedero_capas_y_gases.svg" alt="Capes d'abocadors i fases de producció de gasos">
+      <figcaption><strong>Figura 6.4.</strong> Estructura multicapa d'impermeabilització i clausura segons classe d'abocador (esq.) i evolució de gasos en 4 fases des del tancament (dreta).</figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Fases de Producció de Biogàs en Abocadors RSU</h4>
+        <ul>
+          <li><strong>Fase I (Aeròbica, ~15 dies):</strong> consum ràpid de l'$\text{O}_2$ oclòs; puja $\text{CO}_2$.</li>
+          <li><strong>Fase II (Àcida, ~2 mesos):</strong> inici anaeròbic; es formen àcids orgànics volàtils (acètic, propiònic), cau $\text{N}_2$ i apareix un pic d'$\text{H}_2$.</li>
+          <li><strong>Fase III (Metanogènesi inestable, 3–5 anys):</strong> puja el pH cap a neutre, proliferen bacteris metanogènics i creix el $\text{CH}_4$.</li>
+          <li><strong>Fase IV (Estacionària, 10–50 anys):</strong> producció estable de biogàs (~<strong>55–60% $\text{CH}_4$</strong>, ~<strong>40% $\text{CO}_2$</strong>) via rutes d'$\text{H}_2/\text{CO}_2$, acetat, formiat, metanol i trimetilamina.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Xarxa de Captació i Aprofitament de Biogàs</h4>
+        <p>Per evitar explosions i emissions de $\text{CH}_4$ (GEH potent), l'abocador incorpora:</p>
+        <ol style="font-size:12.2px;">
+          <li><strong>Pous de captació</strong> perforats en la massa de residus.</li>
+          <li><strong>Canonades col·lectores</strong> i <strong>separador de condensats</strong> (enviats a la planta de tractament de lixiviats).</li>
+          <li><strong>Bufadors</strong> d'aspiració.</li>
+          <li><strong>Torxa de seguretat</strong> (crema d'excedents) i <strong>motogeneradors</strong> + subestació elèctrica per evacuar energia a la xarxa.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-label">Autoavaluació conceptual — Tema 6</div>
+      <details><summary>1. Per què la compactació d'RSU en un abocador redueix la seva capacitat de camp (del 50% al 30%) i avança els lixiviats?</summary><p>En compactar s'eliminen porus i disminueix el volum d'aigua que el residu pot retenir contra la gravetat ($R$). Així, el llindar $P - E - A - R/t \ge 0$ s'assoleix abans i comença a drenar lixiviat cap al fons.</p></details>
+      <details><summary>2. En el compostatge, per què es mescla 1/3 de FORM amb 2/3 de restes vegetals i es deixa assolir 70–80 °C?</summary><p>La FORM és molt humida i rica en nitrogen (baixa C/N); les restes vegetals aporten carboni estructurant i porositat per a aireació fins a aconseguir l'òptim C/N = 25–30. El pic de 70–80 °C (2–3 dies) assegura la higienització (destrucció de patògens i llavors).</p></details>
+      <details><summary>3. Quan és obligatòria la incineració d'un residu industrial segons l'arbre de decisió del tema?</summary><p>Quan conté dioxines o furans, o més de 50 ppm de PCBs. Si supera 1.000 ppm d'halògens sense els anteriors, s'han d'identificar compostos i avaluar alternatives.</p></details>
+    </div>
+  </section>
+
+  <!-- FITXA RESUM VISUAL 1 PÀGINA A4 -->
+  <section id="resumen" class="summary-sheet">
+    <h2>Fitxa Resum Visual — Tema 6: Residus: Minimització i Tractaments (Repàs 5 min)</h2>
+    <div class="summary-grid">
+      <div class="sum-card">
+        <h4>1. Classificació i Normativa (2026)</h4>
+        <ul>
+          <li><strong>7 orígens (Generalitat):</strong> RSU, Industrials, Sanitaris (G.I–IV), Agrícoles/Ramaders (purins), Mineria, Runes, Radioactius (BMA $T_{1/2}&lt;30$ a, $\alpha&lt;0,37\ \text{GBq/t}$ vs. AA).</li>
+          <li><strong>Industrials (Decret 152/2017):</strong> 2 grups: <em>Perillosos</em> i <em>No especials</em>.</li>
+          <li><strong>Llei 7/2022 / UE:</strong> reciclatge RSU 55% (2025), 60% (2030), 65% (2035); abocador $\le 10\%$ (2035); impost abocador/incineració.</li>
+          <li><strong>Catalunya 2025 (ARC):</strong> 483 kg/hab·any · 48,1% selectiva · 41% reciclatge efectiu.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>2. Caracterització d'RSU (Bases u, wf, awf)</h4>
+        <ul>
+          <li><strong>Física:</strong> $\rho_{\text{ap}} \approx 100\ \text{kg/m}^3$; Cap. camp 50% (sense comp.) / 30% (comp.).</li>
+          <li><strong>Anàlisi immediata:</strong> $W$ (105 °C), $SV$ (550 °C, orgànica), $FC$ (950 °C, menyspr.), $A$ (cendres).</li>
+          <li><strong>Dulong:</strong> $\text{PCS} = 337\%\text{C} + 1419(\%\text{H} - 0,125\%\text{O}) + 23\%\text{N} + 93\%\text{S}$.</li>
+          <li><strong>PCI vs PCS:</strong> $\text{PCI} = \text{PCS} - 24,42(W + 9H)$ ($\text{PCS}_{awf}\text{ RSU}\approx 20.000\ \text{kJ/kg}$).</li>
+          <li><strong>Conversió AE:</strong> en H restar $0,1111W$; en O restar $0,8889W$ abans de dividir per $(100-W)$ o $(100-W-A)$.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>3. Catàleg CRC i Jerarquia</h4>
+        <ul>
+          <li><strong>Jerarquia:</strong> 1. Minimització (origen) → 2. Valorització (material &gt; energètica) → 3. Disposició del rebuig.</li>
+          <li><strong>CRC (20 capítols):</strong> codi 6 dígits (<code>CJR</code>), classe (<code>ES</code>/<code>NE</code>), valorització (<code>V11–V99</code>) i tractament (<code>T11–T99</code>).</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>4. Tractaments Biològics (FORM)</h4>
+        <ul>
+          <li><strong>Compostatge (aeròbic, 12–16 setm.):</strong> 1/3 FORM + 2/3 vegetal → <strong>C/N = 25–30</strong>; òptims ~50 °C, 15–20% $\text{O}_2$, 45–60% H; pic 70–80 °C (higienització); maduració 40–45 °C. Sistemes: piles voltejades (8 setm.), airejades, túnels (2–4 setm. + biofiltre), reactors.</li>
+          <li><strong>Digestió anaeròbica (Ecoparcs):</strong> biogàs <strong>60% $\text{CH}_4$ / 40% $\text{CO}_2$</strong> + digestat. $\text{mol CH}_4 = \frac{d\cdot f}{8}$ amb $d=4x+y-2z-3t$, $f\approx 0,96$.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>5. Incineració (RSU i Industrials)</h4>
+        <ul>
+          <li><strong>Combustió:</strong> $\text{O}_2 = x + \frac{y-v}{4} - \frac{z}{2} + w$; $\text{H}_2\text{O} = \frac{y-v}{2}$; $\text{HX} = v$.</li>
+          <li><strong>3 Forns:</strong> <em>Graella</em> (RSU brut: Martin/Düsseldorf), <em>Rotatiu</em> (perillosos/versàtil), <em>Llit fluiditzat</em> (sorra, fangs/homogenis).</li>
+          <li><strong>Arbre decisió:</strong> Dioxines/furans o &gt;50 ppm PCBs → incinerar. &gt;1000 ppm halògens → alternatives. PCI &gt;4000 (combustible) / 1500–4000 kJ/kg (auxiliar).</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>6. Abocadors Controlats</h4>
+        <ul>
+          <li><strong>4 classes:</strong> Runes, Classe I (inerts), Classe II (RSU/no esp.), Classe III (especials: argila 150 cm + PEAD 2,5 mm + doble drenatge + <em>big bags</em>).</li>
+          <li><strong>Balanç hídric:</strong> $L = P - E - A - R$; inici lixiviació $0 \le P - E - A - R/t$.</li>
+          <li><strong>Gasos (4 fases):</strong> I Aeròbica (15 d) → II Àcida (2 m, $\text{H}_2$) → III Metanog. (3–5 a) → IV Estacionària (10–50 a: ~60% $\text{CH}_4$, 40% $\text{CO}_2$). Captació → condensats → bufadors → torxa / motogeneradors.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+  (function () {
+    const tocNav = document.getElementById('toc-nav');
+    const mainEl = document.getElementById('main-content');
+    const tocBtn = document.getElementById('toggle-toc-btn');
+    const langBtn = document.getElementById('toggle-lang-btn');
+
+    const esTocHTML = tocNav.innerHTML;
+    const esMainHTML = mainEl.innerHTML;
+    let currentLang = 'es';
+
+    function renderMath() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function updateTocBtnLabel() {
+      const hidden = document.body.classList.contains('toc-hidden');
+      if (currentLang === 'es') {
+        tocBtn.textContent = hidden ? '☰ Mostrar índice' : '☰ Ocultar índice';
+      } else {
+        tocBtn.textContent = hidden ? '☰ Mostrar índex' : '☰ Ocultar índex';
+      }
+    }
+
+    tocBtn.addEventListener('click', () => {
+      document.body.classList.toggle('toc-hidden');
+      updateTocBtnLabel();
+    });
+
+    langBtn.addEventListener('click', () => {
+      if (currentLang === 'es') {
+        tocNav.innerHTML = document.getElementById('tpl-ca-toc').innerHTML;
+        mainEl.innerHTML = document.getElementById('tpl-ca-main').innerHTML;
+        document.documentElement.lang = 'ca';
+        currentLang = 'ca';
+        langBtn.textContent = '🌐 Español (ES)';
+      } else {
+        tocNav.innerHTML = esTocHTML;
+        mainEl.innerHTML = esMainHTML;
+        document.documentElement.lang = 'es';
+        currentLang = 'es';
+        langBtn.textContent = '🌐 Català (CA)';
+      }
+      updateTocBtnLabel();
+      renderMath();
+    });
+
+    window.addEventListener('DOMContentLoaded', renderMath);
+    window.addEventListener('load', renderMath);
+  })();
+</script>
 
 </body>
 </html>

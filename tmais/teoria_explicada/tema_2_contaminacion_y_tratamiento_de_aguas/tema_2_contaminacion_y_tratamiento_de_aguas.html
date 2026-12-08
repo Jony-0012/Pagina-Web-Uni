@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 2 — Contaminación y Tratamiento de Aguas | TMAiS (ETSEIB - UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0369a1;
+      --accent-soft: #f0f9ff;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --violet: #6d28d9;
+      --violet-soft: #f5f3ff;
+      --toc-w: 265px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.56;
+      font-size: 14.5px;
+    }
+    .ui-controls {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+    }
+    .ui-btn {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.16);
+      transition: background 0.15s;
+    }
+    .ui-btn:hover { background: #1e293b; }
+    .ui-btn.lang-btn { background: var(--accent); border-color: #075985; }
+    .ui-btn.lang-btn:hover { background: #075985; }
+
+    nav.toc {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--toc-w);
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 22px 16px;
+      overflow-y: auto;
+      border-right: 1px solid #1e293b;
+      transition: transform 0.22s ease;
+      z-index: 900;
+    }
+    body.toc-hidden nav.toc { transform: translateX(-100%); }
+    nav.toc .brand {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    nav.toc h2 {
+      font-size: 15px;
+      color: #fff;
+      margin: 0 0 14px 0;
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul { list-style: none; padding: 0; margin: 0; }
+    nav.toc li { margin: 4px 0; }
+    nav.toc a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12.5px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav.toc a:hover { background: #1e293b; color: #fff; }
+
+    main {
+      margin-left: var(--toc-w);
+      padding: 32px 40px 60px;
+      max-width: 1020px;
+      transition: margin-left 0.22s ease, max-width 0.22s ease;
+    }
+    body.toc-hidden main {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 960px;
+    }
+
+    header.doc-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: #fff;
+      padding: 26px 30px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+    header.doc-header .kicker {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #bae6fd;
+      font-weight: 700;
+    }
+    header.doc-header h1 {
+      margin: 6px 0 8px;
+      font-size: 25px;
+      line-height: 1.2;
+      color: #fff;
+    }
+    header.doc-header p { margin: 0; color: #e2e8f0; font-size: 13.5px; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 18px;
+      color: var(--accent);
+      border-bottom: 2px solid #bae6fd;
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.8px; color: #0f172a; margin: 14px 0 7px; }
+    p { margin: 0 0 9px; }
+    ul, ol { margin: 0 0 10px; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .box {
+      border-radius: 9px;
+      padding: 11px 15px;
+      margin: 11px 0;
+      border-left: 4px solid;
+      font-size: 13.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .box-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .box.industry { background: var(--blue-soft); border-color: var(--blue); }
+    .box.industry .box-title { color: #1e40af; }
+    .box.update { background: var(--green-soft); border-color: var(--green); }
+    .box.update .box-title { color: #065f46; }
+    .box.key { background: var(--amber-soft); border-color: var(--amber); }
+    .box.key .box-title { color: #92400e; }
+    .box.physics { background: var(--violet-soft); border-color: var(--violet); }
+    .box.physics .box-title { color: #5b21b6; }
+
+    .eq-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin: 9px 0;
+      text-align: center;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 11px 0;
+      font-size: 12.8px;
+      break-inside: avoid;
+    }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+
+    figure { margin: 14px 0; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+    figure img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; }
+    figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    .qa-block { margin-top: 14px; border-top: 1px dashed #cbd5e1; padding-top: 10px; }
+    details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 7px 12px;
+      margin: 6px 0;
+      font-size: 13px;
+      break-inside: avoid;
+    }
+    summary { font-weight: 600; cursor: pointer; color: #0f172a; }
+    details p { margin: 6px 0 0; color: #334155; }
+
+    .summary-sheet {
+      break-before: page;
+      page-break-before: always;
+      background: #ffffff;
+      border: 2px solid #0369a1;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .summary-sheet h2 { margin-top: 0; font-size: 16px; border-bottom: 2px solid #0369a1; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; font-size: 11.8px; }
+    .summary-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      break-inside: avoid;
+    }
+    .summary-card h4 { margin: 0 0 4px; font-size: 12px; color: #0369a1; }
+    .summary-card ul { margin: 0; padding-left: 15px; }
+    .summary-card li { margin-bottom: 2px; }
+
+    @media (max-width: 900px) {
+      nav.toc { transform: translateX(-100%); }
+      main { margin-left: 0; padding: 20px; }
+      .grid-2, .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 11mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      nav.toc, .ui-controls { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      body { background: #fff; font-size: 11px; line-height: 1.42; }
+      header.doc-header { padding: 14px 18px; margin-bottom: 12px; }
+      header.doc-header h1 { font-size: 18px; }
+      section { padding: 11px 14px; margin-bottom: 10px; border-radius: 8px; }
+      h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .grid-2, .summary-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 9px !important; }
+      .box, table, figure, .eq-box, details { break-inside: avoid; page-break-inside: avoid; }
+      .qa-block { display: none; }
+      .summary-sheet { padding: 10px 12px; }
+      .summary-grid { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ui-controls">
+    <button id="toggle-toc-btn" class="ui-btn" type="button">☰ Ocultar índice</button>
+    <button id="toggle-lang-btn" class="ui-btn lang-btn" type="button">🌐 Català (CA)</button>
+  </div>
+
+  <nav class="toc" id="toc-nav">
+    <div class="brand">TMAiS · ETSEIB - UPC</div>
+    <h2>Tema 2: Aguas</h2>
+    <ul>
+      <li><a href="#s1">1. Propiedades, ciclo y usos</a></li>
+      <li><a href="#s2">2. Calidad del agua e índices</a></li>
+      <li><a href="#s3">3. Oxidabilidad: OD, DQO, COT, DBO</a></li>
+      <li><a href="#s4">4. DBO/OD en ríos, lagos y eutrofización</a></li>
+      <li><a href="#s5">5. Potabilización (ETAP)</a></li>
+      <li><a href="#s6">6. Depuración (EDAR): Línea de agua</a></li>
+      <li><a href="#s7">7. Línea de fangos</a></li>
+      <li><a href="#s8">8. Terciarios, membranas y OI</a></li>
+      <li><a href="#resumen">★ Ficha Resumen Visual (1 pág.)</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <header class="doc-header">
+      <div class="kicker">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · 3.º GETI</div>
+      <h1>Tema 2. Contaminación y Tratamiento de Aguas</h1>
+      <p>Propiedades y usos del agua, indicadores de calidad, cinética de DBO y modelo de Streeter-Phelps, potabilización (ETAP), depuración de aguas residuales (EDAR: fangos activados, línea de fangos) y tecnologías de membranas.</p>
+    </header>
+
+    <!-- SECCIÓN 1 -->
+    <section id="s1">
+      <h2>1. Propiedades del Agua, Distribución y Usos</h2>
+      <p>El agua pura a 25 °C presenta propiedades excepcionales derivadas de los enlaces de hidrógeno: $\rho = 997\ \text{kg/m}^3$, calor específico elevado ($C_p = 4{,}18\ \text{kJ/kg}\cdot\text{K}$), alto calor latente de vaporización ($\Delta H_{\text{vap}} = 2443\ \text{kJ/kg}$), alta tensión superficial ($\sigma = 0{,}073\ \text{N/m}$) y constante dieléctrica $\varepsilon = 78{,}4$ (gran disolvente polar).</p>
+      <div class="grid-2">
+        <div>
+          <h3>Distribución mundial</h3>
+          <ul>
+            <li><strong>97,47 %</strong> agua salada (océanos y mares).</li>
+            <li><strong>2,53 %</strong> agua dulce (hielo/glaciares y subterránea profunda); solo <strong>~0,15 %</strong> del agua dulce es superficial y fácilmente accesible.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Fracción de retorno por sector</h3>
+          <ul>
+            <li><strong>Agricultura:</strong> mayor consumo mundial, retorno bajo (<strong>44 %</strong>).</li>
+            <li><strong>Energía (refrigeración):</strong> retorno muy alto (<strong>97 %</strong>).</li>
+            <li><strong>Otras industrias:</strong> <strong>86 %</strong> | <strong>Uso doméstico:</strong> <strong>77 %</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2 -->
+    <section id="s2">
+      <h2>2. Calidad del Agua, Parámetros e Índices</h2>
+      <p>La calidad depende del uso previsto (aguas prepotables <strong>A1, A2, A3</strong> según intensidad de tratamiento requerido). Se evalúa mediante parámetros:</p>
+      <ul>
+        <li><strong>Físicos y fisicoquímicos:</strong> temperatura, color, olor, turbidez, conductividad, pH, <strong>Sólidos en Suspensión (SS / MES)</strong> retenidos en filtro de $1{,}2\ \mu\text{m}$ (los <em>volátiles</em> se calcinan a 550 °C y estiman la fracción orgánica), sólidos sedimentables (<strong>cono de Imhoff</strong>).</li>
+        <li><strong>Químicos:</strong> dureza ($\text{Ca}^{2+}, \text{Mg}^{2+}$), nutrientes (N, P), metales pesados, compuestos orgánicos y parámetros de oxidabilidad.</li>
+        <li><strong>Biológicos e índices:</strong> coliformes/patógenos; índices fisicoquímicos (<strong>WQI, ICG, IQBP</strong>) e índices biológicos de macroinvertebrados y ribera (<strong>BMWP</strong>, Shannon, Berger, <strong>QBR</strong>).</li>
+      </ul>
+    </section>
+
+    <!-- SECCIÓN 3 -->
+    <section id="s3">
+      <h2>3. Parámetros de Oxidabilidad: OD, DQO, COT y DBO</h2>
+      <ul>
+        <li><strong>Oxígeno Disuelto (OD):</strong> saturación ~9–10 mg/L a 15–20 °C (disminuye al aumentar $T$).</li>
+        <li><strong>DQO (Demanda Química de Oxígeno):</strong> oxígeno equivalente para oxidar químicamente (dicromato potásico $\text{K}_2\text{Cr}_2\text{O}_7$ o permanganato) casi toda la materia orgánica (biodegradable + no biodegradable).</li>
+        <li><strong>COT (Carbono Orgánico Total):</strong> mide directamente el carbono orgánico oxidado a $\text{CO}_2$.</li>
+        <li><strong>DBO (Demanda Bioquímica de Oxígeno):</strong> oxígeno consumido por microorganismos aerobios para degradar la materia orgánica <em>biodegradable</em> (estándar: $\text{DBO}_5$ a 5 días y 20 °C; si el agua no tiene bacterias, se añade <em>siembra</em>).</li>
+      </ul>
+      <div class="eq-box">
+        $$\text{DBO}_t = \text{DBO}_{\text{total}}\,(1 - e^{-kt}) \qquad \Big| \qquad k(T) = k_{20}\cdot 1{,}047^{T - 20}$$
+        $$\text{DQO} = \text{DBO}_{\text{total}} + \text{DONB} \qquad \Big| \qquad \text{Aguas urbanas: } \frac{\text{DQO}}{\text{DBO}_{\text{total}}} \approx 2$$
+      </div>
+      <div class="box key">
+        <div class="box-title">⚠️ Clave conceptual: DBO carbonosa vs. nitrogenada y relación DQO/DBO</div>
+        Siempre se cumple $\text{DQO} \ge \text{DBO}_{\text{total}} > \text{DBO}_5$. A partir del <strong>día 8–10</strong> comienza la <strong>DBO nitrogenada</strong> (oxidación de $\text{NH}_4^+$ a $\text{NO}_3^-$ por bacterias nitrificantes), por eso el ensayo estándar se detiene a los 5 días. Un cociente $\text{DQO}/\text{DBO}_5$ muy alto indica vertido poco biodegradable (industrial/tóxico).
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4 -->
+    <section id="s4">
+      <h2>4. DBO y OD en Sistemas Naturales: Lagos, Ríos y Eutrofización</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Lagos (Mezcla perfecta, CSTR)</h3>
+          <div class="eq-box">$$\text{DBO} = \frac{Q}{kV + Q}\,\text{DBO}_0$$</div>
+        </div>
+        <div>
+          <h3>Ríos (Flujo pistón, PFR)</h3>
+          <div class="eq-box">$$\text{DBO}(t) = \text{DBO}_0\,e^{-kt}$$</div>
+        </div>
+      </div>
+
+      <h3>Reoxigenación de ríos — Modelo de Streeter-Phelps</h3>
+      <p>Equilibra la desoxigenación por DBO ($k_{\text{DBO}}$) y la reaireación atmosférica ($k_{ro}$), generando la <strong>curva de saco de oxígeno</strong> con un punto crítico de déficit máximo:</p>
+      <div class="eq-box">
+        $$\text{OD}(t) = \text{OD}_{\text{sat}} - \frac{k_{\text{DBO}}\,\text{DBO}_{\text{total}(0)}}{k_{ro} - k_{\text{DBO}}}\left(e^{-k_{\text{DBO}}t} - e^{-k_{ro}t}\right) - (\text{OD}_{\text{sat}} - \text{OD}_0)\,e^{-k_{ro}t}$$
+      </div>
+
+      <figure>
+        <img src="img/fig26_cinetica_dbo_y_streeter_phelps.svg" alt="Cinética de la DBO y curva de Streeter-Phelps" />
+        <figcaption>Figura 2.1 — Evolución temporal de la DBO (carbonosa y nitrogenada) y curva de saco de oxígeno de Streeter-Phelps en un río.</figcaption>
+      </figure>
+
+      <p><strong>Eutrofización y estratificación térmica de lagos:</strong> el exceso de nutrientes (especialmente <strong>P</strong> y <strong>N</strong>) dispara el crecimiento de algas; al morir y descomponerse consumen el OD del fondo (hipolimnion), provocando anoxia. En verano los lagos se estratifican en <em>epilimnion</em> (cálido, oxigenado), <em>termoclina</em> e <em>hipolimnion</em> (frío, anóxico).</p>
+    </section>
+
+    <!-- SECCIÓN 5 -->
+    <section id="s5">
+      <h2>5. Potabilización de Aguas (ETAP)</h2>
+      <p>Transforma agua bruta superficial o subterránea en agua apta para consumo humano mediante etapas secuenciales:</p>
+      <ol>
+        <li><strong>Desbaste y tamizado:</strong> retención de sólidos gruesos.</li>
+        <li><strong>Desarenado / sedimentación discreta:</strong> regida por la <strong>Ley de Stokes</strong> (criterio de diseño: tiempo de sedimentación $t_B &lt; t_H$, o equivalentemente $t_{\text{hidráulico}} &gt; t_{\text{sed}}$):
+          <div class="eq-box">$$u_t = \frac{g\,d^2(\rho_p - \rho)}{18\,\mu}$$</div>
+        </li>
+        <li><strong>Coagulación–Floculación:</strong> desestabilización de coloides con sales metálicas ($\text{Al}_2(\text{SO}_4)_3$, $\text{FeCl}_3$) en mezcla rápida, seguida de agitación lenta para formar flóculos sedimentables.</li>
+        <li><strong>Decantación y Filtración:</strong> separación de flóculos y filtración en lecho de arena (y carbón activo para olor/sabor/compuestos orgánicos).</li>
+        <li><strong>Desinfección:</strong> <strong>cloración</strong> (curva <em>break-point</em>: garantiza cloro libre residual en la red, riesgo de <strong>trihalometanos, THM</strong> si hay materia orgánica), <strong>ozonización</strong> (15–20 kV, gran oxidante sin efecto residual) y <strong>UV</strong> (254 nm germicida / 185 nm oxidación).</li>
+        <li><strong>Ablandamiento (<em>estovament</em>):</strong> eliminación de dureza ($\text{Ca}^{2+}, \text{Mg}^{2+}$) mediante proceso <strong>cal-sosa</strong> o resinas de <strong>intercambio iónico</strong>.</li>
+      </ol>
+
+      <figure>
+        <img src="img/fig27_etap_y_breakpoint_cloro.svg" alt="Esquema de ETAP y curva break-point del cloro" />
+        <figcaption>Figura 2.2 — Tren de tratamiento de una ETAP convencional y curva break-point de cloración.</figcaption>
+      </figure>
+
+      <div class="box update">
+        <div class="box-title">🌿 Dato actualizado (2026) — Normativa de Agua Potable</div>
+        La <strong>Directiva (UE) 2020/2184</strong>, transpuesta en España por el <strong>Real Decreto 3/2023</strong> (deroga el antiguo RD 140/2003 y Dir. 98/83/CE de las diapos), incorpora límites para contaminantes emergentes (<strong>PFAS, Bisfenol A, microcistinas</strong>) y exige <strong>Planes Sanitarios del Agua (PSA)</strong> basados en evaluación de riesgos desde la captación hasta el grifo.
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6 -->
+    <section id="s6">
+      <h2>6. Depuración de Aguas Residuales (EDAR): Línea de Agua</h2>
+      <p>La <strong>Directiva 91/271/CEE</strong> fijó los límites históricos de vertido urbano ($\text{DBO}_5 \le 25\ \text{mg/L}$, $\text{DQO} \le 125\ \text{mg/L}$, $\text{SS} \le 35\ \text{mg/L}$; y límites de N y P en zonas sensibles) y definió $1\ \text{h-e} = 60\ \text{g O}_2/\text{día}$.</p>
+      <ul>
+        <li><strong>Pretratamiento:</strong> desbaste, dilaceración, desarenado-desengrasado y <strong>homogeneización (depósito pulmón)</strong> para laminar puntas de caudal: $V = t_1(Q_1 - Q_2)$.</li>
+        <li><strong>Tratamiento primario (Decantador primario):</strong> tiempo de retención $\theta \approx 2\ \text{h}$; elimina <strong>50–70 % de SS</strong> y <strong>25–40 % de DBO</strong>. Fango primario con $SS_{f1} \approx 10.000\ \text{g/m}^3$.</li>
+        <li><strong>Tratamiento secundario (Biológico):</strong>
+          <ul>
+            <li><strong>Fangos activados (<em>fangs activats</em>):</strong> biomasa en suspensión ($X$) con aireación y recirculación ($r = Q_r / Q_1$) desde el decantador secundario. Cinética de Monod:
+              <div class="eq-box">
+                $$X = \frac{\theta_c\,Y\,(\text{DBO}_1 - \text{DBO}_s)}{\theta\,(1 + k_d\,\theta_c)} \qquad \Big| \qquad \text{Demanda }\text{O}_2 = Q_1\frac{\text{DBO}_1 - \text{DBO}_s}{f} - 1{,}42\,Q_{f2}\,X_{f2}$$
+              </div>
+              <em>Problemas operativos:</em> <strong>bulking</strong> (bacterias filamentosas que impiden decantar), espumas biológicas y <em>fango ascendente</em> (desnitrificación no deseada en el decantador secundario).
+            </li>
+            <li><strong>Sistemas de biomasa fija:</strong> <strong>filtros percoladores</strong> (rendimiento $\eta = 1 - \exp[-KH/(Q/A)^n]$) y <strong>biodiscos (RBC)</strong> (discos de 2–4 m a 1–2 rpm, 40 % sumergidos).</li>
+            <li><strong>Sistemas extensivos/naturales:</strong> lagunaje y humedales con macrófitos (ej. <em>Llac de l'Agulla</em> de Manresa).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="box update">
+        <div class="box-title">🌿 Dato actualizado (2026) — Nueva Directiva (UE) 2024/3019 (Aguas Residuales Urbanas)</div>
+        Sustituye a la Dir. 91/271/CEE (en vigor desde 2025). Introduce el <strong>tratamiento cuaternario obligatorio</strong> para eliminar <strong>microcontaminantes</strong> (fármacos y cosméticos) en aglomeraciones &gt;150.000 h-e (2033–2045) y &gt;10.000 h-e en zonas sensibles, financiado en al menos un <strong>80 % por la industria farmacéutica y cosmética</strong> (Responsabilidad Ampliada del Productor, RAP).
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7 -->
+    <section id="s7">
+      <h2>7. Línea de Fangos</h2>
+      <p>Gestiona la producción total de fangos primarios y secundarios purgados: $PF_t = Q_{f1}\,SS_{f1} + Q_{f2}\,X_{f2}$.</p>
+      <ol>
+        <li><strong>Espesamiento (<em>espessiment</em>):</strong> reduce volumen pasando de ~1 % a <strong>8–10 % de sólidos</strong> (por gravedad o flotación).</li>
+        <li><strong>Estabilización:</strong> reduce materia orgánica putrescible y patógenos.
+          <ul>
+            <li><strong>Digestión anaerobia:</strong> ~35 °C (mesófila), 30–60 días; genera <strong>biogás</strong> (~70 % $\text{CH}_4$, 30 % $\text{CO}_2$, PCI ~25.000 kJ/Nm³) aprovechable en cogeneración.</li>
+            <li><strong>Digestión aerobia:</strong> oxidación por respiración endógena (plantas pequeñas, mayor consumo eléctrico, sin biogás).</li>
+          </ul>
+        </li>
+        <li><strong>Deshidratación:</strong> filtros de bandas o centrífugas hasta <strong>20–30 % de sólidos</strong> (torta manejable); opcionalmente secado térmico.</li>
+        <li><strong>Destino final:</strong> compostaje/aplicación agrícola (si cumple límites de metales pesados), valorización energética o vertedero.</li>
+      </ol>
+
+      <figure>
+        <img src="img/fig28_edar_fangos_activados.svg" alt="Diagrama completo EDAR línea de agua y línea de fangos" />
+        <figcaption>Figura 2.3 — Esquema completo de una EDAR con fangos activados, recirculación y línea de fangos.</figcaption>
+      </figure>
+    </section>
+
+    <!-- SECCIÓN 8 -->
+    <section id="s8">
+      <h2>8. Tratamientos Terciarios, Membranas y Ósmosis Inversa</h2>
+      <p>Permiten cumplir límites estrictos de vertido en zonas sensibles o <strong>reutilizar (regenerar) el agua</strong>: eliminación biológica de N (<strong>nitrificación–desnitrificación</strong>) y P, adsorción en <strong>carbón activo</strong>, desinfección UV/$\text{O}_3$ y <strong>tecnologías de membranas</strong> (Microfiltración MF, Ultrafiltración UF, Nanofiltración NF y <strong>Ósmosis Inversa OI</strong>).</p>
+      <p>La <strong>Ósmosis Inversa (OI)</strong> aplica presiones de <strong>6–80 bar</strong> (superando la presión osmótica) sobre membranas compuestas de <strong>3 capas</strong> (poliamida activa, polisulfona porosa, poliéster soporte) enrolladas en espiral. Ejemplos en Cataluña: <strong>Desaladora del Prat</strong> (60 hm³/año, agua marina) y <strong>Calafell</strong> (agua salobre).</p>
+
+      <figure>
+        <img src="img/fig29_membranas_osmosi_inversa.svg" alt="Comparativa de membranas MF UF NF OI y membrana OI 3 capas" />
+        <figcaption>Figura 2.4 — Espectro de separación por membranas (MF, UF, NF, OI) y estructura tricapa de una membrana de Ósmosis Inversa.</figcaption>
+      </figure>
+
+      <div class="box industry">
+        <div class="box-title">📘 En la industria real</div>
+        En planta, el principal compromiso en EDAR es el <strong>consumo eléctrico de aireación</strong> (~50–60 % del OPEX) frente a la recuperación energética con biogás. En desalación y regeneración con OI, el reto crítico es el <strong>ensuciamiento (<em>fouling</em>)</strong> de membranas y el coste energético (3–4 kWh/m³ en agua de mar), que exige un pretratamiento impecable (UF) y recuperadores de energía (cámaras isobáricas).
+      </div>
+
+      <div class="qa-block">
+        <h3>Autoevaluación conceptual rápida</h3>
+        <details><summary>1. ¿Por qué el ensayo estándar de DBO dura 5 días y no 20?</summary><p>Porque a partir del día 8–10 se inicia la DBO nitrogenada (oxidación del amonio), que distorsionaría la medida de la materia orgánica carbonosa; además, 5 días es un plazo operativo viable (~68 % de la DBO_total a 20 °C).</p></details>
+        <details><summary>2. ¿Por qué es imprescindible la recirculación de fangos en un reactor de fangos activados?</summary><p>Para mantener una concentración elevada de biomasa activa ($X$) y una edad del fango ($\theta_c$) suficiente en el reactor biológico, evitando el lavado de microorganismos.</p></details>
+        <details><summary>3. ¿Qué ventaja tiene el cloro frente al ozono o el UV en una ETAP?</summary><p>El cloro libre (más allá del break-point) deja un poder desinfectante residual a lo largo de toda la red de distribución, mientras que el ozono y la radiación UV solo desinfectan en el punto de aplicación.</p></details>
+      </div>
+    </section>
+
+    <!-- FICHA RESUMEN 1 PÁGINA -->
+    <section id="resumen" class="summary-sheet">
+      <h2>★ Ficha Resumen Visual — Tema 2: Contaminación y Tratamiento de Aguas</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h4>1. Agua, Calidad y Oxidabilidad</h4>
+          <ul>
+            <li>97,47 % salada | 2,53 % dulce (~0,15 % accesible). Retorno: agr. 44 %, ener. 97 %.</li>
+            <li><strong>SS/MES:</strong> filtro $1{,}2\ \mu\text{m}$ (volátiles a 550 °C). <strong>Índices:</strong> WQI, BMWP, QBR.</li>
+            <li>$\text{DBO}_t = \text{DBO}_{\text{tot}}(1-e^{-kt})$; $k(T) = k_{20}\cdot 1{,}047^{T-20}$.</li>
+            <li>$\text{DQO} = \text{DBO}_{\text{tot}} + \text{DONB}$ ($\text{DQO}/\text{DBO}_{\text{tot}} \approx 2$). Nitrif. día 8–10.</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>2. Sistemas Naturales (Lagos y Ríos)</h4>
+          <ul>
+            <li><strong>Lago (CSTR):</strong> $\text{DBO} = \dfrac{Q}{kV+Q}\text{DBO}_0$.</li>
+            <li><strong>Río (PFR):</strong> $\text{DBO}(t) = \text{DBO}_0 e^{-kt}$.</li>
+            <li><strong>Streeter-Phelps:</strong> balance desoxigenación ($k_{\text{DBO}}$) vs. reaireación ($k_{ro}$) → curva de saco con déficit crítico $D_c$.</li>
+            <li><strong>Eutrofización:</strong> exceso N/P → algas → anoxia en hipolimnion.</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>3. Potabilización (ETAP)</h4>
+          <ul>
+            <li>Rejas → Desarenado (<strong>Stokes</strong> $u_t = \frac{gd^2(\rho_p-\rho)}{18\mu}$) → Coag./Floc. ($\text{Al}_2(\text{SO}_4)_3, \text{FeCl}_3$) → Decant. → Arena → Desinfección.</li>
+            <li><strong>Cloración:</strong> superar <em>break-point</em> para cloro libre (riesgo THM). $\text{O}_3$ y UV (254 nm) sin efecto residual.</li>
+            <li><strong>2026:</strong> RD 3/2023 (Dir. 2020/2184): PFAS, Bisfenol A, Planes PSA.</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>4. EDAR: Línea de Agua y Fangos</h4>
+          <ul>
+            <li><strong>Límites 91/271:</strong> $\text{DBO}_5 \le 25$, $\text{DQO} \le 125$, $\text{SS} \le 35\ \text{mg/L}$; $1\ \text{h-e}=60\ \text{g O}_2/\text{d}$.</li>
+            <li><strong>Primario:</strong> $\theta \approx 2\ \text{h}$ (−50–70 % SS, −25–40 % DBO).</li>
+            <li><strong>Fangos activados:</strong> $X = \frac{\theta_c Y(\text{DBO}_1-\text{DBO}_s)}{\theta(1+k_d\theta_c)}$; $r=Q_r/Q_1$; <em>bulking</em>.</li>
+            <li><strong>Fangos:</strong> Espes. (1→10%) → Anaerobia (35 °C, biogás 70% $\text{CH}_4$) → Deshidr. (20–30%).</li>
+          </ul>
+        </div>
+        <div class="summary-card" style="grid-column: 1 / -1;">
+          <h4>5. Tratamientos Terciarios, Cuaternarios (2026) y Membranas</h4>
+          <p style="margin:0;">
+            <strong>Dir. (UE) 2024/3019:</strong> tratamiento cuaternario (microcontaminantes) &gt;150.000 h-e (≥80 % coste vía RAP farma/cosmética). &nbsp;|&nbsp;
+            <strong>Membranas:</strong> MF (0,1–10 µm) → UF (0,005–0,1 µm) → NF (1–5 nm) → <strong>OI (&lt;1 nm, 6–80 bar, 3 capas poliamida/polisulfona/poliéster)</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CATALAN TEMPLATES -->
+  <template id="tpl-ca-toc">
+    <div class="brand">TMAiS · ETSEIB - UPC</div>
+    <h2>Tema 2: Aigües</h2>
+    <ul>
+      <li><a href="#s1">1. Propietats, cicle i usos</a></li>
+      <li><a href="#s2">2. Qualitat de l'aigua i índexs</a></li>
+      <li><a href="#s3">3. Oxidabilitat: OD, DQO, COT, DBO</a></li>
+      <li><a href="#s4">4. DBO/OD en rius, llacs i eutrofització</a></li>
+      <li><a href="#s5">5. Potabilització (ETAP)</a></li>
+      <li><a href="#s6">6. Depuració (EDAR): Línia d'aigua</a></li>
+      <li><a href="#s7">7. Línia de fangs</a></li>
+      <li><a href="#s8">8. Terciaris, membranes i OI</a></li>
+      <li><a href="#resumen">★ Fitxa Resum Visual (1 pàg.)</a></li>
+    </ul>
+  </template>
+
+  <template id="tpl-ca-main">
+    <header class="doc-header">
+      <div class="kicker">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · 3r GETI</div>
+      <h1>Tema 2. Contaminació i Tractament d'Aigües</h1>
+      <p>Propietats i usos de l'aigua, indicadors de qualitat, cinètica de DBO i model de Streeter-Phelps, potabilització (ETAP), depuració d'aigües residuals (EDAR: fangs activats, línia de fangs) i tecnologies de membranes.</p>
+    </header>
+
+    <section id="s1">
+      <h2>1. Propietats de l'Aigua, Distribució i Usos</h2>
+      <p>L'aigua pura a 25 °C presenta propietats excepcionals derivades dels ponts d'hidrogen: $\rho = 997\ \text{kg/m}^3$, calor específica elevada ($C_p = 4{,}18\ \text{kJ/kg}\cdot\text{K}$), alta calor latent de vaporització ($\Delta H_{\text{vap}} = 2443\ \text{kJ/kg}$), alta tensió superficial ($\sigma = 0{,}073\ \text{N/m}$) i constant dielèctrica $\varepsilon = 78{,}4$ (gran dissolvent polar).</p>
+      <div class="grid-2">
+        <div>
+          <h3>Distribució mundial</h3>
+          <ul>
+            <li><strong>97,47 %</strong> aigua salada (oceans i mars).</li>
+            <li><strong>2,53 %</strong> aigua dolça (gel/glaceres i subterrània profunda); només <strong>~0,15 %</strong> de l'aigua dolça és superficial i fàcilment accessible.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Fracció de retorn per sector</h3>
+          <ul>
+            <li><strong>Agricultura:</strong> major consum mundial, retorn baix (<strong>44 %</strong>).</li>
+            <li><strong>Energia (refrigeració):</strong> retorn molt alt (<strong>97 %</strong>).</li>
+            <li><strong>Altres indústries:</strong> <strong>86 %</strong> | <strong>Ús domèstic:</strong> <strong>77 %</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="s2">
+      <h2>2. Qualitat de l'Aigua, Paràmetres i Índexs</h2>
+      <p>La qualitat depèn de l'ús previst (aigües prepotables <strong>A1, A2, A3</strong> segons la intensitat del tractament requerit). S'avalua mitjançant paràmetres:</p>
+      <ul>
+        <li><strong>Físics i fisicoquímics:</strong> temperatura, color, olor, terbolesa, conductivitat, pH, <strong>Sòlids en Suspensió (SS / MES)</strong> retinguts en filtre d'$1{,}2\ \mu\text{m}$ (els <em>volàtils</em> es calcinen a 550 °C i estimen la fracció orgànica), sòlids sedimentables (<strong>con d'Imhoff</strong>).</li>
+        <li><strong>Químics:</strong> duresa ($\text{Ca}^{2+}, \text{Mg}^{2+}$), nutrients (N, P), metalls pesants, compostos orgànics i paràmetres d'oxidabilitat.</li>
+        <li><strong>Biològics i índexs:</strong> coliformes/patògens; índexs fisicoquímics (<strong>WQI, ICG, IQBP</strong>) i índexs biològics de macroinvertebrats i ribera (<strong>BMWP</strong>, Shannon, Berger, <strong>QBR</strong>).</li>
+      </ul>
+    </section>
+
+    <section id="s3">
+      <h2>3. Paràmetres d'Oxidabilitat: OD, DQO, COT i DBO</h2>
+      <ul>
+        <li><strong>Oxigen Dissolt (OD):</strong> saturació ~9–10 mg/L a 15–20 °C (disminueix en augmentar $T$).</li>
+        <li><strong>DQO (Demanda Química d'Oxigen):</strong> oxigen equivalent per oxidar químicament (dicromat potàssic $\text{K}_2\text{Cr}_2\text{O}_7$ o permanganat) gairebé tota la matèria orgànica (biodegradable + no biodegradable).</li>
+        <li><strong>COT (Carboni Orgànic Total):</strong> mesura directament el carboni orgànic oxidat a $\text{CO}_2$.</li>
+        <li><strong>DBO (Demanda Bioquímica d'Oxigen):</strong> oxigen consumit per microorganismes aerobis per degradar la matèria orgànica <em>biodegradable</em> (estàndard: $\text{DBO}_5$ a 5 dies i 20 °C; si l'aigua no té bacteris, s'hi afegeix <em>sembra</em>).</li>
+      </ul>
+      <div class="eq-box">
+        $$\text{DBO}_t = \text{DBO}_{\text{total}}\,(1 - e^{-kt}) \qquad \Big| \qquad k(T) = k_{20}\cdot 1{,}047^{T - 20}$$
+        $$\text{DQO} = \text{DBO}_{\text{total}} + \text{DONB} \qquad \Big| \qquad \text{Aigües urbanes: } \frac{\text{DQO}}{\text{DBO}_{\text{total}}} \approx 2$$
+      </div>
+      <div class="box key">
+        <div class="box-title">⚠️ Clau conceptual: DBO carbonosa vs. nitrogenada i relació DQO/DBO</div>
+        Sempre es compleix $\text{DQO} \ge \text{DBO}_{\text{total}} > \text{DBO}_5$. A partir del <strong>dia 8–10</strong> comença la <strong>DBO nitrogenada</strong> (oxidació de $\text{NH}_4^+$ a $\text{NO}_3^-$ per bacteris nitrificants), per això l'assaig estàndard s'atura als 5 dies. Un quocient $\text{DQO}/\text{DBO}_5$ molt alt indica un abocament poc biodegradable (industrial/tòxic).
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. DBO i OD en Sistemes Naturals: Llacs, Rius i Eutrofització</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Llacs (Mescla perfecta, CSTR)</h3>
+          <div class="eq-box">$$\text{DBO} = \frac{Q}{kV + Q}\,\text{DBO}_0$$</div>
+        </div>
+        <div>
+          <h3>Rius (Flux pistó, PFR)</h3>
+          <div class="eq-box">$$\text{DBO}(t) = \text{DBO}_0\,e^{-kt}$$</div>
+        </div>
+      </div>
+
+      <h3>Reoxigenació de rius — Model de Streeter-Phelps</h3>
+      <p>Equilibra la desoxigenació per DBO ($k_{\text{DBO}}$) i la reaireació atmosfèrica ($k_{ro}$), generant la <strong>corba de sac d'oxigen</strong> amb un punt crític de dèficit màxim:</p>
+      <div class="eq-box">
+        $$\text{OD}(t) = \text{OD}_{\text{sat}} - \frac{k_{\text{DBO}}\,\text{DBO}_{\text{total}(0)}}{k_{ro} - k_{\text{DBO}}}\left(e^{-k_{\text{DBO}}t} - e^{-k_{ro}t}\right) - (\text{OD}_{\text{sat}} - \text{OD}_0)\,e^{-k_{ro}t}$$
+      </div>
+
+      <figure>
+        <img src="img/fig26_cinetica_dbo_y_streeter_phelps.svg" alt="Cinètica de la DBO i corba de Streeter-Phelps" />
+        <figcaption>Figura 2.1 — Evolució temporal de la DBO (carbonosa i nitrogenada) i corba de sac d'oxigen de Streeter-Phelps en un riu.</figcaption>
+      </figure>
+
+      <p><strong>Eutrofització i estratificació tèrmica de llacs:</strong> l'excés de nutrients (especialment <strong>P</strong> i <strong>N</strong>) dispara el creixement d'algues; en morir i descompondre's consumeixen l'OD del fons (hipolimni), provocant anòxia. A l'estiu els llacs s'estratifiquen en <em>epilimni</em> (càlid, oxigenat), <em>termoclina</em> i <em>hipolimni</em> (fred, anòxic).</p>
+    </section>
+
+    <section id="s5">
+      <h2>5. Potabilització d'Aigües (ETAP)</h2>
+      <p>Transforma aigua bruta superficial o subterrània en aigua apta per al consum humà mitjançant etapes seqüencials:</p>
+      <ol>
+        <li><strong>Desbast i tamisat:</strong> retenció de sòlids gruixuts.</li>
+        <li><strong>Desarenat / sedimentació discreta:</strong> regida per la <strong>Llei de Stokes</strong> (criteri de disseny: $t_{\text{hidràulic}} &gt; t_{\text{sed}}$):
+          <div class="eq-box">$$u_t = \frac{g\,d^2(\rho_p - \rho)}{18\,\mu}$$</div>
+        </li>
+        <li><strong>Coagulació–Floculació:</strong> desestabilització de col·loides amb sals metàl·liques ($\text{Al}_2(\text{SO}_4)_3$, $\text{FeCl}_3$) en mescla ràpida, seguida d'agitació lenta per formar flòculs sedimentables.</li>
+        <li><strong>Decantació i Filtració:</strong> separació de flòculs i filtració en llit de sorra (i carbó actiu per a olor/sabor/compostos orgànics).</li>
+        <li><strong>Desinfecció:</strong> <strong>cloració</strong> (corba <em>break-point</em>: garanteix clor lliure residual a la xarxa, risc de <strong>trihalometans, THM</strong> si hi ha matèria orgànica), <strong>ozonització</strong> (15–20 kV, gran oxidant sense efecte residual) i <strong>UV</strong> (254 nm germicida / 185 nm oxidació).</li>
+        <li><strong>Estovament:</strong> eliminació de duresa ($\text{Ca}^{2+}, \text{Mg}^{2+}$) mitjançant procés <strong>calç-sosa</strong> o resines d'<strong>intercanvi iònic</strong>.</li>
+      </ol>
+
+      <figure>
+        <img src="img/fig27_etap_y_breakpoint_cloro.svg" alt="Esquema d'ETAP i corba break-point del clor" />
+        <figcaption>Figura 2.2 — Tren de tractament d'una ETAP convencional i corba break-point de cloració.</figcaption>
+      </figure>
+
+      <div class="box update">
+        <div class="box-title">🌿 Dada actualitzada (2026) — Normativa d'Aigua Potable</div>
+        La <strong>Directiva (UE) 2020/2184</strong>, transposada a Espanya pel <strong>Reial Decret 3/2023</strong> (deroga l'antic RD 140/2003 i Dir. 98/83/CE de les diapos), incorpora límits per a contaminants emergents (<strong>PFAS, Bisfenol A, microcistines</strong>) i exigeix <strong>Plans Sanitaris de l'Aigua (PSA)</strong> basats en l'avaluació de riscos des de la captació fins a l'aixeta.
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. Depuració d'Aigües Residuals (EDAR): Línia d'Aigua</h2>
+      <p>La <strong>Directiva 91/271/CEE</strong> va fixar els límits històrics d'abocament urbà ($\text{DBO}_5 \le 25\ \text{mg/L}$, $\text{DQO} \le 125\ \text{mg/L}$, $\text{SS} \le 35\ \text{mg/L}$; i límits de N i P en zones sensibles) i va definir $1\ \text{h-e} = 60\ \text{g O}_2/\text{dia}$.</p>
+      <ul>
+        <li><strong>Pretractament:</strong> desbast, dilaceració, desarenat-desgreixat i <strong>homogeneïtzació (dipòsit pulmó)</strong> per laminar puntes de cabal: $V = t_1(Q_1 - Q_2)$.</li>
+        <li><strong>Tractament primari (Decantador primari):</strong> temps de retenció $\theta \approx 2\ \text{h}$; elimina <strong>50–70 % de SS</strong> i <strong>25–40 % de DBO</strong>. Fang primari amb $SS_{f1} \approx 10.000\ \text{g/m}^3$.</li>
+        <li><strong>Tractament secundari (Biològic):</strong>
+          <ul>
+            <li><strong>Fangs activats:</strong> biomassa en suspensió ($X$) amb aireació i recirculació ($r = Q_r / Q_1$) des del decantador secundari. Cinètica de Monod:
+              <div class="eq-box">
+                $$X = \frac{\theta_c\,Y\,(\text{DBO}_1 - \text{DBO}_s)}{\theta\,(1 + k_d\,\theta_c)} \qquad \Big| \qquad \text{Demanda }\text{O}_2 = Q_1\frac{\text{DBO}_1 - \text{DBO}_s}{f} - 1{,}42\,Q_{f2}\,X_{f2}$$
+              </div>
+              <em>Problemes operatius:</em> <strong>bulking</strong> (bacteris filamentosos que impedeixen decantar), escumes biològiques i <em>fang ascendent</em> (desnitrificació no desitjada al decantador secundari).
+            </li>
+            <li><strong>Sistemes de biomassa fixa:</strong> <strong>filtres percoladors</strong> (rendiment $\eta = 1 - \exp[-KH/(Q/A)^n]$) i <strong>biodiscos (RBC)</strong> (discos de 2–4 m a 1–2 rpm, 40 % submergits).</li>
+            <li><strong>Sistemes extensius/naturals:</strong> llacunatge i aiguamolls amb macròfits (ex. <em>Llac de l'Agulla</em> de Manresa).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="box update">
+        <div class="box-title">🌿 Dada actualitzada (2026) — Nova Directiva (UE) 2024/3019 (Aigües Residuals Urbanes)</div>
+        Substitueix la Dir. 91/271/CEE (en vigor des del 2025). Introdueix el <strong>tractament quaternari obligatori</strong> per eliminar <strong>microcontaminants</strong> (fàrmacs i cosmètics) en aglomeracions &gt;150.000 h-e (2033–2045) i &gt;10.000 h-e en zones sensibles, finançat en almenys un <strong>80 % per la indústria farmacèutica i cosmètica</strong> (Responsabilitat Ampliada del Productor, RAP).
+      </div>
+    </section>
+
+    <section id="s7">
+      <h2>7. Línia de Fangs</h2>
+      <p>Gestiona la producció total de fangs primaris i secundaris purgats: $PF_t = Q_{f1}\,SS_{f1} + Q_{f2}\,X_{f2}$.</p>
+      <ol>
+        <li><strong>Espessiment:</strong> redueix volum passant d'~1 % a <strong>8–10 % de sòlids</strong> (per gravetat o flotació).</li>
+        <li><strong>Estabilització:</strong> redueix matèria orgànica putrescible i patògens.
+          <ul>
+            <li><strong>Digestió anaeròbia:</strong> ~35 °C (mesòfila), 30–60 dies; genera <strong>biogàs</strong> (~70 % $\text{CH}_4$, 30 % $\text{CO}_2$, PCI ~25.000 kJ/Nm³) aprofitable en cogeneració.</li>
+            <li><strong>Digestió aeròbia:</strong> oxidació per respiració endògena (plantes petites, més consum elèctric, sense biogàs).</li>
+          </ul>
+        </li>
+        <li><strong>Deshidratació:</strong> filtres de bandes o centrífugues fins a <strong>20–30 % de sòlids</strong> (torta manejable); opcionalment assecat tèrmic.</li>
+        <li><strong>Destí final:</strong> compostatge/aplicació agrícola (si compleix límits de metalls pesants), valorització energètica o abocador.</li>
+      </ol>
+
+      <figure>
+        <img src="img/fig28_edar_fangos_activados.svg" alt="Diagrama complet EDAR línia d'aigua i línia de fangs" />
+        <figcaption>Figura 2.3 — Esquema complet d'una EDAR amb fangs activats, recirculació i línia de fangs.</figcaption>
+      </figure>
+    </section>
+
+    <section id="s8">
+      <h2>8. Tractaments Terciaris, Membranes i Osmosi Inversa</h2>
+      <p>Permeten complir límits estrictes d'abocament en zones sensibles o <strong>reutilitzar (regenerar) l'aigua</strong>: eliminació biològica de N (<strong>nitrificació–desnitrificació</strong>) i P, adsorció en <strong>carbó actiu</strong>, desinfecció UV/$\text{O}_3$ i <strong>tecnologies de membranes</strong> (Microfiltració MF, Ultrafiltració UF, Nanofiltració NF i <strong>Osmosi Inversa OI</strong>).</p>
+      <p>L'<strong>Osmosi Inversa (OI)</strong> aplica pressions de <strong>6–80 bar</strong> (superant la pressió osmòtica) sobre membranes compostes de <strong>3 capes</strong> (poliamida activa, polisulfona porosa, polièster suport) enrotllades en espiral. Exemples a Catalunya: <strong>Dessalinitzadora del Prat</strong> (60 hm³/any, aigua marina) i <strong>Calafell</strong> (aigua salabrosa).</p>
+
+      <figure>
+        <img src="img/fig29_membranas_osmosi_inversa.svg" alt="Comparativa de membranes MF UF NF OI i membrana OI 3 capes" />
+        <figcaption>Figura 2.4 — Espectre de separació per membranes (MF, UF, NF, OI) i estructura tricapa d'una membrana d'Osmosi Inversa.</figcaption>
+      </figure>
+
+      <div class="box industry">
+        <div class="box-title">📘 A la indústria real</div>
+        En planta, el principal compromís en EDAR és el <strong>consum elèctric d'aireació</strong> (~50–60 % de l'OPEX) enfront de la recuperació energètica amb biogàs. En dessalinització i regeneració amb OI, el repte crític és l'<strong>embrutiment (<em>fouling</em>)</strong> de membranes i el cost energètic (3–4 kWh/m³ en aigua de mar), que exigeix un pretractament impecable (UF) i recuperadors d'energia (cambres isobàriques).
+      </div>
+
+      <div class="qa-block">
+        <h3>Autoavaluació conceptual ràpida</h3>
+        <details><summary>1. Per què l'assaig estàndard de DBO dura 5 dies i no 20?</summary><p>Perquè a partir del dia 8–10 s'inicia la DBO nitrogenada (oxidació de l'amoni), que distorsionaria la mesura de la matèria orgànica carbonosa; a més, 5 dies és un termini operatiu viable (~68 % de la DBO_total a 20 °C).</p></details>
+        <details><summary>2. Per què és imprescindible la recirculació de fangs en un reactor de fangs activats?</summary><p>Per mantenir una concentració elevada de biomassa activa ($X$) i una edat del fang ($\theta_c$) suficient al reactor biològic, evitant el rentat de microorganismes.</p></details>
+        <details><summary>3. Quin avantatge té el clor enfront de l'ozó o l'UV en una ETAP?</summary><p>El clor lliure (més enllà del break-point) deixa un poder desinfectant residual al llarg de tota la xarxa de distribució, mentre que l'ozó i la radiació UV només desinfecten en el punt d'aplicació.</p></details>
+      </div>
+    </section>
+
+    <section id="resumen" class="summary-sheet">
+      <h2>★ Fitxa Resum Visual — Tema 2: Contaminació i Tractament d'Aigües</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h4>1. Aigua, Qualitat i Oxidabilitat</h4>
+          <ul>
+            <li>97,47 % salada | 2,53 % dolça (~0,15 % accessible). Retorn: agr. 44 %, ener. 97 %.</li>
+            <li><strong>SS/MES:</strong> filtre $1{,}2\ \mu\text{m}$ (volàtils a 550 °C). <strong>Índexs:</strong> WQI, BMWP, QBR.</li>
+            <li>$\text{DBO}_t = \text{DBO}_{\text{tot}}(1-e^{-kt})$; $k(T) = k_{20}\cdot 1{,}047^{T-20}$.</li>
+            <li>$\text{DQO} = \text{DBO}_{\text{tot}} + \text{DONB}$ ($\text{DQO}/\text{DBO}_{\text{tot}} \approx 2$). Nitrif. dia 8–10.</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>2. Sistemes Naturals (Llacs i Rius)</h4>
+          <ul>
+            <li><strong>Llac (CSTR):</strong> $\text{DBO} = \dfrac{Q}{kV+Q}\text{DBO}_0$.</li>
+            <li><strong>Riu (PFR):</strong> $\text{DBO}(t) = \text{DBO}_0 e^{-kt}$.</li>
+            <li><strong>Streeter-Phelps:</strong> balanç desoxigenació ($k_{\text{DBO}}$) vs. reaireació ($k_{ro}$) → corba de sac amb dèficit crític $D_c$.</li>
+            <li><strong>Eutrofització:</strong> excés N/P → algues → anòxia a l'hipolimni.</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>3. Potabilització (ETAP)</h4>
+          <ul>
+            <li>Reixes → Desarenat (<strong>Stokes</strong> $u_t = \frac{gd^2(\rho_p-\rho)}{18\mu}$) → Coag./Floc. ($\text{Al}_2(\text{SO}_4)_3, \text{FeCl}_3$) → Decant. → Sorra → Desinfecció.</li>
+            <li><strong>Cloració:</strong> superar <em>break-point</em> per a clor lliure (risc THM). $\text{O}_3$ i UV (254 nm) sense efecte residual.</li>
+            <li><strong>2026:</strong> RD 3/2023 (Dir. 2020/2184): PFAS, Bisfenol A, Plans PSA.</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>4. EDAR: Línia d'Aigua i Fangs</h4>
+          <ul>
+            <li><strong>Límits 91/271:</strong> $\text{DBO}_5 \le 25$, $\text{DQO} \le 125$, $\text{SS} \le 35\ \text{mg/L}$; $1\ \text{h-e}=60\ \text{g O}_2/\text{d}$.</li>
+            <li><strong>Primari:</strong> $\theta \approx 2\ \text{h}$ (−50–70 % SS, −25–40 % DBO).</li>
+            <li><strong>Fangs activats:</strong> $X = \frac{\theta_c Y(\text{DBO}_1-\text{DBO}_s)}{\theta(1+k_d\theta_c)}$; $r=Q_r/Q_1$; <em>bulking</em>.</li>
+            <li><strong>Fangs:</strong> Espess. (1→10%) → Anaeròbia (35 °C, biogàs 70% $\text{CH}_4$) → Deshidr. (20–30%).</li>
+          </ul>
+        </div>
+        <div class="summary-card" style="grid-column: 1 / -1;">
+          <h4>5. Tractaments Terciaris, Quaternaris (2026) i Membranes</h4>
+          <p style="margin:0;">
+            <strong>Dir. (UE) 2024/3019:</strong> tractament quaternari (microcontaminants) &gt;150.000 h-e (≥80 % cost via RAP farma/cosmètica). &nbsp;|&nbsp;
+            <strong>Membranes:</strong> MF (0,1–10 µm) → UF (0,005–0,1 µm) → NF (1–5 nm) → <strong>OI (&lt;1 nm, 6–80 bar, 3 capes poliamida/polisulfona/polièster)</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <script>
+    (function () {
+      const tocNav = document.getElementById('toc-nav');
+      const mainEl = document.getElementById('main-content');
+      const tocBtn = document.getElementById('toggle-toc-btn');
+      const langBtn = document.getElementById('toggle-lang-btn');
+
+      const esTocHTML = tocNav.innerHTML;
+      const esMainHTML = mainEl.innerHTML;
+      let currentLang = 'es';
+
+      function renderMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function updateTocBtnLabel() {
+        const hidden = document.body.classList.contains('toc-hidden');
+        if (currentLang === 'es') {
+          tocBtn.textContent = hidden ? '☰ Mostrar índice' : '☰ Ocultar índice';
+        } else {
+          tocBtn.textContent = hidden ? '☰ Mostrar índex' : '☰ Ocultar índex';
+        }
+      }
+
+      tocBtn.addEventListener('click', () => {
+        document.body.classList.toggle('toc-hidden');
+        updateTocBtnLabel();
+      });
+
+      langBtn.addEventListener('click', () => {
+        if (currentLang === 'es') {
+          tocNav.innerHTML = document.getElementById('tpl-ca-toc').innerHTML;
+          mainEl.innerHTML = document.getElementById('tpl-ca-main').innerHTML;
+          document.documentElement.lang = 'ca';
+          currentLang = 'ca';
+          langBtn.textContent = '🌐 Español (ES)';
+        } else {
+          tocNav.innerHTML = esTocHTML;
+          mainEl.innerHTML = esMainHTML;
+          document.documentElement.lang = 'es';
+          currentLang = 'es';
+          langBtn.textContent = '🌐 Català (CA)';
+        }
+        updateTocBtnLabel();
+        renderMath();
+      });
+
+      window.addEventListener('DOMContentLoaded', renderMath);
+      window.addEventListener('load', renderMath);
+    })();
+  </script>
+</body>
+</html>

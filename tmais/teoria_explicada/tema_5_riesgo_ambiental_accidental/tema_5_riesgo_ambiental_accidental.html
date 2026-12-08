@@ -37,6 +37,21 @@
       background: var(--bg);
       display: flex;
     }
+    /* Floating UI controls */
+    .ui-controls {
+      position: fixed; top: 14px; right: 18px; z-index: 1000;
+      display: flex; gap: 8px;
+    }
+    .ui-btn {
+      background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,0.16);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ui-btn:hover { background: #1e293b; }
+    .ui-btn.lang-btn { background: var(--primary); border-color: #0c3c49; }
+    .ui-btn.lang-btn:hover { background: #0c3c49; }
+
     /* Sidebar TOC */
     nav.toc {
       position: fixed;
@@ -48,7 +63,10 @@
       padding: 22px 18px;
       border-right: 1px solid #1e293b;
       font-size: 13px;
+      transition: transform 0.22s ease;
+      z-index: 900;
     }
+    body.toc-hidden nav.toc { transform: translateX(-100%); }
     nav.toc .brand {
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
       color: #38bdf8; font-weight: 700; margin-bottom: 4px;
@@ -74,6 +92,13 @@
       width: calc(100% - 260px);
       max-width: 980px;
       padding: 28px 36px 50px;
+      transition: margin-left 0.22s ease, max-width 0.22s ease, width 0.22s ease;
+    }
+    body.toc-hidden main {
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+      max-width: 980px;
     }
     header.hero {
       background: linear-gradient(135deg, #0f172a 0%, #0f4c5c 100%);
@@ -265,7 +290,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      nav.toc { display: none !important; }
+      nav.toc, .ui-controls { display: none !important; }
       main {
         margin-left: 0 !important;
         width: 100% !important;
@@ -316,8 +341,12 @@
   </style>
 </head>
 <body>
+<div class="ui-controls">
+  <button id="toggle-toc-btn" class="ui-btn" type="button">☰ Ocultar índice</button>
+  <button id="toggle-lang-btn" class="ui-btn lang-btn" type="button">🌐 Català (CA)</button>
+</div>
 
-<nav class="toc">
+<nav class="toc" id="toc-nav">
   <div class="brand">TMAiS · 3.º GETI · ETSEIB</div>
   <h1>Tema 5: Impacto Ambiental Accidental</h1>
   <ul>
@@ -333,7 +362,7 @@
   <div class="toc-badge">Basado en <code>Capítol 5 (12-13)</code><br>Actualizado normativa 2026</div>
 </nav>
 
-<main>
+<main id="main-content">
   <header class="hero">
     <div class="meta">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · Apuntes Teóricos Sintéticos</div>
     <h1>Tema 5 — Impacto Ambiental Accidental</h1>
@@ -748,5 +777,495 @@
   </section>
 </main>
 
+<template id="tpl-ca-toc">
+  <div class="brand">TMAiS · 3r GETI · ETSEIB</div>
+  <h1>Tema 5: Impacte Ambiental Accidental</h1>
+  <ul>
+    <li><a href="#s1">1. Risc, FAR i FAM</a></li>
+    <li><a href="#s2">2. Marc Legal (Seveso)</a></li>
+    <li><a href="#s3">3. Tipologia, HAZOP i FTA</a></li>
+    <li><a href="#s4">4. Incendis i BLEVE</a></li>
+    <li><a href="#s5">5. Explosions (TNT)</a></li>
+    <li><a href="#s6">6. Fuites Tòxiques i Confinament</a></li>
+    <li><a href="#s7">7. Vulnerabilitat (Probit) i Inerts</a></li>
+    <li><a href="#resumen">Fitxa Resum Visual (A4)</a></li>
+  </ul>
+  <div class="toc-badge">Basat en <code>Capítol 5 (12-13)</code><br>Actualitzat normativa 2026</div>
+</template>
+
+<template id="tpl-ca-main">
+  <header class="hero">
+    <div class="meta">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · Apunts Teòrics Sintètics</div>
+    <h1>Tema 5 — Impacte Ambiental Accidental</h1>
+    <p>Anàlisi quantitativa de riscos (QRA), legislació Seveso, HAZOP, arbres de fallades, models d'incendis, BLEVE, explosions, fuites tòxiques, vulnerabilitat Probit i anòxia per gasos inerts.</p>
+  </header>
+
+  <!-- SECCIÓ 1 -->
+  <section id="s1">
+    <h2><span class="num">01</span> Risc Ambiental Accidental i Paràmetres de Mesura</h2>
+    <p>El creixement dels inventaris de productes químics en plantes industrials i en el transport incrementa la probabilitat de <strong>grans accidents</strong>. Davant l'impacte ambiental <strong>estacionari o crònic</strong> (continu/semicontinu, baixa concentració, fàcil previsió, mesures ordinàries), l'impacte <strong>accidental o agut</strong> és eventual, d'altíssima concentració o intensitat, difícil previsió i exigeix mesures extraordinàries. Genera <em>efectes directes</em> (persones, béns, contaminació directa/secundària) i <em>indirectes</em> (por, angoixa social).</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Perill vs. Risc</h4>
+        <ul>
+          <li><strong>Perill:</strong> situació física amb potencial intrínsec de causar dany (ex. dipòsit de clor).</li>
+          <li><strong>Risc:</strong> perill incert; combina probabilitat d'ocurrència i gravetat:</li>
+        </ul>
+        <div class="eq-box" style="margin:6px 0 0 0; padding:6px;">
+          $$\text{Risc} = \text{Freqüència}\;\left(\frac{\text{acc}}{\text{any}}\right) \times \text{Magnitud conseqüències}\;\left(\frac{\text{dany}}{\text{acc}}\right)$$
+        </div>
+      </div>
+      <div class="card">
+        <h4>Paràmetres quantitatius: FAR i FAM</h4>
+        <ul>
+          <li><strong>FAR (<em>Fatal Accident Rate</em>):</strong> núm. de morts per accident cada $10^8\ \text{hores}\cdot\text{persona}$ d'activitat (equival a 1.000 treballadors durant tota la seva vida laboral).</li>
+          <li><strong>FAM (<em>Freqüència d'Accidents Mortals</em>):</strong> morts per persona i any:</li>
+        </ul>
+        <div class="eq-box" style="margin:6px 0 0 0; padding:6px;">
+          $$\text{FAM} = \frac{\text{Morts}}{\text{Població}\cdot\text{anys}} = \frac{\text{FAR}}{10^8}\cdot\frac{\text{h treballades/persona}}{1\;\text{any}}$$
+        </div>
+      </div>
+    </div>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Indústria Química (País)</th><th>FAR</th><th>Altres Indústries (G.B.)</th><th>FAR</th><th>Altres Activitats</th><th>FAR</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Gran Bretanya</td><td>4</td><td>Confecció / Estar a casa / Automòbil</td><td>0,15 / 1 / 1,13</td><td>Autobús / Tren</td><td>3 / 5</td></tr>
+        <tr><td>Alemanya / EUA</td><td>5 / 5</td><td>Agricultura / Mineria</td><td>10 / 12</td><td>Automòbil / Avió</td><td>57 / 240</td></tr>
+        <tr><td>França</td><td>8,5</td><td>Construcció</td><td>64</td><td>Moto / Piragüisme / Escalada</td><td>660 / 1000 / 4000</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box exam">
+      <div class="box-title">⚠️ Clau conceptual: FAR vs. hores d'exposició</div>
+      <p>El <strong>FAR depèn fortament de les hores d'exposició</strong>: escalar ($\text{FAR}=4000$) o viatjar en avió ($\text{FAR}=240$) presenten FAR molt superiors a la indústria química ($\text{FAR}=4$), però el seu risc anual real ($\text{FAM}$) és baix si es practiquen poques hores a l'any.</p>
+    </div>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dada actualitzada (2026) — Sinistralitat viària a Espanya (DGT)</div>
+      <p>En el balanç consolidat de la <strong>DGT de 2025</strong> es van registrar <strong>1.775 morts</strong> totals (vies interurbanes + urbanes a 30 dies), equivalent a una taxa de <strong>36 morts per milió d'habitants</strong> ($\text{FAM} \approx 3,6\times 10^{-5}\ \text{morts/pax}\cdot\text{any}$; 1.279 en carreteres interurbanes). <em>(A la diapo 7 apareix l'exemple de 2018 amb 1.098 morts en vies interurbanes, $\text{FAM} = 2,3\times 10^{-5}\ \text{morts/pax}\cdot\text{any}$.)</em></p>
+    </div>
+  </section>
+
+  <!-- SECCIÓ 2 -->
+  <section id="s2">
+    <h2><span class="num">02</span> Riscos Greus i Marc Legal (Normativa Seveso)</h2>
+    <p>Es defineix <strong>Accident Greu</strong> com qualsevol succés (emissió en forma de fuita o abocament, incendi o explosió importants) conseqüència d'un procés no controlat durant el funcionament d'un establiment, que suposi una situació de risc greu, immediat o diferit, per a les persones, els béns i el medi ambient (interior o exterior), amb intervenció d'una o diverses substàncies perilloses.</p>
+    <p><strong>Àmbit i exclusions:</strong> aplica a instal·lacions noves i existents, però <strong>no comprèn</strong> instal·lacions nuclears/radioactives, instal·lacions militars, fabricació/emmagatzematge d'explosius, gestió de residus tòxics i perillosos ni el transport de substàncies perilloses fora de l'establiment.</p>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dada actualitzada (2026) — Legislació Seveso vigent a UE, Espanya i Catalunya</div>
+      <ul>
+        <li><strong>Unió Europea:</strong> regeix la <strong>Directiva Seveso III — Directiva 2012/18/UE</strong> (alineada amb el Reglament CLP de classificació química, amb llindars de nivell inferior i superior). <em>(Nota: la diapo 6 cita erròniament la Directiva 2003/105/CE com a "Seveso III", quan en realitat va ser la modificació de Seveso II.)</em></li>
+        <li><strong>Espanya:</strong> el <strong>Reial Decret 840/2015</strong> transposa Seveso III i <strong>deroga el RD 1254/1999</strong> (i les seves modificacions RD 119/2005 i 948/2005). Exigeix Política de Prevenció d'Accidents Greus (PPAG), Sistema de Gestió de Seguretat (SGS), Informe de Seguretat i Pla d'Emergència Interior (PEI). Continua com a referència de protecció civil el <strong>RD 1196/2003</strong> (Directriu Bàsica).</li>
+        <li><strong>Catalunya:</strong> a més de la <strong>Llei 12/2008 de seguretat industrial</strong> (i l'històric Decret 174/2001), operen els plans especials d'emergència exterior <strong>PLASEQCAT</strong> (resta de Catalunya) i <strong>PLASEQTA</strong> (polígon petroquímic de Tarragona), actualitzats el 2025–2026 amb xarxa perimetral de sensors químics i alertes massives mòbils <strong>ES-Alert</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECCIÓ 3 -->
+  <section id="s3">
+    <h2><span class="num">03</span> Tipologia d'Accidents, HAZOP i Arbres de Fallades (FTA)</h2>
+    <p>Una pèrdua de contenció evoluciona segons l'estat físic del fluid i la seva cinètica de descàrrega:</p>
+    <ul>
+      <li><strong>Fuita de líquid:</strong> evaporació → combustió (<em>incendi de bassal</em>) o formació de núvol inflamable (<em>flamarada / explosió</em>) o núvol tòxic.</li>
+      <li><strong>Líquid + vapor (bifàsic):</strong> formació directa de núvol inflamable o tòxic.</li>
+      <li><strong>Gas/vapor:</strong> a velocitat <strong>$&lt; 20\ \text{m/s}$</strong> tendeix a incendi o núvol; a velocitat <strong>$&gt; 20\ \text{m/s}$</strong> (raig turbulent) afavoreix la dispersió tòxica o incendi en raig (<em>jet fire</em>).</li>
+      <li><strong>Pols:</strong> dispersió tòxica o explosió de núvol de pols.</li>
+      <li><strong>Esclat de recipient a pressió:</strong> <strong>BLEVE</strong> amb <strong>bola de foc</strong>.</li>
+    </ul>
+
+    <h3>Flux de l'Anàlisi Quantitativa de Riscos (QRA) i Metodologies</h3>
+    <p>L'anàlisi segueix una seqüència tancada: <strong>(1) Identificació d'esdeveniments no desitjats</strong> (anàlisi històrica, esdeveniments externs, HAZOP) → bifurcació en <strong>(2a) Quantificació d'efectes</strong> (models d'accidents) → <strong>(3a) Quantificació de conseqüències</strong> (models de vulnerabilitat) i <strong>(2b) Estimació de freqüències</strong> (arbres de fallades/successos) → <strong>(4) Estimació de riscos</strong> → <strong>Alteració del projecte</strong> si el risc és inacceptable.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Classificació de metodologies d'identificació</h4>
+        <ul>
+          <li><strong>Comparatius:</strong> codis/normes de disseny, <em>checklists</em>, anàlisi històrica d'accidents (també estima freqüències).</li>
+          <li><strong>Índexs de risc privats:</strong> Dow FEI (incendi/explosió), Mond FETI (+ toxicitat), IFAL (UK).</li>
+          <li><strong>Generalitzats:</strong> <strong>HAZOP</strong>, <strong>FMEA</strong> (modes de fallada i efectes), <strong>FTA</strong> (arbre de fallades, estima freqüències) i <strong>ETA</strong> (arbre d'esdeveniments).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Anàlisi HAZOP (<em>Hazard and Operability</em>)</h4>
+        <p>Tècnica sistemàtica tipus <em>"què passa si...?"</em> aplicable en disseny, post-disseny o planta en marxa. Parteix de dues <strong>suposicions</strong>: la planta està ben dissenyada i els equips compleixen especificacions.</p>
+        <p>Opera en <strong>3 bucles imbricats</strong> sobre el P&amp;ID: <strong>Node</strong> (equip/canonada + intenció) → <strong>Paràmetre</strong> ($F, P, T, L\dots$) → <strong>Paraula guia</strong> (<code>NO</code> negació, <code>MÉS</code> increment, <code>MENYS</code> disminució, <code>ALTRE</code> substitució) = <strong>Desviació</strong>. Per a cadascuna es llisten: <em>Causes, Conseqüències, Salvaguardes i Accions de millora</em>.</p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="img/fig15_arbol_falladas_hazop.svg" alt="Arbre de fallades del reactor R">
+      <figcaption><strong>Figura 5.1.</strong> Arbre de Fallades (FTA) del Reactor R (diapositiva 16). Porta <code>OR</code>: n'hi ha prou amb una fallada ($P_{\text{OR}} \approx \sum P_i$); porta <code>AND</code>: requereixen coincidir tots ($P_{\text{AND}} = \prod P_i$).</figcaption>
+    </figure>
+
+    <div class="box industry">
+      <div class="box-title">📘 A la indústria real — Capes de protecció (LOPA) i HAZOP</div>
+      <p>En plantes químiques i refineries, les salvaguardes detectades al HAZOP (ex. <code>TIC-2</code> amb fluid d'extinció, disc de ruptura, columna d'absorció i torxa al Reactor R) han de ser <strong>independents</strong> per evitar fallades de causa comuna (ex. una fallada elèctrica que tombi alhora <code>TIC-1</code> i <code>TIC-2</code>). Si un FTA mostra freqüències per sobre del criteri tolerable (típicament $10^{-5}\text{–}10^{-6}\ \text{any}^{-1}$ per a accidents greus), s'afegeixen salvaguardes instrumentades (SIS/SIL) o redundància de bombes.</p>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-label">Autoavaluació conceptual — Blocs 1 a 3</div>
+      <details><summary>1. Per què en un FTA afegir una salvaguarda independent amb porta AND redueix dràsticament el risc?</summary><p>Perquè les probabilitats es multipliquen ($P_{\text{AND}} = \prod P_i$). Afegir una columna d'absorció ($10^{-3}$) i una torxa ($10^{-3}$) en paral·lel de seguretat redueix la freqüència de $8,92\times 10^{-3}$ a $8,92\times 10^{-9}\ \text{any}^{-1}$.</p></details>
+      <details><summary>2. En l'exemple HAZOP del Reactor R (node aigua de refrigeració), què provoca la desviació "NO + CABAL"?</summary><p>Causes: bomba avariada, vàlvula V-1/TIC-1 tancats o avariats, o obstrucció. Conseqüència: pèrdua de refrigeració, augment de $T$ i $P$, possible explosió o fuita. Salvaguardes: TIC-2 (extinció), disc de ruptura i torxa.</p></details>
+    </div>
+  </section>
+
+  <!-- SECCIÓ 4 -->
+  <section id="s4">
+    <h2><span class="num">04</span> Models d'Accidents: Incendis i BLEVE (Radiació Tèrmica)</h2>
+    <p>Tot i que l'incendi sol tenir un radi d'acció més reduït que una explosió o núvol tòxic, la seva radiació tèrmica pot desencadenar <strong>efecte dòmino</strong> sobre equips veïns. El risc d'incendi es regeix pel <strong>triangle del foc</strong> (combustible + comburent + font d'ignició) i tres propietats clau:</p>
+    <ul>
+      <li><strong>Temperatura d'inflamació (T.I. / <em>Flash point</em>):</strong> mínima $T$ a la qual el líquid genera vapor suficient per inflamar-se en presència de flama.</li>
+      <li><strong>Temperatura d'autoignició (T.A.):</strong> $T$ a la qual crema espontàniament sense font d'ignició externa.</li>
+      <li><strong>Límits d'inflamabilitat (LFL / UFL):</strong> concentracions mínima i màxima (% vol. vapor en aire) entre les quals la flama es propaga.</li>
+    </ul>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Substància</th><th>T.I. (°C)</th><th>T.A. (°C)</th><th>LFL (% vol)</th><th>UFL (% vol)</th><th>Poder emissiu $E$ típic (kW/m²)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Gasolina</strong></td><td>$-43$</td><td>$225$</td><td>$1,6$</td><td>$7,6$</td><td>$100$ (altres líquids $T_{eb} &gt; T_a$)</td></tr>
+        <tr><td><strong>Metà (GN)</strong></td><td>$-188$</td><td>$537$</td><td>$5,0$</td><td>$14,0$</td><td>$95$ (butà 94, propilè 93, propà 92, etilè 89)</td></tr>
+        <tr><td><strong>Acetona / Etanol</strong></td><td>$-9$ / $+12$</td><td>$465$ / $363$</td><td>$2,3$ / $3,3$</td><td>$13,0$ / $19,0$</td><td>Benzè 70 · Metanol 15 · Amoníac 13 · Acrilonitril 26</td></tr>
+        <tr><td><strong>Gasoil</strong></td><td>$+60$</td><td>$210$</td><td>$0,6$</td><td>$7,5$</td><td>Catalogat no inflamable a la diapo ($T.I. &gt; 55\ ^\circ\text{C}$)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box update">
+      <div class="box-title">🌿 Dada actualitzada (2026) — Criteri CLP de líquids inflamables</div>
+      <p>Sota el <strong>Reglament (CE) 1272/2008 (CLP / SGA)</strong> vigent, el llindar superior de <em>Líquid inflamable Categoria 3</em> és <strong>$T.I. \le 60\ ^\circ\text{C}$</strong> (abans era $55\ ^\circ\text{C}$ segons la derogada Directiva 67/548/CEE citada a la diapo 20). El gasoil comercial ($T.I. \ge 55\text{–}60\ ^\circ\text{C}$) queda just a la frontera regulatòria.</p>
+    </div>
+
+    <h3>Model del Cos Sòlid: Incendi de Bassal vs. BLEVE (Bola de Foc)</h3>
+    <p>Ambdós fenòmens estimen el flux de radiació tèrmica incident $Q$ ($\text{kW/m}^2$) mitjançant el <strong>Model del Cos Sòlid</strong>, que serveix per calcular danys, distàncies de seguretat i cabals d'aigua de refrigeració:</p>
+
+    <div class="eq-box">
+      $$Q = \tau \cdot F \cdot E \qquad\text{amb}\qquad \tau = 2,02\cdot(P_w \cdot x)^{-0,09}, \quad P_w = \frac{\text{HR}\cdot P_{\text{sat}}}{100}$$
+      <div class="eq-note">$\tau$: transmissivitat atmosfèrica (adim., $\le 1$; disminueix en augmentar la humitat relativa $\text{HR}$ o la distància $x$ en m, amb $P_w$ en Pa); $F$: factor de vista geomètric; $E$: poder emissiu mitjà de la flama ($\text{kW/m}^2$).</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>A) Incendi de bassal cilíndric (<em>Pool fire</em>)</h4>
+        <p>La flama es modela com un cilindre vertical de radi $b$ i altura $a$ (Thomas):</p>
+        $$a = 84\cdot b\cdot\left(\frac{\dot{m}''}{\rho_a \cdot \sqrt{2\cdot g\cdot b}}\right)^{0,61}$$
+        <p style="font-size:12.5px; margin-top:4px;">On $\dot{m}''$ és la velocitat de combustió màssica ($\text{kg}\cdot\text{s}^{-1}\cdot\text{m}^{-2}$). Amb $a/b$ i $c/b$ (essent $c = b + x$) s'obtenen $F_h$ i $F_v$ de taules, i:</p>
+        $$F_{\max} = \sqrt{F_v^2 + F_h^2}$$
+      </div>
+      <div class="card">
+        <h4>B) BLEVE — Bola de foc</h4>
+        <p><em>Boiling Liquid Expanding Vapor Explosion</em>: ruptura catastròfica d'un recipient amb líquid sobreescalfat a pressió (butà, propà, clorur de vinil, clor). Si és inflamable forma bola de foc (efectes: <strong>radiació tèrmica, ona de sobrepressió, fragments i pluja de combustible</strong>):</p>
+        $$D = 2R = 6,14\cdot M^{0,325}\;\text{(m)}, \quad H = 0,75\cdot D, \quad t = 0,41\cdot M^{0,34}\;\text{(s)}$$
+        $$F = \frac{D^2}{4\cdot(x+R)^2}, \qquad E = \frac{f\cdot M\cdot H_c}{\pi\cdot D^2\cdot t}\quad (f \approx 0,25)$$
+      </div>
+    </div>
+
+    <figure>
+      <img src="img/fig16_inflamabilidad_y_bleve.svg" alt="Diagrama d'inflamabilitat i geometria d'incendi i BLEVE">
+      <figcaption><strong>Figura 5.2.</strong> Diagrama d'inflamabilitat (T.I., T.A., LFL, UFL) i variables geomètriques del Model del Cos Sòlid per a incendi cilíndric ($a, b, c, x$) i BLEVE ($D, R, H, x, d$).</figcaption>
+    </figure>
+
+    <div class="box physics">
+      <div class="box-title">⚙️ Intuïció física: per què passa una BLEVE i què significa $x$?</div>
+      <ul>
+        <li><strong>Mecanisme BLEVE:</strong> un foc extern escalfa un dipòsit de gas liquat a pressió → puja la pressió i obre la vàlvula d'alleujament → baixa el nivell de líquid → la paret metàl·lica en contacte amb la <em>fase vapor</em> deixa de refrigerar-se, perd resistència mecànica i esclata → despressurització sobtada i vaporització instantània (<em>flash</em>).</li>
+        <li><strong>Compte amb $x$ vs. $c$ i $d$:</strong> en la transmissivitat $\tau$, $x$ és sempre la distància des de la <strong>superfície de la flama</strong> fins a l'observador. En el cilindre, $c = b + x$ (des de l'eix); en la BLEVE, $x + R = \sqrt{H^2 + d^2}$ (des del centre de l'esfera).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECCIÓ 5 -->
+  <section id="s5">
+    <h2><span class="num">05</span> Models d'Accidents: Explosions (Mètode TNT Equivalent)</h2>
+    <p>Una <strong>explosió</strong> és un alliberament sobtat i concentrat d'energia que genera una <strong>ona de sobrepressió</strong> audible que s'atenua amb la distància. Segons la seva velocitat de propagació es distingeix:</p>
+    <ul>
+      <li><strong>Detonació:</strong> ona <strong>supersònica</strong> ($&gt; 340\ \text{m/s}$), salt instantani de pressió (front de xoc molt destructiu) seguit de fase negativa de succió.</li>
+      <li><strong>Deflagració:</strong> ona <strong>subsònica</strong> ($&lt; 340\ \text{m/s}$), increment de pressió més gradual i pic menor (típica de núvols de vapor no confinats).</li>
+    </ul>
+    <p><strong>Tipus d'explosions accidentals:</strong> (1) En espais tancats: <strong>CVE</strong> (<em>Confined Vapor Cloud Explosion</em>) i ignició de pols combustible en suspensió; (2) En espais oberts: <strong>UVCE</strong> (<em>Unconfined Vapor Cloud Explosion</em>); (3) Explosió de recipients: gas comprimit, <strong>BLEVE</strong> o reaccions fora de control (<em>runaway</em>).</p>
+
+    <div class="eq-box">
+      $$M_{\text{TNT}} = \alpha \cdot M \cdot \frac{H_c}{H_{\text{TNT}}} \qquad\qquad d_n = \frac{d}{\sqrt[3]{M_{\text{TNT}}}}$$
+      <div class="eq-note">$M$: massa de combustible involucrat (kg); $H_c$: calor de combustió del combustible (J/kg); $H_{\text{TNT}} = 4,6\times 10^6\ \text{J/kg}$; $\alpha$: rendiment energètic de l'explosió (típicament $\alpha \approx 3\% = 0,03$); $d$: distància a l'epicentre (m); $d_n$: distància normalitzada ($\text{m}\cdot\text{kg}^{-1/3}$) per entrar a la corba de sobrepressió $\Delta P$ (bar).</div>
+    </div>
+
+    <figure>
+      <img src="img/fig17_explosiones_tnt_y_ondas.svg" alt="Detonació vs deflagració i corba TNT equivalent">
+      <figcaption><strong>Figura 5.3.</strong> Perfils de pressió $P(t)$ de detonació i deflagració (esq.) i corba log-log del Mètode del TNT equivalent (dreta, diapo 34) amb llindars de dany estructural.</figcaption>
+    </figure>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Sobrepressió $\Delta P$ (mbar)</th><th>Dany estructural associat</th><th>Sobrepressió $\Delta P$ (mbar)</th><th>Dany estructural associat</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>10 / 40</strong></td><td>Trencament del 50 % / 90 % dels vidres</td><td><strong>170 / 400</strong></td><td>Destrucció 50 % cases / Danys irrecuperables</td></tr>
+        <tr><td><strong>50</strong></td><td>Danys estructurals menors</td><td><strong>480</strong></td><td>Destrucció completa d'habitatges</td></tr>
+        <tr><td><strong>140 / 150</strong></td><td>Destrucció parcial murs / Danys greus recuperables</td><td><strong>700 / 800</strong></td><td>Destrucció maquinària pesant / Demolició total</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECCIÓ 6 -->
+  <section id="s6">
+    <h2><span class="num">06</span> Fuites Tòxiques a l'Atmosfera (Dispersió i Confinament)</h2>
+    <p>Els models de dispersió atmosfèrica es divideixen en <strong>climatològics</strong> (mitjanes a llarg termini) i de <strong>curt termini</strong> (accidentals), subdividits en <strong>gasos neutres</strong> ($\rho \approx \rho_{\text{aire}}$, model gaussià) i <strong>gasos pesants</strong> ($\rho &gt; \rho_{\text{aire}}$).</p>
+
+    <div class="box physics">
+      <div class="box-title">⚙️ Criteri Fuita Instantània (<em>Puff</em>) vs. Fuita Contínua (<em>Plume</em>)</div>
+      <p>Tota fuita real té durada finita $t_{df}$ (formació → règim estacionari → dilució). Un observador a distància $x$ amb velocitat de vent $u$ la percep com:</p>
+      <ul>
+        <li><strong>Instantània:</strong> si $x \ge 1,8\cdot u\cdot t_{df}$ (o $t_{df} \le \frac{x}{1,8\cdot u}$) — el núvol ja s'ha desprès de l'origen abans d'arribar.</li>
+        <li><strong>Contínua:</strong> si $x &lt; 1,8\cdot u\cdot t_{df}$ (o $t_{df} &gt; \frac{x}{1,8\cdot u}$) — la fuita continua activa quan el front arriba a l'observador.</li>
+      </ul>
+    </div>
+
+    <h3>Model Gaussià per a Gasos Neutres</h3>
+    <p><strong>Hipòtesis:</strong> conservació de massa del vapor tòxic, meteorologia estacionària, distribucions gaussianes, densitat del gas igual a la de l'aire, i transport a la velocitat del vent $u$ amb dispersió també a l'eix $x$ (en fuita instantània).</p>
+
+    <div class="eq-box">
+      <strong>Fuita contínua ($Q$ en kg/s):</strong>
+      $$C(x,y,z,H_e) = \frac{Q}{2\pi u \sigma_y \sigma_z}\exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]\left\{\exp\!\left[-\frac{1}{2}\left(\frac{z-H_e}{\sigma_z}\right)^2\right] + \exp\!\left[-\frac{1}{2}\left(\frac{z+H_e}{\sigma_z}\right)^2\right]\right\}$$
+      <strong>Fuita instantània ($M$ en kg):</strong>
+      $$C(x,y,z,H_e,t) = \frac{M}{(2\pi)^{3/2}\sigma_{xi}\sigma_{yi}\sigma_{zi}}\exp\!\left[-\frac{(x-ut)^2}{2\sigma_{xi}^2}-\frac{y^2}{2\sigma_{yi}^2}\right]\left\{\exp\!\left[-\frac{1}{2}\left(\frac{z-H_e}{\sigma_{zi}}\right)^2\right] + \exp\!\left[-\frac{1}{2}\left(\frac{z+H_e}{\sigma_{zi}}\right)^2\right]\right\}$$
+      <div class="eq-note"><strong>Màxim arran de terra ($z=0, y=0, H_e=0$) al centre del núvol ($x=ut$):</strong><br>
+      • Contínua: $C(x,0,0,0) = \dfrac{Q}{\pi u\, a\, c\, x^{(b+d)}}$ &nbsp;&nbsp;|&nbsp;&nbsp; • Instantània: $C(x,0,0,0,x/u) = \dfrac{2M}{(2\pi)^{3/2}\cdot 0,13\cdot 0,5\cdot a\cdot c\cdot x^{(1+b+d)}}$</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Coeficients de dispersió ($100\ \text{m} \le x \le 10\ \text{km}$, $z_0 = 0,1\ \text{m}$)</h4>
+        <p style="font-size:12px;">Instantànis: $\sigma_{xi} = 0,13 x$, $\sigma_{yi} = 0,5\sigma_y$, $\sigma_{zi} = \sigma_z$. Amb $\sigma_y = a x^b$ i $\sigma_z = c x^d$:</p>
+        <table class="compact" style="margin:4px 0 0 0;">
+          <thead><tr><th>Estab.</th><th>$a$</th><th>$b$</th><th>$c$</th><th>$d$</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>0,527</td><td>0,865</td><td>0,28</td><td>0,90</td></tr>
+            <tr><td><strong>B</strong></td><td>0,371</td><td>0,866</td><td>0,23</td><td>0,85</td></tr>
+            <tr><td><strong>C</strong></td><td>0,209</td><td>0,897</td><td>0,22</td><td>0,80</td></tr>
+            <tr><td><strong>D</strong></td><td>0,128</td><td>0,905</td><td>0,20</td><td>0,76</td></tr>
+            <tr><td><strong>E</strong></td><td>0,098</td><td>0,902</td><td>0,15</td><td>0,73</td></tr>
+            <tr><td><strong>F</strong></td><td>0,065</td><td>0,902</td><td>0,12</td><td>0,67</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h4>Gasos Pesants i Protecció per Confinament</h4>
+        <ul>
+          <li><strong>Gasos pesants:</strong> depenen de massa molecular, temperatura (gasos criogènics), aerosols i reaccions. Travessen <strong>3 fases</strong>: (1) <em>flotabilitat</em> inicial, (2) <em>dispersió estable i estratificada</em> arran de terra ($\rho_{\text{núvol}} &gt; \rho_{\text{aire}}$), i (3) <em>dispersió neutra/gaussiana</em> en diluir-se ($\rho_{\text{núvol}} \approx \rho_{\text{aire}}$).</li>
+          <li><strong>Confinament:</strong> mesura de protecció civil més eficaç enfront de núvols tòxics (ex. $\text{Cl}_2$). Tancar portes/finestres i apagar climatització redueix la taxa de renovació d'aire, mantenint la concentració interior molt per sota del llindar <strong>IPVS</strong> (<em>Immediatament Perillós per a la Vida i la Salut</em>) mentre passa el pic exterior.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓ 7 -->
+  <section id="s7">
+    <h2><span class="num">07</span> Vulnerabilitat (Funció Probit) i Perill de Gasos Inerts</h2>
+    <p>Els <strong>models de vulnerabilitat</strong> relacionen la intensitat o dosi física rebuda ($V$) amb la probabilitat $P$ (% de població exposada) que pateix un dany específic (mort, cremades, trencament de timpà). El mètode estàndard és la <strong>funció Probit</strong>:</p>
+
+    <div class="eq-box">
+      $$Y = a + b\cdot\ln(V) \qquad\qquad P = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{Y-5}\exp\!\left(-\frac{u^2}{2}\right)du = \frac{1}{2}\left[1 + \operatorname{erf}\!\left(\frac{Y-5}{\sqrt{2}}\right)\right]$$
+      <div class="eq-note"><strong>Punts clau de la taula Probit:</strong> $1\% \leftrightarrow Y=2,67$ · $10\% \leftrightarrow 3,72$ · $20\% \leftrightarrow 4,16$ · <strong>$50\% \leftrightarrow 5,00$</strong> · $80\% \leftrightarrow 5,84$ · $90\% \leftrightarrow 6,28$ · $99\% \leftrightarrow 7,33$.</div>
+    </div>
+
+    <figure>
+      <img src="img/fig18_probit_y_confinamiento.svg" alt="Corba Probit i efecte del confinament">
+      <figcaption><strong>Figura 5.4.</strong> Corba sigmoide Probit ($Y$ vs. % d'afectats, esq.) i atenuació d'un núvol de $\text{Cl}_2$ a 9 km mitjançant confinament interior davant del llindar IPVS (dreta).</figcaption>
+    </figure>
+
+    <table class="compact">
+      <thead>
+        <tr><th>Fenomen</th><th>Definició de Dosi $V$ i Unitats Obligatòries</th><th>Equacions Probit ($Y = a + b\ln V$) i Llindars Clau</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Radiació tèrmica</strong><br>(Incendis / BLEVE)</td>
+          <td>$V = \displaystyle\int_{t_i}^{t_f} Q^{4/3}\,dt$<br><strong>$Q$ en $\text{W/m}^2$</strong> (no $\text{kW/m}^2$!) · $t$ en $\text{s}$</td>
+          <td>• Cremades 1r grau: $Y = -39,83 + 3,0186\ln V$<br>• Cremades 2n grau: $Y = -43,14 + 3,0186\ln V$<br>• Letalitat sense protecció: $Y = -36,38 + 2,56\ln V$<br><em>Llindars:</em> $1,4$ inofensiu · $4,0$ dolor 20 s / 1r gr · $12,5$ 100% letal / fusta crema · $37,5\ \text{kW/m}^2$ col·lapse equips.</td>
+        </tr>
+        <tr>
+          <td><strong>Explosions</strong><br>(Danys directes $\Delta P$)</td>
+          <td>$V = \Delta P$<br><strong>$\Delta P$ en $\text{Pa}$</strong> ($1\ \text{bar} = 10^5\ \text{Pa}$)<br><em>(Danys indirectes: fragments i xoc del cos)</em></td>
+          <td>• Mort per hemorràgia pulmonar: $Y = -77,1 + 6,91\ln(\Delta P)$<br>&nbsp;&nbsp;($1\%\to 1\ \text{bar}$, $50\%\to 1,4\ \text{bar}$, $99\%\to 2\ \text{bar}$)<br>• Trencament de timpà: $Y = -12,6 + 1,524\ln(\Delta P)$<br>&nbsp;&nbsp;($1\%\to 0,2\ \text{bar}$, $10\%\to 0,4\ \text{bar}$, $50\%\to 1\ \text{bar}$)</td>
+        </tr>
+        <tr>
+          <td><strong>Substàncies tòxiques</strong><br>(Inhalació)</td>
+          <td>$V = \displaystyle\int_{t_i}^{t_f} [C(t)]^n\,dt$<br><strong>$C$ en $\text{mL/m}^3$ (ppm)</strong> · $t$ en $\text{min}$<br>$[\text{ppm}] = [\text{mg/m}^3]\cdot\dfrac{24,45}{M}$ ($25\ ^\circ\text{C}$)</td>
+          <td>Exemples clau $(a,\; b,\; n)$: <strong>Clor</strong> $(-8,29;\; 0,92;\; 2)$, <strong>Amoníac</strong> $(-35,9;\; 1,85;\; 2)$, <strong>CO</strong> $(-37,98;\; 3,7;\; 1)$, <strong>HCl</strong> $(-16,85;\; 2,00;\; 1)$, <strong>$\text{H}_2\text{S}$</strong> $(-31,42;\; 3,008;\; 1,43)$, <strong>Isocianat de metil</strong> $(-5,642;\; 1,637;\; 0,653)$, <strong>Fosgen</strong> $(-19,274;\; 3,686;\; 1)$, <strong>$\text{SO}_2$</strong> $(-15,67;\; 2,1;\; 1)$.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="box exam">
+      <div class="box-title">⚠️ Trampa clàssica d'unitats en Probit</div>
+      <p>Cada equació Probit exigeix unes unitats estrictes diferents de les habituals dels models d'efectes: en <strong>radiació</strong> passar $\text{kW/m}^2 \to \text{W/m}^2$ ($\times 10^3$); en <strong>explosions</strong> passar $\text{bar} \to \text{Pa}$ ($\times 10^5$); en <strong>tòxics</strong> passar $\text{mg/m}^3 \to \text{ppm}$ i segons $\to$ <strong>minuts</strong>.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Gasos tòxics freqüents en incendis</h4>
+        <ul>
+          <li><strong>$\text{CO}, \text{CO}_2$:</strong> tot combustible carbonós.</li>
+          <li><strong>$\text{HCN}$ / $\text{NH}_3$:</strong> llana, seda, poliacrilonitril, niló, poliuretà (melamina per a $\text{NH}_3$).</li>
+          <li><strong>$\text{HCl}$ / $\text{HBr}$ / $\text{HF}$:</strong> PVC i retardants clorats / retardants bromats / resines fluorades.</li>
+          <li><strong>$\text{SO}_2$ / $\text{NO}_x$:</strong> cautxú vulcanitzat / teixits i cel·lulosa.</li>
+          <li><strong>Acroleïna:</strong> piròlisi a baixa $T$ ($&lt;400\ ^\circ\text{C}$) de poliolefines, olis i greixos.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>El perill dels gasos inerts (Anòxia per $\text{O}_2$)</h4>
+        <p style="font-size:12px;">Nitrogen, argó o $\text{CO}_2$ desplacen l'$\text{O}_2$ sense olor ni avís en espais confinats:</p>
+        <table class="compact" style="margin:4px 0 0 0;">
+          <thead><tr><th>% $\text{O}_2$</th><th>Efecte fisiològic</th></tr></thead>
+          <tbody>
+            <tr><td><strong>16–19 %</strong></td><td>Menor capacitat de treball; símptomes en vulnerables.</td></tr>
+            <tr><td><strong>11–16 %</strong></td><td>Situació perillosa (16%); minva física/intel·lectual.</td></tr>
+            <tr><td><strong>8–11 %</strong></td><td>Inconsciència ràpida; al <strong>8%</strong>: 6 min 50% mort, 8 min 100%.</td></tr>
+            <tr><td><strong>&lt; 6 % / 4 %</strong></td><td>Inconsciència immediata; al <strong>4%</strong>: coma en 40 s i mort.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-label">Autoavaluació conceptual — Blocs 4 a 7</div>
+      <details><summary>1. Una BLEVE produeix sempre una bola de foc?</summary><p>No. En rigor, una BLEVE és una explosió física per vaporització instantània d'un líquid sobreescalfat (pot passar amb aigua o clor). Només genera bola de foc si la substància és combustible/inflamable.</p></details>
+      <details><summary>2. En un accident químic amb fuita de clor, per què s'ordena confinament en comptes d'evacuació massiva?</summary><p>Perquè l'evacuació exposa la població al pic exterior del núvol (molt superior a l'IPVS), mentre que un edifici tancat amb baixa taxa de ventilació esmorteeix el pic i manté concentracions interiors segures.</p></details>
+      <details><summary>3. Per què el nitrogen gasós (inert i no tòxic) provoca accidents mortals en manteniment industrial?</summary><p>Perquè desplaça l'oxigen de l'aire en espais confinats (reactors, dipòsits inertitzats) sense donar senyals d'alarma sensorial; per sota del 6–8 % d'$\text{O}_2$ causa inconsciència en segons i mort en minuts.</p></details>
+    </div>
+  </section>
+
+  <!-- FITXA RESUM VISUAL 1 PÀGINA A4 -->
+  <section id="resumen" class="summary-sheet">
+    <h2>Fitxa Resum Visual — Tema 5: Impacte Ambiental Accidental (Repàs 5 min)</h2>
+    <div class="summary-grid">
+      <div class="sum-card">
+        <h4>1. Risc, FAR, FAM i Normativa Seveso (2026)</h4>
+        <ul>
+          <li>$\text{Risc} = \text{Freqüència} \times \text{Conseqüències}$ (Perill = potencial; Risc = perill incert).</li>
+          <li>$\text{FAR}$: morts / $10^8\ \text{h}\cdot\text{pax}$. $\text{FAM} = \dfrac{\text{FAR}}{10^8}\cdot h_{\text{any}}$.</li>
+          <li><strong>Seveso III:</strong> <strong>Dir. 2012/18/UE</strong> → Espanya <strong>RD 840/2015</strong> (deroga RD 1254/1999) + RD 1196/2003.</li>
+          <li><strong>Catalunya:</strong> Llei 12/2008, <strong>PLASEQCAT</strong> i <strong>PLASEQTA</strong> (sensors + ES-Alert).</li>
+          <li><strong>Exclou:</strong> nuclear, militar, explosius, residus perillosos i transport exterior.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>2. Identificació de Perills (HAZOP i FTA)</h4>
+        <ul>
+          <li><strong>Mètodes:</strong> Comparatius (codis, <em>checklists</em>, històric), Índexs (Dow FEI, Mond FETI, IFAL), Generalitzats (HAZOP, FMEA, FTA, ETA).</li>
+          <li><strong>HAZOP:</strong> Node → Paràmetre → Paraula guia (<code>NO</code>, <code>MÉS</code>, <code>MENYS</code>, <code>ALTRE</code>) = Desviació → Causes, Conseqüències, Salvaguardes, Millores.</li>
+          <li><strong>FTA (Arbre de fallades):</strong> porta <code>OR</code> suma ($\approx \sum P_i$); porta <code>AND</code> multiplica ($\prod P_i$).</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>3. Incendis i BLEVE — Model del Cos Sòlid</h4>
+        <ul>
+          <li>$Q = \tau\cdot F\cdot E$, amb $\tau = 2,02(P_w x)^{-0,09}$ i $P_w = \frac{\text{HR}\cdot P_{\text{sat}}}{100}$.</li>
+          <li><strong>Bassal cilíndric:</strong> $a = 84b\left(\frac{\dot{m}''}{\rho_a\sqrt{2gb}}\right)^{0,61}$; $F_{\max} = \sqrt{F_v^2+F_h^2}$ (taules $a/b, c/b$; $c=b+x$).</li>
+          <li><strong>BLEVE (bola de foc):</strong> $D=2R=6,14M^{0,325}$, $H=0,75D$, $t=0,41M^{0,34}$, $F=\frac{D^2}{4(x+R)^2}$, $E=\frac{fMH_c}{\pi D^2 t}$ ($f\approx 0,25$).</li>
+          <li><strong>Inflamabilitat:</strong> T.I. (flama), T.A. (espontània), LFL–UFL. CLP Cat. 3: $T.I. \le 60\ ^\circ\text{C}$.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>4. Explosions — Mètode TNT Equivalent</h4>
+        <ul>
+          <li><strong>Detonació:</strong> ona supersònica (front de xoc). <strong>Deflagració:</strong> subsònica (suau, UVCE).</li>
+          <li><strong>Tipus:</strong> Tancats (CVE, pols), Oberts (UVCE), Recipients (gas comp., BLEVE, <em>runaway</em>).</li>
+          <li>$M_{\text{TNT}} = \alpha M \frac{H_c}{H_{\text{TNT}}}$ ($\alpha\approx 3\%$, $H_{\text{TNT}}=4,6\cdot 10^6\ \text{J/kg}$); $d_n = \frac{d}{\sqrt[3]{M_{\text{TNT}}}}$.</li>
+          <li><strong>Llindars $\Delta P$:</strong> 10/40 mbar (50%/90% vidres), 140 mbar (murs), 480 mbar (habitatges), 800 mbar (demolició total).</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>5. Fuites Tòxiques (Gaussià, Pesants, Confinament)</h4>
+        <ul>
+          <li><strong>Instantània:</strong> $x \ge 1,8\,u\,t_{df}$ | <strong>Contínua:</strong> $x &lt; 1,8\,u\,t_{df}$.</li>
+          <li><strong>Màx. terra ($H_e=0$):</strong> Cont. $\frac{Q}{\pi u a c x^{b+d}}$ · Inst. $\frac{2M}{(2\pi)^{3/2}\cdot 0,13\cdot 0,5\, a c x^{1+b+d}}$.</li>
+          <li><strong>Dispersió inst.:</strong> $\sigma_{xi}=0,13x$, $\sigma_{yi}=0,5\sigma_y$, $\sigma_{zi}=\sigma_z$ ($100\ \text{m}\text{–}10\ \text{km}$).</li>
+          <li><strong>Gasos pesants:</strong> Flotabilitat → Estratificació densa → Dispersió neutra/gaussiana.</li>
+          <li><strong>Confinament:</strong> redueix dràsticament el pic interior per sota de l'<strong>IPVS</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="sum-card">
+        <h4>6. Vulnerabilitat Probit i Gasos Inerts</h4>
+        <ul>
+          <li>$Y = a + b\ln V$; $P = \frac{1}{2}[1+\operatorname{erf}((Y-5)/\sqrt{2})]$. Claus: $Y=5 \leftrightarrow 50\%$, $2,67 \leftrightarrow 1\%$, $7,33 \leftrightarrow 99\%$.</li>
+          <li><strong>Unitats crítiques:</strong> Radiació $V=\int Q^{4/3}dt$ (<strong>W/m²</strong>, s); Explosió $\Delta P$ (<strong>Pa</strong>); Tòxics $V=\int C^n dt$ (<strong>ppm</strong>, <strong>min</strong>; $[\text{ppm}]=[\text{mg/m}^3]\cdot 24,45/M$).</li>
+          <li><strong>Radiació:</strong> $1,4$ inofensiu · $4,0$ 1r gr · $12,5$ 100% letal · $37,5\ \text{kW/m}^2$ col·lapse.</li>
+          <li><strong>Anòxia ($\text{O}_2$):</strong> $16\%$ perill · $8\%$ mort en 8 min · $&lt;6\%$ inconsciència immediata · $4\%$ coma 40 s.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+  (function () {
+    const tocNav = document.getElementById('toc-nav');
+    const mainEl = document.getElementById('main-content');
+    const tocBtn = document.getElementById('toggle-toc-btn');
+    const langBtn = document.getElementById('toggle-lang-btn');
+
+    const esTocHTML = tocNav.innerHTML;
+    const esMainHTML = mainEl.innerHTML;
+    let currentLang = 'es';
+
+    function renderMath() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function updateTocBtnLabel() {
+      const hidden = document.body.classList.contains('toc-hidden');
+      if (currentLang === 'es') {
+        tocBtn.textContent = hidden ? '☰ Mostrar índice' : '☰ Ocultar índice';
+      } else {
+        tocBtn.textContent = hidden ? '☰ Mostrar índex' : '☰ Ocultar índex';
+      }
+    }
+
+    tocBtn.addEventListener('click', () => {
+      document.body.classList.toggle('toc-hidden');
+      updateTocBtnLabel();
+    });
+
+    langBtn.addEventListener('click', () => {
+      if (currentLang === 'es') {
+        tocNav.innerHTML = document.getElementById('tpl-ca-toc').innerHTML;
+        mainEl.innerHTML = document.getElementById('tpl-ca-main').innerHTML;
+        document.documentElement.lang = 'ca';
+        currentLang = 'ca';
+        langBtn.textContent = '🌐 Español (ES)';
+      } else {
+        tocNav.innerHTML = esTocHTML;
+        mainEl.innerHTML = esMainHTML;
+        document.documentElement.lang = 'es';
+        currentLang = 'es';
+        langBtn.textContent = '🌐 Català (CA)';
+      }
+      updateTocBtnLabel();
+      renderMath();
+    });
+
+    window.addEventListener('DOMContentLoaded', renderMath);
+    window.addEventListener('load', renderMath);
+  })();
+</script>
 </body>
 </html>

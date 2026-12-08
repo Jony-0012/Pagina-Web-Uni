@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 5 · Dissenys Factorials Complets — TEQ (UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root { --bg-page:#f8fafc; --bg-card:#fff; --text-main:#1e293b; --text-muted:#475569; --border:#e2e8f0; --navy:#0f172a;
+      --teal-bg:#f0fdfa; --teal-bd:#0f766e; --teal-tx:#115e59; --violet-bg:#f5f3ff; --violet-bd:#6d28d9; --violet-tx:#4c1d95;
+      --blue-bg:#eff6ff; --blue-bd:#2563eb; --blue-tx:#1e40af; --red-bg:#fef2f2; --red-bd:#dc2626; --red-tx:#991b1b;
+      --green-bg:#ecfdf5; --green-bd:#059669; --green-tx:#065f46; --sidebar-w:270px; --radius:10px; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15.5px;line-height:1.68;color:var(--text-main);background:var(--bg-page)}
+    code,.mono{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#f1f5f9;color:#0f172a;padding:.12em .38em;border-radius:5px}
+    .layout{display:flex;min-height:100vh}
+    nav.toc{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;overflow-y:auto;background:#0f172a;color:#cbd5e1;padding:24px 18px 32px;border-right:1px solid #1e293b;z-index:50}
+    .toc-brand{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#38bdf8;margin-bottom:6px}
+    .toc-title{font-size:15px;font-weight:700;color:#fff;line-height:1.35;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #1e293b}
+    .toc ul{list-style:none;margin:0;padding:0} .toc li{margin-bottom:4px}
+    .toc a{display:block;padding:6px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;font-size:13px;line-height:1.35}
+    .toc a:hover{background:#1e293b;color:#fff}
+    .toc-footer{margin-top:22px;padding-top:14px;border-top:1px solid #1e293b;font-size:11.5px;color:#64748b}
+    main.content{margin-left:var(--sidebar-w);flex:1;max-width:960px;padding:36px 46px 72px}
+    header.hero{background:linear-gradient(135deg,#0f172a 0%,#4338ca 100%);color:#fff;border-radius:14px;padding:32px 36px;margin-bottom:34px;box-shadow:0 10px 28px rgba(15,23,42,.12)}
+    .hero-kicker{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+    header.hero h1{margin:0 0 10px;font-size:29px;line-height:1.2;font-weight:800}
+    header.hero p.lead{margin:0 0 18px;font-size:15.5px;color:#e0e7ff;max-width:72ch}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+    .hero-pill{font-size:12px;font-weight:600;background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:6px;color:#f1f5f9}
+    section.chapter{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:28px 32px;margin-bottom:26px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+    h2{margin:0 0 14px;font-size:22px;font-weight:800;color:var(--navy);padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px}
+    .sec-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#4338ca;color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+    h3{margin:22px 0 8px;font-size:17px;font-weight:700;color:#0f172a}
+    p{margin:0 0 12px} ul,ol{margin:0 0 14px;padding-left:22px} li{margin-bottom:6px}
+    .callout{border-radius:var(--radius);padding:15px 18px;margin:18px 0;border-left:4px solid;border-top:1px solid rgba(0,0,0,.04);border-right:1px solid rgba(0,0,0,.04);border-bottom:1px solid rgba(0,0,0,.04)}
+    .callout-title{font-weight:700;font-size:14.5px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+    .callout p:last-child,.callout ul:last-child{margin-bottom:0}
+    .callout.llegir{background:var(--violet-bg);border-left-color:var(--violet-bd)} .callout.llegir .callout-title{color:var(--violet-tx)}
+    .callout.error{background:var(--red-bg);border-left-color:var(--red-bd)} .callout.error .callout-title{color:var(--red-tx)}
+    .callout.mes{background:var(--green-bg);border-left-color:var(--green-bd)} .callout.mes .callout-title{color:var(--green-tx)}
+    figure{margin:20px 0;padding:14px;background:#fff;border:1px solid var(--border);border-radius:10px;text-align:center}
+    figure img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px}
+    figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--text-muted);text-align:left;padding-top:8px;border-top:1px solid #f1f5f9}
+    figcaption strong{color:var(--navy)}
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.6px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+    thead th{background:#0f172a;color:#fff;font-weight:600;text-align:left;padding:9px 11px;font-size:12.8px}
+    tbody td{padding:8px 11px;border-top:1px solid var(--border);vertical-align:top}
+    tbody tr:nth-child(even){background:#f8fafc}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+    .mini-card{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:13px 15px}
+    .mini-card h4{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--navy)}
+    .mini-card p{margin:0;font-size:13.3px;color:var(--text-muted)}
+    .quiz-block{margin-top:22px;padding-top:16px;border-top:2px dashed #cbd5e1}
+    .quiz-header{font-size:15px;font-weight:800;color:#0f172a;margin:0 0 10px}
+    details.case-check{background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:12px 15px;margin-bottom:10px}
+    details.case-check summary{cursor:pointer;font-weight:600;font-size:14.2px;color:#0f172a;list-style:none;display:flex;gap:8px}
+    details.case-check summary::before{content:"▸";color:#4338ca;font-weight:800}
+    details.case-check[open] summary::before{transform:rotate(90deg)}
+    .case-answer{margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:14px;color:#334155}
+    section.decision-map{background:#fff;border:2px solid #4338ca;border-radius:14px;padding:22px 24px;margin-top:30px}
+    section.decision-map h2{border-bottom-color:#c7d2fe;margin-bottom:12px;font-size:20px}
+    @media(max-width:960px){nav.toc{display:none} main.content{margin-left:0;padding:20px 18px 48px} .grid-2{grid-template-columns:1fr}}
+    @page{size:A4;margin:16mm 15mm}
+    @media print{
+      *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+      body{background:#fff!important;font-size:10pt;line-height:1.48}
+      nav.toc{display:none!important} main.content{margin-left:0!important;max-width:100%!important;padding:0!important}
+      header.hero{padding:18px 22px;margin-bottom:16px;box-shadow:none;break-inside:avoid}
+      section.chapter{border:1px solid #cbd5e1;box-shadow:none;padding:14px 17px;margin-bottom:13px}
+      h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+      .callout,figure,.mini-card,details.case-check,table{break-inside:avoid;page-break-inside:avoid}
+      figure{padding:9px;margin:10px 0} figure img{max-height:108mm;width:auto}
+      section.decision-map{break-before:page;page-break-before:always;padding:15px 17px;margin-top:0}
+      section.decision-map table{font-size:8.6pt;margin:8px 0}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
+    <h1 class="toc-title">Tema 5 · Factorials Complets ($2^k$)</h1>
+    <ul>
+      <li><a href="#sec-1">1. Què és un disseny factorial $2^k$?</a></li>
+      <li><a href="#sec-2">2. Efectes principals i Interaccions</a></li>
+      <li><a href="#sec-3">3. Com detectar factors actius (PPN)</a></li>
+      <li><a href="#sec-4">4. Diagnosi del model i punts centrals</a></li>
+      <li><a href="#sec-5">5. Mapa de decisió (1 pàgina)</a></li>
+    </ul>
+    <div class="toc-footer">Dissenys factorials complets: ortogonalitat, interaccions i lectura de PPN.</div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 5</div>
+      <h1>Dissenys Factorials Complets ($2^k$)</h1>
+      <p class="lead">
+        Provar totes les combinacions possibles de $k$ factors a dos nivells (baix <code>−</code> i alt <code>+</code>) té un
+        poder enorme: <strong>estima tots els efectes principals i totes les interaccions de manera independent (ortogonal)</strong>
+        sense confusions.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Matriu ortogonal 2ᵏ</span>
+        <span class="hero-pill">Gràfic d'interaccions</span>
+        <span class="hero-pill">PPN dels efectes (sense rèpliques)</span>
+        <span class="hero-pill">Anàlisi de residus i curvatura</span>
+      </div>
+    </header>
+
+    <section class="chapter" id="sec-1">
+      <h2><span class="sec-num">1</span> Què és un disseny $2^k$ i per què funciona tan bé?</h2>
+      <p>
+        En un disseny factorial complet $2^k$ triem <strong>$k$ factors</strong> (p. ex. Temperatura, Temps, Catalitzador) i
+        provem cadascun a <strong>2 nivells</strong> (codificats com <code>−1</code> i <code>+1</code>), executant totes les
+        $2^k$ combinacions (4 proves per $2^2$, 8 proves per $2^3$, 16 proves per $2^4$). Com que la matriu és
+        <strong>ortogonal i equilibrada</strong>, cada factor s'estima amb la precisió de <em>totes</em> les proves de l'experiment!
+      </p>
+    </section>
+
+    <section class="chapter" id="sec-2">
+      <h2><span class="sec-num">2</span> Efectes principals vs. Interaccions (regla d'or de lectura)</h2>
+      <p>
+        L'<strong>efecte principal</strong> d'un factor és quant canvia de mitjana la resposta en passar del nivell baix al nivell
+        alt. Però si existeix una <strong>interacció</strong> entre dos factors, <em>l'efecte d'un depèn del nivell de l'altre</em>!
+      </p>
+      <figure>
+        <img src="./img/t5_01_grafic_interaccio.png" alt="Gràfic d'interacció: línies paral·leles vs línies creuades" />
+        <figcaption><strong>Figura 2.1.</strong> <em>Esquerra:</em> línies paral·leles = no hi ha interacció (pots optimitzar cada factor per separat). <em>Dreta:</em> línies que es creuen = interacció forta (cal triar la parella de nivells conjuntament sobre aquest gràfic!).</figcaption>
+      </figure>
+      <div class="callout error">
+        <div class="callout-title">🚨 Error habitual: interpretar efectes principals quan hi ha interacció!</div>
+        <p>
+          Si la interacció <code>AB</code> és significativa, <strong>ignora els gràfics d'efectes principals de A i B per separat</strong>
+          i pren sempre la decisió mirant el <strong>gràfic d'interacció AB</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter" id="sec-3">
+      <h2><span class="sec-num">3</span> Com saber quins factors són actius (PPN dels efectes)</h2>
+      <p>
+        En molts dissenys $2^k$ ($k \ge 4$) no fem rèpliques per estalviar costos. Com distingim aleshores un efecte real del pur
+        soroll? Amb el <strong>Paper Probabilístic Normal (PPN) dels efectes</strong>: els factors inerts (soroll) s'alineen en una
+        recta centrada al zero; els <strong>factors actius (significatius)</strong> salten clarament lluny de la recta!
+      </p>
+      <figure>
+        <img src="./img/t5_02_ppn_efectes.png" alt="Paper Probabilístic Normal dels efectes en un disseny factorial" />
+        <figcaption><strong>Figura 3.1.</strong> D'una sola ullada al PPN veiem que només <code>A</code>, <code>B</code> i la interacció <code>AB</code> són actius; la resta són factors inerts (soroll) que podem deixar al nivell més barat!</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" id="sec-4">
+      <h2><span class="sec-num">4</span> Validació del model: residus i punts centrals</h2>
+      <p>
+        Un cop ajustat el model només amb els efectes actius, cal comprovar els <strong>residus</strong> (diferència entre valor
+        real i predit): han de semblar pur soroll aleatori (normals, sense tendència en el temps ni forma d'embut). Si sospitem
+        que la resposta no és lineal (hi ha <strong>curvatura</strong>), afegir 3–4 <strong>punts centrals</strong> (tots els
+        factors a nivell <code>0</code>) ens avisa immediatament si cal passar a un disseny de superfície de resposta!
+      </p>
+    </section>
+
+    <section class="chapter decision-map" id="sec-5">
+      <h2><span class="sec-num">5</span> Mapa de decisió i resum visual — Factorials Complets ($2^k$)</h2>
+      <table>
+        <thead><tr><th>Pas d'anàlisi</th><th>Què miro?</th><th>Decisió d'enginyer</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Detectar actius</strong></td><td>PPN dels efectes (o $p$-valors si hi ha rèpliques)</td><td>Separar factors actius dels inerts (els inerts → al nivell més barat).</td></tr>
+          <tr><td><strong>2. Triar nivells</strong></td><td>Primer <strong>gràfics d'interacció</strong>; després efectes principals</td><td>Triar la combinació que maximitza/minimitza la resposta $Y$.</td></tr>
+          <tr><td><strong>3. Validar model</strong></td><td>Gràfics de residus + punts centrals</td><td>Confirmar que no hi ha anomalies ni curvatura forta, i fer prova de confirmació!</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

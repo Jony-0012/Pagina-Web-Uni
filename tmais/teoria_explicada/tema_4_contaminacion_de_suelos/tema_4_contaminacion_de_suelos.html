@@ -41,12 +41,29 @@
     body { margin: 0; font-family: var(--font-sans); color: var(--text-main); background: var(--bg-page); line-height: 1.56; -webkit-font-smoothing: antialiased; }
     .layout { display: flex; min-height: 100vh; }
 
+    /* Floating UI controls */
+    .ui-controls {
+      position: fixed; top: 14px; right: 18px; z-index: 1000;
+      display: flex; gap: 8px;
+    }
+    .ui-btn {
+      background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,0.16);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ui-btn:hover { background: #1e293b; }
+    .ui-btn.lang-btn { background: var(--accent); border-color: #115e59; }
+    .ui-btn.lang-btn:hover { background: #115e59; }
+
     /* Sidebar */
     .sidebar {
       position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
       overflow-y: auto; background: #0f172a; color: #cbd5e1;
       padding: 20px 16px 28px; border-right: 1px solid #1e293b; z-index: 100;
+      transition: transform 0.22s ease;
     }
+    body.toc-hidden .sidebar { transform: translateX(-100%); }
     .sidebar-brand { border-bottom: 1px solid #1e293b; padding-bottom: 12px; margin-bottom: 14px; }
     .sidebar-brand .tag {
       display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
@@ -71,7 +88,8 @@
     .toc-print-btn:hover { background: #115e59; }
 
     /* Main */
-    .main { margin-left: var(--sidebar-w); flex: 1; padding: 28px 40px 60px; max-width: calc(960px + var(--sidebar-w)); }
+    .main { margin-left: var(--sidebar-w); flex: 1; padding: 28px 40px 60px; max-width: calc(960px + var(--sidebar-w)); transition: margin-left 0.22s ease, max-width 0.22s ease; }
+    body.toc-hidden .main { margin-left: auto; margin-right: auto; max-width: 960px; }
     .paper { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 34px 44px 46px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04); }
 
     .doc-header { border-bottom: 2px solid var(--accent); padding-bottom: 16px; margin-bottom: 24px; }
@@ -151,7 +169,7 @@
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html { font-size: 9.7pt; }
       body { background: #fff !important; }
-      .sidebar, .toc-print-btn { display: none !important; }
+      .sidebar, .toc-print-btn, .ui-controls { display: none !important; }
       .layout { display: block; }
       .main { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
       .paper { border: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
@@ -172,9 +190,13 @@
   </style>
 </head>
 <body>
+<div class="ui-controls">
+  <button id="toggle-toc-btn" class="ui-btn" type="button">☰ Ocultar índice</button>
+  <button id="toggle-lang-btn" class="ui-btn lang-btn" type="button">🌐 Català (CA)</button>
+</div>
 <div class="layout">
 
-  <aside class="sidebar">
+  <aside class="sidebar" id="toc-nav">
     <div class="sidebar-brand">
       <span class="tag">TMAiS · ETSEIB (UPC)</span>
       <h2>Tema 4<br/>Suelos y Aguas Subterráneas</h2>
@@ -201,7 +223,7 @@
     <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
   </aside>
 
-  <main class="main">
+  <main class="main" id="main-content">
     <article class="paper">
 
       <header class="doc-header">
@@ -614,5 +636,507 @@
     </article>
   </main>
 </div>
+
+<template id="tpl-ca-toc">
+    <div class="sidebar-brand">
+      <span class="tag">TMAiS · ETSEIB (UPC)</span>
+      <h2>Tema 4<br/>Sòls i Aigües Subterrànies</h2>
+      <p>Edició sintètica · Diap. 1–46 + 2026</p>
+    </div>
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Sòl i Aigües Subterrànies</a></li>
+      <li><a href="#sec-2">2. Impactes, Marc Legal i NGR</a></li>
+      <li><a href="#sec-3">3. Transport en Aigües Subterrànies</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Mecanismes i Llei de Darcy</a></li>
+          <li><a href="#s3-2">3.2 Difusió, dispersió i 4 casos 1D</a></li>
+          <li><a href="#s3-3">3.3 Retard (K_d, F) vs. Atenuació</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-4">4. Tecnologies de Recuperació</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Línies d'actuació</a></li>
+          <li><a href="#s4-2">4.2 Comparativa de tecnologies</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">5. Fitxa Resum Visual (1 pàg.)</a></li>
+    </ul>
+    <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+</template>
+
+<template id="tpl-ca-main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TMAiS · Tema 4</span>
+          <span class="badge badge-slate">ETSEIB — UPC (3r GETI)</span>
+          <span class="badge badge-slate">Versió sintètica · Actualitzat 2026</span>
+        </div>
+        <h1>Contaminació de Sòls i Aigües Subterrànies</h1>
+        <p class="doc-subtitle">
+          Estructura edàfica i d'aqüífers, criteris de qualitat i NGR, transport de contaminants (Darcy, Fick, advecció–dispersió, retard i atenuació) i tecnologies de remediació.
+        </p>
+      </header>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓ 1 -->
+      <!-- ===================================================================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> El sòl i les aigües subterrànies</h2>
+        <p>
+          El <strong>sòl</strong> és la capa més externa de l'escorça terrestre sobre terres emergides: actua com a substrat biològic, suport d'activitats humanes i filtre cap a les <strong>aigües subterrànies</strong> (situades a desenes o centenars de metres de profunditat, amb <em>major contingut de sals dissoltes</em> i <em>menor activitat biològica</em> que les aigües superficials).
+        </p>
+        <p>
+          L'aigua de pluja i superficial s'infiltra per gravetat cap al subsòl fins a assolir una capa impermeable en un procés anomenat <strong>percolació</strong>. La capacitat real d'un terreny per transmetre aigua no la mesura la seva porositat ($n$), sinó la seva <strong>permeabilitat o conductivitat hidràulica ($K$, en $\text{m/s}$)</strong>.
+        </p>
+
+        <figure>
+          <img src="img/fig11_perfil_suelo_acuifero.svg" alt="Horitzons del sòl i estructura de l'aqüífer" />
+          <figcaption><strong>Figura 1.1.</strong> Horitzons edàfics (A, B, C, R) i estructura vertical d'un aqüífer (zona vadosa, franja capil·lar, nivell freàtic, zona saturada i roca mare).</figcaption>
+        </figure>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clau conceptual — Porositat ($n$) ≠ Permeabilitat ($K$)</div>
+          <p>
+            Un terreny molt porós <strong>no</strong> implica alta percolació: si els porus no estan interconnectats (com en l'<strong>argila</strong>, $n = 0{,}34\text{–}0{,}60$ però $K \sim 10^{-10}\ \text{m/s}$), l'aigua amb prou feines circula. Inversament, una roca poc porosa però molt <strong>fracturada</strong> pot permetre un flux elevat.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓ 2 -->
+      <!-- ===================================================================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Impactes ambientals, marc legal i qualitat del sòl</h2>
+
+        <p>
+          Els dos grans impactes sobre el sòl són l'<strong>erosió</strong> (efecte mecànic de pèrdua de material per pluja, vent o neu; depèn de la <em>coberta vegetal</em> i el <em>desnivell</em>) i la <strong>contaminació</strong> (abocament incontrolat de substàncies nocives). Al sòl els contaminants es mouen <strong>molt lentament</strong> (persistència llarga), governats per la seva <strong>solubilitat en aigua</strong> i la <strong>porositat/permeabilitat</strong> del medi, generant riscos <em>toxicològics</em> (inhalació, ingestió, contacte), <em>ecotoxicològics</em> i de transferència a altres compartiments (aqüífers, rius, atmosfera).
+        </p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Contaminació Inorgànica (Diap. 8–9)</h4>
+            <p><strong>Fonts:</strong> centrals tèrmiques, energia nuclear (radionúclids), metal·lúrgia/pigments/farma, purins, residus domèstics i mineria.</p>
+            <p style="margin-bottom:0;"><strong>Compostos:</strong> metalls pesants ($\text{Hg, Pb, Cu, Cr, Ni, Cd, Zn, As, Ba, Co, Mo}$), nitrats/nitrits (fertilitzants), cianurs, tiocianats.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Contaminació Orgànica (Diap. 8–9)</h4>
+            <p><strong>Fonts:</strong> tèrmiques, indústries amb dissolvents, hidrocarburs (benzineres, aeroports), purins/pesticides i lixiviats d'abocadors.</p>
+            <p style="margin-bottom:0;"><strong>Compostos:</strong> BTEX (benzè, toluè, etilbenzè, xilens), fenol/cresol, <strong>dissolvents clorats</strong> (TCE, PCE, clorobenzens), <strong>PAH</strong> (3–6 anells), <strong>PCB</strong>, pesticides i plàstics.</p>
+          </div>
+        </div>
+
+        <h3>Marc legal, enfocament basat en el RISC i NGR (Diap. 10–13)</h3>
+        <p>
+          El <strong>Reial Decret 9/2005</strong> (i a Catalunya la Llei 6/1993 / Decret Legislatiu 1/2009) adopta un concepte de sòl contaminat basat en el <strong>RISC</strong> (probabilitat que un contaminant entri en contacte amb un receptor causant efectes adversos), promovent tècniques de recuperació <strong><em>in situ</em></strong>. Defineix els <strong>Nivells Genèrics de Referència (NGR)</strong> en <code>mg/kg matèria seca</code> (diferenciats per ús: <em>Industrial &gt; Urbà &gt; Altres usos</em>) com la concentració per sota de la qual no existeix risc inacceptable.
+        </p>
+        <p>
+          <strong>Procediment en 4 fases (diap. 11):</strong>
+          <strong>1a Reconeixement preliminar</strong> (informació i indicis) →
+          <strong>2a Avaluació preliminar</strong> (mostreig i comparació amb NGR) →
+          <strong>3a Avaluació detallada</strong> (<em>Anàlisi Quantitativa de Riscos</em> obligatòria si se superen els NGR → determina si el risc és inacceptable) →
+          <strong>4a Recuperació</strong> (redacció de projecte, execució i monitorització).
+        </p>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — Legislació vigent a Espanya, Catalunya i la UE</div>
+          <ul>
+            <li><strong>Espanya i Catalunya:</strong> L'antiga Llei 10/1998 (diap. 10) va ser derogada i substituïda per la <strong>Llei 7/2022 de Residus i Sòls Contaminats per a una Economia Circular</strong> (Títol VIII), que manté vigent el <strong>RD 9/2005</strong> (NGR i anàlisi de riscos) i amplia l'obligació de declarar activitats potencialment contaminants (APCS) a obra nova i operacions urbanístiques. A Catalunya, l'<strong>Agència de Residus de Catalunya (ARC)</strong> gestiona l'Inventari de Sòls Contaminats i els NGR autonòmics de metalls (adaptats al fons geoquímic català).</li>
+            <li><strong>Unió Europea (2025–2026):</strong> El desembre de 2025 va entrar en vigor la primera <strong>Directiva Europea de Vigilància i Resiliència del Sòl — Directiva (UE) 2025/2360</strong> (objectiu: sòls sans el 2050, incorporant seguiment d'erosió, segellat i <strong>PFAS</strong>). A més, l'abril de 2026 es va publicar la <strong>Directiva (UE) 2026/805</strong> que actualitza la Directiva d'Aigües Subterrànies (2006/118/CE), fixant límits estrictes per a <strong>PFAS</strong> ($0{,}0044\ \mu\text{g/L}$ per a la suma de 4 PFAS clau i $0{,}1\ \mu\text{g/L}$ per a suma de 20 PFAS), fàrmacs i bisfenol A.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓ 3 -->
+      <!-- ===================================================================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Transport de contaminants en aigües subterrànies</h2>
+
+        <h3 id="s3-1">3.1. Mecanismes de transport i Llei de Darcy (Advecció)</h3>
+        <p>
+          Els mecanismes que governen el destí d'un contaminant al subsòl s'agrupen en quatre categories (diap. 14–15):
+          <strong>Mecànics</strong> (<em>advecció, dispersió, difusió</em>),
+          <strong>Fisicoquímics</strong> (<em>adsorció, desorció, volatilització, dissolució</em>),
+          <strong>Químics</strong> (<em>intercanvi iònic, precipitació, complexació, redox, degradació</em>) i
+          <strong>Biològics</strong> (<em>biodegradació aeròbia i anaeròbia</em>).
+        </p>
+        <p>
+          L'<strong>advecció</strong> és l'arrossegament del contaminant dissolt a la velocitat mitjana de l'aigua subterrània, descrita per la <strong>Llei de Darcy</strong> (diap. 16):
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Llei de Darcy i velocitat lineal mitjana del fluid (Diap. 16)</span>
+          $$Q = K_i\cdot A\cdot \frac{\Delta h}{\Delta L} \qquad;\qquad q_{fi} = \frac{Q}{A} \qquad;\qquad v_{fi} = \frac{q_{fi}}{n} = \frac{K_i}{n}\cdot \frac{\Delta h}{\Delta L}$$
+        </div>
+
+        <figure>
+          <img src="img/fig12_conductividad_hidraulica.svg" alt="Conductivitat hidràulica i porositat segons tipus de sòl" />
+          <figcaption><strong>Figura 3.1.</strong> Rangs de conductivitat hidràulica $K$, porositat $n$ i velocitat de flux per a $\Delta h/\Delta L = 10^{-3}$ (diap. 17).</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuïció física — Velocitat de Darcy ($q_{fi}$) vs. velocitat real ($v_{fi}$)</div>
+          <p>
+            $q_{fi} = Q/A$ és el flux aparent referit a tota la secció $A$ del terreny. Com que l'aigua només pot circular pels porus (fracció $n = V_{\text{porus}}/V_{\text{total}} &lt; 1$), la <strong>velocitat lineal mitjana real del fluid</strong> $v_{fi} = q_{fi}/n$ és sempre <strong>major</strong> que $q_{fi}$. En graves/arenes domina l'advecció ($v \sim 0{,}1\text{–}10\ \text{m/dia}$); en argiles ($v \sim 10^{-7}\ \text{m/dia}$) domina la <strong>difusió molecular</strong>.
+          </p>
+        </div>
+
+        <h3 id="s3-2">3.2. Difusió, dispersió i els 4 models analítics 1D</h3>
+        <ul>
+          <li><strong>Difusió molecular (1a Llei de Fick, diap. 18):</strong> moviment de major a menor concentració: $f_x = -D_d\dfrac{\partial C}{\partial x}$, on $D_d \approx 1\text{–}2\times 10^{-9}\ \text{m}^2/\text{s}$ a $25\ ^\circ\text{C}$. Només és dominant a velocitats molt petites (argiles).</li>
+          <li><strong>Dispersió mecànica (diap. 19):</strong> mescla i dilució en el front d'avanç per heterogeneïtats del medi degut a <strong>(1)</strong> diferents velocitats entre canals, <strong>(2)</strong> longituds de camí variables (tortuositat) i <strong>(3)</strong> fricció a les parets dels porus. Es modela igual que Fick amb $D_x = \alpha_x\cdot v_{fx}$ ($\alpha_x$: dispersivitat longitudinal, $\text{m}$), essent $D_x$ diversos ordres de magnitud superior a $D_d$.</li>
+        </ul>
+
+        <p>
+          En un <strong>medi porós homogeni i saturat</strong> en règim estacionari (Darcy), l'equació diferencial 1D d'advecció–dispersió amb retard $F$ ($F=1$ sense adsorció) és:
+        </p>
+        <div class="eq-card">
+          <span class="eq-label">Equació 1D de transport (Diap. 20 i 30) i relació de concentracions (Diap. 33)</span>
+          $$D_x\frac{\partial^2 C}{\partial x^2} - v_{fx}\frac{\partial C}{\partial x} = F\frac{\partial C}{\partial t} \qquad;\qquad C^s(x,t)\ \left(\frac{\text{kg}}{\text{m}^3\text{ sòl}}\right) = C(x,t)\ \left(\frac{\text{kg}}{\text{m}^3\text{ aigua}}\right)\cdot n$$
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:27%;">Model 1D (Diap. 21–32)</th>
+                <th style="width:73%;">Solució analítica $C(x,t)$ (en $\text{kg/m}^3$ aigua)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cas 1: Font contínua</strong><br/><small>Sense retard ($F=1$); $C(0,t)=C_0$</small></td>
+                <td>
+                  $$\frac{C(x,t)}{C_0} = \frac{1}{2}\left(\text{erfc}\!\left[\frac{x - v_{fx}t}{2\sqrt{D_x t}}\right] + \exp\!\left(\frac{v_{fx}x}{D_x}\right)\text{erfc}\!\left[\frac{x + v_{fx}t}{2\sqrt{D_x t}}\right]\right)$$
+                  <small>Si $\dfrac{v_{fx}x}{D_x} \le 500$ (error $&lt;3\%$): $\displaystyle C(x,t) \approx \frac{C_0}{2}\,\text{erfc}\!\left[\frac{x - v_{fx}t}{2\sqrt{D_x t}}\right]$</small>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Cas 2: Font instantània (pols)</strong><br/><small>Sense retard ($F=1$); massa/àrea $M$ ($\text{kg/m}^2$ sòl)</small></td>
+                <td>$$C(x,t) = \frac{M}{n\sqrt{4\pi D_x t}}\cdot \exp\!\left(-\frac{(x - v_{fx}t)^2}{4 D_x t}\right)$$</td>
+              </tr>
+              <tr>
+                <td><strong>Cas 3: Font contínua + retard</strong><br/><small>Amb adsorció ($F &gt; 1$)</small></td>
+                <td>$$C(x,t) \approx \frac{C_0}{2}\,\text{erfc}\!\left[\frac{F x - v_{fx}t}{2\sqrt{F D_x t}}\right] \qquad \left(\text{si } \frac{v_{fx}x}{D_x} \le 500\right)$$</td>
+              </tr>
+              <tr>
+                <td><strong>Cas 4: Pols instantani + retard</strong><br/><small>Amb adsorció ($F &gt; 1$)</small></td>
+                <td>$$C(x,t) = \frac{M}{n\sqrt{4\pi t F D_x}}\cdot \exp\!\left(-\frac{(F x - v_{fx}t)^2}{4 F D_x t}\right)$$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-size:0.86rem;">
+          <strong>Propietats de la funció error (diap. 22 i 46):</strong> $\text{erf}(-Z) = -\text{erf}(Z)$, $\text{erfc}(Z) = 1 - \text{erf}(Z)$, $\text{erfc}(-Z) = 1 + \text{erf}(Z)$. Aproximacions pràctiques: si $Z \ge 0$, $\ln(\text{erfc}(Z)) \approx -1{,}1 Z - 0{,}81 Z^2$; si $Z \le 0$, $\ln(2 - \text{erfc}(Z)) \approx +1{,}1 Z - 0{,}81 Z^2$.
+        </p>
+
+        <figure>
+          <img src="img/fig13_curvas_transporte_1d.svg" alt="Models 1D de font contínua i pols" />
+          <figcaption><strong>Figura 3.2.</strong> Corbes d'arribada en font contínua (flux pistó, dispersió i retard, esquerra) i evolució d'un pols instantani en el temps (dreta).</figcaption>
+        </figure>
+
+        <h3 id="s3-3">3.3. Retard (adsorció) vs. Atenuació (transformació i volatilització)</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Retard (processos REVERSIBLES)</h4>
+            <p>Reté temporalment el contaminant en la fase sòlida, frenant el seu avanç <strong>sense reduir la seva massa total</strong>.</p>
+            <p style="margin-bottom:0;">• <strong>Orgànics no polars (adsorció sobre humus):</strong>
+              $$C_{\text{sòl}} = K_d\cdot C \quad;\quad K_d = K_{oc}\cdot f_{oc}$$
+              $$F = \frac{v_{fx}}{v_{cx}} = 1 + \frac{\rho_p}{n}\,K_d \qquad (F \in [1,\ 10^3\text{–}10^4])$$
+              <small>$\rho_p$: densitat sòl sec; $f_{oc}$: fracció orgànica; $K_{oc}$: cte. repartiment M.O./aigua ($\text{m}^3/\text{kg}$).</small><br/>
+              • <strong>Inorgànics:</strong> precipitació i intercanvi iònic.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h4>Atenuació (processos IRREVERSIBLES)</h4>
+            <p>Redueix realment la massa del contaminant en l'aigua per <strong>eliminació</strong> o <strong>transformació estructural</strong>:</p>
+            <p style="margin-bottom:0;">• <strong>Abiòtics:</strong> precipitació, redox, radioquímica.<br/>
+              • <strong>Biòtics (mineralització a $\text{CO}_2, \text{H}_2\text{O}$ o biotransformació):</strong> cinètica de 1r ordre:
+              $$C = C_0\cdot e^{-K t}$$
+              • <strong>Volatilització (pas a fase gas):</strong> Llei de Henry:
+              $$P_c = H_c\cdot C_c$$
+              • <em>Nota:</em> la <strong>dissolució</strong> produeix l'efecte contrari (<em>mobilització</em>).
+            </p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoavaluació ràpida — Blocs 1 a 3</h4>
+          <details>
+            <summary>1. Quina és la diferència fonamental entre «retard» i «atenuació» al subsòl?</summary>
+            <div class="quiz-ans">El <strong>retard</strong> és un procés <em>reversible</em> (p. ex., adsorció o intercanvi iònic) que frena la velocitat del solut ($v_{cx} = v_{fx}/F$) <strong>sense reduir la seva massa total</strong>. L'<strong>atenuació</strong> és <em>irreversible</em> i sí que elimina o transforma la massa del contaminant (biodegradació, redox, volatilització).</div>
+          </details>
+          <details>
+            <summary>2. Si un sòl té un alt contingut en matèria orgànica ($f_{oc}$ alt), com afecta la ploma d'un pesticida amb $K_{oc}$ elevat?</summary>
+            <div class="quiz-ans">Augmenta $K_d = K_{oc}\cdot f_{oc}$ i, per tant, el factor de retard $F = 1 + (\rho_p/n)K_d$: la ploma avança molt més lentament i queda més curta i concentrada prop del focus.</div>
+          </details>
+          <details>
+            <summary>3. Què indica que en un sòl argilós $v_{fx}$ sigui de l'ordre de $10^{-7}\ \text{m/dia}$ respecte al mecanisme de transport dominant?</summary>
+            <div class="quiz-ans">Que el transport per advecció és menyspreable i el moviment del contaminant queda controlat per la <strong>difusió molecular</strong> (1a Llei de Fick).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓ 4 -->
+      <!-- ===================================================================== -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Tecnologies de tractament i recuperació de sòls</h2>
+
+        <h3 id="s4-1">4.1. Cinc línies generals d'actuació (Diap. 36–37)</h3>
+        <ol>
+          <li><strong>Excavació i trasllat a dipòsit controlat (abocador):</strong> retira el sòl com a residu (ràpid, però no descontamina i consumeix capacitat d'abocador).</li>
+          <li><strong>Excavació i tractament <em>OFF-SITE</em>:</strong> transport del sòl a una planta fixa externa de descontaminació.</li>
+          <li><strong>Excavació i tractament <em>ON-SITE</em>:</strong> tractament al mateix emplaçament amb equips mòbils i posterior rebliment amb el sòl net.</li>
+          <li><strong>Confinament i cobertura:</strong> aïllament físic (barreres + piezòmetres de control) per tallar la via d'exposició sense eliminar el focus.</li>
+          <li><strong>Tractament sense excavació (<em>IN-SITU</em>):</strong> descontaminació o fixació directa al subsòl sense moure terres (prioritzat pel RD 9/2005).</li>
+        </ol>
+
+        <figure>
+          <img src="img/fig14_tecnologias_remediacion.svg" alt="Tecnologies de remediació in situ" />
+          <figcaption><strong>Figura 4.1.</strong> Esquemes operatius de tres tècniques <em>in situ</em> clau: Extracció de Vapors + Aireig a Pressió (A), Bombament i Tractament (B) i Barrera Permeable Reactiva (C).</figcaption>
+        </figure>
+
+        <h3 id="s4-2">4.2. Resum comparatiu de tecnologies de recuperació (Diap. 38–45)</h3>
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">Tecnologia</th>
+                <th style="width:12%;">Modalitat</th>
+                <th style="width:38%;">Principi de funcionament</th>
+                <th style="width:30%;">Aplicació, avantatges i límits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rentat de sòls</strong><br/><span class="cat-term">Rentat / Desorció</span></td>
+                <td>Típicament <strong>ON-SITE</strong></td>
+                <td>Tamissatge i rentat amb agent químic per separar les <strong>fraccions fines (llims i argiles)</strong> on es concentren els contaminants; tractament posterior d'efluents.</td>
+                <td>Metalls, hidrocarburs, pesticides. <strong>Redueix el volum de sòl a tractar</strong>. Més eficient en sòls de <strong>granulometria gruixuda</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Desorció tèrmica</strong></td>
+                <td><strong>ON-SITE / OFF-SITE</strong></td>
+                <td>Trituració, assecatge i escalfament en forn per volatilitzar el contaminant a gas (gasos tractats en cambra de combustió/depuració); terra refredada i humitejada.</td>
+                <td>Sòls secs amb <strong>alta contaminació</strong> de fuel, quitrans, creosota i dissolvents. <strong>Molt ràpida</strong> i menor cost que altres tècniques tèrmiques.</td>
+              </tr>
+              <tr>
+                <td><strong>Extracció de Vapors (EV) / Aireig a Pressió (AP)</strong></td>
+                <td><strong>IN-SITU</strong></td>
+                <td><strong>EV:</strong> buit sobre el nivell freàtic (zona vadosa). <strong>AP:</strong> injecció d'aire sota el nivell freàtic per transferir volàtils a la zona vadosa i extreure'ls amb EV (tractament de gasos en superfície).</td>
+                <td>Compostos volàtils en sòls <strong>poc compactes (arenes i graves)</strong>. Assoleix grans profunditats i l'$\text{O}_2$ injectat <strong>estimula la biodegradació</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Tractament tèrmic in-situ</strong></td>
+                <td><strong>IN-SITU</strong></td>
+                <td>Injecció de vapor, aire calent, aigua calenta o escalfament elèctric/radiofreqüència per evaporar/degradar i bombar cap a superfície.</td>
+                <td>Fases líquides <strong>no miscibles amb aigua (NAPL)</strong> i contaminacions molt profundes (mesos–anys). <strong>Costós</strong> segons el núm. de pous.</td>
+              </tr>
+              <tr>
+                <td><strong>Bombament i tractament</strong><br/><em>(Pump &amp; Treat)</em></td>
+                <td><strong>IN-SITU</strong></td>
+                <td>Extracció d'aigua subterrània contaminada per pous, depuració en superfície i possible reinjecció a l'aqüífer.</td>
+                <td>Tractament segur quan no hi ha altra tècnica viable; molt usat per a <strong>contenció i protecció de pous d'aigua potable</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Rentat per percolació</strong><br/><em>(In-situ flushing)</em></td>
+                <td><strong>IN-SITU</strong></td>
+                <td>Aspersió/injecció d'un agent solubilitzant que arrossega el contaminant a l'aqüífer i bombament del lixiviat a planta superficial.</td>
+                <td>Millora el bombament i tractament en contaminants <strong>poc solubles en aigua</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Bioremediació</strong></td>
+                <td><strong>IN-SITU</strong></td>
+                <td>Estimulació metabòlica (pH, nutrients, $\text{O}_2$) de bacteris autòctons o injecció d'<strong>inòculs especialitzats</strong> per degradar compostos orgànics.</td>
+                <td>Econòmica i sostenible per a hidrocarburs i orgànics biodegradables; evitar subproductes tòxics intermedis.</td>
+              </tr>
+              <tr>
+                <td><strong>Barreres Permeables Reactives (BPR)</strong></td>
+                <td><strong>IN-SITU</strong><br/><em>(passiva)</em></td>
+                <td>Rasa farcida de material reactiu al pas de l'aqüífer: <strong>adsorció</strong> (carbó actiu), <strong>precipitació</strong> (calcària), <strong>redox</strong> ($\text{Fe}^0$ per a organoclorats o $\text{Cr(VI)}$) o <strong>biològiques</strong> (C, N, P).</td>
+                <td>Baix OPEX (sense bombament continu); intercepta i tracta la ploma passivament al llarg de dècades.</td>
+              </tr>
+              <tr>
+                <td><strong>Atenuació natural</strong></td>
+                <td><strong>IN-SITU</strong><br/><em>(passiva)</em></td>
+                <td>Seguiment (monitorització) de processos naturals: biodegradació, adsorció, dilució i evaporació/fotodegradació.</td>
+                <td>Sense excavació ni obra; només recomanable <strong>un cop eliminada la font</strong> i amb risc controlat (procés lent).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 A la indústria real — Selecció econòmica i tècnica de remediació</div>
+          <p>
+            En emplaçaments industrials reals (antigues benzineres, químiques, refineries o reconversió de solars industrials a ús residencial), l'elecció sol ser un <strong>tren combinat</strong>: excavació selectiva dels «punts calents» (<em>hotspots</em>) amb enviament <em>off-site</em> o desorció tèrmica, seguida d'<strong>EV + AP</strong> o <strong>bioremediació</strong> per a la ploma residual en arenes, i finalment <strong>atenuació natural monitoritzada</strong> amb xarxa de piezòmetres fins a demostrar davant l'ARC que el risc és acceptable.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoavaluació ràpida — Bloc 4</h4>
+          <details>
+            <summary>1. Quina diferència hi ha entre Extracció de Vapors (EV) i Aireig a Pressió (AP) respecte al nivell freàtic?</summary>
+            <div class="quiz-ans">L'<strong>EV</strong> actua per buit <em>per sobre</em> del nivell freàtic (zona vadosa), mentre que l'<strong>AP</strong> injecta aire a pressió <em>per sota</em> del nivell freàtic (zona saturada) per transferir els volàtils dissolts cap a la zona vadosa, on són captats per l'EV.</div>
+          </details>
+          <details>
+            <summary>2. Quin tipus de Barrera Permeable Reactiva (BPR) triaries per a una ploma de dissolvents organoclorats (TCE/PCE) o $\text{Cr(VI)}$?</summary>
+            <div class="quiz-ans">Una <strong>barrera redox amb ferro metàl·lic ($\text{Fe}^0$)</strong>, que redueix els organoclorats a compostos innocus i el $\text{Cr(VI)}$ tòxic i soluble a $\text{Cr(III)}$ insoluble que precipita.</div>
+          </details>
+          <details>
+            <summary>3. Per què el rentat de sòls (<em>soil washing</em>) és més eficient en sòls de granulometria gruixuda?</summary>
+            <div class="quiz-ans">Perquè els contaminants solen concentrar-se en la fracció fina (llims i argiles) adherida a graves i arenes; en sòls majoritàriament gruixuts, separar la fracció fina permet netejar la major part del volum i reduir dràsticament els residus a gestionar.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECCIÓ 5: FITXA RESUM VISUAL 1 PÀGINA A4 -->
+      <!-- ===================================================================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:5px;">
+          <span class="badge">Fitxa Resum Visual · 1 Pàgina A4</span>
+          <span class="badge badge-slate">TMAiS · Tema 4 (Sòls i Aigües Subterrànies)</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:2px;margin-bottom:8px;font-size:1.2rem;">
+          <span class="sec-num">05</span> Mapa condensat de Sòls i Aigües Subterrànies (repàs 5 min)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Sòl, Aqüífer i Normativa</h4>
+            <ul>
+              <li><strong>Horitzons:</strong> A (cm, molt porós/M.O.) → B (~50 cm) → C (~1 m, compactat) → R (&gt;2 m, roca inerta).</li>
+              <li><strong>Aqüífer:</strong> zona vadosa (aire) → franja capil·lar → <em>nivell freàtic</em> → zona saturada → roca impermeable.</li>
+              <li><strong>Trampa $n$ vs. $K$:</strong> alta porositat ≠ alta permeabilitat (argila: $n=0{,}34\text{–}0{,}60$, $K\sim 10^{-10}\ \text{m/s}$).</li>
+              <li><strong>Marc legal:</strong> enfocament de <strong>RISC</strong> (RD 9/2005 + Llei 7/2022 + ARC). <strong>NGR</strong> ($\text{mg/kg m.s.}$): Industrial &gt; Urbà &gt; Altres. 4 fases: Rec. prelim. → Aval. prelim. (NGR) → Aval. detallada (Risc) → Recuperació.</li>
+              <li><strong>UE 2025–2026:</strong> Dir. Sòls (UE) 2025/2360 i Dir. Aigües Subt. (UE) 2026/805 (inclouen <strong>PFAS</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Darcy, Fick, Retard i Atenuació</h4>
+            <ul>
+              <li><strong>Darcy (Advecció):</strong> $Q = K_i A \dfrac{\Delta h}{\Delta L}$; $q_{fi}=\dfrac{Q}{A}$; $v_{fi}=\dfrac{q_{fi}}{n}=\dfrac{K_i}{n}\dfrac{\Delta h}{\Delta L}$.</li>
+              <li><strong>Fick (Difusió):</strong> $f_x = -D_d \dfrac{\partial C}{\partial x}$ ($D_d\sim 10^{-9}\ \text{m}^2/\text{s}$, domina en argiles).</li>
+              <li><strong>Dispersió:</strong> $D_x = \alpha_x v_{fx}$ (3 causes: canals, tortuositat, fricció).</li>
+              <li><strong>Retard (reversible, sense pèrdua de massa):</strong> adsorció orgànics $C_{\text{sòl}}=K_d C$, $K_d=K_{oc}f_{oc}$, $F = \dfrac{v_{fx}}{v_{cx}} = 1 + \dfrac{\rho_p}{n}K_d$.</li>
+              <li><strong>Atenuació (irreversible):</strong> degradació ($C=C_0 e^{-Kt}$), redox, volatilització (Henry $P_c=H_c C_c$).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Equacions de Transport 1D ($C$ en $\text{kg/m}^3$ aigua)</h4>
+            <ul>
+              <li><strong>Conversió a sòl:</strong> $C^s\ (\text{kg/m}^3\text{ sòl}) = C\ (\text{kg/m}^3\text{ aigua})\cdot n$.</li>
+              <li><strong>Contínua (Casos 1 i 3, $\frac{v_{fx}x}{D_x}\le 500$):</strong> $C(x,t) = \dfrac{C_0}{2}\,\text{erfc}\!\left[\dfrac{F x - v_{fx}t}{2\sqrt{F D_x t}}\right]$ ($F=1$ sense retard).</li>
+              <li><strong>Pols (Casos 2 i 4):</strong> $C(x,t) = \dfrac{M}{n\sqrt{4\pi t F D_x}}\exp\!\left(-\dfrac{(F x - v_{fx}t)^2}{4 F D_x t}\right)$.</li>
+              <li><strong>Func. error:</strong> $\text{erfc}(Z)=1-\text{erf}(Z)$; $\text{erfc}(-Z)=1+\text{erf}(Z)$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Processos Naturals al Subsòl (Diap. 26)</h4>
+            <ul>
+              <li><strong>Adsorció</strong> (orgànics) → <strong>Retard</strong>.</li>
+              <li><strong>Precipitació / Intercanvi iònic</strong> (inorgànics) → <strong>Retard</strong>.</li>
+              <li><strong>Redox</strong> (org./inorg.) → <strong>Atenuació / Retard</strong>.</li>
+              <li><strong>Degradació / Biodegradació / Volatilització</strong> (orgànics) → <strong>Atenuació</strong>.</li>
+              <li><strong>Dissolució</strong> (org./inorg.) → <strong>Mobilització</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin:6px 0 0;">
+          <table style="font-size:0.74rem;">
+            <thead>
+              <tr>
+                <th>Tecnologia de remediació</th>
+                <th>Mode</th>
+                <th>Contaminant / Sòl ideal</th>
+                <th>Clau operativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Rentat de sòls</strong></td><td>On-site</td><td>Metalls, HC, pesticides · <strong>Gruixuts</strong></td><td>Separa llims/argiles; redueix volum a tractar.</td></tr>
+              <tr><td><strong>Desorció tèrmica</strong></td><td>On/Off-site</td><td>Fuel, quitrans, creosota, dissolv. · <strong>Secs</strong></td><td>Molt ràpida; per a concentracions elevades.</td></tr>
+              <tr><td><strong>EV / Aireig a Pressió (AP)</strong></td><td>In-situ</td><td><strong>Volàtils</strong> · Arenes i graves</td><td>EV sobre freàtic (buit), AP sota freàtic (aire → aporta $\text{O}_2$).</td></tr>
+              <tr><td><strong>Tèrmic in-situ</strong></td><td>In-situ</td><td><strong>No miscibles (NAPL)</strong> · Profunds</td><td>Vapor, aire/aigua calenta o elèctric + bombament; costós.</td></tr>
+              <tr><td><strong>Bombament i tract. / Percolació</strong></td><td>In-situ</td><td>Aqüífers contaminats (flushing: insolubles)</td><td>Protegeix pous potables; flushing afegeix agent extractor.</td></tr>
+              <tr><td><strong>Bioremediació / Aten. natural</strong></td><td>In-situ</td><td>Orgànics biodegradables</td><td>Biorem.: nutrients/inòculs. Aten. nat.: només sense font activa.</td></tr>
+              <tr><td><strong>Barreres Permeables (BPR)</strong></td><td>In-situ passiva</td><td>Organoclorats, metalls ($\text{Cr(VI)}$), org.</td><td>Rasa reactiva: carbó actiu, calcària, $\text{Fe}^0$ (redox) o bio.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </article>
+</template>
+
+<script>
+  (function () {
+    const tocNav = document.getElementById('toc-nav');
+    const mainEl = document.getElementById('main-content');
+    const tocBtn = document.getElementById('toggle-toc-btn');
+    const langBtn = document.getElementById('toggle-lang-btn');
+
+    const esTocHTML = tocNav.innerHTML;
+    const esMainHTML = mainEl.innerHTML;
+    let currentLang = 'es';
+
+    function renderMath() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function updateTocBtnLabel() {
+      const hidden = document.body.classList.contains('toc-hidden');
+      if (currentLang === 'es') {
+        tocBtn.textContent = hidden ? '☰ Mostrar índice' : '☰ Ocultar índice';
+      } else {
+        tocBtn.textContent = hidden ? '☰ Mostrar índex' : '☰ Ocultar índex';
+      }
+    }
+
+    tocBtn.addEventListener('click', () => {
+      document.body.classList.toggle('toc-hidden');
+      updateTocBtnLabel();
+    });
+
+    langBtn.addEventListener('click', () => {
+      if (currentLang === 'es') {
+        tocNav.innerHTML = document.getElementById('tpl-ca-toc').innerHTML;
+        mainEl.innerHTML = document.getElementById('tpl-ca-main').innerHTML;
+        document.documentElement.lang = 'ca';
+        currentLang = 'ca';
+        langBtn.textContent = '🌐 Español (ES)';
+      } else {
+        tocNav.innerHTML = esTocHTML;
+        mainEl.innerHTML = esMainHTML;
+        document.documentElement.lang = 'es';
+        currentLang = 'es';
+        langBtn.textContent = '🌐 Català (CA)';
+      }
+      updateTocBtnLabel();
+      renderMath();
+    });
+
+    window.addEventListener('DOMContentLoaded', renderMath);
+    window.addEventListener('load', renderMath);
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 7 · Disseny de Productes i Processos Robustos — TEQ (UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-page:#f8fafc; --bg-card:#fff; --text-main:#1e293b; --text-muted:#475569; --border:#e2e8f0; --navy:#0f172a;
+      --teal-bg:#f0fdfa; --teal-bd:#0f766e; --teal-tx:#115e59; --violet-bg:#f5f3ff; --violet-bd:#6d28d9; --violet-tx:#4c1d95;
+      --blue-bg:#eff6ff; --blue-bd:#2563eb; --blue-tx:#1e40af; --red-bg:#fef2f2; --red-bd:#dc2626; --red-tx:#991b1b;
+      --green-bg:#ecfdf5; --green-bd:#059669; --green-tx:#065f46; --sidebar-w:270px; --radius:10px; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15.5px;line-height:1.68;color:var(--text-main);background:var(--bg-page)}
+    .layout{display:flex;min-height:100vh}
+    nav.toc{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;overflow-y:auto;background:#0f172a;color:#cbd5e1;padding:24px 18px 32px;border-right:1px solid #1e293b;z-index:50}
+    .toc-brand{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#38bdf8;margin-bottom:6px}
+    .toc-title{font-size:15px;font-weight:700;color:#fff;line-height:1.35;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #1e293b}
+    .toc ul{list-style:none;margin:0;padding:0} .toc li{margin-bottom:4px}
+    .toc a{display:block;padding:6px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;font-size:13px;line-height:1.35}
+    .toc a:hover{background:#1e293b;color:#fff}
+    .toc-footer{margin-top:22px;padding-top:14px;border-top:1px solid #1e293b;font-size:11.5px;color:#64748b}
+    main.content{margin-left:var(--sidebar-w);flex:1;max-width:960px;padding:36px 46px 72px}
+    header.hero{background:linear-gradient(135deg,#0f172a 0%,#be123c 100%);color:#fff;border-radius:14px;padding:32px 36px;margin-bottom:34px;box-shadow:0 10px 28px rgba(15,23,42,.12)}
+    .hero-kicker{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+    header.hero h1{margin:0 0 10px;font-size:29px;line-height:1.2;font-weight:800}
+    header.hero p.lead{margin:0 0 18px;font-size:15.5px;color:#ffe4e6;max-width:72ch}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+    .hero-pill{font-size:12px;font-weight:600;background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:6px;color:#f1f5f9}
+    section.chapter{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:28px 32px;margin-bottom:26px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+    h2{margin:0 0 14px;font-size:22px;font-weight:800;color:var(--navy);padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px}
+    .sec-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#be123c;color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+    h3{margin:22px 0 8px;font-size:17px;font-weight:700;color:#0f172a}
+    p{margin:0 0 12px} ul,ol{margin:0 0 14px;padding-left:22px} li{margin-bottom:6px}
+    .callout{border-radius:var(--radius);padding:15px 18px;margin:18px 0;border-left:4px solid;border-top:1px solid rgba(0,0,0,.04);border-right:1px solid rgba(0,0,0,.04);border-bottom:1px solid rgba(0,0,0,.04)}
+    .callout-title{font-weight:700;font-size:14.5px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+    .callout p:last-child,.callout ul:last-child{margin-bottom:0}
+    .callout.quan{background:var(--teal-bg);border-left-color:var(--teal-bd)} .callout.quan .callout-title{color:var(--teal-tx)}
+    .callout.real{background:var(--blue-bg);border-left-color:var(--blue-bd)} .callout.real .callout-title{color:var(--blue-tx)}
+    .callout.mes{background:var(--green-bg);border-left-color:var(--green-bd)} .callout.mes .callout-title{color:var(--green-tx)}
+    figure{margin:20px 0;padding:14px;background:#fff;border:1px solid var(--border);border-radius:10px;text-align:center}
+    figure img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px}
+    figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--text-muted);text-align:left;padding-top:8px;border-top:1px solid #f1f5f9}
+    figcaption strong{color:var(--navy)}
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.6px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+    thead th{background:#0f172a;color:#fff;font-weight:600;text-align:left;padding:9px 11px;font-size:12.8px}
+    tbody td{padding:8px 11px;border-top:1px solid var(--border);vertical-align:top}
+    tbody tr:nth-child(even){background:#f8fafc}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+    .mini-card{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:13px 15px}
+    .mini-card h4{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--navy)}
+    .mini-card p{margin:0;font-size:13.3px;color:var(--text-muted)}
+    .quiz-block{margin-top:22px;padding-top:16px;border-top:2px dashed #cbd5e1}
+    .quiz-header{font-size:15px;font-weight:800;color:#0f172a;margin:0 0 10px}
+    details.case-check{background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:12px 15px;margin-bottom:10px}
+    details.case-check summary{cursor:pointer;font-weight:600;font-size:14.2px;color:#0f172a;list-style:none;display:flex;gap:8px}
+    details.case-check summary::before{content:"▸";color:#be123c;font-weight:800}
+    details.case-check[open] summary::before{transform:rotate(90deg)}
+    .case-answer{margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:14px;color:#334155}
+    section.decision-map{background:#fff;border:2px solid #be123c;border-radius:14px;padding:22px 24px;margin-top:30px}
+    section.decision-map h2{border-bottom-color:#fecdd3;margin-bottom:12px;font-size:20px}
+    @media(max-width:960px){nav.toc{display:none} main.content{margin-left:0;padding:20px 18px 48px} .grid-2{grid-template-columns:1fr}}
+    @page{size:A4;margin:16mm 15mm}
+    @media print{
+      *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+      body{background:#fff!important;font-size:10pt;line-height:1.48}
+      nav.toc{display:none!important} main.content{margin-left:0!important;max-width:100%!important;padding:0!important}
+      header.hero{padding:18px 22px;margin-bottom:16px;box-shadow:none;break-inside:avoid}
+      section.chapter{border:1px solid #cbd5e1;box-shadow:none;padding:14px 17px;margin-bottom:13px}
+      h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+      .callout,figure,.mini-card,details.case-check,table{break-inside:avoid;page-break-inside:avoid}
+      figure{padding:9px;margin:10px 0} figure img{max-height:108mm;width:auto}
+      section.decision-map{break-before:page;page-break-before:always;padding:15px 17px;margin-top:0}
+      section.decision-map table{font-size:8.6pt;margin:8px 0}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
+    <h1 class="toc-title">Tema 7 · Dissenys Robustos</h1>
+    <ul>
+      <li><a href="#sec-1">1. Factors de Control vs. Factors de Soroll</a></li>
+      <li><a href="#sec-2">2. El cas del pa de pessic (interacció C×S)</a></li>
+      <li><a href="#sec-3">3. Matriu producte vs. Matriu ampliada</a></li>
+      <li><a href="#sec-4">4. Mapa de decisió (1 pàgina)</a></li>
+    </ul>
+    <div class="toc-footer">Dissenyar productes insensibles al soroll que no podem controlar!</div>
+  </nav>
+
+  <main class="content">
+    <header class="hero">
+      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 7</div>
+      <h1>Disseny de Productes i Processos Robustos</h1>
+      <p class="lead">
+        No pots controlar la temperatura del forn de cada client ni el clima on circularà un cotxe. El <strong>Disseny Robust</strong>
+        (popularitzat per Genichi Taguchi) troba els nivells dels <strong>factors de control</strong> que fan que el producte
+        funcioni bé <em>malgrat</em> els <strong>factors de soroll</strong>!
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Control vs. Soroll</span>
+        <span class="hero-pill">Interacció Control × Soroll</span>
+        <span class="hero-pill">Cas del pa de pessic</span>
+        <span class="hero-pill">Matriu producte vs. ampliada</span>
+      </div>
+    </header>
+
+    <section class="chapter" id="sec-1">
+      <h2><span class="sec-num">1</span> Factors de Control vs. Factors de Soroll</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Factors de Control</h4>
+          <p>Variables que el dissenyador pot fixar lliurement i a baix cost (ex. recepta de llevat/ou/mantega, geometria d'una peça, composició d'una bateria).</p>
+        </div>
+        <div class="mini-card">
+          <h4>Factors de Soroll</h4>
+          <p>Variables impossibles o massa cares de controlar en ús real: <strong>externs</strong> (temperatura ambient, ús del client), <strong>deteriorament</strong> (brutícia, envelliment) o <strong>variació de fabricació</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="sec-2">
+      <h2><span class="sec-num">2</span> La clau del Disseny Robust: el cas del pa de pessic</h2>
+      <p>
+        En el <strong>cas clàssic del pa de pessic</strong> dels apunts, el fabricant controla els ingredients de la bossa
+        (<em>Llevat, Ou, Mantega</em>), però no pot controlar si el client a casa posa el forn massa fort o massa estona
+        (<em>Temperatura i Temps = soroll</em>). Durant l'experiment de laboratori, <strong>sí que variem deliberadament els
+        factors de soroll</strong> per buscar una <strong>interacció Control × Soroll</strong>!
+      </p>
+      <figure>
+        <img src="./img/t7_01_interaccio_control_soroll.png" alt="Interacció Control per Soroll i reducció de variabilitat a casa del client" />
+        <figcaption><strong>Figura 2.1.</strong> Si un factor de control interacciona amb el soroll, triem el nivell on la línia és <strong>més plana</strong> (insensible al soroll), i després fem servir un altre factor de control (que només afecti la mitjana) per portar la resposta al valor òptim!</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" id="sec-3">
+      <h2><span class="sec-num">3</span> Dos enfocaments experimentals: Matriu producte vs. Matriu ampliada</h2>
+      <table>
+        <thead><tr><th>Enfocament</th><th>Com funciona?</th><th>Avantatge principal</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Matriu producte (Taguchi)</strong></td><td>Per a cada combinació de Control es proven totes les combinacions de Soroll i es calcula la mitjana ($\bar{y}$) i la desviació típica ($s$).</td><td>Molt intuïtiu: analitzes directament què afecta la mitjana i què redueix $s$.</td></tr>
+          <tr><td><strong>Matriu ampliada (combinada)</strong></td><td>Es posen factors de Control i Soroll junts en un únic disseny factorial (sovint fraccional) i es busquen interaccions <code>Control × Soroll</code>.</td><td>Requereix <strong>molts menys experiments</strong> i revela exactament <em>quin</em> factor de control neutralitza <em>quin</em> soroll!</td></tr>
+        </tbody>
+      </table>
+
+      <div class="quiz-block">
+        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <details class="case-check">
+          <summary>Cas 1 · Un disseny robust mostra que el factor de control A només afecta la mitjana, mentre que el factor B interacciona fortament amb la temperatura ambient (soroll). En quin ordre els ajustes?</summary>
+          <div class="case-answer">
+            <strong>Primer fixa B</strong> al nivell que fa el producte més robust (mínima variació davant la temperatura ambient),
+            i <strong>després ajusta A</strong> per portar la mitjana exactament a l'objectiu desitjat!
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter decision-map" id="sec-4">
+      <h2><span class="sec-num">4</span> Mapa de decisió i resum visual — Dissenys Robustos</h2>
+      <table>
+        <thead><tr><th>Tipus de factor de control</th><th>Què fa?</th><th>Com el fixem?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Factor de robustesa</strong> (interacciona amb soroll)</td><td>Redueix la sensibilitat davant el soroll</td><td><strong>1r pas:</strong> fixar-lo al nivell que fa la resposta més plana/estable.</td></tr>
+          <tr><td><strong>Factor d'ajust</strong> (només afecta la mitjana)</td><td>Desplaça el valor mitjà sense empitjorar la variació</td><td><strong>2n pas:</strong> ajustar-lo per clavar el valor objectiu (nominal).</td></tr>
+          <tr><td><strong>Factor inert</strong> (no afecta ni mitjana ni variació)</td><td>Cap efecte significatiu</td><td><strong>3r pas:</strong> fixar-lo al nivell més barat o fàcil de fabricar!</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 1 — Sostenibilidad e Impacto Ambiental | TMAiS (ETSEIB - UPC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --violet: #6d28d9;
+      --violet-soft: #f5f3ff;
+      --toc-w: 260px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.58;
+      font-size: 14.5px;
+    }
+    /* Floating UI controls */
+    .ui-controls {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+    }
+    .ui-btn {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.16);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ui-btn:hover { background: #1e293b; }
+    .ui-btn.lang-btn { background: var(--accent); border-color: #115e59; }
+    .ui-btn.lang-btn:hover { background: #115e59; }
+
+    /* Sidebar TOC */
+    nav.toc {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--toc-w);
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 22px 16px;
+      overflow-y: auto;
+      border-right: 1px solid #1e293b;
+      transition: transform 0.22s ease;
+      z-index: 900;
+    }
+    body.toc-hidden nav.toc { transform: translateX(-100%); }
+    nav.toc .brand {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    nav.toc h2 {
+      font-size: 15px;
+      color: #fff;
+      margin: 0 0 14px 0;
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul { list-style: none; padding: 0; margin: 0; }
+    nav.toc li { margin: 4px 0; }
+    nav.toc a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12.5px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav.toc a:hover { background: #1e293b; color: #fff; }
+
+    /* Main content */
+    main {
+      margin-left: var(--toc-w);
+      padding: 32px 40px 60px;
+      max-width: 1020px;
+      transition: margin-left 0.22s ease, max-width 0.22s ease;
+    }
+    body.toc-hidden main {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 960px;
+    }
+
+    header.doc-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 26px 30px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+    header.doc-header .kicker {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #99f6e4;
+      font-weight: 700;
+    }
+    header.doc-header h1 {
+      margin: 6px 0 8px;
+      font-size: 25px;
+      line-height: 1.2;
+      color: #fff;
+    }
+    header.doc-header p {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 13.5px;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 18px;
+      color: var(--accent);
+      border-bottom: 2px solid #ccfbf1;
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 {
+      font-size: 14.8px;
+      color: #0f172a;
+      margin: 16px 0 8px;
+    }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 10px; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Callout boxes */
+    .box {
+      border-radius: 9px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      border-left: 4px solid;
+      font-size: 13.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .box-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .box.industry { background: var(--blue-soft); border-color: var(--blue); }
+    .box.industry .box-title { color: #1e40af; }
+    .box.update { background: var(--green-soft); border-color: var(--green); }
+    .box.update .box-title { color: #065f46; }
+    .box.key { background: var(--amber-soft); border-color: var(--amber); }
+    .box.key .box-title { color: #92400e; }
+    .box.physics { background: var(--violet-soft); border-color: var(--violet); }
+    .box.physics .box-title { color: #5b21b6; }
+
+    .eq-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      text-align: center;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13px;
+      break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 10px 0;
+    }
+
+    figure {
+      margin: 14px 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    figcaption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Self-assessment */
+    .qa-block {
+      margin-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+    }
+    details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 7px 12px;
+      margin: 6px 0;
+      font-size: 13px;
+      break-inside: avoid;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: #0f172a;
+    }
+    details p { margin: 6px 0 0; color: #334155; }
+
+    /* Summary Sheet */
+    .summary-sheet {
+      break-before: page;
+      page-break-before: always;
+      background: #ffffff;
+      border: 2px solid #0f766e;
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .summary-sheet h2 {
+      margin-top: 0;
+      font-size: 16.5px;
+      border-bottom: 2px solid #0f766e;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .summary-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 11px;
+      break-inside: avoid;
+    }
+    .summary-card h4 {
+      margin: 0 0 5px;
+      font-size: 12.5px;
+      color: #0f766e;
+    }
+    .summary-card ul { margin: 0; padding-left: 16px; }
+    .summary-card li { margin-bottom: 2px; }
+
+    @media (max-width: 900px) {
+      nav.toc { transform: translateX(-100%); }
+      main { margin-left: 0; padding: 20px; }
+      .grid-2, .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 13mm 12mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      nav.toc, .ui-controls { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      body { background: #fff; font-size: 11.5px; line-height: 1.45; }
+      header.doc-header { padding: 16px 20px; margin-bottom: 14px; }
+      header.doc-header h1 { font-size: 19px; }
+      section { padding: 13px 16px; margin-bottom: 12px; border-radius: 8px; }
+      h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .grid-2, .summary-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .box, table, figure, .eq-box, details { break-inside: avoid; page-break-inside: avoid; }
+      .qa-block { display: none; }
+      .summary-sheet { padding: 12px 14px; }
+      .summary-grid { font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ui-controls">
+    <button id="toggle-toc-btn" class="ui-btn" type="button">☰ Ocultar índice</button>
+    <button id="toggle-lang-btn" class="ui-btn lang-btn" type="button">🌐 Català (CA)</button>
+  </div>
+
+  <nav class="toc" id="toc-nav">
+    <div class="brand">TMAiS · ETSEIB - UPC</div>
+    <h2>Tema 1: Sostenibilidad</h2>
+    <ul>
+      <li><a href="#s1">1. Crisis global y capacidad de carga</a></li>
+      <li><a href="#s2">2. Desarrollo sostenible e IPCT</a></li>
+      <li><a href="#s3">3. Indicadores y Huella Ecológica</a></li>
+      <li><a href="#s4">4. Gestión Ambiental y EIA / AIA</a></li>
+      <li><a href="#s5">5. SGA: ISO 14001 y EMAS</a></li>
+      <li><a href="#s6">6. ACV / LCA y Ecodiseño</a></li>
+      <li><a href="#s7">7. Balances de materia y energía</a></li>
+      <li><a href="#resumen">★ Ficha Resumen Visual (1 pág.)</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <header class="doc-header">
+      <div class="kicker">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · 3.º GETI</div>
+      <h1>Tema 1. Sostenibilidad e Impacto Ambiental</h1>
+      <p>Fundamentos de sostenibilidad, ecuación IPCT, huella ecológica, evaluación de impacto ambiental (EIA), sistemas de gestión (ISO 14001/EMAS), análisis de ciclo de vida (ACV), ecodiseño y balances de materia y energía.</p>
+    </header>
+
+    <!-- SECCIÓN 1 -->
+    <section id="s1">
+      <h2>1. Crisis Global, Evolución Histórica y Capacidad de Carga</h2>
+      <p>La problemática actual es una <strong>crisis multidimensional</strong> (ambiental, social, económica e institucional) derivada de superar los límites biofísicos del planeta. El concepto clave es la <strong>capacidad de carga (<em>capacitat de càrrega</em>)</strong>: población máxima o nivel de actividad que un ecosistema puede sostener indefinidamente sin degradar su base de recursos.</p>
+      <div class="grid-2">
+        <div>
+          <h3>Evolución histórica del metabolismo humano</h3>
+          <ul>
+            <li><strong>99 % de la historia</strong>: sociedades cazadoras-recolectoras (bajo consumo energético, equilibrio con el medio).</li>
+            <li><strong>1 % reciente</strong>: revolución agrícola, <strong>Revoluciones Industriales</strong> (carbón/vapor, petróleo/electricidad, electrónica/TIC) y sociedad postindustrial, con crecimiento exponencial de población y consumo de materiales.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Desequilibrios Norte–Sur</h3>
+          <ul>
+            <li>El ~20 % de la población mundial (países industrializados) concentra ~80 % del consumo de recursos y energía.</li>
+            <li>La presión ambiental combina <strong>sobreconsumo</strong> en el Norte geopolítico y <strong>crecimiento demográfico + pobreza</strong> en el Sur.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box key">
+        <div class="box-title">⚠️ Clave conceptual: Desarrollo vs. Crecimiento</div>
+        <strong>Crecimiento</strong> es un aumento <em>cuantitativo</em> (PIB, consumo físico de materiales/energía), limitado en un planeta finito. <strong>Desarrollo</strong> es una mejora <em>cualitativa</em> (bienestar, salud, educación, eficiencia) que sí puede sostenerse sin aumentar el uso de recursos.
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2 -->
+    <section id="s2">
+      <h2>2. Desarrollo Sostenible y Ecuación IPCT</h2>
+      <p>El <strong>Desarrollo Sostenible</strong> (Informe Brundtland, 1987) satisface las necesidades del presente sin comprometer la capacidad de las generaciones futuras. Se estructura en tres capitales —<strong>natural, humano/social/cultural y económico</strong>— y en el <strong>Triángulo de la Sostenibilidad</strong> (equidad intrageneracional, equidad intergeneracional y valoración/internalización de costes ambientales).</p>
+      <ul>
+        <li><strong>Sostenibilidad débil (<em>feble</em>):</strong> asume sustituibilidad entre capitales ($K_{\text{total}} = K_{\text{nat}} + K_{\text{hum}} + K_{\text{econ}} = \text{cte}$); permite agotar capital natural si se compensa con capital económico/tecnológico.</li>
+        <li><strong>Sostenibilidad fuerte (<em>forta</em>):</strong> los capitales son complementarios, no sustituibles; debe preservarse un <strong>capital natural crítico</strong> ($K_{\text{nat}} \ge K_{\text{crítico}}$).</li>
+      </ul>
+
+      <h3>Ecuación IPCT (Ehrlich / Karel Mulder)</h3>
+      <div class="eq-box">
+        $$I = P \times C \times T$$
+      </div>
+      <div class="box physics">
+        <div class="box-title">⚙️ Intuición física y análisis de sensibilidad (Mulder, 2050)</div>
+        <strong>$I$</strong>: impacto ambiental total; <strong>$P$</strong>: población; <strong>$C$</strong>: consumo per cápita (PIB/hab); <strong>$T$</strong>: impacto ambiental por unidad de consumo (intensidad tecnológica). Si hacia 2050 $P$ crece ×1,5, $C$ crece ×5,4 (convergencia global) y se desea reducir $I$ a $1/4$, la eficiencia tecnológica $T$ debe mejorar en un factor de <strong>$32{,}4\times$</strong> ($1{,}5 \times 5{,}4 \times 4 = 32{,}4$). Conclusión: la tecnología sola no basta; hay que actuar también sobre $C$.
+      </div>
+
+      <figure>
+        <img src="img/fig23_triangulo_sostenibilidad_ipct.svg" alt="Triángulo de la sostenibilidad, sostenibilidad débil vs fuerte y ecuación IPCT" />
+        <figcaption>Figura 1.1 — Triángulo de la sostenibilidad, contraste entre sostenibilidad débil y fuerte, y factor 32,4× de la ecuación IPCT.</figcaption>
+      </figure>
+    </section>
+
+    <!-- SECCIÓN 3 -->
+    <section id="s3">
+      <h2>3. Indicadores de Sostenibilidad: Huella Ecológica y Biocapacidad</h2>
+      <p>La <strong>Huella Ecológica (PE, <em>Petjada Ecològica</em>)</strong> (Wackernagel &amp; Rees) mide el área biológicamente productiva (en <strong>hectáreas globales, gha</strong>) necesaria para producir los recursos consumidos por una población y absorber sus residuos (especialmente $\text{CO}_2$). Integra <strong>6 categorías</strong>: huella de carbono, tierras de cultivo, bosques, pastos, zonas de pesca y tierra urbanizada.</p>
+      <div class="eq-box">
+        $$\text{PE}\ (\text{gha}) = \sum_i A_i \cdot F_{\text{eq},i} \qquad \Big| \qquad \text{Biocapacidad}\ (\text{gha}) = \sum_i A_i \cdot F_{\text{eq},i} \cdot F_{\text{prod},i}$$
+        $$\text{Déficit Ecológico} = \text{PE} - \text{Biocapacidad} > 0$$
+      </div>
+      <div class="box update">
+        <div class="box-title">🌿 Dato actualizado (2026) — Global Footprint Network</div>
+        En <strong>2026</strong>, el <em>Earth Overshoot Day</em> cayó el <strong>30 de julio de 2026</strong>, lo que equivale a consumir <strong>1,73 Tierras</strong> (73 % por encima de la regeneración anual). <em>(En las diapositivas de 2010 figuraba ~1,5 Tierras a nivel mundial, y para Cataluña: PE = 4,58 gha/hab, biocapacidad = 0,99 gha/hab, déficit = 3,60 gha/hab).</em>
+      </div>
+
+      <figure>
+        <img src="img/fig24_huella_ecologica_biocapacidad.svg" alt="Categorías de huella ecológica y comparativa de déficit ecológico" />
+        <figcaption>Figura 1.2 — Las 6 categorías de la Huella Ecológica y comparativa del déficit ecológico (datos de apuntes vs. 2026).</figcaption>
+      </figure>
+    </section>
+
+    <!-- SECCIÓN 4 -->
+    <section id="s4">
+      <h2>4. Gestión Ambiental y Evaluación de Impacto Ambiental (EIA / AIA)</h2>
+      <p>La <strong>Gestión Ambiental</strong> evoluciona desde los años 60 (enfoque reactivo/correctivo <em>end-of-pipe</em>, donde el 80 % del esfuerzo atacaba solo el 20 % del impacto) hacia una <strong>gestión preventiva y de ciclo de vida</strong>. Se apoya en los <strong>5 principios de J. Riechmann</strong>: gestión de la demanda, biomímesis, precaución, ecoeficiencia e igualdad social, junto a los principios de <strong>prevención</strong>, <strong>precaución</strong> y <strong>mitigación</strong>.</p>
+
+      <h3>Evaluación de Impacto Ambiental (EIA / <em>Avaluació d'Impacte Ambiental, AIA</em>)</h3>
+      <p>Instrumento <strong>preventivo</strong> aplicado a proyectos/instalaciones antes de su autorización. El promotor redacta el <strong>Estudio de Impacto Ambiental (EsIA)</strong> y la Administración emite la <strong>Declaración de Impacto Ambiental (DIA)</strong>.</p>
+      <ul>
+        <li><strong>8 parámetros de valoración de un impacto:</strong> signo (+/-), intensidad, extensión, momento (inmediato/medio/largo plazo), persistencia, recuperación (reversible/irreversible), sinergia (simple/acumulativo/sinérgico) y periodicidad.</li>
+        <li><strong>Métodos cualitativos:</strong> listas de chequeo, <strong>Matriz de Leopold</strong> (acciones del proyecto vs. factores ambientales, magnitud e importancia de 1 a 10), diagramas de redes, superposición cartográfica (SIG).</li>
+        <li><strong>Métodos cuantitativos:</strong> sistema <strong>Battelle-Columbus</strong> (convierte indicadores en Unidades de Impacto Ambiental, UIA, ponderadas).</li>
+      </ul>
+
+      <div class="box update">
+        <div class="box-title">🌿 Dato actualizado (2026) — Normativa de EIA</div>
+        La normativa vigente es la <strong>Directiva 2014/52/UE</strong>, la <strong>Ley 21/2013 de Evaluación Ambiental</strong> (estatal, que integra Evaluación Ambiental Estratégica de planes y EIA de proyectos) y en Cataluña la <strong>Llei 20/2009 (PCAA)</strong>. <em>(Las diapositivas citan las derogadas Dir. 97/11/CE, RDL 1/2008 y Llei 3/1998).</em>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5 -->
+    <section id="s5">
+      <h2>5. Sistemas de Gestión Ambiental (SGA): ISO 14001 y EMAS</h2>
+      <p>Herramientas <strong>voluntarias de proceso</strong> basadas en el ciclo de mejora continua <strong>PDCA</strong> (<em>Plan–Do–Check–Act</em>: Planificar, Hacer, Verificar, Actuar).</p>
+      <table>
+        <thead>
+          <tr><th>Característica</th><th>ISO 14001</th><th>Reglamento EMAS (UE)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Ámbito</strong></td><td>Internacional (norma privada ISO)</td><td>Unión Europea (reglamento público)</td></tr>
+          <tr><td><strong>Revisión ambiental inicial</strong></td><td>Recomendada (integrada en contexto)</td><td><strong>Obligatoria</strong></td></tr>
+          <tr><td><strong>Declaración ambiental pública</strong></td><td>No obligatoria (comunicación flexible)</td><td><strong>Obligatoria</strong> y validada por verificador acreditado</td></tr>
+          <tr><td><strong>Registro oficial</strong></td><td>Certificado por entidad acreditada</td><td>Registro público estatal/autonómico + logo EMAS</td></tr>
+          <tr><td><strong>Versión vigente (2026)</strong></td><td><strong>ISO 14001:2015</strong> <em>(diapos: 2004)</em></td><td><strong>Reg. (CE) 1221/2009</strong> mod. 2017/1505 y 2018/2026 <em>(diapos: 761/2001)</em></td></tr>
+        </tbody>
+      </table>
+      <div class="box industry">
+        <div class="box-title">📘 En la industria real</div>
+        ISO 14001 es un requisito habitual en licitaciones y cadenas de suministro (automoción, química, construcción). EMAS aporta mayor credibilidad ante la Administración y comunidades locales, y suele integrarse con ISO 9001 (calidad) e ISO 45001 (seguridad) gracias a la estructura de alto nivel (HLS).
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6 -->
+    <section id="s6">
+      <h2>6. Análisis de Ciclo de Vida (ACV / LCA) y Ecodiseño</h2>
+      <p>El <strong>ACV (<em>Anàlisi del Cicle de Vida</em>, ISO 14040/14044)</strong> evalúa los impactos ambientales de un <strong>producto o servicio</strong> a lo largo de toda su vida (<em>Cradle to Grave</em>: de la cuna a la tumba, o <em>Cradle to Gate</em>: hasta la puerta de fábrica).</p>
+      <ol>
+        <li><strong>Objetivo y alcance:</strong> define la <strong>Unidad Funcional (UF)</strong> (referencia cuantitativa del servicio prestado, ej. «envasar 1.000 L de bebida») y los límites del sistema.</li>
+        <li><strong>Análisis de Inventario (ICV):</strong> cuantifica todas las entradas (materias primas, energía, agua) y salidas (emisiones, vertidos, residuos) por UF.</li>
+        <li><strong>Evaluación de Impacto (EICV):</strong> selección de categorías, <strong>clasificación</strong> (asignar flujos a categorías), <strong>caracterización</strong> (factores equivalentes, ej. $\text{kg CO}_2\text{-eq}$) y <strong>normalización</strong>.</li>
+        <li><strong>Interpretación:</strong> identificación de puntos críticos (<em>hotspots</em>) y propuestas de mejora.</li>
+      </ol>
+
+      <h3>Ecodiseño (<em>Ecodisseny</em>)</h3>
+      <p>Integra criterios ambientales desde la fase de concepción del producto (donde se decide ~80 % de su impacto futuro). Sus <strong>8 estrategias</strong> cubren: selección de materiales de bajo impacto, reducción de materiales, optimización de producción, distribución eficiente, reducción del impacto en fase de uso, aumento de vida útil, optimización del fin de vida y desarrollo de nuevos conceptos (servitización).</p>
+      <div class="box update">
+        <div class="box-title">🌿 Dato actualizado (2026) — Reglamento Europeo ESPR</div>
+        El <strong>Reglamento (UE) 2024/1781 (ESPR)</strong> sustituye a la Dir. 2009/125/CE y extiende el ecodiseño obligatorio a casi todos los productos físicos en la UE, introduciendo el <strong>Pasaporte Digital de Producto (DPP)</strong> y prohibiendo la destrucción de bienes no vendidos (textil y calzado).
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7 -->
+    <section id="s7">
+      <h2>7. Balances de Materia y Energía en Ingeniería Ambiental</h2>
+      <p>Herramienta cuantitativa fundamental para modelar contaminantes en ríos, lagos, reactores y procesos industriales. El principio de conservación para un volumen de control es:</p>
+      <div class="eq-box">
+        $$\text{Entrada} + \text{Generación} = \text{Acumulación} + \text{Salida}$$
+      </div>
+      <p>Para un <strong>reactor de mezcla perfecta (CSTR)</strong> de volumen $V$, caudal $Q$, entrada másica $E = Q\cdot C_{\text{in}}$ y degradación de primer orden ($r = -K\cdot C$):</p>
+      <div class="eq-box">
+        $$V\frac{dC}{dt} = E - Q\cdot C - K\cdot C\cdot V \quad \Longrightarrow \quad C_\infty = \frac{E}{K\cdot V + Q}$$
+        $$C(t) = (C_0 - C_\infty)\,e^{-(K + Q/V)t} + C_\infty$$
+      </div>
+      <div class="box physics">
+        <div class="box-title">⚙️ Intuición física: los 4 casos del reactor y recirculación</div>
+        <ul>
+          <li><strong>Estacionario ($dC/dt = 0$) sin reacción ($K=0$):</strong> $C_\infty = E/Q = C_{\text{in}}$.</li>
+          <li><strong>Estacionario con reacción ($K>0$):</strong> $C_\infty = E/(KV+Q) &lt; C_{\text{in}}$ (mayor $V$ o $K$ reduce la concentración de salida).</li>
+          <li><strong>No estacionario ($dC/dt \ne 0$):</strong> evoluciona exponencialmente desde $C_0$ hacia $C_\infty$ con constante de tiempo $\tau_{\text{ef}} = (K + Q/V)^{-1}$.</li>
+          <li><strong>Sistemas con recirculación (4 razones):</strong> recuperar reactivo no consumido, aprovechar catalizador/biomasa, diluir corrientes tóxicas y controlar la temperatura.</li>
+          <li><strong>Balance de energía:</strong> $E_{\text{in}} - E_{\text{out}} + Q_{\text{calor}} - W_{\text{trabajo}} = \Delta E_{\text{sistema}}$.</li>
+        </ul>
+      </div>
+
+      <figure>
+        <img src="img/fig25_acv_y_balances_materia.svg" alt="Fases del ACV y balance de materia en reactor CSTR" />
+        <figcaption>Figura 1.3 — Las 4 fases del Análisis de Ciclo de Vida (ISO 14040) y esquema del balance de materia en un reactor de mezcla perfecta.</figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <h3>Autoevaluación conceptual rápida</h3>
+        <details><summary>1. ¿Por qué la sostenibilidad fuerte rechaza sustituir capital natural por capital económico?</summary><p>Porque los ecosistemas prestan funciones vitales insustituibles (regulación climática, biodiversidad, ciclo del agua); existe un capital natural crítico que no puede degradarse por debajo de ciertos umbrales.</p></details>
+        <details><summary>2. ¿Qué diferencia un SGA (ISO 14001/EMAS) de un ACV (ISO 14040)?</summary><p>El SGA evalúa y mejora los procesos de una organización/planta (enfoque de emplazamiento); el ACV evalúa el impacto ambiental de un producto o servicio a lo largo de toda su cadena de valor (enfoque de producto).</p></details>
+        <details><summary>3. En un reactor CSTR en régimen estacionario, ¿qué ocurre con $C_\infty$ si se duplica el volumen $V$ manteniendo $Q$ y $K > 0$?</summary><p>Al aumentar $V$, aumenta el tiempo de residencia $\theta = V/Q$ y la degradación total $KCV$, por lo que la concentración de salida $C_\infty = E/(KV+Q)$ disminuye.</p></details>
+      </div>
+    </section>
+
+    <!-- FICHA RESUMEN 1 PÁGINA -->
+    <section id="resumen" class="summary-sheet">
+      <h2>★ Ficha Resumen Visual — Tema 1: Sostenibilidad e Impacto Ambiental</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h4>1. Sostenibilidad y Ecuación IPCT</h4>
+          <ul>
+            <li><strong>Capacidad de carga:</strong> límite biofísico sostenible del ecosistema.</li>
+            <li><strong>Desarrollo ≠ Crecimiento:</strong> cualitativo vs. cuantitativo.</li>
+            <li><strong>Débil vs. Fuerte:</strong> sustituibilidad de capitales vs. $K_{\text{nat}} \ge K_{\text{crítico}}$.</li>
+            <li><strong>IPCT:</strong> $I = P \times C \times T$ → factor <strong>32,4×</strong> en $T$ para 2050 (Mulder).</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>2. Huella Ecológica (PE) y Biocapacidad</h4>
+          <ul>
+            <li><strong>6 categorías:</strong> carbono, cultivos, bosques, pastos, pesca, suelo urbano.</li>
+            <li>$\text{PE} = \sum A_i F_{\text{eq},i}$; $\text{Biocap.} = \sum A_i F_{\text{eq},i} F_{\text{prod},i}$ (gha).</li>
+            <li><strong>Déficit:</strong> $\text{PE} - \text{Biocap.} &gt; 0$.</li>
+            <li><strong>2026:</strong> 1,73 Tierras (Overshoot 30 jul). Cataluña (apuntes): PE 4,58 vs. 0,99.</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>3. Gestión Ambiental y EIA / AIA</h4>
+          <ul>
+            <li><strong>Riechmann (5):</strong> demanda, biomímesis, precaución, ecoeficiencia, equidad.</li>
+            <li><strong>EIA:</strong> preventiva (EsIA → DIA). Ley 21/2013 + Dir. 2014/52/UE + Llei 20/2009.</li>
+            <li><strong>8 parámetros:</strong> signo, intensidad, extensión, momento, persistencia, recuperación, sinergia, periodicidad.</li>
+            <li><strong>Métodos:</strong> Matriz Leopold (cualit.) vs. Battelle-Columbus (cuantit. UIA).</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>4. SGA (Proceso) vs. ACV (Producto)</h4>
+          <ul>
+            <li><strong>ISO 14001:2015:</strong> PDCA, internacional, declaración pública opcional.</li>
+            <li><strong>EMAS (UE):</strong> revisión inicial y declaración pública validada <strong>obligatorias</strong>.</li>
+            <li><strong>ACV (4 fases):</strong> Objetivo/UF → Inventario → EICV (clasif., caract., norm.) → Interpretación.</li>
+            <li><strong>Ecodiseño (2026):</strong> Reg. UE 2024/1781 (ESPR) + Pasaporte Digital (DPP).</li>
+          </ul>
+        </div>
+        <div class="summary-card" style="grid-column: 1 / -1;">
+          <h4>5. Balances de Materia y Energía (Reactor CSTR)</h4>
+          <p style="margin:0;">
+            <strong>General:</strong> $\text{Entrada} + \text{Generación} = \text{Acumulación} + \text{Salida}$ &nbsp;|&nbsp;
+            <strong>Estacionario:</strong> $C_\infty = \dfrac{E}{KV+Q}$ &nbsp;|&nbsp;
+            <strong>No estacionario:</strong> $C(t) = (C_0 - C_\infty)e^{-(K+Q/V)t} + C_\infty$ &nbsp;|&nbsp;
+            <strong>Sin reacción:</strong> $K=0 \Rightarrow C_\infty = E/Q$.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CATALAN TEMPLATES -->
+  <template id="tpl-ca-toc">
+    <div class="brand">TMAiS · ETSEIB - UPC</div>
+    <h2>Tema 1: Sostenibilitat</h2>
+    <ul>
+      <li><a href="#s1">1. Crisi global i capacitat de càrrega</a></li>
+      <li><a href="#s2">2. Desenvolupament sostenible i IPCT</a></li>
+      <li><a href="#s3">3. Indicadors i Petjada Ecològica</a></li>
+      <li><a href="#s4">4. Gestió Ambiental i AIA / EIA</a></li>
+      <li><a href="#s5">5. SGA: ISO 14001 i EMAS</a></li>
+      <li><a href="#s6">6. ACV / LCA i Ecodisseny</a></li>
+      <li><a href="#s7">7. Balanços de matèria i energia</a></li>
+      <li><a href="#resumen">★ Fitxa Resum Visual (1 pàg.)</a></li>
+    </ul>
+  </template>
+
+  <template id="tpl-ca-main">
+    <header class="doc-header">
+      <div class="kicker">Tecnologia del Medi Ambient i Sostenibilitat (TMAiS) · 3r GETI</div>
+      <h1>Tema 1. Sostenibilitat i Impacte Ambiental</h1>
+      <p>Fonaments de sostenibilitat, equació IPCT, petjada ecològica, avaluació d'impacte ambiental (AIA), sistemes de gestió (ISO 14001/EMAS), anàlisi del cicle de vida (ACV), ecodisseny i balanços de matèria i energia.</p>
+    </header>
+
+    <section id="s1">
+      <h2>1. Crisi Global, Evolució Històrica i Capacitat de Càrrega</h2>
+      <p>La problemàtica actual és una <strong>crisi multidimensional</strong> (ambiental, social, econòmica i institucional) derivada de superar els límits biofísics del planeta. El concepte clau és la <strong>capacitat de càrrega</strong>: població màxima o nivell d'activitat que un ecosistema pot sostenir indefinidament sense degradar la seva base de recursos.</p>
+      <div class="grid-2">
+        <div>
+          <h3>Evolució històrica del metabolisme humà</h3>
+          <ul>
+            <li><strong>99 % de la història</strong>: societats caçadores-recol·lectores (baix consum energètic, equilibri amb el medi).</li>
+            <li><strong>1 % recent</strong>: revolució agrícola, <strong>Revolucions Industrials</strong> (carbó/vapor, petroli/electricitat, electrònica/TIC) i societat postindustrial, amb creixement exponencial de població i consum de materials.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Desequilibris Nord–Sud</h3>
+          <ul>
+            <li>El ~20 % de la població mundial (països industrialitzats) concentra ~80 % del consum de recursos i energia.</li>
+            <li>La pressió ambiental combina <strong>sobreconsum</strong> al Nord geopolític i <strong>creixement demogràfic + pobresa</strong> al Sud.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box key">
+        <div class="box-title">⚠️ Clau conceptual: Desenvolupament vs. Creixement</div>
+        <strong>Creixement</strong> és un augment <em>quantitatiu</em> (PIB, consum físic de materials/energia), limitat en un planeta finit. <strong>Desenvolupament</strong> és una millora <em>qualitativa</em> (benestar, salut, educació, eficiència) que sí pot sostenir-se sense augmentar l'ús de recursos.
+      </div>
+    </section>
+
+    <section id="s2">
+      <h2>2. Desenvolupament Sostenible i Equació IPCT</h2>
+      <p>El <strong>Desenvolupament Sostenible</strong> (Informe Brundtland, 1987) satisfà les necessitats del present sense comprometre la capacitat de les generacions futures. S'estructura en tres capitals —<strong>natural, humà/social/cultural i econòmic</strong>— i en el <strong>Triangle de la Sostenibilitat</strong> (equitat intrageneracional, equitat intergeneracional i valoració/internalització de costos ambientals).</p>
+      <ul>
+        <li><strong>Sostenibilitat feble:</strong> assumeix substituïbilitat entre capitals ($K_{\text{total}} = K_{\text{nat}} + K_{\text{hum}} + K_{\text{econ}} = \text{cte}$); permet esgotar capital natural si es compensa amb capital econòmic/tecnològic.</li>
+        <li><strong>Sostenibilitat forta:</strong> els capitals són complementaris, no substituïbles; cal preservar un <strong>capital natural crític</strong> ($K_{\text{nat}} \ge K_{\text{crític}}$).</li>
+      </ul>
+
+      <h3>Equació IPCT (Ehrlich / Karel Mulder)</h3>
+      <div class="eq-box">
+        $$I = P \times C \times T$$
+      </div>
+      <div class="box physics">
+        <div class="box-title">⚙️ Intuïció física i anàlisi de sensibilitat (Mulder, 2050)</div>
+        <strong>$I$</strong>: impacte ambiental total; <strong>$P$</strong>: població; <strong>$C$</strong>: consum per càpita (PIB/hab); <strong>$T$</strong>: impacte ambiental per unitat de consum (intensitat tecnològica). Si cap al 2050 $P$ creix ×1,5, $C$ creix ×5,4 (convergència global) i es vol reduir $I$ a $1/4$, l'eficiència tecnològica $T$ ha de millorar en un factor de <strong>$32{,}4\times$</strong> ($1{,}5 \times 5{,}4 \times 4 = 32{,}4$). Conclusió: la tecnologia sola no n'hi ha prou; cal actuar també sobre $C$.
+      </div>
+
+      <figure>
+        <img src="img/fig23_triangulo_sostenibilidad_ipct.svg" alt="Triangle de la sostenibilitat, sostenibilitat feble vs forta i equació IPCT" />
+        <figcaption>Figura 1.1 — Triangle de la sostenibilitat, contrast entre sostenibilitat feble i forta, i factor 32,4× de l'equació IPCT.</figcaption>
+      </figure>
+    </section>
+
+    <section id="s3">
+      <h2>3. Indicadors de Sostenibilitat: Petjada Ecològica i Biocapacitat</h2>
+      <p>La <strong>Petjada Ecològica (PE)</strong> (Wackernagel &amp; Rees) mesura l'àrea biològicament productiva (en <strong>hectàrees globals, gha</strong>) necessària per produir els recursos consumits per una població i absorbir-ne els residus (especialment $\text{CO}_2$). Integra <strong>6 categories</strong>: petjada de carboni, terres de cultiu, boscos, pastures, zones de pesca i terra urbanitzada.</p>
+      <div class="eq-box">
+        $$\text{PE}\ (\text{gha}) = \sum_i A_i \cdot F_{\text{eq},i} \qquad \Big| \qquad \text{Biocapacitat}\ (\text{gha}) = \sum_i A_i \cdot F_{\text{eq},i} \cdot F_{\text{prod},i}$$
+        $$\text{Dèficit Ecològic} = \text{PE} - \text{Biocapacitat} > 0$$
+      </div>
+      <div class="box update">
+        <div class="box-title">🌿 Dada actualitzada (2026) — Global Footprint Network</div>
+        El <strong>2026</strong>, l'<em>Earth Overshoot Day</em> va caure el <strong>30 de juliol de 2026</strong>, fet que equival a consumir <strong>1,73 Terres</strong> (73 % per sobre de la regeneració anual). <em>(A les diapositives del 2010 figurava ~1,5 Terres a nivell mundial, i per a Catalunya: PE = 4,58 gha/hab, biocapacitat = 0,99 gha/hab, dèficit = 3,60 gha/hab).</em>
+      </div>
+
+      <figure>
+        <img src="img/fig24_huella_ecologica_biocapacidad.svg" alt="Categories de petjada ecològica i comparativa de dèficit ecològic" />
+        <figcaption>Figura 1.2 — Les 6 categories de la Petjada Ecològica i comparativa del dèficit ecològic (dades d'apunts vs. 2026).</figcaption>
+      </figure>
+    </section>
+
+    <section id="s4">
+      <h2>4. Gestió Ambiental i Avaluació d'Impacte Ambiental (AIA / EIA)</h2>
+      <p>La <strong>Gestió Ambiental</strong> evoluciona des dels anys 60 (enfocament reactiu/correctiu <em>end-of-pipe</em>, on el 80 % de l'esforç atacava només el 20 % de l'impacte) cap a una <strong>gestió preventiva i de cicle de vida</strong>. Es recolza en els <strong>5 principis de J. Riechmann</strong>: gestió de la demanda, biomímesi, precaució, ecoeficiència i igualtat social, juntament amb els principis de <strong>prevenció</strong>, <strong>precaució</strong> i <strong>mitigació</strong>.</p>
+
+      <h3>Avaluació d'Impacte Ambiental (AIA / EIA)</h3>
+      <p>Instrument <strong>preventiu</strong> aplicat a projectes/instal·lacions abans de la seva autorització. El promotor redacta l'<strong>Estudi d'Impacte Ambiental (EsIA)</strong> i l'Administració emet la <strong>Declaració d'Impacte Ambiental (DIA)</strong>.</p>
+      <ul>
+        <li><strong>8 paràmetres de valoració d'un impacte:</strong> signe (+/-), intensitat, extensió, moment (immediat/mitjà/llarg termini), persistència, recuperació (reversible/irreversible), sinergia (simple/acumulatiu/sinèrgic) i periodicitat.</li>
+        <li><strong>Mètodes qualitatius:</strong> llistes de comprovació, <strong>Matriu de Leopold</strong> (accions del projecte vs. factors ambientals, magnitud i importància d'1 a 10), diagrames de xarxes, superposició cartogràfica (SIG).</li>
+        <li><strong>Mètodes quantitatius:</strong> sistema <strong>Battelle-Columbus</strong> (converteix indicadors en Unitats d'Impacte Ambiental, UIA, ponderades).</li>
+      </ul>
+
+      <div class="box update">
+        <div class="box-title">🌿 Dada actualitzada (2026) — Normativa d'AIA</div>
+        La normativa vigent és la <strong>Directiva 2014/52/UE</strong>, la <strong>Llei 21/2013 d'Avaluació Ambiental</strong> (estatal) i a Catalunya la <strong>Llei 20/2009 (PCAA)</strong>. <em>(Les diapositives citen les derogades Dir. 97/11/CE, RDL 1/2008 i Llei 3/1998).</em>
+      </div>
+    </section>
+
+    <section id="s5">
+      <h2>5. Sistemes de Gestió Ambiental (SGA): ISO 14001 i EMAS</h2>
+      <p>Eines <strong>voluntàries de procés</strong> basades en el cicle de millora contínua <strong>PDCA</strong> (<em>Plan–Do–Check–Act</em>: Planificar, Fer, Verificar, Actuar).</p>
+      <table>
+        <thead>
+          <tr><th>Característica</th><th>ISO 14001</th><th>Reglament EMAS (UE)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Àmbit</strong></td><td>Internacional (norma privada ISO)</td><td>Unió Europea (reglament públic)</td></tr>
+          <tr><td><strong>Revisió ambiental inicial</strong></td><td>Recomanada (integrada en context)</td><td><strong>Obligatòria</strong></td></tr>
+          <tr><td><strong>Declaració ambiental pública</strong></td><td>No obligatòria (comunicació flexible)</td><td><strong>Obligatòria</strong> i validada per verificador acreditat</td></tr>
+          <tr><td><strong>Registre oficial</strong></td><td>Certificat per entitat acreditada</td><td>Registre públic estatal/autonòmic + logo EMAS</td></tr>
+          <tr><td><strong>Versió vigent (2026)</strong></td><td><strong>ISO 14001:2015</strong> <em>(diapos: 2004)</em></td><td><strong>Reg. (CE) 1221/2009</strong> mod. 2017/1505 i 2018/2026 <em>(diapos: 761/2001)</em></td></tr>
+        </tbody>
+      </table>
+      <div class="box industry">
+        <div class="box-title">📘 A la indústria real</div>
+        ISO 14001 és un requisit habitual en licitacions i cadenes de subministrament (automoció, química, construcció). EMAS aporta més credibilitat davant l'Administració i comunitats locals, i sol integrar-se amb ISO 9001 (qualitat) i ISO 45001 (seguretat) gràcies a l'estructura d'alt nivell (HLS).
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. Anàlisi del Cicle de Vida (ACV / LCA) i Ecodisseny</h2>
+      <p>L'<strong>ACV (ISO 14040/14044)</strong> avalua els impactes ambientals d'un <strong>producte o servei</strong> al llarg de tota la seva vida (<em>Cradle to Grave</em>: del bressol a la tomba, o <em>Cradle to Gate</em>: fins a la porta de fàbrica).</p>
+      <ol>
+        <li><strong>Objectiu i abast:</strong> defineix la <strong>Unitat Funcional (UF)</strong> (referència quantitativa del servei prestat, ex. «envasar 1.000 L de beguda») i els límits del sistema.</li>
+        <li><strong>Anàlisi d'Inventari (ICV):</strong> quantifica totes les entrades (matèries primeres, energia, aigua) i sortides (emissions, abocaments, residus) per UF.</li>
+        <li><strong>Avaluació d'Impacte (EICV):</strong> selecció de categories, <strong>classificació</strong> (assignar fluxos a categories), <strong>caracterització</strong> (factors equivalents, ex. $\text{kg CO}_2\text{-eq}$) i <strong>normalització</strong>.</li>
+        <li><strong>Interpretació:</strong> identificació de punts crítics (<em>hotspots</em>) i propostes de millora.</li>
+      </ol>
+
+      <h3>Ecodisseny</h3>
+      <p>Integra criteris ambientals des de la fase de concepció del producte (on es decideix ~80 % del seu impacte futur). Les seves <strong>8 estratègies</strong> cobreixen: selecció de materials de baix impacte, reducció de materials, optimització de producció, distribució eficient, reducció de l'impacte en fase d'ús, augment de vida útil, optimització del fi de vida i nous conceptes (servitització).</p>
+      <div class="box update">
+        <div class="box-title">🌿 Dada actualitzada (2026) — Reglament Europeu ESPR</div>
+        El <strong>Reglament (UE) 2024/1781 (ESPR)</strong> substitueix la Dir. 2009/125/CE i estén l'ecodisseny obligatori a gairebé tots els productes físics a la UE, introduint el <strong>Passaport Digital de Producte (DPP)</strong> i prohibint la destrucció de béns no venuts (tèxtil i calçat).
+      </div>
+    </section>
+
+    <section id="s7">
+      <h2>7. Balanços de Matèria i Energia en Enginyeria Ambiental</h2>
+      <p>Eina quantitativa fonamental per modelar contaminants en rius, llacs, reactors i processos industrials. El principi de conservació per a un volum de control és:</p>
+      <div class="eq-box">
+        $$\text{Entrada} + \text{Generació} = \text{Acumulació} + \text{Sortida}$$
+      </div>
+      <p>Per a un <strong>reactor de mescla perfecta (CSTR)</strong> de volum $V$, cabal $Q$, entrada màssica $E = Q\cdot C_{\text{in}}$ i degradació de primer ordre ($r = -K\cdot C$):</p>
+      <div class="eq-box">
+        $$V\frac{dC}{dt} = E - Q\cdot C - K\cdot C\cdot V \quad \Longrightarrow \quad C_\infty = \frac{E}{K\cdot V + Q}$$
+        $$C(t) = (C_0 - C_\infty)\,e^{-(K + Q/V)t} + C_\infty$$
+      </div>
+      <div class="box physics">
+        <div class="box-title">⚙️ Intuïció física: els 4 casos del reactor i recirculació</div>
+        <ul>
+          <li><strong>Estacionari ($dC/dt = 0$) sense reacció ($K=0$):</strong> $C_\infty = E/Q = C_{\text{in}}$.</li>
+          <li><strong>Estacionari amb reacció ($K>0$):</strong> $C_\infty = E/(KV+Q) &lt; C_{\text{in}}$ (més $V$ o $K$ redueix la concentració de sortida).</li>
+          <li><strong>No estacionari ($dC/dt \ne 0$):</strong> evoluciona exponencialment des de $C_0$ cap a $C_\infty$ amb constant de temps $\tau_{\text{ef}} = (K + Q/V)^{-1}$.</li>
+          <li><strong>Sistemes amb recirculació (4 raons):</strong> recuperar reactiu no consumit, aprofitar catalitzador/biomassa, diluir corrents tòxics i controlar la temperatura.</li>
+          <li><strong>Balanç d'energia:</strong> $E_{\text{in}} - E_{\text{out}} + Q_{\text{calor}} - W_{\text{treball}} = \Delta E_{\text{sistema}}$.</li>
+        </ul>
+      </div>
+
+      <figure>
+        <img src="img/fig25_acv_y_balances_materia.svg" alt="Fases de l'ACV i balanç de matèria en reactor CSTR" />
+        <figcaption>Figura 1.3 — Les 4 fases de l'Anàlisi del Cicle de Vida (ISO 14040) i esquema del balanç de matèria en un reactor de mescla perfecta.</figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <h3>Autoavaluació conceptual ràpida</h3>
+        <details><summary>1. Per què la sostenibilitat forta rebutja substituir capital natural per capital econòmic?</summary><p>Perquè els ecosistemes presten funcions vitals insubstituïbles (regulació climàtica, biodiversitat, cicle de l'aigua); existeix un capital natural crític que no pot degradar-se per sota de certs llindars.</p></details>
+        <details><summary>2. Què diferencia un SGA (ISO 14001/EMAS) d'un ACV (ISO 14040)?</summary><p>El SGA avalua i millora els processos d'una organització/planta (enfocament d'emplaçament); l'ACV avalua l'impacte ambiental d'un producte o servei al llarg de tota la seva cadena de valor (enfocament de producte).</p></details>
+        <details><summary>3. En un reactor CSTR en règim estacionari, què passa amb $C_\infty$ si es duplica el volum $V$ mantenint $Q$ i $K > 0$?</summary><p>En augmentar $V$, augmenta el temps de residència $\theta = V/Q$ i la degradació total $KCV$, de manera que la concentració de sortida $C_\infty = E/(KV+Q)$ disminueix.</p></details>
+      </div>
+    </section>
+
+    <section id="resumen" class="summary-sheet">
+      <h2>★ Fitxa Resum Visual — Tema 1: Sostenibilitat i Impacte Ambiental</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h4>1. Sostenibilitat i Equació IPCT</h4>
+          <ul>
+            <li><strong>Capacitat de càrrega:</strong> límit biofísic sostenible de l'ecosistema.</li>
+            <li><strong>Desenvolupament ≠ Creixement:</strong> qualitatiu vs. quantitatiu.</li>
+            <li><strong>Feble vs. Forta:</strong> substituïbilitat de capitals vs. $K_{\text{nat}} \ge K_{\text{crític}}$.</li>
+            <li><strong>IPCT:</strong> $I = P \times C \times T$ → factor <strong>32,4×</strong> en $T$ per al 2050 (Mulder).</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>2. Petjada Ecològica (PE) i Biocapacitat</h4>
+          <ul>
+            <li><strong>6 categories:</strong> carboni, cultius, boscos, pastures, pesca, sòl urbà.</li>
+            <li>$\text{PE} = \sum A_i F_{\text{eq},i}$; $\text{Biocap.} = \sum A_i F_{\text{eq},i} F_{\text{prod},i}$ (gha).</li>
+            <li><strong>Dèficit:</strong> $\text{PE} - \text{Biocap.} &gt; 0$.</li>
+            <li><strong>2026:</strong> 1,73 Terres (Overshoot 30 jul). Catalunya (apunts): PE 4,58 vs. 0,99.</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>3. Gestió Ambiental i AIA / EIA</h4>
+          <ul>
+            <li><strong>Riechmann (5):</strong> demanda, biomímesi, precaució, ecoeficiència, equitat.</li>
+            <li><strong>AIA:</strong> preventiva (EsIA → DIA). Llei 21/2013 + Dir. 2014/52/UE + Llei 20/2009.</li>
+            <li><strong>8 paràmetres:</strong> signe, intensitat, extensió, moment, persistència, recuperació, sinergia, periodicitat.</li>
+            <li><strong>Mètodes:</strong> Matriu Leopold (qualit.) vs. Battelle-Columbus (quantit. UIA).</li>
+          </ul>
+        </div>
+        <div class="summary-card">
+          <h4>4. SGA (Procés) vs. ACV (Producte)</h4>
+          <ul>
+            <li><strong>ISO 14001:2015:</strong> PDCA, internacional, declaració pública opcional.</li>
+            <li><strong>EMAS (UE):</strong> revisió inicial i declaració pública validada <strong>obligatòries</strong>.</li>
+            <li><strong>ACV (4 fases):</strong> Objectiu/UF → Inventari → EICV (classif., caract., norm.) → Interpretació.</li>
+            <li><strong>Ecodisseny (2026):</strong> Reg. UE 2024/1781 (ESPR) + Passaport Digital (DPP).</li>
+          </ul>
+        </div>
+        <div class="summary-card" style="grid-column: 1 / -1;">
+          <h4>5. Balanços de Matèria i Energia (Reactor CSTR)</h4>
+          <p style="margin:0;">
+            <strong>General:</strong> $\text{Entrada} + \text{Generació} = \text{Acumulació} + \text{Sortida}$ &nbsp;|&nbsp;
+            <strong>Estacionari:</strong> $C_\infty = \dfrac{E}{KV+Q}$ &nbsp;|&nbsp;
+            <strong>No estacionari:</strong> $C(t) = (C_0 - C_\infty)e^{-(K+Q/V)t} + C_\infty$ &nbsp;|&nbsp;
+            <strong>Sense reacció:</strong> $K=0 \Rightarrow C_\infty = E/Q$.
+          </p>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <script>
+    (function () {
+      const tocNav = document.getElementById('toc-nav');
+      const mainEl = document.getElementById('main-content');
+      const tocBtn = document.getElementById('toggle-toc-btn');
+      const langBtn = document.getElementById('toggle-lang-btn');
+
+      const esTocHTML = tocNav.innerHTML;
+      const esMainHTML = mainEl.innerHTML;
+      let currentLang = 'es';
+
+      function renderMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function updateTocBtnLabel() {
+        const hidden = document.body.classList.contains('toc-hidden');
+        if (currentLang === 'es') {
+          tocBtn.textContent = hidden ? '☰ Mostrar índice' : '☰ Ocultar índice';
+        } else {
+          tocBtn.textContent = hidden ? '☰ Mostrar índex' : '☰ Ocultar índex';
+        }
+      }
+
+      tocBtn.addEventListener('click', () => {
+        document.body.classList.toggle('toc-hidden');
+        updateTocBtnLabel();
+      });
+
+      langBtn.addEventListener('click', () => {
+        if (currentLang === 'es') {
+          tocNav.innerHTML = document.getElementById('tpl-ca-toc').innerHTML;
+          mainEl.innerHTML = document.getElementById('tpl-ca-main').innerHTML;
+          document.documentElement.lang = 'ca';
+          currentLang = 'ca';
+          langBtn.textContent = '🌐 Español (ES)';
+        } else {
+          tocNav.innerHTML = esTocHTML;
+          mainEl.innerHTML = esMainHTML;
+          document.documentElement.lang = 'es';
+          currentLang = 'es';
+          langBtn.textContent = '🌐 Català (CA)';
+        }
+        updateTocBtnLabel();
+        renderMath();
+      });
+
+      window.addEventListener('DOMContentLoaded', renderMath);
+      window.addEventListener('load', renderMath);
+    })();
+  </script>
+</body>
+</html>

@@ -81,6 +81,34 @@
       min-height: 100vh;
     }
 
+    /* Floating UI controls */
+    .ui-controls {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+    }
+
+    .ui-btn {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .ui-btn:hover { background: #1e293b; }
+    .ui-btn.lang-btn { background: var(--accent); border-color: #115e59; }
+    .ui-btn.lang-btn:hover { background: #115e59; }
+
     /* Fixed Sidebar TOC */
     .sidebar {
       position: fixed;
@@ -94,6 +122,11 @@
       padding: 22px 18px 32px;
       border-right: 1px solid #1e293b;
       z-index: 100;
+      transition: transform 0.22s ease;
+    }
+
+    body.toc-hidden .sidebar {
+      transform: translateX(-100%);
     }
 
     .sidebar-brand {
@@ -193,6 +226,13 @@
       flex: 1;
       padding: 32px 44px 70px;
       max-width: calc(980px + var(--sidebar-w));
+      transition: margin-left 0.22s ease, max-width 0.22s ease;
+    }
+
+    body.toc-hidden .main {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 980px;
     }
 
     .paper {
@@ -617,7 +657,7 @@
         color: #0f172a;
       }
 
-      .sidebar, .toc-print-btn {
+      .sidebar, .toc-print-btn, .ui-controls {
         display: none !important;
       }
 
@@ -714,10 +754,14 @@
   </style>
 </head>
 <body>
+<div class="ui-controls">
+  <button id="toggle-toc-btn" class="ui-btn" type="button">☰ Ocultar índice</button>
+  <button id="toggle-lang-btn" class="ui-btn lang-btn" type="button">🌐 Català (CA)</button>
+</div>
 <div class="layout">
 
   <!-- SIDEBAR TOC -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="toc-nav">
     <div class="sidebar-brand">
       <span class="tag">TMAiS · ETSEIB (UPC)</span>
       <h2>Tema 3 (Parte 1)<br/>Contaminación Atmosférica</h2>
@@ -780,7 +824,7 @@
   </aside>
 
   <!-- MAIN DOCUMENT -->
-  <main class="main">
+  <main class="main" id="main-content">
     <article class="paper">
 
       <!-- HEADER -->
@@ -2306,5 +2350,1567 @@
     </article>
   </main>
 </div>
+
+<template id="tpl-ca-toc">
+    <div class="sidebar-brand">
+      <span class="tag">TMAiS · ETSEIB (UPC)</span>
+      <h2>Tema 3 (Part 1)<br/>Contaminació Atmosfèrica</h2>
+      <p>3r GETI · Apunts teòrics visuals + dades 2026</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Fonaments i Normativa</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Combustió i origen</a></li>
+          <li><a href="#s1-2">1.2 Aire net i fonts</a></li>
+          <li><a href="#s1-3">1.3 Emissió vs. Immissió</a></li>
+          <li><a href="#s1-4">1.4 Marc normatiu</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Principals Contaminants i Smog</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 SO₂, NOₓ i O₃</a></li>
+          <li><a href="#s2-2">2.2 H₂S, CO, PST i COV</a></li>
+          <li><a href="#s2-3">2.3 Smog fotoquímic vs. sulfurós</a></li>
+          <li><a href="#s2-4">2.4 Metalls pesants, HCl i Cl₂</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Efectes a Meso i Macroescala</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Pluja àcida</a></li>
+          <li><a href="#s3-2">3.2 Capa d'ozó</a></li>
+          <li><a href="#s3-3">3.3 Efecte hivernacle i clima</a></li>
+          <li><a href="#s3-4">3.4 Kyoto, París i Fit for 55</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Vigilància (XVPCA) i ICQA</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Tècniques de mesura</a></li>
+          <li><a href="#s4-2">4.2 Xarxa XVPCA</a></li>
+          <li><a href="#s4-3">4.3 Índex ICQA i ICA 2026</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-5">5. Sistemes de Depuració de Gasos</a>
+        <ul class="toc-sub">
+          <li><a href="#s5-1">5.1 Classificació global</a></li>
+          <li><a href="#s5-2">5.2 Cambres de sedimentació</a></li>
+          <li><a href="#s5-3">5.3 Ciclons (Zenz i Lapple)</a></li>
+          <li><a href="#s5-4">5.4 Rentadors (Scrubbers)</a></li>
+          <li><a href="#s5-5">5.5 Filtres de teixit (mànigues)</a></li>
+          <li><a href="#s5-6">5.6 Electrofiltres (ESP)</a></li>
+          <li><a href="#s5-7">5.7 Comparativa de partícules</a></li>
+          <li><a href="#s5-8">5.8 Absorció de gasos</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">6. Fitxa Resum Visual (1 pàg.)</a></li>
+    </ul>
+
+    <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+</template>
+
+<template id="tpl-ca-main">
+    <article class="paper">
+
+      <!-- HEADER -->
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TMAiS · Tema 3 · Part 1</span>
+          <span class="badge badge-slate">ETSEIB — UPC (3r GETI)</span>
+          <span class="badge badge-slate">Actualitzat 2026</span>
+        </div>
+        <h1>Contaminació Atmosfèrica: Prevenció i Tractaments (Part 1)</h1>
+        <p class="doc-subtitle">
+          Fonaments de contaminació de l'aire, contaminants criteri, smog, efectes globals, vigilància (XVPCA / ICQA) i sistemes industrials de depuració de partícules i absorció de gasos.
+        </p>
+      </header>
+
+      <!-- SECCIÓ 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Introducció, definicions i marc normatiu</h2>
+
+        <h3 id="s1-1">1.1. La combustió com a origen principal i l'autodepuració atmosfèrica</h3>
+        <p>
+          La contaminació de l'aire és un fenomen inherent a la societat industrial moderna la causa antropogènica principal del qual és la <strong>combustió</strong>. En una <strong>combustió perfecta o estequiomètrica</strong>, el carboni i l'hidrogen d'un combustible ideal reaccionen amb l'oxigen de l'aire per produir únicament calor, llum, diòxid de carboni ($\text{CO}_2$) i vapor d'aigua ($\text{H}_2\text{O}$).
+        </p>
+        <p>
+          Tanmateix, a la pràctica industrial mai no es produeix una combustió ideal. Tres factors generen <strong>productes secundaris contaminants</strong>: (1) les <strong>impureses del combustible</strong> (sofre, cendres, metalls), (2) una <strong>relació aire/combustible incorrecta</strong> (defecte d'oxigen o mala mescla), i (3) <strong>temperatures de combustió massa altes o massa baixes</strong>. Com a resultat s'emeten $\text{CO}$, $\text{SO}_x$, $\text{NO}_x$, cendres volants i hidrocarburs incremats.
+        </p>
+        <p>
+          Tot i que les emissions globals totals d'origen <strong>natural</strong> (incendis forestals, descomposició de vegetació, tempestes de pols, erupcions volcàniques) superen en massa total les antropogèniques per a molts gasos i partícules, es dispersen per tot el planeta i generen concentracions mitjanes molt baixes. L'atmosfera posseeix capacitat d'<strong>autodepuració</strong> mitjançant tres mecanismes principals: <strong>precipitació</strong> (rentat per pluja), <strong>oxidació química</strong> i <strong>absorció en oceans i sòls</strong>.
+        </p>
+        <p>
+          Per contra, les emissions <strong>antropogèniques</strong> es concentren en regions geogràfiques reduïdes (ciutats, corredors industrials i ports), superant la capacitat local de dilució i provocant impactes greus sobre la salut humana, ecosistemes, cultius i patrimoni arquitectònic.
+        </p>
+
+        <h3 id="s1-2">1.2. Definició de contaminació, aire «net» i classificació de fonts</h3>
+        <p>
+          Es defineix la <strong>contaminació atmosfèrica</strong> com <em>la presència a l'atmosfera exterior d'un o més contaminants, o de les seves combinacions, en quantitats i durant un temps tals que puguin afectar la vida humana, animal o vegetal, el patrimoni o el benestar i exercici de les activitats</em>.
+        </p>
+        <p>
+          Per la seva banda, un <strong>contaminant atmosfèric</strong> és <em>qualsevol substància present a l'atmosfera en concentracions superiors a les naturals, tant si és aliena a l'aire com si forma part de la seva composició habitual</em>. Per establir aquesta línia base, els apunts defineixen la composició de l'<strong>aire atmosfèric sec «net» o «normal»</strong> (àrea rural o oceànica allunyada de focus):
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component de l'aire sec</th>
+                <th class="num">Volum (%) — Diap. 6</th>
+                <th class="num">Concentració (ppm) — Diap. 6</th>
+                <th>Observació / Estat 2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Nitrogen ($\text{N}_2$)</strong></td><td class="num">78,090 ± 0,004</td><td class="num">780 900</td><td>Gas inert majoritari (forma $\text{NO}_x$ tèrmics a alta $T$)</td></tr>
+              <tr><td><strong>Oxigen ($\text{O}_2$)</strong></td><td class="num">20,940 ± 0,002</td><td class="num">209 400</td><td>Comburent essencial</td></tr>
+              <tr><td><strong>Argó ($\text{Ar}$)</strong></td><td class="num">0,930 ± 0,001</td><td class="num">9 300</td><td>Gas noble inert</td></tr>
+              <tr><td><strong>Diòxid de carboni ($\text{CO}_2$)</strong></td><td class="num">0,039 ± 0,001</td><td class="num">390</td><td><strong>Actual 2025–2026: ~427 ppm (0,0427%)</strong></td></tr>
+              <tr><td>Neó ($\text{Ne}$) / Heli ($\text{He}$)</td><td class="num">—</td><td class="num">18 / 5,2</td><td>Gasos traça nobles</td></tr>
+              <tr><td><strong>Metà ($\text{CH}_4$)</strong></td><td class="num">—</td><td class="num">1,2</td><td><strong>Actual 2025: 1,948 ppm (1 948 ppb)</strong></td></tr>
+              <tr><td>Criptó ($\text{Kr}$) / Hidrogen ($\text{H}_2$) / Xenó ($\text{Xe}$)</td><td class="num">—</td><td class="num">0,5 / 0,5 / 0,08</td><td>Traces estables</td></tr>
+              <tr><td>Diòxid de nitrogen ($\text{NO}_2$) / Ozó ($\text{O}_3$)</td><td class="num">—</td><td class="num">0,02 / 0,01–0,04</td><td>Fons rural natural</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — Concentració real de $\text{CO}_2$ i $\text{CH}_4$ a l'aire</div>
+          <p>
+            Segons el <strong>Butlletí de Gasos d'Efecte Hivernacle núm. 22 de l'OMM (WMO, octubre 2026)</strong> i l'observatori de Mauna Loa (<strong>NOAA</strong>), la mitjana superficial global el 2025 va assolir <strong>$426{,}8\ \text{ppm}$ de $\text{CO}_2$</strong> (mitjana anual de Mauna Loa el 2025: $427{,}35\ \text{ppm}$, amb pic estacional de $432{,}34\ \text{ppm}$ el maig de 2026) i <strong>$1{,}948\ \text{ppm}$ ($1948\ \text{ppb}$) de $\text{CH}_4$</strong>. <em>(A la diapositiva 6 dels apunts apareixen $390\ \text{ppm}$ de $\text{CO}_2$ —valor de ~2010— i $1{,}2\ \text{ppm}$ de $\text{CH}_4$.)</em>
+          </p>
+        </div>
+
+        <h3 id="s1-3">1.3. Cadena Emissió → Transmissió → Immissió i tipus de contaminants</h3>
+        <p>
+          La física de la contaminació atmosfèrica s'estructura en tres fases ben diferenciades que mai no s'han de confondre:
+        </p>
+        <ul>
+          <li><strong>Emissió:</strong> alliberament directe de contaminants des d'una font (xemeneia, tub d'escapament, focus difús) cap a l'atmosfera. Es controla en origen mitjançant límits d'emissió i equips de depuració.</li>
+          <li><strong>Transmissió:</strong> conjunt de processos que pateixen els contaminants un cop alliberats: transport pel vent, dispersió turbulenta, acumulació, degradació i <strong>reaccions fisicoquímiques</strong> condicionades per la meteorologia i la topografia.</li>
+          <li><strong>Immissió:</strong> concentració de cada contaminant mesurada en un punt determinat de l'atmosfera ambient, <strong>amb independència de la font de procedència</strong>. Són els nivells d'immissió els que determinen l'efecte real sobre la salut, els ecosistemes i el patrimoni.</li>
+        </ul>
+
+        <!-- SVG DIAGRAM 1: EMISSIÓ -> TRANSMISSIÓ -> IMMISSIÓ + FONTS -->
+        <figure>
+          <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrTealCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+            </defs>
+            <rect width="820" height="265" rx="8" fill="#f8fafc"/>
+            <text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">Procés integral de la contaminació atmosfèrica i classificació de fonts (Diap. 7–8)</text>
+
+            <rect x="20" y="42" width="242" height="205" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+            <rect x="20" y="42" width="242" height="28" rx="7" fill="#0f766e"/>
+            <text x="141" y="61" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1. EMISSIÓ (Fonts)</text>
+
+            <rect x="30" y="78" width="222" height="84" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="38" y="93" font-size="10.5" font-weight="700" fill="#1e3a8a">Artificials (Antropogèniques)</text>
+            <text x="38" y="108" font-size="9.5" fill="#334155">• <tspan font-weight="600">Mòbils:</tspan> cotxes, busos, camions,</text>
+            <text x="45" y="120" font-size="9.5" fill="#334155">trens, vaixells, aviació.</text>
+            <text x="38" y="135" font-size="9.5" fill="#334155">• <tspan font-weight="600">Fixes:</tspan> químiques, refineries, tèrmiques,</text>
+            <text x="45" y="147" font-size="9.5" fill="#334155">foneries, benzineres, llars.</text>
+
+            <rect x="30" y="168" width="222" height="70" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+            <text x="38" y="183" font-size="10.5" font-weight="700" fill="#166534">Naturals</text>
+            <text x="38" y="198" font-size="9.5" fill="#334155">• Erosió (pols), incendis forestals,</text>
+            <text x="45" y="211" font-size="9.5" fill="#334155">volcans (SO₂, H₂SO₄, cendres),</text>
+            <text x="45" y="224" font-size="9.5" fill="#334155">descomposició orgànica (CO₂, CH₄, H₂S).</text>
+
+            <line x1="264" y1="145" x2="298" y2="145" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrTealCa)"/>
+
+            <rect x="304" y="42" width="212" height="205" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+            <rect x="304" y="42" width="212" height="28" rx="7" fill="#d97706"/>
+            <text x="410" y="61" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2. TRANSMISSIÓ (Atmosfera)</text>
+
+            <text x="316" y="92" font-size="10.5" font-weight="700" fill="#92400e">Factors condicionants:</text>
+            <text x="316" y="110" font-size="10" fill="#334155">• Meteorologia (vent, estabilitat,</text>
+            <text x="324" y="123" font-size="10" fill="#334155">inversió tèrmica, radiació UV)</text>
+            <text x="316" y="140" font-size="10" fill="#334155">• Topografia (valls, costes, illes</text>
+            <text x="324" y="153" font-size="10" fill="#334155">de calor urbanes)</text>
+            <text x="316" y="170" font-size="10" fill="#334155">• Reaccions fisicoquímiques:</text>
+            <rect x="316" y="180" width="188" height="54" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+            <text x="410" y="197" font-size="9.8" font-weight="700" fill="#78350f" text-anchor="middle">Primaris → Secundaris</text>
+            <text x="410" y="212" font-size="9.2" fill="#334155" text-anchor="middle">SO₂ → H₂SO₄ · NOₓ+COV+hν → O₃</text>
+            <text x="410" y="226" font-size="9.2" fill="#334155" text-anchor="middle">Transport, dilució, deposició</text>
+
+            <line x1="518" y1="145" x2="552" y2="145" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrTealCa)"/>
+
+            <rect x="558" y="42" width="242" height="205" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+            <rect x="558" y="42" width="242" height="28" rx="7" fill="#dc2626"/>
+            <text x="679" y="61" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">3. IMMISSIÓ (Receptors)</text>
+
+            <text x="570" y="92" font-size="10.2" font-weight="700" fill="#991b1b">Concentració ambient real</text>
+            <text x="570" y="106" font-size="9.5" fill="#475569">(independent de la font d'origen)</text>
+
+            <rect x="570" y="118" width="218" height="116" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="580" y="136" font-size="10" font-weight="700" fill="#991b1b">Efectes avaluats:</text>
+            <text x="580" y="154" font-size="9.8" fill="#334155">• Salut humana i animal</text>
+            <text x="580" y="172" font-size="9.8" fill="#334155">• Vegetació, cultius i aigües</text>
+            <text x="580" y="190" font-size="9.8" fill="#334155">• Patrimoni i edificacions</text>
+            <text x="580" y="212" font-size="9.5" font-weight="600" fill="#0f766e">→ S'avalua enfront de valors límit</text>
+            <text x="588" y="225" font-size="9.5" font-weight="600" fill="#0f766e">de qualitat de l'aire (XVPCA / ICQA)</text>
+          </svg>
+          <figcaption><strong>Figura 1.1.</strong> Cadena emissió–transmissió–immissió i classificació de fonts de contaminació atmosfèrica.</figcaption>
+        </figure>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clau conceptual — Emissió vs. Immissió i Primaris vs. Secundaris</div>
+          <ul>
+            <li><strong>Emissió ≠ Immissió:</strong> L'emissió es mesura <em>a la xemeneia o focus</em> (p. ex., $\text{mg/Nm}^3$ o $\text{kg/h}$); la immissió és la concentració <em>a l'aire que respirem</em> (p. ex., $\mu\text{g/m}^3$), sense distingir quin focus la va produir. La normativa de qualitat de l'aire fixa valors límit d'<strong>immissió</strong>.</li>
+            <li><strong>Contaminant primari vs. secundari:</strong> Un contaminant <strong>primari</strong> s'emet directament des de la font ($\text{SO}_2$, $\text{NO}$, $\text{CO}$, $\text{PST}$, $\text{H}_2\text{S}$). Un contaminant <strong>secundari</strong> no s'emet com a tal, sinó que es forma mitjançant reaccions químiques a l'atmosfera (exemples prototípics: <strong>ozó troposfèric $\text{O}_3$</strong>, $\text{H}_2\text{SO}_4$, $\text{HNO}_3$, PAN i gran part del $\text{NO}_2$).</li>
+          </ul>
+        </div>
+
+        <h3 id="s1-4">1.4. Marc normatiu: nivells d'emissió i immissió</h3>
+        <p>
+          A les diapositives 9 i 10 es presenten dues taules de referència històriques que il·lustren com la legislació separa el control en focus (emissió) del control en aire ambient (immissió):
+        </p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Nivells d'emissió (legislació espanyola clàssica, Diap. 9)</h4>
+            <p style="font-size:0.83rem;margin-bottom:6px;">Valors límit genèrics de referència històrica (Decret 833/1975):</p>
+            <ul style="font-size:0.82rem;margin-bottom:0;">
+              <li>Partícules sòlides: <code>150 mg/Nm³</code></li>
+              <li>$\text{SO}_2$: <code>4300 mg/Nm³</code></li>
+              <li>$\text{CO}$: <code>500 ppm</code> · $\text{NO}_x$: <code>300 ppm</code></li>
+              <li>Fluor total: <code>40 mg/Nm³</code> (humides) / <code>80 mg/Nm³</code> (seques)</li>
+              <li>$\text{Cl}_2$: <code>230 mg/Nm³</code> · $\text{HCl}$: <code>460 mg/Nm³</code> · $\text{H}_2\text{S}$: <code>10 mg/Nm³</code></li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Estàndards primaris EPA històrics (Diap. 10)</h4>
+            <p style="font-size:0.83rem;margin-bottom:6px;"><em>Estàndard primari = nivell necessari per protegir la salut pública amb marge de seguretat:</em></p>
+            <ul style="font-size:0.82rem;margin-bottom:0;">
+              <li>$\text{CO}$: <code>10 000 µg/m³</code> (8 h, 9 ppm) / <code>40 000 µg/m³</code> (1 h, 35 ppm)</li>
+              <li>Hidrocarburs: <code>160 µg/m³</code> (3 h) · $\text{Pb}$: <code>1,5 µg/m³</code> (mensual)</li>
+              <li>$\text{NO}_2$: <code>100 µg/m³</code> (anual) / <code>500 µg/m³</code> (1 h)</li>
+              <li>Oxidants fotoquímics: <code>240 µg/m³</code> (1 h)</li>
+              <li>$\text{SO}_2$: <code>80 µg/m³</code> (anual) / <code>365 µg/m³</code> (24 h)</li>
+              <li>PST: <code>75 µg/m³</code> (geom. anual) / <code>260 µg/m³</code> (24 h)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — Normativa vigent a Europa, Espanya i EUA</div>
+          <ul>
+            <li><strong>Emissions industrials (UE / Espanya):</strong> L'antic Decret 833/1975 va ser substituït per la <strong>Llei 34/2007</strong> (i RD 100/2011) i, per a grans instal·lacions, per la <strong>Directiva d'Emissions Industrials revisada (IED 2.0, Directiva (UE) 2024/1785)</strong>. Avui els límits d'emissió són moltíssim més estrictes i es fixen per sector mitjançant les <strong>MTD/BAT</strong> (Millors Tècniques Disponibles, documents BREF): p. ex., en grans instal·lacions de combustió o incineradores, partícules $&lt; 5\text{–}10\ \text{mg/Nm}^3$ i $\text{SO}_2$ $&lt; 50\text{–}200\ \text{mg/Nm}^3$.</li>
+            <li><strong>Qualitat de l'aire / Immissió (UE):</strong> La nova <strong>Directiva (UE) 2024/2881</strong> (en vigor des de des. 2024, substituint la 2008/50/CE) estableix límits vinculants per a <strong>2030</strong> molt més pròxims a les Guies OMS 2021:
+              <strong>$\text{PM}_{2.5}$ anual $\le 10\ \mu\text{g/m}^3$</strong> (abans 25), <strong>$\text{PM}_{10}$ anual $\le 20\ \mu\text{g/m}^3$</strong> (abans 40), <strong>$\text{NO}_2$ anual $\le 20\ \mu\text{g/m}^3$</strong> (abans 40), i <strong>$\text{SO}_2$ diari $\le 50\ \mu\text{g/m}^3$</strong> (màx. 18 superacions/any).</li>
+            <li><strong>Estàndards primaris EPA (NAAQS 2024–2026):</strong> Van substituir les PST per $\text{PM}_{2.5}$ (<strong>$9{,}0\ \mu\text{g/m}^3$ anual</strong> després de la reforma de 2024; $35\ \mu\text{g/m}^3$ en 24 h) i $\text{PM}_{10}$ ($150\ \mu\text{g/m}^3$ en 24 h), $\text{O}_3$ a $0{,}070\ \text{ppm}$ (8 h) i $\text{Pb}$ a $0{,}15\ \mu\text{g/m}^3$ (mitjana mòbil 3 mesos, 10 vegades més estricte que la taula històrica).</li>
+          </ul>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 A la indústria real — Què significa el «Nm³» i per què importa?</div>
+          <p>
+            Els límits d'emissió s'expressen en <code>mg/Nm³</code> (mil·ligrams per metre cúbic en <strong>condicions normals</strong>: $0\ ^\circ\text{C}$ i $1\ \text{atm}$, normalment <strong>base seca</strong> i referits a un percentatge fix d'$\text{O}_2$, p. ex. $6\%$ o $11\%$). Per què es fixa el $\% \text{O}_2$ de referència? Per impedir que una planta «faci trampes» injectant aire net a la xemeneia per diluir la concentració sense reduir els $\text{kg/h}$ reals de contaminant.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoavaluació ràpida — Bloc 1</h4>
+          <details>
+            <summary>1. Per què les emissions antropogèniques causen més problemes de contaminació que les naturals si aquestes últimes tenen una massa global superior?</summary>
+            <div class="quiz-ans">Perquè les emissions naturals es distribueixen i es dispersen a escala planetària donant concentracions mitjanes molt baixes que l'atmosfera autodepura (precipitació, oxidació i absorció), mentre que les antropogèniques es concentren en zones geogràfiques reduïdes (ciutats i indústries), superant la capacitat local de dilució.</div>
+          </details>
+          <details>
+            <summary>2. Vertader o Fals: «El nivell d'immissió de $\text{NO}_2$ a l'Eixample de Barcelona és la concentració que surt pel tub d'escapament dels vehicles».</summary>
+            <div class="quiz-ans"><strong>Fals.</strong> El que surt pel tub d'escapament és l'<em>emissió</em>. La <em>immissió</em> és la concentració mesurada a l'atmosfera ambient de l'Eixample com a resultat de totes les emissions i la seva transmissió/transformació, amb independència de la font concreta de procedència.</div>
+          </details>
+          <details>
+            <summary>3. Quina diferència hi ha entre un contaminant primari i un de secundari?</summary>
+            <div class="quiz-ans">Un contaminant <strong>primari</strong> és emès directament per una font (ex. $\text{SO}_2$, $\text{CO}$, $\text{NO}$), mentre que un de <strong>secundari</strong> es genera a l'atmosfera mitjançant reaccions químiques a partir de precursors (ex. $\text{O}_3$ troposfèric, $\text{H}_2\text{SO}_4$, PAN).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Principals contaminants atmosfèrics i episodis d'smog</h2>
+
+        <h3 id="s2-1">2.1. Diòxid de sofre ($\text{SO}_2$), òxids de nitrogen ($\text{NO}_x$) i ozó ($\text{O}_3$)</h3>
+
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:15%;">Contaminant</th>
+                <th style="width:52%;">Característiques fisicoquímiques i efectes clau</th>
+                <th style="width:33%;">Fonts antropogèniques principals</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>$\text{SO}_2$</strong><br/><span class="cat-term">Diòxid de sofre</span><br/><small>(Primari)</small></td>
+                <td>
+                  • Gas incolor d'olor forta i sufocant ($&gt;3\ \text{ppm}$).<br/>
+                  • En atmosfera humida s'oxida a $\text{H}_2\text{SO}_4$ (deposició àcida):
+                  $$\text{SO}_2 + \text{OH}^\bullet \to \text{HOSO}_2^\bullet \xrightarrow{+\text{O}_2} \text{SO}_3 + \text{HO}_2^\bullet \xrightarrow{+\text{H}_2\text{O}} \text{H}_2\text{SO}_4$$
+                  • Redueix la visibilitat a partir de $&gt;0{,}1\ \text{ppm}$ (a $10\ \text{ppm}$ i $50\%$ HR, visibilitat $\approx 8\ \text{km}$).<br/>
+                  • Els sulfats ($\text{SO}_4^{2-}$) formen partícules fines ($&lt;2\ \mu\text{m}$, pic $0{,}2\text{–}0{,}9\ \mu\text{m}$) que penetren a les vies respiratòries.<br/>
+                  • Danya la vegetació (llindar $0{,}3\ \text{ppm}$, 8 h), corroeix metalls i ataca carbonats (marbres) transformant-los en sulfats solubles. Intervé en l'<strong>smog sulfurós</strong>.
+                </td>
+                <td>
+                  • Refineries de petroli<br/>
+                  • Transport (històricament gasoil; avui sobretot transport marítim)<br/>
+                  • Centrals tèrmiques i combustió de carbó/fueloil<br/>
+                  • Cimenteres, siderúrgia no fèrrica i producció d'$\text{H}_2\text{SO}_4$
+                </td>
+              </tr>
+              <tr>
+                <td><strong>$\text{NO}_x$ ($\text{NO}, \text{NO}_2$)</strong><br/><span class="cat-term">Òxids de nitrogen</span><br/><small>(NO: primari;<br/>NO₂: sobretot secundari)</small></td>
+                <td>
+                  • Dels 7 òxids coneguts ($\text{NO}, \text{NO}_2, \text{NO}_3, \text{N}_2\text{O}_3, \text{N}_2\text{O}, \text{N}_2\text{O}_4, \text{N}_2\text{O}_5$), destaquen $\text{NO}$ i $\text{NO}_2$. El $\text{NO}$ suposa ~95% de les emissions però s'oxida ràpid a $\text{NO}_2$; per això els límits s'expressen com a $\text{NO}_2$.<br/>
+                  • $\text{NO}_2$: gas <strong>marró-vermellós</strong>, olor irritant, tòxic a altes concentracions.<br/>
+                  • Precursor clau de l'<strong>smog fotoquímic</strong>: $\text{Hidrocarburs} + \text{NO}_x + \text{llum} \to \text{Smog fotoquímic}$.<br/>
+                  • Amb $\text{OH}^\bullet$ forma <strong>àcid nítric ($\text{HNO}_3$)</strong> (pluja àcida i corrosió metàl·lica).<br/>
+                  • Absorbeix llum visible (redueix visibilitat des de $0{,}25\ \text{ppm}$; a $8\text{–}10\ \text{ppm}$, visibilitat $1{,}5\text{–}2\ \text{km}$). Afecta cultius ($0{,}25\text{–}1\ \text{ppm}$).
+                </td>
+                <td>
+                  • Transport rodat (dièsel i gasolina)<br/>
+                  • Centrals tèrmiques i calderes (gas natural, líquids i sòlids)<br/>
+                  • Incineradores, cimenteres, fàbriques de vidre i refineries
+                </td>
+              </tr>
+              <tr>
+                <td><strong>$\text{O}_3$</strong><br/><span class="cat-term">Ozó troposfèric</span><br/><small>(Secundari)</small></td>
+                <td>
+                  • Gas incolor d'olor característica («agradable» en traces), <strong>fortament oxidant i irritant</strong> (ulls, nas, gola, cefalea i dispnea $&gt;200\ \mu\text{g/m}^3$).<br/>
+                  • Fons rural a Catalunya: $50\ \mu\text{g/m}^3$ (hivern) i $70\ \mu\text{g/m}^3$ (estiu). Concentracions europees 3–4× superiors a l'era preindustrial.<br/>
+                  • <strong>Llindars als apunts (diap. 13):</strong> vegetació $65\ \mu\text{g/m}^3$ (24 h) o $200\ \mu\text{g/m}^3$ (1 h); salut $110\ \mu\text{g/m}^3$ (8 h); informació $180\ \mu\text{g/m}^3$ (1 h); alerta $360\ \mu\text{g/m}^3$ (1 h, antic).
+                </td>
+                <td>
+                  • <strong>Sense font emissora directa</strong> (100% secundari).<br/>
+                  • Origen fotoquímic per acció de la radiació solar UV sobre $\text{NO}_x$ i COV/hidrocarburs.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — Llindars legals actuals d'$\text{O}_3$ a la UE</div>
+          <p>
+            Sota la normativa europea vigent (Directiva 2008/50/CE i nova <strong>Directiva (UE) 2024/2881</strong>), el <strong>llindar d'informació</strong> a la població es manté en <strong>$180\ \mu\text{g/m}^3$ (mitjana horària)</strong>, però el <strong>llindar d'alerta</strong> és <strong>$240\ \mu\text{g/m}^3$ (mesurat o previst durant 3 h consecutives)</strong> —no $360\ \mu\text{g/m}^3$ com indicava la directiva antiga recollida a la diap. 13— i el valor objectiu de protecció de la salut és <strong>$120\ \mu\text{g/m}^3$</strong> (màxima diària de mitjanes mòbils octohoràries).
+          </p>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clau conceptual — Les dues cares de l'ozó ($\text{O}_3$)</div>
+          <p>
+            No confonguis mai l'<strong>ozó estratosfèric</strong> (entre 19 i 23 km d'altitud, filtre natural beneficiós enfront de la radiació UV-B) amb l'<strong>ozó troposfèric</strong> (a nivell del sòl, contaminant secundari tòxic, oxidant i gas d'efecte hivernacle). A més, l'ozó sol assolir màxims <strong>a sotavent de les ciutats i en àrees rurals</strong> (p. ex., Plana de Vic), perquè al centre urbà l'excés de $\text{NO}$ fresc destrueix part de l'$\text{O}_3$ ($\text{NO} + \text{O}_3 \to \text{NO}_2 + \text{O}_2$).
+          </p>
+        </div>
+
+        <h3 id="s2-2">2.2. $\text{H}_2\text{S}$, $\text{CO}$, Matèria Particulada (PST / $\text{PM}_{10}$ / $\text{PM}_{2.5}$) i COV</h3>
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:16%;">Contaminant</th>
+                <th style="width:50%;">Característiques i efectes</th>
+                <th style="width:34%;">Fonts antropogèniques</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>$\text{H}_2\text{S}$</strong><br/><span class="cat-term">Sulfur d'hidrogen</span></td>
+                <td>Gas incolor d'olor molt forta a «ous podrits» amb <strong>llindar olfactiu baixíssim ($2\ \text{ppb}$)</strong>. Altament tòxic en concentracions elevades i exposicions curtes.</td>
+                <td>Pasta de paper, refineries, adobament de pells, depuradores d'aigües residuals (EDAR).</td>
+              </tr>
+              <tr>
+                <td><strong>$\text{CO}$</strong><br/><span class="cat-term">Monòxid de carboni</span></td>
+                <td>Gas incolor i inodor, molt estable (vida mitjana atmosfèrica: <strong>2–4 mesos</strong>). Tòxic $&gt;100\ \text{ppm}$ (mareigs, cefalea, fatiga) i <strong>mortal $&gt;750\ \text{ppm}$</strong> (bloqueja l'hemoglobina). Excel·lent indicador de trànsit urbà.</td>
+                <td>Transport (principalment vehicles de gasolina en combustió incompleta), tèrmiques, incineradores, cremes agrícoles, refineries, cimenteres, vidre i ceràmica.</td>
+              </tr>
+              <tr>
+                <td><strong>PST / PM</strong><br/><span class="cat-term">Partícules en suspensió</span></td>
+                <td>Matèria sòlida o líquida suspesa a l'aire:<br/>
+                  • <strong>ST:</strong> $d_p &lt; 30\ \mu\text{m}$ · <strong>$\text{PM}_{10}$:</strong> $d_p &lt; 10\ \mu\text{m}$ (toràciques)<br/>
+                  • <strong>$\text{PM}_{2.5}$:</strong> $d_p &lt; 2{,}5\ \mu\text{m}$ (respirables, arriben als alvèols)<br/>
+                  • <strong>FN (fums negres):</strong> $d_p &lt; 1\ \mu\text{m}$</td>
+                <td>Tèrmiques, foneries, molturació, incineradores, plantes asfàltiques, vidre, ceràmica, combustió, transport, cimenteres, mineria, àrids, cremes agrícoles.</td>
+              </tr>
+              <tr>
+                <td><strong>HCT / COV</strong><br/><span class="cat-term">Hidrocarburs / VOC</span></td>
+                <td>Compostos de $\text{C}$ i $\text{H}$ (i derivats orgànics volàtils). Precursors clau de l'<strong>smog fotoquímic</strong>; combinats amb altres compostos causen males olors.</td>
+                <td>Evaporacions i combustions orgàniques, transport, pintures, fuites de processos, refineries, indústria química, EDAR, adoberies i ús de dissolvents.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s2-3">2.3. Smog (<span class="cat-term">smoke + fog</span>): boira fotoquímica vs. boira sulfurosa</h3>
+        <p>
+          El terme <strong>smog</strong> agrupa dos episodis atmosfèrics de naturalesa fisicoquímica i estacional oposada. Dominar aquesta taula comparativa (diap. 17) és imprescindible:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Boira fotoquímica (Smog de Los Angeles)</th>
+                <th>Boira sulfurosa (Smog de Londres)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Temperatura</strong></td><td>Alta: <strong>$24\text{ a }32\ ^\circ\text{C}$</strong></td><td>Freda: <strong>$-1\text{ a }+4\ ^\circ\text{C}$</strong></td></tr>
+              <tr><td><strong>Humitat relativa</strong></td><td>Baixa: <strong>$&lt; 50\%$</strong></td><td>Molt alta: <strong>$\approx 85\%$</strong></td></tr>
+              <tr><td><strong>Visibilitat</strong></td><td>$0{,}8\text{ a }1{,}6\ \text{km}$ (broma marronosa)</td><td>Molt reduïda: <strong>$\approx 30\ \text{m}$</strong> (boira densa)</td></tr>
+              <tr><td><strong>Època típica</strong></td><td>Estiu (<strong>agost – setembre</strong>, màxima radiació solar)</td><td>Hivern (<strong>desembre – gener</strong>, calefaccions + inversió)</td></tr>
+              <tr><td><strong>Components i tipus</strong></td><td>$\text{O}_3$, $\text{NO}_2$, $\text{NO}$, $\text{CO}$, COV, PAN.<br/><strong>Majoritàriament contaminants secundaris</strong> (ambient oxidant).</td><td>$\text{SO}_2$, $\text{CO}$, partícules, matèria orgànica.<br/><strong>Majoritàriament contaminants primaris</strong> (ambient reductor).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="img/fig2_ciclo_smog_fotoquimico.svg" alt="Cicle diürn de l'smog fotoquímic" />
+          <figcaption><strong>Figura 2.1.</strong> Evolució diürna de l'smog fotoquímic: els pics matinals de $\text{NO}$ i hidrocarburs (primaris del trànsit) són transformats per la llum solar en $\text{NO}_2$, $\text{O}_3$ i nitrats de peroxiacil (PAN) al migdia i a la tarda.</figcaption>
+        </figure>
+
+        <h3 id="s2-4">2.4. Metalls pesants, plom ($\text{Pb}$), $\text{HCl}$ i $\text{Cl}_2$</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Metalls pesants i Plom ($\text{Pb}$)</h4>
+            <p style="font-size:0.85rem;">Són sòlids que romanen <strong>en suspensió associats a les partícules</strong>, amb toxicitat variable segons el metall (bioacumulables). Fonts: fàbriques de vidre, foneries i incineradores; per al $\text{Pb}$, foneries de recuperació de plom i fàbriques de ceràmica (la seva eliminació de la gasolina va reduir dràsticament el $\text{Pb}$ urbà).</p>
+          </div>
+          <div class="mini-card">
+            <h4>Clorur d'hidrogen ($\text{HCl}$) i Clor ($\text{Cl}_2$)</h4>
+            <p style="font-size:0.85rem;"><strong>$\text{HCl}$:</strong> gas incolor d'olor intensa i irritant (petroquímica, química, decapatge de metalls, incineració de residus clorats com PVC).<br/><strong>$\text{Cl}_2$:</strong> gas groc-verdós d'olor sufocant i molt tòxic (petroquímica i indústria química).</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoavaluació ràpida — Bloc 2</h4>
+          <details>
+            <summary>1. Per què el pic màxim d'ozó ($\text{O}_3$) en un episodi d'smog fotoquímic ocorre hores després de l'hora punta del trànsit matinal?</summary>
+            <div class="quiz-ans">Perquè l'$\text{O}_3$ és un contaminant secundari: primer s'han d'acumular els precursors primaris ($\text{NO}$ i COV) emesos a la punta matinal i després actuar la radiació solar UV (màxima al migdia/primera hora de la tarda) per oxidar el $\text{NO}$ a $\text{NO}_2$ i generar $\text{O}_3$ i PAN.</div>
+          </details>
+          <details>
+            <summary>2. Compara l'smog fotoquímic i l'smog sulfurós segons el seu caràcter primari/secundari i les seves condicions meteorològiques.</summary>
+            <div class="quiz-ans">El <strong>fotoquímic</strong> és estival ($24\text{–}32\ ^\circ\text{C}$, HR $&lt;50\%$, forta insolació) i està dominat per contaminants <strong>secundaris</strong> ($\text{O}_3$, $\text{NO}_2$, PAN). El <strong>sulfurós</strong> és hivernal ($-1\text{ a }+4\ ^\circ\text{C}$, HR $\approx 85\%$) i està dominat per contaminants <strong>primaris</strong> ($\text{SO}_2$, partícules, $\text{CO}$).</div>
+          </details>
+          <details>
+            <summary>3. Per què els valors límit de $\text{NO}_x$ en immissió s'expressen com a $\text{NO}_2$ si el 95% de l'emissió en combustió és $\text{NO}$?</summary>
+            <div class="quiz-ans">Perquè el $\text{NO}$ emès s'oxida ràpidament a l'atmosfera a $\text{NO}_2$, que és l'espècie estable més rellevant per la seva toxicitat respiratòria, absorció de llum visible i paper precursor en pluja àcida i smog.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Efectes a meso i macroescala</h2>
+
+        <h3 id="s3-1">3.1. Pluja àcida</h3>
+        <p>
+          L'aigua de pluja en entorns no contaminats ja és lleugerament àcida (<strong>$\text{pH} \approx 5{,}5\text{–}5{,}6$</strong>) a causa de la dissolució natural del $\text{CO}_2$ atmosfèric formant àcid carbònic ($\text{H}_2\text{CO}_3$). Parlem de <strong>pluja àcida</strong> quan la presència de contaminants àcids rebaixa el pH per sota d'aquest llindar natural.
+        </p>
+        <p>
+          El fenomen ocorre per transport a mesoescala (centenars o milers de km) de $\text{SO}_2$ i $\text{NO}_x$, que en presència d'humitat i oxidants atmosfèrics generen <strong>àcid sulfúric ($\text{H}_2\text{SO}_4$)</strong> i <strong>àcid nítric ($\text{HNO}_3$)</strong>, retornant al sòl com a <strong>deposició seca</strong> (gasos i partícules àcides) o <strong>deposició humida</strong> (pluja, neu o boira àcida).
+        </p>
+        <p>
+          <strong>Efectes principals:</strong> afectació a la salut humana, acidificació de boscos i lixiviació de nutrients del sòl, dany a cultius, acidificació de llacs i aigües subterrànies (mort de fauna aquàtica) i degradació de construccions, marbres, metalls i pintures. <strong>Solució a llarg termini:</strong> reducció estructural d'emissions de $\text{SO}_2$ i $\text{NO}_x$ en origen (desulfuració de gasos, combustibles baixos en sofre i transició energètica).
+        </p>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — Evolució de la pluja àcida a Europa</div>
+          <p>
+            El mapa de la diap. 21 reflectia la greu acidificació d'Europa Central i Escandinàvia de finals del segle XX. Gràcies a la Directiva de Sostres Nacionals d'Emissió (Dir. (UE) 2016/2284) i la desulfuració obligatòria en centrals tèrmiques, les emissions de $\text{SO}_2$ a la UE s'han reduït en <strong>més d'un 80–90% des de 1990</strong> (EEA), aconseguint una notable recuperació del pH en llacs i sòls europeus, tot i que persisteixen excessos de deposició nitrogenada ($\text{NO}_x$ i $\text{NH}_3$ agrícola).
+          </p>
+        </div>
+
+        <h3 id="s3-2">3.2. Forat de la capa d'ozó</h3>
+        <p>
+          L'ozó estratosfèric forma una capa protectora entre <strong>19 i 23 km d'altitud</strong> (màxima concentració a l'estratosfera). Es genera per acció de la radiació UV ($h\nu$) sobre l'$\text{O}_2$ i és l'únic gas atmosfèric capaç d'absorbir eficaçment la radiació UV-B perjudicial del Sol.
+        </p>
+        <p>
+          Des de 1974 es va demostrar que compostos halogenats sintètics de vida molt llarga —principalment els <strong>clorofluorocarbons (CFC)</strong>— ascendeixen a l'estratosfera, on la radiació UV trenca els seus enllaços alliberant radicals clor ($\text{Cl}^\bullet$) que destrueixen l'ozó en un <strong>cicle catalític</strong> (un sol àtom de $\text{Cl}$ destrueix milers de molècules d'$\text{O}_3$ abans de ser retirat):
+        </p>
+        <div class="eq-card">
+          <span class="eq-label">Mecanisme catalític de destrucció de l'ozó per CFC (Diap. 23)</span>
+          $$\text{CCl}_3\text{F} + h\nu \to \text{Cl}^\bullet + \text{CCl}_2\text{F}^\bullet$$
+          $$2\,\text{Cl}^\bullet + 2\,\text{O}_3 \to 2\,\text{ClO}^\bullet + 2\,\text{O}_2 \quad;\quad 2\,\text{ClO}^\bullet + 2\,\text{O} \to 2\,\text{Cl}^\bullet + 2\,\text{O}_2$$
+          $$\text{Reacció neta:}\quad 2\,\text{O}_3 \longrightarrow 3\,\text{O}_2$$
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — Estat de recuperació de la capa d'ozó (WMO / UNEP / Copernicus)</div>
+          <p>
+            El <strong>Protocol de Montreal (1987)</strong> ha eliminat més del <strong>99%</strong> de les substàncies que esgoten la capa d'ozó (SAO). Segons les avaluacions científiques de l'<strong>OMM i PNUMA (WMO/UNEP)</strong> i el seguiment satel·lital de <strong>NASA i Copernicus (CAMS)</strong>, la capa d'ozó està en clara recuperació i tornarà a nivells de 1980 cap al <strong>2040 a escala global</strong>, <strong>2045 a l'Àrtic</strong> i <strong>2066 a l'Antàrtida</strong> (amb variabilitat anual meteorològica, com el tancament primerenc del forat de 2025). A més, l'<strong>Esmena de Kigali</strong> regula ara la reducció progressiva dels <strong>HFC</strong> (substituts sense clor però molt potents com a GEH). <em>(La diap. 22–23 mostrava un mapa de setembre de 1995 i una estimació genèrica d'«uns 50 anys».)</em>
+          </p>
+        </div>
+
+        <h3 id="s3-3">3.3. Efecte hivernacle i Canvi Climàtic</h3>
+        <p>
+          L'<strong>efecte hivernacle</strong> és un <strong>fenomen natural</strong> causat principalment pel vapor d'aigua ($\text{H}_2\text{O}$) i el $\text{CO}_2$: aquests gasos són transparents a la <strong>radiació solar d'ona curta</strong> entrant, però absorbeixen i reemeten part de la <strong>radiació infraroja (ona llarga)</strong> emesa per la superfície terrestre. Gràcies a aquest balanç natural, la temperatura mitjana superficial del planeta és d'uns <strong>$+15\ ^\circ\text{C}$</strong> en lloc d'uns <strong>$-18\ ^\circ\text{C}$</strong>.
+        </p>
+        <p>
+          El <strong>canvi climàtic antropogènic</strong> es produeix pel <em>reforçament</em> d'aquest efecte en augmentar la concentració de GEH naturals i abocar GEH sintètics inexistents de forma natural. Les seves dues causes principals són: (1) la <strong>crema de combustibles fòssils</strong> i (2) la <strong>desforestació</strong> (que redueix els embornals del cicle del carboni).
+        </p>
+
+        <!-- SVG DIAGRAM 2: PLUJA ÀCIDA + EFECTE HIVERNACLE -->
+        <figure>
+          <svg viewBox="0 0 820 235" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrDarkCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#334155"/></marker>
+              <marker id="arrAmberCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#d97706"/></marker>
+              <marker id="arrRedCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+            </defs>
+            <rect width="820" height="235" rx="8" fill="#f8fafc"/>
+
+            <rect x="14" y="14" width="388" height="207" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="28" y="34" font-size="12" font-weight="700" fill="#0f172a">A. Mecanisme de la pluja àcida (Diap. 20)</text>
+            <rect x="26" y="176" width="230" height="32" rx="4" fill="#e2e8f0"/>
+            <rect x="256" y="176" width="134" height="32" rx="4" fill="#bae6fd"/>
+            <text x="323" y="196" font-size="9.5" font-weight="600" fill="#0369a1" text-anchor="middle">Llac / Escorriment</text>
+            <rect x="34" y="146" width="44" height="30" fill="#475569" rx="2"/>
+            <rect x="42" y="122" width="10" height="24" fill="#334155"/>
+            <rect x="58" y="128" width="10" height="18" fill="#334155"/>
+            <text x="56" y="196" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">Emissió</text>
+            <path d="M 48 120 Q 95 62 195 64 Q 295 66 365 82 Q 375 110 315 114 Q 210 116 115 112 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="215" y="79" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">SO₂ + H₂O / O₂ → H₂SO₄ (2H⁺ + SO₄²⁻)</text>
+            <text x="215" y="95" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">NO₂ + OH• / H₂O → HNO₃ + HNO₂</text>
+            <line x1="125" y1="114" x2="125" y2="170" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrDarkCa)"/>
+            <text x="125" y="196" font-size="9" fill="#475569" text-anchor="middle">Dep. seca</text>
+            <line x1="215" y1="115" x2="205" y2="168" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrDarkCa)"/>
+            <line x1="255" y1="115" x2="245" y2="168" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrDarkCa)"/>
+            <line x1="295" y1="115" x2="285" y2="168" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrDarkCa)"/>
+            <text x="242" y="145" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">Pluja àcida (pH &lt; 5,5)</text>
+            <text x="200" y="196" font-size="8.8" fill="#7f1d1d" text-anchor="middle">Lixiviat sòl</text>
+
+            <rect x="418" y="14" width="388" height="207" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="432" y="34" font-size="12" font-weight="700" fill="#0f172a">B. Balanç radiatiu de l'efecte hivernacle (Diap. 24–25)</text>
+            <circle cx="460" cy="70" r="17" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+            <text x="460" y="74" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="middle">Sol</text>
+            <path d="M 432 130 Q 612 72 792 130" fill="none" stroke="#0d9488" stroke-width="14" stroke-opacity="0.22"/>
+            <path d="M 432 130 Q 612 72 792 130" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="615" y="96" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">Capa de GEH: H₂O, CO₂, CH₄, N₂O, O₃, gasos fluorats</text>
+            <rect x="432" y="182" width="360" height="26" rx="4" fill="#334155"/>
+            <text x="612" y="199" font-size="10" font-weight="600" fill="#f8fafc" text-anchor="middle">Superfície terrestre (T mitjana ≈ +15 °C amb GEH; −18 °C sense GEH)</text>
+            <line x1="474" y1="86" x2="532" y2="178" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrAmberCa)"/>
+            <text x="466" y="145" font-size="9" font-weight="700" fill="#b45309">Ona curta</text>
+            <text x="466" y="156" font-size="8.5" fill="#78350f">(passa l'atm.)</text>
+            <line x1="590" y1="180" x2="625" y2="112" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrRedCa)"/>
+            <text x="604" y="156" font-size="9" font-weight="700" fill="#b91c1c" text-anchor="middle">IR (ona llarga)</text>
+            <line x1="635" y1="112" x2="675" y2="178" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrRedCa)"/>
+            <text x="722" y="150" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">Retinguda i reemesa</text>
+            <text x="722" y="162" font-size="8.5" fill="#7f1d1d" text-anchor="middle">cap a la superfície</text>
+            <line x1="635" y1="100" x2="660" y2="54" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arrRedCa)"/>
+            <text x="720" y="64" font-size="8.8" fill="#64748b" text-anchor="middle">Part escapa a l'espai</text>
+          </svg>
+          <figcaption><strong>Figura 3.1.</strong> Esquemes conceptuals de la pluja àcida (esquerra) i del balanç radiatiu de l'efecte hivernacle (dreta).</figcaption>
+        </figure>
+
+        <p>
+          La taula següent recull íntegrament les dades dels apunts (diap. 26) i les contrasta amb els valors oficials actualitzats (WMO 2026 i IPCC AR6):
+        </p>
+
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th>Paràmetre</th>
+                <th class="num">$\text{CO}_2$</th>
+                <th class="num">$\text{CH}_4$</th>
+                <th class="num">$\text{N}_2\text{O}$ <small>(diap: $\text{NO}_x$)*</small></th>
+                <th class="num">CFC</th>
+                <th class="num">$\text{CF}_4$</th>
+                <th class="num">$\text{O}_3$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Vida mitjana — Diap. 26 (anys)</td><td class="num">50–200</td><td class="num">7–10</td><td class="num">150</td><td class="num">75–110</td><td class="num">50 000</td><td class="num">Hores–dies</td></tr>
+              <tr><td>Conc. preindustrial (ppm)</td><td class="num">275</td><td class="num">0,7</td><td class="num">0,228</td><td class="num">0</td><td class="num">0</td><td class="num">0,015</td></tr>
+              <tr><td>Conc. troposfera — Diap. 26 (ppm)</td><td class="num">356</td><td class="num">1,714</td><td class="num">0,275</td><td class="num">0,00026–0,00044</td><td class="num">0,00007</td><td class="num">0,035</td></tr>
+              <tr><td><strong>Conc. global 2025 (WMO 2026)</strong></td><td class="num"><strong>426,8 ppm</strong></td><td class="num"><strong>1,948 ppm</strong></td><td class="num"><strong>0,339 ppm</strong></td><td class="num">En descens</td><td class="num">~0,000088</td><td class="num">Variable</td></tr>
+              <tr><td>Contribució efecte hiv. — Diap. 26 (%)</td><td class="num">53</td><td class="num">13</td><td class="num">6–7</td><td class="num" colspan="2">20 (conjunta)</td><td class="num">5–8</td></tr>
+              <tr><td>PCA / GWP-100 — Diap. 26 (eq. $\text{CO}_2$)</td><td class="num">1</td><td class="num">25</td><td class="num">21–230</td><td class="num">12 000</td><td class="num">12 000</td><td class="num">—</td></tr>
+              <tr><td><strong>PCA / GWP-100 — IPCC AR6</strong></td><td class="num"><strong>1</strong></td><td class="num"><strong>27,0–29,8</strong></td><td class="num"><strong>273</strong></td><td class="num">4 660–13 900</td><td class="num"><strong>7 380</strong></td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="img/fig1_evolucion_co2_noaa.svg" alt="Evolució del CO2 atmosfèric 1959-2026" />
+          <figcaption><strong>Figura 3.2.</strong> Corba de Keeling actualitzada fins al 2026 (NOAA Mauna Loa) comparada amb les xifres històriques de les diapositives 6 i 26.</figcaption>
+        </figure>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — Projeccions climàtiques IPCC AR6 vs. Diap. 27</div>
+          <ul>
+            <li><strong>Nota tècnica sobre la taula de diap. 26:</strong> La columna etiquetada com a «$\text{NO}_x$» amb vida mitjana de 150 anys i $0{,}275\ \text{ppm}$ correspon en realitat a l'<strong>òxid nitrós ($\text{N}_2\text{O}$)</strong>, potent GEH regulat a Kyoto (GWP-100 = <strong>273</strong> en AR6). En el $\text{CH}_4$, l'AR6 distingeix origen biogènic ($27{,}0$) i fòssil ($29{,}8$).</li>
+            <li><strong>Projeccions a l'any 2100 (IPCC AR6):</strong> En lloc del rang de l'informe TAR 2001 citat a la diap. 27 ($+1{,}4\text{ a }+5{,}8\ ^\circ\text{C}$ i pujada del mar de $9\text{ a }88\ \text{cm}$), l'<strong>IPCC AR6</strong> projecta per a 2081–2100 (respecte a 1850–1900): des de <strong>$+1{,}4\ ^\circ\text{C}$</strong> (escenari molt baix SSP1-1.9) i <strong>$+2{,}7\ ^\circ\text{C}$</strong> (intermedi SSP2-4.5) fins a <strong>$+4{,}4\ ^\circ\text{C}$</strong> (molt alt SSP5-8.5), amb una pujada del nivell del mar probable de <strong>$0{,}28\text{–}0{,}55\ \text{m}$</strong> (SSP1-1.9) a <strong>$0{,}63\text{–}1{,}01\ \text{m}$</strong> (SSP5-8.5, sense descartar $&gt;2\ \text{m}$ per inestabilitat de mantells de gel).</li>
+          </ul>
+        </div>
+
+        <h3 id="s3-4">3.4. Governança climàtica: Protocol de Kyoto i marc actual (París / Fit for 55)</h3>
+        <p>
+          El <strong>Protocol de Kyoto</strong> (adoptat sota la UNFCCC el 1997 després del 2n informe de l'IPCC de 1995 i en vigor des del <strong>16 de febrer de 2005</strong>) va ser el primer tractat vinculant de reducció de GEH. Comprometia els països desenvolupats a reduir en el període <strong>2008–2012</strong> almenys un <strong>5,2%</strong> respecte a 1990 les emissions de <strong>6 gasos</strong>: $\text{CO}_2$, $\text{CH}_4$, $\text{N}_2\text{O}$, <strong>HFC</strong> (<em>a la diap. 28 figura per errata «HCFC», que en realitat es regulen a Montreal</em>), $\text{PFC}$ i $\text{SF}_6$.
+        </p>
+        <ul>
+          <li><strong>Repartiment destacat:</strong> Unió Europea <strong>$-8\%$</strong> en conjunt (l'anomenada <em>Bombolla Europea</em>, on a Espanya se li va permetre $+15\%$), EUA $-7\%$ (va signar però no va ratificar), Japó $-6\%$, Rússia i Ucraïna estabilització ($0\%$).</li>
+          <li><strong>Tres mecanismes de flexibilitat:</strong> (1) <strong>Comerç Internacional d'Emissions</strong> (arts. 6 i 17), (2) <strong>Mecanisme de Desenvolupament Net — MDL</strong> (art. 12: projectes en països en desenvolupament) i (3) <strong>Aplicació Conjunta — AC</strong> (art. 6: projectes entre països desenvolupats).</li>
+        </ul>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — Del Protocol de Kyoto a l'Acord de París, Fit for 55 i EU ETS</div>
+          <ul>
+            <li><strong>Acord de París (2015, universal):</strong> Substitueix l'enfocament de Kyoto amb compromisos nacionals (NDC) de gairebé tots els països del món per mantenir l'escalfament global molt per sota de <strong>$2\ ^\circ\text{C}$</strong> i prosseguir esforços per limitar-lo a <strong>$1{,}5\ ^\circ\text{C}$</strong>.</li>
+            <li><strong>Unió Europea — Fit for 55 i objectius 2030/2040/2050:</strong> La Llei Europea del Clima fixa legalment <strong>$-55\%$ d'emissions netes el 2030</strong> (respecte a 1990), un nou objectiu intermedi de <strong>$-90\%$ net el 2040</strong> i <strong>neutralitat climàtica el 2050</strong>.</li>
+            <li><strong>EU ETS i CBAM:</strong> El mercat europeu de drets d'emissió (<strong>EU ETS 1</strong>) exigeix $-62\%$ per al 2030 (vs. 2005) en indústria pesant, electricitat i aviació, complementat amb <strong>ETS 2</strong> (transport per carretera i edificis) i el <strong>Mecanisme d'Ajust en Frontera per Carboni (CBAM)</strong>, que grava importacions intensives en carboni (acer, ciment, alumini, fertilitzants, electricitat, hidrogen) per evitar la fuga de carboni.</li>
+          </ul>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 A la indústria real — Impacte directe de l'EU ETS i CBAM en planta</div>
+          <p>
+            En sectors com el <strong>ciment, siderúrgia, refí, paper o vidre</strong>, cada tona de $\text{CO}_2$ emesa té un cost directe de mercat (drets EUA). Això converteix l'eficiència energètica, l'electrificació de forns, l'hidrogen renovable i la captura de carboni (CCUS) en decisions de rendibilitat econòmica (CAPEX vs. OPEX de carboni), no només de compliment ambiental.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoavaluació ràpida — Bloc 3</h4>
+          <details>
+            <summary>1. Per què l'aigua de pluja «neta» té un pH proper a 5,5 i no a 7,0?</summary>
+            <div class="quiz-ans">Perquè el $\text{CO}_2$ atmosfèric natural es dissol en l'aigua de pluja formant àcid carbònic ($\text{H}_2\text{CO}_3$), que acidifica lleugerament el pH fins a $\approx 5{,}5\text{–}5{,}6$. Només es parla de pluja àcida quan contaminants com $\text{H}_2\text{SO}_4$ o $\text{HNO}_3$ rebaixen el pH per sota d'aquest valor natural.</div>
+          </details>
+          <details>
+            <summary>2. Per què una sola molècula de CFC pot destruir milers de molècules d'ozó estratosfèric?</summary>
+            <div class="quiz-ans">Perquè el radical clor ($\text{Cl}^\bullet$) alliberat per fotòlisi UV actua com a <strong>catalitzador</strong>: reacciona amb $\text{O}_3$ formant $\text{ClO}^\bullet + \text{O}_2$, i el $\text{ClO}^\bullet$ reacciona amb $\text{O}$ regenerant el $\text{Cl}^\bullet$ intacte per repetir el cicle milers de vegades.</div>
+          </details>
+          <details>
+            <summary>3. Quina és la diferència física clau entre l'efecte hivernacle i la radiació solar entrant?</summary>
+            <div class="quiz-ans">Els gasos d'efecte hivernacle deixen passar la radiació solar d'<strong>ona curta</strong> (visible/UV), però absorbeixen i reemeten la radiació terrestre d'<strong>ona llarga (infraroja)</strong>, retenint calor a la baixa atmosfera.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Vigilància de la qualitat de l'aire (XVPCA) i ICQA</h2>
+
+        <h3 id="s4-1">4.1. Què es mesura i com es mesura? (Emissió i Immissió)</h3>
+        <p>
+          La vigilància atmosfèrica requereix tècniques analítiques diferents segons la fase física del contaminant (diap. 31):
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">Paràmetre</th>
+                <th style="width:80%;">Mètode de mesura i principi físic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Partícules</strong></td>
+                <td><strong>Mostreig isocinètic:</strong> s'aspira una mostra del gas exactament a la mateixa velocitat a la qual circula pel conducte (evitant distorsionar la proporció de partícules fines/gruixudes per inèrcia) i es fa passar per un filtre; posteriorment es determina la concentració per <strong>gravimetria</strong> (diferència de pes).</td>
+              </tr>
+              <tr>
+                <td><strong>Gasos (manual)</strong></td>
+                <td>Es fa passar una mostra de gas a través d'un <strong>medi captador específic</strong> (solució absorbent o tub adsorbent) que reté el contaminant; després s'analitza al laboratori.</td>
+              </tr>
+              <tr>
+                <td><strong>Gasos (automàtic)</strong></td>
+                <td>Aspiració contínua cap a analitzadors en temps real basats en <strong>absorció de radiació</strong> (infraroig no dispersiu NDIR, UV), fluorescència o <strong>cel·la electroquímica</strong> per a $\text{CO}$, $\text{NO}$, $\text{NO}_2$, $\text{SO}_2$, $\text{CO}_2$, $\text{O}_2$ i $\text{O}_3$. Els <strong>COV</strong> es determinen amb un <strong>detector d'ionització de flama (FID)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Opacitat</strong></td>
+                <td>Comparació visual o òptica del grau d'ennegriment d'un filtre travessat per una mostra de fums enfront d'un patró normalitzat (<strong>escala Bacharach</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>Metalls pesants i dioxines</strong></td>
+                <td>Com que es reparteixen entre la <strong>fase gasosa i la fase particulada</strong>, la seva determinació en emissió <strong>combina ambdues tècniques</strong>: mostreig isocinètic en filtre (partícules) + tren de solució captadora (gasos).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s4-2">4.2. Xarxa de Vigilància i Previsió de la Contaminació Atmosfèrica (XVPCA)</h3>
+        <p>
+          La <strong>XVPCA</strong> (Xarxa de Vigilància i Previsió de la Contaminació Atmosfèrica) és la xarxa pública de la Generalitat de Catalunya que monitoritza els nivells d'immissió arreu del territori mitjançant <strong>estacions fixes automàtiques</strong> (dades en temps real), <strong>estacions manuals</strong> (mostreig diari/periòdic analitzat al laboratori) i <strong>unitats mòbils</strong>.
+        </p>
+
+        <!-- SVG DIAGRAM 3: ARQUITECTURA XVPCA -->
+        <figure>
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrBlueCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+            </defs>
+            <rect width="820" height="190" rx="8" fill="#f8fafc"/>
+            <text x="18" y="24" font-size="12.5" font-weight="700" fill="#0f172a">Arquitectura i flux de dades de la xarxa XVPCA a Catalunya (Diap. 32–33)</text>
+
+            <rect x="18" y="40" width="175" height="132" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+            <rect x="18" y="40" width="175" height="24" rx="6" fill="#0f766e"/>
+            <text x="105" y="56" font-size="10.2" font-weight="700" fill="#fff" text-anchor="middle">1. Estacions Remotes</text>
+            <text x="28" y="80" font-size="9.5" fill="#334155">• Estacions automàtiques</text>
+            <text x="28" y="95" font-size="9.5" fill="#334155">• Estacions manuals</text>
+            <text x="28" y="110" font-size="9.5" fill="#334155">• Unitats mòbils</text>
+            <text x="28" y="130" font-size="8.8" fill="#64748b">(Generalitat, Diputació BCN,</text>
+            <text x="28" y="142" font-size="8.8" fill="#64748b">Ajuntaments i altres)</text>
+            <text x="28" y="160" font-size="8.6" font-weight="600" fill="#0f766e">Diap. 32: 69 aut. + 265 man.</text>
+
+            <line x1="194" y1="106" x2="220" y2="106" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlueCa)"/>
+
+            <rect x="224" y="40" width="160" height="132" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+            <rect x="224" y="40" width="160" height="24" rx="6" fill="#2563eb"/>
+            <text x="304" y="56" font-size="10.2" font-weight="700" fill="#fff" text-anchor="middle">2. Centres d'Anàlisi</text>
+            <text x="234" y="82" font-size="9.5" fill="#334155">• Recepció de dades</text>
+            <text x="234" y="98" font-size="9.5" fill="#334155">• Anàlisi de mostres</text>
+            <text x="234" y="114" font-size="9.5" fill="#334155">• Validació de qualitat</text>
+            <text x="234" y="130" font-size="9.5" fill="#334155">• Tractament inicial</text>
+
+            <line x1="385" y1="106" x2="411" y2="106" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlueCa)"/>
+
+            <rect x="415" y="40" width="180" height="132" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <rect x="415" y="40" width="180" height="24" rx="6" fill="#1d4ed8"/>
+            <text x="505" y="56" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3. Centre Coordinador</text>
+            <text x="425" y="80" font-size="9.5" font-weight="700" fill="#1e3a8a">Departament de Medi Ambient</text>
+            <text x="425" y="96" font-size="9.2" fill="#334155">• Supervisió i homologació</text>
+            <text x="425" y="111" font-size="9.2" fill="#334155">• Base de dades i consolidació</text>
+            <text x="425" y="126" font-size="9.2" fill="#334155">• Processament i ICQA</text>
+            <text x="425" y="141" font-size="9.2" fill="#334155">• Avisos d'episodis (O₃, PM)</text>
+
+            <line x1="596" y1="78" x2="622" y2="78" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlueCa)"/>
+            <line x1="596" y1="138" x2="622" y2="138" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlueCa)"/>
+
+            <rect x="626" y="40" width="176" height="60" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+            <text x="636" y="57" font-size="9.8" font-weight="700" fill="#0f766e">Destinataris</text>
+            <text x="636" y="72" font-size="8.8" fill="#334155">Mitjans, municipis, institucions</text>
+            <text x="636" y="85" font-size="8.8" fill="#334155">i ciutadania (accés públic)</text>
+
+            <rect x="626" y="108" width="176" height="64" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+            <text x="636" y="125" font-size="9.8" font-weight="700" fill="#b45309">Accions i Estudis</text>
+            <text x="636" y="140" font-size="8.8" fill="#334155">ICQA, compliment normatiu,</text>
+            <text x="636" y="153" font-size="8.8" fill="#334155">prevenció, mapes vulnerabilitat</text>
+            <text x="636" y="165" font-size="8.8" fill="#334155">i plans de sanejament</text>
+          </svg>
+          <figcaption><strong>Figura 4.1.</strong> Estructura operativa de la XVPCA: captació remota, validació, coordinació central i difusió/gestió.</figcaption>
+        </figure>
+
+        <h3 id="s4-3">4.3. Índex Català de Qualitat de l'Aire (ICQA)</h3>
+        <p>
+          L'<strong>ICQA</strong> (Índex Català de Qualitat de l'Aire), implantat a Catalunya el gener de 1995, tradueix les concentracions tècniques dels contaminants en una <strong>xifra única, adimensional (sense unitats)</strong> i comprensible per a la ciutadania. Enfront dels informes tècnics convencionals, aporta cinc avantatges (diap. 34): és <em>fàcilment comprensible</em>, se centra en la <em>qualitat global de l'aire</em>, integra els contaminants en <em>un sol valor</em>, ofereix resolució <em>diària a més de setmanal</em> i incorpora directament els <em>valors límit comunitaris</em>.
+        </p>
+        <p>
+          <strong>Mètode de càlcul (diap. 35–36):</strong> A partir de les concentracions mesurades dels <strong>5 contaminants principals</strong> ($\text{CO}$, $\text{NO}_2$, $\text{SO}_2$, $\text{O}_3$ i $\text{PM}_{10}$), s'obté l'ICQA individual de cadascun interpolant linealment a la taula següent i <strong>s'escull l'ICQA més baix</strong>:
+        </p>
+        <div class="eq-card">
+          <span class="eq-label">Regla de determinació de l'ICQA diari (Diap. 35–36)</span>
+          $$\text{ICQA}_{\text{dia}} = \min\big(\text{ICQA}_{\text{CO}},\ \text{ICQA}_{\text{NO}_2},\ \text{ICQA}_{\text{SO}_2},\ \text{ICQA}_{\text{O}_3},\ \text{ICQA}_{\text{PM}_{10}}\big)$$
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">ICQA</th>
+                <th class="num">$\text{CO}$<br/>$\text{mg/m}^3$ (8 h)</th>
+                <th class="num">$\text{NO}_2$<br/>$\mu\text{g/m}^3$ (1 h)</th>
+                <th class="num">$\text{SO}_2$<br/>$\mu\text{g/m}^3$ (1 h)</th>
+                <th class="num">$\text{O}_3$<br/>$\mu\text{g/m}^3$ (1 h)</th>
+                <th class="num">$\text{PM}_{10}$<br/>$\mu\text{g/m}^3$* (24 h)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num"><strong>100</strong></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+              <tr><td class="num"><strong>50</strong></td><td class="num">6</td><td class="num">115</td><td class="num">200</td><td class="num">90</td><td class="num">35</td></tr>
+              <tr><td class="num"><strong>0</strong></td><td class="num">10</td><td class="num">200</td><td class="num">350</td><td class="num">180</td><td class="num">50</td></tr>
+              <tr><td class="num"><strong>−100</strong></td><td class="num">17</td><td class="num">1 130</td><td class="num">1 500</td><td class="num">400</td><td class="num">350</td></tr>
+              <tr><td class="num"><strong>−200</strong></td><td class="num">34</td><td class="num">2 260</td><td class="num">3 000</td><td class="num">800</td><td class="num">420</td></tr>
+              <tr><td class="num"><strong>−300</strong></td><td class="num">46</td><td class="num">3 000</td><td class="num">3 750</td><td class="num">990</td><td class="num">500</td></tr>
+              <tr><td class="num"><strong>−400</strong></td><td class="num">58</td><td class="num">3 750</td><td class="num">4 900</td><td class="num">1 200</td><td class="num">600</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>Significat de la frontera $\text{ICQA} = 0$ (diap. 37):</strong> Com més alt és l'ICQA, millor és la qualitat de l'aire. Un <strong>ICQA positiu ($\ge 0$)</strong> indica que <em>tots</em> els contaminants avaluats estan per sota del valor límit normatiu; un <strong>ICQA negatiu ($&lt; 0$)</strong> indica que <em>almenys un contaminant</em> ha superat el límit legal d'immissió. Escala qualitativa clàssica:
+        </p>
+        <ul>
+          <li><span class="pill pill-green">Bona ($50 \le \text{ICQA} \le 100$)</span>: <em>Excel·lent</em> ($75\text{–}100$) i <em>Satisfactòria</em> ($50\text{–}75$).</li>
+          <li><span class="pill pill-amber">Millorable ($0 \le \text{ICQA} &lt; 50$)</span>: <em>Acceptable</em> ($25\text{–}50$) i <em>Baixa</em> ($0\text{–}25$).</li>
+          <li><span class="pill pill-gray">Pobra ($\text{ICQA} &lt; 0$)</span>: <em>Deficient</em> ($-50 \le \text{ICQA} &lt; 0$) i <em>Molt deficient</em> ($\text{ICQA} &lt; -50$).</li>
+        </ul>
+
+        <figure>
+          <img src="img/fig3_icqa_ejemplo_calculo.svg" alt="Càlcul de l'ICQA i categories de l'ICA vigent" />
+          <figcaption><strong>Figura 4.2.</strong> Determinació gràfica de l'ICQA mitjançant el criteri del mínim (esquerra, diap. 36) i escala de 6 categories de l'ICA vigent a Espanya i la UE (dreta).</figcaption>
+        </figure>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clau conceptual — Tres detalls crítics de l'ICQA als apunts</div>
+          <ul>
+            <li><strong>NO és una mitjana aritmètica:</strong> l'ICQA del dia és el valor <em>més baix</em> de tots els contaminants mesurats (mana el pitjor contaminant). A més, es calcula a totes les estacions automàtiques encara que alguna no mesuri els 5 contaminants.</li>
+            <li><strong>Atenció a l'errata d'unitats a la diap. 35:</strong> a la capçalera de $\text{PM}_{10}$ apareix imprès <code>mg/m³</code> per error tipogràfic, però els valors ($35, 50, 350\dots$) corresponen clarament a <strong>$\mu\text{g/m}^3$</strong> (el valor límit diari de $\text{PM}_{10}$ és $50\ \mu\text{g/m}^3$, corresponent a $\text{ICQA} = 0$).</li>
+            <li><strong>5 o 6 contaminants?</strong> La diap. 35 llista 5 contaminants ($\text{CO}, \text{NO}_2, \text{SO}_2, \text{O}_3, \text{PM}_{10}$), mentre que la diap. 37 menciona «els 6 contaminants» heretat de quan també s'incloïen les PST.</li>
+          </ul>
+        </div>
+
+        <div class="box box-update">
+          <div class="box-title">🌿 Dada actualitzada (2026) — XVPCA actual i Índex de Qualitat de l'Aire (ICA / EAQI)</div>
+          <p>
+            Avui la XVPCA opera al voltant d'un <strong>centenar d'estacions automàtiques i punts de mesura</strong> (prioritzant analitzadors continus en temps real sobre les antigues 265 manuals) i l'índex públic a Espanya i Catalunya s'ha harmonitzat amb l'<strong>Índex de Qualitat de l'Aire (ICA / EAQI europeu, MITECO)</strong> de <strong>6 categories</strong> (<em>Bona, Raonablement bona, Regular, Desfavorable, Molt desfavorable i Extremadament desfavorable</em>), que substitueix el $\text{CO}$ per les partícules fines <strong>$\text{PM}_{2.5}$</strong> (avaluant $\text{PM}_{2.5}$, $\text{PM}_{10}$, $\text{NO}_2$, $\text{O}_3$ i $\text{SO}_2$) mantenint sempre la regla del <strong>pitjor contaminant</strong>.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoavaluació ràpida — Bloc 4</h4>
+          <details>
+            <summary>1. Per què el mostreig de partícules en xemeneia ha de ser «isocinètic»?</summary>
+            <div class="quiz-ans">Perquè si la velocitat d'aspiració de la sonda difereix de la velocitat del gas al conducte, les línies de corrent es desvien i, per inèrcia, les partícules gruixudes queden sobre- o subrepresentades a la mostra, falsejant la concentració gravimètrica.</div>
+          </details>
+          <details>
+            <summary>2. Si un dia el $\text{NO}_2$ dona un ICQA de 72, el $\text{SO}_2$ de 85 i les $\text{PM}_{10}$ de $-10$, quin és l'ICQA d'aquell dia i què significa?</summary>
+            <div class="quiz-ans">L'ICQA del dia és <strong>$-10$</strong> (el valor mínim, mai la mitjana). En ser negatiu, la qualitat de l'aire és <strong>Pobra (Deficient)</strong> perquè almenys un contaminant ($\text{PM}_{10}$) ha superat el seu valor límit normatiu d'immissió ($50\ \mu\text{g/m}^3$).</div>
+          </details>
+          <details>
+            <summary>3. Per què la mesura de metalls pesants i dioxines en emissió combina tècniques de partícules i de gasos?</summary>
+            <div class="quiz-ans">Perquè a la temperatura dels gasos de xemeneia aquests compostos coexisteixen tant adsorbits en la <strong>fase particulada</strong> (requereixen mostreig isocinètic en filtre) com en la <strong>fase gasosa</strong> (requereixen tren de solució captadora).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 5 -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Sistemes de depuració de gasos: partícules i absorció</h2>
+
+        <h3 id="s5-1">5.1. Classificació global dels sistemes de depuració</h3>
+        <p>
+          Els equips de tractament d'emissions gasoses industrials es divideixen segons eliminin <strong>pols i partícules sòlides</strong> o <strong>gasos contaminants</strong> (diap. 39). En aquesta Part 1 s'estudien tots els equips de partícules i el primer bloc de gasos (<strong>absorció</strong>):
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Objectiu</th>
+                <th>Principi d'operació</th>
+                <th>Equips industrials</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="4"><strong>Pols i partícules</strong><br/><em>(Part 1)</em></td>
+                <td>Mecànics (via seca)</td>
+                <td>Cambres de sedimentació, separadors d'inèrcia, separadors centrífugs (ciclons)</td>
+              </tr>
+              <tr>
+                <td>Mecànics (via humida)</td>
+                <td>Torres de polvorització, rentadors centrífugs, rentadors Venturi (<em>Scrubbers</em>)</td>
+              </tr>
+              <tr>
+                <td>Filtració</td>
+                <td>Filtres de teixit / mànigues</td>
+              </tr>
+              <tr>
+                <td>Precipitació electrostàtica</td>
+                <td>Electrofiltres / precipitadors electrostàtics (ESP)</td>
+              </tr>
+              <tr>
+                <td rowspan="4"><strong>Gasos contaminants</strong></td>
+                <td><strong>Absorció</strong> <em>(Part 1)</em></td>
+                <td>Columnes de rebliment o de plats</td>
+              </tr>
+              <tr>
+                <td>Adsorció <em>(Part 2)</em></td>
+                <td>Llits de carbó actiu, alúmina, zeolites</td>
+              </tr>
+              <tr>
+                <td>Condensació <em>(Part 2)</em></td>
+                <td>Torres de refredament, intercanviadors</td>
+              </tr>
+              <tr>
+                <td>Combustió <em>(Part 2)</em></td>
+                <td>Combustió directa (tèrmica) i combustió catalítica</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.2 CAMBRES DE SEDIMENTACIÓ -->
+        <h3 id="s5-2">5.2. Cambres de sedimentació</h3>
+        <p>
+          Són els equips mecànics més simples: una ampliació brusca de secció (longitud $L$, amplada $B$, alçada $H$, normalment de secció quadrada $B = H$) que redueix dràsticament la velocitat horitzontal del gas $u_x$ perquè les partícules caiguin per <strong>gravetat</strong> cap a les tremuges inferiors abans d'arribar a la sortida.
+        </p>
+
+        <!-- SVG DIAGRAM 4: CAMBRA DE SEDIMENTACIÓ + MULTISAFATES + DEFLECTORS -->
+        <figure>
+          <svg viewBox="0 0 820 215" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrSlateCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#334155"/></marker>
+              <marker id="arrRed2Ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+            </defs>
+            <rect width="820" height="215" rx="8" fill="#f8fafc"/>
+
+            <text x="20" y="22" font-size="11.5" font-weight="700" fill="#0f172a">A. Cambra de sedimentació convencional</text>
+            <rect x="16" y="70" width="38" height="26" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+            <line x1="20" y1="83" x2="50" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#arrSlateCa)"/>
+            <text x="16" y="63" font-size="9" fill="#475569">Gas brut</text>
+            <polygon points="54,70 84,44 268,44 298,70 298,96 268,122 84,122 54,96" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+            <polygon points="84,122 145,122 126,174 103,174" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <polygon points="145,122 206,122 187,174 164,174" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <polygon points="206,122 268,122 249,174 225,174" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <text x="176" y="195" font-size="9" fill="#475569" text-anchor="middle">Tremuges de recollida de partícules</text>
+            <rect x="298" y="70" width="38" height="26" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+            <line x1="302" y1="83" x2="332" y2="83" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrSlateCa)"/>
+            <text x="317" y="63" font-size="9" fill="#15803d" text-anchor="middle">Gas net</text>
+            <line x1="84" y1="36" x2="268" y2="36" stroke="#dc2626" stroke-width="1.2"/>
+            <text x="176" y="33" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">L (longitud)</text>
+            <line x1="254" y1="46" x2="254" y2="120" stroke="#dc2626" stroke-width="1.2"/>
+            <text x="247" y="87" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="end">H</text>
+            <circle cx="110" cy="64" r="3.5" fill="#0f172a"/>
+            <line x1="110" y1="64" x2="155" y2="64" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arrRed2Ca)"/>
+            <text x="135" y="59" font-size="10" font-weight="700" fill="#dc2626">uₓ</text>
+            <line x1="110" y1="64" x2="110" y2="104" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arrRed2Ca)"/>
+            <text x="103" y="92" font-size="10" font-weight="700" fill="#dc2626" text-anchor="end">uₜ</text>
+            <line x1="110" y1="64" x2="188" y2="120" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4,2"/>
+
+            <text x="372" y="22" font-size="11.5" font-weight="700" fill="#0f172a">B. Cambra multisafates (Howard)</text>
+            <rect x="372" y="42" width="196" height="84" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+            <polygon points="372,126 568,126 510,176 430,176" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <line x1="392" y1="62" x2="548" y2="62" stroke="#2563eb" stroke-width="2"/>
+            <line x1="392" y1="82" x2="548" y2="82" stroke="#2563eb" stroke-width="2"/>
+            <line x1="392" y1="102" x2="548" y2="102" stroke="#2563eb" stroke-width="2"/>
+            <line x1="354" y1="82" x2="386" y2="82" stroke="#334155" stroke-width="1.8" marker-end="url(#arrSlateCa)"/>
+            <line x1="554" y1="82" x2="584" y2="82" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrSlateCa)"/>
+            <text x="470" y="195" font-size="9" fill="#1e3a8a" text-anchor="middle">Redueix l'alçada de caiguda H → major η</text>
+
+            <text x="606" y="22" font-size="11.5" font-weight="700" fill="#0f172a">C. Cambra amb deflectors (inèrcia)</text>
+            <rect x="606" y="42" width="196" height="84" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+            <polygon points="606,126 802,126 744,176 664,176" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+            <line x1="658" y1="42" x2="658" y2="96" stroke="#d97706" stroke-width="3"/>
+            <line x1="704" y1="126" x2="704" y2="68" stroke="#d97706" stroke-width="3"/>
+            <line x1="750" y1="42" x2="750" y2="96" stroke="#d97706" stroke-width="3"/>
+            <path d="M 616 70 L 648 70 L 648 108 L 692 108 L 692 56 L 738 56 L 738 108 L 792 84" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrSlateCa)"/>
+            <text x="704" y="195" font-size="9" fill="#92400e" text-anchor="middle">Canvis bruscos de direcció → impacte</text>
+          </svg>
+          <figcaption><strong>Figura 5.1.</strong> Cambra de sedimentació gravitacional (A), cambra multisafates o Howard (B) i separador d'inèrcia amb deflectors (C).</figcaption>
+        </figure>
+
+        <p>
+          L'eficàcia de captació $\eta$ és proporcional al quocient entre el temps disponible per recórrer la longitud $L$ i el temps necessari per caure l'alçada $H$. Operant en <strong>règim laminar</strong> (on regeix la <strong>llei de Stokes</strong>) i complint-se $\rho_p \gg \rho$, s'obté:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Equacions de disseny de cambres de sedimentació (Diap. 41–43)</span>
+          $$\eta \propto \frac{L/u_x}{H/u_t} = \frac{L\cdot u_t}{H\cdot u_x} \qquad;\qquad u_t = \frac{g\cdot d_p^2\cdot(\rho_p - \rho)}{18\cdot \mu} \approx \frac{g\cdot d_p^2\cdot \rho_p}{18\cdot \mu} \qquad;\qquad u_x = \frac{Q}{B\cdot H\cdot N_c}$$
+          $$\eta = 0{,}6\cdot \frac{L\cdot d_p^2\cdot \rho_p\cdot g\cdot B\cdot N_c}{18\cdot Q\cdot \mu} \qquad;\qquad \eta_T = \sum_{i=1}^{n} (\eta_i\cdot m_i) \qquad;\qquad \text{Relació de disseny} = \frac{L}{H}$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuïció física i criteris de disseny — Cambres de sedimentació</div>
+          <ul>
+            <li><strong>Variables i unitats (SI):</strong> $L, B, H$ dimensions de la cambra ($\text{m}$); $u_x$ velocitat horitzontal del gas ($\text{m/s}$); $u_t$ velocitat terminal de sedimentació ($\text{m/s}$); $d_p$ diàmetre de partícula ($\text{m}$); $\rho_p, \rho$ densitats de partícula i gas ($\text{kg/m}^3$); $\mu$ viscositat dinàmica del gas ($\text{Pa}\cdot\text{s}$); $Q$ cabal volumètric ($\text{m}^3/\text{s}$); $N_c$ nombre de cambres en paral·lel; $m_i$ fracció màssica de la mida $i$.</li>
+            <li><strong>Factor empíric $0{,}6$:</strong> corregeix les desviacions reals respecte al flux pistó ideal (turbulències en entrada/sortida i re-arrossegament).</li>
+            <li><strong>Compte amb l'alçada $H$!:</strong> En substituir $u_x = Q/(B\cdot H\cdot N_c)$, l'alçada $H$ es cancel·la algebraicament a $\eta$: el que governa l'eficàcia per a un cabal $Q$ donat és l'<strong>àrea horitzontal en planta ($L\cdot B\cdot N_c$)</strong>. Per això les <strong>cambres multisafates</strong> multipliquen la superfície de sedimentació i redueixen l'alçada efectiva de caiguda, millorant notablement $\eta$.</li>
+            <li><strong>Finestra operativa i límits:</strong> $u_x$ s'ha de mantenir entre <strong>$0{,}5\text{ i }3\ \text{m/s}$</strong> (per garantir règim laminar i evitar re-arrossegament de la pols dipositada). Només són eficaces per a partícules gruixudes (<strong>$d_p &gt; 50\ \mu\text{m}$</strong>), amb pèrdua de càrrega baixíssima ($\Delta P &lt; 50\ \text{Pa}$), construcció senzilla i gran necessitat d'espai.</li>
+          </ul>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clau conceptual — Límit físic en cambres de sedimentació</div>
+          <ul>
+            <li><strong>Règim laminar obligatori:</strong> si el flux és turbulent, els remolins impedeixen la sedimentació gravitacional.</li>
+            <li><strong>$\rho_p &gt; \rho$ imprescindible:</strong> si la densitat de la partícula fos igual a la del gas ($\rho_p = \rho$), llavors $u_t = 0$ i la partícula mai no sedimentaria per molt llarga que fos la cambra.</li>
+            <li><strong>Distribució granulomètrica:</strong> si per a alguna fracció gruixuda la fórmula dona $\eta_i &gt; 1$, físicament se satura en $\eta_i = 1$ ($100\%$) abans de sumar $\eta_T = \sum \eta_i m_i$.</li>
+          </ul>
+        </div>
+
+        <!-- 5.3 CICLONS -->
+        <h3 id="s5-3">5.3. Ciclons (Separadors centrífugs)</h3>
+        <p>
+          Un cicló substitueix la gravetat per <strong>força centrífuga</strong> (entre <strong>5 vegades $g$</strong> en equips grans i fins a <strong>2500 vegades $g$</strong> en unitats petites a alta pressió). El gas entra <strong>tangencialment</strong> per la part superior cilíndrica, descendeix en una <strong>espiral exterior</strong> llançant les partícules contra la paret (on cauen pel con cap a la descàrrega inferior) i al fons inverteix el gir ascendint per una <strong>espiral interior</strong> de menor diàmetre fins a sortir pel tub coaxial superior.
+        </p>
+        <p>
+          <strong>Característiques clau:</strong> cost i inversió baixos, construcció simple, <strong>sense parts mòbils</strong>, aptes per a <strong>altes temperatures i pressions</strong> i altes càrregues de pols. El seu límit pràctic són les partícules fines: <strong>no són adequats per a $d_p &lt; 5\ \mu\text{m}$</strong> (eficàcia $&lt;50\%$ en convencionals; $50\text{–}80\%$ en alta eficàcia).
+        </p>
+
+        <!-- SVG DIAGRAM 5: CICLÓ DOBLE ESPIRAL + COTES GEOMÈTRIQUES -->
+        <figure>
+          <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrT2Ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker>
+              <marker id="arrB2Ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+              <marker id="arrR2Ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+            </defs>
+            <rect width="820" height="265" rx="8" fill="#f8fafc"/>
+
+            <text x="20" y="24" font-size="12" font-weight="700" fill="#0f172a">A. Principi de funcionament (doble espiral)</text>
+            <rect x="34" y="64" width="66" height="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+            <line x1="40" y1="76" x2="90" y2="76" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR2Ca)"/>
+            <text x="66" y="57" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">Gas brut (u_c)</text>
+            <path d="M 100 58 L 210 58 L 210 142 L 172 226 L 138 226 L 100 142 Z" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+            <rect x="135" y="34" width="40" height="58" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+            <line x1="155" y1="68" x2="155" y2="38" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB2Ca)"/>
+            <text x="205" y="45" font-size="9.5" font-weight="700" fill="#1d4ed8">Gas net</text>
+            <path d="M 106 86 C 145 96, 202 96, 202 108 C 202 120, 108 122, 108 134 C 108 146, 196 148, 192 160 C 188 172, 122 174, 126 186 C 130 198, 178 198, 172 210" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrT2Ca)"/>
+            <path d="M 155 212 C 142 200, 168 188, 155 174 C 142 160, 168 146, 155 130 C 142 114, 168 100, 155 82" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrB2Ca)"/>
+            <line x1="155" y1="226" x2="155" y2="246" stroke="#334155" stroke-width="2" marker-end="url(#arrT2Ca)"/>
+            <text x="155" y="259" font-size="9.5" font-weight="600" fill="#334155" text-anchor="middle">Descàrrega de partícules</text>
+            <text x="220" y="122" font-size="9.5" font-weight="700" fill="#0f766e">Espiral descendent</text>
+            <text x="220" y="135" font-size="8.8" fill="#475569">(partícules → paret)</text>
+            <text x="220" y="164" font-size="9.5" font-weight="700" fill="#2563eb">Espiral ascendent</text>
+            <text x="220" y="177" font-size="8.8" fill="#475569">(nucli central ràpid)</text>
+
+            <text x="380" y="24" font-size="12" font-weight="700" fill="#0f172a">B. Cotes geomètriques estàndard (referides a D)</text>
+            <path d="M 445 58 L 545 58 L 545 142 L 508 226 L 482 226 L 445 142 Z" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+            <rect x="470" y="58" width="50" height="44" fill="#f1f5f9" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <rect x="424" y="58" width="21" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <line x1="414" y1="58" x2="414" y2="94" stroke="#d97706" stroke-width="1.3"/>
+            <text x="408" y="80" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="end">a</text>
+            <line x1="424" y1="48" x2="445" y2="48" stroke="#d97706" stroke-width="1.3"/>
+            <text x="434" y="44" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">b</text>
+            <line x1="470" y1="48" x2="520" y2="48" stroke="#2563eb" stroke-width="1.3"/>
+            <text x="495" y="44" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Dₑ</text>
+            <line x1="445" y1="126" x2="545" y2="126" stroke="#0f766e" stroke-width="1.4"/>
+            <text x="495" y="122" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">D</text>
+            <line x1="556" y1="58" x2="556" y2="102" stroke="#2563eb" stroke-width="1.3"/>
+            <text x="562" y="84" font-size="10.5" font-weight="700" fill="#1d4ed8">S</text>
+            <line x1="576" y1="58" x2="576" y2="142" stroke="#334155" stroke-width="1.3"/>
+            <text x="582" y="104" font-size="10.5" font-weight="700" fill="#334155">h</text>
+            <line x1="598" y1="58" x2="598" y2="226" stroke="#dc2626" stroke-width="1.4"/>
+            <text x="604" y="146" font-size="10.5" font-weight="700" fill="#dc2626">H</text>
+            <line x1="482" y1="238" x2="508" y2="238" stroke="#334155" stroke-width="1.3"/>
+            <text x="495" y="252" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">B</text>
+
+            <rect x="630" y="54" width="176" height="172" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="640" y="72" font-size="9.8" font-weight="700" fill="#0f172a">Significat de cotes:</text>
+            <text x="640" y="90" font-size="9.2" fill="#334155"><tspan font-weight="700">D</tspan>: diàmetre cilindre</text>
+            <text x="640" y="106" font-size="9.2" fill="#334155"><tspan font-weight="700">a, b</tspan>: alt i ample entrada</text>
+            <text x="640" y="122" font-size="9.2" fill="#334155"><tspan font-weight="700">S</tspan>: profunditat tub sortida</text>
+            <text x="640" y="138" font-size="9.2" fill="#334155"><tspan font-weight="700">Dₑ</tspan>: diàmetre sortida gas</text>
+            <text x="640" y="154" font-size="9.2" fill="#334155"><tspan font-weight="700">h</tspan>: alçada zona cilíndrica</text>
+            <text x="640" y="170" font-size="9.2" fill="#334155"><tspan font-weight="700">H</tspan>: alçada total del cicló</text>
+            <text x="640" y="186" font-size="9.2" fill="#334155"><tspan font-weight="700">B</tspan>: diàmetre descàrrega pols</text>
+            <text x="640" y="206" font-size="8.8" font-weight="600" fill="#0f766e">N_H: factor pèrdua càrrega</text>
+            <text x="640" y="218" font-size="8.8" font-weight="600" fill="#0f766e">n: voltes espiral exterior</text>
+          </svg>
+          <figcaption><strong>Figura 5.2.</strong> Flux en doble espiral d'un cicló tangencial (esquerra) i proporcions geomètriques adimensionals (dreta, diap. 47 i 49).</figcaption>
+        </figure>
+
+        <h4>Proporcions geomètriques estàndard de ciclons (Diap. 49)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Paràmetre</th>
+                <th class="num">Stairmand<br/><small>(Alta ef.)</small></th>
+                <th class="num">Swift<br/><small>(Alta ef.)</small></th>
+                <th class="num">Lapple<br/><small>(Conv.)</small></th>
+                <th class="num">Swift<br/><small>(Conv.)</small></th>
+                <th class="num">Peterson-Whitby<br/><small>(Conv.)</small></th>
+                <th class="num">Zenz<br/><small>(Conv.)</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>$a/D$ (alt entrada)</td><td class="num">0,5</td><td class="num">0,44</td><td class="num">0,5</td><td class="num">0,5</td><td class="num">0,583</td><td class="num">0,5</td></tr>
+              <tr><td>$b/D$ (ample entrada)</td><td class="num">0,2</td><td class="num">0,21</td><td class="num">0,25</td><td class="num">0,25</td><td class="num">0,208</td><td class="num">0,25</td></tr>
+              <tr><td>$S/D$ / $D_e/D$</td><td class="num">0,5 / 0,5</td><td class="num">0,5 / 0,4</td><td class="num">0,625 / 0,5</td><td class="num">0,6 / 0,5</td><td class="num">0,583 / 0,5</td><td class="num">0,75 / 0,5</td></tr>
+              <tr><td>$h/D$ / $H/D$ / $B/D$</td><td class="num">1,5 / 4,0 / 0,375</td><td class="num">1,4 / 3,9 / 0,4</td><td class="num">2,0 / 4,0 / 0,25</td><td class="num">1,75 / 3,75 / 0,4</td><td class="num">1,333 / 3,17 / 0,5</td><td class="num">2,0 / 4,0 / 0,25</td></tr>
+              <tr><td><strong>$N_H$</strong> (pèrdua de càrrega)</td><td class="num"><strong>6,4</strong></td><td class="num"><strong>9,24</strong></td><td class="num"><strong>8,0</strong></td><td class="num"><strong>8,0</strong></td><td class="num"><strong>7,76</strong></td><td class="num"><strong>8,0</strong></td></tr>
+              <tr><td><strong>$n$</strong> (núm. voltes espiral)</td><td class="num"><strong>3</strong></td><td class="num"><strong>3,2</strong></td><td class="num"><strong>4</strong></td><td class="num"><strong>3,5</strong></td><td class="num"><strong>2,3</strong></td><td class="num"><strong>gràfic $n(u_c)$</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Equacions de disseny, diàmetre de tall ($d_{50}$) i ciclons en paral·lel</h4>
+        <p>
+          El <strong>diàmetre límit ($d_l$)</strong> és el diàmetre teòric més petit captat al $100\%$, corresponent a igualar el temps de recorregut radial fins a la paret ($t_r$) amb el temps de residència a l'espiral exterior ($t_s$). A la pràctica, per turbulència i distribució radial d'entrada, la corba real és suavitzada i es caracteritza mitjançant el <strong>diàmetre de tall ($d_{50}$)</strong>, que és el diàmetre captat amb una eficàcia exacta del <strong>$50\%$</strong>:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Equacions fonamentals de ciclons (Diap. 50–55 i Annex Lapple)</span>
+          $$u_c = \frac{Q}{a\cdot b\cdot N_c} \qquad;\qquad \Delta P = 0{,}5\cdot \rho\cdot u_c^2\cdot N_H \qquad;\qquad d_l = \sqrt{\frac{9\cdot b\cdot \mu}{n\cdot(\rho_p - \rho)\cdot \pi\cdot u_c}}$$
+          $$\text{Zenz:}\quad d_{50} = d_l \qquad\Big|\qquad \text{Lapple:}\quad d_{50} = \frac{d_l}{\sqrt{2}} \quad\text{i}\quad \eta_i = \frac{1}{1 + \left(\dfrac{d_i}{d_{50}}\right)^{-2}}$$
+          $$\text{Ciclons en paral·lel ($N_c$):}\quad \Delta P_1 = \Delta P_2 = \dots = \Delta P_{N_c} = \Delta P_{\text{TOT}} \qquad;\qquad \eta_T = \sum_{i=1}^{n}(\eta_i\cdot m_i)$$
+        </div>
+
+        <figure>
+          <img src="img/fig4_ciclon_ventana_operativa.svg" alt="Finestra operativa del cicló i paràmetre n de Zenz" />
+          <figcaption><strong>Figura 5.3.</strong> Finestra operativa de velocitat d'entrada ($15 &lt; u_c &lt; 30\ \text{m/s}$) mostrant la caiguda d'eficàcia per re-arrossegament en superar $30\ \text{m/s}$ (esquerra) i paràmetre $n$ per al cicló de Zenz (dreta, diap. 50).</figcaption>
+        </figure>
+
+        <figure>
+          <img src="img/fig5_ciclon_curvas_lapple_zenz.svg" alt="Corbes d'eficàcia fraccional Lapple i Zenz" />
+          <figcaption><strong>Figura 5.4.</strong> Desviació entre la corba teòrica ideal i l'experimental (esquerra, diap. 52) i representació exacta de la funció matemàtica de Lapple (dreta, diap. 53 + annex).</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuïció física i criteris de disseny — Ciclons</div>
+          <ul>
+            <li><strong>Sensibilitat de $d_{50}$ (com menor $d_{50}$, major eficàcia):</strong> l'eficàcia <strong>augmenta</strong> si puja $\rho_p$, puja $d_p$, puja $n$, disminueix la mida del cicló ($b$ menor → major acceleració centrífuga $u_c^2/r$) o disminueix la viscositat $\mu$ del gas (és a dir, gasos molt calents tenen major $\mu$ i redueixen lleugerament l'eficàcia).</li>
+            <li><strong>Efecte de la concentració de partícules (diap. 54):</strong> a <strong>major concentració de pols</strong> ($c$, en $\text{g/m}^3$ o $\text{grain/ft}^3$, essent $1\ \text{grain/ft}^3 = 2{,}4\ \text{g/m}^3$), l'eficàcia corregida $\eta_c$ <strong>augmenta</strong> perquè les partícules gruixudes arrosseguen i aglomeran les fines cap a la paret (efecte d'escombrada).</li>
+            <li><strong>Per què usar $N_c$ ciclons petits en paral·lel (multicicló)?</strong> Per a un cabal $Q$ gran, un sol cicló enorme tindria un $b$ gran (baixa força centrífuga → mal $d_{50}$). Dividint $Q$ entre $N_c$ ciclons més petits en paral·lel es manté $u_c$ en finestra ($15\text{–}30\ \text{m/s}$), es redueix $b$ (millorant l'eficàcia) i es manté la mateixa pèrdua de càrrega $\Delta P_{\text{TOT}} = \Delta P_i$.</li>
+          </ul>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Clau conceptual — El límit de velocitat $u_c$ en ciclons</div>
+          <p>
+            Tot i que a la fórmula de $d_l$ apareix $u_c$ al denominador, <strong>NO és cert que l'eficàcia augmenti sempre en pujar $u_c$</strong>. En superar <strong>$u_c &gt; 30\ \text{m/s}$</strong> (o $\Delta P &gt; 2500\ \text{Pa}$), la turbulència excessiva provoca el <strong>re-arrossegament</strong> de partícules ja dipositades a la paret i l'eficàcia cau bruscament (Figura 5.3). A més, no confonguis la relació entre $d_{50}$ i $d_l$: en <strong>Zenz</strong> $d_{50} = d_l$, mentre que en <strong>Lapple</strong> $d_{50} = d_l / \sqrt{2}$.
+          </p>
+        </div>
+
+        <!-- 5.4 RENTADORS -->
+        <h3 id="s5-4">5.4. Rentadors de gasos (<em>Scrubbers</em>)</h3>
+        <p>
+          Capten partícules ($0{,}5\ \mu\text{m} \le d_p \le 10\ \mu\text{m}$) mitjançant l'impacte i intercepció amb gotes d'un líquid (normalment aigua), i posseeixen el gran avantatge de poder <strong>eliminar simultàniament partícules i gasos àcids contaminants</strong> (neutralitzant-los), a més de reduir el risc d'explosió en pols inflamables. Es classifiquen segons la seva <strong>pèrdua de càrrega $\Delta P$</strong> (diap. 57–58):
+        </p>
+        <ul>
+          <li><strong>Baixa energia ($\Delta P &lt; 1250\ \text{Pa}$):</strong> <em>Torres de polvorització</em>. El gas ascendeix en contracorrent enfront de broquets que polvoritzen aigua a $34{,}5\text{–}103\ \text{kPa}$ relatius. $d_p \ge 10\ \mu\text{m}$, eficàcia $&lt;80\%$.</li>
+          <li><strong>Mitjana energia ($1250 &lt; \Delta P &lt; 3750\ \text{Pa}$):</strong> <em>Rentadors centrífugs</em>. Combinen entrada tangencial ciclònica amb injecció radial d'aigua.</li>
+          <li><strong>Alta energia ($\Delta P &gt; 3750\ \text{Pa}$):</strong> <em>Rentadors de doll o Venturi («Scrubbers»)</em>. El gas s'accelera a la gola Venturi a <strong>$u_{\text{venturi}} = 60\text{–}250\ \text{m/s}$</strong> atomitzant aigua (relació $10\text{–}15\ \text{L H}_2\text{O/m}^3\ \text{gas}$; pressió en ejector $690\ \text{kPa}$ rel.). Capten fins a $d_p &gt; 0{,}5\ \mu\text{m}$ amb eficàcia fins a $&lt;99\%$, a costa d'un elevat consum energètic de ventilació.</li>
+          <li><strong>Rentadors via seca / semiseca:</strong> eliminen gasos àcids ($\text{SO}_2$, $\text{HCl}$, $\text{HF}$) injectant lletada o pols alcalina de <strong>$\text{Ca(OH)}_2$</strong> (evitant generar efluent líquid).</li>
+        </ul>
+        <p>
+          <strong>Inconvenients principals:</strong> erosió i corrosió, transferència de la contaminació a un <strong>efluent líquid (fangs) que s'ha de tractar</strong> posteriorment, i baixa eficàcia en partícules submicròniques llevat de $\Delta P$ molt altes.
+        </p>
+
+        <!-- 5.5 FILTRES DE TEIXIT -->
+        <h3 id="s5-5">5.5. Filtres de teixit o mànigues</h3>
+        <p>
+          El gas carregat travessa un medi filtrant tèxtil disposat en bosses o mànigues tubulars en paral·lel. La mateixa capa de pols retinguda sobre el teixit (<strong>torta filtrant</strong>) actua com a filtre principal, aconseguint captar partícules submicròniques (<strong>$d_p \le 1\ \mu\text{m}$</strong>) amb eficàcies molt elevades (<strong>$\eta \approx 99\%$</strong> o superiors).
+        </p>
+        <ul>
+          <li><strong>Velocitat de pas (velocitat de filtració):</strong> molt baixa, entre <strong>$0{,}005\text{ i }0{,}03\ \text{m/s}$</strong> (per evitar trencament de fibres i pèrdua de càrrega excessiva).</li>
+          <li><strong>Materials del teixit:</strong> cotó, llana, fibra de vidre, niló, polipropilè, polietilè o tefló (PTFE), triats segons temperatura (màx. <strong>$100\text{–}450\ ^\circ\text{C}$</strong> segons fibra) i resistència química.</li>
+          <li><strong>Avantatge operatiu:</strong> és fàcil detectar pèrdues d'eficàcia (caiguda brusca de $\Delta P$ indica trencament d'una màniga). <strong>Inconvenients:</strong> molt sensibles a la velocitat del gas, atac químic, temperatura màxima i <strong>humitat relativa</strong> (si el gas condensa per sota del punt de rosada, la pols forma fang i colmata les mànigues).</li>
+        </ul>
+
+        <!-- 5.6 PRECIPITADORS ELECTROSTÀTICS -->
+        <h3 id="s5-6">5.6. Precipitadors electrostàtics (Electrofiltres / ESP)</h3>
+        <p>
+          Utilitzen un camp elèctric intens per carregar elèctricament les partícules mitjançant <strong>descàrrega en corona</strong> (elèctrodes de descàrrega/ionització a alta tensió) i atreure-les cap a <strong>elèctrodes col·lectors connectats a terra</strong> (en configuració de <em>tubs</em> o <em>plaques paral·leles</em>). Posteriorment els elèctrodes es netegen mitjançant <strong>vibradors/colpeig mecànic, rascat o irrigació amb oli/aigua</strong>, caient la pols a les tremuges inferiors.
+        </p>
+        <ul>
+          <li><strong>Paràmetres operatius (diap. 61–62):</strong> $d_p \le 1\ \mu\text{m}$, eficàcia <strong>$\approx 99\%$</strong>, diferència de potencial <strong>$10\,000\text{–}60\,000\ \text{V}$</strong>, velocitat de pas del gas <strong>$0{,}6\text{–}3\ \text{m/s}$</strong>, temps de contacte <strong>$\approx 2\ \text{s}$</strong>, grans cabals (fins a $50\ \text{m}^3/\text{s}$ per mòdul) i pèrdua de càrrega <strong>molt baixa ($50 &lt; \Delta P &lt; 250\ \text{Pa}$)</strong>.</li>
+          <li><strong>Condicionament del gas:</strong> es pot afegir <strong>vapor d'aigua</strong> per augmentar la conductivitat elèctrica del gas/pols i millorar la captació.</li>
+          <li><strong>Inconvenients:</strong> <strong>CAPEX (cost inicial) molt alt</strong>, gran volum, sensibilitat a variacions de cabal/càrrega i dificultat per detectar una degradació gradual de l'eficàcia.</li>
+        </ul>
+
+        <!-- SVG DIAGRAM 6: RENTADORS, FILTRE MÀNIGUES I ELECTROFILTRE -->
+        <figure>
+          <svg viewBox="0 0 820 215" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrS3Ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#334155"/></marker>
+            </defs>
+            <rect width="820" height="215" rx="8" fill="#f8fafc"/>
+
+            <text x="18" y="22" font-size="11.2" font-weight="700" fill="#0f172a">A. Rentador Venturi (alta energia)</text>
+            <path d="M 54 44 L 114 44 L 96 90 L 96 106 L 118 148 L 50 148 L 72 106 L 72 90 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="44" y="148" width="175" height="38" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+            <rect x="172" y="96" width="32" height="52" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+            <line x1="84" y1="32" x2="84" y2="96" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2"/>
+            <text x="122" y="56" font-size="9" fill="#0369a1">Entrada H₂O</text>
+            <text x="122" y="68" font-size="8.5" fill="#475569">(10–15 L/m³)</text>
+            <text x="122" y="102" font-size="9" font-weight="700" fill="#dc2626">Gola Venturi</text>
+            <text x="122" y="114" font-size="8.5" fill="#dc2626">u = 60–250 m/s</text>
+            <line x1="188" y1="130" x2="188" y2="82" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrS3Ca)"/>
+            <text x="188" y="76" font-size="8.8" font-weight="700" fill="#15803d" text-anchor="middle">Gas net</text>
+            <text x="130" y="201" font-size="9" fill="#475569" text-anchor="middle">ΔP &gt; 3750 Pa · Separa pols i gasos</text>
+
+            <text x="290" y="22" font-size="11.2" font-weight="700" fill="#0f172a">B. Filtre de mànigues (teixit)</text>
+            <rect x="306" y="42" width="184" height="106" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+            <polygon points="306,148 490,148 426,184 370,184" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="306" y1="68" x2="490" y2="68" stroke="#7c3aed" stroke-width="2"/>
+            <rect x="328" y="68" width="18" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+            <rect x="362" y="68" width="18" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+            <rect x="396" y="68" width="18" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+            <rect x="430" y="68" width="18" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+            <line x1="274" y1="126" x2="304" y2="126" stroke="#334155" stroke-width="1.8" marker-end="url(#arrS3Ca)"/>
+            <line x1="490" y1="54" x2="520" y2="54" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrS3Ca)"/>
+            <text x="398" y="201" font-size="9" fill="#5b21b6" text-anchor="middle">v = 0,005–0,03 m/s · η ≈ 99% (d_p ≤ 1 µm)</text>
+
+            <text x="562" y="22" font-size="11.2" font-weight="700" fill="#0f172a">C. Electrofiltre (ESP — Corona)</text>
+            <rect x="576" y="42" width="206" height="106" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+            <polygon points="576,148 782,148 720,184 638,184" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="606" y1="56" x2="606" y2="136" stroke="#334155" stroke-width="3"/>
+            <line x1="654" y1="56" x2="654" y2="136" stroke="#334155" stroke-width="3"/>
+            <line x1="702" y1="56" x2="702" y2="136" stroke="#334155" stroke-width="3"/>
+            <line x1="750" y1="56" x2="750" y2="136" stroke="#334155" stroke-width="3"/>
+            <line x1="630" y1="52" x2="630" y2="138" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <line x1="678" y1="52" x2="678" y2="138" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <line x1="726" y1="52" x2="726" y2="138" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <text x="630" y="50" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">−HV</text>
+            <text x="678" y="50" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">−HV</text>
+            <text x="726" y="50" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">−HV</text>
+            <text x="606" y="146" font-size="8.5" font-weight="700" fill="#166534" text-anchor="middle">⏚</text>
+            <text x="654" y="146" font-size="8.5" font-weight="700" fill="#166534" text-anchor="middle">⏚</text>
+            <text x="702" y="146" font-size="8.5" font-weight="700" fill="#166534" text-anchor="middle">⏚</text>
+            <line x1="548" y1="96" x2="574" y2="96" stroke="#334155" stroke-width="1.8" marker-end="url(#arrS3Ca)"/>
+            <line x1="782" y1="96" x2="808" y2="96" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrS3Ca)"/>
+            <text x="679" y="201" font-size="9" fill="#166534" text-anchor="middle">10–60 kV · ΔP = 50–250 Pa · η ≈ 99%</text>
+          </svg>
+          <figcaption><strong>Figura 5.5.</strong> Esquemes constructius de rentador Venturi (A), filtre de mànigues (B) i precipitador electrostàtic de plaques (C).</figcaption>
+        </figure>
+
+        <!-- 5.7 COMPARATIVA GLOBAL -->
+        <h3 id="s5-7">5.7. Comparativa global d'equips de captació de partícules</h3>
+        <figure>
+          <img src="img/fig6_comparativa_equipos_particulas.svg" alt="Mapa comparatiu d'equips de depuració de partícules" />
+          <figcaption><strong>Figura 5.6.</strong> Mapa de selecció tecnològica: mida mínima de partícula captada ($d_p$) enfront de pèrdua de càrrega ($\Delta P$).</figcaption>
+        </figure>
+
+        <div class="table-wrap allow-break">
+          <table>
+            <thead>
+              <tr>
+                <th>Equip</th>
+                <th class="num">$d_p$ mín. ($\mu\text{m}$)</th>
+                <th class="num">$\eta$ (%) a $d_p$ mín.</th>
+                <th>Avantatges clau (Diap. 62)</th>
+                <th>Inconvenients clau (Diap. 62)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cambres de sedimentació</strong></td>
+                <td class="num">&gt; 50</td>
+                <td class="num">&lt; 50</td>
+                <td>$\Delta P &lt; 50\ \text{Pa}$; disseny i manteniment molt senzills.</td>
+                <td>Requereixen molt d'espai; baixa eficàcia (només pretractament).</td>
+              </tr>
+              <tr>
+                <td><strong>Ciclons</strong></td>
+                <td class="num">&gt; 5</td>
+                <td class="num">50</td>
+                <td>$\Delta P &lt; 2500\ \text{Pa}$; simples, recollida contínua, grans cabals, alta $T/P$.</td>
+                <td>Baixa eficàcia per a partícules fines ($&lt;5\ \mu\text{m}$); sensibles a canvis de cabal/càrrega.</td>
+              </tr>
+              <tr>
+                <td><strong>Rentadors:</strong><br/>• Torre polv.<br/>• <em>Scrubber</em> Venturi</td>
+                <td class="num"><br/>10<br/>&gt; 0,5</td>
+                <td class="num"><br/>&lt; 80<br/>&lt; 99</td>
+                <td>Eliminen <strong>gasos i pols alhora</strong>; neutralitzen gasos àcids; menor risc d'explosió.</td>
+                <td>Erosió i corrosió; <strong>efluent líquid contaminat</strong>; alta $\Delta P$ en Venturi ($&gt;3750\ \text{Pa}$).</td>
+              </tr>
+              <tr>
+                <td><strong>Electrofiltres (ESP)</strong></td>
+                <td class="num">&lt; 1</td>
+                <td class="num">≈ 99</td>
+                <td>Alta eficàcia en submicròniques (humides o seques); <strong>$50 &lt; \Delta P &lt; 250\ \text{Pa}$</strong>; poc manteniment.</td>
+                <td><strong>CAPEX molt alt</strong>; sensibles a cabal/càrrega; la pèrdua d'eficàcia pot passar inadvertida.</td>
+              </tr>
+              <tr>
+                <td><strong>Filtres de teixit (mànigues)</strong></td>
+                <td class="num">&lt; 1</td>
+                <td class="num">≈ 99</td>
+                <td>Alta eficàcia en submicròniques; fàcil detecció de pèrdua de rendiment.</td>
+                <td>Sensibles a $v_{\text{pas}}$, $T_{\text{màx}}$ ($100\text{–}450\ ^\circ\text{C}$), atac químic i condensacions (HR).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">📘 A la indústria real — Trens de depuració en sèrie i compromís CAPEX/OPEX</div>
+          <p>
+            En plantes reals (<strong>cimenteres, valorització energètica de RSU, calderes de biomassa, foneries</strong>), rares vegades s'instal·la un sol equip: sol col·locar-se primer un <strong>cicló</strong> (pre-separador robust que retira les partícules gruixudes abrasives i incandescents) i després un <strong>filtre de mànigues</strong> o un <strong>electrofiltre</strong> per complir els límits MTD ($&lt;5\text{–}10\ \text{mg/Nm}^3$).
+          </p>
+          <p>
+            <strong>Criteri econòmic real:</strong> un <em>electrofiltre</em> exigeix un CAPEX altíssim però té un OPEX de ventilació baixíssim ($\Delta P \approx 100\text{–}200\ \text{Pa}$), per la qual cosa domina en <strong>grans cabals continus</strong> (centrals tèrmiques, grans forns de ciment). Un <em>filtre de mànigues</em> costa menys inicialment i aconsegueix emissions més estables enfront de canvis de resistivitat de la pols, sent avui la MTD preferida en incineradores i mitjana indústria (amb injecció prèvia de calç i carbó actiu). Un <em>Venturi</em> només es tria quan cal refredar/rentar gasos molt corrosius o explosius alhora que es capten partícules, assumint el cost elèctric de $\Delta P$ i la depuradora de purgues líquides.
+          </p>
+        </div>
+
+        <!-- 5.8 ABSORCIÓ DE GASOS -->
+        <h3 id="s5-8">5.8. Absorció de gasos</h3>
+        <p>
+          L'<strong>absorció</strong> consisteix en la transferència de matèria d'un gas contaminant soluble (solut) des d'un corrent gasós (acompanyat de gasos inerts) cap a un <strong>líquid absorbent (dissolvent)</strong> en el qual es dissol (absorció física) o reacciona (absorció química, p. ex., $\text{SO}_2$ o $\text{HCl}$ amb dissolució alcalina de $\text{NaOH}$ o $\text{Ca(OH)}_2$).
+        </p>
+        <p>
+          L'equip industrial més habitual és la <strong>columna de rebliment</strong> operant en <strong>contracorrent</strong> (el gas entra per baix i surt net per dalt; el líquid entra per dalt i surt carregat per baix), tot i que també existeixen <strong>columnes de plats</strong>.
+        </p>
+
+        <!-- SVG DIAGRAM 7: COLUMNA D'ABSORCIÓ + REBLIMENTS -->
+        <figure>
+          <svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,sans-serif;">
+            <defs>
+              <marker id="arrAbCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker>
+              <marker id="arrLiqCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+            </defs>
+            <rect width="820" height="225" rx="8" fill="#f8fafc"/>
+
+            <text x="20" y="22" font-size="11.8" font-weight="700" fill="#0f172a">A. Columna d'absorció de rebliment en contracorrent (Diap. 63)</text>
+            <rect x="132" y="38" width="90" height="164" rx="16" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+            <rect x="136" y="72" width="82" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="177" y="98" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">Llit de rebliment</text>
+            <rect x="136" y="130" width="82" height="42" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="177" y="155" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">Llit de rebliment</text>
+            <line x1="136" y1="123" x2="218" y2="123" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="232" y="126" font-size="9" font-weight="600" fill="#1d4ed8">← Redistribuïdor (cada 4–5 m)</text>
+            <line x1="92" y1="56" x2="177" y2="56" stroke="#2563eb" stroke-width="2" marker-end="url(#arrLiqCa)"/>
+            <text x="88" y="59" font-size="9.2" font-weight="700" fill="#1d4ed8" text-anchor="end">Entrada líquid</text>
+            <line x1="177" y1="42" x2="177" y2="26" stroke="#0f766e" stroke-width="2" marker-end="url(#arrAbCa)"/>
+            <text x="232" y="42" font-size="9.2" font-weight="700" fill="#0f766e">Sortida gas net</text>
+            <line x1="258" y1="184" x2="224" y2="184" stroke="#dc2626" stroke-width="2" marker-end="url(#arrAbCa)"/>
+            <text x="264" y="187" font-size="9.2" font-weight="700" fill="#dc2626">Entrada gas brut</text>
+            <line x1="177" y1="202" x2="177" y2="218" stroke="#2563eb" stroke-width="2" marker-end="url(#arrLiqCa)"/>
+            <text x="122" y="214" font-size="9.2" font-weight="700" fill="#1d4ed8" text-anchor="end">Sortida líquid carregat</text>
+            <text x="122" y="176" font-size="8.5" fill="#475569" text-anchor="end">Placa suport →</text>
+            <text x="122" y="76" font-size="8.5" fill="#475569" text-anchor="end">Placa retenció →</text>
+
+            <text x="448" y="22" font-size="11.8" font-weight="700" fill="#0f172a">B. Tipus de rebliment i regles de disseny (Diap. 64)</text>
+            <rect x="448" y="38" width="108" height="84" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+            <ellipse cx="502" cy="58" rx="18" ry="7" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+            <line x1="484" y1="58" x2="484" y2="90" stroke="#334155" stroke-width="1.6"/>
+            <line x1="520" y1="58" x2="520" y2="90" stroke="#334155" stroke-width="1.6"/>
+            <path d="M 484 90 A 18 7 0 0 0 520 90" fill="none" stroke="#334155" stroke-width="1.6"/>
+            <text x="502" y="114" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Anells Raschig</text>
+            <rect x="568" y="38" width="108" height="84" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+            <path d="M 600 84 C 600 58, 620 52, 622 72 C 624 92, 644 86, 644 62 C 636 74, 610 92, 600 84 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+            <text x="622" y="114" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Selles Berl</text>
+            <rect x="688" y="38" width="114" height="84" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+            <ellipse cx="745" cy="58" rx="18" ry="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="727" y1="58" x2="727" y2="90" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="763" y1="58" x2="763" y2="90" stroke="#1d4ed8" stroke-width="1.6"/>
+            <path d="M 727 90 A 18 7 0 0 0 763 90" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+            <rect x="733" y="68" width="8" height="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
+            <rect x="748" y="68" width="8" height="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
+            <text x="745" y="114" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Anells Pall</text>
+
+            <rect x="448" y="132" width="354" height="78" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+            <text x="460" y="150" font-size="9.8" font-weight="700" fill="#1e3a8a">Regles clau de disseny de columnes de rebliment:</text>
+            <text x="460" y="166" font-size="9.2" fill="#334155">• Evitar canalització del líquid: <tspan font-weight="700">D_columna ≥ 8 · d_rebliment</tspan></text>
+            <text x="460" y="181" font-size="9.2" fill="#334155">• Columnes altes: instal·lar <tspan font-weight="700">redistribuïdors cada 4–5 m</tspan>.</text>
+            <text x="460" y="196" font-size="9.2" fill="#334155">• Rebliment: a l'atzar (col. petites) o ordenat (col. grans).</text>
+          </svg>
+          <figcaption><strong>Figura 5.7.</strong> Columna d'absorció de rebliment en contracorrent i geometries clàssiques de rebliment (Raschig, Berl i Pall).</figcaption>
+        </figure>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Criteris de selecció del dissolvent (Diap. 63)</h4>
+            <ul style="font-size:0.84rem;margin-bottom:0;">
+              <li><strong>Alta solubilitat</strong> del gas contaminant (afavoreix la transferència i redueix el cabal líquid necessari).</li>
+              <li><strong>Baixa volatilitat</strong> (evita pèrdues de dissolvent per evaporació en el gas de sortida).</li>
+              <li><strong>Baix efecte corrosiu</strong> i <strong>baix cost</strong>.</li>
+              <li>Baixa viscositat, no inflamable i baixa toxicitat.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Característiques del rebliment (Diap. 64)</h4>
+            <ul style="font-size:0.84rem;margin-bottom:0;">
+              <li><strong>Gran superfície específica activa</strong> i <strong>gran secció transversal lliure</strong> (alta transferència amb baixa $\Delta P$).</li>
+              <li><strong>Baixa densitat</strong> i <strong>elevada resistència mecànica</strong>.</li>
+              <li><strong>Baix cost</strong> i <strong>químicament inerts</strong> (ceràmica, acer inoxidable, plàstic, vidre).</li>
+              <li>Disposició: <em>a l'atzar</em> (columnes petites) o <em>ordenada/estructurada</em> (columnes grans).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">⚙️ Intuïció física — Variables operacionals que governen l'absorció</div>
+          <p>
+            La transferència de matèria gas–líquid en una columna d'absorció depèn críticament de quatre paràmetres: (1) <strong>temperatura</strong> (en baixar $T$, augmenta la solubilitat del gas segons la llei de Henry), (2) <strong>pressió</strong> (en pujar $P$, augmenta la solubilitat i la força impulsora), (3) <strong>superfície activa del rebliment</strong> (major àrea interfacial gas–líquid = major transferència) i (4) <strong>concentració del contaminant al gas</strong> (major gradient de concentració).
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoavaluació ràpida — Bloc 5</h4>
+          <details>
+            <summary>1. Per què una cambra multisafates (Howard) és més eficient que una cambra convencional del mateix volum exterior?</summary>
+            <div class="quiz-ans">Perquè les safates internes divideixen el cabal en seccions paral·leles, multiplicant l'àrea horitzontal de deposició i reduint dràsticament la distància vertical ($H$) que ha de recórrer cada partícula fins a sedimentar.</div>
+          </details>
+          <details>
+            <summary>2. Per què no podem augmentar indefinidament la velocitat d'entrada $u_c$ en un cicló per captar partícules cada vegada més fines?</summary>
+            <div class="quiz-ans">Perquè per sobre de $u_c \approx 30\ \text{m/s}$ la turbulència intensa re-arrossega les partícules ja separades a la paret cap a l'espiral ascendent (fent caure l'eficàcia) i dispara la pèrdua de càrrega ($\Delta P \propto u_c^2 &gt; 2500\ \text{Pa}$).</div>
+          </details>
+          <details>
+            <summary>3. Si un corrent industrial conté partícules submicròniques ($&lt;1\ \mu\text{m}$) i gasos àcids corrosius a alta temperatura, quins avantatges i inconvenients té un rentador Venturi enfront d'un filtre de mànigues?</summary>
+            <div class="quiz-ans">El <strong>Venturi</strong> pot eliminar gasos àcids i partícules alhora, refredar el gas i reduir el risc d'explosió, però consumeix molta energia ($\Delta P &gt; 3750\ \text{Pa}$) i genera un efluent líquid contaminat. El <strong>filtre de mànigues</strong> treballa en sec amb menor $\Delta P$ i $\eta \approx 99\%$, però és vulnerable a altes temperatures, atac químic i condensacions àcides (i per si sol no elimina gasos llevat d'injecció seca de reactiu).</div>
+          </details>
+          <details>
+            <summary>4. Per a què serveixen la relació $D_{\text{col}} \ge 8\,d_{\text{rebliment}}$ i els redistribuïdors cada $4\text{–}5\ \text{m}$ en una columna d'absorció?</summary>
+            <div class="quiz-ans">Per evitar la <strong>canalització del líquid</strong> cap a les parets de la columna, garantint que tota la superfície activa del rebliment romangui mullada i en contacte íntim amb el gas ascendent.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 6: FITXA RESUM VISUAL D'1 PÀGINA (A4) -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Fitxa Resum Visual · 1 Pàgina A4</span>
+          <span class="badge badge-slate">TMAiS · Tema 3 (Part 1)</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">06</span> Mapa condensat de repàs ràpid (5 minuts)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Conceptes clau i Smog</h4>
+            <ul>
+              <li><strong>Emissió</strong> (en xemeneia, $\text{mg/Nm}^3$) $\xrightarrow{\text{transmissió}}$ <strong>Immissió</strong> (en aire ambient, $\mu\text{g/m}^3$, independent del focus).</li>
+              <li><strong>Primaris</strong> (emesos: $\text{SO}_2, \text{NO}, \text{CO}, \text{PST}, \text{H}_2\text{S}$) vs. <strong>Secundaris</strong> (reacció atm.: $\text{O}_3, \text{H}_2\text{SO}_4, \text{HNO}_3, \text{PAN}$).</li>
+              <li><strong>Smog fotoquímic:</strong> estiu ($24\text{–}32\ ^\circ\text{C}$), HR $&lt;50\%$, llum UV, dominat per <em>secundaris</em> ($\text{O}_3, \text{NO}_2, \text{PAN}$).</li>
+              <li><strong>Smog sulfurós:</strong> hivern ($-1\text{ a }+4\ ^\circ\text{C}$), HR $\approx 85\%$, vis. $30\ \text{m}$, dominat per <em>primaris</em> ($\text{SO}_2, \text{CO}$, partícules).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Efectes globals i Dades 2026</h4>
+            <ul>
+              <li><strong>Pluja àcida:</strong> pluja neta $\text{pH} \approx 5{,}5$ ($\text{CO}_2$); àcida per $\text{H}_2\text{SO}_4$ i $\text{HNO}_3$. Emissions $\text{SO}_2$ UE: $-80\text{–}90\%$ des de 1990.</li>
+              <li><strong>Capa d'ozó ($19\text{–}23\ \text{km}$):</strong> $\text{Cl}^\bullet$ catalític de CFC ($2\text{O}_3 \to 3\text{O}_2$). Recuperació WMO: ~2040 global / ~2066 Antàrtida.</li>
+              <li><strong>GEH (WMO 2026 / AR6):</strong> $\text{CO}_2 \approx 427\ \text{ppm}$ (diap: 356/390); $\text{CH}_4 \approx 1{,}95\ \text{ppm}$ (GWP 27–30); $\text{N}_2\text{O}$ (GWP 273).</li>
+              <li><strong>Normativa UE 2026:</strong> Dir. Qualitat Aire 2024/2881 (2030: $\text{PM}_{2.5}\le 10$, $\text{PM}_{10}\le 20$, $\text{NO}_2\le 20\ \mu\text{g/m}^3$); Fit for 55 ($-55\%$ 2030, $-90\%$ 2040, neutre 2050); IED 2.0 (MTD).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Vigilància (XVPCA) i ICQA</h4>
+            <ul>
+              <li><strong>Partícules:</strong> mostreig <em>isocinètic</em> + gravimetria. <strong>COV:</strong> detector FID. <strong>Opacitat:</strong> escala Bacharach. <strong>Metalls/dioxines:</strong> filtre + solució captadora.</li>
+              <li><strong>ICQA clàssic (ETSEIB):</strong> adimensional, 5 contaminants ($\text{CO}, \text{NO}_2, \text{SO}_2, \text{O}_3, \text{PM}_{10}$). <strong>NO és una mitjana:</strong> $\text{ICQA} = \min(\text{ICQA}_i)$.</li>
+              <li><strong>Frontera 0:</strong> $\text{ICQA} \ge 0$ compleix límits (Bona $\ge 50$, Millorable $0\text{–}50$); $\text{ICQA} &lt; 0$ (Pobra) supera almenys un límit.</li>
+              <li><strong>ICA vigent:</strong> 6 categories (Bona → Extremadament desfavorable), afegeix $\text{PM}_{2.5}$, mateixa regla del pitjor contaminant.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Fórmules clau de depuració</h4>
+            <ul>
+              <li><strong>Cambra sed.:</strong> $u_t = \dfrac{g d_p^2 \rho_p}{18\mu}$, $u_x = \dfrac{Q}{B H N_c}$ ($0{,}5\text{–}3\ \text{m/s}$), $\eta = 0{,}6\dfrac{L d_p^2 \rho_p g B N_c}{18 Q \mu}$, rel. disseny $= L/H$.</li>
+              <li><strong>Cicló:</strong> $u_c = \dfrac{Q}{a b N_c}$ ($15\text{–}30\ \text{m/s}$), $\Delta P = 0{,}5\rho u_c^2 N_H &lt; 2500\ \text{Pa}$, $d_l = \sqrt{\dfrac{9 b \mu}{n(\rho_p-\rho)\pi u_c}}$.</li>
+              <li><strong>Tall:</strong> Zenz $d_{50}=d_l$; Lapple $d_{50}=d_l/\sqrt{2}$ i $\eta_i = [1+(d_i/d_{50})^{-2}]^{-1}$. Total: $\eta_T = \sum \eta_i m_i$.</li>
+              <li><strong>Absorció:</strong> $D_{\text{col}} \ge 8\,d_{\text{rebliment}}$, redistribuïdors cada $4\text{–}5\ \text{m}$; millora en baixar $T$ i pujar $P$ i àrea activa.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin:8px 0 10px;">
+          <table style="font-size:0.78rem;">
+            <thead>
+              <tr>
+                <th>Equip de partícules</th>
+                <th class="num">$d_p$ mín.</th>
+                <th class="num">$\Delta P$ típica</th>
+                <th class="num">$v$ gas</th>
+                <th class="num">$\eta$ típica</th>
+                <th>Límit crític / Trampa habitual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cambra sedimentació</strong></td>
+                <td class="num">$&gt;50\ \mu\text{m}$</td>
+                <td class="num">$&lt;50\ \text{Pa}$</td>
+                <td class="num">$0{,}5\text{–}3\ \text{m/s}$</td>
+                <td class="num">$&lt;50\%$</td>
+                <td>Requereix <strong>règim laminar</strong> i $\rho_p &gt; \rho$; gran espai.</td>
+              </tr>
+              <tr>
+                <td><strong>Cicló</strong></td>
+                <td class="num">$&gt;5\ \mu\text{m}$</td>
+                <td class="num">$&lt;2500\ \text{Pa}$</td>
+                <td class="num">$15\text{–}30\ \text{m/s}$</td>
+                <td class="num">$50\text{–}95\%$</td>
+                <td>Si $u_c &gt; 30\ \text{m/s}$ cau $\eta$ per <strong>re-arrossegament</strong>; major conc. pols puja $\eta$.</td>
+              </tr>
+              <tr>
+                <td><strong>Torre polv. / Venturi</strong></td>
+                <td class="num">$10$ / $&gt;0{,}5\ \mu\text{m}$</td>
+                <td class="num">$&lt;1250$ / $&gt;3750\ \text{Pa}$</td>
+                <td class="num">$60\text{–}250\ \text{m/s}$ (Vent.)</td>
+                <td class="num">$&lt;80$ / $&lt;99\%$</td>
+                <td>Capta pols + gasos àcids, però genera <strong>efluent líquid</strong> i corrosió.</td>
+              </tr>
+              <tr>
+                <td><strong>Filtre de mànigues</strong></td>
+                <td class="num">$&lt;1\ \mu\text{m}$</td>
+                <td class="num">$500\text{–}2000\ \text{Pa}$</td>
+                <td class="num">$0{,}005\text{–}0{,}03\ \text{m/s}$</td>
+                <td class="num">$\approx 99\%$</td>
+                <td>Sensible a $T_{\text{màx}}$ ($100\text{–}450\ ^\circ\text{C}$), atac químic i <strong>condensació</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Electrofiltre (ESP)</strong></td>
+                <td class="num">$&lt;1\ \mu\text{m}$</td>
+                <td class="num">$50\text{–}250\ \text{Pa}$</td>
+                <td class="num">$0{,}6\text{–}3\ \text{m/s}$</td>
+                <td class="num">$\approx 99\%$</td>
+                <td>$10\text{–}60\ \text{kV}$, CAPEX molt alt; vapor $\text{H}_2\text{O}$ millora conductivitat.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </article>
+</template>
+
+<script>
+  (function () {
+    const tocNav = document.getElementById('toc-nav');
+    const mainEl = document.getElementById('main-content');
+    const tocBtn = document.getElementById('toggle-toc-btn');
+    const langBtn = document.getElementById('toggle-lang-btn');
+
+    const esTocHTML = tocNav.innerHTML;
+    const esMainHTML = mainEl.innerHTML;
+    let currentLang = 'es';
+
+    function renderMath() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function updateTocBtnLabel() {
+      const hidden = document.body.classList.contains('toc-hidden');
+      if (currentLang === 'es') {
+        tocBtn.textContent = hidden ? '☰ Mostrar índice' : '☰ Ocultar índice';
+      } else {
+        tocBtn.textContent = hidden ? '☰ Mostrar índex' : '☰ Ocultar índex';
+      }
+    }
+
+    tocBtn.addEventListener('click', () => {
+      document.body.classList.toggle('toc-hidden');
+      updateTocBtnLabel();
+    });
+
+    langBtn.addEventListener('click', () => {
+      if (currentLang === 'es') {
+        tocNav.innerHTML = document.getElementById('tpl-ca-toc').innerHTML;
+        mainEl.innerHTML = document.getElementById('tpl-ca-main').innerHTML;
+        document.documentElement.lang = 'ca';
+        currentLang = 'ca';
+        langBtn.textContent = '🌐 Español (ES)';
+      } else {
+        tocNav.innerHTML = esTocHTML;
+        mainEl.innerHTML = esMainHTML;
+        document.documentElement.lang = 'es';
+        currentLang = 'es';
+        langBtn.textContent = '🌐 Català (CA)';
+      }
+      updateTocBtnLabel();
+      renderMath();
+    });
+
+    window.addEventListener('DOMContentLoaded', renderMath);
+    window.addEventListener('load', renderMath);
+  })();
+</script>
 </body>
 </html>
