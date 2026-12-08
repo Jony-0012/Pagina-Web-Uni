@@ -11,7 +11,13 @@ Portal web estático que unifica y publica automáticamente en **GitHub Pages** 
 - **TEQ — Tècniques Estadístiques de la Qualitat** (`TEQ/`)
 
 ## Cómo añadir nuevos apuntes
-1. Coloca tus archivos `.pdf` o `.html` dentro de la carpeta de la asignatura y su bloque correspondiente (`teoria_explicada/`, `teoria_professorat/`, `problemes/` o `exercicis_resolts/`, `enunciats_examens/` o `examens_resolts/`, `altres/`).
+1. Coloca tus archivos `.pdf`, `.html` o audios dentro de la carpeta de la asignatura y su bloque correspondiente:
+   - **Teoría** (`teoria/`):
+     - `teoria/teoria_explicada/` (tus apuntes en `.html`/`.pdf`)
+     - `teoria/teoria_professorat/` (diapositivas o material docente)
+     - `teoria/audios/` (`.mp3`, `.m4a`, `.wav`, `.ogg`, etc.)
+     - `teoria/videos.txt` (enlaces de YouTube por tema o URL de playlist: `playlist: https://www.youtube.com/playlist?list=...` o `Tema 1 | https://youtu.be/...`)
+   - **Otros bloques**: `exercicis/` o `problemes/`, `examens/`, `altres/`.
    - Si subes un `.html` y un `.pdf` con el **mismo nombre base** en la misma carpeta (ej. `tema_8_estudis_rr.html` y `tema_8_estudis_rr.pdf`), el portal los fusionará automáticamente en una sola tarjeta con **Leer en web** + **Descargar PDF**.
    - Las carpetas auxiliares (`img/`, `_fuentes_latex/`, `scripts_calculo/`, o cualquier carpeta que empiece por `_` o `.`) se ignoran automáticamente en el catálogo, pero las imágenes relativas `img/...` de cada HTML siguen funcionando sin cambios.
 2. Haz `git add`, `git commit` y `git push` a `main`.

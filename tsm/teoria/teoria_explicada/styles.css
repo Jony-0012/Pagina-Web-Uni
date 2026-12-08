@@ -1,0 +1,607 @@
+/* ==========================================================================
+   TSM - Tecnología y Selección de Materiales (ETSEIB - UPC)
+   Hoja de estilos maestra para apuntes modulares HTML5 + SVG
+   ========================================================================== */
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #1e293b;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+
+  --primary: #0f4c81;       /* Azul UPC / Ingeniería */
+  --primary-dark: #093257;
+  --primary-soft: #e8f1fa;
+
+  --concept-bg: #eff6ff;
+  --concept-border: #2563eb;
+  --concept-title: #1d4ed8;
+
+  --formula-bg: #f5f3ff;
+  --formula-border: #7c3aed;
+  --formula-title: #5b21b6;
+
+  --exam-bg: #fff7ed;
+  --exam-border: #ea580c;
+  --exam-title: #c2410c;
+
+  --industry-bg: #ecfdf5;
+  --industry-border: #059669;
+  --industry-title: #047857;
+
+  --synthesis-bg: #f8fafc;
+  --synthesis-border: #0f4c81;
+
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --sidebar-w: 275px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ---------- Top Navigation Bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--primary-dark);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-brand {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+
+.topbar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.topbar-nav a {
+  color: #dbeafe;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.topbar-nav a:hover,
+.topbar-nav a.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.btn-toggle {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- Layout: Sidebar + Content ---------- */
+.layout {
+  display: flex;
+  max-width: 1420px;
+  margin: 0 auto;
+  min-height: calc(100vh - 52px);
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border-light);
+  padding: 20px 16px;
+  position: sticky;
+  top: 52px;
+  height: calc(100vh - 52px);
+  overflow-y: auto;
+}
+
+body.sidebar-hidden .sidebar {
+  display: none;
+}
+
+.sidebar h3 {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin-bottom: 4px;
+}
+
+.toc-list a {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.toc-list a:hover {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.toc-list .toc-sub {
+  padding-left: 18px;
+  font-size: 0.83rem;
+}
+
+.toc-list .toc-synth {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 36px 56px;
+}
+
+.doc-container {
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 36px 44px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Hero / Header ---------- */
+.topic-header {
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+}
+
+.topic-kicker {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.topic-header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--primary-dark);
+}
+
+.topic-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ---------- Headings ---------- */
+h2 {
+  margin-top: 38px;
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border-light);
+  color: var(--primary-dark);
+  font-size: 1.45rem;
+}
+
+h3 {
+  margin-top: 24px;
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-size: 1.16rem;
+}
+
+h4 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 1.02rem;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+ul, ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 5px;
+}
+
+code {
+  font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+  font-size: 0.9em;
+  background: var(--surface-alt);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #0f172a;
+}
+
+/* ---------- Callout Blocks ---------- */
+.callout {
+  border-left: 5px solid;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 14px 18px;
+  margin: 18px 0;
+  break-inside: avoid;
+}
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.callout.concept {
+  background: var(--concept-bg);
+  border-color: var(--concept-border);
+}
+.callout.concept .callout-title { color: var(--concept-title); }
+
+.callout.formula {
+  background: var(--formula-bg);
+  border-color: var(--formula-border);
+}
+.callout.formula .callout-title { color: var(--formula-title); }
+
+.callout.exam {
+  background: var(--exam-bg);
+  border-color: var(--exam-border);
+}
+.callout.exam .callout-title { color: var(--exam-title); }
+
+.callout.industry {
+  background: var(--industry-bg);
+  border-color: var(--industry-border);
+}
+.callout.industry .callout-title { color: var(--industry-title); }
+
+/* ---------- Equations & Variables ---------- */
+.eq-display {
+  background: #ffffff;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  text-align: center;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.12rem;
+  color: #1e1b4b;
+  overflow-x: auto;
+}
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-size: 0.92em;
+}
+.frac .num {
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 4px 2px;
+  line-height: 1.15;
+}
+.frac .den {
+  padding: 2px 4px 0;
+  line-height: 1.15;
+}
+
+.vars-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.93rem;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  background: #ffffff;
+}
+
+th, td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+th:last-child, td:last-child {
+  border-right: none;
+}
+
+thead th {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Figures & SVGs ---------- */
+.figure-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 18px 0;
+  break-inside: avoid;
+}
+
+.figure-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.figure-caption {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.reading-guide {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 10px;
+  font-size: 0.92rem;
+}
+
+.reading-guide strong {
+  color: var(--primary-dark);
+}
+
+/* ---------- Synthesis Section (Cierre obligatorio) ---------- */
+.synthesis-section {
+  margin-top: 34px;
+  padding: 24px 26px;
+  background: var(--synthesis-bg);
+  border: 2px solid var(--synthesis-border);
+  border-radius: 12px;
+  break-inside: avoid-page;
+}
+
+.synthesis-section h2,
+.synthesis-section h3.synth-heading {
+  margin-top: 0;
+  color: var(--primary-dark);
+  border-bottom: 2px solid var(--primary-soft);
+  padding-bottom: 8px;
+}
+
+.unforgettable-box {
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+
+.unforgettable-box h4 {
+  margin-top: 0;
+  color: #92400e;
+  font-size: 1.02rem;
+}
+
+.unforgettable-box ol {
+  margin-bottom: 0;
+}
+
+/* ---------- Subtopic Divider (Tema 5) ---------- */
+.subtopic-block {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 4px solid var(--primary-soft);
+}
+
+.subtopic-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+/* ---------- Index Cards (index.html) ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.topic-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 76, 129, 0.12);
+}
+
+.topic-card h3 {
+  margin: 6px 0 8px;
+  font-size: 1.12rem;
+}
+
+.topic-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.topic-card .card-link {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--primary);
+}
+
+/* ---------- Footer Pager ---------- */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.pager a {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.pager a:hover {
+  background: #d0e3f7;
+}
+
+/* ---------- Responsive & Print ---------- */
+@media (max-width: 960px) {
+  .sidebar {
+    display: none;
+  }
+  .main-content {
+    padding: 16px;
+  }
+  .doc-container {
+    padding: 22px 18px;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    font-size: 11pt;
+  }
+  .topbar, .sidebar, .pager, .btn-toggle {
+    display: none !important;
+  }
+  .main-content {
+    padding: 0;
+  }
+  .doc-container {
+    max-width: 100%;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .figure-card, .callout, .unforgettable-box, .table-wrap, .topic-card {
+    break-inside: avoid;
+  }
+}

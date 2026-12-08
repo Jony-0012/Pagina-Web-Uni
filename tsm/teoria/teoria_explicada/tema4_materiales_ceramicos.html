@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 4: Materiales cerámicos — Apuntes TSM (ETSEIB - UPC)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn-toggle" onclick="document.body.classList.toggle('sidebar-hidden')">☰ Índice</button>
+      <a class="topbar-brand" href="index.html">TSM · ETSEIB-UPC</a>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tema1_materiales_ferricos.html">Tema 1</a>
+      <a href="tema2_aleaciones_ligeras.html">Tema 2</a>
+      <a href="tema3_conformado_fundicion.html">Tema 3</a>
+      <a class="active" href="tema4_materiales_ceramicos.html">Tema 4</a>
+      <a href="tema5_fallos_y_tratamientos.html">Tema 5</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Tema 4 · Contenido</h3>
+      <ul class="toc-list">
+        <li><a href="#enlace-propiedades">1. Enlace iónico-covalente y propiedades</a></li>
+        <li><a href="#clasificacion-ceramicos">2. Vidrios, tradicionales y técnicas</a></li>
+        <li><a class="toc-sub" href="#tradicionales">2.1 Vidrios y cerámicas tradicionales</a></li>
+        <li><a class="toc-sub" href="#avanzadas">2.2 Cerámicas avanzadas y herramientas</a></li>
+        <li><a href="#circonia-psz">3. Tenacificación de la circonia (PSZ)</a></li>
+        <li><a href="#flexion-weibull">4. Flexión, porosidad y estadística de Weibull</a></li>
+        <li><a href="#conformado-tecnicas">5. Conformado de cerámicas técnicas</a></li>
+        <li><a class="toc-synth" href="#sintesis-t4">★ Resumen visual y síntesis rápida</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <article class="doc-container">
+        <div class="topic-header">
+          <span class="topic-kicker">Tema 4 · Primera / Segunda Parte</span>
+          <h1>Materiales cerámicos: Propiedades, fiabilidad y conformado</h1>
+          <p class="topic-subtitle">Enlace atómico, cerámicas tradicionales vs. avanzadas, circonia tenacificada, ensayos de flexión, estadística de Weibull y conformado de polvos (CIP, HIP, CIM).</p>
+        </div>
+
+        <!-- SECCIÓN 1 -->
+        <h2 id="enlace-propiedades">1. Enlace iónico-covalente y propiedades derivadas</h2>
+        <p>Los materiales cerámicos son sólidos inorgánicos formados generalmente por la combinación de elementos metálicos y no metálicos. Su enlace químico es <strong>mayoritariamente iónico con cierto carácter covalente</strong> (o predominantemente covalente en carburos/nitruros como el SiC), lo que explica casi todo su comportamiento macroscópico.</p>
+
+        <div class="callout formula">
+          <div class="callout-title">📐 Fórmula fundamental · Carácter del enlace cerámico (Callister)</div>
+          <div class="eq-display">
+            Fracción de enlace covalente = exp( −0,25 · ΔE<sup>2</sup> )
+            &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            % carácter iónico = [ 1 − exp(−0,25 · ΔE<sup>2</sup>) ] × 100
+          </div>
+          <ul class="vars-list">
+            <li><code>ΔE = |E<sub>A</sub> − E<sub>B</sub>|</code>: diferencia de electronegatividad de Pauling entre los elementos (adimensional).</li>
+            <li><em>Ejemplo:</em> en <strong>CaF₂</strong> (Ca = 1,0; F = 4,0 → Δ<em>E</em> = 3,0) el enlace es fuertemente iónico; en <strong>SiC</strong> (Si = 1,8; C = 2,5 → Δ<em>E</em> = 0,7) es mayoritariamente covalente.</li>
+          </ul>
+        </div>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Consecuencias del enlace y asimetría tracción–compresión</div>
+          <ul>
+            <li><strong>Aislantes térmicos y eléctricos:</strong> los electrones están fuertemente localizados en pares covalentes o iones; no hay electrones libres de conducción.</li>
+            <li><strong>Refractarios, rígidos y durísimos:</strong> enlaces muy profundos → altísimas temperaturas de fusión, módulo elástico elevado (<em>E</em> ≈ 100–1000 GPa en técnicas), dureza extrema (5.000–50.000 MPa) y tasas de desgaste bajísimas (10<sup>−10</sup>–10<sup>−8</sup> MPa<sup>−1</sup>).</li>
+            <li><strong>Ausencia de plasticidad a <em>T</em><sub>amb</sub>:</strong> en enlaces iónicos, deslizar un plano atómico enfrenta cargas del mismo signo (repulsión electrostática); en covalentes, exige romper enlaces direccionales. Por ello la curva σ–ε es lineal hasta rotura (baja tenacidad <em>K</em><sub>Ic</sub>).</li>
+            <li><strong>Compresión vs. Tracción (σ<sub>comp</sub> ≈ 15 · σ<sub>trac</sub>):</strong>
+              <ul>
+                <li><em>En tracción (170–200 MPa):</em> la grieta nuclea en el <strong>defecto mayor / más desfavorable</strong> y se propaga de forma <strong>inestable y catastrófica</strong>.</li>
+                <li><em>En compresión (770–3850 MPa):</em> las tracciones locales en los poros son pequeñas y las grietas avanzan de forma <strong>estable</strong>; el fallo depende del <em>número total de defectos</em> (acumulación hasta desmenuzarse).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN 2 -->
+        <h2 id="clasificacion-ceramicos">2. Clasificación: vidrios, tradicionales y avanzadas</h2>
+
+        <h3 id="tradicionales">2.1 Vidrios amorfos y cerámicas tradicionales</h3>
+        <ul>
+          <li><strong>Vidrios amorfos:</strong> sólidos no cristalinos basados en sílice (SiO₂) con aditivos fundentes para rebajar la temperatura de fusión (<em>T</em><sub>f</sub>).</li>
+          <li><strong>Cerámicas tradicionales (base silicatos):</strong> formuladas con tres materias primas minerales: <strong>arcilla / caolinita</strong> (Al₂O₃·2SiO₂·2H₂O, aporta plasticidad), <strong>sílice / cuarzo</strong> (SiO₂, esqueleto refractario) y <strong>feldespatos</strong> (K₂O·Al₂O₃·6SiO₂, fundente que vitrifica al cocer). Presentan tamaño de grano grueso, defectos de escala milimétrica y densidad del 80–90 % de la teórica (ladrillos, loza, porcelana aislante impermeable).</li>
+          <li><strong>Conformado hidroplástico y barbotina:</strong> la arcilla tiene estructura laminar unida por débiles fuerzas de Van der Waals; al añadir agua, ésta se intercala entre láminas permitiendo que deslicen bajo cizalla (plasticidad para <strong>extrusión</strong> de ladrillos/tuberías). Para sanitarios se usa colada en <strong>barbotina (<em>slip casting</em>)</strong>.</li>
+          <li><strong>Secado y sinterización (cocción a 900–1400 °C, siempre &lt; <em>T</em><sub>f</sub>):</strong> la pieza compactada (<em>cuerpo en verde</em>) se calienta para formar <strong>cuellos y puentes</strong> por difusión entre partículas, eliminando porosidad con una importante <strong>contracción dimensional</strong>. Un exceso de temperatura provoca crecimiento de grano y deformación; una temperatura insuficiente deja sinterización incompleta.</li>
+        </ul>
+
+        <h3 id="avanzadas">2.2 Cerámicas avanzadas (técnicas) y herramientas de corte</h3>
+        <p>Se fabrican a partir de polvos sintéticos de <strong>alta pureza</strong> y granulometría submicrométrica (<strong>&lt; 1 μm</strong>), obteniendo grano fino, defectos micrométricos y densidades <strong>&gt; 99 %</strong>. A diferencia de los metales (que pierden resistencia mucho antes de 1095 °C), conservan resistencia y rigidez a temperaturas extremas.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cerámica técnica</th>
+                <th>ρ (g/cm³)</th>
+                <th>σ a 20 °C (MPa)</th>
+                <th>σ a 1095 °C (MPa)</th>
+                <th>α (10<sup>−6</sup> °C<sup>−1</sup>) 20/1100 °C</th>
+                <th>Ventaja térmica / Aplicación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SiC</strong> (Carburo de silicio)</td>
+                <td>3,2</td>
+                <td>340 – 550</td>
+                <td><strong>340 – 550</strong> (hasta 1500 °C)</td>
+                <td>4,5 / 5,4</td>
+                <td>Mantiene dureza y abrasión hasta <strong>1500 °C</strong>; semiconductores potencia, toberas, abrasivos.</td>
+              </tr>
+              <tr>
+                <td><strong>Si₃N₄</strong> (Nitruro de silicio)</td>
+                <td>2,7 – 3,2</td>
+                <td>205 – 690</td>
+                <td><strong>205 – 690</strong> (hasta ~1200 °C)</td>
+                <td><strong>2,25 / 3,6</strong></td>
+                <td><strong>Mejor resistencia al choque térmico</strong> (α mínimo); rodamientos, válvulas, turbinas.</td>
+              </tr>
+              <tr>
+                <td><strong>ZrO₂</strong> (Circona tenaz PSZ)</td>
+                <td>5,8</td>
+                <td>345 – 620 (hasta ~1300)</td>
+                <td>150 – 400 (cae &gt;600 °C)</td>
+                <td>3,6 / 7,2</td>
+                <td><strong>Máxima tenacidad (<em>K</em><sub>Ic</sub> = 10 MPa√m)</strong> y baja conductividad térmica; barreras térmicas, implantes dentales.</td>
+              </tr>
+              <tr>
+                <td><strong>Al₂O₃</strong> (Alúmina)</td>
+                <td>4,0</td>
+                <td>Alta dureza (1900 HV)</td>
+                <td><em>T</em><sub>ox</sub> &gt; 2000 °C</td>
+                <td><em>K</em><sub>Ic</sub> = 3–5,3 MPa√m</td>
+                <td>Bujías, aislantes, plaquitas de corte, abrasivos, biocerámicas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>En <strong>herramientas de corte</strong> compiten la <strong>Al₂O₃</strong> (1900 HV, <em>K</em><sub>Ic</sub> = 3, <em>T</em><sub>ox</sub> &gt; 2000 °C), el <strong>Si₃N₄</strong> (1700 HV, <em>K</em><sub>Ic</sub> = 6, <em>T</em><sub>ox</sub> = 1300 °C), el <strong>PCBN</strong> (3700 HV, <em>K</em><sub>Ic</sub> = 5, <em>T</em><sub>ox</sub> = 1200 °C), el <strong>PCD</strong> (7000 HV, <em>K</em><sub>Ic</sub> = 5, pero oxida a 650 °C) y el <strong>metal duro WC-Co</strong> (1400 HV, mayor tenacidad <em>K</em><sub>Ic</sub> = 12, <em>T</em><sub>ox</sub> = 500 °C), además de recubrimientos de TiN.</p>
+
+        <!-- SECCIÓN 3 -->
+        <h2 id="circonia-psz">3. Mecanismo de tenacificación de la circonia estabilizada (ZrO₂/MgO)</h2>
+        <p>La circonia pura no sirve como monolítico porque al enfriar sufre transformaciones polimórficas (<code>Cúbica → 2370 °C → Tetragonal → 1170 °C → Monoclínica</code>) acompañadas de una <strong>dilatación volumétrica brusca (9 % en los apuntes de clase)</strong> que agrieta y rompe la pieza.</p>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Tenacificación por transformación (PSZ: ZrO₂ + ~8–11 % mol MgO)</div>
+          <ol>
+            <li><strong>Sinterización a 1800 °C y enfriamiento rápido:</strong> retiene una matriz <strong>cúbica metaestable</strong> de ZrO₂–MgO.</li>
+            <li><strong>Envejecimiento térmico a 1400 °C:</strong> precipitan partículas finas y metaestables con estructura <strong>tetragonal</strong> dispersas dentro de la matriz cúbica.</li>
+            <li><strong>Efecto frente a una grieta en servicio:</strong> cuando una grieta avanza, el campo de tensiones en su punta dispara la transformación martensítica local <strong>Tetragonal → Monoclínica</strong>. La expansión volumétrica asociada (<strong>9 %</strong>) genera tensiones locales de <strong>compresión</strong> que cierran la punta de la grieta y frenan su propagación, elevando la tenacidad hasta <strong><em>K</em><sub>Ic</sub> = 10 MPa√m</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="callout exam">
+          <div class="callout-title">⚠️ Trampa de examen · Límite térmico de la ZrO₂</div>
+          <p>Aunque la ZrO₂ tiene la mayor resistencia mecánica y tenacidad a temperatura ambiente, pierde su resistencia rápidamente por encima de <strong>600 °C</strong> (cae casi a cero hacia 1050 °C porque la fase tetragonal deja de ser metaestable frente a la transformación). Para servicio estructural a 1000–1500 °C hay que elegir <strong>Si₃N₄</strong> (hasta ~1200 °C) o <strong>SiC</strong> (hasta ~1500 °C).</p>
+        </div>
+
+        <!-- SECCIÓN 4 -->
+        <h2 id="flexion-weibull">4. Caracterización mecánica, porosidad y estadística de Weibull</h2>
+        <p>En materiales cerámicos <strong>no se realizan ensayos de tracción uniaxial estándar</strong>: son tan frágiles que cualquier mínima desalineación o apriete en las mordazas rompe la probeta por la zona de sujeción (además, en cerámicas límite elástico, resistencia máxima y rotura coinciden). Por ello se emplean <strong>ensayos de flexión a 3 puntos</strong> o <strong>a 4 puntos</strong> (ventaja de 4 puntos en tercios: entre los dos punzones centrales el esfuerzo cortante es nulo y toda esa zona soporta momento flector puro).</p>
+
+        <div class="callout formula">
+          <div class="callout-title">📐 Fórmulas fundamentales · Flexión, Porosidad y Distribución de Weibull</div>
+          <div class="eq-display">
+            <strong>Flexión 3 puntos:</strong> &nbsp;
+            σ<sub>f, rect</sub> = <span class="frac"><span class="num">3 · F · L</span><span class="den">2 · b · d<sup>2</sup></span></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            σ<sub>f, circ</sub> = <span class="frac"><span class="num">F · L</span><span class="den">π · R<sup>3</sup></span></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <strong>4 puntos (tercios):</strong> &nbsp;
+            σ<sub>f</sub> = <span class="frac"><span class="num">F · L</span><span class="den">b · h<sup>2</sup></span></span>
+          </div>
+          <div class="eq-display">
+            <strong>Porosidad (fracción P):</strong> &nbsp;
+            σ<sub>máx</sub> = σ<sub>sólido</sub> · e<sup>−n·P</sup>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            E = E<sub>sólido</sub> · (1 − 1,9·P + 0,9·P<sup>2</sup>)
+          </div>
+          <div class="eq-display">
+            <strong>Weibull:</strong> &nbsp;
+            P<sub>s</sub> = exp[ −(σ / σ<sub>0</sub>)<sup>m</sup> ]
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            P<sub>f</sub> = 1 − P<sub>s</sub> = 1 − exp[ −(σ / σ<sub>0</sub>)<sup>m</sup> ]
+          </div>
+          <div class="eq-display">
+            <strong>Linealización:</strong> &nbsp;
+            ln[ −ln(1 − P<sub>f</sub>) ] = ln[ −ln(P<sub>s</sub>) ] = m · ln(σ) − m · ln(σ<sub>0</sub>)
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            P<sub>f, i</sub> = <span class="frac"><span class="num">i</span><span class="den">N + 1</span></span>
+          </div>
+          <ul class="vars-list">
+            <li><code>F</code>: carga de rotura (N); <code>L</code>: distancia entre apoyos inferiores (mm); <code>b, d (o h)</code>: ancho y canto/espesor (mm); <code>R</code>: <strong>radio</strong> de sección circular (mm). Con N y mm, σ sale directo en <strong>MPa</strong>.</li>
+            <li><code>P</code>: fracción volumétrica de porosidad (0 a 1); <code>n</code>: constante empírica (~4–7).</li>
+            <li><code>P<sub>f</sub></code>: probabilidad acumulada de fallo; <code>P<sub>s</sub></code>: probabilidad de supervivencia; <code>i</code>: rango tras ordenar las <em>N</em> probetas de <strong>menor a mayor tensión</strong>.</li>
+            <li><code>m</code>: <strong>módulo de Weibull</strong> (pendiente de la recta, adimensional); <code>σ<sub>0</sub></code>: <strong>tensión característica</strong> (MPa), exp(−<em>b</em>/<em>m</em>).</li>
+          </ul>
+        </div>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Modelo del eslabón más débil, <span style="text-transform:none"><em>m</em> y σ₀</span></div>
+          <ul>
+            <li><strong>Eslabón más débil:</strong> una pieza cerámica es como una cadena de defectos: falla cuando la tensión alcanza el valor crítico en su defecto más grave. Por eso la dispersión de resistencias entre probetas idénticas es enorme y la resistencia disminuye al aumentar el tamaño/volumen ensayado.</li>
+            <li><strong>Significado de <em>m</em>:</strong> mide la <strong>homogeneidad y fiabilidad</strong> (dispersión estrecha = <em>m</em> alto; dispersión grande = <em>m</em> bajo), <strong>NO la resistencia media</strong>. Valores típicos: cerámicas tradicionales <strong><em>m</em> = 3–5</strong>; cerámicas técnicas <strong><em>m</em> ≈ 10</strong>; metales <strong><em>m</em> ≈ 100</strong>.</li>
+            <li><strong>Significado de σ₀:</strong> tensión para la cual la probabilidad de supervivencia es <code>P<sub>s</sub> = 1/e ≈ 36,8 %</code> (es decir, <strong><em>P</em><sub>f</sub> ≈ 63,2 %</strong> de las probetas han roto), NO es la mediana (50 %).</li>
+            <li><strong>Probabilidades de fallo asumibles en diseño:</strong> no peligrosa/decorativa (10<sup>−1</sup>), peligrosa/caja cambios coche (10<sup>−3</sup>), crítica/cable ascensor (10<sup>−6</sup>), catastrófica/central nuclear (10<sup>−9</sup>).</li>
+          </ul>
+        </div>
+
+        <div class="callout exam">
+          <div class="callout-title">⚠️ Reglas prácticas de examen · Problemas de Flexión y Weibull</div>
+          <ul>
+            <li><strong>Radio vs. Diámetro:</strong> en barras circulares (ej. vidrio o tiza en práctica P4) el enunciado suele dar <em>D</em>; ¡recuerda dividir entre 2 para meter <em>R</em> en <code>FL / (πR³)</code>!</li>
+            <li><strong>Ordenación y estimador:</strong> ordena las tensiones de rotura de <strong>menor a mayor</strong> (<em>i</em> = 1, 2, …, <em>N</em>) y calcula <code>P<sub>f</sub> = i / (N + 1)</code> (criterio oficial de las diapositivas y la práctica de tiza).</li>
+            <li><strong>Muestras pequeñas:</strong> como en el problema de clase con <em>N</em> = 5 muestras, aunque el cálculo dé <em>P</em><sub>f</sub> &lt; <em>P</em><sub>f, admisible</sub>, hay que señalar críticamente que <strong><em>N</em> = 5 es estadísticamente poco representativo</strong> para extrapolar colas de 10<sup>−4</sup>–10<sup>−6</sup>.</li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN 5 -->
+        <h2 id="conformado-tecnicas">5. Conformado de cerámicas técnicas</h2>
+        <p>Las cerámicas técnicas carecen de la plasticidad de la arcilla húmeda, por lo que se conforman partiendo de polvos finos con aglomerantes orgánicos temporales mediante técnicas de compactación o inyección seguidas de sinterización:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Técnica</th>
+                <th>Principio de funcionamiento</th>
+                <th>Ventajas / Limitaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Prensado uniaxial</strong></td>
+                <td>Compactación del polvo dentro de matriz rígida mediante punzones en una dirección.</td>
+                <td>Rápido y económico para geometrías sencillas, pero genera <strong>densidad no uniforme</strong> por fricción con las paredes y limita tamaño/forma.</td>
+              </tr>
+              <tr>
+                <td><strong>CIP (Prensado Isostático en Frío)</strong></td>
+                <td>Polvo en molde elastomérico flexible sumergido en <strong>líquido</strong> a presión a <em>T</em><sub>amb</sub>.</td>
+                <td>Presión uniforme en todas direcciones → <strong>cuerpo en verde poroso pero homogéneo</strong> para formas complejas.</td>
+              </tr>
+              <tr>
+                <td><strong>HIP (Prensado Isostático en Caliente)</strong></td>
+                <td>Pieza sometida simultáneamente a alta presión de <strong>gas inerte (Argón)</strong> y alta temperatura.</td>
+                <td>Elimina la porosidad residual logrando densidades finales <strong>&gt; 99 %</strong> de la teórica y máximo módulo de Weibull.</td>
+              </tr>
+              <tr>
+                <td><strong>CIM / PIM (Moldeo por inyección de cerámicas)</strong></td>
+                <td>4 etapas: 1) Mezclado polvo + ligante termoplástico (<em>binder</em>) → <strong><em>feedstock</em></strong>; 2) Inyección → <strong>pieza en verde</strong>; 3) Eliminación del ligante (disolvente/térmica) → <strong>pieza en marrón</strong>; 4) <strong>Sinterización</strong> (contracción) → pieza final.</td>
+                <td>Permite fabricar en serie piezas de <strong>geometría muy compleja</strong>, alta precisión dimensional y alta densidad final.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- RESUMEN VISUAL Y SÍNTESIS RÁPIDA -->
+        <section id="sintesis-t4" class="synthesis-section">
+          <h2>Resumen visual y síntesis rápida — Tema 4</h2>
+
+          <h3>1. Mapa conceptual del Tema 4</h3>
+          <figure class="figure-card">
+            <svg viewBox="0 0 900 375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceptual Tema 4 Cerámicos">
+              <rect width="900" height="375" fill="#ffffff"/>
+              <rect x="330" y="14" width="240" height="44" rx="10" fill="#093257"/>
+              <text x="450" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">MATERIALES CERÁMICOS</text>
+
+              <line x1="450" y1="58" x2="450" y2="85" stroke="#64748b" stroke-width="2"/>
+              <line x1="150" y1="85" x2="750" y2="85" stroke="#64748b" stroke-width="2"/>
+              <line x1="150" y1="85" x2="150" y2="108" stroke="#64748b" stroke-width="2"/>
+              <line x1="450" y1="85" x2="450" y2="108" stroke="#64748b" stroke-width="2"/>
+              <line x1="750" y1="85" x2="750" y2="108" stroke="#64748b" stroke-width="2"/>
+
+              <!-- Rama 1 -->
+              <rect x="25" y="108" width="250" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="150" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">ENLACE Y FAMILIAS</text>
+              <rect x="25" y="160" width="250" height="192" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+              <text x="38" y="184" font-size="11" fill="#334155">• <tspan font-weight="700">Enlace iónico-covalente</tspan> (e⁻⁰,²⁵ΔE²)</text>
+              <text x="46" y="201" font-size="10.8" fill="#475569">Aislantes, duros, rígidos, frágiles</text>
+              <text x="46" y="218" font-size="10.8" fill="#475569">σ_comp ≈ 15 · σ_trac (defecto máx vs N)</text>
+              <text x="38" y="242" font-size="11" fill="#334155">• <tspan font-weight="700">Vidrios</tspan> (amorfos) y <tspan font-weight="700">Tradicionales</tspan></text>
+              <text x="46" y="259" font-size="10.8" fill="#475569">Arcilla+SiO₂+feldespato (hidroplástico)</text>
+              <text x="38" y="282" font-size="11" fill="#334155">• <tspan font-weight="700">Técnicas (&lt;1 μm, &gt;99% dens.):</tspan></text>
+              <text x="46" y="299" font-size="10.8" fill="#475569">SiC (1500°C), Si₃N₄ (choque térm.), Al₂O₃</text>
+              <text x="46" y="316" font-size="10.8" fill="#047857"><tspan font-weight="700">ZrO₂-MgO (PSZ):</tspan> t→m (+9%) tenacifica</text>
+
+              <!-- Rama 2 -->
+              <rect x="325" y="108" width="250" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="450" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">FIABILIDAD Y WEIBULL</text>
+              <rect x="325" y="160" width="250" height="192" rx="8" fill="#f8fafc" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text x="338" y="184" font-size="11" fill="#334155">• <tspan font-weight="700">Flexión 3 ptos:</tspan> 3FL/2bd² o FL/πR³</text>
+              <text x="338" y="203" font-size="11" fill="#334155">• <tspan font-weight="700">Flexión 4 ptos:</tspan> FL/bh² (sin cortante)</text>
+              <text x="338" y="222" font-size="11" fill="#334155">• <tspan font-weight="700">Porosidad P:</tspan> σ = σ₀e⁻ⁿᴾ; E baja</text>
+              <text x="338" y="246" font-size="11" font-weight="700" fill="#5b21b6">Modelo eslabón más débil:</text>
+              <text x="346" y="264" font-size="10.8" fill="#334155">Ps = exp[−(σ/σ₀)ᵐ], Pf = i/(N+1)</text>
+              <text x="346" y="282" font-size="10.8" fill="#334155"><tspan font-weight="700">m</tspan>: fiabilidad/dispersión (trad 3–5, téc ~10)</text>
+              <text x="346" y="300" font-size="10.8" fill="#334155"><tspan font-weight="700">σ₀</tspan>: tensión a Ps = 36,8 % (Pf = 63,2 %)</text>
+              <text x="346" y="318" font-size="10.8" fill="#b45309">Diseño Pf: 10⁻¹ a 10⁻⁹ según criticidad</text>
+
+              <!-- Rama 3 -->
+              <rect x="625" y="108" width="250" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="750" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">CONFORMADO TÉCNICO</text>
+              <rect x="625" y="160" width="250" height="192" rx="8" fill="#f8fafc" stroke="#fcd34d" stroke-width="1.5"/>
+              <text x="638" y="184" font-size="11" fill="#334155">• <tspan font-weight="700">Uniaxial:</tspan> simple, densidad desigual</text>
+              <text x="638" y="205" font-size="11" fill="#334155">• <tspan font-weight="700">CIP:</tspan> líquido a T_amb → verde uniforme</text>
+              <text x="638" y="226" font-size="11" fill="#334155">• <tspan font-weight="700">HIP:</tspan> gas Ar + alta T → &gt;99 % denso</text>
+              <text x="638" y="250" font-size="11" font-weight="700" fill="#b45309">CIM / PIM (geometría compleja):</text>
+              <text x="646" y="268" font-size="10.8" fill="#334155">1. Polvo + ligante → Feedstock</text>
+              <text x="646" y="285" font-size="10.8" fill="#334155">2. Inyección → Pieza en verde</text>
+              <text x="646" y="302" font-size="10.8" fill="#334155">3. Desaglomerado → Pieza en marrón</text>
+              <text x="646" y="319" font-size="10.8" fill="#334155">4. Sinterización (&lt; Tf) → Contracción</text>
+            </svg>
+          </figure>
+
+          <h3>2. Gráficas técnicas clave: Resistencia vs. Temperatura y Recta de Weibull</h3>
+          <figure class="figure-card">
+            <svg viewBox="0 0 900 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Resistencia frente a temperatura y recta de Weibull">
+              <rect width="900" height="355" fill="#ffffff"/>
+
+              <!-- PANEL IZQUIERDO: Resistencia vs T -->
+              <text x="225" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#093257">A) Resistencia mecánica frente a Temperatura</text>
+              <line x1="65" y1="45" x2="65" y2="295" stroke="#1e293b" stroke-width="2"/>
+              <line x1="65" y1="295" x2="420" y2="295" stroke="#1e293b" stroke-width="2"/>
+              <text x="24" y="170" text-anchor="middle" transform="rotate(-90 24 170)" font-size="11.5" font-weight="700" fill="#1e293b">Resistencia a flexión (MPa)</text>
+              <text x="242" y="335" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Temperatura (°C)</text>
+
+              <g font-size="10.5" fill="#475569" text-anchor="end">
+                <text x="58" y="62">1300</text>
+                <text x="58" y="138">900</text>
+                <text x="58" y="215">450</text>
+                <text x="58" y="298">0</text>
+              </g>
+              <g font-size="10.5" fill="#475569" text-anchor="middle">
+                <text x="65" y="312">20</text>
+                <text x="155" y="312">400</text>
+                <text x="200" y="312">600</text>
+                <text x="305" y="312">1100</text>
+                <text x="405" y="312">1500</text>
+              </g>
+
+              <!-- Curva ZrO2 -->
+              <path d="M 65,64 Q 155,74 200,115 Q 250,195 295,292" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+              <text x="148" y="58" font-size="11" font-weight="700" fill="#dc2626">ZrO₂ (cae &gt; 600 °C)</text>
+
+              <!-- Curva Si3N4 -->
+              <path d="M 65,135 L 265,135 Q 315,142 355,265" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+              <text x="165" y="125" font-size="11" font-weight="700" fill="#2563eb">Si₃N₄ (estable ~1200 °C)</text>
+
+              <!-- Curva SiC -->
+              <path d="M 65,175 L 340,175 Q 385,180 412,240" fill="none" stroke="#059669" stroke-width="2.8"/>
+              <text x="175" y="193" font-size="11" font-weight="700" fill="#059669">SiC (hasta 1500 °C)</text>
+
+              <line x1="200" y1="45" x2="200" y2="295" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+
+              <!-- Separador -->
+              <line x1="450" y1="20" x2="450" y2="340" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+              <!-- PANEL DERECHO: Recta de Weibull -->
+              <text x="675" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#093257">B) Linealización de Weibull (interpretación de m y σ₀)</text>
+              <line x1="530" y1="45" x2="530" y2="295" stroke="#1e293b" stroke-width="2"/>
+              <line x1="530" y1="195" x2="865" y2="195" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="485" y="170" text-anchor="middle" transform="rotate(-90 485 170)" font-size="11.5" font-weight="700" fill="#1e293b">Y = ln[−ln(1 − Pf)]</text>
+              <text x="695" y="335" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">X = ln(σ)</text>
+              <text x="536" y="187" font-size="10" font-weight="700" fill="#7c3aed">Y=0 (Pf=63,2%)</text>
+
+              <!-- Recta m grande (técnica) -->
+              <line x1="655" y1="285" x2="770" y2="55" stroke="#0f4c81" stroke-width="3"/>
+              <!-- Recta m pequeño (tradicional) -->
+              <line x1="540" y1="275" x2="845" y2="95" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+              <!-- Puntos de intersección Y=0 (ln sigma0) -->
+              <circle cx="700" cy="195" r="4.5" fill="#0f4c81"/>
+              <circle cx="676" cy="195" r="4.5" fill="#ea580c"/>
+              <line x1="700" y1="195" x2="700" y2="295" stroke="#0f4c81" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <text x="700" y="312" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c81">ln(σ₀)</text>
+
+              <text x="778" y="82" font-size="11" font-weight="700" fill="#0f4c81">m alto (técnica)</text>
+              <text x="778" y="97" font-size="10" fill="#475569">Poca dispersión</text>
+              <text x="560" y="236" font-size="11" font-weight="700" fill="#ea580c">m bajo (tradicional)</text>
+              <text x="560" y="251" font-size="10" fill="#475569">Mucha dispersión</text>
+            </svg>
+            <div class="reading-guide">
+              <strong>Qué saber leer en cada eje y zona:</strong> En <strong>A)</strong>, la ZrO₂ domina en frío pero pierde su tenacificación martensítica y cae por encima de 600 °C; el Si₃N₄ mantiene ~900 MPa hasta ~1200 °C y el SiC alcanza los 1500 °C. En <strong>B)</strong>, la pendiente de la recta es directamente el módulo de Weibull <strong><em>m</em></strong> (a mayor pendiente, mayor fiabilidad/menor dispersión), y el corte con la horizontal <strong>Y = 0</strong> (que corresponde a <em>P</em><sub>s</sub> = 1/<em>e</em> = 36,8 %) da <code>ln(σ₀)</code>.
+            </div>
+          </figure>
+
+          <div class="unforgettable-box">
+            <h4>⭐ 5 puntos clave ("Lo que no puedes olvidar")</h4>
+            <ol>
+              <li><strong>Tracción vs. Compresión:</strong> por ausencia de plasticidad y sensibilidad a grietas, σ<sub>comp</sub> ≈ 15·σ<sub>trac</sub>; en tracción manda el defecto más grave (propagación inestable), en compresión manda la cantidad de defectos (rotura estable por desmenuzamiento).</li>
+              <li><strong>Circonia tenacificada (PSZ, ZrO₂/MgO):</strong> partículas tetragonales metaestables transforman a monoclínicas en la punta de la grieta con expansión del <strong>9 %</strong> (según apuntes), comprimiendo y frenando la grieta (<em>K</em><sub>Ic</sub> = 10 MPa√m), pero pierde prestaciones &gt; 600 °C.</li>
+              <li><strong>Ensayos de flexión:</strong> se usan 3 o 4 puntos en lugar de tracción por fragilidad en mordazas. Ojo a <code>FL/(πR³)</code> en sección circular (usar <strong>radio <em>R</em></strong>) y a que en 4 puntos no hay cortante entre punzones centrales.</li>
+              <li><strong>Estadística de Weibull:</strong> <code>m</code> mide <strong>dispersión/fiabilidad</strong> (no resistencia media) y <code>σ₀</code> es la tensión para <code>P<sub>s</sub> = 36,8 %</code> (<code>P<sub>f</sub> = 63,2 %</code>). Ordenar de menor a mayor y usar <code>P<sub>f</sub> = i/(N+1)</code>.</li>
+              <li><strong>Conformado avanzado y sinterización:</strong> CIM/PIM sigue la ruta <em>feedstock → pieza en verde → eliminación de ligante (pieza en marrón) → sinterización</em>. La sinterización ocurre siempre <strong>por debajo de <em>T</em><sub>f</sub></strong> y produce contracción dimensional.</li>
+            </ol>
+          </div>
+        </section>
+
+        <div class="pager">
+          <a href="tema3_conformado_fundicion.html">← Anterior: Tema 3 (Fundición)</a>
+          <a href="tema5_fallos_y_tratamientos.html">Siguiente: Tema 5 (Fallos y TT superficiales) →</a>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

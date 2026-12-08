@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """
 Generador automático de catalog.json para el portal de apuntes ETSEIB (UPC).
-Usa únicamente la librería estándar de Python (os, pathlib, json, re, urllib.parse).
-Soporta fusión HTML+PDF y emparejamiento automático de Exámenes (Enunciado + Solución).
+Usa únicamente la librería estándar de Python (os, pathlib, json, re, urllib.parse, urllib.request, xml.etree.ElementTree).
+Soporta:
+- Bloque unificado de Teoría (teoria_explicada + teoria_professorat + audios + videos de YouTube)
+  agrupado en una fila por tema.
+- Fusión HTML+PDF y emparejamiento automático de Exámenes (Enunciado + Solución).
 """
 
 import json
@@ -10,6 +13,8 @@ import os
 from pathlib import Path
 import re
 import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = REPO_ROOT / "catalog.json"
@@ -79,12 +84,8 @@ SUBJECTS_CONFIG = [
 
 BLOCKS_META = [
     {
-        "id": "teoria_explicada",
-        "label": {"ca": "Teoria explicada", "es": "Teoría explicada"},
-    },
-    {
-        "id": "teoria_professorat",
-        "label": {"ca": "Teoria professorat", "es": "Teoría profesorado"},
+        "id": "teoria",
+        "label": {"ca": "Teoria", "es": "Teoría"},
     },
     {
         "id": "ejercicios",
@@ -126,7 +127,7 @@ ROOT_IGNORED_FILES = {
     "publicar.bat",
 }
 
-ALLOWED_EXTENSIONS = {
+DOC_EXTENSIONS = {
     ".html",
     ".htm",
     ".pdf",
@@ -137,6 +138,17 @@ ALLOWED_EXTENSIONS = {
     ".xls",
     ".xlsx",
 }
+
+AUDIO_EXTENSIONS = {
+    ".mp3",
+    ".m4a",
+    ".wav",
+    ".ogg",
+    ".opus",
+    ".aac",
+}
+
+ALLOWED_EXTENSIONS = DOC_EXTENSIONS | AUDIO_EXTENSIONS
 
 ACCENT_TRANS = str.maketrans(
     "àáâäèéêëìíîïòóôöùúûüñçÀÁÂÄÈÉÊËÌÍÎÏÒÓÔÖÙÚÛÜÑÇ",
@@ -205,6 +217,13 @@ ES_KEYWORDS = {
     "finales", "enero", "junio", "julio", "redes",
 }
 
+PREFIX_SUBGROUP_MAP = {
+    "trif": "circuitos_trifasicos",
+    "trs": "transformadores",
+    "rd": "redes_de_distribucion",
+    "monof": "monofasico",
+}
+
 
 def normalize_token(text: str) -> str:
     clean = text.translate(ACCENT_TRANS).lower().strip()
@@ -237,10 +256,8 @@ def encode_rel_url(path: Path) -> str:
 def map_block(folder_name: str) -> str:
     norm = normalize_token(folder_name)
 
-    if any(k in norm for k in ("explicad", "propia", "apunt")):
-        return "teoria_explicada"
-    if any(k in norm for k in ("prof", "prfo", "docent", "diapositiv", "slide")) or norm == "teoria":
-        return "teoria_professorat"
+    if any(k in norm for k in ("teoria", "explicad", "propia", "apunt", "prof", "prfo", "docent", "diapositiv", "slide", "audio")):
+        return "teoria"
     if any(k in norm for k in ("exam", "exma", "parcial", "final", "reava")):
         return "examenes"
     if any(
@@ -257,14 +274,9 @@ def map_block(folder_name: str) -> str:
 
 
 def parse_exam_key(raw_stem: str) -> tuple[str, bool, str]:
-    """
-    Para archivos dentro de 'examenes', detecta si es solución y devuelve:
-    (clave_normalizada_emparejamiento, es_solucion, stem_limpio_sin_etiqueta_solucion)
-    """
     norm_ascii = raw_stem.translate(ACCENT_TRANS)
     is_sol = bool(SOLUTION_TOKEN_RE.search(norm_ascii))
 
-    # Quitar palabras de solución manteniendo separadores limpios
     cleaned_stem = re.sub(
         r"(?:^|[\s_\-.]+)(resueltos?|resolts?|solucions?|soluciones?|solucio|solucion)(?=$|[\s_\-.]+)",
         " ",
@@ -306,7 +318,6 @@ def format_word_token(word: str, capitalize_word: bool) -> str:
         if idx >= 0:
             return word[:idx] + replacement + word[idx + len(low_clean) :]
 
-    # Prefijos tipo t1 -> T1
     if re.match(r"^t\d+$", low_clean):
         return word.upper()
 
@@ -326,7 +337,6 @@ def format_word_token(word: str, capitalize_word: bool) -> str:
 def humanize_title(raw_stem: str) -> str:
     text = raw_stem.strip()
 
-    # Formato limpio para t1_problemes -> T1 · Problemes
     m_t = re.match(r"^[tT](\d+)[_-](.+)$", text)
     if m_t:
         rest = humanize_title(m_t.group(2))
@@ -344,7 +354,6 @@ def humanize_title(raw_stem: str) -> str:
         formatted = format_word_token(w, cap_next)
         out.append(formatted)
 
-        low_norm = normalize_token(w).strip("_")
         if w in ("-", "–", "—", ":", "·") or w.endswith(":"):
             cap_next = True
         elif (
@@ -448,6 +457,387 @@ def find_subject_dir(aliases: list[str]) -> Path | None:
     return None
 
 
+# ---------------------------------------------------------------------------
+# Lógica específica del bloque unificado TEORÍA (1 fila por tema)
+# ---------------------------------------------------------------------------
+
+def classify_theory_source(rel_parts_in_teoria: tuple[str, ...]) -> tuple[str, tuple[str, ...]]:
+    """
+    Devuelve (sub_kind, inner_dirs_after_subkind) donde sub_kind es:
+    'explicada' | 'professorat' | 'audios'
+    """
+    if not rel_parts_in_teoria:
+        return "professorat", ()
+
+    first = normalize_token(rel_parts_in_teoria[0])
+    if any(k in first for k in ("explicad", "propia", "apunt")):
+        return "explicada", rel_parts_in_teoria[1:]
+    if "audio" in first:
+        return "audios", rel_parts_in_teoria[1:]
+    if any(k in first for k in ("prof", "prfo", "docent", "diapositiv", "slide")):
+        return "professorat", rel_parts_in_teoria[1:]
+
+    return "professorat", rel_parts_in_teoria
+
+
+def extract_topic_identity(text: str, inner_dirs: tuple[str, ...] = ()) -> tuple[str, str | None, tuple]:
+    """
+    Extrae (topic_key, subgroup_id_or_None, sort_key) a partir de carpetas o nombre de archivo/vídeo.
+    """
+    candidates = [*inner_dirs, text]
+
+    # 1) Prefijos de asignaturas con bloques paralelos (Electrotècnia: Trif_1, TRs_1, RD_1, Monof_1)
+    for cand in reversed(candidates):
+        ascii_cand = cand.translate(ACCENT_TRANS)
+        m_pref = re.match(r"^(trif|trs|rd|monof)[_.\s-]*(\d+)", ascii_cand, flags=re.IGNORECASE)
+        if m_pref:
+            prefix = m_pref.group(1).lower()
+            num = int(m_pref.group(2))
+            subgroup_id = PREFIX_SUBGROUP_MAP[prefix]
+            return f"{prefix}_{num}", subgroup_id, (0, num, natural_sort_key(cand))
+
+    # 2) Patrón estándar: Tema X, T.X, tX, Teoria_tX, Capitol X
+    topic_re = re.compile(
+        r"(?:^|[\s_\-.])(?:tema|teoria[_.\s-]*t|t|cap[ií]tol)[_.\s-]*(\d+)(?=$|[\s_\-.])",
+        flags=re.IGNORECASE,
+    )
+    for cand in candidates:
+        ascii_cand = cand.translate(ACCENT_TRANS)
+        m_top = topic_re.search(ascii_cand)
+        if m_top:
+            num = int(m_top.group(1))
+            return f"tema_{num}", None, (0, num, natural_sort_key(cand))
+
+    # 3) Sin número de tema (ej. Presentación, Formulari, Altres)
+    norm_fallback = re.sub(r"[^a-z0-9]+", "_", text.translate(ACCENT_TRANS).lower()).strip("_")
+    subgroup_id = None
+    if inner_dirs and normalize_token(inner_dirs[0]) in ("altres", "otros", "extra", "general"):
+        subgroup_id = "altres"
+    return f"extra_{norm_fallback}", subgroup_id, (1, 0, natural_sort_key(text))
+
+
+def clean_topic_display_title(raw_stem: str, fallback_folder: str | None = None) -> str:
+    # Quitar sufijos tipo _resumen / _resum solo para el título de fila
+    cleaned = re.sub(r"[\s_-]*(resumen|resum)$", "", raw_stem.strip(), flags=re.IGNORECASE).strip()
+    if not cleaned:
+        cleaned = raw_stem.strip()
+    title = humanize_title(cleaned)
+
+    # Si el título queda muy corto tipo "Teoria T3 1" y hay carpeta padre más descriptiva, usar la carpeta
+    if fallback_folder and re.match(r"^(teoria\s+)?t\d+([_\s.]\d+)?$", cleaned.translate(ACCENT_TRANS), flags=re.IGNORECASE):
+        return humanize_group_segment(fallback_folder)
+
+    return title
+
+
+def extract_youtube_video_id(url: str) -> str | None:
+    url = url.strip()
+    patterns = [
+        r"(?:youtu\.be/)([A-Za-z0-9_-]{11})",
+        r"(?:youtube\.com/watch\?.*?[&?]v=|youtube\.com/watch\?v=)([A-Za-z0-9_-]{11})",
+        r"(?:youtube\.com/embed/)([A-Za-z0-9_-]{11})",
+        r"(?:youtube\.com/shorts/)([A-Za-z0-9_-]{11})",
+    ]
+    for pat in patterns:
+        m = re.search(pat, url)
+        if m:
+            return m.group(1)
+    return None
+
+
+def extract_youtube_playlist_id(url: str) -> str | None:
+    m = re.search(r"[?&]list=([A-Za-z0-9_-]+)", url.strip())
+    return m.group(1) if m else None
+
+
+def fetch_playlist_videos(playlist_id: str) -> list[dict]:
+    """
+    Lee el feed XML público de YouTube para una playlist sin necesitar API key.
+    Si no hay red o falla, devuelve lista vacía de forma segura.
+    """
+    feed_url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={urllib.parse.quote(playlist_id)}"
+    try:
+        req = urllib.request.Request(
+            feed_url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; ETSEIB-Portal/1.0)"},
+        )
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            xml_bytes = resp.read()
+        root = ET.fromstring(xml_bytes)
+        ns = {
+            "atom": "http://www.w3.org/2005/Atom",
+            "yt": "http://www.youtube.com/xml/schemas/2015",
+        }
+        out = []
+        for entry in root.findall("atom:entry", ns):
+            title_el = entry.find("atom:title", ns)
+            vid_el = entry.find("yt:videoId", ns)
+            if vid_el is not None and vid_el.text:
+                vid = vid_el.text.strip()
+                title = title_el.text.strip() if (title_el is not None and title_el.text) else f"Vídeo {vid}"
+                out.append(
+                    {
+                        "title": title,
+                        "url": f"https://www.youtube.com/watch?v={vid}",
+                        "videoId": vid,
+                    }
+                )
+        return out
+    except Exception as exc:
+        print(f"[AVISO] No se pudo leer la playlist de YouTube {playlist_id}: {exc}")
+        return []
+
+
+def load_theory_videos(teoria_dirs: list[Path]) -> list[dict]:
+    """
+    Lee archivos videos.txt dentro de teoria/ (o asignaturas).
+    Soporta:
+      - playlist: https://www.youtube.com/playlist?list=...
+      - Tema 1 | https://youtu.be/...
+      - Tema 1 | Título del vídeo | https://youtu.be/...
+      - https://youtu.be/...
+    """
+    videos: list[dict] = []
+    seen_ids: set[str] = set()
+
+    for tdir in teoria_dirs:
+        vfile = tdir / "videos.txt"
+        if not vfile.is_file():
+            continue
+        try:
+            lines = vfile.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+
+        for raw_line in lines:
+            line = raw_line.strip()
+            if not line or line.startswith("#"):
+                continue
+
+            if line.lower().startswith("playlist:") or "youtube.com/playlist" in line:
+                pl_id = extract_youtube_playlist_id(line)
+                if pl_id:
+                    for v in fetch_playlist_videos(pl_id):
+                        if v["videoId"] not in seen_ids:
+                            seen_ids.add(v["videoId"])
+                            videos.append({"hint": v["title"], **v})
+                continue
+
+            parts = [p.strip() for p in line.split("|") if p.strip()]
+            if len(parts) == 1:
+                url = parts[0]
+                vid = extract_youtube_video_id(url)
+                if vid and vid not in seen_ids:
+                    seen_ids.add(vid)
+                    videos.append(
+                        {
+                            "hint": f"video_{vid}",
+                            "title": "Vídeo",
+                            "url": url,
+                            "videoId": vid,
+                        }
+                    )
+            elif len(parts) == 2:
+                hint, url = parts
+                vid = extract_youtube_video_id(url)
+                if vid and vid not in seen_ids:
+                    seen_ids.add(vid)
+                    videos.append(
+                        {
+                            "hint": hint,
+                            "title": hint,
+                            "url": url,
+                            "videoId": vid,
+                        }
+                    )
+            else:
+                hint, title, url = parts[0], parts[1], parts[-1]
+                vid = extract_youtube_video_id(url)
+                if vid and vid not in seen_ids:
+                    seen_ids.add(vid)
+                    videos.append(
+                        {
+                            "hint": hint,
+                            "title": title,
+                            "url": url,
+                            "videoId": vid,
+                        }
+                    )
+    return videos
+
+
+def build_unified_theory_block(
+    theory_entries: list[tuple[str, tuple[str, ...], Path]],
+    videos_list: list[dict],
+    stats: dict,
+) -> list[dict]:
+    """
+    Agrupa archivos de teoria_explicada, teoria_professorat, audios y videos
+    en una fila por tema.
+    """
+    if not theory_entries and not videos_list:
+        return []
+
+    # Paso 1: emparejar HTML+PDF dentro de cada (sub_kind, inner_dirs, raw_stem.lower())
+    paired_records: dict[tuple[str, tuple[str, ...], str], dict] = {}
+    for sub_kind, inner_dirs, fpath in theory_entries:
+        raw_stem = fpath.stem.strip()
+        ext = fpath.suffix.lower()
+        pkey = (sub_kind, inner_dirs, raw_stem.lower())
+        rec = paired_records.get(pkey)
+        if rec is None:
+            rec = {
+                "sub_kind": sub_kind,
+                "inner_dirs": inner_dirs,
+                "raw_stem": raw_stem,
+                "html_file": None,
+                "pdf_file": None,
+                "other_file": None,
+                "other_ext": None,
+            }
+            paired_records[pkey] = rec
+
+        if ext in (".html", ".htm"):
+            rec["html_file"] = fpath
+            rec["raw_stem"] = raw_stem
+        elif ext == ".pdf":
+            rec["pdf_file"] = fpath
+        else:
+            rec["other_file"] = fpath
+            rec["other_ext"] = ext.lstrip(".")
+
+    # Paso 2: agrupar por (subgroup_id, topic_key)
+    topics_by_key: dict[tuple[str | None, str], dict] = {}
+
+    def get_or_create_topic(subgroup_id: str | None, topic_key: str, sort_key: tuple) -> dict:
+        full_key = (subgroup_id, topic_key)
+        topic = topics_by_key.get(full_key)
+        if topic is None:
+            topic = {
+                "kind": "topic",
+                "topicKey": topic_key,
+                "subgroupId": subgroup_id,
+                "sortKey": sort_key,
+                "title": None,
+                "titlePriority": 99,
+                "lang": None,
+                "explicada": [],
+                "professorat": [],
+                "audios": [],
+                "videos": [],
+            }
+            topics_by_key[full_key] = topic
+        elif sort_key < topic["sortKey"]:
+            topic["sortKey"] = sort_key
+        return topic
+
+    for rec in paired_records.values():
+        sub_kind = rec["sub_kind"]
+        inner_dirs = rec["inner_dirs"]
+        raw_stem = rec["raw_stem"]
+
+        topic_key, subgroup_id, sort_key = extract_topic_identity(raw_stem, inner_dirs)
+        topic = get_or_create_topic(subgroup_id, topic_key, sort_key)
+
+        lang = detect_resource_language(rec["html_file"], raw_stem, inner_dirs)
+        if topic["lang"] is None and lang:
+            topic["lang"] = lang
+
+        # Título de la fila: prioridad explicada (1) > carpeta de tema (2) > professorat (3) > audio (4)
+        folder_hint = inner_dirs[0] if (inner_dirs and sub_kind == "professorat") else None
+        if sub_kind == "explicada" and topic["titlePriority"] > 1:
+            topic["title"] = clean_topic_display_title(raw_stem, folder_hint)
+            topic["titlePriority"] = 1
+        elif folder_hint and topic["titlePriority"] > 2:
+            topic["title"] = humanize_group_segment(folder_hint)
+            topic["titlePriority"] = 2
+        elif sub_kind == "professorat" and topic["titlePriority"] > 3:
+            topic["title"] = clean_topic_display_title(raw_stem)
+            topic["titlePriority"] = 3
+        elif topic["title"] is None:
+            topic["title"] = clean_topic_display_title(raw_stem)
+            topic["titlePriority"] = 4
+
+        entry_obj: dict = {
+            "title": humanize_title(raw_stem),
+            "lang": lang,
+            "_sort": natural_sort_key(raw_stem),
+        }
+        if rec["html_file"] is not None:
+            entry_obj["htmlPath"] = encode_rel_url(rec["html_file"])
+            stats["html"] += 1
+        if rec["pdf_file"] is not None:
+            entry_obj["pdfPath"] = encode_rel_url(rec["pdf_file"])
+        if rec["html_file"] is None and rec["pdf_file"] is None and rec["other_file"] is not None:
+            entry_obj["filePath"] = encode_rel_url(rec["other_file"])
+            entry_obj["ext"] = rec["other_ext"]
+
+        topic[sub_kind].append(entry_obj)
+        stats["total"] += 1
+
+    # Paso 3: asignar vídeos a su fila de tema correspondiente
+    for vid in videos_list:
+        topic_key, subgroup_id, sort_key = extract_topic_identity(vid["hint"])
+        topic = get_or_create_topic(subgroup_id, topic_key, sort_key)
+        if topic["title"] is None:
+            topic["title"] = humanize_title(vid["title"])
+        topic["videos"].append(
+            {
+                "title": vid["title"],
+                "url": vid["url"],
+                "videoId": vid["videoId"],
+            }
+        )
+        stats["total"] += 1
+
+    # Paso 4: ordenar ítems dentro de cada tema y agrupar por subgroupId
+    subgroups_map: dict[str, dict] = {}
+    for topic in topics_by_key.values():
+        for col in ("explicada", "professorat", "audios"):
+            topic[col].sort(key=lambda x: x.pop("_sort"))
+
+        sg_id = topic.pop("subgroupId") or "__root__"
+        sort_key = topic.pop("sortKey")
+        topic.pop("titlePriority", None)
+
+        sg = subgroups_map.get(sg_id)
+        if sg is None:
+            sg_title = None if sg_id == "__root__" else humanize_group_segment(sg_id)
+            priority = 0 if sg_id == "__root__" else (2 if sg_id == "altres" else 1)
+            sg = {
+                "id": sg_id,
+                "title": sg_title,
+                "sort_key": (priority, natural_sort_key(sg_title or "")),
+                "items": [],
+            }
+            subgroups_map[sg_id] = sg
+
+        topic["_sort"] = sort_key
+        sg["items"].append(topic)
+        stats["temas"] += 1
+
+    has_named = any(sg["title"] is not None for sg in subgroups_map.values())
+    ordered_subgroups = []
+    for sg in sorted(subgroups_map.values(), key=lambda g: g["sort_key"]):
+        sg["items"].sort(key=lambda it: it.pop("_sort"))
+        title = sg["title"]
+        if title is None and has_named:
+            title = "General"
+        ordered_subgroups.append(
+            {
+                "id": sg["id"],
+                "title": title,
+                "items": sg["items"],
+            }
+        )
+
+    return ordered_subgroups
+
+
+# ---------------------------------------------------------------------------
+# Escaneo principal de asignatura
+# ---------------------------------------------------------------------------
+
 def scan_subject(subject_cfg: dict) -> dict:
     subj_dir = find_subject_dir(subject_cfg["aliases"])
 
@@ -455,8 +845,6 @@ def scan_subject(subject_cfg: dict) -> dict:
     stats = {
         "total": 0,
         "temas": 0,
-        "teoria_explicada": 0,
-        "teoria_professorat": 0,
         "ejercicios": 0,
         "examenes": 0,
         "material_extra": 0,
@@ -475,9 +863,11 @@ def scan_subject(subject_cfg: dict) -> dict:
             "blocks": blocks_out,
         }
 
-    # Agrupación por (block_id, top_block_dir, inner_dirs) -> { pair_key: record }
     grouped_files: dict[tuple[str, str, tuple[str, ...]], dict[str, dict]] = {}
     block_top_dirs: dict[str, set[str]] = {b["id"]: set() for b in BLOCKS_META}
+
+    theory_entries: list[tuple[str, tuple[str, ...], Path]] = []
+    theory_dirs: list[Path] = []
 
     for root, dirs, files in os.walk(subj_dir):
         dirs[:] = sorted(
@@ -497,6 +887,9 @@ def scan_subject(subject_cfg: dict) -> dict:
             block_id = map_block(top_block_dir)
             inner_dirs = tuple(rel_parts[1:])
 
+        if block_id == "teoria" and len(rel_parts) == 1:
+            theory_dirs.append(root_path)
+
         for fname in sorted(files, key=natural_sort_key):
             if should_ignore_name(fname, is_root=False):
                 continue
@@ -505,13 +898,20 @@ def scan_subject(subject_cfg: dict) -> dict:
             if ext not in ALLOWED_EXTENSIONS:
                 continue
 
+            if block_id == "teoria":
+                if normalize_token(top_block_dir) == "teoria":
+                    sub_kind, sub_inner = classify_theory_source(inner_dirs)
+                else:
+                    sub_kind, sub_inner = classify_theory_source((top_block_dir, *inner_dirs))
+                theory_entries.append((sub_kind, sub_inner, fpath))
+                continue
+
             raw_stem = fpath.stem.strip()
             if top_block_dir:
                 block_top_dirs[block_id].add(top_block_dir)
 
             folder_bucket = grouped_files.setdefault((block_id, top_block_dir, inner_dirs), {})
 
-            # Emparejamiento especial de EXÁMENES (Enunciado + Solución en la misma fila)
             if block_id == "examenes" and ext == ".pdf":
                 exam_key, is_sol, cleaned_stem = parse_exam_key(raw_stem)
                 entry = folder_bucket.get(exam_key)
@@ -534,7 +934,6 @@ def scan_subject(subject_cfg: dict) -> dict:
                     entry["raw_stem"] = raw_stem
                 continue
 
-            # Emparejamiento estándar HTML + PDF
             pair_key = raw_stem.lower()
             entry = folder_bucket.get(pair_key)
             if entry is None:
@@ -558,10 +957,17 @@ def scan_subject(subject_cfg: dict) -> dict:
                 entry["other_file"] = fpath
                 entry["other_ext"] = ext.lstrip(".")
 
+    # Construir bloque unificado de Teoría
+    theory_videos = load_theory_videos(theory_dirs)
+    blocks_out["teoria"] = build_unified_theory_block(theory_entries, theory_videos, stats)
+
+    # Construir el resto de bloques estándar
     for block_meta in BLOCKS_META:
         b_id = block_meta["id"]
-        multiple_top_dirs = len(block_top_dirs[b_id]) > 1
+        if b_id == "teoria":
+            continue
 
+        multiple_top_dirs = len(block_top_dirs[b_id]) > 1
         block_buckets = [
             (top_dir, inner_dirs, items_map)
             for (blk, top_dir, inner_dirs), items_map in grouped_files.items()
@@ -583,7 +989,6 @@ def scan_subject(subject_cfg: dict) -> dict:
             )
         )
 
-        # En ejercicios, si solo existe la subcarpeta 'resolts', mostrar los ítems directamente
         single_generic_exercicis = (
             b_id == "ejercicios"
             and not multiple_top_dirs
@@ -616,7 +1021,6 @@ def scan_subject(subject_cfg: dict) -> dict:
                 if group_key == "__root__":
                     priority = 0
                 elif b_id == "examenes" and "2022" in norm_g:
-                    # Mostrar primero la convocatoria más reciente (2022-2026 antes que 2012-2020)
                     priority = 1
                 elif b_id in ("examenes", "ejercicios") and any(
                     k in norm_g for k in ("resolt", "resuelt", "solucio")
@@ -695,8 +1099,6 @@ def scan_subject(subject_cfg: dict) -> dict:
 
         blocks_out[b_id] = ordered_subgroups
 
-    stats["temas"] = stats["teoria_explicada"] + stats["teoria_professorat"]
-
     return {
         "id": subject_cfg["id"],
         "code": subject_cfg["code"],
@@ -720,7 +1122,7 @@ def build_catalog() -> dict:
     }
 
     return {
-        "version": "1.1",
+        "version": "1.2",
         "school": "ETSEIB (UPC)",
         "totals": totals,
         "blocksMeta": BLOCKS_META,

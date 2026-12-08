@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 3: Conformado metálico, fundición y solidificación — Apuntes TSM (ETSEIB - UPC)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn-toggle" onclick="document.body.classList.toggle('sidebar-hidden')">☰ Índice</button>
+      <a class="topbar-brand" href="index.html">TSM · ETSEIB-UPC</a>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tema1_materiales_ferricos.html">Tema 1</a>
+      <a href="tema2_aleaciones_ligeras.html">Tema 2</a>
+      <a class="active" href="tema3_conformado_fundicion.html">Tema 3</a>
+      <a href="tema4_materiales_ceramicos.html">Tema 4</a>
+      <a href="tema5_fallos_y_tratamientos.html">Tema 5</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Tema 3 · Contenido</h3>
+      <ul class="toc-list">
+        <li><a href="#seleccion-procesos">1. Criterios de selección de procesos</a></li>
+        <li><a href="#tecnicas-moldeo">2. Técnicas de moldeo (no permanente vs. permanente)</a></li>
+        <li><a href="#fisica-solidificacion">3. Física de la solidificación</a></li>
+        <li><a class="toc-sub" href="#nucleacion">3.1 Nucleación homogénea vs. heterogénea</a></li>
+        <li><a class="toc-sub" href="#crecimiento">3.2 Crecimiento planar vs. dendrítico</a></li>
+        <li><a href="#macroestructura-colabilidad">4. Macroestructura de lingotes y colabilidad</a></li>
+        <li><a href="#defectos-diseno">5. Defectos de fundición y diseño de moldes</a></li>
+        <li><a class="toc-synth" href="#sintesis-t3">★ Resumen visual y síntesis rápida</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <article class="doc-container">
+        <div class="topic-header">
+          <span class="topic-kicker">Tema 3 · Primera Parte (EP1)</span>
+          <h1>Procesos de conformado metálico, fundición y solidificación</h1>
+          <p class="topic-subtitle">Mapas de selección de procesos, técnicas de moldeo, termodinámica y cinética de la solidificación, piel cerrada/abierta y defectología.</p>
+        </div>
+
+        <!-- SECCIÓN 1 -->
+        <h2 id="seleccion-procesos">1. Criterios de selección de procesos de conformado</h2>
+        <p>En diseño mecánico, los procesos primarios de conformado metálico incluyen <strong>fundición/moldeo</strong>, <strong>deformación plástica</strong> (laminación, forja, trefilado), <strong>pulvimetalurgia</strong> (prensado + sinterización, HIP, MIM) y <strong>mecanizado</strong>. La fundición permite pasar directamente de líquido a pieza casi acabada con geometrías 3D huecas e intricadas imposibles de forjar, aunque sus propiedades mecánicas suelen ser inferiores a las de piezas forjadas o laminadas debido a granos columnares, segregaciones y posible porosidad.</p>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Variables que deciden el proceso de fundición</div>
+          <ul>
+            <li><strong>Volumen de producción vs. Complejidad geométrica:</strong> moldes desechables (arena, baja inversión) convienen en series cortas o piezas gigantes; moldes metálicos permanentes (coquilla, inyección a presión) exigen amortizar utillajes caros en grandes series. La microfusión (cera perdida) y el MIM cubren complejidades medias-altas.</li>
+            <li><strong>Materiales compatibles:</strong> la fundición en <strong>arena</strong> y a la <strong>cera perdida</strong> admiten tanto metales ferrosos (aceros, fundiciones) como no ferrosos; la <strong>inyección a presión (die casting)</strong> y <strong>baja presión</strong> se limitan en la práctica a aleaciones no ferrosas de menor punto de fusión (Al, Mg, Zn, Cu) para no destruir el molde metálico.</li>
+            <li><strong>Masa, espesor mínimo, tolerancias y rugosidad <em>R</em><sub>a</sub>:</strong> a mayor precisión dimensional y menor espesor mínimo, más sofisticado y caro es el molde (de arena gruesa a inyección o cera perdida).</li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN 2 -->
+        <h2 id="tecnicas-moldeo">2. Técnicas de moldeo: moldes no permanentes vs. permanentes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Proceso</th>
+                <th>Tipo de molde</th>
+                <th>Materiales compatibles</th>
+                <th>Masa típica</th>
+                <th>Espesor mín. (mm)</th>
+                <th>Tolerancia / Rugosidad <em>R</em><sub>a</sub></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Moldeo en arena</strong> (arena + arcilla/ligante + agua)</td>
+                <td>No permanente (se destruye)</td>
+                <td>Ferrosos y no ferrosos (aceros, fundiciones, Al, Cu)</td>
+                <td>0,1 – 10.000 kg</td>
+                <td>~3 – 5 mm (Al 4,75; Acero 5,0; Gris 3,0)</td>
+                <td>1 – 5 mm<br><em>R</em><sub>a</sub> ≈ 10 – 30 μm</td>
+              </tr>
+              <tr>
+                <td><strong>Cera perdida</strong> (microfusión / <em>investment</em>)</td>
+                <td>No permanente (cáscara cerámica)</td>
+                <td>Ferrosos y no ferrosos</td>
+                <td>0,01 – 35 kg (típ. 0,2–8 kg)</td>
+                <td><strong>~0,5 – 1,5 mm</strong></td>
+                <td>0,1 – 0,4 mm<br><em>R</em><sub>a</sub> ≈ 1,5 – 4 μm</td>
+              </tr>
+              <tr>
+                <td><strong>Modelo perdido</strong> (espuma)</td>
+                <td>No permanente</td>
+                <td>Al, Cu, fundición gris, aceros</td>
+                <td>Mín. 400 g hasta toneladas</td>
+                <td>~2,5 mm</td>
+                <td>Buena geometría 3D sin juntas</td>
+              </tr>
+              <tr>
+                <td><strong>Coquilla (gravedad)</strong></td>
+                <td>Permanente (metálico)</td>
+                <td>Al, Mg, Zn, Cu (fundición gris posible)</td>
+                <td>0,05 – 70 kg</td>
+                <td>~3 mm</td>
+                <td>Intermedia (mejor que arena)</td>
+              </tr>
+              <tr>
+                <td><strong>Inyección a presión</strong> (<em>die casting</em>)</td>
+                <td>Permanente (acero, p. ej. cuello de ganso)</td>
+                <td>No ferrosos (Al, Mg, Zn, Cu; <strong>NO aceros ni gris</strong>)</td>
+                <td>0,05 – 10 kg (máx. 20 Mg / 35 Zn)</td>
+                <td>Al 0,9 · Cu 0,7 · <strong>Zn 0,25 mm</strong></td>
+                <td><strong>0,1 – 0,4 mm</strong><br><strong><em>R</em><sub>a</sub> ≈ 0,7 – 1,5 μm</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Baja presión</strong> (<em>low-pressure</em>)</td>
+                <td>Permanente</td>
+                <td>No ferrosos (Al, Mg)</td>
+                <td>0,5 – 50 kg</td>
+                <td>~3 – 50 mm</td>
+                <td>0,15 – 0,4 mm<br><em>R</em><sub>a</sub> ≈ 2,5 – 6 μm</td>
+              </tr>
+              <tr>
+                <td><strong>Colada centrífuga</strong></td>
+                <td>Permanente giratorio</td>
+                <td>Al, Cu, fundición gris, aceros, Zn</td>
+                <td>Piezas de revolución huecas</td>
+                <td>~2,5 mm</td>
+                <td>Elimina rechupes y escoria hacia el interior</td>
+              </tr>
+              <tr>
+                <td><strong>Colada continua</strong></td>
+                <td>Molde de cobre refrigerado abierto</td>
+                <td>Aceros, Al, Cu</td>
+                <td>Barras, perfiles, tubos, palanquillas</td>
+                <td>—</td>
+                <td>Alta productividad y uniformidad</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout industry">
+          <div class="callout-title">🏭 Ejemplos industriales del Tema 3</div>
+          <p>Carburador de vehículo pesado inyectado en aleación de <strong>Zn</strong> (espesores finísimos &lt;1 mm); ventilador militar inyectado en aleación de <strong>Al</strong>; bloque motor en fundición gris en arena; polea de catenaria en coquilla; cigüeñal en fundición ADI; casquillos y tuberías por colada centrífuga; figuras de bronce y álabes complejos a la cera perdida.</p>
+        </div>
+
+        <!-- SECCIÓN 3 -->
+        <h2 id="fisica-solidificacion">3. Física de la solidificación</h2>
+        <p>Al pasar de líquido a sólido, los átomos pierden movilidad, liberan el <strong>calor latente de fusión (<em>L</em>)</strong> y sufren contracción volumétrica. El proceso ocurre en dos etapas sucesivas: <strong>1) Nucleación</strong> y <strong>2) Crecimiento cristalino</strong>.</p>
+
+        <h3 id="nucleacion">3.1 Nucleación homogénea vs. heterogénea</h3>
+        <p>¿Por qué un metal puro no solidifica instantáneamente en su punto de fusión <em>T</em><sub>s</sub> sino que requiere <strong>subenfriamiento Δ<em>T</em></strong>? Porque formar un pequeño cristal sólido esférico de radio <em>r</em> en el seno del líquido implica una competición energética entre dos términos opuestos:</p>
+        <ul>
+          <li><strong>Beneficio volumétrico (Δ<em>G</em><sub>v</sub> &lt; 0):</strong> al bajar de <em>T</em><sub>s</sub>, el sólido es termodinámicamente más estable y libera energía proporcional al volumen (~<em>r</em>³).</li>
+          <li><strong>Coste superficial (γ<sub>SL</sub> &gt; 0):</strong> crear la nueva intercara sólido–líquido cuesta energía proporcional al área (~<em>r</em>²).</li>
+        </ul>
+
+        <div class="callout formula">
+          <div class="callout-title">📐 Fórmulas fundamentales · Nucleación homogénea</div>
+          <div class="eq-display">
+            ΔG(r) = <span class="frac"><span class="num">4</span><span class="den">3</span></span>πr<sup>3</sup> ΔG<sub>v</sub> + 4πr<sup>2</sup> γ<sub>SL</sub>
+          </div>
+          <div class="eq-display">
+            r<sup>*</sup> = <span class="frac"><span class="num">2 γ<sub>SL</sub> T<sub>s</sub></span><span class="den">L · ΔT</span></span>
+            &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            ΔG<sup>*</sup> = <span class="frac"><span class="num">16 π γ<sub>SL</sub><sup>3</sup> T<sub>s</sub><sup>2</sup></span><span class="den">3 L<sup>2</sup> · (ΔT)<sup>2</sup></span></span>
+          </div>
+          <ul class="vars-list">
+            <li><code>r</code>: radio del embrión/núcleo esférico (m); <code>r*</code>: <strong>radio crítico</strong> a partir del cual Δ<em>G</em> decrece al crecer.</li>
+            <li><code>ΔG<sub>v</sub></code>: cambio de energía libre por unidad de volumen (&lt; 0 bajo <em>T</em><sub>s</sub>, J/m³); <code>γ<sub>SL</sub></code>: energía libre interfacial sólido–líquido (J/m²).</li>
+            <li><code>T<sub>s</sub></code>: temperatura de solidificación de equilibrio (K); <code>L</code>: calor latente de fusión volumétrico (J/m³); <code>ΔT = T<sub>s</sub> − T</code>: subenfriamiento (K o °C).</li>
+          </ul>
+        </div>
+
+        <p>Si <code>r &lt; r*</code>, el agregado atómico es un <strong>embrión</strong> inestable y tiende a redisolverse; si alcanza <code>r &gt; r*</code>, se convierte en un <strong>núcleo estable</strong> y crece espontáneamente. Como <code>r* ∝ 1/ΔT</code> y <code>ΔG* ∝ 1/(ΔT)²</code>, un mayor subenfriamiento reduce drásticamente el tamaño crítico y dispara la tasa de nucleación. En condiciones muy puras sin catalizadores se alcanzan subenfriamientos enormes en nucleación homogénea (ej. Al: 130 °C, Cu: 236 °C, Ni: 319 °C).</p>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Nucleación heterogénea y afino de grano</div>
+          <p>En la fundición industrial, la nucleación nunca es homogénea: el sólido nuclea sobre <strong>superficies preexistentes</strong> (paredes del molde o impurezas/partículas en suspensión) formando un casquete esférico con un <strong>ángulo de mojado θ</strong>. Al aprovechar una intercara ya existente, se reduce enormemente la barrera energética <strong>(Δ<em>G</em>*<sub>het</sub> &lt; Δ<em>G</em>*<sub>hom</sub> para igual <em>r</em>*)</strong>, permitiendo nuclear con subenfriamientos Δ<em>T</em> muy pequeños.</p>
+          <p><strong>Cómo conseguir grano fino (mejora <em>R</em><sub>e</sub>, <em>R</em><sub>m</sub>, dureza y fatiga):</strong> (1) elevada velocidad de enfriamiento, (2) agitación del líquido y (3) adición de <strong>agentes nucleantes / inoculantes</strong>: <strong>Ti y B</strong> en aluminio, <strong>Zr</strong> en magnesio y <strong>Si</strong> (ferrosilicio) en fundiciones grises.</p>
+        </div>
+
+        <h3 id="crecimiento">3.2 Crecimiento planar vs. dendrítico y subenfriamiento constitucional</h3>
+        <ul>
+          <li><strong>En metal puro:</strong>
+            <ul>
+              <li><em>Gradiente térmico positivo en el líquido</em> (líquido por delante a <em>T</em> &gt; <em>T</em><sub>s</sub>): cualquier protuberancia sólida que asome hacia el líquido caliente se refunde → el frente avanza plano y estable (<strong>crecimiento planar</strong>).</li>
+              <li><em>Gradiente térmico negativo en el líquido</em> (líquido subenfriado a <em>T</em> &lt; <em>T</em><sub>s</sub>): una punta que penetra en el líquido frío evacúa mejor su calor latente → crece más rápido ramificándose en brazos cristalinos (<strong>crecimiento dendrítico</strong>).</li>
+            </ul>
+          </li>
+          <li><strong>En aleaciones (subenfriamiento constitucional):</strong> mientras un metal puro solidifica a temperatura constante (meseta plana), una aleación solidifica en un <strong>intervalo Δ<em>T</em> = <em>T</em><sub>L</sub> − <em>T</em><sub>S</sub></strong> (ej. Sb 50%–Bi 50% entre 940 °F y 660 °F). Al solidificar el primer sólido más pobre en soluto, <strong>rechaza soluto</strong> hacia el líquido frente a la interfase, creando una capa enriquecida donde la temperatura de equilibrio liquidus <em>T</em><sub>E</sub> baja localmente y sube al alejarse del frente. Si el perfil térmico real del líquido <em>T</em><sub>L</sub> queda por debajo de <em>T</em><sub>E</sub>, existe una zona <strong>constitucionalmente subenfriada</strong> que desestabiliza el frente planar y genera dendritas y microsegregación (<em>coring</em>).</li>
+        </ul>
+
+        <!-- SECCIÓN 4 -->
+        <h2 id="macroestructura-colabilidad">4. Macroestructura de lingotes, piel cerrada/abierta y colabilidad</h2>
+        <p>Al colar una aleación en un molde frío, el enfriamiento desde las paredes hacia el centro genera tres zonas características:</p>
+        <ol>
+          <li><strong>Zona templada o cortical (enfriamiento brusco):</strong> capa fina exterior de granos <em>equiaxiales muy finos</em> por nucleación heterogénea masiva contra la pared fría del molde.</li>
+          <li><strong>Zona columnar:</strong> granos dendríticos alargados que crecen paralelos y en sentido opuesto al flujo de extracción de calor (perpendiculares a la pared). <em>En un metal puro esta zona llega hasta el centro</em>.</li>
+          <li><strong>Zona equiaxial central:</strong> cristales equiaxiales orientados al azar en el centro del lingote debido al subenfriamiento constitucional y la rotura de puntas dendríticas por convección. <em>Si se añaden inoculantes, todo el lingote solidifica como zona equiaxial fina</em>.</li>
+        </ol>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Solidificación de piel cerrada vs. piel abierta y colabilidad</div>
+          <div class="eq-display">
+            Longitud de dendrita ≈ <span class="frac"><span class="num">ΔT (intervalo solidificación)</span><span class="den">Gradiente térmico de enfriamiento</span></span>
+          </div>
+          <ul>
+            <li><strong>Piel cerrada (frente compacto):</strong> dendritas cortas y estables con frente bien definido. Ocurre con <strong>Δ<em>T</em> corto</strong> (metales puros, aceros al C, eutécticos, bronces) y <strong>alta extracción térmica</strong> (moldes metálicos o arenas conductivas como circón/cromita frente a sílice). Proporciona <strong>excelente colabilidad</strong> y facilita el diseño sin micro-rechupes.</li>
+            <li><strong>Piel abierta (frente pastoso/esponjoso):</strong> dendritas muy largas y poco estables que avanzan simultáneamente por toda la sección (<strong>Δ<em>T</em> amplio</strong>, típico en muchas aleaciones de Al, Mg y algunos latones). Da <strong>mala colabilidad</strong> y favorece la porosidad interdendrítica.</li>
+            <li><strong>Colabilidad (fluidez):</strong> aptitud del metal líquido para llenar completamente un molde. Es <strong>máxima en metales puros y en la composición eutéctica</strong> (donde Δ<em>T</em> ≈ 0), aumenta con el <strong>sobrecalentamiento</strong> sobre el liquidus y empeora con la agitación excesiva o intervalos de solidificación largos.</li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN 5 -->
+        <h2 id="defectos-diseno">5. Defectos de fundición y prevención en el diseño de moldes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Defecto</th>
+                <th>Origen físico</th>
+                <th>Cómo identificarlo / Prevención mediante diseño</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rechupes (abiertos y ciegos)</strong></td>
+                <td>Contracción volumétrica líquido → sólido cuando las zonas finales quedan aisladas sin líquido alimentador.</td>
+                <td>Cavidades de paredes rugosas/dendríticas (en superficie = abierto; en interior = ciego). Se evitan diseñando <strong>mazarotas (alimentadores)</strong> de mayor módulo térmico para que solidifiquen al final absorbiendo el rechupe fuera de la pieza, junto con cono de colada, bebedero, canales y ataques bien dimensionados.</td>
+              </tr>
+              <tr>
+                <td><strong>Micro-rechupes</strong></td>
+                <td>Contracción entre brazos dendríticos largos donde el líquido residual ya no puede fluir (piel abierta).</td>
+                <td>Porosidad interdendrítica fina. Solución: aumentar la velocidad de enfriamiento (acortar longitud de dendritas) o elegir aleaciones cerca del eutéctico.</td>
+              </tr>
+              <tr>
+                <td><strong>Segregaciones</strong></td>
+                <td>Rechazo de soluto durante solidificación fuera de equilibrio (microsegregación / <em>coring</em> en dendritas; macrosegregación a escala de lingote).</td>
+                <td>Homogeneización térmica posterior en estado sólido (recocido de difusión) o control de inoculación y enfriamiento.</td>
+              </tr>
+              <tr>
+                <td><strong>Poros y sopladuras</strong></td>
+                <td>Caída brusca de solubilidad de gases al solidificar o reacción del metal con humedad/ligante del molde.</td>
+                <td>Se distinguen de los rechupes por su <strong>forma lisa y esférica</strong> (tensión superficial / presión hidrostática). Se previenen desgasificando el caldo, secando moldes y ventilando bien.</td>
+              </tr>
+              <tr>
+                <td><strong>Desgarros en caliente (<em>Hot tearing</em>)</strong></td>
+                <td>Tensiones de contracción durante el final de la solidificación en geometrías rígidas o cambios bruscos de sección (uniones T, H, marcos).</td>
+                <td>Grietas interdendríticas con superficie oxidada (pueden iniciar fallo por fatiga en servicio, ej. carcasa de eje de acero). Solución: radios de acuerdo amplios, espesores uniformes y moldes colapsables.</td>
+              </tr>
+              <tr>
+                <td><strong>Llenado incompleto (<em>Misrun</em>)</strong></td>
+                <td>Solidificación prematura del frente líquido antes de llenar secciones delgadas (baja colabilidad o poco sobrecalentamiento).</td>
+                <td>Aumentar temperatura de colada, mejorar ataques/canales, aumentar espesores mínimos o elegir aleación eutéctica.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- RESUMEN VISUAL Y SÍNTESIS RÁPIDA -->
+        <section id="sintesis-t3" class="synthesis-section">
+          <h2>Resumen visual y síntesis rápida — Tema 3</h2>
+
+          <h3>1. Mapa conceptual del Tema 3</h3>
+          <figure class="figure-card">
+            <svg viewBox="0 0 900 375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceptual Tema 3 Fundición y Solidificación">
+              <rect width="900" height="375" fill="#ffffff"/>
+              <rect x="315" y="14" width="270" height="44" rx="10" fill="#093257"/>
+              <text x="450" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">FUNDICIÓN Y SOLIDIFICACIÓN</text>
+
+              <line x1="450" y1="58" x2="450" y2="85" stroke="#64748b" stroke-width="2"/>
+              <line x1="150" y1="85" x2="750" y2="85" stroke="#64748b" stroke-width="2"/>
+              <line x1="150" y1="85" x2="150" y2="108" stroke="#64748b" stroke-width="2"/>
+              <line x1="450" y1="85" x2="450" y2="108" stroke="#64748b" stroke-width="2"/>
+              <line x1="750" y1="85" x2="750" y2="108" stroke="#64748b" stroke-width="2"/>
+
+              <!-- Rama 1 -->
+              <rect x="25" y="108" width="250" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="150" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">PROCESOS Y SELECCIÓN</text>
+              <rect x="25" y="160" width="250" height="192" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+              <text x="38" y="184" font-size="11" font-weight="700" fill="#0f4c81">Criterios Ashby:</text>
+              <text x="46" y="201" font-size="10.8" fill="#334155">Serie, complejidad, masa, espesor, tol., Ra</text>
+              <text x="38" y="226" font-size="11" font-weight="700" fill="#0f4c81">Moldes no permanentes:</text>
+              <text x="46" y="243" font-size="10.8" fill="#334155">Arena (todos, 0,1–10⁴ kg, Ra 10–30 μm)</text>
+              <text x="46" y="260" font-size="10.8" fill="#334155">Cera perdida (≤35 kg, esp. 0,5 mm, precisión)</text>
+              <text x="38" y="284" font-size="11" font-weight="700" fill="#0f4c81">Moldes permanentes (no ferrosos):</text>
+              <text x="46" y="301" font-size="10.8" fill="#334155">Coquilla · Baja presión · Inyección (Ra 0,7–1,5 μm)</text>
+              <text x="46" y="318" font-size="10.8" fill="#334155">Centrífuga (huecos) · Colada continua</text>
+
+              <!-- Rama 2 -->
+              <rect x="325" y="108" width="250" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="450" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">FÍSICA SOLIDIFICACIÓN</text>
+              <rect x="325" y="160" width="250" height="192" rx="8" fill="#f8fafc" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text x="338" y="184" font-size="11" font-weight="700" fill="#5b21b6">1. Nucleación:</text>
+              <text x="346" y="201" font-size="10.8" fill="#334155">Homogénea: r* ∝ 1/ΔT, ΔG* ∝ 1/ΔT²</text>
+              <text x="346" y="218" font-size="10.8" fill="#334155">Heterogénea (ángulo θ): menor ΔG* y ΔT</text>
+              <text x="346" y="235" font-size="10.8" fill="#334155">Inoculantes: Ti/B (Al), Zr (Mg), Si (gris)</text>
+              <text x="338" y="259" font-size="11" font-weight="700" fill="#5b21b6">2. Crecimiento:</text>
+              <text x="346" y="276" font-size="10.8" fill="#334155">Planar (gradiente +) vs. Dendrítico (-)</text>
+              <text x="346" y="293" font-size="10.8" fill="#334155">Subenfriamiento constitucional en aleaciones</text>
+              <text x="338" y="317" font-size="11" font-weight="700" fill="#5b21b6">3. Lingote y piel:</text>
+              <text x="346" y="334" font-size="10.8" fill="#334155">Templada + Columnar + Equiaxial central</text>
+
+              <!-- Rama 3 -->
+              <rect x="625" y="108" width="250" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="750" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">COLABILIDAD Y DEFECTOS</text>
+              <rect x="625" y="160" width="250" height="192" rx="8" fill="#f8fafc" stroke="#fcd34d" stroke-width="1.5"/>
+              <text x="638" y="184" font-size="11" font-weight="700" fill="#b45309">Colabilidad óptima:</text>
+              <text x="646" y="201" font-size="10.8" fill="#334155">Piel cerrada (ΔT corto), eutéctico, sobrecalent.</text>
+              <text x="638" y="226" font-size="11" font-weight="700" fill="#b45309">Defectos y prevención:</text>
+              <text x="646" y="244" font-size="10.8" fill="#334155">• Rechupes → <tspan font-weight="700">Mazarotas</tspan> alimentadoras</text>
+              <text x="646" y="262" font-size="10.8" fill="#334155">• Micro-rechupes → Enfriamiento rápido</text>
+              <text x="646" y="280" font-size="10.8" fill="#334155">• Poros/sopladuras → Esféricos (gas)</text>
+              <text x="646" y="298" font-size="10.8" fill="#334155">• Hot tearing → Radios suaves, evitar T/H</text>
+              <text x="646" y="316" font-size="10.8" fill="#334155">• Segregación / Misrun</text>
+            </svg>
+          </figure>
+
+          <h3>2. Gráficas técnicas clave: Curva energética ΔG(r) y Macroestructura del lingote</h3>
+          <figure class="figure-card">
+            <svg viewBox="0 0 900 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curva Delta G vs r y Macroestructura de lingote">
+              <rect width="900" height="365" fill="#ffffff"/>
+
+              <!-- PANEL IZQUIERDO: Delta G(r) -->
+              <text x="225" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#093257">A) Barrera energética de nucleación ΔG(r)</text>
+              <line x1="65" y1="45" x2="65" y2="305" stroke="#1e293b" stroke-width="2"/>
+              <line x1="65" y1="185" x2="420" y2="185" stroke="#1e293b" stroke-width="2"/>
+              <text x="24" y="175" text-anchor="middle" transform="rotate(-90 24 175)" font-size="11.5" font-weight="700" fill="#1e293b">Cambio energía libre ΔG</text>
+              <text x="415" y="203" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">Radio r</text>
+
+              <!-- Término superficial +4πr²γ -->
+              <path d="M 65,185 Q 190,145 310,48" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <text x="316" y="58" font-size="10.5" fill="#dc2626">+ 4πr²γ<tspan dy="3" font-size="8">SL</tspan></text>
+
+              <!-- Término volumétrico 4/3 π r³ ΔGv -->
+              <path d="M 65,185 Q 200,200 320,312" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <text x="326" y="310" font-size="10.5" fill="#2563eb">+ (4/3)πr³ΔG<tspan dy="3" font-size="8">v</tspan></text>
+
+              <!-- Curva neta Homogénea -->
+              <path d="M 65,185 Q 140,102 185,102 Q 230,102 335,285" fill="none" stroke="#093257" stroke-width="3"/>
+              <!-- Curva neta Heterogénea (mismo r*, menor ΔG*) -->
+              <path d="M 65,185 Q 140,145 185,145 Q 230,145 310,275" fill="none" stroke="#059669" stroke-width="2.6"/>
+
+              <!-- Línea r* -->
+              <line x1="185" y1="102" x2="185" y2="185" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <circle cx="185" cy="102" r="4" fill="#093257"/>
+              <circle cx="185" cy="145" r="4" fill="#059669"/>
+              <text x="185" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#093257">r*</text>
+
+              <text x="190" y="86" font-size="10.5" font-weight="700" fill="#093257">ΔG* homogénea</text>
+              <text x="206" y="136" font-size="10.2" font-weight="700" fill="#059669">ΔG* heterogénea</text>
+              <text x="122" y="176" text-anchor="middle" font-size="9.5" fill="#b45309">r &lt; r* (Embrión)</text>
+              <text x="315" y="210" font-size="9.5" font-weight="600" fill="#047857">r &gt; r* (Núcleo crece)</text>
+
+              <!-- Separador -->
+              <line x1="450" y1="20" x2="450" y2="350" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+              <!-- PANEL DERECHO: Macroestructura lingote + mazarota -->
+              <text x="675" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#093257">B) Macroestructura y mazarota anti-rechupe</text>
+
+              <!-- Molde exterior -->
+              <rect x="495" y="52" width="360" height="275" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+              <!-- Bebedero y canal -->
+              <polygon points="525,52 555,52 548,140 532,140" fill="#cbd5e1" stroke="#475569"/>
+              <rect x="532" y="255" width="75" height="22" fill="#cbd5e1" stroke="#475569"/>
+              <rect x="532" y="140" width="16" height="137" fill="#cbd5e1" stroke="#475569"/>
+
+              <!-- Cavidad pieza + mazarota -->
+              <rect x="605" y="145" width="195" height="145" rx="4" fill="#dbeafe" stroke="#0f4c81" stroke-width="2"/>
+              <!-- Mazarota arriba con rechupe abierto -->
+              <path d="M 672,145 L 672,62 L 692,62 C 696,95 708,95 712,62 L 732,62 L 732,145 Z" fill="#bfdbfe" stroke="#0f4c81" stroke-width="2"/>
+              <path d="M 692,62 C 696,98 708,98 712,62" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+
+              <!-- Zonas del lingote dentro de la pieza -->
+              <rect x="613" y="153" width="179" height="129" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 2"/>
+              <!-- Dendritas columnares simbólicas -->
+              <g stroke="#1d4ed8" stroke-width="1.3">
+                <line x1="613" y1="175" x2="648" y2="175"/>
+                <line x1="613" y1="195" x2="648" y2="195"/>
+                <line x1="613" y1="215" x2="648" y2="215"/>
+                <line x1="613" y1="235" x2="648" y2="235"/>
+                <line x1="613" y1="255" x2="648" y2="255"/>
+                <line x1="792" y1="175" x2="757" y2="175"/>
+                <line x1="792" y1="195" x2="757" y2="195"/>
+                <line x1="792" y1="215" x2="757" y2="215"/>
+                <line x1="792" y1="235" x2="757" y2="235"/>
+                <line x1="792" y1="255" x2="757" y2="255"/>
+              </g>
+              <!-- Granos equiaxiales centro -->
+              <g fill="#eff6ff" stroke="#093257" stroke-width="1.2">
+                <circle cx="685" cy="198" r="9"/>
+                <circle cx="712" cy="196" r="10"/>
+                <circle cx="695" cy="222" r="11"/>
+                <circle cx="722" cy="224" r="9"/>
+                <circle cx="682" cy="248" r="9"/>
+                <circle cx="712" cy="250" r="10"/>
+              </g>
+
+              <!-- Etiquetas claras -->
+              <text x="538" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Bebedero</text>
+              <text x="702" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Mazarota (absorbe rechupe)</text>
+              <text x="742" y="114" font-size="10" font-weight="600" fill="#0f4c81">Solidifica al final</text>
+              <text x="630" y="308" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">1. Templada (fina)</text>
+              <text x="772" y="308" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">2. Columnar</text>
+              <text x="702" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#093257">3. Equiaxial central</text>
+            </svg>
+            <div class="reading-guide">
+              <strong>Qué saber leer en cada eje y zona:</strong> En <strong>A)</strong>, la curva Δ<em>G</em>(<em>r</em>) presenta un máximo en el <strong>radio crítico <em>r</em>*</strong>: por debajo, la energía superficial domina y el embrión se disuelve; por encima, el núcleo crece espontáneamente. La nucleación heterogénea mantiene el mismo <em>r</em>* pero reduce la barrera Δ<em>G</em>*, necesitando menos subenfriamiento. En <strong>B)</strong>, la pared del molde genera la zona cortical fina → dendritas columnares → zona equiaxial central (si hay inoculantes o subenfriamiento constitucional), mientras la <strong>mazarota</strong> queda líquida hasta el final para confinar el rechupe fuera de la pieza útil.
+            </div>
+          </figure>
+
+          <div class="unforgettable-box">
+            <h4>⭐ 5 puntos clave ("Lo que no puedes olvidar")</h4>
+            <ol>
+              <li><strong>Selección de procesos:</strong> arena y cera perdida admiten ferrosos y no ferrosos; la <strong>inyección a presión</strong> da la mejor precisión y menor espesor (0,25–0,9 mm) pero <strong>no sirve para aceros ni fundición gris</strong>.</li>
+              <li><strong>Nucleación:</strong> a mayor subenfriamiento Δ<em>T</em>, menores <em>r</em>* y Δ<em>G</em>* (grano más fino). La nucleación heterogénea sobre impurezas o <strong>inoculantes</strong> (Ti/B en Al, Zr en Mg, Si en gris) reduce Δ<em>G</em>* y afina el grano.</li>
+              <li><strong>Crecimiento planar vs. dendrítico:</strong> gradiente térmico positivo en el líquido → planar; gradiente negativo (subenfriamiento térmico) o <strong>subenfriamiento constitucional</strong> por rechazo de soluto en aleaciones → dendrítico.</li>
+              <li><strong>Piel cerrada vs. piel abierta y colabilidad:</strong> intervalo Δ<em>T</em> corto (puros o eutécticos) + alta conductividad del molde → <em>piel cerrada</em> y excelente colabilidad; Δ<em>T</em> largo → <em>piel abierta</em> y riesgo de micro-rechupes.</li>
+              <li><strong>Rechupes vs. Poros:</strong> los rechupes (contracción) tienen paredes dendríticas y se evitan con <strong>mazarotas</strong>; las sopladuras/poros (gases atrapados) son lisos y <strong>esféricos</strong>.</li>
+            </ol>
+          </div>
+        </section>
+
+        <div class="pager">
+          <a href="tema2_aleaciones_ligeras.html">← Anterior: Tema 2 (Aluminio)</a>
+          <a href="tema4_materiales_ceramicos.html">Siguiente: Tema 4 (Cerámicos) →</a>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

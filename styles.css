@@ -1512,4 +1512,197 @@ button {
   .resource-actions .btn-resource:not(.btn-icon-only) {
     flex: 1;
   }
+
+  .topic-columns {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .topic-drawer-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topic-drawer-audio-wrap {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Bloque unificado de Teoría: filas por tema, columnas y desplegables
+   ========================================================================== */
+
+.topic-row-wrapper {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.topic-row-wrapper:last-child {
+  border-bottom: none;
+}
+
+.topic-row-wrapper .topic-row {
+  border-bottom: none;
+}
+
+.topic-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.42rem;
+  flex-shrink: 0;
+}
+
+.topic-col {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.btn-chevron-sm {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.16s ease;
+}
+
+.btn-resource.is-open .btn-chevron-sm {
+  transform: rotate(180deg);
+}
+
+.btn-audio {
+  background-color: #ecfeff;
+  color: #0e7490;
+  border: 1px solid #a5f3fc;
+}
+
+.btn-audio:hover,
+.btn-audio.is-open {
+  background-color: #cffafe;
+}
+
+.btn-video {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.btn-video:hover,
+.btn-video.is-open {
+  background-color: #fee2e2;
+}
+
+.topic-drawer {
+  background: var(--bg-page);
+  border-top: 1px dashed var(--border);
+  padding: 0.6rem 1.1rem 0.75rem 3.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.topic-drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.48rem 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.topic-drawer-item-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.topic-drawer-item-title {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.topic-drawer-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.topic-drawer-audio-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.topic-audio-player {
+  height: 34px;
+  max-width: 280px;
+}
+
+/* Modal de vídeo de YouTube */
+.video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.video-modal-card {
+  width: 100%;
+  max-width: 860px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.video-modal-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.video-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.video-modal-frame-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #000;
+}
+
+.video-modal-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }

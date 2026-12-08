@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 5: Fallos en servicio y tratamientos superficiales — Apuntes TSM (ETSEIB - UPC)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn-toggle" onclick="document.body.classList.toggle('sidebar-hidden')">☰ Índice</button>
+      <a class="topbar-brand" href="index.html">TSM · ETSEIB-UPC</a>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tema1_materiales_ferricos.html">Tema 1</a>
+      <a href="tema2_aleaciones_ligeras.html">Tema 2</a>
+      <a href="tema3_conformado_fundicion.html">Tema 3</a>
+      <a href="tema4_materiales_ceramicos.html">Tema 4</a>
+      <a class="active" href="tema5_fallos_y_tratamientos.html">Tema 5</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Tema 5 · Contenido</h3>
+      <ul class="toc-list">
+        <li><a href="#sub51"><strong>5.1 Fractura simple e impacto</strong></a></li>
+        <li><a class="toc-sub" href="#s51-mecanismos">Dúctil vs. Frágil y fractografía</a></li>
+        <li><a class="toc-sub" href="#s51-impacto">Charpy/Izod y transición DBTT</a></li>
+        <li><a class="toc-synth" href="#sintesis-51">★ Síntesis 5.1</a></li>
+
+        <li><a href="#sub52"><strong>5.2 Mecánica de la fractura</strong></a></li>
+        <li><a class="toc-sub" href="#s52-concentradores">Concentradores K<sub>t</sub> y Modos</a></li>
+        <li><a class="toc-sub" href="#s52-kic">Factor K, K<sub>Ic</sub> y a<sub>c</sub> / σ<sub>c</sub></a></li>
+        <li><a class="toc-synth" href="#sintesis-52">★ Síntesis 5.2</a></li>
+
+        <li><a href="#sub53"><strong>5.3 Fatiga</strong></a></li>
+        <li><a class="toc-sub" href="#s53-cargas">Cargas cíclicas y fractografía</a></li>
+        <li><a class="toc-sub" href="#s53-sn">Curvas S–N, mejora y Miner</a></li>
+        <li><a class="toc-sub" href="#s53-paris">Tolerancia al daño (Paris-Erdogan)</a></li>
+        <li><a class="toc-synth" href="#sintesis-53">★ Síntesis 5.3</a></li>
+
+        <li><a href="#sub54"><strong>5.4 Corrosión y desgaste</strong></a></li>
+        <li><a class="toc-sub" href="#s54-electro">Corrosión electroquímica y tipos</a></li>
+        <li><a class="toc-sub" href="#s54-desgaste">Protección y tribología/desgaste</a></li>
+        <li><a class="toc-synth" href="#sintesis-54">★ Síntesis 5.4</a></li>
+
+        <li><a href="#sub55"><strong>5.5 Tratamientos superficiales</strong></a></li>
+        <li><a class="toc-sub" href="#s55-temple">Temple inducción, llama y láser</a></li>
+        <li><a class="toc-sub" href="#s55-termoquimicos">Cementación, carbonitr. y nitruración</a></li>
+        <li><a class="toc-synth" href="#sintesis-55">★ Síntesis 5.5</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <article class="doc-container">
+        <div class="topic-header">
+          <span class="topic-kicker">Tema 5 · Segunda Parte (EP2)</span>
+          <h1>Fallos en servicio y tratamientos superficiales</h1>
+          <p class="topic-subtitle">Análisis de fallos (fractura simple, mecánica de la fractura, fatiga, corrosión y desgaste) y estrategias de prevención mediante tratamientos térmicos y termoquímicos superficiales.</p>
+        </div>
+
+        <p>Las tres grandes causas de fallo en servicio en ingeniería son la <strong>fatiga (fractura)</strong>, la <strong>corrosión</strong> y el <strong>desgaste</strong> (en aeronaves: fatiga 61 %, sobrecarga 18 %, SCC 8 %, desgaste 7 %; en industria general: corrosión 29 %, fatiga 25 %, fractura frágil 16 %). Como casi todos estos fallos nacen o se aceleran en la superficie de la pieza, el Tema 5 cierra conectando el mecanismo de degradación con los <strong>tratamientos superficiales</strong> que lo previenen.</p>
+
+        <!-- =====================================================================
+             SUBTEMA 5.1: FRACTURA SIMPLE Y ENSAYO DE IMPACTO
+             ===================================================================== -->
+        <section id="sub51" class="subtopic-block">
+          <span class="subtopic-badge">Subtema 5.1</span>
+          <h2>Fractura simple y ensayo de impacto</h2>
+          <p>La <strong>fractura</strong> es la <em>propagación inestable de una fisura o grieta a través de la sección que sustenta la carga aplicada</em>. Según la energía absorbida y la deformación plástica previa, distinguimos dos modos extremos:</p>
+
+          <h3 id="s51-mecanismos">Fractura dúctil vs. frágil y fractografía</h3>
+          <ul>
+            <li><strong>Fractura dúctil (mucha energía, una pieza, gran deformación):</strong> en tracción adopta morfología macroscópica de <strong>cono-copa (<em>cup-and-cone</em>)</strong>. Ocurre en <strong>5 etapas</strong>: (1) estricción (<em>necking</em>), (2) nucleación de microvacíos en inclusiones/partículas, (3) crecimiento y coalescencia de microvacíos formando una grieta interna central, (4) cizallamiento superficial a 45° formando los labios y (5) rotura. Al microscopio electrónico (SEM) muestra <strong>microcavidades o <em>dimples</em></strong> (equiaxiales bajo tracción pura; alargados/ovales bajo cizalla).</li>
+            <li><strong>Fractura frágil (poca energía, muchos fragmentos, deformación plástica casi nula):</strong> la grieta avanza a altísima velocidad de forma catastrófica:
+              <ul>
+                <li><em>Clivaje (transgranular):</em> la grieta atraviesa los granos siguiendo planos cristalográficos específicos. Típico de redes <strong>BCC y HCP</strong>; aspecto macroscópico <strong>brillante y faceteado</strong>.</li>
+                <li><em>Intergranular:</em> avanza por los bordes de grano; fractura de muy baja energía asociada a <strong>fragilización</strong> (segregación de impurezas, corrosión intergranular, fragilidad de revenido).</li>
+                <li><em>Marcas macroscópicas:</em> cerca del centro aparecen <strong>marcas en V o chevrones</strong> que <strong>apuntan siempre hacia el origen</strong> de iniciación de la grieta, además de líneas radiales en abanico (<strong>marcas de río</strong>).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3 id="s51-impacto">Ensayos Charpy/Izod, resiliencia vs. tenacidad y transición DBTT</h3>
+          <div class="callout concept">
+            <div class="callout-title">📘 Concepto clave · Tenacidad vs. Resiliencia y ensayos de impacto</div>
+            <ul>
+              <li><strong>Tenacidad:</strong> capacidad de absorber energía hasta rotura en ensayo lento (área total bajo la curva σ–ε, elástica + plástica).</li>
+              <li><strong>Resiliencia (ensayo de impacto):</strong> energía absorbida al romper bajo impacto en condiciones severas (alta velocidad, entalla triaxial y baja <em>T</em>), dividida por la sección en la entalla (norma <strong>ISO</strong>: <code>kJ/m²</code> = Energía / (<em>h</em>·<em>b</em><sub>N</sub>)) o por el ancho remanente (norma <strong>ASTM</strong>: <code>J/m</code> = Energía / <em>b</em><sub>N</sub>).</li>
+              <li><strong>Charpy vs. Izod:</strong> en <strong>Charpy</strong> la probeta (55 × 10 × 10 mm, entalla V de 2 mm o U/cerradura de 5 mm) apoya horizontalmente en dos extremos y recibe el golpe detrás de la entalla; en <strong>Izod</strong> va empotrada verticalmente en voladizo y se golpea por el lado de la entalla.</li>
+            </ul>
+          </div>
+
+          <p><strong>Temperatura de Transición Dúctil-Frágil (DBTT):</strong> al enfriar ciertos materiales, su curva de energía absorbida cae bruscamente en forma sigmoidal desde la meseta dúctil hasta la meseta frágil:</p>
+          <ul>
+            <li><strong>Estructura cristalina:</strong> los metales <strong>FCC</strong> (Al, Cu, Ni, aceros inoxidables austeníticos) <strong>NO presentan DBTT</strong> y son aptos para servicio criogénico. Los metales <strong>BCC</strong> (aceros ferríticos/al carbono) y los polímeros <strong>SÍ presentan DBTT</strong>.</li>
+            <li><strong>Composición en aceros:</strong> subir el <strong>% C</strong> (de 0,11 % a 0,80 %) <strong>sube la DBTT</strong> y desploma la energía absorbida en la meseta dúctil (de ~200 J a ~35 J). Subir el <strong>% Mn</strong> (de 0 % a 2 %) <strong>baja la DBTT</strong> (de ~120 °C a −30 °C) y aumenta la energía absorbida.</li>
+            <li><strong>Fragilidad por revenido (acero F-1250):</strong> la resiliencia cae bruscamente en un mínimo centrado en <strong>~350 °C</strong> (rango <strong>250–400 °C</strong>), franja que debe evitarse.</li>
+          </ul>
+
+          <div class="callout industry">
+            <div class="callout-title">🏭 Casos históricos reales de fractura por DBTT / impacto</div>
+            <ul>
+              <li><strong>Barcos Liberty (1941–1945):</strong> 2.700 construidos, 400 con roturas, 90 graves y 20 fallos totales (10 partidos en dos en aguas frías) por uniones soldadas con alta concentración de tensiones + acero BCC por debajo de su DBTT.</li>
+              <li><strong>Transbordador Challenger (1986):</strong> fallo de los anillos de sellado elastoméricos (juntas tóricas) de los propulsores por pérdida de resiliencia a baja temperatura (presencia de hielo en el lanzamiento).</li>
+              <li><strong>Vuelo 243 Aloha Airlines (1988):</strong> desprendimiento de techo del fuselaje en Boeing 737-200 por fatiga multifocal y corrosión.</li>
+            </ul>
+          </div>
+
+          <section id="sintesis-51" class="synthesis-section">
+            <h3 class="synth-heading">Resumen visual y síntesis rápida — Subtema 5.1</h3>
+            <h4>1. Mapa conceptual (Subtema 5.1)</h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceptual Subtema 5.1 Fractura">
+                <rect width="900" height="280" fill="#ffffff"/>
+                <rect x="330" y="12" width="240" height="40" rx="8" fill="#093257"/>
+                <text x="450" y="37" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">5.1 FRACTURA E IMPACTO</text>
+                <line x1="450" y1="52" x2="450" y2="75" stroke="#64748b" stroke-width="2"/>
+                <line x1="160" y1="75" x2="740" y2="75" stroke="#64748b" stroke-width="2"/>
+                <line x1="160" y1="75" x2="160" y2="95" stroke="#64748b" stroke-width="2"/>
+                <line x1="450" y1="75" x2="450" y2="95" stroke="#64748b" stroke-width="2"/>
+                <line x1="740" y1="75" x2="740" y2="95" stroke="#64748b" stroke-width="2"/>
+
+                <rect x="30" y="95" width="260" height="165" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="160" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">FRACTURA DÚCTIL</text>
+                <text x="44" y="142" font-size="11" fill="#334155">• Alta energía y estricción</text>
+                <text x="44" y="162" font-size="11" fill="#334155">• Macro: Cono-copa (labios 45°)</text>
+                <text x="44" y="182" font-size="11" fill="#334155">• Micro (SEM): Dimples (microvacíos)</text>
+                <text x="54" y="200" font-size="10.5" fill="#475569">Equiaxiales (tracción) / Ovales (cizalla)</text>
+                <text x="44" y="224" font-size="11" fill="#047857">• Típica de metales FCC a toda T</text>
+
+                <rect x="320" y="95" width="260" height="165" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+                <text x="450" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">FRACTURA FRÁGIL</text>
+                <text x="334" y="142" font-size="11" fill="#334155">• Baja energía, grieta rápida/inestable</text>
+                <text x="334" y="162" font-size="11" fill="#334155">• Clivaje transgranular (BCC/HCP):</text>
+                <text x="344" y="180" font-size="10.5" fill="#475569">Faceteada y brillante, marcas río</text>
+                <text x="334" y="200" font-size="11" fill="#334155">• Intergranular: fragilización en bordes</text>
+                <text x="334" y="220" font-size="11" fill="#334155">• Chevrones (V) apuntan al origen</text>
+                <text x="334" y="240" font-size="10.5" font-weight="700" fill="#c2410c">• Casos: Liberty Ships, Challenger</text>
+
+                <rect x="610" y="95" width="260" height="165" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="740" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">ENSAYO IMPACTO Y DBTT</text>
+                <text x="624" y="142" font-size="11" fill="#334155">• Charpy (apoyada) vs Izod (voladizo)</text>
+                <text x="624" y="162" font-size="11" fill="#334155">• Resiliencia: ISO (kJ/m²) / ASTM (J/m)</text>
+                <text x="624" y="182" font-size="11" fill="#334155">• FCC sin DBTT vs BCC/Polímeros sí</text>
+                <text x="624" y="202" font-size="11" fill="#334155">• ↑%C → ↑DBTT y ↓Energía</text>
+                <text x="624" y="222" font-size="11" fill="#334155">• ↑%Mn → ↓DBTT y ↑Energía</text>
+                <text x="624" y="242" font-size="11" font-weight="700" fill="#5b21b6">• Evitar revenido 250–400 °C (~350 °C)</text>
+              </svg>
+            </figure>
+
+            <h4>2. Gráfica clave: Curva Charpy de transición dúctil–frágil (DBTT)</h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 880 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curva DBTT ensayo Charpy">
+                <rect width="880" height="310" fill="#ffffff"/>
+                <text x="440" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#093257">Energía absorbida (Charpy) vs. Temperatura: efecto de red cristalina y %C</text>
+
+                <line x1="90" y1="45" x2="90" y2="255" stroke="#1e293b" stroke-width="2"/>
+                <line x1="90" y1="255" x2="800" y2="255" stroke="#1e293b" stroke-width="2"/>
+                <text x="30" y="150" text-anchor="middle" transform="rotate(-90 30 150)" font-size="12" font-weight="700" fill="#1e293b">Energía absorbida (J)</text>
+                <text x="445" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Temperatura (°C)</text>
+
+                <!-- Mesetas -->
+                <rect x="92" y="210" width="220" height="43" fill="#fee2e2" opacity="0.5"/>
+                <rect x="490" y="55" width="305" height="65" fill="#dcfce7" opacity="0.5"/>
+
+                <!-- FCC sin DBTT -->
+                <path d="M 100,80 Q 450,74 790,70" fill="none" stroke="#059669" stroke-width="3"/>
+                <text x="190" y="66" font-size="11.5" font-weight="700" fill="#047857">Metales FCC (Al, Cu, Inox austeníticos): SIN DBTT</text>
+
+                <!-- BCC bajo %C -->
+                <path d="M 100,235 L 260,234 C 330,234 360,92 435,92 L 790,92" fill="none" stroke="#2563eb" stroke-width="3"/>
+                <text x="455" y="110" font-size="11" font-weight="700" fill="#1d4ed8">Acero BCC bajo C (ej. 0,11 % C)</text>
+
+                <!-- BCC alto %C -->
+                <path d="M 100,242 L 420,240 C 480,240 505,182 565,182 L 790,182" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6 4"/>
+                <text x="580" y="172" font-size="11" font-weight="700" fill="#dc2626">Acero BCC alto C (↑DBTT, ↓meseta)</text>
+
+                <!-- Línea DBTT -->
+                <line x1="348" y1="50" x2="348" y2="255" stroke="#0f4c81" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="348" y="271" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c81">DBTT (bajo C)</text>
+
+                <text x="180" y="227" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Régimen frágil (clivaje)</text>
+                <text x="640" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">Régimen dúctil (dimples)</text>
+              </svg>
+              <div class="reading-guide">
+                <strong>Qué saber leer:</strong> En los metales <strong>FCC</strong> la curva permanece alta incluso a temperaturas criogénicas. En los <strong>BCC</strong> hay un salto brusco en la <strong>DBTT</strong>: operar por debajo de esa temperatura convierte una rotura dúctil en frágil catastrófica (como ocurrió en los barcos Liberty). Aumentar %C mueve la curva hacia la derecha y la aplasta hacia abajo; el Mn hace justo lo contrario.
+              </div>
+            </figure>
+
+            <div class="unforgettable-box">
+              <h4>⭐ 5 puntos clave — Subtema 5.1 ("Lo que no puedes olvidar")</h4>
+              <ol>
+                <li><strong>Cono-copa y dimples = dúctil; Clivaje brillante y chevrones = frágil</strong> (las V de los chevrones apuntan siempre hacia el origen de la grieta).</li>
+                <li><strong>Red FCC vs. BCC:</strong> los metales FCC (Al, inoxidables austeníticos) <strong>no tienen DBTT</strong> y sirven para criogenia; los BCC (aceros ferríticos) sí sufren transición dúctil-frágil.</li>
+                <li><strong>Efecto del C y Mn en Charpy:</strong> más %C empeora la tenacidad (sube DBTT y baja energía); el Mn mejora ambas (baja DBTT y sube energía).</li>
+                <li><strong>Resiliencia ≠ Tenacidad:</strong> la resiliencia mide energía de impacto sobre sección entallada (ISO en kJ/m², ASTM en J/m); la tenacidad es el área total de la curva σ–ε lenta.</li>
+                <li><strong>Fragilidad del revenido:</strong> evitar revenir aceros alrededor de <strong>350 °C (250–400 °C)</strong> por caída drástica de resiliencia.</li>
+              </ol>
+            </div>
+          </section>
+        </section>
+
+        <!-- =====================================================================
+             SUBTEMA 5.2: MECÁNICA DE LA FRACTURA
+             ===================================================================== -->
+        <section id="sub52" class="subtopic-block">
+          <span class="subtopic-badge">Subtema 5.2</span>
+          <h2>Mecánica de la fractura</h2>
+          <p>La resistencia cohesiva teórica de un cristal perfecto ronda <code>σ<sub>teórica</sub> ≈ E/10</code>, pero los materiales reales rompen a tensiones órdenes de magnitud inferiores debido a <strong>defectos y grietas</strong> que amplifican localmente la tensión nominal aplicada <em>σ</em><sub>0</sub>.</p>
+
+          <h3 id="s52-concentradores">Concentradores de tensiones <em>K</em><sub>t</sub> y modos de fractura</h3>
+          <p>Para una grieta elíptica de semilongitud <em>a</em> (grieta interna de longitud total <strong>2<em>a</em></strong> o grieta superficial de longitud <strong><em>a</em></strong>) y radio de curvatura en la punta <em>ρ</em><sub>t</sub>, cuanto más aguda es la grieta (menor <em>ρ</em><sub>t</sub>), mayor es el factor de concentración de tensiones <em>K</em><sub>t</sub>. De ahí la regla de diseño: eliminar esquinas vivas aumentando el radio de acuerdo <em>r/h</em> (lección aprendida tras los accidentes del reactor <strong>De Havilland Comet</strong> por sus ventanillas rectangulares).</p>
+
+          <ul>
+            <li><strong>Modo I (apertura en tracción):</strong> las caras de la grieta se separan perpendicularmente. Es el modo más crítico y habitual en diseño.</li>
+            <li><strong>Modo II (cizallamiento en el plano):</strong> deslizamiento perpendicular al frente de grieta.</li>
+            <li><strong>Modo III (desgarro / rasgado):</strong> deslizamiento paralelo al frente de grieta.</li>
+          </ul>
+
+          <h3 id="s52-kic">Factor de intensidad de tensiones <em>K</em>, tenacidad <em>K</em><sub>Ic</sub> y cálculo crítico</h3>
+          <div class="callout formula">
+            <div class="callout-title">📐 Fórmulas fundamentales · Concentración de tensiones y LEFM (Modo I)</div>
+            <div class="eq-display">
+              σ<sub>máx</sub> = σ<sub>0</sub> · ( 1 + 2 √<span style="text-decoration:overline">a / ρ<sub>t</sub></span> )
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              Agujero circular (a = ρ<sub>t</sub>): K<sub>t</sub> = 3
+            </div>
+            <div class="eq-display">
+              K = Y · σ<sub>apl</sub> · √<span style="text-decoration:overline">π a</span>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              Criterio de fractura: K ≥ K<sub>Ic</sub>
+            </div>
+            <div class="eq-display">
+              a<sub>c</sub> = <span class="frac"><span class="num">1</span><span class="den">π</span></span> · ( <span class="frac"><span class="num">K<sub>Ic</sub></span><span class="den">Y · σ<sub>apl</sub></span></span> )<sup>2</sup>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              σ<sub>c</sub> = <span class="frac"><span class="num">K<sub>Ic</sub></span><span class="den">Y · √<span style="text-decoration:overline">π a</span></span></span>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              B ≥ 2,5 · ( <span class="frac"><span class="num">K<sub>Ic</sub></span><span class="den">σ<sub>y</sub></span></span> )<sup>2</sup>
+            </div>
+            <ul class="vars-list">
+              <li><code>K</code>: factor de intensidad de tensiones (<strong>MPa·√m</strong> o ksi·√in).</li>
+              <li><code>K<sub>Ic</sub></code>: <strong>tenacidad a la fractura en deformación plana</strong> (propiedad intrínseca del material, ASTM E-399: metales 25–100 MPa·√m; cerámicas y polímeros ~0,5–5 MPa·√m).</li>
+              <li><code>Y</code>: factor geométrico adimensional (<code>Y = 1</code> para grieta interna pasante de longitud <strong>2<em>a</em></strong> en placa infinita; <code>Y = 1,12</code> para grieta de borde de longitud <strong><em>a</em></strong>).</li>
+              <li><code>a</code>: <strong>semilongitud</strong> de grieta interna o <strong>longitud total</strong> de grieta de borde (en <strong>metros</strong> si <em>K</em> está en MPa·√m y σ en MPa).</li>
+              <li><code>B</code>: espesor mínimo de la pieza para garantizar <strong>deformación plana (ε<sub>z</sub> = 0)</strong>; si <em>B</em> es menor (placa delgada en tensión plana), la tenacidad aparente <em>K</em><sub>c</sub> es mayor que <em>K</em><sub>Ic</sub>.</li>
+            </ul>
+          </div>
+
+          <div class="callout exam">
+            <div class="callout-title">⚠️ Trampas clásicas de examen · <span style="text-transform:none">Factor 2<em>a</em> vs. <em>a</em> y unidades</span></div>
+            <ul>
+              <li><strong>Grieta interna vs. borde:</strong> en la fórmula <code>K = Yσ√(πa)</code> entra SIEMPRE <code>a</code>. Si te dicen "grieta interna de longitud total 8 mm", debes meter <code>a = 4 mm = 0,004 m</code> (con <code>Y = 1</code>); si te piden el <em>tamaño crítico de grieta interna</em>, tras calcular <code>a<sub>c</sub></code> debes multiplicar por 2 para dar <strong>2<em>a</em><sub>c</sub></strong>. Si la grieta es superficial/borde, entra su profundidad directa <code>a</code> y <code>Y = 1,12</code>.</li>
+              <li><strong>Unidades:</strong> pasa siempre <code>a</code> a <strong>metros</strong> (1 mm = 10<sup>−3</sup> m) antes de multiplicar por σ en MPa para obtener MPa·√m (no olvides el factor √1000 si lo dejas en mm).</li>
+            </ul>
+          </div>
+
+          <section id="sintesis-52" class="synthesis-section">
+            <h3 class="synth-heading">Resumen visual y síntesis rápida — Subtema 5.2</h3>
+            <h4>1. Mapa conceptual (Subtema 5.2)</h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 900 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceptual Subtema 5.2 Mecánica de la Fractura">
+                <rect width="900" height="245" fill="#ffffff"/>
+                <rect x="315" y="12" width="270" height="38" rx="8" fill="#093257"/>
+                <text x="450" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">5.2 MECÁNICA DE LA FRACTURA</text>
+                <line x1="450" y1="50" x2="450" y2="72" stroke="#64748b" stroke-width="2"/>
+                <line x1="150" y1="72" x2="750" y2="72" stroke="#64748b" stroke-width="2"/>
+                <line x1="150" y1="72" x2="150" y2="90" stroke="#64748b" stroke-width="2"/>
+                <line x1="450" y1="72" x2="450" y2="90" stroke="#64748b" stroke-width="2"/>
+                <line x1="750" y1="72" x2="750" y2="90" stroke="#64748b" stroke-width="2"/>
+
+                <rect x="25" y="90" width="250" height="135" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="150" y="112" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1d4ed8">CONCENTRADORES Kt</text>
+                <text x="38" y="135" font-size="10.8" fill="#334155">• σ_teórica ≈ E/10 vs σ_real</text>
+                <text x="38" y="155" font-size="10.8" fill="#334155">• σ_máx = σ₀(1 + 2√(a/ρt))</text>
+                <text x="38" y="175" font-size="10.8" fill="#334155">• Diseño: ampliar radios (Comet)</text>
+                <text x="38" y="195" font-size="10.8" fill="#334155">• Modos: I (apertura), II, III</text>
+
+                <rect x="325" y="90" width="250" height="135" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="450" y="112" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5b21b6">INTENSIDAD K Y CRITERIO</text>
+                <text x="338" y="135" font-size="10.8" fill="#334155">• K = Y·σ·√(πa) [MPa√m]</text>
+                <text x="338" y="155" font-size="10.8" fill="#334155">• Interna (2a): Y = 1 | Borde (a): Y = 1,12</text>
+                <text x="338" y="175" font-size="10.8" fill="#334155">• Fractura si K ≥ KIc</text>
+                <text x="338" y="195" font-size="10.8" fill="#334155">• Calcula ac (tamaño) o σc (tensión)</text>
+
+                <rect x="625" y="90" width="250" height="135" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="750" y="112" text-anchor="middle" font-size="11.8" font-weight="700" fill="#047857">DEFORMACIÓN PLANA (KIc)</text>
+                <text x="638" y="135" font-size="10.8" fill="#334155">• Exige espesor B ≥ 2,5·(KIc / σy)²</text>
+                <text x="638" y="155" font-size="10.8" fill="#334155">• Pieza gruesa → Kc = KIc (mínimo)</text>
+                <text x="638" y="175" font-size="10.8" fill="#334155">• Pieza delgada → Tensión plana (Kc &gt; KIc)</text>
+                <text x="638" y="195" font-size="10.8" fill="#334155">• Metales (25–100) ≫ Cerámicas (0,5–5)</text>
+              </svg>
+            </figure>
+
+            <h4>2. Gráfica clave: Modos de carga y efecto del espesor <em>B</em> sobre la tenacidad <em>K</em><sub>c</sub></h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 880 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Efecto del espesor B en Kc y modos de fractura">
+                <rect width="880" height="285" fill="#ffffff"/>
+                <!-- Izquierda: Grieta interna vs borde -->
+                <text x="180" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#093257">A) Geometrías básicas (Modo I)</text>
+                <rect x="45" y="50" width="110" height="150" fill="#eff6ff" stroke="#1e293b" stroke-width="1.5"/>
+                <line x1="78" y1="125" x2="122" y2="125" stroke="#dc2626" stroke-width="3.5"/>
+                <text x="100" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">2a</text>
+                <text x="100" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c81">Interna: Y = 1</text>
+                <text x="100" y="236" text-anchor="middle" font-size="10" fill="#475569">(longitud total = 2a)</text>
+
+                <rect x="200" y="50" width="110" height="150" fill="#eff6ff" stroke="#1e293b" stroke-width="1.5"/>
+                <line x1="200" y1="125" x2="238" y2="125" stroke="#dc2626" stroke-width="3.5"/>
+                <text x="220" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">a</text>
+                <text x="255" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c81">Borde: Y = 1,12</text>
+                <text x="255" y="236" text-anchor="middle" font-size="10" fill="#475569">(longitud total = a)</text>
+
+                <!-- Flechas tracción -->
+                <line x1="100" y1="34" x2="100" y2="48" stroke="#1e293b" stroke-width="2"/><text x="115" y="43" font-size="11">σ</text>
+                <line x1="255" y1="34" x2="255" y2="48" stroke="#1e293b" stroke-width="2"/><text x="270" y="43" font-size="11">σ</text>
+
+                <line x1="365" y1="20" x2="365" y2="270" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                <!-- Derecha: Kc vs Espesor B -->
+                <text x="625" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#093257">B) Tenacidad a la fractura Kc vs. Espesor B</text>
+                <line x1="430" y1="45" x2="430" y2="235" stroke="#1e293b" stroke-width="2"/>
+                <line x1="430" y1="235" x2="840" y2="235" stroke="#1e293b" stroke-width="2"/>
+                <text x="392" y="140" text-anchor="middle" transform="rotate(-90 392 140)" font-size="11.5" font-weight="700" fill="#1e293b">Tenacidad Kc (MPa√m)</text>
+                <text x="635" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Espesor de placa B (mm)</text>
+
+                <path d="M 455,68 Q 515,72 560,130 Q 605,180 650,185 L 825,185" fill="none" stroke="#7c3aed" stroke-width="3"/>
+                <line x1="430" y1="185" x2="650" y2="185" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <text x="422" y="189" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">KIc</text>
+
+                <line x1="645" y1="45" x2="645" y2="235" stroke="#0f4c81" stroke-width="1.5" stroke-dasharray="5 3"/>
+                <text x="645" y="251" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c81">B_mín = 2,5(KIc/σy)²</text>
+                <text x="530" y="92" font-size="10.5" font-weight="600" fill="#475569">Tensión plana (placa fina)</text>
+                <text x="740" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Deformación plana</text>
+                <text x="740" y="205" text-anchor="middle" font-size="10" fill="#475569">Kc = KIc constante</text>
+              </svg>
+              <div class="reading-guide">
+                <strong>Qué saber leer:</strong> En <strong>B)</strong>, conforme crece el espesor <em>B</em> disminuye la plastificación lateral (aumenta la triaxialidad) y <em>K</em><sub>c</sub> cae hasta estabilizarse en el valor mínimo conservador <strong><em>K</em><sub>Ic</sub></strong> a partir de <code>B ≥ 2,5(K<sub>Ic</sub>/σ<sub>y</sub>)²</code>.
+              </div>
+            </figure>
+
+            <div class="unforgettable-box">
+              <h4>⭐ 5 puntos clave — Subtema 5.2 ("Lo que no puedes olvidar")</h4>
+              <ol>
+                <li><strong>Concentradores <em>K</em><sub>t</sub>:</strong> un agujero circular multiplica por 3 la tensión; una grieta aguda mucho más (<code>1 + 2√(a/ρ<sub>t</sub>)</code>). En diseño, siempre redondear esquinas.</li>
+                <li><strong>Modo I es el crítico</strong> (tracción perpendicular al plano de grieta) y el criterio de rotura es <code>K = Yσ√(πa) ≥ K<sub>Ic</sub></code>.</li>
+                <li><strong>¡Cuidado con <em>a</em> vs. 2<em>a</em>!:</strong> grieta interna de longitud total 2<em>a</em> usa <em>a</em> (semilongitud) y <code>Y = 1</code>; grieta superficial de borde usa longitud total <em>a</em> y <code>Y = 1,12</code>.</li>
+                <li><strong>Condición de deformación plana:</strong> <code>K<sub>Ic</sub></code> sólo es válido si <code>B ≥ 2,5(K<sub>Ic</sub>/σ<sub>y</sub>)²</code>. Si el espesor es menor, la chapa es más tenaz (tensión plana).</li>
+                <li><strong>Compromiso resistente–tenaz:</strong> en un mismo material, subir mucho el límite elástico σ<sub>y</sub> suele reducir <em>K</em><sub>Ic</sub> (grietas críticas <em>a</em><sub>c</sub> mucho más pequeñas e imposibles de detectar).</li>
+              </ol>
+            </div>
+          </section>
+        </section>
+
+        <!-- =====================================================================
+             SUBTEMA 5.3: FATIGA
+             ===================================================================== -->
+        <section id="sub53" class="subtopic-block">
+          <span class="subtopic-badge">Subtema 5.3</span>
+          <h2>Fatiga</h2>
+          <p>La <strong>fatiga</strong> (~90 % de los fallos mecánicos en servicio) es la degradación y rotura progresiva bajo <strong>cargas cíclicas variables</strong>. Resulta especialmente peligrosa porque ocurre de forma repentina, <strong>sin deformación plástica macroscópica</strong> y a tensiones muy inferiores al límite elástico y a la resistencia a tracción (σ<sub>UTS</sub>).</p>
+
+          <h3 id="s53-cargas">Nomenclatura de cargas cíclicas, etapas y fractografía</h3>
+          <div class="callout formula">
+            <div class="callout-title">📐 Fórmulas fundamentales · Parámetros de fatiga, Miner y Paris-Erdogan</div>
+            <div class="eq-display">
+              S<sub>m</sub> = <span class="frac"><span class="num">S<sub>máx</sub> + S<sub>mín</sub></span><span class="den">2</span></span>
+              &nbsp;|&nbsp;
+              S<sub>a</sub> = <span class="frac"><span class="num">S<sub>máx</sub> − S<sub>mín</sub></span><span class="den">2</span></span>
+              &nbsp;|&nbsp;
+              Δσ = S<sub>máx</sub> − S<sub>mín</sub>
+              &nbsp;|&nbsp;
+              R = <span class="frac"><span class="num">S<sub>mín</sub></span><span class="den">S<sub>máx</sub></span></span>
+            </div>
+            <div class="eq-display">
+              <strong>Palmgren-Miner:</strong> &nbsp; ∑ <span class="frac"><span class="num">n<sub>i</sub></span><span class="den">N<sub>i</sub></span></span> ≥ 1 (fallo)
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              <strong>Paris-Erdogan (Régimen II):</strong> &nbsp; <span class="frac"><span class="num">da</span><span class="den">dN</span></span> = A · (ΔK)<sup>m</sup>
+            </div>
+            <div class="eq-display">
+              ΔK = Y · Δσ · √<span style="text-decoration:overline">π a</span>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              N<sub>f</sub> = <span class="frac"><span class="num">A<sup>−1</sup> π<sup>−m/2</sup> (Y Δσ)<sup>−m</sup></span><span class="den">(m/2) − 1</span></span> · [ a<sub>0</sub><sup>1−m/2</sup> − a<sub>f</sub><sup>1−m/2</sup> ] &nbsp;(si m &gt; 2)
+            </div>
+            <ul class="vars-list">
+              <li><code>S<sub>m</sub>, S<sub>a</sub>, Δσ</code>: tensión media, amplitud e intervalo de tensiones (MPa); <code>R</code>: cociente de tensiones (<code>R = −1</code> alterno simétrico con <em>S</em><sub>m</sub> = 0; <code>R = 0</code> tracción pulsante; <code>0 &lt; R &lt; 1</code> tracción-tracción).</li>
+              <li><code>n<sub>i</sub>, N<sub>i</sub></code>: ciclos aplicados y ciclos de vida hasta fallo al nivel de carga <em>i</em> en la curva S–N.</li>
+              <li><code>da/dN</code>: velocidad de crecimiento de grieta (m/ciclo o mm/ciclo); <code>A (o C), m</code>: constantes del material (en aceros <em>m</em> ≈ 2–4; en aluminio <em>m</em> ≈ 4).</li>
+              <li><code>a<sub>0</sub>, a<sub>f</sub></code>: tamaño inicial de grieta detectable (o defecto inicial) y tamaño crítico final de fractura (<code>a<sub>f</sub> = a<sub>c</sub></code> obtenido con <em>K</em><sub>Ic</sub> y <em>S</em><sub>máx</sub>).</li>
+            </ul>
+          </div>
+
+          <ul>
+            <li><strong>Tres etapas del fallo (<em>N</em><sub>f</sub> = <em>N</em><sub>i</sub> + <em>N</em><sub>p</sub>):</strong>
+              1) <strong>Nucleación (<em>N</em><sub>i</sub>):</strong> bandas de deslizamiento persistentes (PSB) en superficie formando <em>extrusiones e intrusiones</em> (Stage I a 45°), o inicio directo en chaveteros, rayas, inclusiones o poros.
+              2) <strong>Propagación (<em>N</em><sub>p</sub>):</strong> avance perpendicular a la carga principal (Stage II).
+              3) <strong>Rotura final por sobrecarga:</strong> cuando la sección remanente ya no soporta <em>S</em><sub>máx</sub> (superficie rugosa/fibrosa o frágil).</li>
+            <li><strong>Fractografía característica:</strong>
+              <ul>
+                <li><strong>Marcas de playa (<em>beach markings</em>):</strong> bandas <strong>macroscópicas</strong> concéntricas alrededor del foco que reflejan paradas en servicio o cambios del nivel de carga.</li>
+                <li><strong>Estrías de fatiga (<em>striations</em>):</strong> surcos <strong>microscópicos</strong> (visibles al SEM, escala μm) producidos por <em>embotamiento plástico</em> en cada ciclo individual; su separación equivale aproximadamente a <code>da/dN</code>.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3 id="s53-sn">Curvas S–N (Wöhler), factores de mejora y Regla de Miner</h3>
+          <ul>
+            <li><strong>Límite de fatiga vs. resistencia a fatiga:</strong> los <strong>aceros de bajo/medio carbono, Fe, Ti y algunos inoxidables</strong> presentan una <strong>rodilla horizontal</strong> (~10<sup>6</sup>–10<sup>7</sup> ciclos): el <strong>límite de fatiga (≈ 0,5·σ<sub>UTS</sub> en aceros)</strong>, por debajo del cual la vida es teóricamente infinita. En cambio, las aleaciones de <strong>Aluminio, Cu, Mg y aceros de muy alta resistencia NO tienen límite de fatiga</strong> (la curva S–N sigue bajando siempre; se da la resistencia a <strong>10<sup>7</sup> ciclos</strong>).</li>
+            <li><strong>HCF vs. LCF:</strong> <em>Alto número de ciclos (HCF, &gt; 10<sup>5</sup>)</em> opera en régimen elástico; <em>oligofatiga (LCF, &lt; 10<sup>5</sup>)</em> implica deformación plástica cíclica.</li>
+            <li><strong>Factores de mejora:</strong> (1) Diseño sin entallas ni cambios bruscos de sección; (2) Acabado superficial pulido/electropulido (EP); (3) Introducir <strong>tensiones residuales compresivas en superficie</strong> mediante <strong>granallado / perdigonado (<em>shot peening</em>, SP)</strong>, cementación o nitruración (<em>¡Ojo!:</em> en Ti6Al4V, si tras hacer <em>shot peening</em> haces un alivio de tensiones térmico <code>SP + SR</code>, eliminas la compresión dejando la rugosidad y desplomas la vida a fatiga); (4) Reducir <em>S</em><sub>m</sub>; (5) <strong>Afinar el tamaño de grano</strong>.</li>
+            <li><strong>Acumulación de daño (Regla de Palmgren-Miner):</strong> asume daño lineal e independiente del orden de las cargas (<code>∑ n<sub>i</sub>/N<sub>i</sub> = 1</code>), aunque en la realidad la secuencia alta-baja vs. baja-alta sí influye y existe dispersión estadística.</li>
+          </ul>
+
+          <h3 id="s53-paris">Diseño tolerante al daño y Ley de Paris-Erdogan</h3>
+          <p>En estructuras críticas (fuselajes, puentes, recipientes a presión) se asume que ya existe una grieta inicial <em>a</em><sub>0</sub> (el mínimo detectable por ensayos no destructivos) y se calcula la vida restante <em>N</em><sub>p</sub> integrando la curva <code>log(da/dN) – log(ΔK)</code>:</p>
+          <ul>
+            <li><strong>Régimen I (umbral Δ<em>K</em><sub>th</sub>):</strong> por debajo de Δ<em>K</em><sub>th</sub> la grieta no propaga (~10<sup>−8</sup> mm/ciclo). Muy sensible a microestructura, <em>R</em> y ambiente.</li>
+            <li><strong>Régimen II (zona lineal de Paris):</strong> <code>da/dN = A(ΔK)<sup>m</sup></code>. Poco sensible a microestructura o espesor; domina el cálculo de vida útil <em>N</em><sub>f</sub> (nótese la extrema sensibilidad de <em>N</em><sub>f</sub> a reducir el defecto inicial <em>a</em><sub>0</sub>).</li>
+            <li><strong>Régimen III (inestabilidad):</strong> al acercarse <em>K</em><sub>máx</sub> a <em>K</em><sub>c</sub>, la propagación se dispara hasta la rotura final.</li>
+          </ul>
+
+          <section id="sintesis-53" class="synthesis-section">
+            <h3 class="synth-heading">Resumen visual y síntesis rápida — Subtema 5.3</h3>
+            <h4>1. Mapa conceptual (Subtema 5.3)</h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceptual Subtema 5.3 Fatiga">
+                <rect width="900" height="250" fill="#ffffff"/>
+                <rect x="350" y="12" width="200" height="38" rx="8" fill="#093257"/>
+                <text x="450" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">5.3 FATIGA</text>
+                <line x1="450" y1="50" x2="450" y2="72" stroke="#64748b" stroke-width="2"/>
+                <line x1="150" y1="72" x2="750" y2="72" stroke="#64748b" stroke-width="2"/>
+                <line x1="150" y1="72" x2="150" y2="90" stroke="#64748b" stroke-width="2"/>
+                <line x1="450" y1="72" x2="450" y2="90" stroke="#64748b" stroke-width="2"/>
+                <line x1="750" y1="72" x2="750" y2="90" stroke="#64748b" stroke-width="2"/>
+
+                <rect x="25" y="90" width="250" height="140" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="150" y="112" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1d4ed8">MECANISMO Y FRACTOGRAFÍA</text>
+                <text x="38" y="135" font-size="10.8" fill="#334155">• Cargas cíclicas: Sm, Sa, Δσ, R</text>
+                <text x="38" y="155" font-size="10.8" fill="#334155">• Etapas: Nucleación (PSB) →</text>
+                <text x="48" y="172" font-size="10.8" fill="#334155">Propagación → Rotura final</text>
+                <text x="38" y="192" font-size="10.8" fill="#334155">• Marcas de playa (macro, paradas)</text>
+                <text x="38" y="212" font-size="10.8" fill="#334155">• Estrías (micro SEM, 1 por ciclo)</text>
+
+                <rect x="325" y="90" width="250" height="140" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="450" y="112" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5b21b6">VIDA TOTAL (S–N Y MINER)</text>
+                <text x="338" y="135" font-size="10.8" fill="#334155">• Aceros bajo C: límite ≈ 0,5·σUTS</text>
+                <text x="338" y="155" font-size="10.8" fill="#334155">• Aluminio: SIN límite (ref. 10⁷ ciclos)</text>
+                <text x="338" y="175" font-size="10.8" fill="#334155">• Mejora: pulido, grano fino, ↓Sm,</text>
+                <text x="348" y="192" font-size="10.8" fill="#047857"><tspan font-weight="700">shot peening</tspan> (compresión sup.)</text>
+                <text x="338" y="212" font-size="10.8" fill="#334155">• Miner: ∑ ni/Ni ≥ 1 (lineal)</text>
+
+                <rect x="625" y="90" width="250" height="140" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+                <text x="750" y="112" text-anchor="middle" font-size="11.8" font-weight="700" fill="#c2410c">TOLERANTE AL DAÑO (PARIS)</text>
+                <text x="638" y="135" font-size="10.8" fill="#334155">• Régimen I: Umbral ΔKth</text>
+                <text x="638" y="155" font-size="10.8" fill="#334155">• Régimen II: da/dN = A·(ΔK)ᵐ</text>
+                <text x="648" y="172" font-size="10.5" fill="#475569">(Aceros m ≈ 2–4; Al m ≈ 4)</text>
+                <text x="638" y="192" font-size="10.8" fill="#334155">• Régimen III: hacia Kc (rápido)</text>
+                <text x="638" y="212" font-size="10.8" fill="#334155">• Integra a₀ → af para obtener Nf</text>
+              </svg>
+            </figure>
+
+            <h4>2. Gráficas clave: Curvas S–N de Wöhler y Ley de Paris-Erdogan</h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 900 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curvas S-N y Paris-Erdogan">
+                <rect width="900" height="315" fill="#ffffff"/>
+                <!-- Panel A: S-N -->
+                <text x="225" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#093257">A) Curvas S–N (Wöhler): Acero vs. Aluminio</text>
+                <line x1="65" y1="42" x2="65" y2="260" stroke="#1e293b" stroke-width="2"/>
+                <line x1="65" y1="260" x2="420" y2="260" stroke="#1e293b" stroke-width="2"/>
+                <text x="24" y="150" text-anchor="middle" transform="rotate(-90 24 150)" font-size="11" font-weight="700" fill="#1e293b">Amplitud tensión S (MPa)</text>
+                <text x="242" y="295" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Ciclos hasta rotura N (escala log)</text>
+                <g font-size="10" fill="#475569" text-anchor="middle">
+                  <text x="100" y="276">10³</text><text x="175" y="276">10⁵</text><text x="250" y="276">10⁶</text><text x="325" y="276">10⁷</text><text x="400" y="276">10⁸</text>
+                </g>
+
+                <!-- Acero con límite -->
+                <path d="M 75,65 L 255,148 L 410,148" fill="none" stroke="#0f4c81" stroke-width="3"/>
+                <circle cx="255" cy="148" r="4" fill="#0f4c81"/>
+                <text x="335" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c81">Acero: Límite fatiga (~0,5 UTS)</text>
+
+                <!-- Aluminio sin límite -->
+                <path d="M 75,115 Q 200,175 405,232" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-dasharray="6 3"/>
+                <text x="200" y="244" font-size="10.5" font-weight="700" fill="#c2410c">Aluminio: SIN límite (cae siempre)</text>
+
+                <line x1="450" y1="20" x2="450" y2="300" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                <!-- Panel B: Paris-Erdogan -->
+                <text x="675" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#093257">B) Propagación de grieta: Ley de Paris-Erdogan</text>
+                <line x1="515" y1="42" x2="515" y2="260" stroke="#1e293b" stroke-width="2"/>
+                <line x1="515" y1="260" x2="865" y2="260" stroke="#1e293b" stroke-width="2"/>
+                <text x="476" y="150" text-anchor="middle" transform="rotate(-90 476 150)" font-size="11" font-weight="700" fill="#1e293b">log(da/dN)</text>
+                <text x="690" y="295" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">log(ΔK)</text>
+
+                <!-- Divisiones de regímenes -->
+                <line x1="600" y1="45" x2="600" y2="260" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <line x1="775" y1="45" x2="775" y2="260" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <text x="558" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Reg. I</text>
+                <text x="688" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">Reg. II (Paris)</text>
+                <text x="838" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Reg. III</text>
+
+                <!-- Curva sigmoidal log-log -->
+                <path d="M 555,252 L 560,210 Q 570,190 600,178 L 775,102 Q 805,86 815,46" fill="none" stroke="#7c3aed" stroke-width="3"/>
+                <text x="555" y="275" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c81">ΔKth</text>
+                <text x="815" y="275" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Kc / (1−R)</text>
+                <text x="705" y="158" font-size="10.5" font-weight="700" fill="#5b21b6">pendiente = m</text>
+              </svg>
+              <div class="reading-guide">
+                <strong>Qué saber leer:</strong> En <strong>A)</strong>, el acero al C alcanza vida infinita bajo su límite horizontal, mientras el aluminio requiere fijar un límite de ciclos (10<sup>7</sup>). En <strong>B)</strong>, el tramo recto en doble escala logarítmica es el <strong>Régimen II</strong> (<code>da/dN = A(ΔK)<sup>m</sup></code>, pendiente <em>m</em>); debajo de <strong>Δ<em>K</em><sub>th</sub></strong> la grieta no avanza.
+              </div>
+            </figure>
+
+            <div class="unforgettable-box">
+              <h4>⭐ 5 puntos clave — Subtema 5.3 ("Lo que no puedes olvidar")</h4>
+              <ol>
+                <li><strong>Rotura sin aviso:</strong> la fatiga rompe muy por debajo de σ<sub>y</sub> y sin estricción; se identifica por <strong>marcas de playa</strong> (macro) y <strong>estrías</strong> (micro SEM).</li>
+                <li><strong>Acero vs. Aluminio en S–N:</strong> los aceros dulces tienen límite de fatiga (~0,5·σ<sub>UTS</sub>); las aleaciones de <strong>Al NO tienen límite</strong> (se especifica a 10<sup>7</sup> ciclos).</li>
+                <li><strong>El <em>shot peening</em></strong> mejora la fatiga por <strong>tensiones residuales de compresión</strong> en superficie (nunca aplicar alivio térmico después porque las borra).</li>
+                <li><strong>Regla de Miner (∑ <em>n</em><sub>i</sub>/<em>N</em><sub>i</sub> = 1):</strong> sencilla y muy usada en examen, pero ignora el orden de aplicación de las cargas.</li>
+                <li><strong>Paris-Erdogan:</strong> en el Régimen II la vida restante <em>N</em><sub>f</sub> es hipersensible al tamaño de defecto inicial <em>a</em><sub>0</sub> (a menor <em>a</em><sub>0</sub>, vida mucho mayor).</li>
+              </ol>
+            </div>
+          </section>
+        </section>
+
+        <!-- =====================================================================
+             SUBTEMA 5.4: CORROSIÓN Y DESGASTE
+             ===================================================================== -->
+        <section id="sub54" class="subtopic-block">
+          <span class="subtopic-badge">Subtema 5.4</span>
+          <h2>Corrosión y desgaste</h2>
+
+          <h3 id="s54-electro">Corrosión electroquímica, tipos y protección</h3>
+          <p>La corrosión húmeda requiere cuatro elementos formando una pila: <strong>ánodo</strong> (se oxida y corroe: <code>M → M<sup>n+</sup> + n e<sup>−</sup></code>), <strong>cátodo</strong> (se reduce: H₂ o reducción de O₂, protegido), <strong>electrolito</strong> (conductor iónico) y <strong>contacto eléctrico metálico</strong>. En la serie electroquímica (<em>E</em><sup>0</sup><sub>red</sub>), cuanto más negativo es el potencial estándar (Mg −2,36 V, Al −1,66 V, Zn −0,76 V, Fe −0,44 V), más activo/anódico es el metal frente a metales nobles (Cu +0,34 V, Ag +0,80 V, Au +1,50 V).</p>
+
+          <ul>
+            <li><strong>Corrosión uniforme (32 %):</strong> pérdida homogénea de espesor; fácilmente predecible e inspeccionable.</li>
+            <li><strong>Corrosión localizada (muy peligrosa porque perfora rápido sin pérdida apreciable de masa):</strong>
+              <ul>
+                <li><strong>Galvánica:</strong> unión eléctrica de dos metales distintos en un electrolito. <strong>Regla de oro de relación de áreas:</strong> <em>Ánodo pequeño + Cátodo grande = corrosión catastrófica ultrarrápida</em> (ej. tornillo de acero galvanizado sobre chapa inoxidable); <em>Ánodo grande + Cátodo pequeño = ataque despreciable</em> (tornillo inoxidable sobre placa galvanizada).</li>
+                <li><strong>Picaduras (<em>Pitting</em>, 16 %):</strong> perforaciones profundas ("pinchazos de alfiler") en metales pasivables al romperse localmente su óxido protector (típico en <strong>aluminio</strong> o inoxidables con cloruros; no ocurre en el acero galvanizado porque el Zn hace de ánodo).</li>
+                <li><strong>Rendijas / Resquicios (<em>Crevice</em>):</strong> en uniones remachadas, juntas o zonas parcialmente sumergidas por <strong>aireación diferencial</strong>: la zona con <strong>menos O₂</strong> (interior de la rendija) actúa como <strong>ánodo</strong> y se corroe; la zona aireada exterior actúa como cátodo.</li>
+                <li><strong>Intergranular (10 %):</strong> ataque selectivo de bordes de grano por <strong>sensibilización</strong> (en inoxidables austeníticos soldados o mantenidos entre 425–870 °C precipita <strong>Cr₂₃C₆</strong> en el límite de grano dejando una banda adyacente con <strong>&lt; 12 % Cr</strong> que se vuelve anódica frente al interior del grano).</li>
+                <li><strong>Corrosión Bajo Tensión (SCC, 22 %):</strong> requiere tres factores simultáneos: <strong>esfuerzo de tracción</strong> (aplicado o residual) + <strong>medio corrosivo específico</strong> + <strong>aleación susceptible</strong>. Produce grietas frágiles muy <strong>ramificadas</strong>.</li>
+                <li><strong>Corrosión–fatiga:</strong> sinergia entre carga cíclica y ambiente agresivo (desploma la curva S–N, ej. en NaCl 3 %).</li>
+              </ul>
+            </li>
+            <li><strong>Métodos de protección:</strong> diseño (evitar rendijas y pares galvánicos, aislar contactos, área anódica grande), <strong>recubrimientos barrera nobles</strong> (Ni, Cr, Cu, Sn, pinturas — ¡ojo si se rayan/poros: ánodo pequeño!), <strong>recubrimientos de sacrificio</strong> (Zn/galvanizado, Al, Cd — protegen incluso rayados) y <strong>protección catódica con ánodos de sacrificio</strong> (conectar tuberías o cascos de acero a bloques de <strong>Mg, Zn o Al</strong>).</li>
+          </ul>
+
+          <h3 id="s54-desgaste">Desgaste y tribología</h3>
+          <p>La <strong>tribología</strong> estudia fricción, lubricación y desgaste (coste del 1–4 % del PIB). Mecanismos principales en piezas metálicas:</p>
+          <ul>
+            <li><strong>Desgaste adhesivo y gripaje (<em>galling</em>):</strong> en contacto poco lubricado o seco, las microasperezas se sueldan en frío y arrancan material al deslizar. Es <strong>mucho más grave entre metales de composición similar</strong> (evitar pares acero-acero idénticos sin endurecer/lubricar).</li>
+            <li><strong>Desgaste abrasivo:</strong> surcos y arranque de viruta por asperezas duras de la contrapieza (<strong>2 cuerpos</strong>) o partículas duras libres atrapadas en la intercara (<strong>3 cuerpos</strong>).</li>
+            <li><strong><em>Fretting</em> (ludimento):</strong> desgaste oxidativo por microdeslizamientos vibratorios de muy pequeña amplitud en uniones ajustadas.</li>
+            <li><strong>Fatiga superficial por rodadura (<em>pitting / spalling</em>):</strong> en rodamientos, levas y engranajes, el esfuerzo cortante máximo aparece <strong>debajo de la superficie</strong>; si el núcleo o la capa superficial ceden, nuclean grietas subsuperficiales que desprenden escamas/hoyos.</li>
+          </ul>
+
+          <section id="sintesis-54" class="synthesis-section">
+            <h3 class="synth-heading">Resumen visual y síntesis rápida — Subtema 5.4</h3>
+            <h4>1. Mapa conceptual (Subtema 5.4)</h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceptual Subtema 5.4 Corrosión y Desgaste">
+                <rect width="900" height="250" fill="#ffffff"/>
+                <rect x="320" y="12" width="260" height="38" rx="8" fill="#093257"/>
+                <text x="450" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">5.4 CORROSIÓN Y DESGASTE</text>
+                <line x1="450" y1="50" x2="450" y2="72" stroke="#64748b" stroke-width="2"/>
+                <line x1="225" y1="72" x2="675" y2="72" stroke="#64748b" stroke-width="2"/>
+                <line x1="225" y1="72" x2="225" y2="90" stroke="#64748b" stroke-width="2"/>
+                <line x1="675" y1="72" x2="675" y2="90" stroke="#64748b" stroke-width="2"/>
+
+                <rect x="35" y="90" width="380" height="145" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="225" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">CORROSIÓN ELECTROQUÍMICA Y PROTECCIÓN</text>
+                <text x="50" y="135" font-size="10.8" fill="#334155">• Pila: Ánodo (oxida) + Cátodo (reduce) + Electrolito</text>
+                <text x="50" y="154" font-size="10.8" fill="#334155">• Uniforme (32 %) vs Localizada (peligrosa):</text>
+                <text x="60" y="172" font-size="10.5" fill="#475569">Galvánica (¡ánodo pequeño fatal!), Pitting (Al), Rendija (menos O₂ = ánodo),</text>
+                <text x="60" y="189" font-size="10.5" fill="#475569">Intergranular (Cr₂₃C₆ en inox), SCC (tracción+medio+material), Corrosión-fatiga</text>
+                <text x="50" y="212" font-size="10.8" font-weight="700" fill="#047857">• Protección: Recub. sacrificio (Zn), barrera, ánodos Mg/Zn/Al</text>
+
+                <rect x="485" y="90" width="380" height="145" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+                <text x="675" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">TRIBOLOGÍA Y DESGASTE</text>
+                <text x="500" y="138" font-size="11" fill="#334155">• <tspan font-weight="700">Adhesivo / Gripaje:</tspan> microsoldadura asperezas (peor en pares iguales)</text>
+                <text x="500" y="160" font-size="11" fill="#334155">• <tspan font-weight="700">Abrasivo:</tspan> 2 cuerpos (asperezas duras) vs 3 cuerpos (partículas libres)</text>
+                <text x="500" y="182" font-size="11" fill="#334155">• <tspan font-weight="700">Fretting (ludimento):</tspan> microdeslizamiento vibratorio en ajustes</text>
+                <text x="500" y="204" font-size="11" fill="#334155">• <tspan font-weight="700">Fatiga superficial (rodadura):</tspan> cortante máx. subsuperficial (pitting)</text>
+              </svg>
+            </figure>
+
+            <h4>2. Esquema técnico clave: Par galvánico (relación de áreas) y aireación diferencial</h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relación de áreas galvánica y aireación diferencial">
+                <rect width="900" height="240" fill="#ffffff"/>
+                <!-- Panel A -->
+                <text x="220" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">A) Ánodo PEQUEÑO + Cátodo GRANDE (¡Fatal!)</text>
+                <rect x="55" y="105" width="330" height="36" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                <rect x="206" y="70" width="28" height="80" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
+                <rect x="198" y="62" width="44" height="12" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
+                <text x="220" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Tornillo galvanizado / acero (Ánodo) en chapa inox (Cátodo)</text>
+                <text x="220" y="196" text-anchor="middle" font-size="10.5" fill="#475569">Toda la corriente se concentra en el tornillo → corrosión rapidísima</text>
+
+                <line x1="450" y1="20" x2="450" y2="225" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                <!-- Panel B -->
+                <text x="675" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#093257">B) Rendijas (Crevice): Aireación diferencial</text>
+                <rect x="520" y="75" width="220" height="35" fill="#dbeafe" stroke="#0f4c81" stroke-width="1.5"/>
+                <rect x="610" y="110" width="220" height="35" fill="#dbeafe" stroke="#0f4c81" stroke-width="1.5"/>
+                <!-- Zona interior pobre en O2 -->
+                <rect x="610" y="106" width="130" height="8" fill="#fecaca" stroke="#dc2626" stroke-width="1"/>
+                <text x="675" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Poco O₂ → ÁNODO (se pica)</text>
+                <text x="560" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">Mucho O₂ → CÁTODO</text>
+                <text x="675" y="182" text-anchor="middle" font-size="10.5" fill="#334155">Gota / electrolito atrapado en solape sin oxígeno</text>
+              </svg>
+              <div class="reading-guide">
+                <strong>Qué saber leer:</strong> En un par galvánico nunca basta saber qué metal es más activo: hay que mirar la <strong>relación de áreas</strong> (ánodo pequeño = catástrofe). En corrosión por rendijas, la zona <em>sin oxígeno</em> es siempre el ánodo donde se disuelve el metal.
+              </div>
+            </figure>
+
+            <div class="unforgettable-box">
+              <h4>⭐ 5 puntos clave — Subtema 5.4 ("Lo que no puedes olvidar")</h4>
+              <ol>
+                <li><strong>Par galvánico:</strong> el metal de potencial más negativo es el ánodo (se corroe); es fatal combinar <strong>ánodo pequeño + cátodo grande</strong>.</li>
+                <li><strong>Aireación diferencial (rendijas):</strong> la zona confinada con <strong>menor concentración de O₂</strong> se convierte en <strong>ánodo</strong>.</li>
+                <li><strong>Sensibilización intergranular en inox:</strong> ocurre entre 425–870 °C por precipitación de carburos de cromo en bordes de grano (&lt;12 % Cr local) → prevenir con grados <strong>L</strong> o <strong>Ti/Nb</strong>.</li>
+                <li><strong>Protección de sacrificio vs. barrera:</strong> el Zn protege al acero incluso con rayas (ánodo de sacrificio); un recubrimiento noble (Ni/Cr) con un poro acelera el picado del sustrato.</li>
+                <li><strong>Tribología:</strong> evitar pares adhesivos de composición similar; en rodadura pura (rodamientos/engranajes) el cortante máximo que nuclea grietas de fatiga superficial es <strong>subsuperficial</strong>.</li>
+              </ol>
+            </div>
+          </section>
+        </section>
+
+        <!-- =====================================================================
+             SUBTEMA 5.5: TRATAMIENTOS TÉRMICOS SUPERFICIALES
+             ===================================================================== -->
+        <section id="sub55" class="subtopic-block">
+          <span class="subtopic-badge">Subtema 5.5</span>
+          <h2>Tratamientos térmicos y termoquímicos superficiales</h2>
+          <p>En piezas como engranajes, cigüeñales, árboles de levas o pasadores se necesita un <strong>exterior durísimo y resistente al desgaste y a la fatiga</strong> (con tensiones residuales de compresión) combinado con un <strong>núcleo tenaz capaz de absorber impactos</strong>. Esto se logra de dos maneras: cambiando sólo la temperatura de la piel (<em>temple superficial</em>) o cambiando también su composición química por difusión (<em>tratamientos termoquímicos</em>).</p>
+
+          <h3 id="s55-temple">Temple superficial (inducción, llama, láser) y tensiones residuales</h3>
+          <p>Requieren aceros con suficiente carbono de partida (<strong><em>C</em> &gt; 0,35 %</strong>; típico 0,40–0,60 % C: 0,35 % → 51 HRC; 0,45 % → 55 HRC; 0,60 % → 60 HRC) previamente normalizados o bonificados para tener un núcleo tenaz. Sólo se austeniza (> <em>Ac</em><sub>3</sub>) la capa exterior y se templa al instante (revenido bajo opcional a 180–200 °C):</p>
+          <ul>
+            <li><strong>Temple por inducción:</strong> corrientes de Foucault inducidas por bobina AC. La profundidad penetra inversamente con la frecuencia: <strong>bajas frecuencias (0,5–10 kHz) → 4–20 mm</strong>; <strong>altas frecuencias (50–350 kHz) → 0,3–3 mm</strong>. Rápido, limpio, automatizable en grandes series; caro el utillaje para series cortas.</li>
+            <li><strong>Temple a la llama:</strong> soplete oxiacetilénico (~3105 °C) + ducha de temple (profundidad típica <strong>2,5–6 mm</strong>). Económico para piezas muy grandes, series cortas o zonas locales (levas), pero incontrolable por debajo de 2 mm y con riesgo de sobrecalentamiento.</li>
+            <li><strong>Temple por láser:</strong> calentamiento muy localizado y rápido (p. ej. flancos de dientes de engranaje) con mínima distorsión y sin necesidad de medio líquido (autotemple por conducción hacia el núcleo frío).</li>
+          </ul>
+
+          <div class="callout exam">
+            <div class="callout-title">⚠️ Diferencia crucial · Tensiones residuales: Temple superficial vs. Temple másico</div>
+            <ul>
+              <li><strong>Temple superficial:</strong> sólo la periferia pasa a martensita (+4 % volumen) mientras el núcleo sigue frío y sin transformar → al finalizar queda la <strong>SUPERFICIE EN COMPRESIÓN</strong> (frena grietas y dispara la vida a fatiga) y el núcleo en tracción.</li>
+              <li><strong>Temple másico:</strong> la superficie transforma antes y queda rígida; cuando luego expande el núcleo al pasar a martensita (efecto zuncho), deja la <strong>SUPERFICIE EN TRACCIÓN</strong> (peligro de grietas de temple y menor fatiga).</li>
+            </ul>
+          </div>
+
+          <h3 id="s55-termoquimicos">Tratamientos termoquímicos (2.ª Ley de Fick)</h3>
+          <p>En aceros de bajo carbono (<strong><em>C</em> &lt; 0,20 %</strong>) no es posible templar con alta dureza, por lo que se difunde <strong>Carbono</strong> y/o <strong>Nitrógeno</strong> atómico en estado sólido siguiendo la <strong>2.ª Ley de Fick</strong>:</p>
+
+          <div class="callout formula">
+            <div class="callout-title">📐 Fórmula fundamental · Difusión en estado no estacionario (2.ª Ley de Fick)</div>
+            <div class="eq-display">
+              <span class="frac"><span class="num">C<sub>s</sub> − C<sub>x</sub></span><span class="den">C<sub>s</sub> − C<sub>0</sub></span></span> = erf( <span class="frac"><span class="num">x</span><span class="den">2 √<span style="text-decoration:overline">D · t</span></span></span> )
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              D = D<sub>0</sub> · exp( − <span class="frac"><span class="num">Q</span><span class="den">R · T</span></span> )
+              &nbsp;&nbsp;⇒&nbsp;&nbsp;
+              x ∝ √<span style="text-decoration:overline">D · t</span>
+            </div>
+            <ul class="vars-list">
+              <li><code>C<sub>s</sub></code>: concentración en la superficie (% C o % N); <code>C<sub>0</sub></code>: concentración inicial base del acero; <code>C<sub>x</sub></code>: concentración a profundidad <code>x</code> (m) tras tiempo <code>t</code> (s).</li>
+              <li><code>D</code>: difusividad (m²/s), crece exponencialmente con la temperatura <code>T</code> (K). Para duplicar la profundidad de capa <em>x</em> a igual temperatura, se necesita <strong>cuadruplicar (4×) el tiempo</strong>.</li>
+            </ul>
+          </div>
+
+          <ul>
+            <li><strong>Cementación / Carburación (&gt; 900 °C, típico 900–1000 °C, en fase austenítica):</strong> aceros con <em>C</em> &lt; 0,20 % enriquecidos superficialmente hasta ~0,8 % C en fase sólida (carbón + BaCO₃), líquida (baño NaCN + BaCl₂ a 850–950 °C, aporta C y N) o <strong>gaseosa</strong> (CO de gas natural/propano, mejor control). <strong>Exige temple posterior + revenido bajo</strong> para formar martensita superficial (50–60 HRC, ~1 mm de capa).</li>
+            <li><strong>Carbonitruración (750–850 °C + temple):</strong> cementación gaseosa con adición de amoníaco (NH₃), aportando <strong>C + N</strong>. El N baja la temperatura y aumenta la templabilidad de la capa (temple más suave en aceite, menor distorsión; capa fina 0,1–0,7 mm, 60–65 HRC).</li>
+            <li><strong>Nitruración (500–525 °C en fase ferrítica, ¡SIN TEMPLE!):</strong> difusión de N atómico (<code>NH₃ → N + 3H</code>) en aceros aleados con elementos formadores de nitruros (<strong>Al, Cr, Mo, V, Ti</strong>; óptimo 2–3,5 % Al–Cr–Mo, sin Ni) <strong>previamente bonificados</strong> (con revenido previo &gt; 525 °C). Al realizarse a baja temperatura y <strong>sin temple posterior</strong>, produce <strong>distorsión casi nula</strong> y durezas extremas (<strong>&gt; 70 HRC / 650–1000 HV</strong> en capa de 0,1–0,5 mm). Genera una fina <strong>capa blanca exterior (≤ 0,05 mm)</strong> de nitruros de hierro <strong>γ' (Fe₄N)</strong> y <strong>ε (Fe₂–₃N)</strong> muy frágil que suele eliminarse por rectificado, dejando debajo la <strong>zona de difusión</strong> útil (mala respuesta ante presiones puntuales/impacto fuerte si el núcleo es blando).</li>
+          </ul>
+
+          <section id="sintesis-55" class="synthesis-section">
+            <h3 class="synth-heading">Resumen visual y síntesis rápida — Subtema 5.5</h3>
+            <h4>1. Mapa conceptual (Subtema 5.5)</h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 900 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceptual Subtema 5.5 Tratamientos Superficiales">
+                <rect width="900" height="245" fill="#ffffff"/>
+                <rect x="300" y="12" width="300" height="38" rx="8" fill="#093257"/>
+                <text x="450" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">5.5 TRATAMIENTOS SUPERFICIALES</text>
+                <line x1="450" y1="50" x2="450" y2="72" stroke="#64748b" stroke-width="2"/>
+                <line x1="225" y1="72" x2="675" y2="72" stroke="#64748b" stroke-width="2"/>
+                <line x1="225" y1="72" x2="225" y2="90" stroke="#64748b" stroke-width="2"/>
+                <line x1="675" y1="72" x2="675" y2="90" stroke="#64748b" stroke-width="2"/>
+
+                <rect x="35" y="90" width="380" height="135" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="225" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">TEMPLE SUPERFICIAL (C &gt; 0,35 %)</text>
+                <text x="50" y="136" font-size="10.8" fill="#334155">• Sin cambio químico; austenización rápida piel (&gt; Ac₃) + temple</text>
+                <text x="50" y="156" font-size="10.8" fill="#334155">• Inducción (alta f → fina; baja f → profunda), Llama (3–6 mm), Láser</text>
+                <text x="50" y="176" font-size="10.8" font-weight="700" fill="#047857">• Tensiones residuales: Superficie en COMPRESIÓN (↑ fatiga)</text>
+                <text x="50" y="196" font-size="10.8" fill="#475569">  vs Temple másico (superficie en TRACCIÓN, efecto zuncho)</text>
+
+                <rect x="485" y="90" width="380" height="135" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="675" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">TERMOQUÍMICOS (2.ª Ley Fick, x ∝ √(Dt))</text>
+                <text x="500" y="136" font-size="10.8" fill="#334155">• Cementación (C &lt; 0,2%, &gt;900 °C + temple): ~1 mm, 50–60 HRC</text>
+                <text x="500" y="156" font-size="10.8" fill="#334155">• Carbonitruración (C &lt; 0,2%, 750–850 °C + temple): 0,1–0,7 mm</text>
+                <text x="500" y="176" font-size="10.8" font-weight="700" fill="#5b21b6">• Nitruración (aleado Al/Cr/Mo, 500–525 °C, SIN temple):</text>
+                <text x="510" y="196" font-size="10.5" fill="#475569">Sin distorsión, &gt;70 HRC; capa blanca γ'/ε frágil (rectificar)</text>
+              </svg>
+            </figure>
+
+            <h4>2. Esquema técnico clave: Perfil de tensiones residuales y dureza en profundidad</h4>
+            <figure class="figure-card">
+              <svg viewBox="0 0 900 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perfil de tensiones residuales y dureza vs profundidad">
+                <rect width="900" height="265" fill="#ffffff"/>
+                <!-- Panel A: Tensiones residuales -->
+                <text x="220" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#093257">A) Tensiones residuales (Superficie → Centro)</text>
+                <line x1="65" y1="45" x2="65" y2="225" stroke="#1e293b" stroke-width="2"/>
+                <line x1="65" y1="135" x2="410" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="26" y="88" font-size="10.5" font-weight="700" fill="#dc2626">+ Tracción</text>
+                <text x="26" y="188" font-size="10.5" font-weight="700" fill="#059669">− Compresión</text>
+                <text x="65" y="242" text-anchor="middle" font-size="10" fill="#475569">Superficie</text>
+                <text x="395" y="242" text-anchor="middle" font-size="10" fill="#475569">Núcleo</text>
+
+                <!-- Temple superficial (compresión en superficie) -->
+                <path d="M 65,205 C 125,205 165,115 240,108 L 400,105" fill="none" stroke="#059669" stroke-width="3"/>
+                <text x="260" y="96" font-size="10.5" font-weight="700" fill="#047857">Temple superficial (sup. comprimida)</text>
+
+                <!-- Temple másico (tracción en superficie) -->
+                <path d="M 65,68 C 125,68 180,155 245,168 L 400,172" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 3"/>
+                <text x="260" y="188" font-size="10.5" font-weight="700" fill="#dc2626">Temple másico (sup. traccionada)</text>
+
+                <line x1="450" y1="20" x2="450" y2="250" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                <!-- Panel B: Dureza vs Profundidad -->
+                <text x="675" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#093257">B) Perfil típico de dureza vs. profundidad</text>
+                <line x1="515" y1="45" x2="515" y2="225" stroke="#1e293b" stroke-width="2"/>
+                <line x1="515" y1="225" x2="860" y2="225" stroke="#1e293b" stroke-width="2"/>
+                <text x="480" y="135" text-anchor="middle" transform="rotate(-90 480 135)" font-size="11" font-weight="700" fill="#1e293b">Dureza (HRC / HV)</text>
+                <text x="688" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Profundidad desde la superficie (mm)</text>
+
+                <!-- Nitruración -->
+                <path d="M 515,58 L 545,65 Q 570,130 605,175 L 850,175" fill="none" stroke="#7c3aed" stroke-width="2.8"/>
+                <text x="585" y="72" font-size="10.5" font-weight="700" fill="#5b21b6">Nitruración (&gt;70 HRC, 0,1–0,5 mm)</text>
+
+                <!-- Cementación -->
+                <path d="M 515,98 L 620,104 Q 675,145 725,192 L 850,192" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+                <text x="655" y="96" font-size="10.5" font-weight="700" fill="#1d4ed8">Cementación (50–60 HRC, ~1 mm)</text>
+
+                <!-- Inducción / Llama -->
+                <path d="M 515,112 L 720,118 Q 770,155 815,185 L 850,185" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5 3"/>
+                <text x="828" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">Inducción (2–6 mm)</text>
+              </svg>
+              <div class="reading-guide">
+                <strong>Qué saber leer:</strong> En <strong>A)</strong>, el temple superficial deja compresión beneficiosa en la piel (frena grietas de fatiga), al contrario que el másico. En <strong>B)</strong>, la nitruración logra la máxima dureza superficial en capa muy delgada, la cementación ofrece profundidad intermedia (~1 mm) y la inducción/llama alcanzan profundidades de varios milímetros.
+              </div>
+            </figure>
+
+            <h4>3. Tabla comparativa final de tratamientos superficiales (Diapo 47)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tratamiento</th>
+                    <th>Tipo de acero</th>
+                    <th>Mecanismo de endurecimiento</th>
+                    <th><em>T</em> proceso (°C)</th>
+                    <th>Durezas típicas</th>
+                    <th>Espesor capa (mm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Temple por inducción</strong></td>
+                    <td><em>C</em> &gt; 0,35 %</td>
+                    <td>Martensita</td>
+                    <td>&gt; <em>Ac</em><sub>3</sub></td>
+                    <td>Según %C (51–62 HRC)</td>
+                    <td>2 a 6 (0,3–20 según f)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Temple a la llama</strong></td>
+                    <td><em>C</em> &gt; 0,35 %</td>
+                    <td>Martensita</td>
+                    <td>&gt; <em>Ac</em><sub>3</sub></td>
+                    <td>Según %C (51–62 HRC)</td>
+                    <td>3 a 6 (2,5–6)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cementación</strong></td>
+                    <td><em>C</em> &lt; 0,2 %</td>
+                    <td>Martensita</td>
+                    <td>&gt; 900 (900–1000)</td>
+                    <td>50 – 60 HRC</td>
+                    <td>~1 (0,4–1 eficaz)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Carbonitruración</strong></td>
+                    <td><em>C</em> &lt; 0,2 %</td>
+                    <td>Martensita + nitruros</td>
+                    <td>750 – 850</td>
+                    <td>60 – 65 HRC</td>
+                    <td>0,1 – 0,7</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nitruración</strong></td>
+                    <td>Aleados con Al, Cr, Mo, etc.</td>
+                    <td>Nitruros (sin temple)</td>
+                    <td>500 – 525</td>
+                    <td><strong>&gt; 70 HRC</strong> (650–1000 HV)</td>
+                    <td>0,1 – 0,5</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="unforgettable-box">
+              <h4>⭐ 5 puntos clave — Subtema 5.5 ("Lo que no puedes olvidar")</h4>
+              <ol>
+                <li><strong>% C de partida opuesto:</strong> temple superficial (inducción/llama) exige <strong><em>C</em> &gt; 0,35 %</strong>; cementación y carbonitruración usan <strong><em>C</em> &lt; 0,2 %</strong>; nitruración usa aceros <strong>aleados (Al, Cr, Mo)</strong> bonificados.</li>
+                <li><strong>Tensiones residuales:</strong> el temple superficial deja la piel en <strong>compresión</strong> (excelente contra fatiga y desgaste), mientras el másico la deja en tracción.</li>
+                <li><strong>Control por frecuencia en inducción:</strong> alta frecuencia (50–350 kHz) = capa fina (0,3–3 mm); baja frecuencia (0,5–10 kHz) = capa profunda (4–20 mm).</li>
+                <li><strong>Ley de Fick en termoquímicos:</strong> la penetración escala con <code>√(D·t)</code>; duplicar el espesor exige <strong>4 veces más tiempo</strong>.</li>
+                <li><strong>Ventaja única de la nitruración:</strong> se hace a 500–525 °C y <strong>NO lleva temple posterior</strong> → distorsión nula y máxima dureza (&gt;70 HRC), aunque exige rectificar la capa blanca frágil exterior.</li>
+              </ol>
+            </div>
+          </section>
+        </section>
+
+        <div class="pager">
+          <a href="tema4_materiales_ceramicos.html">← Anterior: Tema 4 (Cerámicos)</a>
+          <a href="index.html">Volver al Índice Maestro →</a>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

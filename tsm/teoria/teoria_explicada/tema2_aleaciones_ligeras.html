@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 2: Aleaciones ligeras (Aluminio) — Apuntes TSM (ETSEIB - UPC)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn-toggle" onclick="document.body.classList.toggle('sidebar-hidden')">☰ Índice</button>
+      <a class="topbar-brand" href="index.html">TSM · ETSEIB-UPC</a>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tema1_materiales_ferricos.html">Tema 1</a>
+      <a class="active" href="tema2_aleaciones_ligeras.html">Tema 2</a>
+      <a href="tema3_conformado_fundicion.html">Tema 3</a>
+      <a href="tema4_materiales_ceramicos.html">Tema 4</a>
+      <a href="tema5_fallos_y_tratamientos.html">Tema 5</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Tema 2 · Contenido</h3>
+      <ul class="toc-list">
+        <li><a href="#propiedades-al">1. Propiedades del aluminio frente al acero</a></li>
+        <li><a href="#obtencion-reciclaje">2. Obtención primaria (Bayer + Hall-Hérault) y reciclaje</a></li>
+        <li><a href="#designacion-tempers">3. Designación EN/AAI y estados metalúrgicos (Tempers)</a></li>
+        <li><a href="#mecanismos-endurecimiento">4. Mecanismos de endurecimiento</a></li>
+        <li><a class="toc-sub" href="#no-tratables">4.1 No tratables térmicamente</a></li>
+        <li><a class="toc-sub" href="#tratables-precipitacion">4.2 Tratables por precipitación</a></li>
+        <li><a href="#silumines-moldeo">5. Aleaciones de moldeo Al–Si (Silumines)</a></li>
+        <li><a class="toc-synth" href="#sintesis-t2">★ Resumen visual y síntesis rápida</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <article class="doc-container">
+        <div class="topic-header">
+          <span class="topic-kicker">Tema 2 · Primera Parte (EP1)</span>
+          <h1>Aleaciones ligeras: Aluminio y sus aleaciones</h1>
+          <p class="topic-subtitle">Ventajas estructurales, metalurgia extractiva, designación EN/AAI, endurecimiento por deformación vs. precipitación y silumines de moldeo.</p>
+        </div>
+
+        <!-- SECCIÓN 1 -->
+        <h2 id="propiedades-al">1. Propiedades del aluminio: ventajas y limitaciones frente al acero</h2>
+        <p>El aluminio es el segundo metal más producido del mundo (~63,1 Mt en 2017; 72,9 Mt en 2024, con casi un 60 % en China). Su éxito radica en combinar <strong>baja densidad (2,70 g/cm³, ~1/3 de la del acero)</strong> con una <strong>red cristalina FCC</strong> (4 planos compactos × 3 direcciones = <strong>12 sistemas de deslizamiento</strong>) que le da una conformabilidad extraordinaria por laminación, extrusión, forja o embutición.</p>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Autiopasivación por alúmina (Al₂O₃) y criogenia</div>
+          <ul>
+            <li><strong>Película pasiva de alúmina:</strong> al contacto con el aire forma instantáneamente una capa de Al₂O₃ inerte, adherente, compacta, dura, transparente e impermeable (espesor de pocas diezmillonésimas de pulgada). Si se raya, se regenera al instante. El <strong>anodizado</strong> consiste en engrosar electrolíticamente esta capa protectora.</li>
+            <li><strong>Aptitud criogénica:</strong> al cristalizar en red <strong>FCC</strong>, el aluminio <strong>NO presenta temperatura de transición dúctil-frágil (DBTT)</strong> y mantiene su tenacidad a temperaturas criogénicas (como los aceros inoxidables austeníticos).</li>
+            <li><strong>Limitaciones frente al acero:</strong> su módulo elástico es 1/3 del acero (<em>E</em> ≈ 69–72 GPa vs. 205 GPa → menor rigidez a igual geometría), cae rápido de resistencia al subir la temperatura (<em>T</em><sub>f</sub> = 660 °C), es blando y poco resistente al desgaste, es <strong>3–10 veces más caro</strong> por kg que el acero al C, es muy sensible a la <strong>corrosión galvánica</strong> en contacto con otros metales y es <strong>más propenso al fallo por fatiga</strong> (no tiene límite horizontal de fatiga).</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Propiedad</th>
+                <th>Aluminio puro</th>
+                <th>Aleaciones de Al</th>
+                <th>Acero al carbono (ref.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Densidad (g/cm³)</strong></td>
+                <td>2,70</td>
+                <td>2,70</td>
+                <td>7,90</td>
+              </tr>
+              <tr>
+                <td><strong>Módulo elástico <em>E</em> (GPa)</strong></td>
+                <td>69</td>
+                <td>72</td>
+                <td>205</td>
+              </tr>
+              <tr>
+                <td><strong>Resistencia a tracción <em>R</em><sub>m</sub> (MPa)</strong></td>
+                <td>45 – 70</td>
+                <td>hasta 570 (hasta ~690 en 7xxx)</td>
+                <td>≥ 350</td>
+              </tr>
+              <tr>
+                <td><strong>Límite elástico <em>R</em><sub>e</sub> (MPa)</strong></td>
+                <td>10 – 30</td>
+                <td>hasta 500</td>
+                <td>≥ 250</td>
+              </tr>
+              <tr>
+                <td><strong>Alargamiento <em>A</em> (%)</strong></td>
+                <td>43</td>
+                <td>11</td>
+                <td>35</td>
+              </tr>
+              <tr>
+                <td><strong>Límite de fatiga (MPa)</strong></td>
+                <td>20</td>
+                <td>160 (a 10<sup>7</sup> ciclos, sin límite real)</td>
+                <td>≥ 230 (límite horizontal real)</td>
+              </tr>
+              <tr>
+                <td><strong>Resistividad eléctrica (nΩ·m)</strong></td>
+                <td>28 (Cu = 14)</td>
+                <td>60</td>
+                <td>140</td>
+              </tr>
+              <tr>
+                <td><strong>Punto de fusión (°C)</strong></td>
+                <td>660</td>
+                <td>~500 – 660</td>
+                <td>1370 – 1520</td>
+              </tr>
+              <tr>
+                <td><strong>Energía de obtención (GJ/t)</strong></td>
+                <td>270 (1.ª fusión)</td>
+                <td>—</td>
+                <td>17</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SECCIÓN 2 -->
+        <h2 id="obtencion-reciclaje">2. Obtención desde la bauxita y relevancia del reciclaje</h2>
+        <p>Aunque el aluminio es el metal más abundante en la corteza terrestre, tiene altísima afinidad por el oxígeno y requiere un proceso en dos etapas de enorme demanda energética (regla mnemotécnica de masa: <strong>4 kg bauxita → 2 kg alúmina → 1 kg aluminio</strong>):</p>
+
+        <ol>
+          <li><strong>Proceso Bayer (obtención de alúmina pura Al₂O₃):</strong>
+            <ul>
+              <li><em>Digestión en autoclave:</em> la bauxita molida (4–5 t) se ataca con sosa cáustica (<strong>NaOH</strong>) a <strong>160 °C y 14 atm</strong> para disolver selectivamente la alúmina hidratada como aluminato sódico (<code>NaAlO₂</code>).</li>
+              <li><em>Decantación:</em> se separan los residuos insolubles (óxido de Fe, sílice, TiO₂), los denominados <strong>lodos rojos</strong> (1–2 t por tonelada de Al).</li>
+              <li><em>Precipitación y calcinación:</em> por hidrólisis precipita hidróxido de aluminio <code>Al(OH)₃</code> (el NaOH se recircula), que se filtra y se calcina a <strong>1200 °C</strong> generando <strong>2 t de alúmina anhidra (Al₂O₃)</strong> (consumo: 20–50 GJ térmicos).</li>
+            </ul>
+          </li>
+          <li><strong>Electrólisis Hall-Hérault (reducción a Al metálico):</strong>
+            <ul>
+              <li>La alúmina funde por encima de 2000 °C, lo que haría inviable la electrólisis directa. Se disuelve en un baño de <strong>criolita fundida (Na₃AlF₆)</strong>, que actúa como electrolito y forma un eutéctico que <strong>rebaja la temperatura de trabajo a ~960 °C</strong>.</li>
+              <li>En la cuba electrolítica (cátodo de acero revestido de carbón y ánodos consumibles de coque de petróleo, 0,5 t/t Al), ocurre la reacción global: <code>2 Al₂O₃ + 3 C → 4 Al + 3 CO₂</code>.</li>
+              <li>Consume <strong>14–16 MWh de electricidad por tonelada de Al</strong> (pureza comercial 99,0–99,8 %; segunda electrólisis para Al 99,99 %).</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="callout industry">
+          <div class="callout-title">🏭 Relevancia energética y ambiental · Aluminio de 2.ª fusión (reciclaje)</div>
+          <p>El aluminio reciclado a partir de chatarra representa ya <strong>1/3 del consumo mundial</strong>. Comparando el aluminio primario (1.ª fusión) frente al reciclado (2.ª fusión = 1), la obtención primaria requiere:</p>
+          <ul>
+            <li><strong>17× más consumo de energía</strong> (es decir, reciclar ahorra ~94 % de la energía).</li>
+            <li><strong>17× más emisiones a la atmósfera</strong>.</li>
+            <li><strong>8× más residuos sólidos</strong> (lodos rojos, escorias).</li>
+            <li><strong>35× más consumo de agua</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN 3 -->
+        <h2 id="designacion-tempers">3. Designación EN/AAI y estados metalúrgicos (Tempers)</h2>
+        <p>Las aleaciones de aluminio se dividen en <strong>forja</strong> (4 dígitos <code>XXXX</code>) y <strong>moldeo/fundición</strong> (3 dígitos + decimal <code>XXX.X</code>). El <strong>primer dígito</strong> identifica siempre al elemento aleante principal; en forja, el 2.º dígito marca modificaciones de la aleación base y los 3.º–4.º la aleación concreta (o las centésimas de pureza por encima del 99 % en la serie 1xxx). En moldeo, el dígito tras el punto es <strong>0 para pieza fundida</strong> y <strong>1 o 2 para lingote</strong>.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Serie Forja (XXXX)</th>
+                <th>Serie Moldeo (XXX.X)</th>
+                <th>Aleante principal</th>
+                <th>¿Tratable térmicamente?</th>
+                <th>Características y aplicaciones típicas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1xxx</strong></td>
+                <td><strong>1xx.x</strong></td>
+                <td>Al puro (≥ 99,00 %)</td>
+                <td>No</td>
+                <td>Máxima conductividad eléctrica/térmica y corrosión; baja resistencia. Cables ACSR (1350), envases/papel Al, utensilios (1100).</td>
+              </tr>
+              <tr>
+                <td><strong>2xxx</strong></td>
+                <td><strong>2xx.x</strong></td>
+                <td>Al – Cu (y Cu–Mg)</td>
+                <td><strong>Sí</strong></td>
+                <td>Alta resistencia (duraluminio), menor resistencia a corrosión (se recubre con Al puro: <em>Alclad</em>). Aeronáutica (2024, 2224, 2324).</td>
+              </tr>
+              <tr>
+                <td><strong>3xxx</strong></td>
+                <td><strong>—</strong></td>
+                <td>Al – Mn</td>
+                <td>No</td>
+                <td>Moderada resistencia (+20 % sobre 1xxx) con gran conformabilidad y resistencia a corrosión. Cuerpo de latas de bebidas (3004), radiadores (3003).</td>
+              </tr>
+              <tr>
+                <td><strong>4xxx</strong></td>
+                <td><strong>4xx.x</strong></td>
+                <td>Al – Si</td>
+                <td>No (salvo +Mg/Cu/Ni)</td>
+                <td>Bajo punto de fusión y excelente fluidez. Forja: alambre de soldadura, pistones (4032), fachadas anodizadas oscuras. Moldeo: <strong>silumines</strong> (90 % de piezas fundidas).</td>
+              </tr>
+              <tr>
+                <td><strong>5xxx</strong></td>
+                <td><strong>5xx.x</strong></td>
+                <td>Al – Mg</td>
+                <td>No</td>
+                <td>Las más resistentes entre las no tratables; excelente soldabilidad, resistencia a corrosión marina y criogenia. Cascos navales, tanques (5083, 5052), tapas de latas (5182).</td>
+              </tr>
+              <tr>
+                <td><strong>6xxx</strong></td>
+                <td><em>(6xx.x no usada)</em></td>
+                <td>Al – Mg – Si</td>
+                <td><strong>Sí</strong></td>
+                <td>Excelente extruibilidad, buena resistencia media-alta, buena corrosión y soldabilidad. Perfiles arquitectónicos, cuadros de bici, automoción (6061, 6063).</td>
+              </tr>
+              <tr>
+                <td><strong>7xxx</strong></td>
+                <td><strong>7xx.x</strong></td>
+                <td>Al – Zn (–Mg–Cu)</td>
+                <td><strong>Sí</strong></td>
+                <td>Máxima resistencia mecánica de todas las aleaciones de Al (hasta ~600–690 MPa). Estructuras aeroespaciales (7075, 7055, 7150), mosquetones, deporte.</td>
+              </tr>
+              <tr>
+                <td><strong>8xxx</strong></td>
+                <td><strong>8xx.x</strong></td>
+                <td>Otros (Li en forja; <strong>Sn</strong> en moldeo)</td>
+                <td>Sí (Al–Li) / Cojinetes (Al–Sn)</td>
+                <td>Aleaciones Al–Li (8090): menor densidad y mayor módulo <em>E</em> (helicópteros). Moldeo 8xx.x: cojinetes antifricción.</td>
+              </tr>
+              <tr>
+                <td><strong>—</strong></td>
+                <td><strong>3xx.x</strong></td>
+                <td>Al – Si + Cu y/o Mg</td>
+                <td><strong>Sí</strong></td>
+                <td>Colabilidad de silumines + endurecimiento por precipitación (ej. <strong>A356.0</strong>). Bloques/culatas, llantas, bombas aeronáuticas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Estados metalúrgicos (Tempers)</h3>
+        <ul>
+          <li><strong>F:</strong> Tal como se fabricó, sin control de endurecimiento.</li>
+          <li><strong>O:</strong> Recocida y recristalizada (mínima resistencia, máxima ductilidad; sólo forja).</li>
+          <li><strong>H (Endurecida por deformación en frío):</strong> <strong>H1x</strong> (sólo deformación en frío), <strong>H2x</strong> (deformación + recocido parcial), <strong>H3x</strong> (deformación + estabilizado térmico). El segundo dígito indica dureza: <code>2</code> (1/4 duro), <code>4</code> (1/2 duro), <code>6</code> (3/4 duro), <code>8</code> (duro total), <code>9</code> (extra duro).</li>
+          <li><strong>W:</strong> Estado inestable recién solubilizado y templado (previo al envejecimiento).</li>
+          <li><strong>T (Tratada térmicamente por precipitación):</strong>
+            <ul>
+              <li><strong>T3:</strong> Solubilización + deformación en frío + maduración natural.</li>
+              <li><strong>T4:</strong> Solubilización + maduración natural (a temperatura ambiente).</li>
+              <li><strong>T5:</strong> Enfriamiento desde conformado en caliente + maduración artificial.</li>
+              <li><strong>T6:</strong> Solubilización + temple + <strong>maduración artificial</strong> (máxima resistencia).</li>
+              <li><strong>T7:</strong> Solubilización + estabilización / ligero sobreenvejecimiento (mejora resistencia a SCC en 7xxx).</li>
+              <li><strong>T8:</strong> Solubilización + deformación en frío + maduración artificial.</li>
+            </ul>
+            <em>Nota:</em> un dígito <code>5</code> en subíndices como <code>T77511</code> o <code>T3511</code> indica <strong>alivio de tensiones</strong>.
+          </li>
+        </ul>
+
+        <!-- SECCIÓN 4 -->
+        <h2 id="mecanismos-endurecimiento">4. Mecanismos de endurecimiento en aleaciones de aluminio</h2>
+
+        <h3 id="no-tratables">4.1 Aleaciones no tratables térmicamente (1xxx, 3xxx, 5xxx, mayoría 4xxx)</h3>
+        <p>Como el aluminio es FCC (12 sistemas de deslizamiento), las dislocaciones se mueven con facilidad en estado puro (<em>R</em><sub>e</sub> ≈ 10–30 MPa). Para endurecer estas series se combinan dos mecanismos clásicos:</p>
+        <ul>
+          <li><strong>Deformación en frío (acritud):</strong> multiplica la densidad de dislocaciones haciendo que se bloqueen entre sí y contra los bordes de grano (único mecanismo aplicable a la serie 1xxx). Si se necesita recuperar ductilidad para seguir conformando, se aplica un <strong>recocido de alivio de tensiones (80–120 °C)</strong> o un <strong>recocido de recristalización (260–400 °C)</strong>.</li>
+          <li><strong>Solución sólida:</strong> átomos sustitucionales de distinto radio atómico (Mg +11,8 %, Mn −11,3 %, Cu −10,7 %, Zn −6,0 %, Si −3,8 %) distorsionan la red frenando las dislocaciones. La serie <strong>5xxx (Al–Mg)</strong> aprovecha al máximo el efecto sinérgico solución sólida + acritud; además, dispersoides finos (como Al₆(Mn,Fe)) inhiben la recristalización y controlan el tamaño de grano.</li>
+        </ul>
+
+        <div class="callout exam">
+          <div class="callout-title">⚠️ Regla de examen · El aluminio NO se templa como el acero</div>
+          <p>En el aluminio <strong>no existe transformación alotrópica FCC → BCC ni martensita endurecedora</strong>. Si templas en agua una aleación de aluminio solubilizada, queda <strong>blanda y dúctil</strong> (estado W), no dura. El temple en las series 2xxx, 6xxx y 7xxx sólo sirve para retener una <em>solución sólida sobresaturada</em>; el verdadero endurecimiento ocurre después, durante el <strong>envejecimiento / maduración</strong>.</p>
+        </div>
+
+        <h3 id="tratables-precipitacion">4.2 Aleaciones tratables térmicamente por precipitación (2xxx, 6xxx, 7xxx, 8xxx)</h3>
+        <p><strong>Requisito termodinámico del diagrama de fases:</strong> el aleante debe tener una solubilidad apreciable en la fase sólida α a alta temperatura que <strong>disminuya claramente al enfriar</strong> (curva <em>solvus</em> inclinada). Por ejemplo, la serie 2xxx disuelve hasta ~5,7 % Cu a 548 °C, mientras que la 6xxx disuelve hasta ~1,85 % Mg₂Si a 595 °C (por eso la 2xxx endurece más que la 6xxx).</p>
+
+        <ol>
+          <li><strong>Solubilización:</strong> calentamiento en el campo monofásico α (ej. ~550 °C en Al–4%Cu; 560 °C/1 h en 6061) para disolver todos los precipitados gruesos y obtener una fase α uniforme.</li>
+          <li><strong>Temple rápido en agua (a <em>T</em><sub>amb</sub>):</strong> enfría tan deprisa que impide la difusión a larga distancia y evita precipitados gruesos en borde de grano (sin valor endurecedor). Se obtiene una <strong>solución sólida sobresaturada (SSS)</strong> metaestable, blanda y conformable.</li>
+          <li><strong>Maduración o envejecimiento (natural T4 o artificial T6, p. ej. 175 °C / 10 h en 6061):</strong> al activar ligeramente la difusión térmica, el soluto precipita finamente disperso siguiendo la secuencia (caso Al–Cu):
+            <br><code>SSS → Zonas GP (Guinier-Preston) → θ'' → θ' → θ (CuAl₂ equilibrio)</code>
+            <br>(En 6xxx Al–Mg–Si: <code>Clusters Si → GP-I → β'' (agujas) → β' → β-Mg₂Si</code>).
+          </li>
+        </ol>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Corte vs. Bypass y el Sobreenvejecimiento</div>
+          <ul>
+            <li><strong>Zonas GP y θ'' (coherentes con la matriz):</strong> deforman elásticamente la red creando fuertes campos de tensión. Las dislocaciones deben <strong>cortar</strong> los precipitados coherentes; al crecer de GP a θ'' cuesta más cortarlos → sube la resistencia hasta el <strong>pico de envejecimiento (Peak Aged, T6)</strong>.</li>
+            <li><strong>θ' → θ (incoherentes y espaciados):</strong> si el tiempo o la temperatura de envejecimiento son excesivos, los precipitados engrosan y pierden coherencia (disminuye el número de obstáculos y aumenta su separación). Las dislocaciones ya no los cortan sino que los <strong>bordean (bypass / mecanismo de Orowan)</strong>, haciendo caer la dureza y resistencia: es el <strong>sobreenvejecimiento (Overaged)</strong>.</li>
+            <li><strong>Efecto de la temperatura:</strong> a mayor temperatura de maduración (ej. 200 °C vs. 100 °C vs. 20 °C), la difusión se acelera y el pico llega antes (~3 h a 200 °C vs. semanas a 20 °C), pero si la temperatura es muy alta (300 °C) el pico máximo es menor y sobreviene rápido el sobreenvejecimiento.</li>
+          </ul>
+        </div>
+
+        <div class="callout industry">
+          <div class="callout-title">🏭 Ejemplo industrial real · Mapa de aleaciones en el Boeing 777</div>
+          <p>Cada zona del avión exige una combinación distinta de resistencia, fatiga y corrosión:</p>
+          <ul>
+            <li><strong>Extradós (ala superior, a compresión):</strong> <code>7055-T7751</code> y larguerillos <code>7075-T77511</code> / <code>7150-T77511</code> (alta resistencia y control de corrosión T77).</li>
+            <li><strong>Intradós (ala inferior, a tracción y fatiga):</strong> <code>2324-T39</code> y larguerillos <code>2224-T3511</code> (serie 2xxx, mejor tolerancia al daño por fatiga).</li>
+            <li><strong>Revestimiento del fuselaje:</strong> <code>Alclad 2xxx-T3</code> (núcleo 2xxx resistente chapado con Al puro para proteger de la corrosión).</li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN 5 -->
+        <h2 id="silumines-moldeo">5. Aleaciones de moldeo Al–Si (Silumines)</h2>
+        <p>Las aleaciones Al–Si (serie <strong>4xx.x</strong> y serie <strong>3xx.x</strong> con Mg/Cu añadido como la <strong>A356.0</strong>) representan el <strong>90 % de todas las piezas de aluminio fundidas</strong>. El silicio reduce drásticamente el punto de fusión hasta el eutéctico (<strong>12,6 % Si a 577 °C</strong>; solubilidad máx. en α = 1,65 % Si), aporta una <strong>colabilidad/fluidez excepcional</strong>, reduce la contracción de solidificación (menos rechupes y grietas) y mejora la resistencia al desgaste.</p>
+        <ul>
+          <li><strong>Hipoeutécticas (&lt; 12,6 % Si, ej. A356.0 con 6,8 % Si + 0,37 % Mg):</strong> dendritas primarias dúctiles de α + eutéctico (α + Si); las de serie 3xx.x admiten tratamiento térmico T6 gracias al Mg/Cu.</li>
+          <li><strong>Eutécticas (~12,6 % Si) e Hipereutécticas (&gt; 12,6 % Si):</strong> las hipereutécticas forman cristales primarios de Si muy duros y resistentes al desgaste, ideales para <strong>bloques de motor</strong> sin camisas de hierro.</li>
+        </ul>
+
+        <div class="callout exam">
+          <div class="callout-title">⚠️ Regla clave · Modificación eutéctica con Sr o Na</div>
+          <p>En estado bruto de colada, el Si eutéctico de un silumín solidifica en forma de <strong>placas o agujas gruesas y aciculares</strong> que actúan como concentradores de tensiones internos y fragilizan la pieza. Añadiendo trazas de <strong>Estroncio (Sr, p. ej. 0,0004–0,02 %) o Sodio (Na)</strong> justo antes de colar, el Si eutéctico se transforma en una morfología <strong>fina, fibrosa y redondeada</strong>, disparando la ductilidad y la resistencia al impacto sin perder colabilidad.</p>
+        </div>
+
+        <!-- RESUMEN VISUAL Y SÍNTESIS RÁPIDA -->
+        <section id="sintesis-t2" class="synthesis-section">
+          <h2>Resumen visual y síntesis rápida — Tema 2</h2>
+
+          <h3>1. Mapa conceptual del Tema 2</h3>
+          <figure class="figure-card">
+            <svg viewBox="0 0 900 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceptual Tema 2 Aluminio">
+              <rect width="900" height="370" fill="#ffffff"/>
+              <rect x="330" y="16" width="240" height="44" rx="10" fill="#093257"/>
+              <text x="450" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">ALUMINIO Y ALEACIONES</text>
+
+              <line x1="450" y1="60" x2="450" y2="88" stroke="#64748b" stroke-width="2"/>
+              <line x1="150" y1="88" x2="750" y2="88" stroke="#64748b" stroke-width="2"/>
+              <line x1="150" y1="88" x2="150" y2="110" stroke="#64748b" stroke-width="2"/>
+              <line x1="450" y1="88" x2="450" y2="110" stroke="#64748b" stroke-width="2"/>
+              <line x1="750" y1="88" x2="750" y2="110" stroke="#64748b" stroke-width="2"/>
+
+              <!-- Rama 1: Obtención y Base -->
+              <rect x="25" y="110" width="250" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="150" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">BASES Y OBTENCIÓN</text>
+              <rect x="25" y="162" width="250" height="186" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+              <text x="38" y="186" font-size="11" fill="#334155">• <tspan font-weight="700">Propiedades:</tspan> ρ=2,7 g/cm³, E=70 GPa,</text>
+              <text x="46" y="203" font-size="11" fill="#334155">FCC (sin DBTT), alúmina Al₂O₃</text>
+              <text x="38" y="225" font-size="11" fill="#334155">• <tspan font-weight="700">1.ª fusión (4→2→1):</tspan></text>
+              <text x="46" y="242" font-size="10.8" fill="#475569">Bayer (NaOH, lodos rojos, 1200 °C)</text>
+              <text x="46" y="259" font-size="10.8" fill="#475569">Hall-Hérault (criolita ~960 °C, 15 MWh/t)</text>
+              <text x="38" y="282" font-size="11" font-weight="700" fill="#047857">• 2.ª fusión (reciclaje): 1/17 energía</text>
+              <text x="46" y="299" font-size="10.8" fill="#047857">(17× menos CO₂, 35× menos agua)</text>
+              <text x="38" y="324" font-size="11" fill="#b45309">• Limitaciones: fatiga, galvánica, T</text>
+
+              <!-- Rama 2: Forja y Endurecimiento -->
+              <rect x="325" y="110" width="250" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="450" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">FORJA Y ENDURECIMIENTO</text>
+              <rect x="325" y="162" width="250" height="186" rx="8" fill="#f8fafc" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text x="338" y="186" font-size="11.2" font-weight="700" fill="#5b21b6">No tratables (O, H1/H2/H3):</text>
+              <text x="346" y="204" font-size="10.8" fill="#334155">1xxx (puro), 3xxx (Mn), 5xxx (Mg)</text>
+              <text x="346" y="221" font-size="10.8" fill="#334155">→ Acritud + Solución sólida</text>
+              <text x="338" y="246" font-size="11.2" font-weight="700" fill="#5b21b6">Tratables (W, T3, T4, T6, T7, T8):</text>
+              <text x="346" y="264" font-size="10.8" fill="#334155">2xxx (Cu), 6xxx (Mg-Si), 7xxx (Zn), 8xxx (Li)</text>
+              <text x="346" y="281" font-size="10.8" fill="#334155">1) Solubilización (α)</text>
+              <text x="346" y="298" font-size="10.8" fill="#334155">2) Temple agua → SSS (blanda)</text>
+              <text x="346" y="315" font-size="10.8" fill="#334155">3) Maduración: GP → θ'' (pico) → θ (over)</text>
+
+              <!-- Rama 3: Moldeo Silumines -->
+              <rect x="625" y="110" width="250" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="750" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">MOLDEO (AL–SI / SILUMINES)</text>
+              <rect x="625" y="162" width="250" height="186" rx="8" fill="#f8fafc" stroke="#fcd34d" stroke-width="1.5"/>
+              <text x="638" y="186" font-size="11" fill="#334155">• <tspan font-weight="700">Series:</tspan> 4xx.x (Al-Si) y 3xx.x (Al-Si-Mg/Cu)</text>
+              <text x="638" y="206" font-size="11" fill="#334155">• <tspan font-weight="700">Diagrama Al–Si:</tspan></text>
+              <text x="646" y="224" font-size="10.8" fill="#475569">Eutéctico: <tspan font-weight="700">12,6 % Si a 577 °C</tspan></text>
+              <text x="646" y="241" font-size="10.8" fill="#475569">Máx. solub. Si en α: 1,65 %</text>
+              <text x="638" y="264" font-size="11" fill="#334155">• <tspan font-weight="700">Modificación eutéctica (Sr o Na):</tspan></text>
+              <text x="646" y="282" font-size="10.8" fill="#047857">Agujas frágiles → Si fibroso/globular</text>
+              <text x="638" y="305" font-size="11" fill="#334155">• <tspan font-weight="700">Aplicaciones:</tspan> A356-T6 (llantas),</text>
+              <text x="646" y="322" font-size="10.8" fill="#475569">bloques motor hipereutécticos (&gt;12,6% Si)</text>
+            </svg>
+          </figure>
+
+          <h3>2. Gráficas técnicas clave: Curva de maduración (envejecimiento) y Diagrama Al–Si</h3>
+          <figure class="figure-card">
+            <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curva de envejecimiento Al-Cu y Diagrama Al-Si">
+              <rect width="900" height="360" fill="#ffffff"/>
+
+              <!-- PANEL IZQUIERDO: Curva de envejecimiento -->
+              <text x="225" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#093257">A) Endurecimiento por precipitación (Al–Cu)</text>
+              <line x1="60" y1="45" x2="60" y2="300" stroke="#1e293b" stroke-width="2"/>
+              <line x1="60" y1="300" x2="420" y2="300" stroke="#1e293b" stroke-width="2"/>
+              <text x="22" y="172" text-anchor="middle" transform="rotate(-90 22 172)" font-size="11.5" font-weight="700" fill="#1e293b">Límite elástico / Dureza</text>
+              <text x="240" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Tiempo de envejecimiento (escala log)</text>
+              <g font-size="10" fill="#475569" text-anchor="middle">
+                <text x="90" y="316">0,1 h</text>
+                <text x="165" y="316">1 h</text>
+                <text x="250" y="316">10 h</text>
+                <text x="335" y="316">100 h</text>
+                <text x="405" y="316">1000 h</text>
+              </g>
+
+              <!-- Curva T óptima (ej. 175-190°C) -->
+              <path d="M 65,250 Q 130,245 170,190 Q 225,85 265,85 Q 320,90 405,205" fill="none" stroke="#7c3aed" stroke-width="3"/>
+              <!-- Curva T muy alta (300°C) -->
+              <path d="M 65,250 Q 100,220 130,155 Q 165,155 245,255" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+              <!-- Curva T baja (20°C natural) -->
+              <path d="M 65,250 Q 200,248 270,210 Q 340,165 410,155" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="3 3"/>
+
+              <!-- Anotaciones microestructurales -->
+              <circle cx="245" cy="87" r="4.5" fill="#7c3aed"/>
+              <text x="245" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Pico (T6): θ''</text>
+              <text x="245" y="78" text-anchor="middle" font-size="10" fill="#5b21b6">Corte de dislocaciones</text>
+
+              <text x="115" y="218" font-size="10.5" font-weight="600" fill="#334155">SSS → GP</text>
+              <text x="362" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">Sobreenvejecido</text>
+              <text x="362" y="142" text-anchor="middle" font-size="10" fill="#475569">θ' → θ (bypass)</text>
+              <text x="148" y="142" font-size="10" font-weight="600" fill="#dc2626">T alta (300 °C)</text>
+              <text x="372" y="182" font-size="10" font-weight="600" fill="#2563eb">Natural (20 °C)</text>
+
+              <!-- Separador -->
+              <line x1="450" y1="20" x2="450" y2="345" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+              <!-- PANEL DERECHO: Diagrama Al-Si -->
+              <text x="675" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#093257">B) Diagrama Al–Si (extremo Al, Silumines)</text>
+              <line x1="510" y1="45" x2="510" y2="300" stroke="#1e293b" stroke-width="2"/>
+              <line x1="510" y1="300" x2="860" y2="300" stroke="#1e293b" stroke-width="2"/>
+              <line x1="860" y1="45" x2="860" y2="300" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <text x="472" y="172" text-anchor="middle" transform="rotate(-90 472 172)" font-size="11.5" font-weight="700" fill="#1e293b">Temperatura (°C)</text>
+              <text x="685" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">% en peso de Silicio (% Si)</text>
+
+              <g font-size="10" fill="#475569" text-anchor="end">
+                <text x="502" y="84">660 °C</text>
+                <text x="502" y="150">577 °C</text>
+                <text x="502" y="298">400 °C</text>
+              </g>
+              <g font-size="10" fill="#475569" text-anchor="middle">
+                <text x="508" y="316">0 %</text>
+                <text x="556" y="316">1,65 %</text>
+                <text x="705" y="316">12,6 % (Eut.)</text>
+                <text x="855" y="316">25 %</text>
+              </g>
+
+              <!-- Campo alfa -->
+              <polygon points="510,80 548,150 518,300 510,300" fill="#dbeafe"/>
+              <!-- Liquidus y Eutéctico -->
+              <polyline points="510,80 705,150 860,65" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="510" y1="80" x2="548" y2="150" stroke="#0f4c81" stroke-width="2"/>
+              <line x1="548" y1="150" x2="860" y2="150" stroke="#d97706" stroke-width="2.5"/>
+              <line x1="548" y1="150" x2="518" y2="300" stroke="#059669" stroke-width="2"/>
+              <line x1="705" y1="150" x2="705" y2="300" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <circle cx="705" cy="150" r="4.5" fill="#d97706"/>
+
+              <text x="665" y="82" font-size="12.5" font-weight="700" fill="#dc2626">Líquido (L)</text>
+              <text x="595" y="138" font-size="11" fill="#475569">L + α</text>
+              <text x="790" y="132" font-size="11" fill="#475569">L + Si</text>
+              <text x="524" y="218" font-size="11" font-weight="700" fill="#1d4ed8">α</text>
+              <text x="625" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Hipoeutécticas</text>
+              <text x="625" y="232" text-anchor="middle" font-size="10" fill="#475569">α + Eutéctico (α+Si)</text>
+              <text x="625" y="248" text-anchor="middle" font-size="10" fill="#047857">(ej. A356: 6,8 % Si)</text>
+              <text x="785" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">Hipereutécticas</text>
+              <text x="785" y="232" text-anchor="middle" font-size="10" fill="#78350f">Si primario + Eutéctico</text>
+              <text x="785" y="248" text-anchor="middle" font-size="10" fill="#78350f">(Bloques motor)</text>
+            </svg>
+            <div class="reading-guide">
+              <strong>Qué saber leer en cada eje y zona:</strong> En <strong>A)</strong>, el eje X es logarítmico en tiempo; el máximo corresponde a precipitados coherentes finos (θ'') cortados por las dislocaciones (estado <strong>T6</strong>). Pasado el pico, el material se ablanda (<em>sobreenvejecimiento</em>) al pasar a precipitados incoherentes grandes. En <strong>B)</strong>, el eutéctico está en <strong>12,6 % Si y 577 °C</strong>: a la izquierda (<em>hipoeutécticas</em>) dominan dendritas dúctiles α; a la derecha (<em>hipereutécticas</em>) aparecen cristales primarios de Si duros para desgaste.
+            </div>
+          </figure>
+
+          <div class="unforgettable-box">
+            <h4>⭐ 5 puntos clave ("Lo que no puedes olvidar")</h4>
+            <ol>
+              <li><strong>Al vs. Acero:</strong> 1/3 densidad (2,70 g/cm³), 1/3 rigidez (<em>E</em> ≈ 70 GPa), red <strong>FCC sin DBTT</strong> (excelente en criogenia), autopasivación por Al₂O₃, pero <strong>sin límite de fatiga</strong> y muy sensible a corrosión galvánica.</li>
+              <li><strong>Obtención y reciclaje:</strong> 4 kg bauxita → 2 kg Al₂O₃ (<strong>Bayer</strong>, NaOH + calcinación 1200 °C) → 1 kg Al (<strong>Hall-Hérault</strong> con <strong>criolita</strong> a ~960 °C, 14–16 MWh/t). El aluminio de 1.ª fusión consume <strong>17× más energía</strong> que el reciclado.</li>
+              <li><strong>Series tratables vs. no tratables:</strong> <strong>1xxx, 3xxx, 5xxx</strong> son <em>no tratables</em> (endurecen por acritud y solución sólida, estados O y H). <strong>2xxx, 6xxx, 7xxx</strong> son <em>tratables por precipitación</em> (estados T4, T6, T7).</li>
+              <li><strong>El temple del aluminio NO endurece por sí solo:</strong> sólo retiene la SSS (estado W blando); la dureza llega al envejecer (GP → θ'' en pico → θ' → θ en sobreenvejecimiento).</li>
+              <li><strong>Silumines (Al–Si):</strong> eutéctico 12,6 % Si a 577 °C; el 90 % de las piezas fundidas. Añadir trazas de <strong>Sr o Na</strong> modifica el Si eutéctico de agujas frágiles a fibras redondeadas.</li>
+            </ol>
+          </div>
+        </section>
+
+        <div class="pager">
+          <a href="tema1_materiales_ferricos.html">← Anterior: Tema 1 (Férricos)</a>
+          <a href="tema3_conformado_fundicion.html">Siguiente: Tema 3 (Fundición y solidificación) →</a>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

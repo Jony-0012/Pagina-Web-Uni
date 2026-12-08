@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 1: Materiales férricos — Apuntes TSM (ETSEIB - UPC)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn-toggle" onclick="document.body.classList.toggle('sidebar-hidden')">☰ Índice</button>
+      <a class="topbar-brand" href="index.html">TSM · ETSEIB-UPC</a>
+    </div>
+    <nav class="topbar-nav">
+      <a href="index.html">Inicio</a>
+      <a class="active" href="tema1_materiales_ferricos.html">Tema 1</a>
+      <a href="tema2_aleaciones_ligeras.html">Tema 2</a>
+      <a href="tema3_conformado_fundicion.html">Tema 3</a>
+      <a href="tema4_materiales_ceramicos.html">Tema 4</a>
+      <a href="tema5_fallos_y_tratamientos.html">Tema 5</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Tema 1 · Contenido</h3>
+      <ul class="toc-list">
+        <li><a href="#clasificacion-siderurgia">1. Metales férreos vs. no férreos y siderurgia</a></li>
+        <li><a href="#alotropia-diagrama-fec">2. Alotropía del Fe y diagrama Fe–C</a></li>
+        <li><a class="toc-sub" href="#fases-microconstituyentes">2.1 Fases y microconstituyentes</a></li>
+        <li><a href="#ttt-cct-templabilidad">3. Curvas TTT, CCT y templabilidad (Jominy)</a></li>
+        <li><a href="#tratamientos-termicos">4. Tratamientos térmicos másicos</a></li>
+        <li><a class="toc-sub" href="#tt-continuos">4.1 Enfriamiento continuo</a></li>
+        <li><a class="toc-sub" href="#tt-isotermicos">4.2 Tratamientos isotérmicos</a></li>
+        <li><a class="toc-sub" href="#tt-termomecanicos">4.3 Termomecánicos e intercríticos</a></li>
+        <li><a href="#tipos-aceros">5. Clasificación y tipos de aceros</a></li>
+        <li><a class="toc-sub" href="#aceros-inoxidables">5.1 Aceros inoxidables</a></li>
+        <li><a href="#fundiciones">6. Fundiciones de hierro</a></li>
+        <li><a class="toc-synth" href="#sintesis-t1">★ Resumen visual y síntesis rápida</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <article class="doc-container">
+        <div class="topic-header">
+          <span class="topic-kicker">Tema 1 · Primera Parte (EP1)</span>
+          <h1>Materiales férricos: Aceros, fundiciones y tratamientos térmicos másicos</h1>
+          <p class="topic-subtitle">Siderurgia, equilibrio Fe–C, cinética de transformación (TTT/CCT), templabilidad, familias de aceros y fundiciones.</p>
+        </div>
+
+        <!-- SECCIÓN 1 -->
+        <h2 id="clasificacion-siderurgia">1. Clasificación de materiales metálicos y siderurgia</h2>
+        <p>En ingeniería industrial, los metales se dividen en <strong>férreos</strong> (base hierro: <em>aceros</em> y <em>fundiciones</em>) y <strong>no férreos</strong> (aleaciones ligeras de Al, Ti y Mg; aleaciones de Cu como bronces Cu–Sn, latones Cu–Zn, cuproníqueles Cu–Ni, cuproaluminios Cu–Al y alpacas Cu–Ni–Zn; y aleaciones de Ni). El acero sigue siendo el material estructural dominante por su versatilidad microestructural, módulo elástico elevado (<em>E</em> ≈ 205–210 GPa), bajo coste y reciclabilidad: la producción mundial en 2023 alcanzó 1.892 Mt de acero frente a 70 Mt de aluminio y 23 Mt de cobre (1.848,9 Mt en 2025).</p>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Dos rutas siderúrgicas</div>
+          <ul>
+            <li><strong>Siderurgia integral (1.ª fusión):</strong> parte de mineral de hierro (aglomerado) + coque + fundente en <strong>alto horno</strong> → arrabio/fundición líquida (~4 % C) → afino por soplado de oxígeno en <strong>convertidor (LD/BOF)</strong> → estación de afino secundario → <strong>colada continua</strong> → laminación en caliente.</li>
+            <li><strong>Acería eléctrica (2.ª fusión):</strong> parte de <strong>chatarra férrica</strong> fundida en <strong>horno de arco eléctrico (EAF)</strong> → estación de afino → colada continua. En España (UNESID), casi toda la producción procede de acerías eléctricas (1 siderurgia integral frente a 21 acerías de horno eléctrico).</li>
+          </ul>
+        </div>
+
+        <div class="callout industry">
+          <div class="callout-title">🏭 Ejemplo industrial real · CELSA Group (Castellbisbal) y reciclaje</div>
+          <p><strong>CELSA Group</strong> en Castellbisbal opera 2 hornos eléctricos de arco de 140 t cada uno y 2 líneas de colada continua, produciendo ~2,5 Mt de acero/año (consumiendo cerca del 1 % de la electricidad total de Cataluña). Reciclar 1 tonelada de acero ahorra aproximadamente <strong>1,5 t de mineral de hierro</strong>, <strong>0,5 t de carbón</strong>, un <strong>70 % de energía</strong> y reduce un <strong>18 % las emisiones de CO₂</strong> respecto a la ruta integral.</p>
+        </div>
+
+        <!-- SECCIÓN 2 -->
+        <h2 id="alotropia-diagrama-fec">2. Alotropía del hierro y diagrama de equilibrio Fe–C</h2>
+        <p>El secreto de los aceros reside en la <strong>alotropía del hierro</strong>: al cambiar la temperatura, cambia la estructura cristalina del Fe puro y, con ella, el tamaño de los huecos intersticiales donde se aloja el carbono. Como el átomo de C (<em>r</em> ≈ 0,077 nm) es mucho menor que el de Fe, forma soluciones sólidas intersticiales, pero su solubilidad depende drásticamente de la geometría de red:</p>
+        <ul>
+          <li><strong>Fe α (ferrita, &lt; 912 °C):</strong> red cúbica centrada en el cuerpo (<strong>BCC</strong>, FE = 0,68). Aunque el volumen vacío total es mayor que en FCC, sus huecos octaédricos (0,15<em>r</em> ≈ 0,19 Å) y tetraédricos (0,29<em>r</em> ≈ 0,35 Å) son pequeños y asimétricos → <strong>solubilidad muy baja de C</strong> (máx. <strong>0,02 % C</strong> a 727 °C; ≤ 0,008 % a 25 °C). Es ferromagnética por debajo del <strong>punto de Curie (<em>A</em><sub>2</sub> = 770 °C)</strong>.</li>
+          <li><strong>Fe γ (austenita, 912–1394 °C):</strong> red cúbica centrada en las caras (<strong>FCC</strong>, FE = 0,74). Sus intersticios octaédricos son amplios (0,41<em>r</em> ≈ 0,52 Å) → <strong>disuelve hasta 2,11 % C</strong> a 1148 °C. Paramagnética. Al enfriar γ → α en equilibrio hay una ligera expansión de red (+0,3 % en Fe puro), pero si se atrapa C formando martensita BCT la expansión crece hasta ~4 %.</li>
+          <li><strong>Fe δ (1394–1538 °C):</strong> red <strong>BCC</strong> estable hasta la fusión a 1538 °C (máx. 0,09 % C a 1495 °C).</li>
+        </ul>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Aceros vs. Fundiciones y sistema estable vs. metaestable</div>
+          <ul>
+            <li><strong>Aceros (0,03 – 2,11 % C):</strong> aleaciones Fe–C capaces de transformarse en 100 % austenita homogénea al calentar. Tienen buena ductilidad y se conforman por deformación plástica (forja, laminación) o moldeo.</li>
+            <li><strong>Fundiciones (2,11 – 6,67 % C; en la práctica 2–4 % C + &gt;1 % Si):</strong> superan la solubilidad máxima de la austenita, por lo que al enfriar forman un constituyente eutéctico (<strong>ledeburita</strong> o <strong>grafito eutéctico</strong>). Tienen menor punto de fusión (1148 °C en el eutéctico), excelente colabilidad, pero no son forjables.</li>
+            <li><strong>Diagrama metaestable (Fe–Fe₃C) vs. estable (Fe–Grafito):</strong> la cementita (Fe₃C, 6,67 % C) es termodinámicamente metaestable; sin embargo, en aceros la descomposición a grafito es tan lenta que rige el diagrama Fe–Fe₃C. En fundiciones, con Si &gt; 1 % y enfriamiento lento, rige el sistema estable Fe–Grafito (eutéctico a 1154 °C y 4,26 % C; eutectoide a 738 °C y 0,68 % C).</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reacción invariante (Fe–Fe₃C)</th>
+                <th>Temperatura</th>
+                <th>Composición</th>
+                <th>Transformación al enfriar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Peritéctica</strong></td>
+                <td>1495 °C</td>
+                <td>0,17 % C</td>
+                <td>L (0,53 % C) + δ (0,09 % C) → γ (0,17 % C)</td>
+              </tr>
+              <tr>
+                <td><strong>Eutéctica</strong> (Ledeburita)</td>
+                <td>1148 °C</td>
+                <td>4,30 % C</td>
+                <td>L (4,30 % C) → γ (2,11 % C) + Fe₃C (6,67 % C)</td>
+              </tr>
+              <tr>
+                <td><strong>Eutectoide</strong> (Perlita)</td>
+                <td>727 °C (<em>A</em><sub>1</sub>)</td>
+                <td>0,77 % C</td>
+                <td>γ (0,77 % C) → α (0,02 % C) + Fe₃C (6,67 % C)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 880 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de equilibrio Fe-Fe3C">
+            <rect width="880" height="460" fill="#ffffff"/>
+            <text x="440" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#093257">Diagrama de fases metaestable Fe–Fe₃C (zonas, puntos invariantes y líneas críticas)</text>
+
+            <!-- Ejes -->
+            <line x1="90" y1="55" x2="90" y2="395" stroke="#1e293b" stroke-width="2"/>
+            <line x1="90" y1="395" x2="820" y2="395" stroke="#1e293b" stroke-width="2"/>
+            <line x1="820" y1="55" x2="820" y2="395" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+            <!-- Regiones sombreadas Aceros vs Fundiciones -->
+            <rect x="92" y="398" width="228" height="24" fill="#dbeafe" rx="4"/>
+            <text x="206" y="414" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">ACEROS (0,03 – 2,11 % C)</text>
+            <rect x="323" y="398" width="495" height="24" fill="#fef3c7" rx="4"/>
+            <text x="570" y="414" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">FUNDICIONES (2,11 – 6,67 % C)</text>
+
+            <!-- Marcas eje Y (1600°C -> y=65, 0°C -> y=395; escala: 330px / 1600 = 0.20625 px/°C) -->
+            <!-- y(T) = 395 - T*0.20625 -->
+            <!-- 1538->77.8, 1495->86.7, 1394->107.5, 1148->158.2, 912->206.9, 727->245.1 -->
+            <g font-size="11" fill="#475569" text-anchor="end">
+              <text x="82" y="81">1538 °C</text>
+              <text x="82" y="112">1394 °C</text>
+              <text x="82" y="162">1148 °C</text>
+              <text x="82" y="211">912 °C</text>
+              <text x="82" y="249">727 °C</text>
+              <text x="82" y="398">0 °C</text>
+            </g>
+            <text x="28" y="225" text-anchor="middle" transform="rotate(-90 28 225)" font-size="13" font-weight="700" fill="#1e293b">Temperatura (°C)</text>
+
+            <!-- Marcas eje X (0%->90, 6.67%->820; escala: 730/6.67 = 109.445 px/%) -->
+            <!-- x(0.02)=92.2, x(0.17)=108.6, x(0.53)=148, x(0.77)=174.3, x(2.11)=320.9, x(4.30)=560.6, x(6.67)=820 -->
+            <g font-size="11" fill="#475569" text-anchor="middle">
+              <text x="90" y="390">0</text>
+              <text x="174" y="390">0,77</text>
+              <text x="321" y="390">2,11</text>
+              <text x="561" y="390">4,30</text>
+              <text x="812" y="390">6,67</text>
+            </g>
+            <text x="455" y="446" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Porcentaje en peso de Carbono (% C)</text>
+
+            <!-- Líneas de división eutectoide / máxima solubilidad -->
+            <line x1="174" y1="245" x2="174" y2="395" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="321" y1="158" x2="321" y2="395" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 3"/>
+            <line x1="561" y1="158" x2="561" y2="395" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Zona Austenita (polígono suave) -->
+            <polygon points="90,207 109,87 321,158 174,245" fill="#eff6ff" opacity="0.85"/>
+            <!-- Zona Ferrita -->
+            <polygon points="90,207 95,245 91,395 90,395" fill="#dcfce7"/>
+
+            <!-- Líneas Liquidus -->
+            <polyline points="90,78 148,87 561,158 820,62" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <!-- Líneas Solidus y Peritéctico -->
+            <line x1="100" y1="87" x2="148" y2="87" stroke="#0f4c81" stroke-width="2"/>
+            <polyline points="90,78 100,87 90,108" fill="none" stroke="#0f4c81" stroke-width="2"/>
+            <polyline points="109,87 321,158" fill="none" stroke="#0f4c81" stroke-width="2.2"/>
+            <!-- Eutéctico 1148°C -->
+            <line x1="321" y1="158" x2="820" y2="158" stroke="#d97706" stroke-width="2.5"/>
+            <!-- A3 y Acm -->
+            <line x1="90" y1="207" x2="174" y2="245" stroke="#2563eb" stroke-width="2.5"/>
+            <line x1="321" y1="158" x2="174" y2="245" stroke="#7c3aed" stroke-width="2.5"/>
+            <!-- Eutectoide A1 727°C -->
+            <line x1="95" y1="245" x2="820" y2="245" stroke="#059669" stroke-width="2.5"/>
+            <!-- Solvus ferrita -->
+            <polyline points="90,207 95,245 91,395" fill="none" stroke="#059669" stroke-width="2"/>
+
+            <!-- Puntos invariantes destacados -->
+            <circle cx="109" cy="87" r="4" fill="#0f4c81"/>
+            <circle cx="561" cy="158" r="5" fill="#d97706"/>
+            <circle cx="174" cy="245" r="5" fill="#059669"/>
+
+            <!-- Etiquetas de fases y líneas críticas -->
+            <text x="410" y="92" font-size="14" font-weight="700" fill="#dc2626">LÍQUIDO (L)</text>
+            <text x="172" y="172" font-size="14" font-weight="700" fill="#1d4ed8">Austenita (γ)</text>
+            <text x="670" y="122" font-size="12" font-weight="600" fill="#475569">L + Fe₃C</text>
+            <text x="355" y="138" font-size="12" font-weight="600" fill="#475569">γ + L</text>
+            <text x="136" y="218" font-size="12" font-weight="700" fill="#2563eb">A₃</text>
+            <text x="262" y="213" font-size="12" font-weight="700" fill="#7c3aed">A<tspan dy="3" font-size="9">cm</tspan></text>
+            <text x="530" y="238" font-size="12" font-weight="700" fill="#059669">A₁ (727 °C)</text>
+
+            <text x="133" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">α + Perlita</text>
+            <text x="133" y="335" text-anchor="middle" font-size="10.5" fill="#475569">(Hipoeutectoide)</text>
+
+            <text x="248" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Perlita + Fe₃C</text>
+            <text x="248" y="335" text-anchor="middle" font-size="10.5" fill="#475569">(Hipereutectoide)</text>
+
+            <text x="440" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">γ + Fe₃C + Ledeburita</text>
+            <text x="440" y="318" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">Perlita + Fe₃C + Ledeburita transf.</text>
+            <text x="440" y="335" text-anchor="middle" font-size="10.5" fill="#78350f">(Fundición blanca hipoeutéctica)</text>
+
+            <text x="690" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Fe₃C + Ledeburita</text>
+            <text x="690" y="318" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">Ledeburita transf. + Fe₃C I</text>
+            <text x="690" y="335" text-anchor="middle" font-size="10.5" fill="#78350f">(Fundición blanca hipereutéctica)</text>
+
+            <!-- Anotaciones puntuales -->
+            <rect x="466" y="128" width="190" height="18" rx="4" fill="#ffffff" opacity="0.9"/>
+            <text x="561" y="141" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Eutéctico (4,30 % C, 1148 °C)</text>
+            <text x="182" y="261" font-size="11" font-weight="700" fill="#047857">Eutectoide (0,77 % C)</text>
+            <text x="808" y="365" text-anchor="end" font-size="12" font-weight="700" fill="#0f4c81">Cementita (Fe₃C, 6,67 % C)</text>
+          </svg>
+          <div class="figure-caption"><strong>Guía de lectura:</strong> Enfriamiento lento de un acero <strong>hipoeutectoide (&lt; 0,77 % C)</strong> cruza <em>A</em><sub>3</sub> nucleando ferrita α proeutectoide en bordes de grano γ y al cruzar <em>A</em><sub>1</sub> la γ restante pasa a perlita. Un acero <strong>hipereutectoide (0,77–2,11 % C)</strong> cruza <em>A</em><sub>cm</sub> precipitando una red frágil de Fe₃C en bordes de grano.</div>
+        </figure>
+
+        <h3 id="fases-microconstituyentes">2.1 Fases y microconstituyentes principales</h3>
+        <ul>
+          <li><strong>Ferrita (α):</strong> solución sólida C en Fe BCC. Blanda (~90 HB, <em>R</em><sub>m</sub> ≈ 274–300 MPa), muy dúctil (El ≈ 35–40 %) y tenaz.</li>
+          <li><strong>Austenita (γ):</strong> solución sólida C en Fe FCC (~300 HB, <em>R</em><sub>m</sub> ≈ 980 MPa, El ≈ 30–60 %). Sólo estable a temperatura ambiente en aceros muy aleados (inoxidables austeníticos, Hadfield, TWIP).</li>
+          <li><strong>Cementita (Fe₃C):</strong> compuesto intermetálico estequiométrico (6,67 % C), red ortorrómbica, muy dura (68 HRC / ~700 HB) y muy frágil.</li>
+          <li><strong>Perlita:</strong> microconstituyente laminar eutectoide (~86,5 % α + 13,5 % Fe₃C; espesor láminas α:Fe₃C ≈ 8:1). Su dureza crece al disminuir el espaciado interlaminar <em>S</em><sub>0</sub>: <em>perlita gruesa</em> (~700 °C, 200 HB, ~800 MPa) vs. <em>perlita fina</em> (~540 °C, 300 HB, 900–1400 MPa).</li>
+          <li><strong>Bainita:</strong> mezcla no laminar de ferrita acicular y cementita fina formada por nucleación y crecimiento por debajo de la nariz perlítica. <em>Bainita superior</em> (~400–500 °C, aspecto plumoso, Fe₃C entre agujas, 40–45 HRC) vs. <em>bainita inferior</em> (~250–400 °C, acicular, Fe₃C dentro de las agujas de ferrita, 50–60 HRC, excelente tenacidad).</li>
+          <li><strong>Martensita:</strong> transformación <strong>sin difusión</strong> (cizalladura atómica a velocidad del sonido), <strong>atérmica</strong> (depende sólo de <em>T</em> entre <em>M</em><sub>s</sub> y <em>M</em><sub>f</sub>) y con <strong>expansión volumétrica (~4 %)</strong>. El carbono queda atrapado en los intersticios octaédricos del eje <em>c</em> distorsionando la red BCC a <strong>BCT (tetragonal centrada en el cuerpo)</strong>. Dureza extrema (50–68 HRC) que depende casi exclusivamente del % C, pero muy frágil antes del revenido.</li>
+          <li><strong>Ledeburita:</strong> eutéctico de las fundiciones blancas (γ + Fe₃C a 1148 °C; a 25 °C perlita + Fe₃C).</li>
+        </ul>
+
+        <div class="callout formula">
+          <div class="callout-title">📐 Fórmulas fundamentales · Equilibrio Fe–C, martensita y temperaturas críticas</div>
+          <div class="eq-display">
+            W<sub>α</sub> = <span class="frac"><span class="num">C<sub>β</sub> − C<sub>0</sub></span><span class="den">C<sub>β</sub> − C<sub>α</sub></span></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            W<sub>β</sub> = <span class="frac"><span class="num">C<sub>0</sub> − C<sub>α</sub></span><span class="den">C<sub>β</sub> − C<sub>α</sub></span></span>
+            &nbsp;&nbsp;(Regla de la palanca)
+          </div>
+          <div class="eq-display">
+            c/a = 1 + 0,045·(%C)
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            M<sub>s</sub> (°C) = 539 − 423(%C) − 30,4(%Mn) − 12,1(%Cr) − 17,7(%Ni) − 7,5(%Mo)
+          </div>
+          <div class="eq-display">
+            A<sub>3</sub> (°C) = 912 − 203√(%C) − 15,2(%Ni) + 44,7(%Si) + 104(%V) + 31,5(%Mo) + 13,1(%W)
+          </div>
+          <div class="eq-display">
+            V<sub>γ retenida</sub> = exp[ −1,10 × 10<sup>−2</sup> · (M<sub>s</sub> − T<sub>q</sub>) ]
+            &nbsp;&nbsp;(Koistinen-Marburger)
+          </div>
+          <ul class="vars-list">
+            <li><code>W<sub>α</sub>, W<sub>β</sub></code>: fracción másica de cada fase; <code>C<sub>0</sub>, C<sub>α</sub>, C<sub>β</sub></code>: composición global y de las fases (% en peso).</li>
+            <li><code>c/a</code>: relación de tetragonalidad de la martensita BCT (<em>a</em> = 0,2867 − 0,0013·%C nm; <em>c</em> = 0,2867 + 0,0116·%C nm).</li>
+            <li><code>M<sub>s</sub></code>: inicio transformación martensítica (°C); <code>M<sub>f</sub> ≈ M<sub>s</sub> − 215 °C</code>; <code>T<sub>q</sub></code>: temperatura final del medio de temple (°C).</li>
+          </ul>
+        </div>
+
+        <div class="callout exam">
+          <div class="callout-title">⚠️ Reglas de examen y trampas frecuentes · Diagrama Fe–C y líneas críticas</div>
+          <ul>
+            <li><strong>Histéresis térmica:</strong> al calentar las líneas críticas suben (<em>Ac</em><sub>1</sub>, <em>Ac</em><sub>3</sub>) y al enfriar bajan (<em>Ar</em><sub>1</sub>, <em>Ar</em><sub>3</sub>), cumpliéndose <code>Ac &gt; A<sub>e</sub> &gt; Ar</code>.</li>
+            <li><strong>Criterio del peor caso en exámenes ETSEIB:</strong> si dan un rango de composición (ej. 0,38–0,43 % C, 0,15–0,35 % Si) y piden la temperatura mínima para austenizar completamente (<em>A</em><sub>3 máx</sub>), se introduce el <strong>mínimo % C</strong> y el <strong>máximo % Si</strong> en la fórmula de Andrews.</li>
+            <li><strong>Regla de austenización en aceros hipereutectoides:</strong> nunca se templan por encima de <em>A</em><sub>cm</sub> (riesgo de sobrecalentamiento/quemado y crecimiento de grano); se austenizan en región <code>γ + Fe₃C</code> (<em>Ac</em><sub>1</sub> + 40–50 °C) obteniendo martensita + cementita globular.</li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN 3 -->
+        <h2 id="ttt-cct-templabilidad">3. Diagramas TTT, CCT, aleantes y templabilidad (Jominy)</h2>
+        <p>El diagrama Fe–C sólo describe el equilibrio (enfriamiento infinitamente lento). Cuando la velocidad de enfriamiento aumenta, el carbono dispone de menos tiempo para difundir y aparecen microestructuras fuera de equilibrio:</p>
+        <ul>
+          <li><strong>Curvas TTT (Transformación Isotérmica):</strong> se obtienen austenizando muestras pequeñas, enfriando instantáneamente hasta una temperatura subcrítica constante <em>T</em> y midiendo el tiempo de inicio y fin de transformación (perlita arriba, bainita debajo). La <strong>nariz perlítica</strong> (~540 °C en eutectoide) marca la velocidad máxima (<em>r</em> = 1/<em>t</em><sub>0,5</sub>), resultado de equilibrar gran fuerza impulsora termodinámica (subenfriamiento Δ<em>T</em>) y difusividad apreciable del C.</li>
+          <li><strong>Curvas CCT (Enfriamiento Continuo / TEC):</strong> representan los tratamientos industriales reales (enfriamiento continuo desde γ a distintas velocidades). Al ir atravesando progresivamente temperaturas altas donde la cinética es lenta, las curvas CCT quedan <strong>desplazadas hacia la derecha (mayores tiempos) y hacia abajo (menores temperaturas)</strong> respecto a la TTT, y la velocidad crítica de temple es menor en CCT.</li>
+        </ul>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Efecto de los aleantes y tamaño de grano en TTT</div>
+          <ul>
+            <li><strong>Gammágenos (expanden γ, bajan A₁/A₃):</strong> Ni, Mn, C, N, Co, Cu.</li>
+            <li><strong>Alfágenos (contraen γ, suben A₁/A₃):</strong> Cr, Mo, W, Ti, V, Si, Al, P, Nb, B. <em>Nota: todos los aleantes reducen el % C eutectoide.</em></li>
+            <li><strong>Desplazamiento TTT (Templabilidad):</strong> <strong>todos los elementos disueltos en la austenita, EXCEPTO el Cobalto (Co), desplazan las curvas TTT hacia la derecha</strong> (aumentan la templabilidad al frenar la difusión). Además, Cr y Mo separan claramente la bahía perlítica de la bainítica.</li>
+            <li><strong>Boro (B):</strong> en trazas (0,001–0,006 %) retrasa fuertemente la transformación ferrito-perlítica (triplica el diámetro crítico ideal en bajos C) casi sin afectar a la bainita.</li>
+            <li><strong>Tamaño de grano austenítico (d<sub>γ</sub>):</strong> grano más grande → menos bordes de grano (menos puntos de nucleación) → curva TTT a la derecha (mayor templabilidad), pero genera martensita frágil (práctica indeseable).</li>
+          </ul>
+        </div>
+
+        <h3>Templabilidad, ensayo Jominy y diámetro crítico</h3>
+        <p>No confundas <strong>templabilidad</strong> (propiedad <em>intrínseca</em> del acero: facilidad para formar martensita en profundidad, dependiente de composición y <em>d</em><sub>γ</sub>) con <strong>dureza máxima</strong> (que depende sólo del <strong>% C</strong>) ni con <strong>penetración de temple</strong> (que depende además del tamaño de pieza y de la severidad del medio <em>H</em>).</p>
+        <ul>
+          <li><strong>Etapas del enfriamiento líquido:</strong> (A) <em>Capa de vapor</em> aislante (lento) → (B) <em>Ebullición nucleada</em> (máxima extracción térmica) → (C) <em>Convección</em> (lento). Severidades típicas <em>H</em>: aire (0,02), aceite moderado (0,35–0,40), aceite fuerte (0,5–0,8), agua en reposo (0,9–1,0), agua agitada fuerte (1,6–2,0), salmuera (2,0–5,0).</li>
+          <li><strong>Ensayo Jominy (ASTM A255 / ISO 642):</strong> probeta normalizada Ø25 × 100 mm austenizada 30 min, transferida en &lt; 5 s y templada por un único extremo mediante chorro de agua a 24 ± 2 °C (boquilla Ø12,5 mm, distancia 12,5 mm, altura libre 65 mm, ≥ 10 min). Se rectifican dos caras planas opuestas y se mide dureza <strong>HRC</strong> a 1,5, 3, 5, 7, 9, 11, 13, 15 mm y cada 5 mm.</li>
+          <li><strong>Diámetro crítico real (<em>D</em><sub>cr</sub>) e ideal (<em>D</em><sub>ci</sub> para <em>H</em> = ∞):</strong> mayor diámetro cilíndrico que alcanza en su centro el porcentaje de martensita especificado (50 % en el Guión P1 y Belzunce; 99 % en ábacos de alta exigencia). Se relaciona la distancia Jominy <em>D</em><sub>J</sub> con <em>D</em><sub>ci</sub> y con <em>D</em><sub>cr</sub>(<em>H</em>) mediante los ábacos de <strong>Grossmann</strong> y <strong>Lamont</strong>.</li>
+        </ul>
+
+        <div class="callout formula">
+          <div class="callout-title">📐 Fórmulas fundamentales · Jominy, diámetro crítico y Hollomon-Jaffe</div>
+          <div class="eq-display">
+            D<sub>c</sub> = 19,585 + 5,468·D<sub>J</sub> − 0,0827·D<sub>J</sub><sup>2</sup> + 6,225 × 10<sup>−4</sup>·D<sub>J</sub><sup>3</sup>
+            &nbsp;&nbsp;(Diámetro crítico desde distancia Jominy, mm)
+          </div>
+          <div class="eq-display">
+            HJ = T<sub>K</sub> · (log<sub>10</sub> t + 18) · <span class="frac"><span class="num">9</span><span class="den">5</span></span> × 10<sup>−3</sup>
+            &nbsp;&nbsp;(Parámetro de revenido Hollomon-Jaffe, T.1_3; en Belzunce C = 20)
+          </div>
+          <ul class="vars-list">
+            <li><code>D<sub>c</sub>, D<sub>J</sub></code>: diámetro crítico y distancia desde el extremo templado Jominy (mm).</li>
+            <li><code>T<sub>K</sub></code>: temperatura de revenido en <strong>Kelvin (K)</strong>; <code>t</code>: tiempo de mantenimiento en <strong>horas (h)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="callout exam">
+          <div class="callout-title">⚠️ Reglas de examen y errores frecuentes · Jominy y diagramas TTT</div>
+          <ul>
+            <li><strong>Lectura de bandas Jominy (ETSEIB Oct 2022/2024):</strong> para garantizar una dureza mínima exigida, entra siempre por la <strong>curva inferior</strong> de la banda de templabilidad.</li>
+            <li><strong>Ejes escalonados:</strong> para asegurar temple en toda la pieza, se dimensiona con el <strong>diámetro MÁXIMO</strong> del eje (el más lento en enfriar), vigilando mezcla de unidades (mm vs. pulgadas) y razonando al final si el medio <em>H</em> elegido es seguro frente a grietas en cambios bruscos de sección (preferir aceite sobre agua agitada si basta).</li>
+            <li><strong>Regla de oro en trayectorias TTT:</strong> las transformaciones de fase en aceros son <strong>irreversibles durante el enfriamiento</strong>. Si la curva toca parcialmente <em>P</em><sub>s</sub> (por ej. 30 % perlita) y luego baja bruscamente a temperatura de bainita o martensita, sólo el 70 % de γ restante sigue transformándose. ¡Y nunca subas la temperatura en TTT esperando que la perlita vuelva a austenita (necesita superar <em>A</em><sub>1</sub>)!</li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN 4 -->
+        <h2 id="tratamientos-termicos">4. Tratamientos térmicos másicos</h2>
+        <p>Todos comparten tres fases: calentamiento (<em>t</em><sub>cal</sub>(h) ≈ <em>D</em>(mm)/50), mantenimiento (~1 h por cada 25 mm de espesor para homogeneizar composición y temperatura) y enfriamiento controlado.</p>
+
+        <h3 id="tt-continuos">4.1 Tratamientos de enfriamiento continuo</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tratamiento</th>
+                <th>Temperatura de austenización</th>
+                <th>Enfriamiento</th>
+                <th>Microestructura y propósito</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Recocido completo (regeneración)</strong></td>
+                <td><em>Ac</em><sub>3</sub> + 20–50 °C (sólo hipoeutectoides)</td>
+                <td>Muy lento dentro del horno (hasta ~550 °C)</td>
+                <td>Ferrita + perlita gruesa. Mínima dureza, máxima ductilidad y afino de grano.</td>
+              </tr>
+              <tr>
+                <td><strong>Recocido de homogeneización</strong></td>
+                <td>1050–1200 °C</td>
+                <td>Lento (requiere normalizado/forja posterior)</td>
+                <td>Elimina segregación dendrítica de lingotes en bruto de colada.</td>
+              </tr>
+              <tr>
+                <td><strong>Recocido de globulización</strong></td>
+                <td>Subcrítico ~700 °C (18–24 h) o entre <em>A</em><sub>e</sub>–<em>Ac</em><sub>3</sub> / oscilante</td>
+                <td>Muy lento en horno</td>
+                <td><strong>Esferoidita / globulita</strong> (Fe₃C esférica en matriz α). Máxima maquinabilidad y deformabilidad en frío en aceros altos en C.</td>
+              </tr>
+              <tr>
+                <td><strong>Recocido de recristalización</strong></td>
+                <td>Subcrítico 550–700 °C (tras acritud ≥ 2–8 %)</td>
+                <td>Al aire o horno</td>
+                <td>3 etapas: restauración → recristalización (nuevos granos sin dislocaciones) → crecimiento de grano.</td>
+              </tr>
+              <tr>
+                <td><strong>Recocido de alivio de tensiones</strong></td>
+                <td>Subcrítico 400–650 °C (piezas soldadas/mecanizadas)</td>
+                <td>Lento al aire</td>
+                <td>Elimina tensiones residuales sin cambiar microestructura.</td>
+              </tr>
+              <tr>
+                <td><strong>Normalizado</strong></td>
+                <td><em>Ac</em><sub>3</sub> + 40–60 °C (hipo) o &gt; <em>A</em><sub>cm</sub> (hiper)</td>
+                <td>Aire en calma</td>
+                <td>Perlita fina + ferrita de grano fino (≥ 7 ASTM). Corrige Widmanstätten y disuelve redes de Fe₃C.</td>
+              </tr>
+              <tr>
+                <td><strong>Temple</strong></td>
+                <td><em>Ac</em><sub>3</sub> + 40–60 °C (hipo) o <em>Ac</em><sub>1</sub> + 40–50 °C (hiper)</td>
+                <td><em>v</em> &gt; <em>V</em><sub>crítica</sub> (agua, aceite, polímero) hasta &lt; <em>M</em><sub>f</sub></td>
+                <td>100 % martensita (+ carburos en hiper). Dureza máxima, muy frágil y con tensiones residuales.</td>
+              </tr>
+              <tr>
+                <td><strong>Bonificado (Temple + Revenido alto)</strong></td>
+                <td>Temple + Revenido a 450–650 °C (típico 550–650 °C)</td>
+                <td>Enfriamiento al aire (cuidado fragilidad revenido)</td>
+                <td>Martensita revenida (ferrita + Fe₃C globular fina). Óptimo compromiso <strong>resistencia–tenacidad</strong> (ejes, bielas, engranajes).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout concept">
+          <div class="callout-title">📘 Concepto clave · Las 4 etapas del revenido y su fragilidad</div>
+          <p>El revenido transforma la martensita tetragonal frágil en ferrita + carburos equilibrados liberando tensiones:</p>
+          <ol>
+            <li><strong>Etapa 1 (&lt; 200–250 °C, si %C ≥ 0,3 %):</strong> precipitación coherente de carburo ε (Fe<sub>2,4</sub>C). Se usa en <strong>revenido bajo (180–200 °C)</strong> para temple superficial y herramientas (60–65 HRC).</li>
+            <li><strong>Etapa 2 (200–300/400 °C):</strong> transformación de la austenita retenida en bainita.</li>
+            <li><strong>Etapa 3 (250/300–650 °C):</strong> ε → Fe₃C, desaparece la tetragonalidad; cae la dureza y sube la tenacidad.</li>
+            <li><strong>Etapa 4 (600–700 °C):</strong> coalescencia de Fe₃C en glóbulos y recristalización de la ferrita.</li>
+          </ol>
+          <p><strong>Endurecimiento secundario (500–600 °C):</strong> en aceros aleados con Cr, Mo, W, V precipitan carburos aleados finos generando un pico de dureza en caliente (ej. aceros rápidos con doble/triple revenido).</p>
+        </div>
+
+        <div class="callout exam">
+          <div class="callout-title">⚠️ Reglas de examen · Tensiones de temple y fragilidades en el revenido</div>
+          <ul>
+            <li><strong>Efecto zuncho (temple másico):</strong> al enfriar una pieza gruesa, primero transforma la superficie (expande +4 %) y luego el núcleo. Como el núcleo expande contra una cáscara martensítica ya rígida, deja la <strong>superficie en TRACCIÓN</strong> y el núcleo en compresión → riesgo de grietas longitudinales de temple.</li>
+            <li><strong>Fragilidad del revenido baja (~250–400 °C, pico ~350 °C):</strong> causada por películas de Fe₃C en borde de grano e impurezas (P). Es <strong>IRREVERSIBLE</strong> (sólo se arregla reaustenizando y templando de nuevo). ¡Evitar revenir entre 250 y 400 °C!</li>
+            <li><strong>Fragilidad del revenido alta (~375–575 °C, máx. 550 °C):</strong> segregación intergranular de P, Sn, Sb al enfriar lento en esa franja. Es <strong>REVERSIBLE</strong> (recalentar a ~600 °C y enfriar rápido).</li>
+          </ul>
+        </div>
+
+        <h3 id="tt-isotermicos">4.2 Tratamientos isotérmicos</h3>
+        <p>Usan baños de sales o plomo fundido para transformar la austenita a temperatura constante:</p>
+        <ul>
+          <li><strong>Recocido isotérmico:</strong> austenización + baño justo debajo de <em>Ac</em><sub>1</sub> (600–700 °C) hasta 100 % perlita + aire. Ahorra horas respecto al recocido lento y uniformiza el espaciado laminar (maquinabilidad).</li>
+          <li><strong>Patenting (patentado):</strong> baño de Pb/sales a 510–540 °C en alambres de 0,7–0,9 % C → perlita muy fina (<em>R</em><sub>m</sub> ≈ 1600 MPa) capaz de trefilarse en frío hasta 6000 MPa (cables de hormigón pretensado).</li>
+          <li><strong>Austempering (temple bainítico):</strong> austenización + baño por encima de <em>M</em><sub>s</sub> (240–400 °C) hasta 100 % <strong>bainita</strong> + aire. <strong>No necesita revenido posterior</strong>, evita grietas/distorsiones y ofrece mucha más tenacidad a igual dureza (ej. 50 HRC con resiliencia ~7 veces mayor que bonificado). Limitado a espesores pequeños si el acero tiene baja templabilidad.</li>
+          <li><strong>Martempering (temple escalonado):</strong> austenización + baño justo por encima de <em>M</em><sub>s</sub> (150–250 °C) sólo el tiempo necesario para igualar la temperatura entre periferia y núcleo <em>sin tocar la curva de inicio bainítico</em> + enfriamiento al aire cruzando <em>M</em><sub>s</sub>–<em>M</em><sub>f</sub> simultáneamente en toda la sección + revenido posterior. Minimiza tensiones residuales y deformaciones (engranajes, rodamientos, hojas de corte).</li>
+        </ul>
+
+        <h3 id="tt-termomecanicos">4.3 Tratamientos termomecánicos e intercrítico</h3>
+        <ul>
+          <li><strong>Ausforming (LTMT):</strong> deformación plástica de austenita metaestable en la bahía entre P y B (500–600 °C, sin transformar ni recristalizar) → temple a martensita → revenido. Combina máxima resistencia y tenacidad.</li>
+          <li><strong>Laminación y forja controladas (TMCP / HTMT):</strong> en aceros microaleados (Nb, V, Ti), tras el desbaste a 1000–1150 °C se lamina el acabado por debajo de la temperatura de no recristalización (<em>T</em><sub>nr</sub>, fin ~750–850 °C), creando bandas de deformación en la austenita donde nuclea ferrita ultrafina (5–10 μm, 10–13 ASTM).</li>
+          <li><strong>Isoforming:</strong> deformación continua de austenita en la zona perlítica → ferrita ultrafina + cementita globular muy tenaz.</li>
+          <li><strong>Tratamiento intercrítico:</strong> calentamiento entre <em>Ac</em><sub>1</sub> y <em>Ac</em><sub>3</sub> (zona α + γ) + enfriamiento rápido → ferrita dúctil + islas de martensita (base de los aceros <strong>Dual Phase</strong>).</li>
+        </ul>
+
+        <!-- SECCIÓN 5 -->
+        <h2 id="tipos-aceros">5. Clasificación y tipos de aceros</h2>
+        <p>Según <strong>UNE-EN 10020</strong>, se distinguen aceros <em>al carbono</em> (dulces &lt;0,15 % C, bajo C &lt;0,25 %, medio C 0,25–0,55 %, alto C &gt;0,55 %), <em>aleados</em> (baja aleación &lt;5 % de aleantes; alta aleación &gt;5 %) e <em>inoxidables</em> (≥10,5–11 % Cr). En <strong>AISI-SAE (<code>YZXX</code>)</strong>, <code>Y</code> indica el tipo (1 carbono, 2 Ni, 3 Ni-Cr, 4 Mo/Cr-Mo/Ni-Cr-Mo, 5 Cr, 6 Cr-V, 8 Ni-Cr-Mo), <code>Z</code> el % aproximado de aleante y <code>XX</code> el % C × 100 (ej. <code>4340</code> = Ni-Cr-Mo con 0,40 % C; <code>E52100</code> = 1,00 % C, 1,45 % Cr para rodamientos).</p>
+        <ul>
+          <li><strong>Construcción y embutición:</strong> aceros estructurales laminados en caliente (EN 10025 <code>S185–S355</code>, <em>CE</em> &lt; 0,41 % para buena soldabilidad). Para carrocerías embutidas en frío destacan los <strong>IF (Interstitial Free)</strong> (% C &lt; 0,002 % fijado con Ti/Nb, alto coeficiente de anisotropía <em>r</em> ≥ 1,8 sin líneas de Lüders) y los <strong>Bake Hardening (BH)</strong> (ganan +50 MPa al hornear la pintura a 170–200 °C).</li>
+          <li><strong>Microaleados HSLA:</strong> bajo carbono (&lt;0,25 % C) + trazas de <strong>Nb (≤0,06 %), V y Ti (≤0,15 %)</strong> que precipitan carbonitruros refinando el grano (<em>Hall-Petch</em>). Ahorran 20–30 % de peso con excelente soldabilidad y <strong>alta resistencia a fatiga</strong> (puentes, gasoductos tratados con Ca contra HIC, largueros).</li>
+          <li><strong>Aceros Avanzados de Alta Resistencia (AHSS, multifásicos en automoción):</strong>
+            <ul>
+              <li><strong>DP (Dual Phase):</strong> ferrita blanda + 10–40 % martensita. Sin meseta de fluencia, bajo ratio <em>YS/UTS</em> ≈ 0,5, altísimo endurecimiento inicial y absorción de choque (<code>DP 280/600</code> a <code>DP 700/1000</code>).</li>
+              <li><strong>TRIP (Transformation-Induced Plasticity):</strong> ferrita (50–55 %) + bainita (30–35 %) + <strong>austenita retenida γ<sub>R</sub> (7–15 %)</strong> estabilizada con C y Si/Al. Al deformar, γ<sub>R</sub> → martensita progresivamente elevando resistencia y alargamiento (<code>EL 26–32 %</code>).</li>
+              <li><strong>CP (Complex Phase) y MART / MnB+HF:</strong> CP (≥800 MPa) para refuerzos; MART y aceros al boro estampados en caliente alcanzan 1200–1600 MPa (pilares B, parachoques).</li>
+              <li><strong>TWIP (Twinning-Induced Plasticity):</strong> alto Mn (17–30 %, ej. <code>Fe-25Mn-3Si-3Al</code>, comercial <em>X-IP1000</em>), 100 % austenítico. Al deformar sufre <strong>maclado mecánico</strong> logrando UTS &gt; 1100–1400 MPa con alargamientos del 35–95 % (cajas de impacto).</li>
+            </ul>
+          </li>
+          <li><strong>Maraging:</strong> C ≤ 0,03 %, ~18 % Ni + Co, Mo, Ti. Temple al aire a martensita blanda + envejecimiento a ~500 °C (Ni₃Mo, FeTi) → 1400–2400 MPa con gran tenacidad (aeroespacial).</li>
+          <li><strong>Herramientas y desgaste (AISI):</strong> alto C (&gt;0,3–2,3 %) con carburos duros: trabajo en frío (<strong>W</strong> temple agua, <strong>O</strong> aceite, <strong>A</strong> aire, <strong>D</strong> alto Cr 11–13 % indeformables como <code>X153CrMoV12</code>, <strong>S</strong> choque), trabajo en caliente (<strong>H</strong>, ej. <code>H13</code>), rápidos (<strong>T</strong> base W como <code>18-4-1</code>, <strong>M</strong> base Mo como <code>M2</code> y <code>M35</code> con endurecimiento secundario y doble/triple revenido a 540–580 °C), y <strong>acero Hadfield</strong> (1,2 % C, 12–13 % Mn, austenítico que endurece por deformación superficial; trituradoras, agujas ferroviarias).</li>
+        </ul>
+
+        <h3 id="aceros-inoxidables">5.1 Aceros inoxidables (≥ 10,5–11 % Cr)</h3>
+        <p>Deben su pasividad a una película superficial continua, adherente y autorreparable de óxido de cromo (Cr₂O₃, 10–50 Å). Se clasifican mediante el diagrama de Schaeffler (<code>Cr<sub>eq</sub></code> vs. <code>Ni<sub>eq</sub></code>) en cinco familias:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Familia (AISI)</th>
+                <th>Composición típica</th>
+                <th>Red / Magnetismo / Temple</th>
+                <th>Propiedades clave, problemas y aplicaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Austeníticos</strong><br>(3XX: 304, 316, 321; 2XX)</td>
+                <td>16–26 % Cr, 8–35 % Ni (ej. 18-8), C &lt; 0,08 % (304L &lt; 0,03 %)</td>
+                <td><strong>FCC</strong> · Amagnéticos · No templables (sólo acritud)</td>
+                <td>Máxima ductilidad, soldabilidad y aptitud criogénica (sin DBTT). Riesgo de <strong>sensibilización</strong> (Cr₂₃C₆ a 425–870 °C) → usar <strong>grados L</strong> o estabilizados con <strong>Ti (321) / Nb (347)</strong>. Industria química, alimentaria, depósitos criogénicos.</td>
+              </tr>
+              <tr>
+                <td><strong>Ferríticos</strong><br>(4XX bajo C: 409, 430, 446)</td>
+                <td>10,5–30 % Cr, C &lt; 0,12 %, sin Ni</td>
+                <td><strong>BCC</strong> · Ferromagnéticos · No templables</td>
+                <td>Económicos, inmunes a SCC por cloruros, baja soldabilidad (crecimiento grano) y tienen DBTT. Riesgo de <strong>fragilización a 475 °C</strong> (fase α') y fase σ. Electrodomésticos, escapes, decoración.</td>
+              </tr>
+              <tr>
+                <td><strong>Martensíticos</strong><br>(4XX alto C: 410, 420, 440C)</td>
+                <td>11,5–18 % Cr, 0,15–1,2 % C</td>
+                <td><strong>BCT</strong> · Ferromagnéticos · <strong>Templables</strong> (aceite/aire)</td>
+                <td>Máxima dureza/desgaste (40 a &gt;60 HRC), menor resistencia a corrosión (evitar revenido 425–550 °C). Cuchillería, instrumental quirúrgico, cojinetes, álabes de turbina.</td>
+              </tr>
+              <tr>
+                <td><strong>Dúplex</strong><br>(SAF 2205, 2507)</td>
+                <td>22–26 % Cr, 4–7 % Ni, Mo ≤ 4,5 %, N, C &lt; 0,03–0,08 %</td>
+                <td><strong>50 % α + 50 % γ</strong> · Magnéticos · No templables</td>
+                <td>Límite elástico doble que austeníticos, excelente resistencia a picaduras (<code>PRE = %Cr + 3,3%Mo + 16%N</code>) y a SCC. Desaladoras, petroquímica, plataformas marinas.</td>
+              </tr>
+              <tr>
+                <td><strong>Endurecibles por precipitación (PH)</strong><br>(6XX: 17-4 PH, 17-7 PH)</td>
+                <td>12,5–17 % Cr, 4–26 % Ni + Al, Ti, Cu, Nb</td>
+                <td>Martensíticos, semiausteníticos o austeníticos</td>
+                <td>Envejecimiento a ~500 °C precipita Ni₃(Al,Ti) → hasta 1480–1825 MPa con buena corrosión. Aeronáutica, ejes, muelles.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SECCIÓN 6 -->
+        <h2 id="fundiciones">6. Fundiciones de hierro</h2>
+        <p>Son aleaciones Fe–C–Si (2–4 % C, &gt; 1 % Si) definidas por el carbono equivalente <code>C<sub>eq</sub> = %C + %Si/3</code> (eutéctico ≈ 4,3 %). El factor decisivo en su microestructura es si el carbono solidifica como <strong>cementita (Fe₃C)</strong> o como <strong>grafito</strong>: favorecen el grafito un alto contenido en elementos grafitizantes (<strong>Si &gt; 1 %</strong>, Ni, Cu, Al) y un <strong>enfriamiento lento</strong>; favorecen Fe₃C el enfriamiento rápido y elementos carburígenos (Cr, Mo, V, Mn).</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de fundición</th>
+                <th>Morfología del C y matriz</th>
+                <th>Propiedades mecánicas</th>
+                <th>Aplicaciones industriales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Blanca</strong></td>
+                <td>Cementita (ledeburita) + perlita</td>
+                <td>~450 HB, frágil (&lt; 1 % El), inmaquinable, altísima resistencia a abrasión (aleadas <em>Ni-Hard</em>, <em>Alto Cr</em>)</td>
+                <td>Bolas de molino, cilindros de laminación, bombas de lodos y materia prima de la fundición maleable.</td>
+              </tr>
+              <tr>
+                <td><strong>Gris (laminar)</strong><br>(&gt; 90 % del total)</td>
+                <td>Láminas de grafito (tipos A–E) en matriz α o perlítica</td>
+                <td>Compresión 3–4× tracción (tracción &lt; 200–430 MPa), nula ductilidad, excelente maquinabilidad y <strong>amortiguamiento de vibraciones</strong></td>
+                <td>Bancadas de máquinas-herramienta, bloques motor, discos de freno, carcasas (siempre trabajando a compresión).</td>
+              </tr>
+              <tr>
+                <td><strong>Nodular / Dúctil / Esferoidal</strong></td>
+                <td>Esferas de grafito (por adición de <strong>Mg o Ce</strong> antes de colar) en matriz α, α+P o P</td>
+                <td>Elimina efecto entalla de láminas → similar a acero bajo C (414–828 MPa, 2–18 % El, <em>E</em> ≈ 170 GPa)</td>
+                <td>Tuberías centrifugadas, cigüeñales, bielas, válvulas, engranajes, mobiliario urbano.</td>
+              </tr>
+              <tr>
+                <td><strong>ADI</strong> (Dúctil Austemperizada)</td>
+                <td>Esferas de grafito en matriz <strong>ferrita acicular + γ<sub>R</sub> rica en C</strong> (austempering 230–400 °C)</td>
+                <td>Doble resistencia que nodular estándar (850–1600 MPa), +50 % fatiga, gran tenacidad y desgaste</td>
+                <td>Engranajes hipoides <strong>General Motors</strong> y distribución <strong>Cummins B-series</strong> (−30 % coste frente acero 1022 cementado), ferroviario, dientes excavadora.</td>
+              </tr>
+              <tr>
+                <td><strong>Maleable</strong></td>
+                <td>Nódulos/rosetas de grafito obtenidos por <strong>recocido grafitizante de fundición blanca</strong></td>
+                <td>Corazón negro (α o P, 345–440 MPa, 8–10 % El); corazón blanco (descarburada)</td>
+                <td>Accesorios de tubería, racores, piezas pequeñas de pared delgada.</td>
+              </tr>
+              <tr>
+                <td><strong>Vermicular (CGI)</strong></td>
+                <td>Grafito en gusanos cortos interconectados (dosis baja de Mg/Ce)</td>
+                <td>Resistencia, conductividad térmica y amortiguación intermedias entre gris y nodular</td>
+                <td>Bloques motor diésel de alta carga, colectores de escape, discos de freno para aerogeneradores.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SECCIÓN 7: RESUMEN VISUAL Y SÍNTESIS RÁPIDA -->
+        <section id="sintesis-t1" class="synthesis-section">
+          <h2>Resumen visual y síntesis rápida — Tema 1</h2>
+
+          <h3>1. Mapa conceptual del Tema 1</h3>
+          <figure class="figure-card">
+            <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa conceptual Tema 1">
+              <rect width="900" height="400" fill="#ffffff"/>
+              <!-- Nodo central -->
+              <rect x="330" y="16" width="240" height="44" rx="10" fill="#093257"/>
+              <text x="450" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">MATERIALES FÉRRICOS (Fe–C)</text>
+
+              <!-- Líneas nivel 1 -->
+              <line x1="450" y1="60" x2="450" y2="90" stroke="#64748b" stroke-width="2"/>
+              <line x1="150" y1="90" x2="750" y2="90" stroke="#64748b" stroke-width="2"/>
+              <line x1="150" y1="90" x2="150" y2="112" stroke="#64748b" stroke-width="2"/>
+              <line x1="450" y1="90" x2="450" y2="112" stroke="#64748b" stroke-width="2"/>
+              <line x1="750" y1="90" x2="750" y2="112" stroke="#64748b" stroke-width="2"/>
+
+              <!-- Rama 1: Equilibrio y Aceros -->
+              <rect x="30" y="112" width="240" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="150" y="132" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">ACEROS (0,03–2,11 % C)</text>
+              <text x="150" y="148" text-anchor="middle" font-size="11" fill="#1e40af">Eutectoide 0,77 % C (727 °C · Perlita)</text>
+
+              <line x1="150" y1="156" x2="150" y2="185" stroke="#2563eb" stroke-width="1.6"/>
+              <rect x="20" y="185" width="260" height="190" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+              <text x="34" y="208" font-size="11.5" font-weight="700" fill="#0f4c81">Familias principales:</text>
+              <text x="34" y="229" font-size="11" fill="#334155">• Construcción e IF / BH (bajo C)</text>
+              <text x="34" y="249" font-size="11" fill="#334155">• HSLA (Nb, V, Ti · grano fino, fatiga)</text>
+              <text x="34" y="269" font-size="11" fill="#334155">• AHSS: DP, TRIP (γR), CP, MART, TWIP</text>
+              <text x="34" y="289" font-size="11" fill="#334155">• Herramientas (W, O, A, D, H, T/M, Hadfield)</text>
+              <text x="34" y="309" font-size="11" fill="#334155">• Inoxidables (≥10,5 % Cr):</text>
+              <text x="44" y="328" font-size="10.5" fill="#475569">Austeníticos (FCC) · Ferríticos (BCC)</text>
+              <text x="44" y="346" font-size="10.5" fill="#475569">Martensíticos (BCT) · Dúplex · PH</text>
+              <text x="34" y="366" font-size="10.5" font-weight="600" fill="#b45309">Sensibilización Cr₂₃C₆ → Grados L / Ti, Nb</text>
+
+              <!-- Rama 2: Cinética y TT -->
+              <rect x="330" y="112" width="240" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="450" y="132" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">TTT / CCT y TRATAMIENTOS</text>
+              <text x="450" y="148" text-anchor="middle" font-size="11" fill="#6d28d9">Control microestructural (α+P, B, M)</text>
+
+              <line x1="450" y1="156" x2="450" y2="185" stroke="#7c3aed" stroke-width="1.6"/>
+              <rect x="320" y="185" width="260" height="190" rx="8" fill="#f8fafc" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text x="334" y="208" font-size="11.5" font-weight="700" fill="#5b21b6">1. Enfriamiento continuo:</text>
+              <text x="344" y="226" font-size="10.8" fill="#334155">Recocido (horno) · Normalizado (aire)</text>
+              <text x="344" y="244" font-size="10.8" fill="#334155">Temple (v &gt; Vc → M) + Revenido = Bonificado</text>
+              <text x="334" y="266" font-size="11.5" font-weight="700" fill="#5b21b6">2. Isotérmicos (baño sales):</text>
+              <text x="344" y="284" font-size="10.8" fill="#334155">Rec. isotérmico / Patenting (perlita)</text>
+              <text x="344" y="302" font-size="10.8" fill="#334155">Austempering (bainita, sin revenido)</text>
+              <text x="344" y="320" font-size="10.8" fill="#334155">Martempering (M uniforme + revenido)</text>
+              <text x="334" y="342" font-size="11.5" font-weight="700" fill="#5b21b6">3. Termomecánicos y Templabilidad:</text>
+              <text x="344" y="360" font-size="10.8" fill="#334155">Ausforming, TMCP · Jominy (aleantes≠Co → der.)</text>
+
+              <!-- Rama 3: Fundiciones -->
+              <rect x="630" y="112" width="240" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="750" y="132" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">FUNDICIONES (2,11–6,67 % C)</text>
+              <text x="750" y="148" text-anchor="middle" font-size="11" fill="#92400e">Eutéctico 4,3 % C (1148 °C) · Ceq = %C + %Si/3</text>
+
+              <line x1="750" y1="156" x2="750" y2="185" stroke="#d97706" stroke-width="1.6"/>
+              <rect x="620" y="185" width="260" height="190" rx="8" fill="#f8fafc" stroke="#fcd34d" stroke-width="1.5"/>
+              <text x="634" y="208" font-size="11.5" font-weight="700" fill="#b45309">Control: Si (&gt;1 %) + Vel. enfriamiento</text>
+              <text x="634" y="232" font-size="11" fill="#334155">• <tspan font-weight="700">Blanca</tspan> (Fe₃C, rápida): abrasión extrema</text>
+              <text x="634" y="254" font-size="11" fill="#334155">• <tspan font-weight="700">Gris</tspan> (láminas grafito): compresión, amortig.</text>
+              <text x="634" y="276" font-size="11" fill="#334155">• <tspan font-weight="700">Nodular</tspan> (+Mg/Ce): esferas, dúctil/tenaz</text>
+              <text x="634" y="298" font-size="11" fill="#334155">• <tspan font-weight="700">ADI</tspan> (austempering): bainita + γR, alta res.</text>
+              <text x="634" y="320" font-size="11" fill="#334155">• <tspan font-weight="700">Maleable</tspan> (recocido de blanca): rosetas C</text>
+              <text x="634" y="342" font-size="11" fill="#334155">• <tspan font-weight="700">Vermicular</tspan> (poco Mg): intermedia gris/nod.</text>
+            </svg>
+          </figure>
+
+          <h3>2. Gráfica técnica clave: Curva TTT vs. CCT y trayectorias de tratamiento</h3>
+          <figure class="figure-card">
+            <svg viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama TTT vs CCT y trayectorias de tratamientos térmicos">
+              <rect width="880" height="430" fill="#ffffff"/>
+              <text x="440" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#093257">Diagrama TTT (continuo) vs. CCT (discontinuo) para acero eutectoide y trayectorias de tratamiento</text>
+
+              <!-- Ejes -->
+              <line x1="90" y1="50" x2="90" y2="365" stroke="#1e293b" stroke-width="2"/>
+              <line x1="90" y1="365" x2="820" y2="365" stroke="#1e293b" stroke-width="2"/>
+
+              <!-- Escala Y: 800°C -> y=60, 0°C -> y=365 (305px/800 = 0.38125 px/°C) -->
+              <!-- A1 (727°C) -> y=87.8; Nariz (540°C) -> y=159; Ms (220°C) -> y=281; Mf (50°C) -> y=346 -->
+              <g font-size="11" fill="#475569" text-anchor="end">
+                <text x="82" y="91">A₁ = 727 °C</text>
+                <text x="82" y="163">540 °C</text>
+                <text x="82" y="218">400 °C</text>
+                <text x="82" y="285">Mₛ (~220 °C)</text>
+                <text x="82" y="349">M_f (~50 °C)</text>
+              </g>
+              <text x="24" y="210" text-anchor="middle" transform="rotate(-90 24 210)" font-size="13" font-weight="700" fill="#1e293b">Temperatura (°C)</text>
+
+              <!-- Escala X log tiempo -->
+              <g font-size="11" fill="#475569" text-anchor="middle">
+                <text x="120" y="384">0,5 s</text>
+                <text x="210" y="384">1 s</text>
+                <text x="330" y="384">10 s</text>
+                <text x="450" y="384">10² s</text>
+                <text x="570" y="384">10³ s</text>
+                <text x="690" y="384">10⁴ s</text>
+                <text x="800" y="384">10⁵ s</text>
+              </g>
+              <text x="455" y="408" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Tiempo (s) — escala logarítmica</text>
+
+              <!-- Líneas horizontales A1, Ms, Mf -->
+              <line x1="90" y1="88" x2="815" y2="88" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <line x1="90" y1="281" x2="815" y2="281" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <line x1="90" y1="346" x2="815" y2="346" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <line x1="250" y1="175" x2="790" y2="175" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+
+              <!-- Curvas TTT (azul sólido) -->
+              <path d="M 520,94 C 310,115 215,140 215,159 C 215,185 330,240 490,281" fill="none" stroke="#0f4c81" stroke-width="2.8"/>
+              <path d="M 650,98 C 440,120 330,145 330,164 C 330,192 470,242 630,281" fill="none" stroke="#0f4c81" stroke-width="2.8"/>
+              <text x="220" y="138" font-size="11.5" font-weight="700" fill="#0f4c81">Nariz perlítica (TTT)</text>
+              <text x="410" y="140" font-size="11" font-weight="700" fill="#0f4c81">Perlita (P)</text>
+              <text x="362" y="202" font-size="11" font-weight="700" fill="#0f4c81">Bainita (B)</text>
+
+              <!-- Curvas CCT (naranja discontinuo desplazado abajo/derecha) -->
+              <path d="M 590,104 C 370,130 275,155 275,176 C 275,205 390,255 540,281" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7 4"/>
+              <path d="M 730,108 C 510,134 405,160 405,180 C 405,208 530,256 680,281" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7 4"/>
+              <text x="415" y="268" font-size="11" font-weight="700" fill="#ea580c">CCT (desplazada ↓ y →)</text>
+
+              <!-- Trayectorias de tratamiento desde austenita (90, 62) -->
+              <!-- 1. Temple directo -->
+              <path d="M 90,62 L 155,355" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+              <text x="158" y="322" font-size="11" font-weight="700" fill="#dc2626">Temple (100 % M)</text>
+
+              <!-- 2. Martempering -->
+              <path d="M 90,62 L 135,264 L 285,264 L 310,355" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+              <text x="215" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">Martempering</text>
+
+              <!-- 3. Austempering -->
+              <path d="M 90,62 L 130,226 L 620,226 L 650,355" fill="none" stroke="#059669" stroke-width="2.4"/>
+              <text x="530" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">Austempering (100 % Bainita)</text>
+
+              <!-- 4. Normalizado / Recocido (enfriamiento continuo lento) -->
+              <path d="M 90,62 Q 360,96 760,355" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="3 3"/>
+              <text x="665" y="155" font-size="11" font-weight="700" fill="#475569">Recocido / Normalizado</text>
+
+              <!-- Leyenda -->
+              <rect x="610" y="45" width="210" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+              <line x1="622" y1="62" x2="650" y2="62" stroke="#0f4c81" stroke-width="2.8"/>
+              <text x="658" y="66" font-size="11" fill="#1e293b">Curva TTT (isotérmica)</text>
+              <line x1="622" y1="84" x2="650" y2="84" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 3"/>
+              <text x="658" y="88" font-size="11" fill="#1e293b">Curva CCT (enfr. continuo)</text>
+            </svg>
+            <div class="reading-guide">
+              <strong>Qué saber leer en cada eje y zona:</strong> El eje horizontal es <strong>logarítmico en tiempo</strong> (segundos → horas) y el vertical es temperatura (°C). A la izquierda de la curva azul inicial hay <strong>100 % austenita (γ) inestable</strong>. Si una trayectoria isotérmica cruza inicio y fin por encima de 540 °C da <em>perlita</em>; entre 540 °C y <em>M</em><sub>s</sub> da <em>bainita</em>; si evita la nariz perlítica y baja de <em>M</em><sub>s</sub>–<em>M</em><sub>f</sub> forma <em>martensita</em>. Para enfriamientos continuos reales (normalizado, recocido, aceite) se lee sobre la curva <strong>CCT</strong>, nunca sobre la TTT.
+            </div>
+          </figure>
+
+          <h3>3. Tabla comparativa: Procesos isotérmicos vs. temple convencional</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parámetro</th>
+                  <th>Bonificado (Temple + Revenido)</th>
+                  <th>Austempering</th>
+                  <th>Martempering</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Medio de enfriamiento</strong></td>
+                  <td>Agua / aceite hasta &lt; <em>M</em><sub>f</sub></td>
+                  <td>Baño de sales a 240–400 °C (&gt; <em>M</em><sub>s</sub>)</td>
+                  <td>Baño de sales justo &gt; <em>M</em><sub>s</sub> (150–250 °C) + aire</td>
+                </tr>
+                <tr>
+                  <td><strong>Microestructura final</strong></td>
+                  <td>Martensita revenida (α + Fe₃C fina)</td>
+                  <td>100 % Bainita (o ausferrita en ADI)</td>
+                  <td>Martensita (luego revenida)</td>
+                </tr>
+                <tr>
+                  <td><strong>¿Requiere revenido posterior?</strong></td>
+                  <td><strong>Sí, obligatorio</strong></td>
+                  <td><strong>No</strong></td>
+                  <td><strong>Sí</strong> (habitualmente)</td>
+                </tr>
+                <tr>
+                  <td><strong>Tensiones y distorsión</strong></td>
+                  <td>Altas (efecto zuncho y riesgo de grietas)</td>
+                  <td>Muy bajas</td>
+                  <td>Muy bajas (transformación uniforme)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="unforgettable-box">
+            <h4>⭐ 5 puntos clave ("Lo que no puedes olvidar")</h4>
+            <ol>
+              <li><strong>Frontera Fe–C:</strong> Aceros (0,03–2,11 % C, eutectoide 0,77 % C a 727 °C = perlita) vs. Fundiciones (2,11–6,67 % C, eutéctico 4,3 % C a 1148 °C = ledeburita o grafito).</li>
+              <li><strong>Martensita:</strong> transformación sin difusión, atérmica (solo depende de <em>T</em>), con red BCT y expansión de ~4 %; su <strong>dureza máxima depende únicamente del % C</strong>, mientras que la <strong>templabilidad depende de los aleantes</strong> (todos menos el Co mueven TTT a la derecha).</li>
+              <li><strong>Revenido e irreversibilidad:</strong> el temple directo genera superficie en tracción (efecto zuncho) y exige revenido; <strong>evitar 250–400 °C</strong> (fragilidad irreversible del revenido). En problemas TTT, una vez formada una fase no revierte al enfriar ni en isotermas por debajo de <em>A</em><sub>1</sub>.</li>
+              <li><strong>Inoxidables (≥ 10,5 % Cr):</strong> los austeníticos (FCC, serie 3XX) son amagnéticos, aptos para criogenia (sin DBTT) y sufren <strong>sensibilización</strong> (Cr₂₃C₆ a 425–870 °C), que se evita con grados <strong>L (&lt;0,03 % C)</strong> o estabilizantes <strong>Ti/Nb</strong> (nunca enfriando lento).</li>
+              <li><strong>Fundiciones:</strong> el <strong>Si (&gt;1 %)</strong> y el enfriamiento lento promueven el grafito frente a la cementita. Láminas = gris (compresión y amortiguación); esferas con Mg/Ce = nodular (dúctil); matriz bainítica + γ<sub>R</sub> = <strong>ADI</strong>.</li>
+            </ol>
+          </div>
+        </section>
+
+        <div class="pager">
+          <a href="index.html">← Volver al Índice Maestro</a>
+          <a href="tema2_aleaciones_ligeras.html">Siguiente: Tema 2 (Aluminio) →</a>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
