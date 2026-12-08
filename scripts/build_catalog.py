@@ -550,10 +550,96 @@ def extract_youtube_playlist_id(url: str) -> str | None:
     return m.group(1) if m else None
 
 
+def _extract_videos_from_playlist_html(playlist_id: str) -> list[dict]:
+    """
+    Fallback para playlists con vídeos 'Ocultos / No listados' (que no salen en el feed XML).
+    Extrae videoId y título desde ytInitialData en la página de la playlist.
+    """
+    page_url = f"https://www.youtube.com/playlist?list={urllib.parse.quote(playlist_id)}"
+    req = urllib.request.Request(
+        page_url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            ),
+            "Accept-Language": "es-ES,es;q=0.9,ca;q=0.8,en;q=0.7",
+            "Cookie": "CONSENT=PENDING+987; SOCS=CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmVzIAEaBgiA_LyaBg",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        html = resp.read().decode("utf-8", errors="ignore")
+
+    m_data = re.search(r"(?:var\s+ytInitialData|window\[[\"']ytInitialData[\"']\])\s*=\s*(\{)", html)
+    if not m_data:
+        return []
+
+    data, _ = json.JSONDecoder().raw_decode(html, m_data.start(1))
+    out: list[dict] = []
+    seen: set[str] = set()
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            renderer = node.get("playlistVideoRenderer")
+            if isinstance(renderer, dict):
+                vid = renderer.get("videoId")
+                title_obj = renderer.get("title") or {}
+                runs = title_obj.get("runs") or []
+                title = (
+                    "".join(r.get("text", "") for r in runs).strip()
+                    or title_obj.get("simpleText", "").strip()
+                    or f"Vídeo {vid}"
+                )
+                if vid and vid not in seen:
+                    seen.add(vid)
+                    out.append(
+                        {
+                            "title": title,
+                            "url": f"https://www.youtube.com/watch?v={vid}",
+                            "videoId": vid,
+                        }
+                    )
+                return
+
+            lockup = node.get("lockupViewModel")
+            if isinstance(lockup, dict):
+                vid = lockup.get("contentId")
+                if not vid:
+                    vid = (
+                        lockup.get("rendererContext", {})
+                        .get("commandContext", {})
+                        .get("onTap", {})
+                        .get("innertubeCommand", {})
+                        .get("watchEndpoint", {})
+                        .get("videoId")
+                    )
+                meta = lockup.get("metadata", {}).get("lockupMetadataViewModel", {})
+                title = (meta.get("title") or {}).get("content", "").strip() or f"Vídeo {vid}"
+                if vid and len(vid) == 11 and vid not in seen:
+                    seen.add(vid)
+                    out.append(
+                        {
+                            "title": title,
+                            "url": f"https://www.youtube.com/watch?v={vid}",
+                            "videoId": vid,
+                        }
+                    )
+                return
+
+            for val in node.values():
+                walk(val)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(data)
+    return out
+
+
 def fetch_playlist_videos(playlist_id: str) -> list[dict]:
     """
-    Lee el feed XML público de YouTube para una playlist sin necesitar API key.
-    Si no hay red o falla, devuelve lista vacía de forma segura.
+    Lee los vídeos de una playlist pública u oculta de YouTube sin necesidad de API key.
+    Prueba primero el feed XML y, si viene vacío (p. ej. vídeos ocultos), parsea la página HTML.
     """
     feed_url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={urllib.parse.quote(playlist_id)}"
     try:
@@ -582,7 +668,13 @@ def fetch_playlist_videos(playlist_id: str) -> list[dict]:
                         "videoId": vid,
                     }
                 )
-        return out
+        if out:
+            return out
+    except Exception as exc:
+        print(f"[AVISO] No se pudo leer el feed XML de la playlist {playlist_id}: {exc}")
+
+    try:
+        return _extract_videos_from_playlist_html(playlist_id)
     except Exception as exc:
         print(f"[AVISO] No se pudo leer la playlist de YouTube {playlist_id}: {exc}")
         return []
