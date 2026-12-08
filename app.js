@@ -62,6 +62,10 @@
       colAudios: "Àudios",
       colVideo: "Vídeo",
       colVideos: "Vídeos",
+      sgGemini: "Teoria Gemini",
+      sgProfessor: "Teoria professorat",
+      sgAudios: "Àudios",
+      sgVideos: "Vídeos",
       btnPlayVideo: "Reproduir",
       btnOpenYoutube: "YouTube",
       closeModal: "Tancar",
@@ -130,6 +134,10 @@
       colAudios: "Audios",
       colVideo: "Vídeo",
       colVideos: "Vídeos",
+      sgGemini: "Teoría Gemini",
+      sgProfessor: "Teoría profesorado",
+      sgAudios: "Audios",
+      sgVideos: "Vídeos",
       btnPlayVideo: "Reproducir",
       btnOpenYoutube: "YouTube",
       closeModal: "Cerrar",
@@ -275,10 +283,23 @@
     return extraClass ? svg.replace('class="block-nav-icon"', `class="${extraClass}"`) : svg;
   }
 
+  function getSubgroupDisplayTitle(sg) {
+    const tr = t();
+    if (sg.id === "teoria_explicada") return tr.sgGemini;
+    if (sg.id === "teoria_professorat") return tr.sgProfessor;
+    if (sg.id === "audios") return tr.sgAudios;
+    if (sg.id === "videos") return tr.sgVideos;
+    if (sg.title === "General") return tr.generalGroup;
+    return sg.title;
+  }
+
   function getSubgroupCollapseState(subjectId, blockId, sgId, index, totalNamed) {
     const key = `${subjectId}::${blockId}::${sgId}`;
     if (Object.prototype.hasOwnProperty.call(state.collapsedMap, key)) {
       return state.collapsedMap[key];
+    }
+    if (blockId === "teoria") {
+      return false;
     }
     // Por defecto: si hay más de 3 subapartados, abrir solo el primero para mantener la página muy limpia
     return totalNamed > 3 && index > 0;
@@ -314,19 +335,10 @@
           for (const item of sg.items) {
             const tagEs = item.tag ? I18N.es.tags[item.tag] || "" : "";
             const tagCa = item.tag ? I18N.ca.tags[item.tag] || "" : "";
-            const extraTitles =
-              item.kind === "topic"
-                ? [
-                    ...(item.explicada || []).map((x) => x.title),
-                    ...(item.professorat || []).map((x) => x.title),
-                    ...(item.audios || []).map((x) => x.title),
-                    ...(item.videos || []).map((x) => x.title),
-                  ]
-                : [];
             const haystack = stripAccents(
               [
                 item.title,
-                ...extraTitles,
+                item.context || "",
                 subj.id,
                 subj.code,
                 subj.name.ca,
@@ -666,10 +678,13 @@
       `;
     }
 
-    const contextLine =
+    const contextText =
       extraContext && extraContext.breadcrumb
-        ? `<p class="resource-context">${escapeHtml(extraContext.breadcrumb)}</p>`
-        : "";
+        ? extraContext.breadcrumb
+        : item.context || "";
+    const contextLine = contextText
+      ? `<p class="resource-context">${escapeHtml(contextText)}</p>`
+      : "";
 
     const drawerHtml = renderTopicDrawer(item, rowKeyBase, openCol);
 
@@ -699,10 +714,9 @@
   }
 
   function renderResourceRow(item, accentColor, extraContext = null) {
-    if (item.kind === "topic") {
-      return renderTopicRow(item, accentColor, extraContext);
-    }
     const tr = t();
+    const isAudio = item.kind === "audio";
+    const isVideo = item.kind === "video";
     const hasHtml = Boolean(item.htmlPath);
     const hasPdf = Boolean(item.pdfPath);
     const hasStatement = Boolean(item.statementPath);
@@ -711,7 +725,13 @@
 
     let typeClass = "type-pdf";
     let typeIcon = TYPE_ICONS.pdf;
-    if (hasHtml) {
+    if (isAudio) {
+      typeClass = "type-audio";
+      typeIcon = ACTION_ICONS.audio.replace('class="btn-icon"', "");
+    } else if (isVideo) {
+      typeClass = "type-video";
+      typeIcon = ACTION_ICONS.video.replace('class="btn-icon"', "");
+    } else if (hasHtml) {
       typeClass = "type-web";
       typeIcon = TYPE_ICONS.web;
     } else if (hasStatement && hasSolution) {
@@ -723,7 +743,11 @@
     }
 
     const badges = [];
-    if (hasHtml && hasPdf) {
+    if (isAudio && item.ext) {
+      badges.push(`<span class="badge badge-format-audio">${escapeHtml(item.ext.toUpperCase())}</span>`);
+    } else if (isVideo) {
+      badges.push(`<span class="badge badge-format-video">YouTube</span>`);
+    } else if (hasHtml && hasPdf) {
       badges.push(`<span class="badge badge-format-dual">Web + PDF</span>`);
     } else if (hasHtml) {
       badges.push(`<span class="badge badge-format-dual">Web</span>`);
@@ -750,7 +774,29 @@
     }
 
     let actionsHtml = "";
-    if (hasStatement && hasSolution) {
+    if (isAudio) {
+      actionsHtml = `
+        <audio class="topic-audio-player" controls preload="none" src="${escapeHtml(item.filePath || "")}"></audio>
+        <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.filePath || "")}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
+          ${ACTION_ICONS.download}
+        </a>
+      `;
+    } else if (isVideo) {
+      actionsHtml = `
+        <button
+          type="button"
+          class="btn-resource btn-video"
+          data-open-video="${escapeHtml(item.videoId)}"
+          data-video-title="${escapeHtml(item.title)}"
+          data-video-url="${escapeHtml(item.url)}"
+        >
+          ${ACTION_ICONS.video}<span>${escapeHtml(tr.btnPlayVideo)}</span>
+        </button>
+        <a class="btn-resource btn-secondary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
+          <span>${escapeHtml(tr.btnOpenYoutube)} ↗</span>
+        </a>
+      `;
+    } else if (hasStatement && hasSolution) {
       // Examen emparejado: 2 botones claros en la misma fila (Enunciat + Solució)
       actionsHtml = `
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.statementPath)}" target="_blank" rel="noopener">
@@ -803,10 +849,13 @@
       `;
     }
 
-    const contextLine =
+    const contextText =
       extraContext && extraContext.breadcrumb
-        ? `<p class="resource-context">${escapeHtml(extraContext.breadcrumb)}</p>`
-        : "";
+        ? extraContext.breadcrumb
+        : item.context || "";
+    const contextLine = contextText
+      ? `<p class="resource-context">${escapeHtml(contextText)}</p>`
+      : "";
 
     return `
       <article class="resource-row ${hasHtml ? "has-html" : ""}" style="--subject-accent: ${escapeHtml(accentColor)}">
@@ -1079,7 +1128,7 @@
             <nav class="subgroup-jumps" aria-label="Subgrups">
               ${namedSubgroups
                 .map((sg) => {
-                  const displayTitle = sg.title === "General" ? tr.generalGroup : sg.title;
+                  const displayTitle = getSubgroupDisplayTitle(sg);
                   return `<a href="#${escapeHtml(sg.domId)}" class="subgroup-jump-chip" data-scroll-target="${escapeHtml(
                     sg.domId
                   )}" data-sg-key="${escapeHtml(sg.id)}">${escapeHtml(displayTitle)} (${
@@ -1129,7 +1178,7 @@
             );
             namedIdx += 1;
 
-            const displayTitle = sg.title === "General" ? tr.generalGroup : sg.title;
+            const displayTitle = getSubgroupDisplayTitle(sg);
             return `
               <section class="subgroup-section ${isCollapsed ? "is-collapsed" : ""}" id="${escapeHtml(
               sg.domId

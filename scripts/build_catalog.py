@@ -672,13 +672,15 @@ def build_unified_theory_block(
     stats: dict,
 ) -> list[dict]:
     """
-    Agrupa archivos de teoria_explicada, teoria_professorat, audios y videos
-    en una fila por tema.
+    Organiza el bloque Teoría en hasta 4 subgrupos visuales (cada documento/audio/vídeo en su propia fila):
+      1. teoria_explicada (Teoria Gemini)
+      2. teoria_professorat (Teoria professorat)
+      3. audios (Àudios)
+      4. videos (Vídeos)
     """
     if not theory_entries and not videos_list:
         return []
 
-    # Paso 1: emparejar HTML+PDF dentro de cada (sub_kind, inner_dirs, raw_stem.lower())
     paired_records: dict[tuple[str, tuple[str, ...], str], dict] = {}
     for sub_kind, inner_dirs, fpath in theory_entries:
         raw_stem = fpath.stem.strip()
@@ -706,128 +708,89 @@ def build_unified_theory_block(
             rec["other_file"] = fpath
             rec["other_ext"] = ext.lstrip(".")
 
-    # Paso 2: agrupar por (subgroup_id, topic_key)
-    topics_by_key: dict[tuple[str | None, str], dict] = {}
-
-    def get_or_create_topic(subgroup_id: str | None, topic_key: str, sort_key: tuple) -> dict:
-        full_key = (subgroup_id, topic_key)
-        topic = topics_by_key.get(full_key)
-        if topic is None:
-            topic = {
-                "kind": "topic",
-                "topicKey": topic_key,
-                "subgroupId": subgroup_id,
-                "sortKey": sort_key,
-                "title": None,
-                "titlePriority": 99,
-                "lang": None,
-                "explicada": [],
-                "professorat": [],
-                "audios": [],
-                "videos": [],
-            }
-            topics_by_key[full_key] = topic
-        elif sort_key < topic["sortKey"]:
-            topic["sortKey"] = sort_key
-        return topic
+    buckets: dict[str, list[dict]] = {
+        "explicada": [],
+        "professorat": [],
+        "audios": [],
+        "videos": [],
+    }
 
     for rec in paired_records.values():
         sub_kind = rec["sub_kind"]
         inner_dirs = rec["inner_dirs"]
         raw_stem = rec["raw_stem"]
-
-        topic_key, subgroup_id, sort_key = extract_topic_identity(raw_stem, inner_dirs)
-        topic = get_or_create_topic(subgroup_id, topic_key, sort_key)
-
         lang = detect_resource_language(rec["html_file"], raw_stem, inner_dirs)
-        if topic["lang"] is None and lang:
-            topic["lang"] = lang
 
-        # Título de la fila: prioridad explicada (1) > carpeta de tema (2) > professorat (3) > audio (4)
-        folder_hint = inner_dirs[0] if (inner_dirs and sub_kind == "professorat") else None
-        if sub_kind == "explicada" and topic["titlePriority"] > 1:
-            topic["title"] = clean_topic_display_title(raw_stem, folder_hint)
-            topic["titlePriority"] = 1
-        elif folder_hint and topic["titlePriority"] > 2:
-            topic["title"] = humanize_group_segment(folder_hint)
-            topic["titlePriority"] = 2
-        elif sub_kind == "professorat" and topic["titlePriority"] > 3:
-            topic["title"] = clean_topic_display_title(raw_stem)
-            topic["titlePriority"] = 3
-        elif topic["title"] is None:
-            topic["title"] = clean_topic_display_title(raw_stem)
-            topic["titlePriority"] = 4
+        title = humanize_title(raw_stem)
+        context_label = (
+            " · ".join(humanize_group_segment(seg) for seg in inner_dirs)
+            if inner_dirs
+            else None
+        )
 
-        entry_obj: dict = {
-            "title": humanize_title(raw_stem),
+        if sub_kind == "audios":
+            item: dict = {
+                "kind": "audio",
+                "title": title,
+                "filePath": encode_rel_url(rec["other_file"] or rec["pdf_file"] or rec["html_file"]),
+                "ext": rec["other_ext"] or "mp3",
+                "_sort": (natural_sort_key(context_label or ""), natural_sort_key(raw_stem)),
+            }
+            if context_label:
+                item["context"] = context_label
+            buckets["audios"].append(item)
+            stats["total"] += 1
+            continue
+
+        item = {
+            "title": title,
             "lang": lang,
-            "_sort": natural_sort_key(raw_stem),
+            "_sort": (natural_sort_key(context_label or ""), natural_sort_key(raw_stem)),
         }
+        if context_label:
+            item["context"] = context_label
         if rec["html_file"] is not None:
-            entry_obj["htmlPath"] = encode_rel_url(rec["html_file"])
+            item["htmlPath"] = encode_rel_url(rec["html_file"])
             stats["html"] += 1
         if rec["pdf_file"] is not None:
-            entry_obj["pdfPath"] = encode_rel_url(rec["pdf_file"])
+            item["pdfPath"] = encode_rel_url(rec["pdf_file"])
         if rec["html_file"] is None and rec["pdf_file"] is None and rec["other_file"] is not None:
-            entry_obj["filePath"] = encode_rel_url(rec["other_file"])
-            entry_obj["ext"] = rec["other_ext"]
+            item["filePath"] = encode_rel_url(rec["other_file"])
+            item["ext"] = rec["other_ext"]
 
-        topic[sub_kind].append(entry_obj)
+        buckets[sub_kind].append(item)
+        stats["temas"] += 1
         stats["total"] += 1
 
-    # Paso 3: asignar vídeos a su fila de tema correspondiente
     for vid in videos_list:
-        topic_key, subgroup_id, sort_key = extract_topic_identity(vid["hint"])
-        topic = get_or_create_topic(subgroup_id, topic_key, sort_key)
-        if topic["title"] is None:
-            topic["title"] = humanize_title(vid["title"])
-        topic["videos"].append(
+        buckets["videos"].append(
             {
+                "kind": "video",
                 "title": vid["title"],
                 "url": vid["url"],
                 "videoId": vid["videoId"],
+                "_sort": natural_sort_key(vid["title"]),
             }
         )
         stats["total"] += 1
 
-    # Paso 4: ordenar ítems dentro de cada tema y agrupar por subgroupId
-    subgroups_map: dict[str, dict] = {}
-    for topic in topics_by_key.values():
-        for col in ("explicada", "professorat", "audios"):
-            topic[col].sort(key=lambda x: x.pop("_sort"))
+    subgroups_spec = [
+        ("teoria_explicada", "Teoria Gemini", buckets["explicada"]),
+        ("teoria_professorat", "Teoria professorat", buckets["professorat"]),
+        ("audios", "Àudios", buckets["audios"]),
+        ("videos", "Vídeos", buckets["videos"]),
+    ]
 
-        sg_id = topic.pop("subgroupId") or "__root__"
-        sort_key = topic.pop("sortKey")
-        topic.pop("titlePriority", None)
-
-        sg = subgroups_map.get(sg_id)
-        if sg is None:
-            sg_title = None if sg_id == "__root__" else humanize_group_segment(sg_id)
-            priority = 0 if sg_id == "__root__" else (2 if sg_id == "altres" else 1)
-            sg = {
-                "id": sg_id,
-                "title": sg_title,
-                "sort_key": (priority, natural_sort_key(sg_title or "")),
-                "items": [],
-            }
-            subgroups_map[sg_id] = sg
-
-        topic["_sort"] = sort_key
-        sg["items"].append(topic)
-        stats["temas"] += 1
-
-    has_named = any(sg["title"] is not None for sg in subgroups_map.values())
     ordered_subgroups = []
-    for sg in sorted(subgroups_map.values(), key=lambda g: g["sort_key"]):
-        sg["items"].sort(key=lambda it: it.pop("_sort"))
-        title = sg["title"]
-        if title is None and has_named:
-            title = "General"
+    for sg_id, sg_title, items in subgroups_spec:
+        if not items:
+            continue
+        items.sort(key=lambda it: it.pop("_sort"))
         ordered_subgroups.append(
             {
-                "id": sg["id"],
-                "title": title,
-                "items": sg["items"],
+                "id": sg_id,
+                "title": sg_title,
+                "items": items,
             }
         )
 
