@@ -779,13 +779,17 @@ def build_unified_theory_block(
     theory_entries: list[tuple[str, tuple[str, ...], Path]],
     videos_list: list[dict],
     stats: dict,
+    subject_id: str = "",
 ) -> list[dict]:
     """
-    Organiza el bloque Teoría en subgrupos visuales (cada documento/audio/vídeo en su propia fila):
-      - Teoria Gemini (o subdividida por bloques si existen, p. ej. en Electrotècnia)
-      - Teoria professorat (o subdividida por bloques si existen)
-      - Àudios
-      - Vídeos
+    Organiza el bloque Teoría en hasta 4 bloques generales:
+      1. Teoria Gemini (teoria_explicada)
+      2. Teoria professorat (teoria_professorat)
+      3. Àudios (audios)
+      4. Vídeos (videos)
+
+    Si la asignatura tiene sub-bloques internos (Electrotècnia: Monofàsic/Trifàsic/Xarxes/Transformadors;
+    TSM professorat: por tema T1..T5), se añaden como 'children' anidados dentro del bloque general.
     """
     if not theory_entries and not videos_list:
         return []
@@ -823,12 +827,11 @@ def build_unified_theory_block(
         "redes_de_distribucion": 3,
         "transformadores": 4,
     }
-    kind_order = {
-        "explicada": (1, "teoria_explicada", {"ca": "Teoria Gemini", "es": "Teoría Gemini"}),
-        "professorat": (2, "teoria_professorat", {"ca": "Teoria professorat", "es": "Teoría profesorado"}),
-    }
 
-    subgroups_map: dict[str, dict] = {}
+    buckets: dict[str, list[tuple[tuple[str, ...], dict]]] = {
+        "explicada": [],
+        "professorat": [],
+    }
     audios_items: list[dict] = []
     videos_items: list[dict] = []
 
@@ -876,32 +879,7 @@ def build_unified_theory_block(
             item["filePath"] = encode_rel_url(rec["other_file"])
             item["ext"] = rec["other_ext"]
 
-        k_pri, base_id, base_label = kind_order[sub_kind]
-        subblock = detect_theory_subblock(inner_dirs)
-        if subblock is not None:
-            sb_id, sb_label = subblock
-            sg_id = f"{base_id}::{sb_id}"
-            sg_title = {
-                "ca": f"{base_label['ca']} · {sb_label['ca']}",
-                "es": f"{base_label['es']} · {sb_label['es']}",
-            }
-            sort_key = (k_pri, subblock_order.get(sb_id, 99))
-        else:
-            sg_id = base_id
-            sg_title = base_label
-            sort_key = (k_pri, 0)
-
-        sg = subgroups_map.get(sg_id)
-        if sg is None:
-            sg = {
-                "id": sg_id,
-                "title": sg_title,
-                "sort_key": sort_key,
-                "items": [],
-            }
-            subgroups_map[sg_id] = sg
-
-        sg["items"].append(item)
+        buckets[sub_kind].append((inner_dirs, item))
         stats["temas"] += 1
         stats["teoria"] += 1
         stats["total"] += 1
@@ -919,16 +897,130 @@ def build_unified_theory_block(
         stats["teoria"] += 1
         stats["total"] += 1
 
-    ordered_subgroups = []
-    for sg in sorted(subgroups_map.values(), key=lambda g: g["sort_key"]):
-        sg["items"].sort(key=lambda it: it.pop("_sort"))
-        ordered_subgroups.append(
-            {
-                "id": sg["id"],
-                "title": sg["title"],
-                "items": sg["items"],
+    def build_parent_block(
+        base_id: str,
+        base_title: dict,
+        entries: list[tuple[tuple[str, ...], dict]],
+        use_electrotecnia_children: bool,
+        use_folder_children: bool,
+    ) -> dict | None:
+        if not entries:
+            return None
+
+        if use_electrotecnia_children:
+            children_map: dict[str, dict] = {}
+            for inner_dirs, item in entries:
+                sb = detect_theory_subblock(inner_dirs)
+                if sb is not None:
+                    sb_id, sb_label = sb
+                    pri = subblock_order.get(sb_id, 99)
+                else:
+                    sb_id, sb_label = "general", {"ca": "General", "es": "General"}
+                    pri = 0
+                ch = children_map.get(sb_id)
+                if ch is None:
+                    ch = {
+                        "id": f"{base_id}::{sb_id}",
+                        "title": sb_label,
+                        "sort_key": (pri, sb_id),
+                        "items": [],
+                    }
+                    children_map[sb_id] = ch
+                # Si ya está agrupado en su subbloque, limpiamos contexto redundante si coincide
+                ch["items"].append(item)
+
+            ordered_children = []
+            for ch in sorted(children_map.values(), key=lambda c: c["sort_key"]):
+                ch["items"].sort(key=lambda it: it.pop("_sort"))
+                ordered_children.append(
+                    {
+                        "id": ch["id"],
+                        "title": ch["title"],
+                        "items": ch["items"],
+                    }
+                )
+            return {
+                "id": base_id,
+                "title": base_title,
+                "items": [],
+                "children": ordered_children,
             }
-        )
+
+        if use_folder_children:
+            children_map = {}
+            for inner_dirs, item in entries:
+                if inner_dirs:
+                    folder_seg = inner_dirs[0]
+                    ch_id = normalize_token(folder_seg)
+                    ch_title = humanize_group_segment(folder_seg)
+                    pri = 1
+                    # Si hay subcarpeta extra (ej. Material Complementari), dejar solo esa como contexto
+                    if len(inner_dirs) > 1:
+                        item["context"] = " · ".join(humanize_group_segment(s) for s in inner_dirs[1:])
+                    else:
+                        item.pop("context", None)
+                else:
+                    ch_id = "general"
+                    ch_title = "General"
+                    pri = 0
+
+                ch = children_map.get(ch_id)
+                if ch is None:
+                    ch = {
+                        "id": f"{base_id}::{ch_id}",
+                        "title": ch_title,
+                        "sort_key": (pri, natural_sort_key(ch_title)),
+                        "items": [],
+                    }
+                    children_map[ch_id] = ch
+                ch["items"].append(item)
+
+            ordered_children = []
+            for ch in sorted(children_map.values(), key=lambda c: c["sort_key"]):
+                ch["items"].sort(key=lambda it: it.pop("_sort"))
+                ordered_children.append(
+                    {
+                        "id": ch["id"],
+                        "title": ch["title"],
+                        "items": ch["items"],
+                    }
+                )
+            return {
+                "id": base_id,
+                "title": base_title,
+                "items": [],
+                "children": ordered_children,
+            }
+
+        flat_items = [item for _, item in entries]
+        flat_items.sort(key=lambda it: it.pop("_sort"))
+        return {
+            "id": base_id,
+            "title": base_title,
+            "items": flat_items,
+        }
+
+    ordered_subgroups = []
+
+    expl_block = build_parent_block(
+        "teoria_explicada",
+        {"ca": "Teoria Gemini", "es": "Teoría Gemini"},
+        buckets["explicada"],
+        use_electrotecnia_children=(subject_id == "electrotecnia"),
+        use_folder_children=False,
+    )
+    if expl_block:
+        ordered_subgroups.append(expl_block)
+
+    prof_block = build_parent_block(
+        "teoria_professorat",
+        {"ca": "Teoria professorat", "es": "Teoría profesorado"},
+        buckets["professorat"],
+        use_electrotecnia_children=(subject_id == "electrotecnia"),
+        use_folder_children=(subject_id == "tsm"),
+    )
+    if prof_block:
+        ordered_subgroups.append(prof_block)
 
     if audios_items:
         audios_items.sort(key=lambda it: it.pop("_sort"))
@@ -1079,7 +1171,9 @@ def scan_subject(subject_cfg: dict) -> dict:
 
     # Construir bloque unificado de Teoría
     theory_videos = load_theory_videos(theory_dirs)
-    blocks_out["teoria"] = build_unified_theory_block(theory_entries, theory_videos, stats)
+    blocks_out["teoria"] = build_unified_theory_block(
+        theory_entries, theory_videos, stats, subject_id=subject_cfg["id"]
+    )
 
     # Construir el resto de bloques estándar
     for block_meta in BLOCKS_META:

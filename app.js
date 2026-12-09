@@ -335,38 +335,50 @@
       for (const b of catalog.blocksMeta) {
         const subgroups = subj.blocks[b.id] || [];
         for (const sg of subgroups) {
-          for (const item of sg.items) {
-            const tagEs = item.tag ? I18N.es.tags[item.tag] || "" : "";
-            const tagCa = item.tag ? I18N.ca.tags[item.tag] || "" : "";
-            const sgTitleText =
-              sg.title && typeof sg.title === "object"
-                ? `${sg.title.ca || ""} ${sg.title.es || ""}`
-                : sg.title || "";
-            const haystack = stripAccents(
-              [
-                item.title,
-                item.context || "",
-                subj.id,
-                subj.code,
-                subj.name.ca,
-                subj.name.es,
-                blockLabelMap[b.id]?.ca || "",
-                blockLabelMap[b.id]?.es || "",
-                sgTitleText,
-                tagCa,
-                tagEs,
-                item.lang || "",
-              ].join(" ")
-            );
+          const allUnits =
+            sg.children && sg.children.length > 0
+              ? sg.children.map((ch) => ({
+                  items: ch.items || [],
+                  sgTitle: ch.title,
+                  parentTitle: sg.title,
+                }))
+              : [{ items: sg.items || [], sgTitle: sg.title, parentTitle: null }];
 
-            list.push({
-              item,
-              subject: subj,
-              blockId: b.id,
-              blockLabel: blockLabelMap[b.id],
-              subgroupTitle: sg.title,
-              haystack,
-            });
+          for (const unit of allUnits) {
+            for (const item of unit.items) {
+              const tagEs = item.tag ? I18N.es.tags[item.tag] || "" : "";
+              const tagCa = item.tag ? I18N.ca.tags[item.tag] || "" : "";
+              const formatTitleObj = (tObj) =>
+                tObj && typeof tObj === "object"
+                  ? `${tObj.ca || ""} ${tObj.es || ""}`
+                  : tObj || "";
+              const haystack = stripAccents(
+                [
+                  item.title,
+                  item.context || "",
+                  subj.id,
+                  subj.code,
+                  subj.name.ca,
+                  subj.name.es,
+                  blockLabelMap[b.id]?.ca || "",
+                  blockLabelMap[b.id]?.es || "",
+                  formatTitleObj(unit.parentTitle),
+                  formatTitleObj(unit.sgTitle),
+                  tagCa,
+                  tagEs,
+                  item.lang || "",
+                ].join(" ")
+              );
+
+              list.push({
+                item,
+                subject: subj,
+                blockId: b.id,
+                blockLabel: blockLabelMap[b.id],
+                subgroupTitle: unit.sgTitle,
+                haystack,
+              });
+            }
           }
         }
       }
@@ -1107,15 +1119,32 @@
         .map((sg, idx) => {
           const items =
             state.activeTagFilter === "all"
-              ? sg.items
-              : sg.items.filter((it) => it.tag === state.activeTagFilter);
+              ? sg.items || []
+              : (sg.items || []).filter((it) => it.tag === state.activeTagFilter);
+          const children = (sg.children || [])
+            .map((ch, cIdx) => {
+              const chItems =
+                state.activeTagFilter === "all"
+                  ? ch.items || []
+                  : (ch.items || []).filter((it) => it.tag === state.activeTagFilter);
+              return {
+                ...ch,
+                domId: `sg-${idx}-ch-${cIdx}`,
+                items: chItems,
+              };
+            })
+            .filter((ch) => ch.items.length > 0);
+          const totalCount =
+            items.length + children.reduce((acc, ch) => acc + ch.items.length, 0);
           return {
             ...sg,
             domId: `sg-${idx}`,
             items,
+            children,
+            totalCount,
           };
         })
-        .filter((sg) => sg.items.length > 0);
+        .filter((sg) => sg.totalCount > 0);
 
       const namedSubgroups = filteredSubgroups.filter((sg) => sg.title);
       const anyCollapsed = namedSubgroups.some((sg, idx) =>
@@ -1139,7 +1168,7 @@
                   return `<a href="#${escapeHtml(sg.domId)}" class="subgroup-jump-chip" data-scroll-target="${escapeHtml(
                     sg.domId
                   )}" data-sg-key="${escapeHtml(sg.id)}">${escapeHtml(displayTitle)} (${
-                    sg.items.length
+                    sg.totalCount
                   })</a>`;
                 })
                 .join("")}
@@ -1168,10 +1197,56 @@
               .map((item) => renderResourceRow(item, subj.accent))
               .join("");
 
+            const nestedHtml =
+              sg.children && sg.children.length > 0
+                ? `<div class="nested-subgroups-wrap">
+                    ${sg.children
+                      .map((ch, cIdx) => {
+                        const chCollapsed = getSubgroupCollapseState(
+                          subj.id,
+                          activeBlockMeta.id,
+                          ch.id,
+                          cIdx,
+                          sg.children.length
+                        );
+                        const chTitle = getSubgroupDisplayTitle(ch);
+                        const chRows = ch.items
+                          .map((item) => renderResourceRow(item, subj.accent))
+                          .join("");
+                        return `
+                          <section class="subgroup-section nested-subgroup-section ${
+                            chCollapsed ? "is-collapsed" : ""
+                          }" id="${escapeHtml(ch.domId)}">
+                            <button
+                              type="button"
+                              class="subgroup-toggle nested-subgroup-toggle"
+                              data-toggle-subgroup="${escapeHtml(ch.id)}"
+                              aria-expanded="${!chCollapsed}"
+                            >
+                              <span class="subgroup-title">
+                                ${ACTION_ICONS.chevron}
+                                <span class="subgroup-dot nested-dot"></span>
+                                <span>${escapeHtml(chTitle)}</span>
+                              </span>
+                              <span class="subgroup-count">${escapeHtml(
+                                tr.totalResources(ch.items.length)
+                              )}</span>
+                            </button>
+                            <div class="subgroup-body">
+                              <div class="resources-list">${chRows}</div>
+                            </div>
+                          </section>
+                        `;
+                      })
+                      .join("")}
+                  </div>`
+                : "";
+
             if (!sg.title) {
               return `
                 <section class="subgroup-section is-plain">
-                  <div class="resources-list">${rows}</div>
+                  ${rows ? `<div class="resources-list">${rows}</div>` : ""}
+                  ${nestedHtml}
                 </section>
               `;
             }
@@ -1201,10 +1276,11 @@
                     <span class="subgroup-dot"></span>
                     <span>${escapeHtml(displayTitle)}</span>
                   </span>
-                  <span class="subgroup-count">${escapeHtml(tr.totalResources(sg.items.length))}</span>
+                  <span class="subgroup-count">${escapeHtml(tr.totalResources(sg.totalCount))}</span>
                 </button>
                 <div class="subgroup-body">
-                  <div class="resources-list">${rows}</div>
+                  ${rows ? `<div class="resources-list">${rows}</div>` : ""}
+                  ${nestedHtml}
                 </div>
               </section>
             `;
@@ -1495,6 +1571,10 @@
             if (sg.title) {
               const key = `${state.activeSubjectId}::${state.activeBlockId}::${sg.id}`;
               state.collapsedMap[key] = shouldCollapse;
+            }
+            for (const ch of sg.children || []) {
+              const chKey = `${state.activeSubjectId}::${state.activeBlockId}::${ch.id}`;
+              state.collapsedMap[chKey] = shouldCollapse;
             }
           }
           renderApp();
