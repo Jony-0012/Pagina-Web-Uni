@@ -831,6 +831,7 @@ def build_unified_theory_block(
             if context_label:
                 item["context"] = context_label
             buckets["audios"].append(item)
+            stats["teoria"] += 1
             stats["total"] += 1
             continue
 
@@ -852,6 +853,7 @@ def build_unified_theory_block(
 
         buckets[sub_kind].append(item)
         stats["temas"] += 1
+        stats["teoria"] += 1
         stats["total"] += 1
 
     for vid in videos_list:
@@ -864,6 +866,7 @@ def build_unified_theory_block(
                 "_sort": natural_sort_key(vid["title"]),
             }
         )
+        stats["teoria"] += 1
         stats["total"] += 1
 
     subgroups_spec = [
@@ -899,6 +902,7 @@ def scan_subject(subject_cfg: dict) -> dict:
     blocks_out: dict[str, list[dict]] = {b["id"]: [] for b in BLOCKS_META}
     stats = {
         "total": 0,
+        "teoria": 0,
         "temas": 0,
         "ejercicios": 0,
         "examenes": 0,
