@@ -758,17 +758,34 @@ def load_theory_videos(teoria_dirs: list[Path]) -> list[dict]:
     return videos
 
 
+def detect_theory_subblock(inner_dirs: tuple[str, ...]) -> tuple[str, dict] | None:
+    """
+    Detecta sub-bloques temáticos paralelos (como en Electrotècnia:
+    Monofásico, Trifásico, Redes de Distribución, Transformadores).
+    """
+    norms = [normalize_token(d) for d in inner_dirs]
+    if any("redes_de_distribucion" in n or "xarxes" in n for n in norms):
+        return "redes_de_distribucion", {"ca": "Xarxes de distribució", "es": "Redes de distribución"}
+    if any("transformador" in n for n in norms):
+        return "transformadores", {"ca": "Transformadors", "es": "Transformadores"}
+    if any("trifasic" in n for n in norms):
+        return "trifasico", {"ca": "Trifàsic", "es": "Trifásico"}
+    if any("monofasic" in n for n in norms):
+        return "monofasico", {"ca": "Monofàsic", "es": "Monofásico"}
+    return None
+
+
 def build_unified_theory_block(
     theory_entries: list[tuple[str, tuple[str, ...], Path]],
     videos_list: list[dict],
     stats: dict,
 ) -> list[dict]:
     """
-    Organiza el bloque Teoría en hasta 4 subgrupos visuales (cada documento/audio/vídeo en su propia fila):
-      1. teoria_explicada (Teoria Gemini)
-      2. teoria_professorat (Teoria professorat)
-      3. audios (Àudios)
-      4. videos (Vídeos)
+    Organiza el bloque Teoría en subgrupos visuales (cada documento/audio/vídeo en su propia fila):
+      - Teoria Gemini (o subdividida por bloques si existen, p. ej. en Electrotècnia)
+      - Teoria professorat (o subdividida por bloques si existen)
+      - Àudios
+      - Vídeos
     """
     if not theory_entries and not videos_list:
         return []
@@ -800,12 +817,20 @@ def build_unified_theory_block(
             rec["other_file"] = fpath
             rec["other_ext"] = ext.lstrip(".")
 
-    buckets: dict[str, list[dict]] = {
-        "explicada": [],
-        "professorat": [],
-        "audios": [],
-        "videos": [],
+    subblock_order = {
+        "monofasico": 1,
+        "trifasico": 2,
+        "redes_de_distribucion": 3,
+        "transformadores": 4,
     }
+    kind_order = {
+        "explicada": (1, "teoria_explicada", {"ca": "Teoria Gemini", "es": "Teoría Gemini"}),
+        "professorat": (2, "teoria_professorat", {"ca": "Teoria professorat", "es": "Teoría profesorado"}),
+    }
+
+    subgroups_map: dict[str, dict] = {}
+    audios_items: list[dict] = []
+    videos_items: list[dict] = []
 
     for rec in paired_records.values():
         sub_kind = rec["sub_kind"]
@@ -830,7 +855,7 @@ def build_unified_theory_block(
             }
             if context_label:
                 item["context"] = context_label
-            buckets["audios"].append(item)
+            audios_items.append(item)
             stats["teoria"] += 1
             stats["total"] += 1
             continue
@@ -851,13 +876,38 @@ def build_unified_theory_block(
             item["filePath"] = encode_rel_url(rec["other_file"])
             item["ext"] = rec["other_ext"]
 
-        buckets[sub_kind].append(item)
+        k_pri, base_id, base_label = kind_order[sub_kind]
+        subblock = detect_theory_subblock(inner_dirs)
+        if subblock is not None:
+            sb_id, sb_label = subblock
+            sg_id = f"{base_id}::{sb_id}"
+            sg_title = {
+                "ca": f"{base_label['ca']} · {sb_label['ca']}",
+                "es": f"{base_label['es']} · {sb_label['es']}",
+            }
+            sort_key = (k_pri, subblock_order.get(sb_id, 99))
+        else:
+            sg_id = base_id
+            sg_title = base_label
+            sort_key = (k_pri, 0)
+
+        sg = subgroups_map.get(sg_id)
+        if sg is None:
+            sg = {
+                "id": sg_id,
+                "title": sg_title,
+                "sort_key": sort_key,
+                "items": [],
+            }
+            subgroups_map[sg_id] = sg
+
+        sg["items"].append(item)
         stats["temas"] += 1
         stats["teoria"] += 1
         stats["total"] += 1
 
     for vid in videos_list:
-        buckets["videos"].append(
+        videos_items.append(
             {
                 "kind": "video",
                 "title": vid["title"],
@@ -869,23 +919,34 @@ def build_unified_theory_block(
         stats["teoria"] += 1
         stats["total"] += 1
 
-    subgroups_spec = [
-        ("teoria_explicada", "Teoria Gemini", buckets["explicada"]),
-        ("teoria_professorat", "Teoria professorat", buckets["professorat"]),
-        ("audios", "Àudios", buckets["audios"]),
-        ("videos", "Vídeos", buckets["videos"]),
-    ]
-
     ordered_subgroups = []
-    for sg_id, sg_title, items in subgroups_spec:
-        if not items:
-            continue
-        items.sort(key=lambda it: it.pop("_sort"))
+    for sg in sorted(subgroups_map.values(), key=lambda g: g["sort_key"]):
+        sg["items"].sort(key=lambda it: it.pop("_sort"))
         ordered_subgroups.append(
             {
-                "id": sg_id,
-                "title": sg_title,
-                "items": items,
+                "id": sg["id"],
+                "title": sg["title"],
+                "items": sg["items"],
+            }
+        )
+
+    if audios_items:
+        audios_items.sort(key=lambda it: it.pop("_sort"))
+        ordered_subgroups.append(
+            {
+                "id": "audios",
+                "title": {"ca": "Àudios", "es": "Audios"},
+                "items": audios_items,
+            }
+        )
+
+    if videos_items:
+        videos_items.sort(key=lambda it: it.pop("_sort"))
+        ordered_subgroups.append(
+            {
+                "id": "videos",
+                "title": {"ca": "Vídeos", "es": "Vídeos"},
+                "items": videos_items,
             }
         )
 

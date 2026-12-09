@@ -285,6 +285,9 @@
 
   function getSubgroupDisplayTitle(sg) {
     const tr = t();
+    if (sg.title && typeof sg.title === "object") {
+      return sg.title[state.lang] || sg.title.ca || sg.title.es || "";
+    }
     if (sg.id === "teoria_explicada") return tr.sgGemini;
     if (sg.id === "teoria_professorat") return tr.sgProfessor;
     if (sg.id === "audios") return tr.sgAudios;
@@ -335,6 +338,10 @@
           for (const item of sg.items) {
             const tagEs = item.tag ? I18N.es.tags[item.tag] || "" : "";
             const tagCa = item.tag ? I18N.ca.tags[item.tag] || "" : "";
+            const sgTitleText =
+              sg.title && typeof sg.title === "object"
+                ? `${sg.title.ca || ""} ${sg.title.es || ""}`
+                : sg.title || "";
             const haystack = stripAccents(
               [
                 item.title,
@@ -345,7 +352,7 @@
                 subj.name.es,
                 blockLabelMap[b.id]?.ca || "",
                 blockLabelMap[b.id]?.es || "",
-                sg.title || "",
+                sgTitleText,
                 tagCa,
                 tagEs,
                 item.lang || "",
@@ -1303,9 +1310,13 @@
     const rowsHtml = matches
       .map((entry) => {
         const bName = entry.blockLabel[state.lang] || entry.blockLabel.ca;
-        const sgPart = entry.subgroupTitle
-          ? ` · ${entry.subgroupTitle === "General" ? tr.generalGroup : entry.subgroupTitle}`
-          : "";
+        const sgLabel =
+          entry.subgroupTitle && typeof entry.subgroupTitle === "object"
+            ? entry.subgroupTitle[state.lang] || entry.subgroupTitle.ca || ""
+            : entry.subgroupTitle === "General"
+            ? tr.generalGroup
+            : entry.subgroupTitle || "";
+        const sgPart = sgLabel ? ` · ${sgLabel}` : "";
         return renderResourceRow(entry.item, entry.subject.accent, {
           subjectCode: entry.subject.code,
           breadcrumb: `${entry.subject.name[state.lang] || entry.subject.name.ca} — ${bName}${sgPart}`,
