@@ -10,6 +10,9 @@
   "use strict";
 
   const STORAGE_LANG_KEY = "etseib_portal_lang";
+  const STORAGE_THEME_KEY = "theme";
+  const STORAGE_PROGRESS_KEY = "etseib_study_progress";
+  const PLAYBACK_RATES = [1, 1.25, 1.5, 2];
 
   const I18N = {
     ca: {
@@ -68,7 +71,25 @@
       sgVideos: "Vídeos",
       btnPlayVideo: "Reproduir",
       btnOpenYoutube: "YouTube",
+      btnListenAudio: "Escoltar àudio",
       closeModal: "Tancar",
+      themeToggleToDark: "Activar mode fosc",
+      themeToggleToLight: "Activar mode clar",
+      studyStatus: {
+        pending: "Pendent",
+        reviewing: "Repassant",
+        mastered: "Dominat",
+      },
+      progressMastered: (done, total) => `${done} / ${total} dominats`,
+      btnOpenFormula: "Obrir Formulari / Taules",
+      subtitleMatchLabel: "Subtítol:",
+      playlistHeading: "Llista de reproducció de YouTube",
+      playlistOpenYoutube: "Obrir llista a YouTube",
+      playlistEmptyTitle: "Encara no hi ha vídeos enllaçats",
+      playlistEmptyDesc:
+        "Afegeix l'enllaç de la llista de YouTube a multimedia.json per veure els vídeos d'aquesta assignatura aquí.",
+      audioPlayAria: "Reproduir o pausar",
+      audioCloseAria: "Tancar reproductor",
       emptyBlockTitle: "Sense recursos en aquest bloc",
       emptyBlockDesc: "Encara no hi ha fitxers publicats en aquesta secció.",
       upcomingSubjectTitle: "Pròximament",
@@ -140,7 +161,25 @@
       sgVideos: "Vídeos",
       btnPlayVideo: "Reproducir",
       btnOpenYoutube: "YouTube",
+      btnListenAudio: "Escuchar audio",
       closeModal: "Cerrar",
+      themeToggleToDark: "Activar modo oscuro",
+      themeToggleToLight: "Activar modo claro",
+      studyStatus: {
+        pending: "Pendiente",
+        reviewing: "Repasando",
+        mastered: "Dominado",
+      },
+      progressMastered: (done, total) => `${done} / ${total} dominados`,
+      btnOpenFormula: "Abrir Formulario / Tablas",
+      subtitleMatchLabel: "Subtítulo:",
+      playlistHeading: "Lista de reproducción de YouTube",
+      playlistOpenYoutube: "Abrir lista en YouTube",
+      playlistEmptyTitle: "Aún no hay vídeos enlazados",
+      playlistEmptyDesc:
+        "Añade el enlace de la lista de YouTube en multimedia.json para ver los vídeos de esta asignatura aquí.",
+      audioPlayAria: "Reproducir o pausar",
+      audioCloseAria: "Cerrar reproductor",
       emptyBlockTitle: "Sin recursos en este bloque",
       emptyBlockDesc: "Todavía no hay archivos publicados en esta sección.",
       upcomingSubjectTitle: "Próximamente",
@@ -174,6 +213,7 @@
     ejercicios: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
     examenes: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
     material_extra: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+    multimedia: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`,
   };
 
   const TYPE_ICONS = {
@@ -193,12 +233,17 @@
     prof: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>`,
     chevronDown: `<svg class="btn-icon btn-chevron-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
     chevron: `<svg class="subgroup-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
+    formula: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/></svg>`,
+    play: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+    pause: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`,
   };
 
   const state = {
     catalog: null,
     flatIndex: [],
     lang: loadSavedLang(),
+    theme: loadSavedTheme(),
+    progressMap: loadStudyProgress(),
     activeSubjectId: null,
     activeBlockId: null,
     activeTagFilter: "all",
@@ -209,7 +254,20 @@
     openDrawerKey: null,
     // Vídeo activo en el modal o null
     activeVideo: null,
+    // Estado del reproductor flotante de audio
+    audioState: {
+      src: "",
+      title: "",
+      accent: "#2563eb",
+      playbackRate: 1,
+      playing: false,
+      currentTime: 0,
+      duration: 0,
+    },
   };
+
+  const audioEl = new Audio();
+  audioEl.preload = "metadata";
 
   const els = {
     appRoot: document.getElementById("appRoot"),
@@ -221,7 +279,295 @@
     footerLeft: document.getElementById("uiFooterLeft"),
     footerRight: document.getElementById("uiFooterRight"),
     langBtns: document.querySelectorAll(".lang-btn"),
+    themeToggleBtn: document.getElementById("themeToggleBtn"),
+    floatingAudioPlayer: document.getElementById("floatingAudioPlayer"),
   };
+
+  function loadSavedTheme() {
+    try {
+      const saved = localStorage.getItem(STORAGE_THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (_) {
+      // Ignorar
+    }
+    return "light";
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    try {
+      localStorage.setItem(STORAGE_THEME_KEY, state.theme);
+    } catch (_) {
+      // Ignorar
+    }
+    updateThemeButtonAria();
+  }
+
+  function updateThemeButtonAria() {
+    if (!els.themeToggleBtn) return;
+    const tr = t();
+    const label = state.theme === "dark" ? tr.themeToggleToLight : tr.themeToggleToDark;
+    els.themeToggleBtn.setAttribute("aria-label", label);
+    els.themeToggleBtn.setAttribute("title", label);
+  }
+
+  function loadStudyProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_PROGRESS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch (_) {
+      // Ignorar
+    }
+    return {};
+  }
+
+  function saveStudyProgress() {
+    try {
+      localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(state.progressMap));
+    } catch (_) {
+      // Ignorar
+    }
+  }
+
+  function getResourceProgressKey(item) {
+    return (
+      item.htmlPath ||
+      item.pdfPath ||
+      item.solutionPath ||
+      item.statementPath ||
+      item.filePath ||
+      item.url ||
+      item.title ||
+      ""
+    );
+  }
+
+  function getStudyStatus(key) {
+    const val = state.progressMap[key];
+    if (val === "reviewing" || val === "mastered") return val;
+    return "pending";
+  }
+
+  function cycleStudyStatus(key) {
+    const current = getStudyStatus(key);
+    const next =
+      current === "pending" ? "reviewing" : current === "reviewing" ? "mastered" : "pending";
+    if (next === "pending") {
+      delete state.progressMap[key];
+    } else {
+      state.progressMap[key] = next;
+    }
+    saveStudyProgress();
+    return next;
+  }
+
+  function collectSubjectItems(subj) {
+    const out = [];
+    if (!subj || !subj.blocks) return out;
+    for (const blockId of Object.keys(subj.blocks)) {
+      const subgroups = subj.blocks[blockId] || [];
+      for (const sg of subgroups) {
+        if (sg.items && sg.items.length) {
+          for (const it of sg.items) out.push(it);
+        }
+        if (sg.children && sg.children.length) {
+          for (const ch of sg.children) {
+            for (const it of ch.items || []) out.push(it);
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  function getSubjectProgress(subj) {
+    const items = collectSubjectItems(subj);
+    const seen = new Set();
+    let total = 0;
+    let mastered = 0;
+    for (const item of items) {
+      const key = getResourceProgressKey(item);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      total += 1;
+      if (getStudyStatus(key) === "mastered") mastered += 1;
+    }
+    const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+    return { mastered, total, pct };
+  }
+
+  function getSubjectFormulaSheets(subj) {
+    const items = collectSubjectItems(subj);
+    const out = [];
+    const seen = new Set();
+    for (const item of items) {
+      if (!item.isFormulaSheet) continue;
+      const href = item.htmlPath || item.pdfPath || item.filePath || "";
+      if (!href || seen.has(href)) continue;
+      seen.add(href);
+      out.push({ title: item.title, href });
+    }
+    return out;
+  }
+
+  function renderProgressBarHtml(prog) {
+    const tr = t();
+    return `
+      <div class="subject-progress-wrap">
+        <div class="subject-progress-meta">
+          <span>${escapeHtml(tr.progressMastered(prog.mastered, prog.total))}</span>
+          <span class="subject-progress-pct">${prog.pct}%</span>
+        </div>
+        <div class="subject-progress-track" role="progressbar" aria-valuenow="${prog.pct}" aria-valuemin="0" aria-valuemax="100">
+          <div class="subject-progress-fill" style="width: ${prog.pct}%"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStudyStatusButton(item) {
+    const tr = t();
+    const key = getResourceProgressKey(item);
+    if (!key) return "";
+    const status = getStudyStatus(key);
+    const label = tr.studyStatus[status] || tr.studyStatus.pending;
+    return `
+      <button
+        type="button"
+        class="study-status-btn status-${status}"
+        data-study-key="${escapeHtml(key)}"
+        title="${escapeHtml(label)}"
+      >
+        <span class="study-status-dot" aria-hidden="true"></span>
+        <span>${escapeHtml(label)}</span>
+      </button>
+    `;
+  }
+
+  function formatAudioTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const totalSec = Math.floor(sec);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  function renderFloatingAudioPlayer() {
+    const box = els.floatingAudioPlayer;
+    if (!box) return;
+    const as = state.audioState;
+    if (!as.src) {
+      box.hidden = true;
+      box.innerHTML = "";
+      document.body.classList.remove("has-floating-audio");
+      return;
+    }
+
+    const tr = t();
+    box.hidden = false;
+    document.body.classList.add("has-floating-audio");
+    box.style.setProperty("--subject-accent", as.accent || "#2563eb");
+
+    const pct = as.duration > 0 ? Math.min(100, (as.currentTime / as.duration) * 100) : 0;
+    const speedBtns = PLAYBACK_RATES.map(
+      (rate) => `
+        <button
+          type="button"
+          class="fap-speed-btn ${as.playbackRate === rate ? "active" : ""}"
+          data-fap-rate="${rate}"
+        >${rate}x</button>
+      `
+    ).join("");
+
+    box.innerHTML = `
+      <div class="floating-audio-inner">
+        <button type="button" class="fap-play-btn" data-fap-toggle="true" aria-label="${escapeHtml(tr.audioPlayAria)}">
+          ${as.playing ? ACTION_ICONS.pause : ACTION_ICONS.play}
+        </button>
+        <div class="fap-meta-and-bar">
+          <div class="fap-top-row">
+            <span class="fap-title">${escapeHtml(as.title)}</span>
+            <span class="fap-time" id="fapTimeLabel">${formatAudioTime(as.currentTime)} / ${formatAudioTime(as.duration)}</span>
+          </div>
+          <input
+            type="range"
+            class="fap-range"
+            id="fapProgressRange"
+            min="0"
+            max="100"
+            step="0.1"
+            value="${pct.toFixed(1)}"
+            aria-label="Progrés d'àudio"
+          />
+        </div>
+        <div class="fap-controls-right">
+          <div class="fap-speed-group" role="group" aria-label="Velocitat">
+            ${speedBtns}
+          </div>
+          <button type="button" class="fap-close-btn" data-fap-close="true" aria-label="${escapeHtml(tr.audioCloseAria)}" title="${escapeHtml(tr.audioCloseAria)}">✕</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function updateFloatingAudioProgressUI() {
+    const timeEl = document.getElementById("fapTimeLabel");
+    const rangeEl = document.getElementById("fapProgressRange");
+    const as = state.audioState;
+    if (timeEl) {
+      timeEl.textContent = `${formatAudioTime(as.currentTime)} / ${formatAudioTime(as.duration)}`;
+    }
+    if (rangeEl && document.activeElement !== rangeEl) {
+      const pct = as.duration > 0 ? Math.min(100, (as.currentTime / as.duration) * 100) : 0;
+      rangeEl.value = pct.toFixed(1);
+    }
+  }
+
+  function openFloatingAudio(src, title, accent) {
+    const as = state.audioState;
+    const isSame = as.src === src;
+    as.title = title || "Audio";
+    as.accent = accent || "#2563eb";
+    if (!isSame) {
+      as.src = src;
+      as.currentTime = 0;
+      as.duration = 0;
+      audioEl.src = src;
+      audioEl.playbackRate = as.playbackRate;
+      audioEl.play().then(() => {
+        as.playing = true;
+        renderFloatingAudioPlayer();
+      }).catch(() => {
+        as.playing = false;
+        renderFloatingAudioPlayer();
+      });
+    } else if (audioEl.paused) {
+      audioEl.play().then(() => {
+        as.playing = true;
+        renderFloatingAudioPlayer();
+      }).catch(() => {});
+    } else {
+      audioEl.pause();
+      as.playing = false;
+      renderFloatingAudioPlayer();
+    }
+    renderFloatingAudioPlayer();
+  }
+
+  function closeFloatingAudio() {
+    audioEl.pause();
+    audioEl.removeAttribute("src");
+    audioEl.load();
+    state.audioState.src = "";
+    state.audioState.playing = false;
+    state.audioState.currentTime = 0;
+    state.audioState.duration = 0;
+    renderFloatingAudioPlayer();
+  }
 
   function loadSavedLang() {
     try {
@@ -322,6 +668,7 @@
     els.langBtns.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
+    updateThemeButtonAria();
   }
 
   function buildSearchIndex(catalog) {
@@ -352,6 +699,8 @@
                 tObj && typeof tObj === "object"
                   ? `${tObj.ca || ""} ${tObj.es || ""}`
                   : tObj || "";
+              const keywords = Array.isArray(item.keywords) ? item.keywords : [];
+              const titleHaystack = stripAccents(item.title || "");
               const haystack = stripAccents(
                 [
                   item.title,
@@ -367,6 +716,7 @@
                   tagCa,
                   tagEs,
                   item.lang || "",
+                  ...keywords,
                 ].join(" ")
               );
 
@@ -376,6 +726,8 @@
                 blockId: b.id,
                 blockLabel: blockLabelMap[b.id],
                 subgroupTitle: unit.sgTitle,
+                titleHaystack,
+                keywords,
                 haystack,
               });
             }
@@ -384,6 +736,17 @@
       }
     }
     state.flatIndex = list;
+  }
+
+  function highlightMatchText(text, tokens) {
+    const safe = escapeHtml(text);
+    if (!tokens || !tokens.length) return safe;
+    const escapedTokens = tokens
+      .filter((tok) => tok.length >= 2)
+      .map((tok) => tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (!escapedTokens.length) return safe;
+    const re = new RegExp(`(${escapedTokens.join("|")})`, "gi");
+    return safe.replace(re, "<mark>$1</mark>");
   }
 
   function parseRouteFromHash() {
@@ -795,7 +1158,15 @@
     let actionsHtml = "";
     if (isAudio) {
       actionsHtml = `
-        <audio class="topic-audio-player" controls preload="none" src="${escapeHtml(item.filePath || "")}"></audio>
+        <button
+          type="button"
+          class="btn-resource btn-audio"
+          data-play-audio="${escapeHtml(item.filePath || "")}"
+          data-audio-title="${escapeHtml(item.title)}"
+          data-audio-accent="${escapeHtml(accentColor)}"
+        >
+          ${ACTION_ICONS.audio}<span>${escapeHtml(tr.btnListenAudio)}</span>
+        </button>
         <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.filePath || "")}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
           ${ACTION_ICONS.download}
         </a>
@@ -870,8 +1241,21 @@
 
     if (item.audioPath && !isAudio) {
       actionsHtml += `
-        <audio class="topic-audio-player" controls preload="none" src="${escapeHtml(item.audioPath)}"></audio>
+        <button
+          type="button"
+          class="btn-resource btn-audio"
+          data-play-audio="${escapeHtml(item.audioPath)}"
+          data-audio-title="${escapeHtml(item.title)}"
+          data-audio-accent="${escapeHtml(accentColor)}"
+        >
+          ${ACTION_ICONS.audio}<span>${escapeHtml(tr.btnListenAudio)}</span>
+        </button>
       `;
+    }
+
+    const studyBtnHtml = renderStudyStatusButton(item);
+    if (studyBtnHtml) {
+      actionsHtml = `${studyBtnHtml}${actionsHtml}`;
     }
 
     const contextText =
@@ -882,8 +1266,25 @@
       ? `<p class="resource-context">${escapeHtml(contextText)}</p>`
       : "";
 
+    const matchedKeywords =
+      extraContext && Array.isArray(extraContext.matchedKeywords)
+        ? extraContext.matchedKeywords
+        : [];
+    const isKeywordHighlight = Boolean(extraContext && extraContext.isKeywordMatch);
+    const keywordSnippetHtml =
+      matchedKeywords.length > 0
+        ? `<p class="keyword-match-snippet"><span class="keyword-match-label">↳ ${escapeHtml(
+            tr.subtitleMatchLabel
+          )}</span> <span>${matchedKeywords
+            .slice(0, 2)
+            .map((kw) => highlightMatchText(kw, extraContext.searchTokens))
+            .join(" · ")}</span></p>`
+        : "";
+
     return `
-      <article class="resource-row ${hasHtml ? "has-html" : ""}" style="--subject-accent: ${escapeHtml(accentColor)}">
+      <article class="resource-row ${hasHtml ? "has-html" : ""} ${
+      isKeywordHighlight ? "is-keyword-match" : ""
+    }" style="--subject-accent: ${escapeHtml(accentColor)}">
         <div class="resource-row-left">
           <div class="resource-type-icon ${typeClass}" aria-hidden="true">${typeIcon}</div>
           <div class="resource-info">
@@ -892,6 +1293,7 @@
               ${badges.length ? `<div class="resource-badges">${badges.join("")}</div>` : ""}
             </div>
             ${contextLine}
+            ${keywordSnippetHtml}
           </div>
         </div>
         <div class="resource-actions">
@@ -951,6 +1353,10 @@
             </div>
           `;
 
+        const subjProgress = subj.available ? getSubjectProgress(subj) : null;
+        const progressHtml =
+          subjProgress && subjProgress.total > 0 ? renderProgressBarHtml(subjProgress) : "";
+
         return `
           <a
             href="#${escapeHtml(subj.id)}"
@@ -969,6 +1375,7 @@
             </div>
             <div class="subject-card-body">
               ${bodyStats}
+              ${progressHtml}
               ${footerCta}
             </div>
           </a>
@@ -1024,13 +1431,14 @@
 
     const sidebarBlocksHtml = blocksMeta
       .map((b) => {
-        const count = subj.stats[b.id] || 0;
+        const hasPlaylist = b.id === "multimedia" && Boolean(subj.multimedia?.youtubePlaylistId);
+        const count = (subj.stats[b.id] || 0) + (hasPlaylist ? 1 : 0);
         const isActive = b.id === activeBlockMeta.id;
         const label = b.label[state.lang] || b.label.ca;
         return `
           <button
             type="button"
-            class="block-nav-btn ${isActive ? "active" : ""} ${count === 0 ? "is-empty" : ""}"
+            class="block-nav-btn ${isActive ? "active" : ""} ${count === 0 && b.id !== "multimedia" ? "is-empty" : ""}"
             data-block-id="${escapeHtml(b.id)}"
           >
             <span class="block-nav-main">
@@ -1045,7 +1453,8 @@
 
     const mobileTabsHtml = blocksMeta
       .map((b) => {
-        const count = subj.stats[b.id] || 0;
+        const hasPlaylist = b.id === "multimedia" && Boolean(subj.multimedia?.youtubePlaylistId);
+        const count = (subj.stats[b.id] || 0) + (hasPlaylist ? 1 : 0);
         const isActive = b.id === activeBlockMeta.id;
         const label = b.label[state.lang] || b.label.ca;
         return `
@@ -1184,16 +1593,63 @@
 
       const blockHeadingIcon = getBlockIcon(activeBlockMeta.id, "block-heading-icon");
 
+      let playlistSectionHtml = "";
+      if (activeBlockMeta.id === "multimedia") {
+        const mm = subj.multimedia || {};
+        const plUrl = mm.youtubePlaylistUrl || "";
+        let plId = mm.youtubePlaylistId || "";
+        if (!plId && plUrl) {
+          const m = plUrl.match(/[?&]list=([A-Za-z0-9_-]+)/);
+          if (m) plId = m[1];
+        }
+        if (plId) {
+          playlistSectionHtml = `
+            <section class="playlist-card">
+              <div class="playlist-card-header">
+                <h4 class="playlist-card-title">${ACTION_ICONS.video}<span>${escapeHtml(
+            tr.playlistHeading
+          )}</span></h4>
+                <a class="btn-resource btn-secondary" href="${escapeHtml(
+                  plUrl || `https://www.youtube.com/playlist?list=${plId}`
+                )}" target="_blank" rel="noopener">
+                  <span>${escapeHtml(tr.playlistOpenYoutube)} ↗</span>
+                </a>
+              </div>
+              <div class="playlist-embed-wrap">
+                <iframe
+                  src="https://www.youtube.com/embed/videoseries?list=${escapeHtml(plId)}"
+                  title="${escapeHtml(tr.playlistHeading)}"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </section>
+          `;
+        } else if (!filteredSubgroups.some((sg) => sg.id === "videos")) {
+          playlistSectionHtml = `
+            <div class="playlist-empty-notice">
+              <h4>${escapeHtml(tr.playlistEmptyTitle)}</h4>
+              <p>${escapeHtml(tr.playlistEmptyDesc)}</p>
+            </div>
+          `;
+        }
+      }
+
       if (filteredSubgroups.length === 0) {
         mainBlockContentHtml = `
           <div class="block-toolbar">
             <h3 class="block-heading">${blockHeadingIcon}<span>${escapeHtml(activeBlockLabel)}</span></h3>
             <div class="block-toolbar-right">${tagFilterHtml}</div>
           </div>
-          <div class="empty-box">
-            <h3>${escapeHtml(tr.emptyBlockTitle)}</h3>
-            <p>${escapeHtml(tr.emptyBlockDesc)}</p>
-          </div>
+          ${
+            activeBlockMeta.id === "multimedia"
+              ? playlistSectionHtml
+              : `<div class="empty-box">
+                  <h3>${escapeHtml(tr.emptyBlockTitle)}</h3>
+                  <p>${escapeHtml(tr.emptyBlockDesc)}</p>
+                </div>`
+          }
         `;
       } else {
         let namedIdx = 0;
@@ -1301,11 +1757,57 @@
               ${toggleAllBtnHtml}
             </div>
           </div>
+          ${playlistSectionHtml}
           ${jumpChipsHtml}
           ${subgroupsHtml}
         `;
       }
     }
+
+    const subjProgress = subj.available ? getSubjectProgress(subj) : null;
+    const formulaSheets = subj.available ? getSubjectFormulaSheets(subj) : [];
+    let formulaBtnHtml = "";
+    if (formulaSheets.length === 1) {
+      formulaBtnHtml = `
+        <div class="formula-quick-wrap">
+          <a class="formula-quick-btn" href="${escapeHtml(formulaSheets[0].href)}" target="_blank" rel="noopener" title="${escapeHtml(formulaSheets[0].title)}">
+            ${ACTION_ICONS.formula}<span>${escapeHtml(tr.btnOpenFormula)}</span>
+          </a>
+        </div>
+      `;
+    } else if (formulaSheets.length > 1) {
+      const menuItems = formulaSheets
+        .map(
+          (f) => `
+            <a class="formula-dropdown-item" href="${escapeHtml(f.href)}" target="_blank" rel="noopener">
+              <span>${escapeHtml(f.title)}</span><span>↗</span>
+            </a>
+          `
+        )
+        .join("");
+      formulaBtnHtml = `
+        <div class="formula-quick-wrap">
+          <button type="button" class="formula-quick-btn" data-formula-toggle="true" aria-expanded="false">
+            ${ACTION_ICONS.formula}<span>${escapeHtml(tr.btnOpenFormula)} (${formulaSheets.length})</span>${ACTION_ICONS.chevronDown}
+          </button>
+          <div class="formula-dropdown-menu" hidden>
+            ${menuItems}
+          </div>
+        </div>
+      `;
+    }
+
+    const headerBottomHtml =
+      (subjProgress && subjProgress.total > 0) || formulaBtnHtml
+        ? `
+          <div class="subject-header-bottom">
+            <div class="subject-header-progress" id="subjectHeaderProgress">
+              ${subjProgress && subjProgress.total > 0 ? renderProgressBarHtml(subjProgress) : ""}
+            </div>
+            ${formulaBtnHtml}
+          </div>
+        `
+        : "";
 
     els.appRoot.innerHTML = `
       <div class="subject-layout" style="--subject-accent: ${escapeHtml(subj.accent)}">
@@ -1351,6 +1853,7 @@
                 <span class="summary-pill">${subj.stats.examenes} ${escapeHtml(tr.statExams)}</span>
               </div>
             </div>
+            ${headerBottomHtml}
           </header>
 
           <div class="mobile-block-tabs" role="tablist">
@@ -1399,9 +1902,19 @@
             ? tr.generalGroup
             : entry.subgroupTitle || "";
         const sgPart = sgLabel ? ` · ${sgLabel}` : "";
+        const matchedKeywords = (entry.keywords || []).filter((kw) => {
+          const normKw = stripAccents(kw);
+          return tokens.some((tok) => normKw.includes(tok));
+        });
+        const titleMatchedAll = tokens.every((tok) => entry.titleHaystack.includes(tok));
+        const isKeywordMatch = matchedKeywords.length > 0 && !titleMatchedAll;
+
         return renderResourceRow(entry.item, entry.subject.accent, {
           subjectCode: entry.subject.code,
           breadcrumb: `${entry.subject.name[state.lang] || entry.subject.name.ca} — ${bName}${sgPart}`,
+          matchedKeywords,
+          isKeywordMatch,
+          searchTokens: tokens,
         });
       })
       .join("");
@@ -1623,9 +2136,149 @@
         return;
       }
 
+      const audioBtn = e.target.closest("[data-play-audio]");
+      if (audioBtn) {
+        const src = audioBtn.dataset.playAudio;
+        if (src) {
+          openFloatingAudio(src, audioBtn.dataset.audioTitle || "", audioBtn.dataset.audioAccent || "");
+        }
+        return;
+      }
+
+      const studyBtn = e.target.closest("[data-study-key]");
+      if (studyBtn) {
+        const key = studyBtn.dataset.studyKey;
+        if (key) {
+          const next = cycleStudyStatus(key);
+          const tr = t();
+          const label = tr.studyStatus[next] || tr.studyStatus.pending;
+          studyBtn.className = `study-status-btn status-${next}`;
+          studyBtn.title = label;
+          const spanLabel = studyBtn.querySelector("span:last-child");
+          if (spanLabel) spanLabel.textContent = label;
+
+          // Actualizar barra de progreso en la cabecera de la asignatura en vivo
+          const headerProgEl = document.getElementById("subjectHeaderProgress");
+          if (headerProgEl && state.activeSubjectId && state.catalog) {
+            const subj = state.catalog.subjects.find((s) => s.id === state.activeSubjectId);
+            if (subj) {
+              const prog = getSubjectProgress(subj);
+              headerProgEl.innerHTML = prog.total > 0 ? renderProgressBarHtml(prog) : "";
+            }
+          }
+        }
+        return;
+      }
+
+      const formulaToggle = e.target.closest("[data-formula-toggle]");
+      if (formulaToggle) {
+        const wrap = formulaToggle.closest(".formula-quick-wrap");
+        const menu = wrap ? wrap.querySelector(".formula-dropdown-menu") : null;
+        if (menu) {
+          const willOpen = menu.hidden;
+          menu.hidden = !willOpen;
+          formulaToggle.setAttribute("aria-expanded", String(willOpen));
+        }
+        return;
+      }
+
       if (e.target.closest("#resetSearchInlineBtn")) {
         clearSearchAndRestore();
       }
+    });
+
+    // Cerrar desplegable de formularios al hacer clic fuera
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".formula-quick-wrap")) {
+        document.querySelectorAll(".formula-dropdown-menu").forEach((m) => {
+          m.hidden = true;
+        });
+        document.querySelectorAll("[data-formula-toggle]").forEach((btn) => {
+          btn.setAttribute("aria-expanded", "false");
+        });
+      }
+    });
+
+    // Botón de Modo Oscuro en la cabecera
+    if (els.themeToggleBtn) {
+      els.themeToggleBtn.addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+    }
+
+    // Sincronizar tema si cambia en otra pestaña (ej. dentro de unos apuntes HTML)
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_THEME_KEY && (e.newValue === "dark" || e.newValue === "light")) {
+        state.theme = e.newValue;
+        document.documentElement.setAttribute("data-theme", state.theme);
+        updateThemeButtonAria();
+      } else if (e.key === STORAGE_PROGRESS_KEY) {
+        state.progressMap = loadStudyProgress();
+        renderApp();
+      }
+    });
+
+    // Controles del reproductor flotante de audio
+    if (els.floatingAudioPlayer) {
+      els.floatingAudioPlayer.addEventListener("click", (e) => {
+        if (e.target.closest("[data-fap-toggle]")) {
+          if (!state.audioState.src) return;
+          if (audioEl.paused) {
+            audioEl.play().catch(() => {});
+          } else {
+            audioEl.pause();
+          }
+          return;
+        }
+        const rateBtn = e.target.closest("[data-fap-rate]");
+        if (rateBtn) {
+          const nextRate = parseFloat(rateBtn.dataset.fapRate);
+          if (Number.isFinite(nextRate)) {
+            state.audioState.playbackRate = nextRate;
+            audioEl.playbackRate = nextRate;
+            renderFloatingAudioPlayer();
+          }
+          return;
+        }
+        if (e.target.closest("[data-fap-close]")) {
+          closeFloatingAudio();
+        }
+      });
+
+      els.floatingAudioPlayer.addEventListener("input", (e) => {
+        if (e.target && e.target.id === "fapProgressRange") {
+          const pct = parseFloat(e.target.value);
+          if (Number.isFinite(pct) && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+            audioEl.currentTime = (pct / 100) * audioEl.duration;
+            state.audioState.currentTime = audioEl.currentTime;
+            updateFloatingAudioProgressUI();
+          }
+        }
+      });
+    }
+
+    audioEl.addEventListener("loadedmetadata", () => {
+      state.audioState.duration = audioEl.duration || 0;
+      updateFloatingAudioProgressUI();
+    });
+    audioEl.addEventListener("timeupdate", () => {
+      state.audioState.currentTime = audioEl.currentTime || 0;
+      if (Number.isFinite(audioEl.duration)) {
+        state.audioState.duration = audioEl.duration;
+      }
+      updateFloatingAudioProgressUI();
+    });
+    audioEl.addEventListener("play", () => {
+      state.audioState.playing = true;
+      renderFloatingAudioPlayer();
+    });
+    audioEl.addEventListener("pause", () => {
+      state.audioState.playing = false;
+      renderFloatingAudioPlayer();
+    });
+    audioEl.addEventListener("ended", () => {
+      state.audioState.playing = false;
+      renderFloatingAudioPlayer();
     });
 
     document.getElementById("brandHomeLink").addEventListener("click", () => {
@@ -1647,6 +2300,7 @@
   }
 
   async function init() {
+    applyTheme(state.theme);
     updateStaticChrome();
     const loadingText = document.getElementById("loadingText");
     if (loadingText) loadingText.textContent = t().loading;

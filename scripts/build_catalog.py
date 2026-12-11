@@ -8,6 +8,7 @@ Soporta:
 - Fusión HTML+PDF y emparejamiento automático de Exámenes (Enunciado + Solución).
 """
 
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,7 @@ import xml.etree.ElementTree as ET
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = REPO_ROOT / "catalog.json"
+MULTIMEDIA_FILE = REPO_ROOT / "multimedia.json"
 
 SUBJECTS_CONFIG = [
     {
@@ -99,6 +101,10 @@ BLOCKS_META = [
         "id": "material_extra",
         "label": {"ca": "Material extra", "es": "Material extra"},
     },
+    {
+        "id": "multimedia",
+        "label": {"ca": "Vídeos i Àudios", "es": "Vídeos y Audios"},
+    },
 ]
 
 IGNORED_DIRS = {
@@ -118,6 +124,7 @@ ROOT_IGNORED_FILES = {
     "styles.css",
     "app.js",
     "catalog.json",
+    "multimedia.json",
     "readme.md",
     "license",
     "license.md",
@@ -256,7 +263,9 @@ def encode_rel_url(path: Path) -> str:
 def map_block(folder_name: str) -> str:
     norm = normalize_token(folder_name)
 
-    if any(k in norm for k in ("teoria", "explicad", "propia", "apunt", "prof", "prfo", "docent", "diapositiv", "slide", "audio")):
+    if any(k in norm for k in ("multimedia", "audio", "video")):
+        return "multimedia"
+    if any(k in norm for k in ("teoria", "explicad", "propia", "apunt", "prof", "prfo", "docent", "diapositiv", "slide")):
         return "teoria"
     if any(k in norm for k in ("exam", "exma", "parcial", "final", "reava")):
         return "examenes"
@@ -271,6 +280,78 @@ def map_block(folder_name: str) -> str:
     ):
         return "material_extra"
     return "material_extra"
+
+
+FORMULA_SHEET_TOKENS = ("formulari", "formulario", "chuleta", "taules", "tablas")
+
+
+def is_formula_sheet(name: str) -> bool:
+    norm = normalize_token(name)
+    return any(tok in norm for tok in FORMULA_SHEET_TOKENS)
+
+
+class _HeadingExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.aside_depth = 0
+        self.capture_tag: str | None = None
+        self.buf: list[str] = []
+        self.headings: list[str] = []
+        self._seen: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        if t == "aside":
+            self.aside_depth += 1
+        elif self.aside_depth == 0 and t in ("h2", "h3") and self.capture_tag is None:
+            self.capture_tag = t
+            self.buf = []
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t == "aside" and self.aside_depth > 0:
+            self.aside_depth -= 1
+        elif t == self.capture_tag:
+            raw = " ".join(self.buf)
+            clean = re.sub(r"\s+", " ", raw).strip()
+            if clean and len(clean) >= 2:
+                norm_key = clean.lower()
+                if norm_key not in self._seen:
+                    self._seen.add(norm_key)
+                    self.headings.append(clean)
+            self.capture_tag = None
+            self.buf = []
+
+    def handle_data(self, data: str) -> None:
+        if self.capture_tag is not None and data:
+            self.buf.append(data)
+
+
+def extract_html_keywords(html_path: Path | None) -> list[str]:
+    if html_path is None:
+        return []
+    try:
+        content = html_path.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return []
+    parser = _HeadingExtractor()
+    try:
+        parser.feed(content)
+        parser.close()
+    except Exception:
+        return []
+    return parser.headings
+
+
+def load_multimedia_config() -> dict:
+    if not MULTIMEDIA_FILE.is_file():
+        return {}
+    try:
+        data = json.loads(MULTIMEDIA_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception as exc:
+        print(f"[AVISO] No se pudo leer multimedia.json: {exc}")
+        return {}
 
 
 def parse_exam_key(raw_stem: str) -> tuple[str, bool, str]:
@@ -780,19 +861,17 @@ def build_unified_theory_block(
     videos_list: list[dict],
     stats: dict,
     subject_id: str = "",
-) -> list[dict]:
+) -> tuple[list[dict], list[dict], list[dict]]:
     """
-    Organiza el bloque Teoría en hasta 4 bloques generales:
+    Organiza el bloque Teoría en bloques generales:
       1. Teoria Gemini (teoria_explicada)
       2. Teoria professorat (teoria_professorat)
-      3. Àudios (audios)
-      4. Vídeos (videos)
-
-    Si la asignatura tiene sub-bloques internos (Electrotècnia: Monofàsic/Trifàsic/Xarxes/Transformadors;
-    TSM professorat: por tema T1..T5), se añaden como 'children' anidados dentro del bloque general.
+    Los audios sueltos y vídeos se devuelven aparte para el bloque Multimedia,
+    mientras que los audios que coinciden por nombre base con un apunte se fusionan
+    directamente en la tarjeta del recurso mediante 'audioPath'.
     """
     if not theory_entries and not videos_list:
-        return []
+        return [], [], []
 
     paired_records: dict[tuple[str, tuple[str, ...], str], dict] = {}
     for sub_kind, inner_dirs, fpath in theory_entries:
@@ -807,6 +886,8 @@ def build_unified_theory_block(
                 "raw_stem": raw_stem,
                 "html_file": None,
                 "pdf_file": None,
+                "audio_file": None,
+                "audio_ext": None,
                 "other_file": None,
                 "other_ext": None,
             }
@@ -817,6 +898,9 @@ def build_unified_theory_block(
             rec["raw_stem"] = raw_stem
         elif ext == ".pdf":
             rec["pdf_file"] = fpath
+        elif ext in AUDIO_EXTENSIONS:
+            rec["audio_file"] = fpath
+            rec["audio_ext"] = ext.lstrip(".")
         else:
             rec["other_file"] = fpath
             rec["other_ext"] = ext.lstrip(".")
@@ -848,20 +932,31 @@ def build_unified_theory_block(
             else None
         )
 
-        if sub_kind == "audios":
+        is_pure_audio = (
+            sub_kind == "audios"
+            or (
+                rec["html_file"] is None
+                and rec["pdf_file"] is None
+                and rec["other_file"] is None
+                and rec["audio_file"] is not None
+            )
+        )
+
+        if is_pure_audio:
+            aud_path = rec["audio_file"] or rec["other_file"] or rec["pdf_file"] or rec["html_file"]
+            if aud_path is None:
+                continue
             item: dict = {
                 "kind": "audio",
                 "title": title,
-                "filePath": encode_rel_url(rec["other_file"] or rec["pdf_file"] or rec["html_file"]),
-                "ext": rec["other_ext"] or "mp3",
+                "filePath": encode_rel_url(aud_path),
+                "ext": rec["audio_ext"] or rec["other_ext"] or "mp3",
                 "_stem": raw_stem.lower(),
                 "_sort": (natural_sort_key(context_label or ""), natural_sort_key(raw_stem)),
             }
             if context_label:
                 item["context"] = context_label
             audios_items.append(item)
-            stats["teoria"] += 1
-            stats["total"] += 1
             continue
 
         item = {
@@ -872,11 +967,19 @@ def build_unified_theory_block(
         }
         if context_label:
             item["context"] = context_label
+        if is_formula_sheet(raw_stem):
+            item["isFormulaSheet"] = True
         if rec["html_file"] is not None:
             item["htmlPath"] = encode_rel_url(rec["html_file"])
+            keywords = extract_html_keywords(rec["html_file"])
+            if keywords:
+                item["keywords"] = keywords
             stats["html"] += 1
         if rec["pdf_file"] is not None:
             item["pdfPath"] = encode_rel_url(rec["pdf_file"])
+        if rec["audio_file"] is not None:
+            item["audioPath"] = encode_rel_url(rec["audio_file"])
+            item["audioExt"] = rec["audio_ext"]
         if rec["html_file"] is None and rec["pdf_file"] is None and rec["other_file"] is not None:
             item["filePath"] = encode_rel_url(rec["other_file"])
             item["ext"] = rec["other_ext"]
@@ -886,21 +989,23 @@ def build_unified_theory_block(
         stats["teoria"] += 1
         stats["total"] += 1
 
-    # Emparejar audios con el mismo nombre base que un apunte de Teoria Gemini
-    expl_by_stem: dict[str, dict] = {}
+    # Emparejar audios de subcarpetas audios/ con el mismo nombre base que un apunte de Teoria
+    by_stem: dict[str, dict] = {}
     for _, ex_item in buckets["explicada"]:
         st = ex_item.pop("_stem", None)
         if st:
-            expl_by_stem[st] = ex_item
+            by_stem[st] = ex_item
     for _, pr_item in buckets["professorat"]:
-        pr_item.pop("_stem", None)
+        st = pr_item.pop("_stem", None)
+        if st and st not in by_stem:
+            by_stem[st] = pr_item
 
     remaining_audios: list[dict] = []
     for aud in audios_items:
         st = aud.pop("_stem", None)
-        if st and st in expl_by_stem:
-            expl_by_stem[st]["audioPath"] = aud["filePath"]
-            expl_by_stem[st]["audioExt"] = aud["ext"]
+        if st and st in by_stem and "audioPath" not in by_stem[st]:
+            by_stem[st]["audioPath"] = aud["filePath"]
+            by_stem[st]["audioExt"] = aud["ext"]
         else:
             remaining_audios.append(aud)
     audios_items = remaining_audios
@@ -915,8 +1020,6 @@ def build_unified_theory_block(
                 "_sort": natural_sort_key(vid["title"]),
             }
         )
-        stats["teoria"] += 1
-        stats["total"] += 1
 
     def build_parent_block(
         base_id: str,
@@ -1045,33 +1148,56 @@ def build_unified_theory_block(
 
     if audios_items:
         audios_items.sort(key=lambda it: it.pop("_sort"))
-        ordered_subgroups.append(
-            {
-                "id": "audios",
-                "title": {"ca": "Àudios", "es": "Audios"},
-                "items": audios_items,
-            }
-        )
-
     if videos_items:
         videos_items.sort(key=lambda it: it.pop("_sort"))
-        ordered_subgroups.append(
-            {
-                "id": "videos",
-                "title": {"ca": "Vídeos", "es": "Vídeos"},
-                "items": videos_items,
-            }
-        )
 
-    return ordered_subgroups
+    return ordered_subgroups, audios_items, videos_items
 
 
 # ---------------------------------------------------------------------------
 # Escaneo principal de asignatura
 # ---------------------------------------------------------------------------
 
-def scan_subject(subject_cfg: dict) -> dict:
+def normalize_subject_multimedia(raw_cfg: dict | None) -> dict:
+    cfg = raw_cfg if isinstance(raw_cfg, dict) else {}
+    playlist_url = str(cfg.get("youtubePlaylistUrl") or "").strip()
+    playlist_id = extract_youtube_playlist_id(playlist_url) if playlist_url else None
+
+    videos_out: list[dict] = []
+    seen_ids: set[str] = set()
+    raw_videos = cfg.get("videos")
+    if isinstance(raw_videos, list):
+        for entry in raw_videos:
+            if isinstance(entry, str):
+                url = entry.strip()
+                title = ""
+            elif isinstance(entry, dict):
+                url = str(entry.get("url") or "").strip()
+                title = str(entry.get("title") or "").strip()
+            else:
+                continue
+            vid = extract_youtube_video_id(url)
+            if vid and vid not in seen_ids:
+                seen_ids.add(vid)
+                videos_out.append(
+                    {
+                        "kind": "video",
+                        "title": title or f"Vídeo {vid}",
+                        "url": url,
+                        "videoId": vid,
+                    }
+                )
+
+    return {
+        "youtubePlaylistUrl": playlist_url,
+        "youtubePlaylistId": playlist_id,
+        "videos": videos_out,
+    }
+
+
+def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
     subj_dir = find_subject_dir(subject_cfg["aliases"])
+    subj_multimedia = normalize_subject_multimedia(multimedia_cfg)
 
     blocks_out: dict[str, list[dict]] = {b["id"]: [] for b in BLOCKS_META}
     stats = {
@@ -1081,6 +1207,7 @@ def scan_subject(subject_cfg: dict) -> dict:
         "ejercicios": 0,
         "examenes": 0,
         "material_extra": 0,
+        "multimedia": 0,
         "html": 0,
     }
 
@@ -1092,6 +1219,7 @@ def scan_subject(subject_cfg: dict) -> dict:
             "folder": None,
             "available": False,
             "name": subject_cfg["name"],
+            "multimedia": subj_multimedia,
             "stats": stats,
             "blocks": blocks_out,
         }
@@ -1101,6 +1229,7 @@ def scan_subject(subject_cfg: dict) -> dict:
 
     theory_entries: list[tuple[str, tuple[str, ...], Path]] = []
     theory_dirs: list[Path] = []
+    loose_multimedia_audios: list[dict] = []
 
     for root, dirs, files in os.walk(subj_dir):
         dirs[:] = sorted(
@@ -1139,6 +1268,25 @@ def scan_subject(subject_cfg: dict) -> dict:
                 theory_entries.append((sub_kind, sub_inner, fpath))
                 continue
 
+            if block_id == "multimedia":
+                if ext in AUDIO_EXTENSIONS:
+                    context_label = (
+                        " · ".join(humanize_group_segment(seg) for seg in inner_dirs)
+                        if inner_dirs
+                        else None
+                    )
+                    aud_item: dict = {
+                        "kind": "audio",
+                        "title": humanize_title(fpath.stem.strip()),
+                        "filePath": encode_rel_url(fpath),
+                        "ext": ext.lstrip("."),
+                        "_sort": (natural_sort_key(context_label or ""), natural_sort_key(fpath.stem.strip())),
+                    }
+                    if context_label:
+                        aud_item["context"] = context_label
+                    loose_multimedia_audios.append(aud_item)
+                continue
+
             raw_stem = fpath.stem.strip()
             if top_block_dir:
                 block_top_dirs[block_id].add(top_block_dir)
@@ -1153,6 +1301,8 @@ def scan_subject(subject_cfg: dict) -> dict:
                         "raw_stem": cleaned_stem,
                         "html_file": None,
                         "pdf_file": None,
+                        "audio_file": None,
+                        "audio_ext": None,
                         "statement_file": None,
                         "solution_file": None,
                         "other_file": None,
@@ -1174,6 +1324,8 @@ def scan_subject(subject_cfg: dict) -> dict:
                     "raw_stem": raw_stem,
                     "html_file": None,
                     "pdf_file": None,
+                    "audio_file": None,
+                    "audio_ext": None,
                     "statement_file": None,
                     "solution_file": None,
                     "other_file": None,
@@ -1186,20 +1338,24 @@ def scan_subject(subject_cfg: dict) -> dict:
                 entry["raw_stem"] = raw_stem
             elif ext == ".pdf":
                 entry["pdf_file"] = fpath
+            elif ext in AUDIO_EXTENSIONS:
+                entry["audio_file"] = fpath
+                entry["audio_ext"] = ext.lstrip(".")
             else:
                 entry["other_file"] = fpath
                 entry["other_ext"] = ext.lstrip(".")
 
     # Construir bloque unificado de Teoría
     theory_videos = load_theory_videos(theory_dirs)
-    blocks_out["teoria"] = build_unified_theory_block(
+    blocks_out["teoria"], theory_loose_audios, theory_video_items = build_unified_theory_block(
         theory_entries, theory_videos, stats, subject_id=subject_cfg["id"]
     )
+    loose_multimedia_audios.extend(theory_loose_audios)
 
     # Construir el resto de bloques estándar
     for block_meta in BLOCKS_META:
         b_id = block_meta["id"]
-        if b_id == "teoria":
+        if b_id in ("teoria", "multimedia"):
             continue
 
         multiple_top_dirs = len(block_top_dirs[b_id]) > 1
@@ -1277,14 +1433,43 @@ def scan_subject(subject_cfg: dict) -> dict:
                 raw_stem = rec["raw_stem"]
                 html_file: Path | None = rec["html_file"]
                 pdf_file: Path | None = rec["pdf_file"]
+                audio_file: Path | None = rec.get("audio_file")
                 statement_file: Path | None = rec["statement_file"]
                 solution_file: Path | None = rec["solution_file"]
                 other_file: Path | None = rec["other_file"]
+
+                # Si es un audio suelto sin HTML/PDF homónimo, enviarlo al bloque Multimedia
+                if (
+                    audio_file is not None
+                    and html_file is None
+                    and pdf_file is None
+                    and statement_file is None
+                    and solution_file is None
+                    and other_file is None
+                ):
+                    context_label = (
+                        " · ".join(humanize_group_segment(seg) for seg in rel_context)
+                        if rel_context
+                        else None
+                    )
+                    aud_item = {
+                        "kind": "audio",
+                        "title": humanize_title(raw_stem),
+                        "filePath": encode_rel_url(audio_file),
+                        "ext": rec.get("audio_ext") or "mp3",
+                        "_sort": (natural_sort_key(context_label or ""), natural_sort_key(raw_stem)),
+                    }
+                    if context_label:
+                        aud_item["context"] = context_label
+                    loose_multimedia_audios.append(aud_item)
+                    continue
 
                 item: dict = {
                     "title": humanize_title(raw_stem),
                     "lang": detect_resource_language(html_file, raw_stem, inner_dirs),
                 }
+                if is_formula_sheet(raw_stem):
+                    item["isFormulaSheet"] = True
 
                 if statement_file is not None or solution_file is not None:
                     if statement_file is not None and solution_file is not None:
@@ -1304,12 +1489,19 @@ def scan_subject(subject_cfg: dict) -> dict:
 
                     if html_file is not None:
                         item["htmlPath"] = encode_rel_url(html_file)
+                        keywords = extract_html_keywords(html_file)
+                        if keywords:
+                            item["keywords"] = keywords
                         stats["html"] += 1
                     if pdf_file is not None:
                         item["pdfPath"] = encode_rel_url(pdf_file)
                     if html_file is None and pdf_file is None and other_file is not None:
                         item["filePath"] = encode_rel_url(other_file)
                         item["ext"] = rec["other_ext"]
+
+                if audio_file is not None:
+                    item["audioPath"] = encode_rel_url(audio_file)
+                    item["audioExt"] = rec.get("audio_ext") or "mp3"
 
                 item["_sort"] = natural_sort_key(raw_stem)
                 sg["items"].append(item)
@@ -1320,6 +1512,8 @@ def scan_subject(subject_cfg: dict) -> dict:
         has_named_subgroups = any(sg["title"] is not None for sg in merged_subgroups.values())
         ordered_subgroups = []
         for sg in sorted(merged_subgroups.values(), key=lambda g: g["sort_key"]):
+            if not sg["items"]:
+                continue
             sg["items"].sort(key=lambda it: it.pop("_sort"))
             title = sg["title"]
             if title is None and has_named_subgroups:
@@ -1334,20 +1528,63 @@ def scan_subject(subject_cfg: dict) -> dict:
 
         blocks_out[b_id] = ordered_subgroups
 
+    # Construir bloque Multimedia (audios sueltos + vídeos de multimedia.json / videos.txt)
+    multimedia_subgroups: list[dict] = []
+    all_videos: list[dict] = []
+    seen_vid_ids: set[str] = set()
+    for v in (*subj_multimedia["videos"], *theory_video_items):
+        vid_id = v.get("videoId")
+        if vid_id and vid_id not in seen_vid_ids:
+            seen_vid_ids.add(vid_id)
+            all_videos.append(v)
+
+    if all_videos:
+        multimedia_subgroups.append(
+            {
+                "id": "videos",
+                "title": {"ca": "Vídeos", "es": "Vídeos"},
+                "items": all_videos,
+            }
+        )
+        stats["multimedia"] += len(all_videos)
+        stats["total"] += len(all_videos)
+
+    if loose_multimedia_audios:
+        for aud in loose_multimedia_audios:
+            if "_sort" not in aud:
+                aud["_sort"] = (natural_sort_key(aud.get("context", "")), natural_sort_key(aud["title"]))
+        loose_multimedia_audios.sort(key=lambda it: it.pop("_sort"))
+        multimedia_subgroups.append(
+            {
+                "id": "audios",
+                "title": {"ca": "Àudios", "es": "Audios"},
+                "items": loose_multimedia_audios,
+            }
+        )
+        stats["multimedia"] += len(loose_multimedia_audios)
+        stats["total"] += len(loose_multimedia_audios)
+
+    blocks_out["multimedia"] = multimedia_subgroups
+
     return {
         "id": subject_cfg["id"],
         "code": subject_cfg["code"],
         "accent": subject_cfg["accent"],
         "folder": subj_dir.name,
-        "available": stats["total"] > 0,
+        "available": stats["total"] > 0 or bool(subj_multimedia["youtubePlaylistId"]),
         "name": subject_cfg["name"],
+        "multimedia": subj_multimedia,
         "stats": stats,
         "blocks": blocks_out,
     }
 
 
 def build_catalog() -> dict:
-    subjects_data = [scan_subject(cfg) for cfg in SUBJECTS_CONFIG]
+    multimedia_map = load_multimedia_config()
+    subjects_data = [
+        scan_subject(cfg, multimedia_map.get(cfg["id"]))
+        for cfg in SUBJECTS_CONFIG
+    ]
 
     totals = {
         "subjects": len(subjects_data),
@@ -1357,7 +1594,7 @@ def build_catalog() -> dict:
     }
 
     return {
-        "version": "1.2",
+        "version": "2.0",
         "school": "ETSEIB (UPC)",
         "totals": totals,
         "blocksMeta": BLOCKS_META,

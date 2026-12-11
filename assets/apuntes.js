@@ -7,6 +7,31 @@
    ========================================================================== */
 
 (function () {
+  // Aplicar tema guardado inmediatamente para evitar parpadeo
+  var STORAGE_THEME_KEY = "theme";
+  function getSavedTheme() {
+    try {
+      var saved = localStorage.getItem(STORAGE_THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (_) {}
+    return "light";
+  }
+  function applyTheme(theme) {
+    var next = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem(STORAGE_THEME_KEY, next);
+    } catch (_) {}
+    return next;
+  }
+  applyTheme(getSavedTheme());
+
+  window.addEventListener("storage", function (e) {
+    if (e.key === STORAGE_THEME_KEY && (e.newValue === "dark" || e.newValue === "light")) {
+      document.documentElement.setAttribute("data-theme", e.newValue);
+    }
+  });
+
   // Detectar prefijo relativo a la raíz a partir del propio <script src=".../assets/apuntes.js">
   var scriptEl = document.currentScript;
   var rootPrefix = "./";
@@ -56,13 +81,148 @@
     var asignatura = document.body.getAttribute("data-asignatura") || "";
     var isCat = (document.documentElement.lang || "").toLowerCase().startsWith("ca");
 
-    // 1. Inyectar botón "Volver al portal" al principio de la sidebar si no existe
-    if (sidebar && !sidebar.querySelector(".toc-back-btn")) {
-      var backLink = document.createElement("a");
-      backLink.className = "toc-back-btn";
-      backLink.href = rootPrefix + "index.html" + (asignatura ? "#" + asignatura : "");
-      backLink.textContent = isCat ? "← Tornar al portal" : "← Volver al portal";
-      sidebar.insertBefore(backLink, sidebar.firstChild);
+    // 1. Inyectar barra superior en sidebar: botón "Volver al portal" + botón Modo Oscuro
+    if (sidebar) {
+      var topBar = sidebar.querySelector(".toc-top-bar");
+      var backLink = sidebar.querySelector(".toc-back-btn");
+      if (!topBar) {
+        topBar = document.createElement("div");
+        topBar.className = "toc-top-bar";
+        if (backLink) {
+          backLink.parentNode.insertBefore(topBar, backLink);
+          topBar.appendChild(backLink);
+        } else {
+          backLink = document.createElement("a");
+          backLink.className = "toc-back-btn";
+          backLink.href = rootPrefix + "index.html" + (asignatura ? "#" + asignatura : "");
+          backLink.textContent = isCat ? "← Tornar al portal" : "← Volver al portal";
+          topBar.appendChild(backLink);
+          sidebar.insertBefore(topBar, sidebar.firstChild);
+        }
+      }
+
+      if (!topBar.querySelector(".toc-theme-btn")) {
+        var themeBtn = document.createElement("button");
+        themeBtn.type = "button";
+        themeBtn.className = "toc-theme-btn";
+        themeBtn.setAttribute("aria-label", isCat ? "Canviar tema" : "Cambiar tema");
+        themeBtn.title = isCat ? "Mode clar / fosc" : "Modo claro / oscuro";
+        themeBtn.innerHTML =
+          '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>' +
+          '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+        themeBtn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+        topBar.appendChild(themeBtn);
+      }
+    }
+
+    // 1b. Cronómetro opcional de práctica si el documento es un examen (.exam-info-bar)
+    if (sidebar && document.querySelector(".exam-info-bar") && !sidebar.querySelector(".exam-timer-widget")) {
+      var timerWidget = document.createElement("div");
+      timerWidget.className = "exam-timer-widget";
+      var defaultMinutes = 120;
+      var totalSeconds = defaultMinutes * 60;
+      var remainingSeconds = totalSeconds;
+      var intervalId = null;
+
+      function formatHMS(secs) {
+        var s = Math.max(0, Math.floor(secs));
+        var h = Math.floor(s / 3600);
+        var m = Math.floor((s % 3600) / 60);
+        var r = s % 60;
+        return (
+          String(h).padStart(2, "0") +
+          ":" +
+          String(m).padStart(2, "0") +
+          ":" +
+          String(r).padStart(2, "0")
+        );
+      }
+
+      var lblTitle = isCat ? "Cronòmetre d'examen" : "Cronómetro de examen";
+      var lblStart = isCat ? "Iniciar" : "Iniciar";
+      var lblPause = isCat ? "Pausar" : "Pausar";
+      var lblReset = isCat ? "Reiniciar" : "Reiniciar";
+
+      timerWidget.innerHTML =
+        '<div class="exam-timer-header"><span>' + lblTitle + '</span><span>⏱</span></div>' +
+        '<div class="exam-timer-display">' + formatHMS(remainingSeconds) + '</div>' +
+        '<div class="exam-timer-presets">' +
+          '<button type="button" class="exam-timer-preset-btn" data-mins="60">1h</button>' +
+          '<button type="button" class="exam-timer-preset-btn active" data-mins="120">2h</button>' +
+          '<button type="button" class="exam-timer-preset-btn" data-mins="150">2h30m</button>' +
+        '</div>' +
+        '<div class="exam-timer-controls">' +
+          '<button type="button" class="exam-timer-ctrl-btn primary" data-action="toggle">' + lblStart + '</button>' +
+          '<button type="button" class="exam-timer-ctrl-btn" data-action="reset">' + lblReset + '</button>' +
+        '</div>';
+
+      var displayEl = timerWidget.querySelector(".exam-timer-display");
+      var toggleCtrlBtn = timerWidget.querySelector('[data-action="toggle"]');
+      var resetCtrlBtn = timerWidget.querySelector('[data-action="reset"]');
+      var presetBtns = timerWidget.querySelectorAll(".exam-timer-preset-btn");
+
+      function updateTimerView() {
+        displayEl.textContent = formatHMS(remainingSeconds);
+        timerWidget.classList.toggle("is-finished", remainingSeconds === 0);
+        timerWidget.classList.toggle("is-warning", remainingSeconds > 0 && remainingSeconds <= 600);
+        toggleCtrlBtn.textContent = intervalId ? lblPause : lblStart;
+      }
+
+      function stopTimer() {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          stopTimer();
+          var mins = parseInt(btn.getAttribute("data-mins"), 10) || 120;
+          totalSeconds = mins * 60;
+          remainingSeconds = totalSeconds;
+          presetBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          updateTimerView();
+        });
+      });
+
+      toggleCtrlBtn.addEventListener("click", function () {
+        if (intervalId) {
+          stopTimer();
+          updateTimerView();
+          return;
+        }
+        if (remainingSeconds <= 0) {
+          remainingSeconds = totalSeconds;
+        }
+        intervalId = setInterval(function () {
+          if (remainingSeconds > 0) {
+            remainingSeconds -= 1;
+            updateTimerView();
+            if (remainingSeconds === 0) {
+              stopTimer();
+              updateTimerView();
+            }
+          }
+        }, 1000);
+        updateTimerView();
+      });
+
+      resetCtrlBtn.addEventListener("click", function () {
+        stopTimer();
+        remainingSeconds = totalSeconds;
+        updateTimerView();
+      });
+
+      var actionsRef = sidebar.querySelector(".toc-actions") || sidebar.querySelector(".toc-print-btn");
+      if (actionsRef && actionsRef.parentNode === sidebar) {
+        sidebar.insertBefore(timerWidget, actionsRef);
+      } else {
+        sidebar.appendChild(timerWidget);
+      }
     }
 
     // 2. Botón para abrir/cerrar todas las soluciones o autoevaluaciones

@@ -789,6 +789,265 @@ details.solution-toggle > summary {
   .grid-2, .summary-grid, .data-grid { grid-template-columns: 1fr; }
 }
 
+/* ---------- Botón de Tema Oscuro en Sidebar ---------- */
+.toc-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.toc-top-bar .toc-back-btn {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.toc-theme-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.toc-theme-btn:hover {
+  background: #1e293b;
+  border-color: var(--accent-mid);
+  color: #ffffff;
+}
+
+.toc-theme-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.toc-theme-btn .icon-sun { display: none; }
+html[data-theme="dark"] .toc-theme-btn .icon-moon { display: none; }
+html[data-theme="dark"] .toc-theme-btn .icon-sun { display: block; }
+
+/* ---------- Cronómetro opcional en exámenes ---------- */
+.exam-timer-widget {
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #334155;
+}
+
+.exam-timer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.exam-timer-display {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-align: center;
+  color: #f8fafc;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 7px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+
+.exam-timer-widget.is-warning .exam-timer-display {
+  color: #fbbf24;
+  border-color: #b45309;
+}
+
+.exam-timer-widget.is-finished .exam-timer-display {
+  color: #f87171;
+  border-color: #b91c1c;
+}
+
+.exam-timer-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.exam-timer-preset-btn {
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.exam-timer-preset-btn:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+.exam-timer-preset-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.exam-timer-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.exam-timer-ctrl-btn {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.exam-timer-ctrl-btn:hover {
+  background: #334155;
+}
+
+.exam-timer-ctrl-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.exam-timer-ctrl-btn.primary:hover {
+  background: var(--accent-dark);
+}
+
+/* ---------- Modo Oscuro Global ([data-theme="dark"]) ---------- */
+html[data-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --text-main: #e2e8f0;
+  --text-heading: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #334155;
+
+  --blue-bg: rgba(30, 58, 138, 0.28);
+  --blue-border: #60a5fa;
+  --blue-text: #bfdbfe;
+
+  --green-bg: rgba(20, 83, 45, 0.3);
+  --green-border: #4ade80;
+  --green-text: #bbf7d0;
+
+  --amber-bg: rgba(120, 53, 15, 0.32);
+  --amber-border: #fbbf24;
+  --amber-text: #fde68a;
+
+  --violet-bg: rgba(76, 29, 149, 0.32);
+  --violet-border: #a78bfa;
+  --violet-text: #ddd6fe;
+
+  --red-bg: rgba(127, 29, 29, 0.32);
+  --red-border: #f87171;
+  --red-text: #fecaca;
+}
+
+html[data-theme="dark"] body {
+  --accent-light: rgba(148, 163, 184, 0.14);
+  --accent-border: rgba(148, 163, 184, 0.28);
+}
+
+html[data-theme="dark"] .paper {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .badge-slate {
+  background: #1e293b;
+  color: #cbd5e1;
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .exam-info-bar,
+html[data-theme="dark"] .eq-card,
+html[data-theme="dark"] .mini-card,
+html[data-theme="dark"] .statement,
+html[data-theme="dark"] .quiz-block,
+html[data-theme="dark"] .sum-box {
+  background: #0f172a;
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] .problem-card,
+html[data-theme="dark"] details.solution-toggle,
+html[data-theme="dark"] .quiz-block details {
+  background: #111827;
+  border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .quiz-ans {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] code,
+html[data-theme="dark"] .mono {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .cat-term {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] table {
+  background: #111827;
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] thead th {
+  background: #020617;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+html[data-theme="dark"] tbody tr:nth-child(even) {
+  background: #0f172a;
+}
+
+html[data-theme="dark"] figure {
+  background: #0f172a;
+  border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .pill-green { background: rgba(20, 83, 45, 0.55); color: #86efac; }
+html[data-theme="dark"] .pill-amber { background: rgba(120, 53, 15, 0.55); color: #fcd34d; }
+html[data-theme="dark"] .pill-gray  { background: #334155; color: #e2e8f0; }
+html[data-theme="dark"] .pill-red   { background: rgba(127, 29, 29, 0.55); color: #fca5a5; }
+
+html[data-theme="dark"] h3 {
+  color: var(--accent-mid);
+}
+
 /* ---------- Reglas estrictas de Impresión / PDF A4 ---------- */
 @page {
   size: A4;
@@ -796,15 +1055,86 @@ details.solution-toggle > summary {
 }
 
 @media print {
+  /* Forzar siempre tema claro al imprimir / exportar PDF */
+  html,
+  html[data-theme="dark"] {
+    --bg-page: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --text-main: #1e293b !important;
+    --text-heading: #0f172a !important;
+    --text-muted: #64748b !important;
+    --border: #e2e8f0 !important;
+    --border-strong: #cbd5e1 !important;
+
+    --blue-bg: #eff6ff !important;
+    --blue-border: #2563eb !important;
+    --blue-text: #1e3a8a !important;
+
+    --green-bg: #f0fdf4 !important;
+    --green-border: #16a34a !important;
+    --green-text: #14532d !important;
+
+    --amber-bg: #fffbeb !important;
+    --amber-border: #d97706 !important;
+    --amber-text: #78350f !important;
+
+    --violet-bg: #f5f3ff !important;
+    --violet-border: #6d28d9 !important;
+    --violet-text: #4c1d95 !important;
+
+    --red-bg: #fef2f2 !important;
+    --red-border: #dc2626 !important;
+    --red-text: #991b1b !important;
+  }
+
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
   html { font-size: 10pt; }
-  body { background: #ffffff !important; color: #0f172a; }
+  body, html[data-theme="dark"] body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
 
-  .sidebar, .toc-print-btn, .toc-secondary-btn, .toc-back-btn, .mobile-toc-btn {
+  html[data-theme="dark"] .paper,
+  html[data-theme="dark"] .problem-card,
+  html[data-theme="dark"] details.solution-toggle,
+  html[data-theme="dark"] .quiz-block details,
+  html[data-theme="dark"] table,
+  html[data-theme="dark"] figure {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  html[data-theme="dark"] .exam-info-bar,
+  html[data-theme="dark"] .eq-card,
+  html[data-theme="dark"] .mini-card,
+  html[data-theme="dark"] .statement,
+  html[data-theme="dark"] .quiz-block,
+  html[data-theme="dark"] .sum-box,
+  html[data-theme="dark"] tbody tr:nth-child(even) {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+  }
+
+  html[data-theme="dark"] code,
+  html[data-theme="dark"] .mono {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+
+  html[data-theme="dark"] thead th {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+  }
+
+  html[data-theme="dark"] h3 {
+    color: var(--accent) !important;
+  }
+
+  .sidebar, .toc-print-btn, .toc-secondary-btn, .toc-back-btn, .toc-theme-btn, .exam-timer-widget, .mobile-toc-btn {
     display: none !important;
   }
 
