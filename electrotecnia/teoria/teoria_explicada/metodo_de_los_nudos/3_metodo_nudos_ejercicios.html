@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 2.4 — Ejercicios de Examen del Método de los Nudos | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Método de los Nudos<br/>Parte 3: Ejercicios</h2>
+      <p>2.º GETI · Problemas de examen</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Ingeniería inversa en MN típico</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Reglas de reconstrucción de $[Y]$</a></li>
+          <li><a href="#s1-2">1.2 Exámenes 26/06/14, 16/04/13, 31/10/16 y 09/04/15</a></li>
+          <li><a href="#s1-3">1.3 Tests rápidos de lectura de $[Y]$</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Ingeniería inversa en MN ampliado</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Examen 23/06/15 P2 (acoplamiento)</a></li>
+          <li><a href="#s2-2">2.2 Examen 23/06/16 P2 (FTP y balance de potencias)</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Detección de errores en $[Y]$ y $[H]$</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Checklist de validación matricial</a></li>
+          <li><a href="#s3-2">3.2 Exámenes 22/01/19, 31/10/18, 5/11/21 y 2024</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Potencias, fp y Thévenin desde $[H]^{-1}$</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Lectura de potencias y parámetros (2020–2024)</a></li>
+          <li><a href="#s4-2">4.2 Factor de potencia (21/01/22) y Thévenin (11/11/20)</a></li>
+          <li><a href="#s4-3">4.3 Consumos no lineales en $[W]$ (8/01/20)</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Bloque 2 (Parte 3)</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Ejercicios de Examen: Lectura, Reconstrucción y Análisis Matricial</h1>
+        <p class="doc-subtitle">Colección resuelta y verificada de problemas y tests oficiales de la ETSEIB (2013–2024): ingeniería inversa de circuitos, detección de errores en $[Y]$ y $[H]$, cálculo de potencias y Thévenin desde $[H]^{-1}$.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Reconstrucción de circuitos (ingeniería inversa) en MN típico</h2>
+
+        <h3 id="s1-1">1.1. Reglas sistemáticas para reconstruir un circuito desde $[Y][\bar{V}] = [\bar{J}]$</h3>
+        <p>
+          Un tipo clásico de problema de examen consiste en dar el sistema matricial ya planteado y pedir <strong>dibujar el circuito</strong> (<span class="cat-term">reconstrucció del circuit</span>) indicando el valor de cada elemento. El procedimiento es inmediato:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Fórmulas de ingeniería inversa desde $[Y]$</span>
+          $$\bar{Y}_{ij,\text{rama}} = -\bar{Y}_{ij} \;\; (i \neq j) \qquad\qquad \bar{Y}_{i0,\text{rama}} = \sum_{j=1}^{n} \bar{Y}_{ij} \quad (\text{suma de toda la fila } i)$$
+        </div>
+
+        <ul>
+          <li><strong>Ramas entre nudos $i$ y $j$:</strong> se leen en el elemento fuera de la diagonal cambiado de signo: $\bar{Z}_{ij} = 1/(-\bar{Y}_{ij})$.</li>
+          <li><strong>Ramas a referencia $0$:</strong> la suma de todos los elementos de la fila $i$ cancela las ramas hacia otros nudos y deja únicamente $\bar{Y}_{i0}$. Si la suma es $0$, no hay impedancia entre $i$ y $0$.</li>
+          <li><strong>Fuentes de corriente:</strong> si $\bar{J}_i = +\bar{I}$ y $\bar{J}_j = -\bar{I}$ (mismo valor con signo opuesto), corresponde a una única fuente de corriente flotante $\bar{I}$ que sale de $j$ y entra a $i$. Si aparece solo en una fila $i$, es una fuente conectada entre $i$ y referencia $0$ (entrando a $i$ si es $+$, saliendo si es $-$).</li>
+        </ul>
+
+        <h3 id="s1-2">1.2. Ejercicios resueltos de reconstrucción (MN típico)</h3>
+
+        <h4>Ejercicio 1 (Examen 26/06/14 P1)</h4>
+        <p>Dado el sistema $\begin{bmatrix} 0{,}22 - j0{,}16 & -0{,}12 + j0{,}16 \\ -0{,}12 + j0{,}16 & 0{,}12 - j0{,}66 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \end{bmatrix} = \begin{bmatrix} 10 \\ 0 \end{bmatrix}$, dibujar el circuito con sus valores numéricos.</p>
+        <ul>
+          <li><strong>Rama $1$–$2$:</strong> $\bar{Y}_{12,\text{rama}} = -(-0{,}12 + j0{,}16) = 0{,}12 - j0{,}16\,\text{S} \Rightarrow \bar{Z}_{12} = \dfrac{1}{0{,}12 - j0{,}16} = \dfrac{0{,}12 + j0{,}16}{0{,}04} = 3 + j4\,\Omega$ (resistencia $3\,\Omega$ en serie con bobina $j4\,\Omega$).</li>
+          <li><strong>Rama $1$–$0$:</strong> $\bar{Y}_{10} = (0{,}22 - j0{,}16) + (-0{,}12 + j0{,}16) = 0{,}1\,\text{S} \Rightarrow R_{10} = 10\,\Omega$.</li>
+          <li><strong>Rama $2$–$0$:</strong> $\bar{Y}_{20} = (0{,}12 - j0{,}66) + (-0{,}12 + j0{,}16) = -j0{,}5\,\text{S} \Rightarrow \bar{Z}_{20} = \dfrac{1}{-j0{,}5} = j2\,\Omega$ (bobina $X_L = 2\,\Omega$).</li>
+          <li><strong>Fuente:</strong> fuente de corriente $\bar{J}_1 = 10\angle 0^\circ\text{ A}$ entrando al nudo $1$ desde $0$ (o equivalentemente una FTR de $100\angle 0^\circ\text{ V}$ en serie con $R_{10} = 10\,\Omega$).</li>
+        </ul>
+
+        <figure>
+          <svg viewBox="0 0 540 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuito reconstruido del examen 26/06/14 P1">
+            <g stroke="#1e293b" stroke-width="1.8" fill="none">
+              <line x1="80" y1="40" x2="235" y2="40"/>
+              <!-- R=3 y L=4 en rama 1-2 -->
+              <rect x="235" y="33" width="36" height="14" fill="#fff"/>
+              <line x1="271" y1="40" x2="290" y2="40"/>
+              <path d="M290,40 C290,30 300,30 300,40 C300,30 310,30 310,40 C310,30 320,30 320,40 C320,30 330,30 330,40"/>
+              <line x1="330" y1="40" x2="430" y2="40"/>
+              <line x1="80" y1="135" x2="430" y2="135"/>
+              <!-- FC 10 A -->
+              <line x1="80" y1="40" x2="80" y2="70"/>
+              <circle cx="80" cy="87" r="17" fill="#fff"/>
+              <line x1="80" y1="98" x2="80" y2="76"/>
+              <polygon points="80,76 76,83 84,83" fill="#1e293b"/>
+              <line x1="80" y1="104" x2="80" y2="135"/>
+              <!-- R10 = 10 -->
+              <line x1="175" y1="40" x2="175" y2="68"/>
+              <rect x="167" y="68" width="16" height="38" fill="#fff"/>
+              <line x1="175" y1="106" x2="175" y2="135"/>
+              <!-- L20 = j2 -->
+              <line x1="430" y1="40" x2="430" y2="65"/>
+              <path d="M430,65 C440,65 440,75 430,75 C440,75 440,85 430,85 C440,85 440,95 430,95 C440,95 440,105 430,105"/>
+              <line x1="430" y1="105" x2="430" y2="135"/>
+              <!-- Tierra -->
+              <line x1="255" y1="135" x2="255" y2="148"/>
+              <line x1="244" y1="148" x2="266" y2="148"/>
+              <line x1="248" y1="153" x2="262" y2="153"/>
+            </g>
+            <g fill="#2563eb">
+              <circle cx="175" cy="40" r="4"/>
+              <circle cx="430" cy="40" r="4"/>
+              <circle cx="255" cy="135" r="4"/>
+            </g>
+            <g font-size="12" fill="#0f172a">
+              <text x="175" y="25" text-anchor="middle" font-weight="700" fill="#2563eb">1</text>
+              <text x="430" y="25" text-anchor="middle" font-weight="700" fill="#2563eb">2</text>
+              <text x="236" y="150" text-anchor="end" font-weight="700" fill="#2563eb">0</text>
+              <text x="54" y="91" text-anchor="end">10∠0° A</text>
+              <text x="190" y="91">10 Ω</text>
+              <text x="253" y="25" text-anchor="middle">3 Ω</text>
+              <text x="310" y="25" text-anchor="middle">j4 Ω</text>
+              <text x="448" y="91">j2 Ω</text>
+            </g>
+          </svg>
+          <figcaption>Figura 3.1 — Circuito reconstruido del examen 26/06/14 P1.</figcaption>
+        </figure>
+
+        <h4>Ejercicio 2 (Examen 16/04/13 P2)</h4>
+        <p>Sistema: $\begin{bmatrix} \frac{1}{\bar{Z}_1}+\frac{1}{\bar{Z}_3} & -\frac{1}{\bar{Z}_3} \\ -\frac{1}{\bar{Z}_3} & \frac{1}{\bar{Z}_2}+\frac{1}{\bar{Z}_3} \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \end{bmatrix} = \begin{bmatrix} -\bar{I}_G \\ \bar{I}_G \end{bmatrix}$.</p>
+        <p><strong>Solución:</strong> $\bar{Z}_1$ conecta $1$–$0$; $\bar{Z}_2$ conecta $2$–$0$; $\bar{Z}_3$ conecta $1$–$2$; y la fuente de corriente $\bar{I}_G$ está en paralelo con $\bar{Z}_3$ entre los nudos $1$ y $2$, <strong>saliendo de $1$ y entrando a $2$</strong>.</p>
+
+        <h4>Ejercicio 3 (Examen 31/10/16 P2 y Test 5/07/20)</h4>
+        <p>Sistema (en $\Omega^{-1}$ y $\text{A}$):</p>
+        $$\begin{bmatrix} 0{,}5 - j0{,}05 & j0{,}25 & -j0{,}2 \\ j0{,}25 & 0{,}3 - j0{,}25 & -0{,}1 \\ -j0{,}2 & -0{,}1 & 0{,}35 + j0{,}2 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{V}_3 \end{bmatrix} = \begin{bmatrix} -j100 \\ j100 \\ 0 \end{bmatrix}$$
+        <ul>
+          <li><strong>Entre nudos:</strong> $\bar{Y}_{12,\text{rama}} = -j0{,}25\,\text{S} \Rightarrow \bar{Z}_{12} = j4\,\Omega$ (bobina); $\bar{Y}_{13,\text{rama}} = +j0{,}2\,\text{S} \Rightarrow \bar{Z}_{13} = -j5\,\Omega$ (condensador); $\bar{Y}_{23,\text{rama}} = 0{,}1\,\text{S} \Rightarrow R_{23} = 10\,\Omega$.</li>
+          <li><strong>A referencia $0$ (sumando cada fila):</strong>
+            $\bar{Y}_{10} = 0{,}5\,\text{S} \Rightarrow R_{10} = 2\,\Omega$;
+            $\bar{Y}_{20} = (0{,}3 - j0{,}25) + j0{,}25 - 0{,}1 = 0{,}2\,\text{S} \Rightarrow R_{20} = 5\,\Omega$ (respuesta <strong>e)</strong> del test 5/07/20);
+            $\bar{Y}_{30} = (0{,}35 + j0{,}2) - j0{,}2 - 0{,}1 = 0{,}25\,\text{S} \Rightarrow R_{30} = 4\,\Omega$.</li>
+          <li><strong>Fuente:</strong> fuente de corriente $\bar{J} = j100 = 100\angle 90^\circ\text{ A}$ entre $1$ y $2$, saliendo de $1$ y entrando a $2$.</li>
+        </ul>
+
+        <h4>Ejercicio 4 (Examen 09/04/15 P3)</h4>
+        <p>Sistema: $\begin{bmatrix} \bar{Y}_1+\bar{Y}_{12} & -\bar{Y}_{12} & 0 \\ -\bar{Y}_{12} & \bar{Y}_2+\bar{Y}_{12}+\bar{Y}_{23} & -\bar{Y}_{23} \\ 0 & -\bar{Y}_{23} & \bar{Y}_3+\bar{Y}_{23} \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{V}_3 \end{bmatrix} = \begin{bmatrix} \bar{J}_1 \\ 0 \\ -\bar{J}_3 \end{bmatrix}$.</p>
+        <p><strong>Solución:</strong> topología en escalera: $\bar{Y}_1$ ($1$–$0$), $\bar{Y}_{12}$ ($1$–$2$), $\bar{Y}_2$ ($2$–$0$), $\bar{Y}_{23}$ ($2$–$3$), $\bar{Y}_3$ ($3$–$0$); fuente $\bar{J}_1$ entrando a $1$ desde $0$ y fuente $\bar{J}_3$ saliendo de $3$ hacia $0$.</p>
+
+        <h3 id="s1-3">1.3. Tests rápidos de lectura directa de $[Y]$</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Examen</th>
+              <th>Pregunta</th>
+              <th>Resolución directa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>31/10/19</strong></td>
+              <td>Resistencia en paralelo con la FC ($25\text{ A}$ en nudo 1), con $Y_{11} = \frac{1}{2}+\frac{1}{8}$, $Y_{12} = -\frac{1}{2}$, $Y_{13}=0$.</td>
+              <td>$Y_{10} = \left(\frac{1}{2}+\frac{1}{8}\right) - \frac{1}{2} = \frac{1}{8}\,\text{S} \Rightarrow \mathbf{R_{10} = 8\,\Omega}$ (opción a).</td>
+            </tr>
+            <tr>
+              <td><strong>15/01/21</strong></td>
+              <td>Misma matriz anterior: resistencia entre nudos $2$ y $3$ ($Y_{23} = -\frac{1}{6}$).</td>
+              <td>$Y_{23,\text{rama}} = \frac{1}{6}\,\text{S} \Rightarrow \mathbf{R_{23} = 6\,\Omega}$ (opción c).</td>
+            </tr>
+            <tr>
+              <td><strong>08/06/21</strong></td>
+              <td>Determinar $Y_{12}$ sabiendo que $Y_{21} = -8 + j16\,\text{S}$.</td>
+              <td>Por simetría de $[Y]$, $Y_{12} = Y_{21} = \mathbf{-8 + j16\,\text{S}}$. Como las opciones listadas eran $8-j16$, $-8-j16$ y $-16+j8$, la correcta es <strong>a) Ninguna de las anteriores</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>03/10/24 P6</strong></td>
+              <td>$\begin{pmatrix} 0{,}25+j0{,}5 & -0{,}25 \\ -0{,}25 & 0{,}25-j1 \end{pmatrix} \begin{pmatrix} \bar{V}_1 \\ \bar{V}_2 \end{pmatrix} = \begin{pmatrix} 10\angle 0^\circ \\ 5\angle 15^\circ \end{pmatrix}$. Valor de la única resistencia del circuito.</td>
+              <td>$\text{Re}(Y_{10}) = 0{,}25 - 0{,}25 = 0$, $\text{Re}(Y_{20}) = 0{,}25 - 0{,}25 = 0$; la única resistencia está entre $1$ y $2$ con $G_{12} = 0{,}25\,\text{S} \Rightarrow \mathbf{R = 4\,\Omega}$ (opción c).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Reconstrucción en el Método de los Nudos Ampliado</h2>
+
+        <h3 id="s2-1">2.1. Ejercicio 5 (Examen 23/06/15 P2): Reconstrucción con bobinas acopladas</h3>
+        <p>
+          Dado el sistema ampliado:
+          $$\begin{bmatrix} 0 & 0 & 1 & 0 \\ 0 & 1/R & -1 & -1 \\ 1 & -1 & -jX_1 & -jX_m \\ 0 & -1 & -jX_m & -jX_2 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{I}_1 \\ \bar{I}_2 \end{bmatrix} = \begin{bmatrix} -\bar{J} \\ \bar{J} \\ 0 \\ 0 \end{bmatrix}$$
+        </p>
+        <ul>
+          <li><strong>Bloque $Y$:</strong> solo hay una resistencia $R$ entre el nudo $2$ y el nudo $0$.</li>
+          <li><strong>Bloque $A_m$:</strong> la columna de $\bar{I}_1$ es $[+1, -1]^T \Rightarrow$ la bobina $X_1$ conecta $1$ y $2$ con $\bar{I}_1$ <strong>saliendo de $1$ y entrando a $2$</strong>. La columna de $\bar{I}_2$ es $[0, -1]^T \Rightarrow$ la bobina $X_2$ conecta $0$ y $2$ con $\bar{I}_2$ <strong>saliendo de $0$ y entrando a $2$</strong>.</li>
+          <li><strong>Bloque $-Z_m$:</strong> el término mutuo es $-jX_m$ ($Z_{m,12} = +jX_m$), por lo que ambas corrientes $\bar{I}_1$ e $\bar{I}_2$ entran (o salen) por los terminales correspondientes (p. ej., puntos $\bullet$ en los extremos de entrada: nudo $1$ para $X_1$ y nudo $0$ para $X_2$, o bien ambos puntos en el nudo $2$).</li>
+          <li><strong>Vector $J$:</strong> fuente de corriente $\bar{J}$ entre $1$ y $2$, saliendo de $1$ y entrando a $2$.</li>
+        </ul>
+
+        <h3 id="s2-2">2.2. Ejercicio 6 (Examen 23/06/16 P2): Reconstrucción con FTP y balance completo de potencias</h3>
+        <p>
+          <strong>Enunciado:</strong> Dibujar el circuito, resolverlo por el método de los nudos y calcular la potencia aparente compleja entregada por todos los elementos activos para el sistema:
+          $$\begin{bmatrix} \frac{1}{10}+\frac{1}{5} & -\frac{1}{5} & 0 \\ -\frac{1}{5} & \frac{1}{5} & -1 \\ 0 & -1 & 0 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{I}_G \end{bmatrix} = \begin{bmatrix} -1\angle 60^\circ\text{ A} \\ 1\angle 60^\circ\text{ A} \\ 100\angle 0^\circ\text{ V} \end{bmatrix}$$
+        </p>
+        <p><strong>1. Reconstrucción del circuito:</strong></p>
+        <ul>
+          <li>Resistencias: $R_{10} = 10\,\Omega$ (entre $1$ y $0$) y $R_{12} = 5\,\Omega$ (entre $1$ y $2$). No hay resistencia entre $2$ y $0$ ($Y_{20} = \frac{1}{5} - \frac{1}{5} = 0$).</li>
+          <li>Fuente de corriente: $\bar{J} = 1\angle 60^\circ\text{ A}$ entre $1$ y $2$, saliendo de $1$ y entrando a $2$.</li>
+          <li>Fuente de tensión pura: la fila 3 impone $-\bar{V}_2 = 100\angle 0^\circ\text{ V} \Rightarrow \bar{V}_0 - \bar{V}_2 = 100\angle 0^\circ\text{ V}$. Es una FTP de $100\angle 0^\circ\text{ V}$ entre $0$ y $2$ con el <strong>terminal $+$ en el nudo $0$</strong> y el $-$ en el nudo $2$, y con $\bar{I}_G$ saliendo de $0$ y entrando a $2$ ($A_g(2,1) = -1$).</li>
+        </ul>
+
+        <p><strong>2. Resolución numérica:</strong></p>
+        <ul>
+          <li>De la fila 3: $\bar{V}_2 = -100\angle 0^\circ\text{ V}$.</li>
+          <li>De la fila 1: $0{,}3\bar{V}_1 - 0{,}2(-100) = -1\angle 60^\circ = -0{,}5 - j0{,}866 \Rightarrow \bar{V}_1 = \dfrac{-20{,}5 - j0{,}866}{0{,}3} = -68{,}33 - j2{,}89\text{ V}$.</li>
+          <li>De la fila 2: $-0{,}2\bar{V}_1 + 0{,}2\bar{V}_2 - \bar{I}_G = 1\angle 60^\circ \Rightarrow \bar{I}_G = -6{,}833 - j0{,}289\text{ A}$.</li>
+        </ul>
+
+        <p><strong>3. Potencias complejas entregadas y comprobación por balance:</strong></p>
+        <ul>
+          <li><strong>Fuente de corriente $\bar{J}$:</strong> la corriente va de $1$ a $2$, luego su tensión en criterio generador es $\bar{U}_J = \bar{V}_2 - \bar{V}_1 = -31{,}67 + j2{,}89\text{ V}$:
+          $$\bar{S}_J = \bar{U}_J \bar{J}^* = (-31{,}67 + j2{,}89)(0{,}5 - j0{,}866) = -13{,}33 + j28{,}87\text{ VA}$$</li>
+          <li><strong>Fuente de tensión $\bar{U}_G$:</strong> como $\bar{I}_G$ sale del terminal $+$ ($0$) hacia el $-$ ($2$) por la rama de la fuente (criterio receptor):
+          $$\bar{S}_G = -\bar{U}_G \bar{I}_G^* = -100(-6{,}833 + j0{,}289) = 683{,}33 - j28{,}87\text{ VA}$$</li>
+          <li><strong>Verificación (Teorema de Boucherot):</strong> $Q_{\text{ent}} = 28{,}87 - 28{,}87 = 0\text{ var}$ (circuito puramente resistivo) y $P_{\text{ent}} = -13{,}33 + 683{,}33 = 670{,}00\text{ W} = \frac{|\bar{V}_1|^2}{10} + \frac{|\bar{V}_1 - \bar{V}_2|^2}{5} = 467{,}78 + 202{,}22\text{ W}$.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Detección de errores en matrices $[Y]$ y $[H]$</h2>
+
+        <h3 id="s3-1">3.1. Checklist rápido de validación en 15 segundos</h3>
+        <div class="box box-exam">
+          <div class="box-title">Los 5 chequeos obligatorios para detectar errores de examen</div>
+          <p>
+            1. <strong>Simetría total de $[H]$:</strong> comprueba que $Y_{ij} = Y_{ji}$, que el bloque $A_m^T$ es exactamente la transpuesta de $A_m$, que $A_g^T$ es la transpuesta de $A_g$ y que $-Z_m$ es simétrica.<br/>
+            2. <strong>Consistencia diagonal en $[Y]$:</strong> cada elemento fuera de diagonal $-Y_{ij}$ debe aparecer sumado ($+Y_{ij}$) tanto en $Y_{ii}$ como en $Y_{jj}$.<br/>
+            3. <strong>No duplicar bobinas acopladas:</strong> ninguna bobina que ya esté en $-Z_m$ puede aparecer en $[Y]$.<br/>
+            4. <strong>Unidades del vector de excitaciones $[y]$:</strong> las filas de nudos ($1\dots n$) deben ser <em>corrientes</em> (A), las filas de bobinas acopladas deben ser $0$ (o tensiones si se redujo una FTP) y las filas de FTP deben ser <em>tensiones</em> (V).<br/>
+            5. <strong>Signo de reactancias:</strong> bobina $\to \frac{1}{jX_L} = -j/X_L$; condensador $\to \frac{1}{-jX_C} = +j/X_C$.
+          </p>
+        </div>
+
+        <h3 id="s3-2">3.2. Casos reales de examen resueltos</h3>
+        <ul>
+          <li><strong>Examen 22/01/19 P1:</strong> en $Y = \begin{bmatrix} Y_1+Y_2 & -Y_2 & -Y_3 \\ -Y_2 & Y_2+Y_3 & -Y_3 \\ -Y_3 & -Y_3 & 2Y_3 \end{bmatrix}$, la fila 1 tiene $-Y_3$ en $(1,3)$ pero falta $+Y_3$ en $Y_{11}$. <strong>Corrección mínima:</strong> $Y_{11} = Y_1 + Y_2 + Y_3$.</li>
+          <li><strong>Examen 31/10/18:</strong> circuito con $\bar{I}_{s1}$, bobinas acopladas $X_1$ (A–0) y $X_2$ (A–B), impedancia $\bar{Z}_3$ (B–0) y FTP $\bar{U}_{s2}$ (B–0, $+$ en B). La matriz propuesta contenía <strong>dos tipos de errores</strong>:
+            (i) incluía $\frac{1}{jX_2}$ en $Y_{11}, Y_{12}, Y_{21}$ cuando $X_2$ es acoplada y ya está en $-Z_m$ (esos tres elementos deben ser $0$);
+            (ii) ponía $-1$ en la posición $(5,2)$ rompiendo la simetría con $+1$ en $(2,5)$ (ambos deben ser $+1$ porque $\bar{V}_B = +\bar{U}_{s2}$).</li>
+          <li><strong>Examen 05/11/21 Preg. 3:</strong> en la matriz $6\times 6$, la columna 4 ($A_m$ de $\bar{I}_1$) es $[0, 1, -1]^T$, mientras que la fila 4 ($A_m^T$ de $\bar{I}_1$) es $[1, 0, -1]$. <strong>Error:</strong> asimetría en el vector de incidencia de la inductancia correspondiente a $\bar{I}_1$ (opción a).</li>
+          <li><strong>Examen 25/06/24 Preg. 10:</strong> el vector derecho es $[\bar{J}_1,\; \bar{E}_1,\; -\bar{J}_3,\; \bar{E}_2]^T$. <strong>Error:</strong> en la fila 2 (ecuación de KCL del nudo 2) aparece una tensión $\bar{E}_1$ en lugar de una corriente (opción c).</li>
+          <li><strong>Examen 05/07/24 Preg. 14:</strong> $Y_{13} = Y_{31} = -\frac{1}{jX_2}$, pero $Y_{33} = 0$. <strong>Error:</strong> en fila 3–columna 3 falta $+\frac{1}{jX_2}$ (opción b).</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Lectura de potencias, factor de potencia y Thévenin desde $[H]^{-1}$</h2>
+
+        <h3 id="s4-1">4.1. Interpretación de matrices y cálculo de parámetros</h3>
+        <ul>
+          <li><strong>Examen 09/04/24 Preg. 14:</strong> en $\begin{pmatrix} Y_1+Y_2+Y_3 & -Y_2-Y_3 & 0 \\ -Y_2-Y_3 & Y_2+Y_3 & 1 \\ 0 & 1 & 0 \end{pmatrix} \begin{pmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{I}_U \end{pmatrix} = \begin{pmatrix} \bar{I}_{s1} \\ \bar{I}_{s2} \\ \bar{U}_s \end{pmatrix}$:
+            $Y_2$ y $Y_3$ están en <em>paralelo</em> entre $1$ y $2$ (no en serie); la potencia activa suministrada por $\bar{U}_s$ es $-\text{Re}(\bar{U}_s\bar{I}_U^*)$ (no con signo $+$); y tanto $\bar{U}_s$ como $\bar{I}_{s2}$ conectan el nudo $2$ con referencia $0$, luego <strong>están en paralelo</strong> (opción d correcta).</li>
+          <li><strong>Examen 30/10/24 Preg. 10:</strong> dada $[x] = [H]^{-1}[0, 0, 0, 0, 100\angle 0^\circ]^T$, la última fila da directamente $\bar{I}_s = (-0{,}02 - j0{,}13)\cdot 100 = -2 - j13\text{ A}$. La potencia compleja suministrada por la FTP es:
+          $$\bar{S}_{\text{sub}} = -\bar{U}\bar{I}_s^* = -100(-2 + j13) = \mathbf{200 - j1300\text{ VA}} \quad (\text{opción a})$$</li>
+          <li><strong>Examen 11/11/20 (cálculo de $R_5$):</strong> en el circuito puente con nudos $A, B, C, D$ y referencia $E$, se conoce $h_{22} = 3{,}4 - j0{,}2\,\text{S}$, $h_{23} = -0{,}4 + j0{,}2\,\text{S}$ y $h_{24} = -1\,\text{S}$. Sumando la fila 2 (nudo $B$) se obtiene directamente la admitancia conectada a referencia ($R_5$):
+          $$\frac{1}{R_5} = h_{22} + h_{23} + h_{24} = (3{,}4 - j0{,}2) + (-0{,}4 + j0{,}2) - 1 = 2\,\text{S} \;\Longrightarrow\; \mathbf{R_5 = 0{,}50\,\Omega} \quad (\text{opción a})$$</li>
+          <li><strong>Examen 23/06/20 (3 variantes de un circuito):</strong> con interruptor $D_1$ abierto:
+            (i) sin acoplamiento ($X_m=0$), $A_{22} = \frac{1}{jX_2} + \frac{1}{R}$;
+            (ii) con acoplamiento ($X_m \neq 0$), las bobinas salen de $[Y]$, quedando $A_{11} = \frac{1}{R}$ y $A_{12} = -\frac{1}{R}$;
+            (iii) con FTP $\bar{E}_g$ en el nudo $2$ ($+$ en $2$) y sin acoplamiento, la fila 3 es $\bar{V}_2 = \bar{E}_g$ ($A_{32} = +1$, $B_3 = \bar{E}_g$, $B_2 = 0$).</li>
+        </ul>
+
+        <h3 id="s4-2">4.2. Factor de potencia (21/01/22) y Thévenin entre dos nudos (11/11/20)</h3>
+
+        <h4>Examen 21/01/22 Preg. 7 — Factor de potencia del consumo en el nudo 2</h4>
+        <p>
+          Dada la ecuación $[\bar{V}_1, \bar{V}_2, \bar{V}_3, \bar{V}_4, \bar{V}_5, \bar{I}_g]^T = [H]^{-1}[0,\; -2500\angle -10^\circ,\; 0,\; 0,\; -1500\angle -3^\circ,\; 24000/\sqrt{3}]^T$, la fila 2 de $[H]^{-1}$ es $[0,\; j0{,}08,\; j0{,}06,\; j0{,}04,\; j0{,}02,\; 1]$. Calculamos $\bar{V}_2$:
+        </p>
+        <div class="eq-card">
+          <span class="eq-label">Cálculo de $\bar{V}_2$ y $\cos\varphi_2$</span>
+          $$\bar{V}_2 = j0{,}08(-2500\angle -10^\circ) + j0{,}02(-1500\angle -3^\circ) + \frac{24000}{\sqrt{3}}$$
+          $$\bar{V}_2 = 200\angle -100^\circ + 30\angle -93^\circ + 13856{,}41 = 13820{,}11 - j226{,}92 = 13821{,}97\angle -0{,}94^\circ\text{ V}$$
+          $$\bar{I}_{\text{consumo},2} = -\bar{J}_2 = 2500\angle -10^\circ\text{ A} \;\Longrightarrow\; \varphi_2 = -0{,}94^\circ - (-10^\circ) = 9{,}06^\circ \;\Longrightarrow\; \cos\varphi_2 = \mathbf{0{,}987} \;\;(\text{opción c})$$
+        </div>
+
+        <h4>Examen 11/11/20 — Corriente al conectar $\bar{Z} = 2 + j0{,}5\,\Omega$ entre los nudos $A=1$ y $B=2$</h4>
+        <p>
+          De la matriz $[G] = [H]^{-1}$ y del vector de excitaciones $[0, 0, 0, 0, 10]^T$ extraemos las tensiones en vacío y la submatriz $2\times 2$ de los nudos $1$ y $2$:
+        </p>
+        <ul>
+          <li>$\bar{V}_1 = (0{,}25 + j0{,}25)\cdot 10 = 2{,}5 + j2{,}5\text{ V}$; $\;\bar{V}_2 = (0{,}5 - j0{,}25)\cdot 10 = 5 - j2{,}5\text{ V}$.</li>
+          <li>$\bar{E}_{\text{Th}} = \bar{V}_1 - \bar{V}_2 = -2{,}5 + j5\text{ V} \Rightarrow |\bar{E}_{\text{Th}}| = \sqrt{31{,}25} = 5{,}590\text{ V}$.</li>
+          <li>$\bar{Z}_{\text{Th}} = g_{11} + g_{22} - g_{12} - g_{21} = (j0{,}5) + (0{,}25 - j0{,}5) - 2(-0{,}25 + j0{,}25) = 0{,}75 - j0{,}5\,\Omega$.</li>
+          <li>Al conectar $\bar{Z} = 2 + j0{,}5\,\Omega$ entre $1$ y $2$: $\bar{Z}_{\text{tot}} = (0{,}75 - j0{,}5) + (2 + j0{,}5) = 2{,}75\,\Omega$, luego:
+          $$I = \frac{|\bar{E}_{\text{Th}}|}{|\bar{Z}_{\text{tot}}|} = \frac{5{,}590}{2{,}75} = \mathbf{2{,}03\text{ A}} \quad (\text{opción e})$$</li>
+        </ul>
+
+        <h3 id="s4-3">4.3. Identificación de consumos no lineales en $[W]$ (Examen 08/01/20 Preg. 6)</h3>
+        <p>
+          Cuando un circuito incluye un <strong>consumo de potencia constante</strong> $\bar{S} = P + jQ$ conectado a un nudo, la corriente absorbida es $\bar{I}_c = \left(\frac{\bar{S}}{\bar{V}}\right)^* = \frac{P - jQ}{\bar{V}^*}$. En el vector $[W]$ del examen 08/01/20 aparece el término $\frac{80 - j60}{\bar{V}_2^*}$ en la fila 3 y $10\angle 45^\circ$ en la fila 6 (FTP).
+        </p>
+        <p>
+          Identificando el numerador conjugado $P - jQ = 80 - j60$, deducimos inmediatamente $\bar{S} = 80 + j60\text{ VA}$: se trata de una <strong>carga inductiva</strong> ($Q = +60\text{ var} > 0$) de potencia aparente $S = \sqrt{80^2 + 60^2} = \mathbf{100\text{ VA}}$ junto con una fuente de tensión (opción <strong>a</strong>).
+        </p>
+
+        <div class="box box-error">
+          <div class="box-title">Cuidado con el conjugado en $\bar{I}_c = (P - jQ)/\bar{V}^*$</div>
+          <p>
+            Un signo <strong>negativo</strong> en la parte imaginaria del numerador ($80 - j60$) indica una potencia reactiva <strong>positiva</strong> ($Q = +60\text{ var}$, carga <em>inductiva</em>), porque $\bar{S}^* = P - jQ$. Confundir el signo de $Q$ lleva a marcar erróneamente carga capacitiva.
+          </p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Problemas de examen</h4>
+          <details>
+            <summary>1. En una matriz $[Y]$ de $3\times 3$, la fila 2 es $[j0{,}25,\; 0{,}3 - j0{,}25,\; -0{,}1]\,\text{S}$. ¿Qué impedancia conecta el nudo $2$ con tierra?</summary>
+            <div class="quiz-ans">Sumando toda la fila 2: $\bar{Y}_{20} = j0{,}25 + (0{,}3 - j0{,}25) - 0{,}1 = 0{,}2\,\text{S} \Rightarrow R_{20} = 1/0{,}2 = 5\,\Omega$.</div>
+          </details>
+          <details>
+            <summary>2. En el vector de excitaciones de un sistema $[H][x]=[y]$ aparece $\bar{J}_1 = -5\angle 30^\circ\text{ A}$ y $\bar{J}_2 = +5\angle 30^\circ\text{ A}$. ¿Cómo está conectada la fuente?</summary>
+            <div class="quiz-ans">Es una única fuente de corriente ideal de $5\angle 30^\circ\text{ A}$ conectada entre el nudo $1$ y el nudo $2$, saliendo del nudo $1$ y entrando al nudo $2$.</div>
+          </details>
+          <details>
+            <summary>3. Si en el vector de excitaciones de un consumo aparece $\frac{120 + j90}{\bar{V}_k^*}$, ¿qué potencia aparente tiene el consumo y es inductivo o capacitivo?</summary>
+            <div class="quiz-ans">Como $\bar{S}^* = 120 + j90$, se tiene $\bar{S} = 120 - j90\text{ VA}$: es una carga <strong>capacitiva</strong> ($Q = -90\text{ var} < 0$) de $S = \sqrt{120^2 + 90^2} = 150\text{ VA}$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Problemas de Examen de MN — Chuleta de resolución rápida
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Ingeniería inversa desde $[Y]$</h4>
+            <ul>
+              <li><strong>Entre nudos $i,j$:</strong> $\bar{Y}_{ij,\text{rama}} = -\bar{Y}_{ij} \Rightarrow \bar{Z}_{ij} = -1/\bar{Y}_{ij}$.</li>
+              <li><strong>A referencia $0$:</strong> $\bar{Y}_{i0} = \sum_{j=1}^n \bar{Y}_{ij}$ (sumar toda la fila $i$).</li>
+              <li><strong>FC flotante:</strong> par $(-\bar{I},\; +\bar{I})$ en filas $i, j$ $\Rightarrow$ sale de $i$, entra en $j$.</li>
+              <li><strong>Signos:</strong> $+jB \to$ condensador ($X_C=1/B$); $-jB \to$ bobina ($X_L=1/B$).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Detección de errores en $[H][x]=[y]$</h4>
+            <ul>
+              <li><strong>Simetría:</strong> $Y_{ij}=Y_{ji}$, $A_m^T$ transpuesta de $A_m$, $A_g^T$ transpuesta de $A_g$.</li>
+              <li><strong>Diagonal de $[Y]$:</strong> todo $-Y_{ij}$ fuera de diagonal debe estar sumado en $Y_{ii}$ y $Y_{jj}$.</li>
+              <li><strong>Sin duplicados:</strong> bobinas acopladas solo en $-Z_m$, nunca en $[Y]$.</li>
+              <li><strong>Unidades en $[y]$:</strong> filas de nudos = A; acopladas = $0$; FTP = V.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Potencias y factor de potencia desde $[H]^{-1}$</h4>
+            <ul>
+              <li><strong>FTP (criterio estándar ETSEIB):</strong> $\bar{S}_{\text{suministrada}} = -\bar{U}_g \bar{I}_g^*$.</li>
+              <li><strong>Consumo en nudo $k$:</strong> si $\bar{J}_k = -\bar{I}_{ck}$, el ángulo de potencia es $\varphi_k = \arg(\bar{V}_k) - \arg(\bar{I}_{ck})$ y $\text{fp} = \cos\varphi_k$.</li>
+              <li><strong>Carga no lineal en $[W]$:</strong> $\frac{P - jQ}{\bar{V}^*} \Rightarrow \bar{S} = P + jQ$ ($-jQ$ en numerador = inductiva).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Thévenin y conexión de carga $\bar{Z}$</h4>
+            <ul>
+              <li><strong>Entre $A=i$ y $B=j$:</strong> $\bar{E}_{\text{Th}} = \bar{V}_i - \bar{V}_j$.</li>
+              <li><strong>Impedancia:</strong> $\bar{Z}_{\text{Th}} = g_{ii} + g_{jj} - g_{ij} - g_{ji}$ (de $[G]=[H]^{-1}$).</li>
+              <li><strong>Al conectar $\bar{Z}$ entre $A$ y $B$:</strong> $\bar{I} = \dfrac{\bar{E}_{\text{Th}}}{\bar{Z}_{\text{Th}} + \bar{Z}}$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

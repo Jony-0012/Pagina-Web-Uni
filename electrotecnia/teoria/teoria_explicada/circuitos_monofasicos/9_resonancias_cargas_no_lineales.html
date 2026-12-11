@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 9 — Resonancias y Cargas No Lineales | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Tema 9<br/>Resonancias y Armónicos</h2>
+      <p>Circuitos Monofásicos · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Resonancias en dipolos pasivos</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Condición general y Tipo I</a></li>
+          <li><a href="#s1-2">1.2 Tipo II: Resonancia serie</a></li>
+          <li><a href="#s1-3">1.3 Tipo II: Resonancia paralelo</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Cargas no lineales y armónicos</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Fourier, valor eficaz y THD</a></li>
+          <li><a href="#s2-2">2.2 Resonancia paralelo con rectificador</a></li>
+          <li><a href="#s2-3">2.3 Pérdidas con cargas no lineales</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Potencias en régimen no sinusoidal</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Potencias P, S, Q (Budeanu) y FP</a></li>
+          <li><a href="#s3-2">3.2 Ejercicio 5 y preguntas de examen</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Tema 9</span>
+          <span class="badge badge-slate">Circuitos Monofásicos · ETSEIB — UPC</span>
+        </div>
+        <h1>Resonancias y Cargas No Lineales (Circuitos con Armónicos)</h1>
+        <p class="doc-subtitle">Condiciones de resonancia serie y paralelo, riesgos de sobrecorriente y sobretensión, descomposición armónica, distorsión armónica total (THD) y cálculo de potencias en régimen no sinusoidal.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Resonancias en dipolos pasivos ($R, L, C$)</h2>
+
+        <h3 id="s1-1">1.1. Definición de resonancia y problemas de Tipo I</h3>
+        <p>Un dipolo pasivo (D.P.) formado por resistencias, bobinas y condensadores entra en <strong>resonancia</strong> (<span class="cat-term">ressonància</span>) cuando la corriente de entrada $\bar{I}$ está exactamente <strong>en fase</strong> con la tensión en bornes $\bar{U}$. Esta condición se expresa de cuatro formas equivalentes:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Condición equivalente de resonancia de un dipolo pasivo</span>
+          $$\bar{I}\text{ en fase con }\bar{U} \iff \text{Im}\{\bar{Z}_E\} = 0 \iff \text{Im}\{\bar{Y}_E\} = 0 \iff \cos\varphi = 1 \iff Q = 0$$
+        </div>
+
+        <p>En los exámenes aparecen dos tipos de problemas de resonancia:</p>
+        <ul>
+          <li><strong>Tipo I (frecuencia $f$ fija, ajustar $L$ o $C$):</strong> hallar el valor de un parámetro del circuito para que el dipolo resuene a la frecuencia de red (por ejemplo, $50\ \text{Hz}$).</li>
+          <li><strong>Tipo II (parámetros $R, L, C$ fijos, hallar la frecuencia de resonancia $f_r = k_r f_1$):</strong> determinar a qué frecuencia (o múltiplo armónico $k_r = f_r / f_1$) el dipolo entra en resonancia.</li>
+        </ul>
+
+        <p><strong>Ejemplo Tipo I (diapositiva 4):</strong> A $f = 50\ \text{Hz}$ ($E = 230\ \text{V}$), una carga inductiva de $R_L = 2\ \Omega$ y $X_L = 1\ \Omega$ se conecta en paralelo con un condensador de reactancia $X_C$. Hallar $X_C$ para que el dipolo entre en resonancia.</p>
+        <p>Al estar en paralelo, trabajar con la <strong>admitancia equivalente $\bar{Y}_E$</strong> ahorra mucho álgebra frente a $\bar{Z}_E$:</p>
+        $$\bar{Y}_E = \frac{1}{-j X_C} + \frac{1}{R_L + j X_L} = j\frac{1}{X_C} + \frac{1}{2 + j1} = j\frac{1}{X_C} + (0{,}4 - j0{,}2)\ \text{S}$$
+        $$\text{Im}\{\bar{Y}_E\} = \frac{1}{X_C} - 0{,}2 = 0 \implies X_C = \mathbf{5\ \Omega}$$
+
+        <h3 id="s1-2">1.2. Problemas Tipo II: Resonancia serie</h3>
+        <p>Al variar la frecuencia según el factor $k = f / f_1$, las reactancias varían como $X_L(k) = k X_L$ y $X_C(k) = X_C / k$. En un circuito <strong>$R$-$L$-$C$ serie</strong>:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Frecuencia de resonancia serie</span>
+          $$\bar{Z}_E(k) = R + j\left(k X_L - \frac{X_C}{k}\right) \implies \text{Im}\{\bar{Z}_E\} = 0 \implies k_r = \sqrt{\frac{X_C}{X_L}} \quad\Longleftrightarrow\quad f_r = \frac{1}{2\pi\sqrt{LC}}$$
+        </div>
+
+        <p><strong>Ejemplo (diapositiva 5):</strong> $E = 230\ \text{V}$, $R = 1\ \Omega$, $X_L = 3\ \Omega$ y $X_C = 27\ \Omega$ a $f_1 = 50\ \text{Hz}$:</p>
+        <ul>
+          <li>A $f = 50\ \text{Hz}$ ($k=1$): $\bar{I} = \frac{230\angle 0^\circ}{1 + j3 - j27} = 9{,}57\angle +87{,}61^\circ\ \text{A}$ (carácter capacitivo, $X_C > X_L$).</li>
+          <li>A $f = 350\ \text{Hz}$ ($k=7$): $\bar{I} = \frac{230\angle 0^\circ}{1 + j21 - j(27/7)} = 13{,}39\angle -86{,}66^\circ\ \text{A}$ (carácter inductivo, $k X_L > X_C/k$).</li>
+          <li><strong>En resonancia serie:</strong> $k_r = \sqrt{27/3} = 3 \implies f_r = 3\cdot 50 = \mathbf{150\ \text{Hz}}$. Entonces $\bar{Z}_E = R = 1\ \Omega$ (<strong>impedancia mínima</strong>) y la corriente se dispara a $\bar{I}_r = \frac{230\angle 0^\circ}{1} = \mathbf{230\angle 0^\circ\ \text{A}}$ (¡más de 24 veces la corriente a $50\ \text{Hz}$!).</li>
+        </ul>
+
+        <h3 id="s1-3">1.3. Problemas Tipo II: Resonancia paralelo</h3>
+        <p>En un circuito paralelo formado por un condensador $X_C$ y una rama inductiva real $R + j X_L$ alimentado por una fuente de corriente $J(f)$ (diapositiva 6):</p>
+        $$\bar{Y}_E(k) = j\frac{k}{X_C} + \frac{R - j k X_L}{R^2 + (k X_L)^2} \implies \text{Im}\{\bar{Y}_E\} = \frac{k_r}{X_C} - \frac{k_r X_L}{R^2 + (k_r X_L)^2} = 0$$
+
+        <div class="eq-card">
+          <span class="eq-label">Frecuencia de resonancia paralelo (con resistencia $R$ en la rama inductiva)</span>
+          $$k_{r1} = 0\ (\text{CC}) \qquad;\qquad k_{r2} = \sqrt{\frac{X_C}{X_L} - \left(\frac{R}{X_L}\right)^2}$$
+        </div>
+
+        <p>En resonancia paralelo la admitancia alcanza un <strong>mínimo</strong> ($\bar{Y}_{E,r} = \frac{R}{R^2 + (k_r X_L)^2}$), es decir, la <strong>impedancia es máxima</strong>. Si $R$ es pequeña (red eléctrica real con $R \ll X_L$, donde $k_r \approx \sqrt{X_C/X_L}$), una pequeña corriente armónica inyectada a la frecuencia $f_r$ produce una <strong>sobretensión muy elevada</strong> $\bar{U} = \bar{J}/\bar{Y}_{E,r}$.</p>
+
+        <figure>
+          <svg viewBox="0 0 640 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curvas de respuesta en frecuencia de resonancia serie y resonancia paralelo">
+            <!-- Gráfico izquierda: Resonancia Serie (|Z| mínimo, |I| máximo) -->
+            <text x="155" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">Resonancia Serie: |Z| mín. → Pico de I</text>
+            <line x1="40" y1="150" x2="285" y2="150" stroke="#334155" stroke-width="1.6"/>
+            <line x1="40" y1="30" x2="40" y2="150" stroke="#334155" stroke-width="1.6"/>
+            <text x="290" y="154" font-size="12" fill="#334155">f</text>
+            <text x="26" y="42" font-size="11.5" font-weight="700" fill="#dc2626">|I|</text>
+            <!-- Curva pico de corriente -->
+            <path d="M45,144 Q115,140 140,105 Q155,35 170,105 Q195,140 275,144" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="155" y1="45" x2="155" y2="150" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <text x="155" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">fr</text>
+            <text x="90" y="132" text-anchor="middle" font-size="10.5" fill="#0f766e">Capacitivo</text>
+            <text x="225" y="132" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Inductivo</text>
+            <text x="200" y="55" font-size="11" font-weight="700" fill="#dc2626">Imax = E / R</text>
+
+            <!-- Gráfico derecha: Resonancia Paralelo (|Z| máximo, |U| máximo) -->
+            <text x="480" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Resonancia Paralelo: |Z| máx. → Pico de U</text>
+            <line x1="365" y1="150" x2="610" y2="150" stroke="#334155" stroke-width="1.6"/>
+            <line x1="365" y1="30" x2="365" y2="150" stroke="#334155" stroke-width="1.6"/>
+            <text x="615" y="154" font-size="12" fill="#334155">f</text>
+            <text x="348" y="42" font-size="11.5" font-weight="700" fill="#1d4ed8">|U|</text>
+            <!-- Curva pico de tensión -->
+            <path d="M370,144 Q440,140 465,105 Q480,35 495,105 Q520,140 600,144" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+            <line x1="480" y1="45" x2="480" y2="150" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <text x="480" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">fr</text>
+            <text x="415" y="132" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Inductivo</text>
+            <text x="550" y="132" text-anchor="middle" font-size="10.5" fill="#0f766e">Capacitivo</text>
+            <text x="515" y="55" font-size="11" font-weight="700" fill="#1d4ed8">Umax = J / YE,r</text>
+          </svg>
+          <figcaption><strong>Figura 1.</strong> Dualidad entre resonancia serie (impedancia mínima y pico de corriente ante fuente de tensión) y resonancia paralelo (impedancia máxima y pico de tensión ante fuente de corriente armónica).</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Cargas no lineales y circuitos con armónicos</h2>
+
+        <h3 id="s2-1">2.1. Serie de Fourier, valor eficaz verdadero y THD</h3>
+        <p>Las <strong>cargas no lineales</strong> (<span class="cat-term">càrregues no lineals</span>) —rectificadores, variadores de frecuencia, fuentes conmutadas de ordenadores, iluminación LED— absorben corrientes periódicas <strong>no sinusoidales</strong> aunque se alimenten con una tensión perfectamente sinusoidal. Por el teorema de Fourier, toda señal periódica se descompone en una componente continua ($n=0$), la onda fundamental ($n=1$, $50\ \text{Hz}$) y los <strong>armónicos</strong> ($n = 2, 3, \dots$):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Descomposición de Fourier, valor eficaz (RMS) y distorsión armónica total (THD)</span>
+          $$i(t) = I_0 + \sum_{n=1}^{\infty} \sqrt{2}\,I_{n,\text{rms}}\cos(n\omega t + \alpha_n)$$
+          $$I_{\text{rms}} = \sqrt{I_0^2 + \sum_{n=1}^{\infty} I_{n,\text{rms}}^2} \qquad;\qquad \text{THD}_I = \frac{\sqrt{I_0^2 + \sum_{n=2}^{\infty} I_{n,\text{rms}}^2}}{I_{1,\text{rms}}}$$
+        </div>
+
+        <p>El <strong>THD</strong> (<em>Total Harmonic Distortion</em>, <span class="cat-term">distorsió harmònica total</span>) suele expresarse en porcentaje ($\times 100\%$) e indica cuánto se deforma la onda respecto a una sinusoide pura (cuanto más próximo a $0\%$, mayor calidad). <strong>¡Atención!</strong> El $\text{THD}_I$ <strong>puede superar el $100\%$</strong> si el contenido armónico es mayor que la componente fundamental.</p>
+
+        <h3 id="s2-2">2.2. Ejercicio resuelto (diapositiva 7): Resonancia paralelo con rectificador</h3>
+        <p><strong>Enunciado:</strong> Una red monofásica de $230\ \text{V}$, $50\ \text{Hz}$ y potencia de cortocircuito $S_{\text{cc}} = 1\ \text{MVA}$ alimenta un rectificador monofásico no controlado en paralelo con una batería de condensadores de $Q_C = 38\ \text{kvar}$ (medidos a $230\ \text{V}$). El espectro eficaz de corriente del rectificador es $I_1 = 0{,}18\ \text{A}$, $I_3 = 0{,}15\ \text{A}$, $I_5 = 0{,}11\ \text{A}$, $I_7 = 0{,}09\ \text{A}$ (todos en fase con la tensión de red). Calcular: a) $I_{\text{rms}}$ y $\text{THD}_I$; b) frecuencia de resonancia paralelo red-condensador; c) tensiones armónicas en el punto de conexión, $U_{\text{rms}}$ y $\text{THD}_U$.</p>
+
+        <p><strong>Resolución paso a paso (principio de superposición armónico a armónico):</strong></p>
+        <ol>
+          <li><strong>Corriente eficaz y $\text{THD}_I$:</strong>
+            $$I_{\text{rms}} = \sqrt{0{,}18^2 + 0{,}15^2 + 0{,}11^2 + 0{,}09^2} = \mathbf{0{,}274\ \text{A}}$$
+            $$\text{THD}_I = \frac{\sqrt{0{,}15^2 + 0{,}11^2 + 0{,}09^2}}{0{,}18} = 1{,}148 = \mathbf{114{,}8\%}\ (> 100\%)$$
+          </li>
+          <li><strong>Reactancias a $50\ \text{Hz}$ y frecuencia de resonancia paralelo:</strong>
+            $$X_{\text{red}} = \frac{U^2}{S_{\text{cc}}} = \frac{230^2}{10^6} = 0{,}0529\ \Omega \qquad;\qquad X_C = \frac{U^2}{Q_C} = \frac{230^2}{38\,000} = 1{,}392\ \Omega$$
+            $$k_r = \sqrt{\frac{X_C}{X_{\text{red}}}} = \sqrt{\frac{1{,}392}{0{,}0529}} = \mathbf{5{,}13} \implies f_r = 5{,}13 \cdot 50 = \mathbf{256{,}5\ \text{Hz}}$$
+            ¡La resonancia paralelo cae prácticamente sobre el <strong>5.º armónico ($250\ \text{Hz}$)</strong>!
+          </li>
+          <li><strong>Impedancia equivalente para cada armónico $k$</strong> (paralelo de $j k X_{\text{red}}$ y $-j X_C / k$):
+            $$\bar{Z}_{\text{eq},k} = \frac{(j k X_{\text{red}})(-j X_C/k)}{j(k X_{\text{red}} - X_C/k)} = j\,\frac{k X_{\text{red}} X_C}{X_C - k^2 X_{\text{red}}}$$
+            <ul>
+              <li><strong>Fundamental ($k=1$):</strong> por efecto del condensador la tensión en vacío sube ligeramente a $U_{1,\text{red}} = 230\cdot\frac{X_C}{X_C - X_{\text{red}}} = 239{,}09\ \text{V}$; con $\bar{Z}_{\text{eq},1} = j0{,}055\ \Omega$ y $I_1 = 0{,}18\ \text{A}$, queda $U_1 \approx \mathbf{239{,}09\ \text{V}}$.</li>
+              <li><strong>$k = 3$:</strong> $Z_{\text{eq},3} = 0{,}241\ \Omega \implies U_3 = 0{,}241 \cdot 0{,}15 = \mathbf{0{,}036\ \text{V}}$.</li>
+              <li><strong>$k = 5$ (¡casi en resonancia!):</strong> $Z_{\text{eq},5} = \mathbf{5{,}29\ \Omega}$ ($\approx 22$ veces mayor) $\implies U_5 = 5{,}29 \cdot 0{,}11 = \mathbf{0{,}582\ \text{V}}$.</li>
+              <li><strong>$k = 7$:</strong> $Z_{\text{eq},7} = 0{,}430\ \Omega \implies U_7 = 0{,}430 \cdot 0{,}09 = \mathbf{0{,}039\ \text{V}}$.</li>
+            </ul>
+          </li>
+          <li><strong>Tensión eficaz y $\text{THD}_U$:</strong> $U_{\text{rms}} = \sqrt{239{,}09^2 + 0{,}036^2 + 0{,}582^2 + 0{,}039^2} = \mathbf{239{,}09\ \text{V}}$, $\text{THD}_U = \frac{\sqrt{0{,}036^2 + 0{,}582^2 + 0{,}039^2}}{239{,}09} = \mathbf{0{,}24\%}$. Aunque el rectificador del ejemplo es pequeño ($0{,}18\ \text{A}$), el 5.º armónico de tensión es más de $15$ veces superior al 3.º y al 7.º debido a la <strong>resonancia paralelo</strong> en $k_r = 5{,}13$.</li>
+        </ol>
+
+        <h3 id="s2-3">2.3. Ejercicio resuelto (diapositiva 8): Pérdidas en línea con dos cargas no lineales</h3>
+        <p><strong>Enunciado:</strong> Una línea con $R = 1\ \Omega$ y $X = 5\ \Omega$ alimenta dos cargas no lineales en paralelo que consumen:</p>
+        $$i_1(t) = \sqrt{2}\cdot 10\cos(100\pi t) + \sqrt{2}\cdot 8\cos(300\pi t - \pi/3)\ \text{A}$$
+        $$i_2(t) = \sqrt{2}\cdot 15\cos(100\pi t - \pi/6) + \sqrt{2}\cdot 5\cos(500\pi t)\ \text{A}$$
+        <p>Determinar $I_{\text{rms}}$, $\text{THD}_I$ y las pérdidas en la línea considerando todos los armónicos frente a solo la fundamental.</p>
+        <p><strong>Resolución:</strong> Solo se pueden sumar fasorialmente las componentes de la <strong>misma frecuencia</strong>:</p>
+        <ul>
+          <li><strong>Fundamental ($k=1$, $100\pi\ \text{rad/s}$):</strong> $\bar{I}_{T,1} = 10\angle 0^\circ + 15\angle -30^\circ = (10 + 12{,}99) - j7{,}50 = 22{,}99 - j7{,}50 = \mathbf{24{,}18\angle -18{,}07^\circ\ \text{A}}$.</li>
+          <li><strong>3.er armónico ($300\pi$):</strong> $I_{T,3} = 8\ \text{A}$. &nbsp; <strong>5.º armónico ($500\pi$):</strong> $I_{T,5} = 5\ \text{A}$.</li>
+          <li><strong>Corriente eficaz total y $\text{THD}_I$:</strong>
+            $$I_{\text{rms}} = \sqrt{24{,}18^2 + 8^2 + 5^2} = \mathbf{25{,}96\ \text{A}} \qquad;\qquad \text{THD}_I = \frac{\sqrt{8^2 + 5^2}}{24{,}18} = \mathbf{39{,}0\%}$$
+          </li>
+          <li><strong>Pérdidas en la línea ($R = 1\ \Omega$):</strong>
+            <ul>
+              <li>Con todos los armónicos: $P_{\text{pérd}} = R\,I_{\text{rms}}^2 = 1 \cdot 25{,}96^2 = \mathbf{673{,}8\ \text{W}}$.</li>
+              <li>Solo con la fundamental: $P_{\text{pérd},1} = R\,I_{T,1}^2 = 1 \cdot 24{,}18^2 = \mathbf{584{,}8\ \text{W}}$.</li>
+            </ul>
+            Los armónicos incrementan las pérdidas en la línea en $89\ \text{W}$ ($+15{,}2\%$).
+          </li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Potencias y factor de potencia en régimen no sinusoidal</h2>
+
+        <h3 id="s3-1">3.1. Definiciones generales (Budeanu) y efecto del THD en el FP</h3>
+        <p>En presencia de armónicos, las ondas de distinta frecuencia son ortogonales entre sí: el producto medio de una tensión de armónico $m$ por una corriente de armónico $n \neq m$ es <strong>siempre cero</strong>. Por tanto, las potencias generalizadas son:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencias en régimen periódico no sinusoidal (definición de Budeanu)</span>
+          $$P = \sum_{k=0}^{\infty} U_k I_k \cos\varphi_k\ [\text{W}] \qquad;\qquad Q = \sum_{k=1}^{\infty} U_k I_k \sin\varphi_k\ [\text{var}]$$
+          $$S = U_{\text{rms}}\,I_{\text{rms}} = \sqrt{\sum_{k=0}^{\infty} U_k^2}\cdot\sqrt{\sum_{k=0}^{\infty} I_k^2}\ [\text{VA}] \qquad;\qquad \text{FP} = \frac{P}{S}$$
+        </div>
+
+        <p>En el caso habitual en que la <strong>tensión de red es puramente sinusoidal</strong> ($U_k = 0$ para $k \neq 1$), los armónicos de corriente <strong>no aportan potencia activa</strong> ($P = U_1 I_1 \cos\varphi_1$), pero sí aumentan $I_{\text{rms}}$ y, por tanto, degradan el factor de potencia:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Factor de potencia con tensión sinusoidal y corriente distorsionada</span>
+          $$\text{FP} = \frac{P}{S} = \underbrace{\cos\varphi_1}_{\text{factor de desplazamiento}}\cdot\underbrace{\frac{1}{\sqrt{1 + \text{THD}_I^2}}}_{\text{factor de distorsión}}$$
+        </div>
+
+        <div class="box box-error">
+          <div class="box-title">Error gravísimo (y pregunta de examen 9/4/2026, Preg. 13)</div>
+          <p>En régimen no sinusoidal <strong>$S^2 \neq P^2 + Q^2$</strong>: aparece una tercera componente, la <strong>potencia de distorsión $D$</strong>, tal que $S^2 = P^2 + Q^2 + D^2$. Por tanto, tener <strong>potencia reactiva cero ($Q = 0$) NO implica $\text{FP} = 1$</strong> si $\text{THD} \neq 0$.</p>
+        </div>
+
+        <h3 id="s3-2">3.2. Ejercicio 5 (diapositiva 9) y colección de preguntas reales de examen</h3>
+        <p><strong>Ejercicio 5 (Budeanu):</strong> Un circuito serie $R = 1\ \Omega$, $L = 0{,}5\ \text{H}$ y condensador $C$ se alimenta con $u(t) = 100\sqrt{2}\cos(t) + 100\sqrt{2}\cos(3t)\ \text{V}$ ($\omega_1 = 1\ \text{rad/s}$, $\omega_3 = 3\ \text{rad/s}$, luego $U_{\text{rms}} = \sqrt{100^2 + 100^2} = 141{,}42\ \text{V}$).</p>
+        <ul>
+          <li><strong>Carga A ($C = 2/3\ \text{F}$):</strong>
+            <ul>
+              <li>A $\omega = 1$: $\bar{Z}_1 = 1 + j(0{,}5 - 1{,}5) = 1 - j1\ \Omega \implies \bar{I}_1 = 70{,}71\angle +45^\circ\ \text{A}$, $P_1 = 5\ \text{kW}$, $Q_1 = -5\ \text{kvar}$.</li>
+              <li>A $\omega = 3$: $\bar{Z}_3 = 1 + j(1{,}5 - 0{,}5) = 1 + j1\ \Omega \implies \bar{I}_3 = 70{,}71\angle -45^\circ\ \text{A}$, $P_3 = 5\ \text{kW}$, $Q_3 = +5\ \text{kvar}$.</li>
+              <li><strong>Totales:</strong> $P = 10\ \text{kW}$, $Q = -5 + 5 = \mathbf{0\ \text{var}}$, $I_{\text{rms}} = \sqrt{70{,}71^2 + 70{,}71^2} = 100\ \text{A}$, $S = 141{,}42\cdot 100 = \mathbf{14{,}14\ \text{kVA}}$, $\text{FP} = 10/14{,}14 = \mathbf{0{,}7071}$.</li>
+            </ul>
+          </li>
+          <li><strong>Carga B ($C = 2/7\ \text{F}$):</strong>
+            <ul>
+              <li>A $\omega = 1$: $\bar{Z}_1 = 1 - j3\ \Omega \implies I_1 = 31{,}62\ \text{A}$, $P_1 = 1\ \text{kW}$, $Q_1 = -3\ \text{kvar}$.</li>
+              <li>A $\omega = 3$: $\bar{Z}_3 = 1 + j\frac{1}{3}\ \Omega \implies I_3 = 94{,}87\ \text{A}$, $P_3 = 9\ \text{kW}$, $Q_3 = +3\ \text{kvar}$.</li>
+              <li><strong>Totales:</strong> ¡Exactamente los mismos! $P = 10\ \text{kW}$, $Q = 0\ \text{var}$, $S = 14{,}14\ \text{kVA}$, $\text{FP} = 0{,}7071$ (con $Q = 0$ pero $\text{FP} < 1$ por la potencia de distorsión $D = 10\ \text{kVA}$).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="box box-exam">
+          <div class="box-title">Resumen de preguntas reales de examen (diapositiva 10)</div>
+          <ul>
+            <li><strong>Final 20/6/2023 (Preg. 6):</strong> El THD de corriente <em>indica la calidad con la que se está consumiendo la potencia eléctrica</em> (no tiene por qué ser $\le 100\%$, y cuanto menor mejor).</li>
+            <li><strong>Parcial 30/10/2024 (Preg. 7):</strong> Si una carga conectada a una <strong>red ideal de $50\ \text{Hz}$</strong> tiene $\text{THD}_I = 5\%$, lo cierto es que <em>los armónicos de corriente no contribuyen al consumo de potencia activa</em>.</li>
+            <li><strong>Examen 19/6/2026 (Probl. 3e):</strong> Si la tensión en una resistencia $R_L = 100\ \Omega$ es $u_C(t) = U_0 + U_2\cos(2\omega t + \alpha)$ con $U_0 = 655{,}14\ \text{V}$ y amplitud $U_2 = 170{,}43\ \text{V}$ (¡ojo: eficaz es $U_2/\sqrt{2}$!), la potencia media disipada es:
+              $$P = \frac{U_0^2}{R_L} + \frac{(U_2/\sqrt{2})^2}{R_L} = \frac{655{,}14^2}{100} + \frac{(170{,}43/\sqrt{2})^2}{100} = 4292{,}1 + 145{,}2 = \mathbf{4437{,}3\ \text{W}}$$
+            </li>
+          </ul>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 9</h4>
+          <details>
+            <summary>1. ¿Qué peligro físico conlleva una resonancia paralelo entre la red y una batería de condensadores cuando hay cargas no lineales?</summary>
+            <div class="quiz-ans">En resonancia paralelo la impedancia vista por la carga no lineal se vuelve muy elevada ($\bar{Z}_{\text{eq}}$ máxima), de modo que una pequeña corriente armónica inyectada cerca de $f_r$ genera una <strong>fuerte distorsión y sobretensión armónica</strong> que puede dañar condensadores y equipos.</div>
+          </details>
+          <details>
+            <summary>2. Si una carga conectada a una red sinusoidal ideal ($50\ \text{Hz}$) tiene $\cos\varphi_1 = 1$ pero $\text{THD}_I = 50\%$, ¿cuál es su factor de potencia real?</summary>
+            <div class="quiz-ans">$\text{FP} = 1 \cdot \dfrac{1}{\sqrt{1 + 0{,}5^2}} = \dfrac{1}{\sqrt{1{,}25}} = \mathbf{0{,}894}$ (menor que 1 aunque el desfase fundamental sea nulo).</div>
+          </details>
+          <details>
+            <summary>3. ¿Por qué para hallar la resonancia de un circuito paralelo conviene usar $\text{Im}\{\bar{Y}_E\} = 0$ en vez de $\text{Im}\{\bar{Z}_E\} = 0$?</summary>
+            <div class="quiz-ans">Porque en paralelo las admitancias se suman directamente ($\bar{Y}_E = \bar{Y}_1 + \bar{Y}_2$), evitando racionalizar fracciones complejas con la incógnita $X_C$ o $k$ en el denominador.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁG. A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+          <span class="badge badge-slate">Electrotecnia · Tema 9</span>
+        </div>
+        <h2 class="sec-title"><span class="sec-num">R</span> Repaso rápido de examen — Resonancias y Armónicos</h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Resonancia en dipolos pasivos</h4>
+            <ul>
+              <li><strong>Condición:</strong> $\bar{I}$ en fase con $\bar{U} \iff \text{Im}\{\bar{Z}_E\}=0 \iff \text{Im}\{\bar{Y}_E\}=0 \iff Q=0$.</li>
+              <li><strong>Tipo I ($f$ fija):</strong> despejar $X_C$ o $X_L$ (usa $\bar{Y}_E$ en circuitos paralelo).</li>
+              <li><strong>Resonancia serie ($R,L,C$):</strong> $k_r = \sqrt{\dfrac{X_C}{X_L}}$, $f_r = \dfrac{1}{2\pi\sqrt{LC}}$. Impedancia mínima ($R$) $\implies$ <strong>pico de corriente</strong>.</li>
+              <li><strong>Resonancia paralelo ($C \parallel RL$):</strong> $k_r = \sqrt{\dfrac{X_C}{X_L} - \left(\dfrac{R}{X_L}\right)^2}$. Admitancia mínima $\implies$ <strong>pico de tensión</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Armónicos, valor eficaz y THD</h4>
+            <ul>
+              <li>$i(t) = I_0 + \sum_{n=1}^\infty \sqrt{2}\,I_n\cos(n\omega t + \alpha_n)$ (¡distingue amplitud de eficaz!).</li>
+              <li><strong>Valor eficaz:</strong> $I_{\text{rms}} = \sqrt{I_0^2 + \sum_{n=1}^\infty I_n^2}$.</li>
+              <li><strong>THD:</strong> $\text{THD}_I = \dfrac{\sqrt{I_0^2 + \sum_{n=2}^\infty I_n^2}}{I_1}$ (puede ser $> 100\%$).</li>
+              <li>Superposición: resuelve cada armónico $k$ por separado con $X_L(k) = k X_L$ y $X_C(k) = X_C/k$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Potencias no sinusoidales (Budeanu)</h4>
+            <ul>
+              <li>$P = \sum_k U_k I_k \cos\varphi_k$, $Q = \sum_k U_k I_k \sin\varphi_k$, $S = U_{\text{rms}} I_{\text{rms}}$.</li>
+              <li>En una resistencia: $P = R\,I_{\text{rms}}^2 = \dfrac{U_{\text{rms}}^2}{R} = \sum_k R I_k^2$.</li>
+              <li>Con tensión sinusoidal pura: los armónicos de $i(t)$ <strong>no consumen $P$</strong>, pero aumentan pérdidas $R I_{\text{rms}}^2$.</li>
+              <li><strong>FP con $u(t)$ sinusoidal:</strong> $\text{FP} = \cos\varphi_1 \cdot \dfrac{1}{\sqrt{1 + \text{THD}_I^2}}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Trampas típicas de examen</h4>
+            <ul>
+              <li>$Q = 0$ <strong>NO implica</strong> $\text{FP} = 1$ si hay armónicos ($S^2 = P^2 + Q^2 + D^2$).</li>
+              <li>Nunca sumes fasores de <strong>distinta frecuencia</strong>: suma fasores por armónico y luego haz la raíz cuadrática para el RMS.</li>
+              <li>Revisa si un enunciado da $U_2\cos(2\omega t)$ (amplitud $\implies$ eficaz $U_2/\sqrt{2}$) o $\sqrt{2}U_2\cos(2\omega t)$ (eficaz $U_2$).</li>
+              <li>Reactancia de red desde $S_{\text{cc}}$: $X_{\text{red}} = U^2 / S_{\text{cc}}$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

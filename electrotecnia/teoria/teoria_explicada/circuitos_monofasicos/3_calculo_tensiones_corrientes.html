@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monofásicos 3 — Cálculo de Tensiones y Corrientes | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Monofásicos 3<br/>Cálculo de u e i</h2>
+      <p>Medidas, impedancias, superposición y fuentes controladas</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Aparatos de medida ideales</a>
+      </li>
+      <li>
+        <a href="#sec-2">2. Impedancias equivalentes y SPR</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Serie, paralelo y divisores</a></li>
+          <li><a href="#s2-2">2.2 Método SPR (1 sola fuente)</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Teorema de superposición</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Principio y anulación de fuentes</a></li>
+          <li><a href="#s3-2">3.2 Fuentes de igual vs. distinta frecuencia</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Circuitos con fuentes controladas</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Ejemplo resuelto: motor DC serie</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Bloque 1 · Tema 3</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Técnicas de cálculo de tensiones y corrientes en AC</h1>
+        <p class="doc-subtitle">Modelado de amperímetros y voltímetros ideales, reducción de impedancias (método SPR), teorema de superposición a igual y distinta frecuencia, y resolución de circuitos con fuentes controladas.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Aparatos de medida ideales</h2>
+
+        <p>En el análisis de circuitos de la asignatura, los instrumentos de medida básicos se consideran <strong>ideales</strong> y miden exclusivamente el <strong>valor eficaz (módulo)</strong> de la magnitud, sin proporcionar información sobre el ángulo de fase.</p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Amperímetro ideal (A)</h4>
+            <p>Se conecta <strong>en serie</strong> con la rama cuya corriente se mide. Su impedancia interna es nula ($\bar{Z}_A \to 0$), por lo que a efectos de cálculo se comporta como un <strong>cortocircuito</strong>.</p>
+            <p>Lectura: $A = |\bar{I}| = I$ [$\text{A}$].</p>
+          </div>
+          <div class="mini-card">
+            <h4>Voltímetro ideal (V)</h4>
+            <p>Se conecta <strong>en paralelo</strong> entre los dos puntos cuya tensión se mide. Su impedancia interna es infinita ($\bar{Z}_V \to \infty$), por lo que a efectos de cálculo se comporta como un <strong>circuito abierto</strong>.</p>
+            <p>Lectura: $V = |\bar{U}| = U$ [$\text{V}$].</p>
+          </div>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">Trampa habitual en test de parcial</div>
+          <p>Recuerda que un amperímetro y un voltímetro <strong>nunca dan signos ni ángulos</strong>: si $\bar{I} = 10\angle -120^\circ\ \text{A}$, el amperímetro marca simplemente $10\ \text{A}$. Si un problema te da la lectura de un voltímetro ($V = 100\ \text{V}$), solo conoces el módulo $|\bar{V}| = 100\ \text{V}$.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Impedancias equivalentes y método SPR</h2>
+
+        <h3 id="s2-1">2.1. Asociación serie, paralelo y divisores</h3>
+        <p>Un dipolo pasivo compuesto únicamente por impedancias (sin fuentes independientes ni acoplamientos externos) puede reducirse a una única impedancia equivalente $\bar{Z}_{\text{eq}}$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Combinación serie y paralelo de impedancias</span>
+          $$\text{Serie: } \bar{Z}_{\text{eq}} = \sum_{k=1}^{N} \bar{Z}_k \qquad\qquad \text{Paralelo: } \bar{Y}_{\text{eq}} = \sum_{k=1}^{N} \bar{Y}_k \implies \bar{Z}_{\text{eq}} = \frac{1}{\sum_{k=1}^{N} \frac{1}{\bar{Z}_k}}$$
+        </div>
+
+        <p>Para el caso particular de dos impedancias en paralelo: $\bar{Z}_p = \frac{\bar{Z}_1 \bar{Z}_2}{\bar{Z}_1 + \bar{Z}_2}$. Como consecuencia directa se obtienen las fórmulas de los <strong>divisores fasoriales</strong>:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Divisor de tensión (serie) y divisor de corriente (paralelo)</span>
+          $$\bar{U}_k = \frac{\bar{Z}_k}{\sum_{j=1}^n \bar{Z}_j}\,\bar{U} \qquad\qquad \bar{I}_k = \frac{\bar{Y}_k}{\sum_{j=1}^n \bar{Y}_j}\,\bar{I} \;\xrightarrow{\text{2 ramas}}\; \bar{I}_1 = \frac{\bar{Z}_2}{\bar{Z}_1 + \bar{Z}_2}\,\bar{I}$$
+        </div>
+
+        <h3 id="s2-2">2.2. Método SPR («Saltar, Pasear y Recoger») para circuitos con 1 sola fuente</h3>
+        <p>Cuando un circuito lineal contiene <strong>una única fuente independiente</strong> y todas las impedancias pueden asociarse en serie/paralelo, resulta mucho más rápido que resolver un sistema de mallas aplicar el método <strong>SPR</strong>:</p>
+        <ol>
+          <li><strong>Saltar (reducir):</strong> agrupa impedancias desde el extremo más alejado de la fuente hasta obtener una única $\bar{Z}_{\text{eq}}$ vista desde la fuente.</li>
+          <li><strong>Pasear (calcular la total):</strong> obtén la corriente total suministrada por la fuente: $\bar{I} = \bar{E}/\bar{Z}_{\text{eq}}$.</li>
+          <li><strong>Recoger (deshacer):</strong> retrocede paso a paso aplicando la Ley de Ohm y divisores para recuperar tensiones y corrientes de cada rama.</li>
+        </ol>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3>Ejemplo 3.1 — Resolución por SPR del circuito RLC</h3>
+            <span class="problem-points">1 sola fuente</span>
+          </div>
+          <div class="statement">
+            <p>Resuelve el circuito del Tema 2 ($\bar{E} = 230\angle 0^\circ\ \text{V}$, $R = 3\ \Omega$ en serie con el paralelo de $-jX_C = -j41{,}7\ \Omega$ y $\bar{Z}_L = 20 + j15\ \Omega$) usando el método de impedancias equivalentes (SPR).</p>
+          </div>
+          <div class="solution-body">
+            <p><strong>1. Impedancia del paralelo:</strong></p>
+            <p>$$\bar{Z}_P = \frac{\bar{Z}_L (-jX_C)}{\bar{Z}_L - jX_C} = \frac{(20 + j15)(-j41{,}7)}{20 + j(15 - 41{,}7)} = \frac{625{,}5 - j834}{20 - j26{,}7} = 31{,}25\angle 0{,}04^\circ\ \Omega \approx 31{,}25 + j0{,}02\ \Omega$$</p>
+            <p><strong>2. Impedancia total y corriente de fuente:</strong></p>
+            <p>$$\bar{Z}_{\text{eq}} = R + \bar{Z}_P = 34{,}25 + j0{,}02\ \Omega \implies \bar{I} = \frac{\bar{E}}{\bar{Z}_{\text{eq}}} = \frac{230\angle 0^\circ}{34{,}25\angle 0{,}03^\circ} = 6{,}715\angle -0{,}03^\circ\ \text{A}$$</p>
+            <p><strong>3. Deshacer para hallar $\bar{V}_L$, $\bar{I}_C$ e $\bar{I}_L$:</strong></p>
+            <div class="final-answer">
+              $$\bar{V}_L = \bar{Z}_P\,\bar{I} = 209{,}8\angle 0{,}01^\circ\ \text{V}, \qquad \bar{I}_C = \frac{\bar{V}_L}{-jX_C} = 5{,}03\angle 90^\circ\ \text{A}, \qquad \bar{I}_L = \frac{\bar{V}_L}{\bar{Z}_L} = 8{,}39\angle -36{,}87^\circ\ \text{A}$$
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Teorema de superposición</h2>
+
+        <h3 id="s3-1">3.1. Principio de linealidad y anulación de fuentes</h3>
+        <p>Un circuito es <strong>lineal</strong> si cumple las propiedades de aditividad ($f(x+y)=f(x)+f(y)$) y homogeneidad ($f(kx)=kf(x)$), lo cual ocurre si y solo si está compuesto únicamente por elementos lineales. El <strong>teorema de superposición</strong> establece que la respuesta (tensión o corriente) debida a varias fuentes independientes actuando simultáneamente es la suma de las respuestas producidas por cada fuente actuando por separado mientras las demás fuentes independientes se <strong>anulan</strong>:</p>
+
+        <ul>
+          <li><strong>Anular una fuente de tensión independiente</strong> ($\bar{E} = 0$) $\longrightarrow$ sustituirla por un <strong>cortocircuito</strong>.</li>
+          <li><strong>Anular una fuente de corriente independiente</strong> ($\bar{J} = 0$) $\longrightarrow$ sustituirla por un <strong>circuito abierto</strong>.</li>
+          <li><strong>Fuentes controladas:</strong> ¡NUNCA se anulan! Deben permanecer siempre activas en todos los subcircuitos.</li>
+        </ul>
+
+        <h3 id="s3-2">3.2. Caso A (misma frecuencia) vs. Caso B (distinta frecuencia)</h3>
+
+        <figure>
+          <svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Superposición con fuente de tensión y fuente de corriente">
+            <!-- Subcircuito 1 -->
+            <g transform="translate(15, 10)">
+              <rect x="0" y="0" width="315" height="155" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.4"/>
+              <text x="157" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="#0f172a">Subcircuito 1: solo Ē activa (J̄ = 0 → abierto)</text>
+              <circle cx="45" cy="90" r="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="45" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Ē</text>
+              <text x="33" y="68" font-size="13" font-weight="700" fill="#dc2626">+</text>
+              <line x1="45" y1="72" x2="45" y2="48" stroke="#1d4ed8" stroke-width="1.8"/>
+              <line x1="45" y1="48" x2="85" y2="48" stroke="#1d4ed8" stroke-width="1.8"/>
+              <rect x="85" y="40" width="38" height="16" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text x="104" y="34" text-anchor="middle" font-size="10.5" fill="#1e293b">RA</text>
+              <line x1="123" y1="48" x2="265" y2="48" stroke="#1d4ed8" stroke-width="1.8"/>
+              <!-- RV -->
+              <line x1="158" y1="48" x2="158" y2="70" stroke="#1d4ed8" stroke-width="1.8"/>
+              <rect x="150" y="70" width="16" height="36" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text x="138" y="92" font-size="10.5" fill="#1e293b">RV</text>
+              <line x1="158" y1="106" x2="158" y2="132" stroke="#1d4ed8" stroke-width="1.8"/>
+              <!-- RL + XL -->
+              <line x1="215" y1="48" x2="215" y2="62" stroke="#1d4ed8" stroke-width="1.8"/>
+              <rect x="208" y="62" width="14" height="24" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <path d="M215,86 C225,86 225,95 215,95 C225,95 225,104 215,104 C225,104 225,113 215,113" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+              <line x1="215" y1="113" x2="215" y2="132" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text x="237" y="92" font-size="10.5" fill="#1e293b">ZL</text>
+              <!-- Circuito abierto J -->
+              <line x1="265" y1="48" x2="265" y2="75" stroke="#1d4ed8" stroke-width="1.8"/>
+              <circle cx="265" cy="75" r="3" fill="#dc2626"/>
+              <circle cx="265" cy="105" r="3" fill="#dc2626"/>
+              <line x1="265" y1="105" x2="265" y2="132" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text x="285" y="94" font-size="10" font-weight="600" fill="#dc2626">Abierto</text>
+              <!-- Base -->
+              <line x1="45" y1="108" x2="45" y2="132" stroke="#1d4ed8" stroke-width="1.8"/>
+              <line x1="45" y1="132" x2="265" y2="132" stroke="#1d4ed8" stroke-width="1.8"/>
+            </g>
+
+            <!-- Subcircuito 2 -->
+            <g transform="translate(350, 10)">
+              <rect x="0" y="0" width="315" height="155" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.4"/>
+              <text x="157" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="#0f172a">Subcircuito 2: solo J̄ activa (Ē = 0 → corto)</text>
+              <!-- Cortocircuito E -->
+              <line x1="45" y1="48" x2="45" y2="132" stroke="#dc2626" stroke-width="2.4"/>
+              <text x="24" y="94" font-size="10" font-weight="600" fill="#dc2626">Corto</text>
+              <line x1="45" y1="48" x2="85" y2="48" stroke="#1d4ed8" stroke-width="1.8"/>
+              <rect x="85" y="40" width="38" height="16" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text x="104" y="34" text-anchor="middle" font-size="10.5" fill="#1e293b">RA</text>
+              <line x1="123" y1="48" x2="265" y2="48" stroke="#1d4ed8" stroke-width="1.8"/>
+              <!-- RV -->
+              <line x1="158" y1="48" x2="158" y2="70" stroke="#1d4ed8" stroke-width="1.8"/>
+              <rect x="150" y="70" width="16" height="36" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text x="138" y="92" font-size="10.5" fill="#1e293b">RV</text>
+              <line x1="158" y1="106" x2="158" y2="132" stroke="#1d4ed8" stroke-width="1.8"/>
+              <!-- RL + XL -->
+              <line x1="215" y1="48" x2="215" y2="62" stroke="#1d4ed8" stroke-width="1.8"/>
+              <rect x="208" y="62" width="14" height="24" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <path d="M215,86 C225,86 225,95 215,95 C225,95 225,104 215,104 C225,104 225,113 215,113" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+              <line x1="215" y1="113" x2="215" y2="132" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text x="234" y="92" font-size="10.5" fill="#1e293b">ZL</text>
+              <!-- Fuente J -->
+              <line x1="265" y1="48" x2="265" y2="72" stroke="#1d4ed8" stroke-width="1.8"/>
+              <circle cx="265" cy="90" r="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="265" y1="78" x2="265" y2="98" stroke="#1d4ed8" stroke-width="2"/>
+              <polygon points="265,102 260,94 270,94" fill="#1d4ed8"/>
+              <line x1="265" y1="108" x2="265" y2="132" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text x="292" y="94" font-size="12" font-weight="700" fill="#1d4ed8">J̄</text>
+              <!-- Base -->
+              <line x1="45" y1="132" x2="265" y2="132" stroke="#1d4ed8" stroke-width="1.8"/>
+            </g>
+          </svg>
+          <figcaption>Figura 3.1 — Descomposición por superposición de un circuito con una fuente de tensión $\bar{E}$ y una fuente de corriente $\bar{J}$.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario</th>
+                <th>¿Se pueden sumar fasores?</th>
+                <th>Expresión temporal total</th>
+                <th>Valor eficaz total (lectura de A o V)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Misma frecuencia</strong> ($f_1 = f_2 = 50\ \text{Hz}$)</td>
+                <td><span class="pill pill-green">Sí</span>: $\bar{I} = \bar{I}_1 + \bar{I}_2$, $\bar{V} = \bar{V}_1 + \bar{V}_2$</td>
+                <td>Una única sinusoide a $50\ \text{Hz}$ con módulo $|\bar{I}_1 + \bar{I}_2|$</td>
+                <td>$I = |\bar{I}_1 + \bar{I}_2|$</td>
+              </tr>
+              <tr>
+                <td><strong>Distinta frecuencia</strong> ($f_1 = 50\ \text{Hz}$, $f_2 = 150\ \text{Hz}$)</td>
+                <td><span class="pill pill-red">NO</span> ($\bar{I} \neq \bar{I}_1 + \bar{I}_2$)</td>
+                <td>$i(t) = i_1(t) + i_2(t)$ (suma de dos sinusoides de distinta $f$)</td>
+                <td>$I = \sqrt{I_1^2 + I_2^2}$, $\quad V = \sqrt{V_1^2 + V_2^2}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-error">
+          <div class="box-title">Error fatal en superposición con distintas frecuencias</div>
+          <p>Al resolver el subcircuito a $f_2 = 150\ \text{Hz}$ ($3\times 50\ \text{Hz}$), <strong>recalcula primero todas las reactancias</strong> ($X_{L,150} = 3\,X_{L,50}$). Y al final <strong>nunca sumes los fasores</strong> $\bar{I}_1 + \bar{I}_2$: suma las ondas en el tiempo $i(t) = i_1(t) + i_2(t)$ y calcula el RMS cuadráticamente $I = \sqrt{I_1^2 + I_2^2}$. Asimismo, recuerda que <strong>la superposición NO se aplica a potencias</strong> (la potencia es cuadrática, no lineal).</p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3>Ejemplo 3.2 — Comparación: superposición a igual vs. distinta frecuencia</h3>
+            <span class="problem-points">Caso de clase</span>
+          </div>
+          <div class="statement">
+            <p>En el circuito de la Figura 3.1 ($R_A = 0{,}001\ \Omega$, $R_V = 1000\ \Omega$, $R_L = 1\ \Omega$, $X_{L,50} = 1\ \Omega$), $\bar{E} = 220\angle 0^\circ\ \text{V}$ ($50\ \text{Hz}$) y $\bar{J} = 1000\angle 45^\circ\ \text{A}$. Compara la corriente total $I$ y tensión $V$ cuando $\bar{J}$ opera a: <strong>(a)</strong> $f = 50\ \text{Hz}$ y <strong>(b)</strong> $f = 150\ \text{Hz}$.</p>
+          </div>
+          <div class="solution-body">
+            <p><strong>Subcircuito 1 (solo $\bar{E}$ a $50\ \text{Hz}$):</strong> $\bar{I}_1 = 155{,}47\angle -44{,}9^\circ\ \text{A}$, $\bar{V}_1 = 219{,}8\angle 0{,}028^\circ\ \text{V}$.</p>
+            <p><strong>(a) Si $\bar{J}$ es de $50\ \text{Hz}$:</strong> en el subcircuito 2 se obtiene $\bar{I}_2 = 999{,}49\angle 45{,}03^\circ\ \text{A}$, $\bar{V}_2 = 0{,}9995\angle -134{,}9^\circ\ \text{V}$. Sumando fasores:</p>
+            <p>$$\bar{I} = \bar{I}_1 + \bar{I}_2 = 1011{,}7\angle 36{,}2^\circ\ \text{A} \implies I = 1011{,}7\ \text{A}; \qquad \bar{V} = \bar{V}_1 + \bar{V}_2 = 219{,}09\angle -0{,}157^\circ\ \text{V}$$</p>
+            <p><strong>(b) Si $\bar{J}$ es de $150\ \text{Hz}$:</strong> con $X_{L,150} = 3\ \Omega$ resulta $\bar{I}_2 = 999{,}79\angle 45{,}02^\circ\ \text{A}$, $\bar{V}_2 = 0{,}9998\angle -134{,}9^\circ\ \text{V}$. No se suman fasores; los valores eficaces son:</p>
+            <div class="final-answer">
+              $$I = \sqrt{155{,}47^2 + 999{,}79^2} = 1011{,}8\ \text{A}, \qquad V = \sqrt{219{,}8^2 + 0{,}9998^2} = 219{,}8\ \text{V}$$
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Circuitos con fuentes controladas</h2>
+
+        <p>Las <strong>fuentes controladas</strong> (representadas habitualmente por un rombo $\diamond$) modelan dispositivos acoplados como motores eléctricos, amplificadores o transistores. Para resolver circuitos que las contienen se aplican las mismas leyes de Kirchhoff, añadiendo la <strong>ecuación de control</strong> que relaciona la variable controlada con su variable de mando.</p>
+
+        <h3 id="s4-1">4.1. Ejemplo resuelto: motor de corriente continua con excitación serie</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3>Ejemplo 3.3 — Motor serie (Exercise 12 de clase)</h3>
+            <span class="problem-points">Fuente controlada de tensión</span>
+          </div>
+          <div class="statement">
+            <p>El circuito equivalente de un motor con conexión serie consta de una tensión de alimentación $u(t)$ conectada en serie con $R_f = 18\ \Omega$, $L_f = 0{,}18\ \text{H}$, $R_i = 2\ \Omega$, $L_i = 0{,}02\ \text{H}$ y una fuente de tensión controlada (fuerza contraelectromotriz) $e(t) = K\omega_m i_f(t)$, con $K = 0{,}05$ y $\omega_m$ la velocidad mecánica. Halla la corriente absorbida $i_f(t)$ en tres casos:<br/>
+            <strong>1)</strong> Alimentación DC $u = 100\ \text{V}$ con el motor bloqueado ($\omega_m = 0$).<br/>
+            <strong>2)</strong> Alimentación DC $u = 100\ \text{V}$ girando a $\omega_m = 400\ \text{rad/s}$.<br/>
+            <strong>3)</strong> Alimentación AC $U = 100\angle 0^\circ\ \text{V}$ a $50\ \text{Hz}$ girando a $\omega_m = 400\ \text{rad/s}$.</p>
+          </div>
+          <div class="solution-body">
+            <p><strong>Caso 1 (DC, $\omega_m = 0$):</strong> En DC las bobinas son cortocircuitos y $e = 0$. Aplicando KVL:</p>
+            <p>$$100 = (R_f + R_i) I_f = (18 + 2) I_f \implies I_f = \frac{100}{20} = 5\ \text{A}$$</p>
+            <p><strong>Caso 2 (DC, $\omega_m = 400\ \text{rad/s}$):</strong> La fuente controlada vale $e = 0{,}05 \cdot 400 \cdot I_f = 20\,I_f$ (equivale a una resistencia adicional de $20\ \Omega$). Aplicando KVL:</p>
+            <p>$$100 = (18 + 2) I_f + 20 I_f = 40 I_f \implies I_f = \frac{100}{40} = 2{,}5\ \text{A}$$</p>
+            <p><strong>Caso 3 (AC $50\ \text{Hz}$, $\omega_m = 400\ \text{rad/s}$):</strong> En fasores, $\omega = 100\pi\ \text{rad/s}$, $L_{\text{tot}} = 0{,}18 + 0{,}02 = 0{,}20\ \text{H} \Rightarrow X_{\text{tot}} = 100\pi \cdot 0{,}20 = 20\pi \approx 62{,}83\ \Omega$. La KVL es:</p>
+            <p>$$\bar{U} = (R_f + R_i + K\omega_m + jX_{\text{tot}})\bar{I}_f = (40 + j62{,}83)\bar{I}_f = 74{,}48\angle 57{,}52^\circ\,\bar{I}_f$$</p>
+            <div class="final-answer">
+              $$\text{1) } i_f(t) = 5\ \text{A} \qquad\text{2) } i_f(t) = 2{,}5\ \text{A} \qquad\text{3) } \bar{I}_f = \frac{100\angle 0^\circ}{74{,}48\angle 57{,}52^\circ} = 1{,}34\angle -57{,}52^\circ\ \text{A}$$
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Monofásicos 3</h4>
+          <details>
+            <summary>1. ¿Cuándo NO se puede aplicar directamente el método SPR de impedancias equivalentes?</summary>
+            <div class="quiz-ans">Cuando hay <strong>más de una fuente independiente</strong> (salvo que primero apliques superposición), cuando existen <strong>fuentes controladas</strong> que impiden reducir por serie/paralelo, o cuando la red forma puentes/acoplamientos que no se reducen a asociaciones serie-paralelo simples.</div>
+          </details>
+          <details>
+            <summary>2. En un circuito alimentado por una fuente DC ($I_0 = 3\ \text{A}$) y una fuente AC de $50\ \text{Hz}$ ($I_1 = 4\ \text{A}$), ¿cuánto marca un amperímetro ideal?</summary>
+            <div class="quiz-ans">Al ser frecuencias distintas ($0\ \text{Hz}$ y $50\ \text{Hz}$), el valor eficaz total es $I = \sqrt{3^2 + 4^2} = 5\ \text{A}$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Monofásicos 3 — Técnicas de Cálculo de u e i
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Aparatos ideales (solo RMS)</h4>
+            <ul>
+              <li><strong>Amperímetro (A):</strong> serie, cortocircuito ($\bar{Z}_A=0$), mide $|\bar{I}|$.</li>
+              <li><strong>Voltímetro (V):</strong> paralelo, abierto ($\bar{Z}_V=\infty$), mide $|\bar{U}|$.</li>
+              <li>No aportan fase ni signo.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Impedancias equivalentes y SPR</h4>
+            <ul>
+              <li>Serie: $\bar{Z}_{\text{eq}} = \sum \bar{Z}_k$.</li>
+              <li>Paralelo: $\bar{Z}_p = \frac{\bar{Z}_1\bar{Z}_2}{\bar{Z}_1+\bar{Z}_2}$ (o $\bar{Y}_{\text{eq}} = \sum \bar{Y}_k$).</li>
+              <li>Divisores: $\bar{U}_k = \frac{\bar{Z}_k}{\sum \bar{Z}_j}\bar{U}$; $\bar{I}_1 = \frac{\bar{Z}_2}{\bar{Z}_1+\bar{Z}_2}\bar{I}$.</li>
+              <li><strong>SPR:</strong> reducir → hallar $\bar{I} = \bar{E}/\bar{Z}_{\text{eq}}$ → deshacer.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Teorema de superposición</h4>
+            <ul>
+              <li>Anular $\bar{E}=0$ → <strong>corto</strong>; anular $\bar{J}=0$ → <strong>abierto</strong>.</li>
+              <li><strong>Igual $f$:</strong> sumar fasores ($\bar{I} = \bar{I}_1 + \bar{I}_2$).</li>
+              <li><strong>Distinta $f$:</strong> recalcular $X_L, X_C$; sumar $i(t) = i_1(t)+i_2(t)$; RMS $I = \sqrt{I_1^2+I_2^2}$.</li>
+              <li>Nunca aplicar a potencias ni anular fuentes controladas.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Árbol de la Electrotecnia (solo impedancias)</h4>
+            <ul>
+              <li>1) Circuito simple (KCL + KVL / método Flash).</li>
+              <li>2) 1 sola fuente → Impedancias equivalentes (SPR).</li>
+              <li>3) Varias fuentes → Superposición (o Método de los Nudos).</li>
+              <li>4) Fuentes controladas → KVL/KCL + ecuación de control.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

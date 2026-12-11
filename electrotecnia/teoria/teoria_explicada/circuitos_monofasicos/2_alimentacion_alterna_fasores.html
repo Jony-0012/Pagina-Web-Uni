@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monofásicos 2 — Alimentación Alterna y Análisis Fasorial | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Monofásicos 2<br/>Alterna y Fasores</h2>
+      <p>Señales sinusoidales, RMS e impedancias</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Señales alternas y valor eficaz</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Parámetros de una onda sinusoidal</a></li>
+          <li><a href="#s1-2">1.2 Valor eficaz (RMS) general</a></li>
+          <li><a href="#s1-3">1.3 Ejemplos de cálculo de RMS</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Representación fasorial</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Definición de fasor e identidad de Euler</a></li>
+          <li><a href="#s2-2">2.2 Dominio temporal vs. fasorial</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Impedancia y Ley de Ohm generalizada</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 R, L y C en régimen sinusoidal</a></li>
+          <li><a href="#s3-2">3.2 Impedancia y admitancia complejas</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Resolución en AC y efecto de la frecuencia</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Ejemplo resuelto a 50 Hz</a></li>
+          <li><a href="#s4-2">4.2 Variación de reactancias con f</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Bloque 1 · Tema 2</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Circuitos con alimentación alterna y método fasorial</h1>
+        <p class="doc-subtitle">Caracterización de ondas periódicas, valor eficaz (RMS), paso al dominio fasorial, impedancias complejas y resolución de circuitos monofásicos en régimen permanente sinusoidal.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Señales alternas sinusoidales y valor eficaz (RMS)</h2>
+
+        <h3 id="s1-1">1.1. ¿Por qué AC? Parámetros de una onda sinusoidal</h3>
+        <p>El sistema eléctrico opera en corriente alterna (AC) porque permite elevar y reducir tensiones eficientemente con transformadores para transportar energía a largas distancias. Además, las sinusoides son las únicas señales que, al atravesar cualquier sistema lineal invariante en el tiempo (LTI), siguen siendo sinusoides de la misma frecuencia. La frecuencia de red ($50\ \text{Hz}$ en Europa, $60\ \text{Hz}$ en América) equilibra el parpadeo luminoso (<span class="cat-term">parpelleig</span>, a frecuencias bajas) y las pérdidas magnéticas/reactivas (a frecuencias altas).</p>
+
+        <p>Toda magnitud alterna sinusoidal $x(t)$ (tensión $u(t)$ o corriente $i(t)$) se expresa mediante la función coseno:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Expresión temporal estándar en Electrotecnia</span>
+          $$x(t) = X_p \cos\!\left(\frac{2\pi}{T}t + \alpha_0\right) = \sqrt{2}\,X\cos(\omega t + \alpha_0)$$
+        </div>
+
+        <ul>
+          <li>$X_p$: <strong>valor de pico</strong> o máximo [$\text{V}$ o $\text{A}$].</li>
+          <li>$X = X_p / \sqrt{2}$: <strong>valor eficaz (RMS)</strong> [$\text{V}$ o $\text{A}$].</li>
+          <li>$T$ [$\text{s}$]: <strong>periodo</strong>; $f = 1/T$ [$\text{Hz}$]: <strong>frecuencia</strong>; $\omega = 2\pi f = 2\pi/T$ [$\text{rad/s}$]: <strong>pulsación o frecuencia angular</strong>.</li>
+          <li>$\alpha_0 = -\omega t_0$ [$\text{rad}$ o grados]: <strong>ángulo de fase inicial</strong>, donde $t_0$ es el instante del máximo positivo más próximo al origen ($\omega t_0 + \alpha_0 = 0$).</li>
+        </ul>
+
+        <div class="box box-industry">
+          <div class="box-title">Ejemplo de red doméstica europea (230 V, 50 Hz)</div>
+          <p>Una tensión sinusoidal con valor de pico $U_p = 325{,}27\ \text{V}$, periodo $T = 20\ \text{ms}$ y primer máximo en $t_0 = 3{,}33\ \text{ms}$ tiene:</p>
+          <p>$$U = \frac{325{,}27}{\sqrt{2}} = 230\ \text{V}, \quad f = \frac{1}{0{,}020} = 50\ \text{Hz}, \quad \omega = 100\pi\ \text{rad/s}, \quad \alpha_0 = -\omega t_0 = -\frac{\pi}{3}\ \text{rad} = -60^\circ$$</p>
+          <p>Por tanto: $u(t) = \sqrt{2}\cdot 230\cos(100\pi t - \pi/3)\ \text{V}$.</p>
+        </div>
+
+        <h3 id="s1-2">1.2. Definición general de valor eficaz (RMS)</h3>
+        <p>El <strong>valor eficaz</strong> (<span class="cat-term">valor eficaç</span>, <em>Root Mean Square</em>) de cualquier señal periódica $g(t)$ de periodo $T$ se define como el valor de la corriente (o tensión) continua constante que disiparía exactamente la misma potencia media en una resistencia $R$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Valor eficaz general y factor de cresta (amplitud)</span>
+          $$G = \sqrt{\frac{1}{T}\int_{T} g^2(t)\,\mathrm{d}t} \qquad\qquad F_{\text{Amp}} = \frac{|G_p|}{G}$$
+        </div>
+
+        <p>En efecto, $P = \frac{1}{T}\int_T R i^2(t)\,\mathrm{d}t = R\left(\frac{1}{T}\int_T i^2(t)\,\mathrm{d}t\right) = R I^2$. Para una onda sinusoidal pura, usando $\cos^2\theta = \frac{1}{2} + \frac{1}{2}\cos(2\theta)$, se demuestra que $G = G_p/\sqrt{2}$ y por tanto $F_{\text{Amp,sin}} = \sqrt{2}$.</p>
+
+        <p>Para una señal periódica descompuesta en <strong>Serie de Fourier</strong> (como la corriente de una carga no lineal) $i(t) = I_0 + \sum_{n=1}^\infty \sqrt{2}\,I_n\cos(n\omega t + \alpha_{0n})$, gracias a la ortogonalidad de los armónicos:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Valor eficaz de una señal con armónicos (Teorema de Parseval)</span>
+          $$I = \sqrt{I_0^2 + \sum_{n=1}^{\infty} I_n^2}$$
+        </div>
+
+        <h3 id="s1-3">1.3. Ejemplos resueltos de cálculo de valor eficaz</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3>Ejemplo 2.1 — Onda periódica definida a trozos</h3>
+            <span class="problem-points">Integración directa</span>
+          </div>
+          <div class="statement">
+            <p>Calcula el valor eficaz $V$ de la tensión periódica de periodo $T = 3\ \text{s}$ definida por: $v(t) = 4t$ para $0 \le t \le 1$; $v(t) = 0$ para $1 < t \le 2$; y $v(t) = -4(t-2)$ para $2 < t \le 3$.</p>
+          </div>
+          <div class="solution-body">
+            <p>$$V^2 = \frac{1}{3}\left[\int_0^1 (4t)^2\,\mathrm{d}t + \int_1^2 0\,\mathrm{d}t + \int_2^3 \big(-4(t-2)\big)^2\,\mathrm{d}t\right] = \frac{1}{3}\left(\left[\frac{16t^3}{3}\right]_0^1 + \left[\frac{16(t-2)^3}{3}\right]_2^3\right) = \frac{1}{3}\left(\frac{16}{3} + \frac{16}{3}\right) = \frac{32}{9}$$</p>
+            <div class="final-answer">$$V = \sqrt{\frac{32}{9}} = \frac{4\sqrt{2}}{3} \approx 1{,}886\ \text{V}$$</div>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3>Ejemplo 2.2 — Tren de pulsos rectangulares (PWM) y señal con armónicos</h3>
+            <span class="problem-points">Examen tipo test</span>
+          </div>
+          <div class="statement">
+            <p><strong>(a)</strong> Una fuente alimenta una resistencia $R = 10\ \Omega$ con una onda rectangular de amplitud $U_a = 20\ \text{V}$ activa durante una fracción $dT$ de cada periodo $T$. ¿Qué ciclo de trabajo $d$ se necesita para disipar $P = 30\ \text{W}$?<br/>
+            <strong>(b)</strong> Calcula el valor eficaz de $i(t) = 10 + \sqrt{2}\cdot 5\cos(\omega t + \alpha_0) + \sqrt{2}\cdot 2{,}5\cos(3\omega t + \alpha_{03})\ \text{A}$.</p>
+          </div>
+          <div class="solution-body">
+            <p><strong>(a)</strong> El valor eficaz de la onda rectangular es $U_{a,\text{ef}} = \sqrt{\frac{1}{T}\int_0^{dT} U_a^2\,\mathrm{d}t} = U_a\sqrt{d}$. La potencia disipada es:</p>
+            <p>$$P = \frac{U_{a,\text{ef}}^2}{R} = \frac{U_a^2}{R}\,d \implies 30 = \frac{20^2}{10}\,d = 40\,d \implies d = 0{,}75\ (75\%)$$</p>
+            <p><strong>(b)</strong> Identificando $I_0 = 10\ \text{A}$, $I_1 = 5\ \text{A}$ e $I_3 = 2{,}5\ \text{A}$ (¡fíjate que ya llevan el $\sqrt{2}$ delante!):</p>
+            <div class="final-answer">$$I = \sqrt{10^2 + 5^2 + 2{,}5^2} = \sqrt{131{,}25} \approx 11{,}46\ \text{A}$$</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Representación fasorial</h2>
+
+        <h3 id="s2-1">2.1. Definición de fasor mediante la identidad de Euler</h3>
+        <p>En régimen permanente sinusoidal, derivar e integrar funciones coseno complica enormemente las ecuaciones diferenciales. Usando la <strong>identidad de Euler</strong> ($e^{j\theta} = \cos\theta + j\sin\theta$), reescribimos cualquier onda sinusoidal como la parte real de un vector giratorio en el plano complejo:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Paso del dominio temporal al dominio fasorial</span>
+          $$u(t) = \sqrt{2}\,U\cos(\omega t + \alpha_0) = \sqrt{2}\,\operatorname{Re}\!\left\{U e^{j\alpha_0} e^{j\omega t}\right\} \quad\Longleftrightarrow\quad \bar{U} = U e^{j\alpha_0} = U\angle\alpha_0 = U(\cos\alpha_0 + j\sin\alpha_0)$$
+        </div>
+
+        <p>El <strong>fasor</strong> $\bar{U}$ (o $\underline{U}$ en las transparencias de clase) es un número complejo fijo cuyo <strong>módulo</strong> es el <strong>valor eficaz</strong> $U$ y cuyo <strong>argumento</strong> es la <strong>fase inicial</strong> $\alpha_0$. Al multiplicarlo por $e^{j\omega t}$ rota en sentido antihorario a velocidad angular $\omega$, y su proyección sobre el eje real multiplicada por $\sqrt{2}$ reproduce $u(t)$ en cada instante.</p>
+
+        <figure>
+          <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relación entre la onda sinusoidal temporal y el fasor en el plano complejo">
+            <!-- Plano temporal (izquierda) -->
+            <g transform="translate(25, 15)">
+              <text x="135" y="14" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">Dominio temporal u(t)</text>
+              <line x1="20" y1="105" x2="265" y2="105" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="40" y1="28" x2="40" y2="180" stroke="#64748b" stroke-width="1.5"/>
+              <text x="268" y="109" font-size="12" fill="#475569">t</text>
+              <text x="32" y="34" font-size="12" fill="#475569">u</text>
+              <!-- Coseno desplazado con alpha_0 = -60° -->
+              <path d="M40,70 C52,42 62,38 72,38 C95,38 112,105 130,145 C142,170 154,172 165,172 C188,172 204,105 222,60 C232,40 242,38 255,38" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+              <circle cx="40" cy="70" r="4" fill="#dc2626"/>
+              <text x="47" y="66" font-size="11" font-weight="600" fill="#dc2626">u(0)=√2·U·cos(α₀)</text>
+              <line x1="72" y1="38" x2="72" y2="105" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <text x="72" y="120" text-anchor="middle" font-size="11" fill="#475569">t₀</text>
+            </g>
+
+            <!-- Flecha de equivalencia -->
+            <g transform="translate(305, 100)">
+              <line x1="0" y1="0" x2="36" y2="0" stroke="#d97706" stroke-width="2.5"/>
+              <polygon points="40,0 31,-5 31,5" fill="#d97706"/>
+              <polygon points="-4,0 5,-5 5,5" fill="#d97706"/>
+            </g>
+
+            <!-- Plano complejo (derecha) -->
+            <g transform="translate(370, 15)">
+              <text x="120" y="14" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">Dominio fasorial (t = 0)</text>
+              <line x1="20" y1="105" x2="230" y2="105" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="100" y1="28" x2="100" y2="180" stroke="#64748b" stroke-width="1.5"/>
+              <text x="234" y="109" font-size="12" fill="#475569">Re</text>
+              <text x="106" y="34" font-size="12" fill="#475569">Im</text>
+              <!-- Fasor U∠(-60°) -->
+              <line x1="100" y1="105" x2="145" y2="170" stroke="#1d4ed8" stroke-width="2.6"/>
+              <polygon points="148,174 139,169 147,163" fill="#1d4ed8"/>
+              <!-- Proyección real -->
+              <line x1="100" y1="105" x2="145" y2="105" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="145" y1="105" x2="145" y2="170" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <text x="155" y="175" font-size="12" font-weight="700" fill="#1d4ed8">Ū = U·e^(jα₀)</text>
+              <text x="135" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">U·cos(α₀)</text>
+              <!-- Arco de ángulo y sentido ω -->
+              <path d="M126,105 A26,26 0 0,1 115,127" fill="none" stroke="#d97706" stroke-width="1.8"/>
+              <text x="129" y="128" font-size="11" font-weight="600" fill="#b45309">α₀</text>
+              <path d="M190,85 A55,55 0 0,0 165,48" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+              <polygon points="162,45 170,47 165,54" fill="#1d4ed8"/>
+              <text x="193" y="65" font-size="12" font-weight="700" fill="#1d4ed8">+ω</text>
+            </g>
+          </svg>
+          <figcaption>Figura 2.1 — Equivalencia entre una onda sinusoidal en el dominio temporal y su fasor complejo $\bar{U} = U\angle\alpha_0$ en $t=0$.</figcaption>
+        </figure>
+
+        <h3 id="s2-2">2.2. Diferencias clave y condición de validez</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Propiedad</th>
+                <th>Dominio temporal $f(t)$</th>
+                <th>Dominio fasorial $\bar{F}$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Naturaleza matemática</td>
+                <td>Función real dependiente del tiempo $t$</td>
+                <td>Número complejo constante (independiente de $t$)</td>
+              </tr>
+              <tr>
+                <td>Formas de escritura</td>
+                <td>$\sqrt{2}\,F\cos(\omega t + \phi)$</td>
+                <td>Exponencial $Fe^{j\phi}$, polar $F\angle\phi$, rectangular $F(\cos\phi + j\sin\phi)$</td>
+              </tr>
+              <tr>
+                <td>Derivada temporal $\frac{\mathrm{d}}{\mathrm{d}t}$</td>
+                <td>Operación diferencial</td>
+                <td>Multiplicación algebraica por $j\omega$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-error">
+          <div class="box-title">Regla de oro del análisis fasorial</div>
+          <p>El análisis fasorial <strong>solo es válido cuando la frecuencia $f$ es constante</strong> y <strong>todas las fuentes del circuito operan a la misma frecuencia</strong>. Nunca se pueden sumar fasores de frecuencias distintas (en ese caso hay que aplicar superposición y sumar en el dominio temporal).</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Impedancia compleja y Ley de Ohm generalizada</h2>
+
+        <h3 id="s3-1">3.1. Comportamiento de R, L y C en el dominio fasorial</h3>
+        <p>Al sustituir la representación fasorial en las ecuaciones diferenciales de $R$, $L$ y $C$, la derivación $\mathrm{d}/\mathrm{d}t$ se convierte en multiplicar por $j\omega$:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Elemento</th>
+                <th>Relación temporal</th>
+                <th>Relación fasorial</th>
+                <th>Impedancia $\bar{Z}$ [$\Omega$]</th>
+                <th>Desfase entre $\bar{V}$ e $\bar{I}$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Resistencia</strong> $R$</td>
+                <td>$v_R = R i_R$</td>
+                <td>$\bar{V}_R = R\,\bar{I}_R$</td>
+                <td>$\bar{Z}_R = R$</td>
+                <td>En fase ($\varphi = 0^\circ$)</td>
+              </tr>
+              <tr>
+                <td><strong>Bobina</strong> $L$</td>
+                <td>$v_L = L\frac{\mathrm{d}i_L}{\mathrm{d}t}$</td>
+                <td>$\bar{V}_L = j\omega L\,\bar{I}_L = jX_L\,\bar{I}_L$</td>
+                <td>$\bar{Z}_L = jX_L = j\omega L$</td>
+                <td>$\bar{V}_L$ <strong>adelanta</strong> $90^\circ$ a $\bar{I}_L$ ($\bar{I}_L$ retrasa)</td>
+              </tr>
+              <tr>
+                <td><strong>Condensador</strong> $C$</td>
+                <td>$i_C = C\frac{\mathrm{d}v_C}{\mathrm{d}t}$</td>
+                <td>$\bar{V}_C = \frac{1}{j\omega C}\,\bar{I}_C = -jX_C\,\bar{I}_C$</td>
+                <td>$\bar{Z}_C = -jX_C = -\frac{j}{\omega C}$</td>
+                <td>$\bar{I}_C$ <strong>adelanta</strong> $90^\circ$ a $\bar{V}_C$ ($\bar{V}_C$ retrasa)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 660 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramas fasoriales de R, L y C">
+            <!-- R -->
+            <g transform="translate(20, 12)">
+              <rect x="0" y="0" width="190" height="142" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+              <text x="95" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="#0f172a">Resistencia (φ = 0°)</text>
+              <line x1="25" y1="100" x2="170" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="65" y1="35" x2="65" y2="132" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="65" y1="100" x2="148" y2="55" stroke="#1d4ed8" stroke-width="2.4"/>
+              <polygon points="152,53 143,53 147,60" fill="#1d4ed8"/>
+              <line x1="65" y1="100" x2="120" y2="70" stroke="#dc2626" stroke-width="2.4"/>
+              <polygon points="124,68 115,68 119,75" fill="#dc2626"/>
+              <text x="155" y="55" font-size="12" font-weight="700" fill="#1d4ed8">Ū</text>
+              <text x="112" y="64" font-size="12" font-weight="700" fill="#dc2626">Ī</text>
+            </g>
+            <!-- L -->
+            <g transform="translate(235, 12)">
+              <rect x="0" y="0" width="190" height="142" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+              <text x="95" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="#0f172a">Bobina (Ī retrasa 90°)</text>
+              <line x1="25" y1="85" x2="170" y2="85" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="80" y1="32" x2="80" y2="135" stroke="#94a3b8" stroke-width="1.2"/>
+              <!-- U a +35° -->
+              <line x1="80" y1="85" x2="142" y2="45" stroke="#1d4ed8" stroke-width="2.4"/>
+              <polygon points="146,42 137,43 141,50" fill="#1d4ed8"/>
+              <!-- I a -55° -->
+              <line x1="80" y1="85" x2="112" y2="128" stroke="#dc2626" stroke-width="2.4"/>
+              <polygon points="115,132 106,128 113,123" fill="#dc2626"/>
+              <text x="150" y="45" font-size="12" font-weight="700" fill="#1d4ed8">Ū</text>
+              <text x="120" y="132" font-size="12" font-weight="700" fill="#dc2626">Ī</text>
+              <text x="115" y="99" font-size="10.5" fill="#b45309">90°</text>
+            </g>
+            <!-- C -->
+            <g transform="translate(450, 12)">
+              <rect x="0" y="0" width="190" height="142" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+              <text x="95" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="#0f172a">Condensador (Ī adelanta 90°)</text>
+              <line x1="25" y1="108" x2="170" y2="108" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="95" y1="32" x2="95" y2="135" stroke="#94a3b8" stroke-width="1.2"/>
+              <!-- U a +25° -->
+              <line x1="95" y1="108" x2="155" y2="80" stroke="#1d4ed8" stroke-width="2.4"/>
+              <polygon points="159,78 150,78 154,85" fill="#1d4ed8"/>
+              <!-- I a +115° -->
+              <line x1="95" y1="108" x2="72" y2="52" stroke="#dc2626" stroke-width="2.4"/>
+              <polygon points="70,48 78,53 70,57" fill="#dc2626"/>
+              <text x="163" y="81" font-size="12" font-weight="700" fill="#1d4ed8">Ū</text>
+              <text x="58" y="52" font-size="12" font-weight="700" fill="#dc2626">Ī</text>
+              <text x="102" y="72" font-size="10.5" fill="#b45309">90°</text>
+            </g>
+          </svg>
+          <figcaption>Figura 2.2 — Desfase fasorial entre tensión $\bar{U}$ y corriente $\bar{I}$ en una resistencia, una bobina y un condensador ideales.</figcaption>
+        </figure>
+
+        <h3 id="s3-2">3.2. Impedancia y admitancia complejas</h3>
+        <p>En general, cualquier dipolo pasivo lineal se caracteriza por su <strong>impedancia compleja</strong> $\bar{Z}$ (<span class="cat-term">impedància</span>) o su inversa, la <strong>admitancia compleja</strong> $\bar{Y}$ (<span class="cat-term">admitància</span>):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ley de Ohm generalizada, impedancia y admitancia</span>
+          $$\bar{V} = \bar{Z}\,\bar{I}, \qquad \bar{Z} = R + jX\ [\Omega], \qquad \bar{Y} = \frac{1}{\bar{Z}} = G + jB\ [\text{S} = \Omega^{-1}]$$
+        </div>
+
+        <p>Donde $R$ es la <strong>resistencia</strong>, $X$ la <strong>reactancia</strong> ($X_L = \omega L > 0$ inductiva; $-X_C = -1/(\omega C) < 0$ capacitiva), $G$ la <strong>conductancia</strong> y $B$ la <strong>susceptancia</strong>.</p>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Resolución en AC y variación con la frecuencia</h2>
+
+        <h3 id="s4-1">4.1. Ejemplo resuelto a 50 Hz</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3>Ejemplo 2.3 — Circuito monofásico RLC a 50 Hz</h3>
+            <span class="problem-points">Sistema fasorial 2×2</span>
+          </div>
+          <div class="statement">
+            <p>Una red monofásica $\bar{E} = 230\angle 0^\circ\ \text{V}$ ($f = 50\ \text{Hz}$) alimenta una línea de resistencia $R = 3\ \Omega$ conectada en serie con el paralelo de un condensador ($X_C = 41{,}7\ \Omega$) y un motor modelado por $R_L = 20\ \Omega$ en serie con $X_L = 15\ \Omega$. Plantea el sistema de ecuaciones fasoriales y obtén $\bar{I}_L, \bar{I}_C, \bar{V}_R$ y $\bar{V}_L$.</p>
+          </div>
+          <div class="solution-body">
+            <p>Aplicando el procedimiento Flash, la corriente total es $\bar{I} = \bar{I}_C + \bar{I}_L$. Escribiendo la KVL en las dos mallas que salen de la fuente:</p>
+            <p>$$-\bar{E} + R(\bar{I}_C + \bar{I}_L) + (-jX_C)\bar{I}_C = 0 \implies R\bar{I}_L + (R - jX_C)\bar{I}_C = \bar{E}$$
+            $$-\bar{E} + R(\bar{I}_C + \bar{I}_L) + (R_L + jX_L)\bar{I}_L = 0 \implies (R + R_L + jX_L)\bar{I}_L + R\bar{I}_C = \bar{E}$$</p>
+            <p>En forma matricial:</p>
+            <p>$$\begin{bmatrix} R & R - jX_C \\ R + R_L + jX_L & R \end{bmatrix} \begin{bmatrix} \bar{I}_L \\ \bar{I}_C \end{bmatrix} = \begin{bmatrix} \bar{E} \\ \bar{E} \end{bmatrix} \implies \begin{bmatrix} 3 & 3 - j41{,}7 \\ 23 + j15 & 3 \end{bmatrix} \begin{bmatrix} \bar{I}_L \\ \bar{I}_C \end{bmatrix} = \begin{bmatrix} 230\angle 0^\circ \\ 230\angle 0^\circ \end{bmatrix}$$</p>
+            <div class="final-answer">
+              $$\bar{I}_L = 8{,}39\angle -36{,}87^\circ\ \text{A}, \qquad \bar{I}_C = 5{,}03\angle 90^\circ\ \text{A}$$
+              $$\bar{V}_R = R(\bar{I}_L + \bar{I}_C) = 20{,}15\angle -0{,}03^\circ\ \text{V}, \qquad \bar{V}_L = (R_L + jX_L)\bar{I}_L = 208{,}8\angle 0{,}003^\circ\ \text{V}$$
+            </div>
+          </div>
+        </div>
+
+        <h3 id="s4-2">4.2. Efecto de cambiar la frecuencia de alimentación</h3>
+        <p>Las resistencias ideales no dependen de la frecuencia, pero las reactancias sí. Si conoces $X_{L,50}$ y $X_{C,50}$ a $50\ \text{Hz}$ y la frecuencia cambia a otro valor $f$, puedes escalar directamente sin recalcular $L$ ni $C$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Escalado de reactancias con la frecuencia</span>
+          $$X_{L,f} = X_{L,50}\cdot\frac{f}{50} \qquad\qquad X_{C,f} = X_{C,50}\cdot\frac{50}{f}$$
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">Clave de examen: frecuencia distinta de 50 Hz</div>
+          <p>Si en el Ejemplo 2.3 la alimentación pasa a $f = 250\ \text{Hz}$ ($5\times 50\ \text{Hz}$), la reactancia inductiva se multiplica por 5 ($X_L = 5 \times 15 = 75\ \Omega$) y la capacitiva se divide por 5 ($X_C = 41{,}7 / 5 = 8{,}34\ \Omega$), mientras que $R = 3\ \Omega$ y $R_L = 20\ \Omega$ permanecen intactas.</p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Monofásicos 2</h4>
+          <details>
+            <summary>1. Si $v(t) = 100\sin(100\pi t + 30^\circ)\ \text{V}$, ¿cuál es su fasor $\bar{V}$ referido al coseno?</summary>
+            <div class="quiz-ans">Primero pasamos de seno a coseno usando $\sin\theta = \cos(\theta - 90^\circ)$: $v(t) = 100\cos(100\pi t - 60^\circ)$. El valor eficaz es $V = 100/\sqrt{2} = 70{,}71\ \text{V}$, luego $\bar{V} = 70{,}71\angle -60^\circ\ \text{V}$.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué $G \neq 1/R$ en una impedancia general $\bar{Z} = R + jX$?</summary>
+            <div class="quiz-ans">Porque $\bar{Y} = \frac{1}{R + jX} = \frac{R - jX}{R^2 + X^2}$, de modo que $G = \frac{R}{R^2 + X^2}$ y $B = \frac{-X}{R^2 + X^2}$. Solo coincide $G = 1/R$ cuando $X = 0$.</div>
+          </details>
+          <details>
+            <summary>3. ¿Qué ocurre con una bobina y un condensador en el límite $f \to 0$ (DC) y $f \to \infty$?</summary>
+            <div class="quiz-ans">Para $f \to 0$: $X_L \to 0$ (cortocircuito) y $X_C \to \infty$ (circuito abierto). Para $f \to \infty$: $X_L \to \infty$ (circuito abierto) y $X_C \to 0$ (cortocircuito).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Monofásicos 2 — Alimentación Alterna y Fasores
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Onda sinusoidal y fasor</h4>
+            <ul>
+              <li>$x(t) = \sqrt{2}\,X\cos(\omega t + \alpha_0) \leftrightarrow \bar{X} = X\angle\alpha_0$.</li>
+              <li>$\omega = 2\pi f = 2\pi/T$; a $50\ \text{Hz}$, $\omega = 100\pi\ \text{rad/s}$.</li>
+              <li>$\sin(\theta) = \cos(\theta - 90^\circ)$.</li>
+              <li>Solo sumar fasores de la <strong>misma frecuencia</strong>.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Valor eficaz (RMS)</h4>
+            <ul>
+              <li>General: $G = \sqrt{\frac{1}{T}\int_T g^2(t)\,\mathrm{d}t}$.</li>
+              <li>Sinusoidal: $G = G_p/\sqrt{2}$ ($F_{\text{Amp}} = \sqrt{2}$).</li>
+              <li>Armónicos: $I = \sqrt{I_0^2 + \sum I_n^2}$.</li>
+              <li>Pulso rectangular (ciclo $d$): $U_{\text{ef}} = U_a\sqrt{d}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Impedancias y desfases</h4>
+            <ul>
+              <li>Resistencia: $\bar{Z}_R = R$ ($\varphi = 0^\circ$).</li>
+              <li>Bobina: $\bar{Z}_L = jX_L = j\omega L$ ($\bar{I}$ retrasa $90^\circ$).</li>
+              <li>Condensador: $\bar{Z}_C = -jX_C = \frac{-j}{\omega C}$ ($\bar{I}$ adelanta $90^\circ$).</li>
+              <li>$\bar{V} = \bar{Z}\bar{I}$, $\bar{Y} = 1/\bar{Z} = G + jB$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Cambio de frecuencia</h4>
+            <ul>
+              <li>$R$ no depende de $f$.</li>
+              <li>$X_{L,f} = X_{L,50}\cdot (f/50)$ (proporcional a $f$).</li>
+              <li>$X_{C,f} = X_{C,50}\cdot (50/f)$ (inversa a $f$).</li>
+              <li>Recuerda configurar la calculadora en grados/complejos.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

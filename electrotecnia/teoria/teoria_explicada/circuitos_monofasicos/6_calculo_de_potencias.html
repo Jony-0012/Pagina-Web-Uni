@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 6 — Cálculo de Potencias | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Tema 6<br/>Cálculo de Potencias</h2>
+      <p>Circuitos Monofásicos · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Potencia instantánea y convenio</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Definición y convenio de signos</a></li>
+          <li><a href="#s1-2">1.2 Elementos pasivos y CC</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Potencia en corriente alterna</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Descomposición de p(t)</a></li>
+          <li><a href="#s2-2">2.2 Ejemplo resuelto: potencia instantánea</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Potencia compleja y triángulo</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Activa, reactiva, aparente y FP</a></li>
+          <li><a href="#s3-2">3.2 Teorema de Boucherot</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Potencias en R, L, C y cargas</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Elementos pasivos y máxima potencia</a></li>
+          <li><a href="#s4-2">4.2 Impedancias frente a consumos</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Tema 6</span>
+          <span class="badge badge-slate">Circuitos Monofásicos · ETSEIB — UPC</span>
+        </div>
+        <h1>Cálculo de Potencias en Régimen Permanente Sinusoidal</h1>
+        <p class="doc-subtitle">Potencia instantánea, activa, reactiva y aparente compleja, factor de potencia, teorema de Boucherot y caracterización de dipolos por impedancia o consumo.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Potencia instantánea y convenio de signos</h2>
+
+        <h3 id="s1-1">1.1. Definición de potencia eléctrica y convenio consumidor</h3>
+        <p>La <strong>potencia eléctrica instantánea</strong> (<span class="cat-term">potència elèctrica instantània</span>) intercambiada por un dipolo en cada instante $t$ es la rapidez con la que se transfiere energía eléctrica $w(t)$. A partir de la definición de tensión ($v = dw/dq$) y corriente ($i = dq/dt$):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencia instantánea y potencia media (activa)</span>
+          $$p(t) = \frac{dw}{dt} = \frac{dw}{dq}\cdot\frac{dq}{dt} = v(t)\cdot i(t)\ [\text{W}] \qquad;\qquad P = \overline{p(t)} = \frac{1}{T}\int_{T} p(t)\,dt\ [\text{W}]$$
+        </div>
+
+        <p>Para interpretar el signo de $p(t)$ y $P$ de forma inequívoca se utiliza el <strong>convenio de signos en concordancia</strong> (o <em>convenio consumidor / receptor</em>): la flecha de corriente $i(t)$ <strong>entra por el terminal positivo</strong> ($+$) de la tensión $v(t)$ del dipolo.</p>
+
+        <figure>
+          <svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Convenio de signos en concordancia en un dipolo">
+            <rect x="30" y="30" width="130" height="110" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+            <text x="95" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Dipolo</text>
+            <!-- Terminales -->
+            <line x1="160" y1="55" x2="240" y2="55" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="160" y1="115" x2="240" y2="115" stroke="#1e293b" stroke-width="2.2"/>
+            <circle cx="240" cy="55" r="4.5" fill="#1e293b"/>
+            <circle cx="240" cy="115" r="4.5" fill="#1e293b"/>
+            <!-- Flecha corriente entrando al + -->
+            <line x1="230" y1="38" x2="180" y2="38" stroke="#dc2626" stroke-width="2.2"/>
+            <polygon points="180,38 190,33 190,43" fill="#dc2626"/>
+            <text x="205" y="29" text-anchor="middle" font-size="14" font-weight="600" fill="#dc2626">i(t)</text>
+            <!-- Polaridad v(t) -->
+            <text x="240" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">+</text>
+            <text x="240" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#1d4ed8">v(t)</text>
+            <text x="240" y="109" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">−</text>
+            <!-- Interpretación -->
+            <rect x="295" y="25" width="320" height="52" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="310" y="47" font-size="13.5" font-weight="700" fill="#15803d">Si p(t) &gt; 0 (o P &gt; 0):</text>
+            <text x="310" y="66" font-size="13" fill="#166534">El dipolo CONSUME (absorbe) potencia.</text>
+
+            <rect x="295" y="92" width="320" height="52" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="310" y="114" font-size="13.5" font-weight="700" fill="#b91c1c">Si p(t) &lt; 0 (o P &lt; 0):</text>
+            <text x="310" y="133" font-size="13" fill="#991b1b">El dipolo GENERA (cede) potencia a la red.</text>
+          </svg>
+          <figcaption><strong>Figura 1.</strong> Convenio de signos en concordancia (consumidor): la corriente entra por el terminal positivo de la tensión. Con el convenio opuesto (generador), el signo de $p(t)$ se invierte.</figcaption>
+        </figure>
+
+        <h3 id="s1-2">1.2. Elementos pasivos lineales y caso de corriente continua</h3>
+        <p>En un circuito lineal distinguimos dos tipos de elementos pasivos según cómo gestionan la energía:</p>
+        <ul>
+          <li><strong>Elemento disipativo — Resistencia ($R$):</strong> cumple $v_R(t) = R\,i_R(t)$. Por la <strong>ley de Joule</strong>, toda la energía absorbida se disipa irreversiblemente en forma de calor: $p_R(t) = R\,i_R^2(t) \ge 0$.</li>
+          <li><strong>Elementos almacenadores de energía (<span class="cat-term">elements emmagatzemadors</span>):</strong> no disipan energía neta, sino que la almacenan temporalmente y la devuelven al circuito:
+            <ul>
+              <li><strong>Bobina ($L$):</strong> $v_L(t) = L\frac{di_L}{dt} \implies w_L(t) = \int p_L(t)\,dt = \frac{1}{2}L\,i_L^2(t)$ (energía en el campo magnético).</li>
+              <li><strong>Condensador ($C$):</strong> $i_C(t) = C\frac{dv_C}{dt} \implies w_C(t) = \int p_C(t)\,dt = \frac{1}{2}C\,v_C^2(t)$ (energía en el campo eléctrico).</li>
+            </ul>
+          </li>
+        </ul>
+        <p>En <strong>corriente continua (CC)</strong>, $v(t) = V$ e $i(t) = I$ son constantes en el tiempo, por lo que la potencia instantánea coincide con la potencia media: $p(t) = P = V\cdot I$. Si el dipolo es pasivo con resistencia equivalente $R_{\text{eq}}$, entonces $P = V\cdot I = R_{\text{eq}} I^2 = V^2 / R_{\text{eq}}$.</p>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Potencia en corriente alterna sinusoidal</h2>
+
+        <h3 id="s2-1">2.1. Expresión y descomposición de la potencia instantánea $p(t)$</h3>
+        <p>En régimen permanente sinusoidal (<span class="cat-term">règim permanent sinusoïdal</span>), la tensión y la corriente en bornes del dipolo son:</p>
+        <p>$$v(t) = \sqrt{2}\,V\cos(\omega t + \alpha_V) \qquad;\qquad i(t) = \sqrt{2}\,I\cos(\omega t + \alpha_I)$$</p>
+        <p>donde $V$ e $I$ son los <strong>valores eficaces</strong> (<span class="cat-term">valors eficaços</span>) y $\varphi = \alpha_V - \alpha_I$ es el desfase entre tensión y corriente. Aplicando la identidad trigonométrica $2\cos A\cos B = \cos(A-B) + \cos(A+B)$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencia instantánea en alterna sinusoidal</span>
+          $$p(t) = v(t)\,i(t) = \underbrace{V I \cos(\alpha_V - \alpha_I)}_{P = \overline{p(t)}} + \underbrace{V I \cos(2\omega t + \alpha_V + \alpha_I)}_{\text{término oscilatorio a } 2\omega}$$
+        </div>
+
+        <p>La potencia instantánea oscila al <strong>doble de la frecuencia de red ($2\omega$)</strong> con una amplitud igual a $V\cdot I$, centrada en su valor medio $P = V I \cos\varphi$. Tomando como origen de fases la tensión ($\alpha_V = 0$, luego $\alpha_I = -\varphi$), podemos descomponer $p(t)$ en dos términos con claro significado físico:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Descomposición física en parte activa y parte reactiva ($\alpha_V = 0$)</span>
+          $$p(t) = \underbrace{V I \cos\varphi\,(1 + \cos 2\omega t)}_{P\,(1 + \cos 2\omega t)\ \ge\ 0\ (\text{unidireccional})} + \underbrace{V I \sin\varphi\,\sin 2\omega t}_{Q\,\sin 2\omega t\ (\text{media nula})}$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ondas de tensión, corriente y potencia instantánea en CA">
+            <!-- Ejes -->
+            <line x1="45" y1="135" x2="610" y2="135" stroke="#334155" stroke-width="1.6"/>
+            <line x1="55" y1="18" x2="55" y2="215" stroke="#334155" stroke-width="1.6"/>
+            <text x="615" y="139" font-size="13" font-style="italic" fill="#334155">t</text>
+            <!-- Línea de potencia media P -->
+            <line x1="55" y1="90" x2="600" y2="90" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="65" y="83" font-size="12.5" font-weight="700" fill="#dc2626">P = VI cos φ</text>
+            <!-- Áreas aproximadas de p(t) > 0 (consumida) y p(t) < 0 (generada) -->
+            <!-- p(t) = 45 + 65*cos(2wt - 35deg): y_center=90, amp=65 => min y=25 (p=+110), max y=155 (p=-20) -->
+            <path d="M55,40 C85,15 115,20 140,80 C155,115 170,152 190,155 C210,152 225,115 245,65 C270,15 305,15 335,75 C355,115 370,152 390,155 C410,152 425,115 445,65 C470,15 505,15 535,75 C555,115 570,152 590,155" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <!-- Zonas negativas sombreadas -->
+            <path d="M166,135 Q190,162 214,135 Z" fill="#38bdf8" opacity="0.45"/>
+            <path d="M366,135 Q390,162 414,135 Z" fill="#38bdf8" opacity="0.45"/>
+            <!-- v(t) azul continua -->
+            <path d="M55,135 C105,35 155,35 205,135 C255,235 305,235 355,135 C405,35 455,35 505,135 C540,200 570,210 595,180" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <!-- i(t) azul discontinua retrasada -->
+            <path d="M55,175 C105,105 165,65 245,135 C295,195 345,195 395,135 C445,75 495,75 545,135 C565,160 580,175 595,180" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <!-- Marcas de periodo -->
+            <text x="155" y="150" text-anchor="middle" font-size="11" fill="#475569">T/4</text>
+            <text x="255" y="150" text-anchor="middle" font-size="11" fill="#475569">T/2</text>
+            <text x="355" y="150" text-anchor="middle" font-size="11" fill="#475569">3T/4</text>
+            <text x="455" y="150" text-anchor="middle" font-size="11" fill="#475569">T</text>
+            <!-- Leyenda -->
+            <rect x="430" y="14" width="185" height="62" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+            <line x1="440" y1="28" x2="462" y2="28" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="470" y="32" font-size="11.5" fill="#1e293b">p(t) (frecuencia 2f)</text>
+            <line x1="440" y1="45" x2="462" y2="45" stroke="#2563eb" stroke-width="2"/>
+            <text x="470" y="49" font-size="11.5" fill="#1e293b">v(t) y i(t) (trazos)</text>
+            <rect x="442" y="56" width="18" height="10" fill="#38bdf8" opacity="0.5"/>
+            <text x="470" y="65" font-size="11.5" fill="#1e293b">p(t) &lt; 0 (devuelta)</text>
+          </svg>
+          <figcaption><strong>Figura 2.</strong> Evolución temporal de $v(t)$, $i(t)$ y $p(t)$ en un dipolo inductivo ($\varphi > 0$). Los lóbulos celestes representan los intervalos donde el dipolo devuelve energía almacenada a la red.</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física de la potencia reactiva $Q$</div>
+          <p>El término $P(1+\cos 2\omega t)$ es siempre $\ge 0$: representa energía que fluye de forma neta hacia la carga (trabajo útil o calor). El término $Q\sin 2\omega t$ oscila simétricamente entre $+Q$ y $-Q$ con valor medio nulo: es energía que va y viene entre la fuente y los campos magnéticos o eléctricos de las bobinas y condensadores. Aunque su media es cero, esta circulación de energía <strong>incrementa la corriente en las líneas</strong> y provoca pérdidas adicionales por efecto Joule.</p>
+        </div>
+
+        <h3 id="s2-2">2.2. Ejemplo resuelto: obtención de $i(t)$ a partir de $p(t)$</h3>
+        <p><strong>Enunciado (diapositiva 6):</strong> Un dipolo pasivo de carácter inductivo se conecta a una fuente de tensión de valor eficaz $V = 400\ \text{V}$ y consume una potencia instantánea $p(t) = 2165{,}1 + 2500\cos\left(240\pi t + \frac{\pi}{6}\right)\ \text{W}$. Determinar la expresión temporal de la corriente $i(t)$.</p>
+        <p><strong>Resolución paso a paso:</strong></p>
+        <ol>
+          <li><strong>Frecuencia angular:</strong> la potencia oscila a $2\omega = 240\pi\ \text{rad/s} \implies \omega = 120\pi\ \text{rad/s}$ ($f = 60\ \text{Hz}$).</li>
+          <li><strong>Valor eficaz de la corriente:</strong> la amplitud del término oscilatorio es la potencia aparente $S = V\cdot I = 2500\ \text{VA}$, por lo que:
+            $$I = \frac{S}{V} = \frac{2500}{400} = 6{,}25\ \text{A}$$
+          </li>
+          <li><strong>Desfase $\varphi$:</strong> el valor medio es $P = 2165{,}1\ \text{W} = S\cos\varphi$, de donde $\cos\varphi = \frac{2165{,}1}{2500} = 0{,}86604 \implies |\varphi| = 30^\circ = \frac{\pi}{6}\ \text{rad}$. Al ser un dipolo <strong>inductivo</strong>, la corriente retrasa a la tensión: $\varphi = \alpha_V - \alpha_I = +\frac{\pi}{6}$.</li>
+          <li><strong>Fase inicial de la corriente $\alpha_I$:</strong> del argumento de $p(t)$ sabemos que $\alpha_V + \alpha_I = \frac{\pi}{6}$. Resolviendo el sistema:
+            $$\begin{cases}\alpha_V - \alpha_I = \pi/6 \\ \alpha_V + \alpha_I = \pi/6\end{cases} \implies \alpha_V = \frac{\pi}{6}\ \text{rad},\quad \alpha_I = 0\ \text{rad}$$
+          </li>
+          <li><strong>Expresión final:</strong> $i(t) = 6{,}25\sqrt{2}\cos(120\pi t)\ \text{A}$.</li>
+        </ol>
+
+        <div class="box box-exam">
+          <div class="box-title">Nota sobre errata en diapositivas</div>
+          <p>En la diapositiva fuente figura el valor $6{,}15\sqrt{2}\cos(120\pi t)\ \text{A}$, que es una errata tipográfica: el cociente exacto es $2500 / 400 = 6{,}25\ \text{A}$. Verifica siempre $I = S/V$ con calculadora.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Potencia aparente compleja y Teorema de Boucherot</h2>
+
+        <h3 id="s3-1">3.1. Definición fasorial y triángulo de potencias</h3>
+        <p>Dados los fasores eficaces $\bar{V} = V\angle\alpha_V$ e $\bar{I} = I\angle\alpha_I$ en convenio consumidor, se define la <strong>potencia aparente compleja</strong> (<span class="cat-term">potència aparent complexa</span>) $\bar{S}$ como el producto del fasor tensión por el <strong>conjugado</strong> del fasor corriente:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencia compleja, activa, reactiva, aparente y factor de potencia</span>
+          $$\bar{S} = \bar{V}\cdot\bar{I}^* = V\angle\alpha_V \cdot I\angle(-\alpha_I) = V I \angle(\alpha_V - \alpha_I) = \underbrace{V I \cos\varphi}_{P\ [\text{W}]} + j\,\underbrace{V I \sin\varphi}_{Q\ [\text{var}]}\ [\text{VA}]$$
+          $$S = |\bar{S}| = V I = \sqrt{P^2 + Q^2}\ [\text{VA}] \qquad;\qquad \text{FP} = \frac{P}{S} = \cos\varphi$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triángulos de potencias inductivo y capacitivo">
+            <!-- Triángulo Inductivo (Q > 0) -->
+            <text x="150" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Carga inductiva (φ &gt; 0, Q &gt; 0)</text>
+            <line x1="45" y1="165" x2="245" y2="165" stroke="#16a34a" stroke-width="3"/>
+            <polygon points="245,165 235,160 235,170" fill="#16a34a"/>
+            <text x="145" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">P = VI cos φ [W]</text>
+
+            <line x1="245" y1="165" x2="245" y2="55" stroke="#dc2626" stroke-width="3"/>
+            <polygon points="245,55 240,65 250,65" fill="#dc2626"/>
+            <text x="255" y="114" font-size="13" font-weight="700" fill="#b91c1c">Q &gt; 0 [var]</text>
+
+            <line x1="45" y1="165" x2="245" y2="55" stroke="#1d4ed8" stroke-width="3"/>
+            <polygon points="245,55 234,56 239,65" fill="#1d4ed8"/>
+            <text x="122" y="98" font-size="13" font-weight="700" fill="#1d4ed8" transform="rotate(-28.8 122 98)">S = √(P²+Q²) [VA]</text>
+            <path d="M95,165 A50,50 0 0,0 89,141" fill="none" stroke="#475569" stroke-width="1.6"/>
+            <text x="103" y="155" font-size="13" font-weight="600" fill="#334155">φ</text>
+
+            <!-- Triángulo Capacitivo (Q < 0) -->
+            <text x="475" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">Carga capacitiva (φ &lt; 0, Q &lt; 0)</text>
+            <line x1="370" y1="55" x2="570" y2="55" stroke="#16a34a" stroke-width="3"/>
+            <polygon points="570,55 560,50 560,60" fill="#16a34a"/>
+            <text x="470" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">P = VI cos φ [W]</text>
+
+            <line x1="570" y1="55" x2="570" y2="165" stroke="#0d9488" stroke-width="3"/>
+            <polygon points="570,165 565,155 575,155" fill="#0d9488"/>
+            <text x="578" y="114" font-size="12.5" font-weight="700" fill="#0f766e">Q &lt; 0</text>
+
+            <line x1="370" y1="55" x2="570" y2="165" stroke="#1d4ed8" stroke-width="3"/>
+            <polygon points="570,165 564,155 559,164" fill="#1d4ed8"/>
+            <text x="445" y="128" font-size="13" font-weight="700" fill="#1d4ed8" transform="rotate(28.8 445 128)">S [VA]</text>
+            <path d="M420,55 A50,50 0 0,1 414,79" fill="none" stroke="#475569" stroke-width="1.6"/>
+            <text x="427" y="74" font-size="13" font-weight="600" fill="#334155">|φ|</text>
+          </svg>
+          <figcaption><strong>Figura 3.</strong> Triángulos de potencias para una carga inductiva ($Q > 0$, la corriente retrasa a la tensión) y una carga capacitiva ($Q < 0$, la corriente adelanta a la tensión).</figcaption>
+        </figure>
+
+        <div class="box box-error">
+          <div class="box-title">Error crítico: olvidar conjugar $\bar{I}$ y omitir el carácter del FP</div>
+          <p>1) La potencia compleja es $\bar{S} = \bar{V}\bar{I}^*$, <strong>nunca</strong> $\bar{V}\bar{I}$. Si no conjugas $\bar{I}$, el ángulo resulta $\alpha_V + \alpha_I$ en lugar de $\varphi = \alpha_V - \alpha_I$ y tanto $P$ como $Q$ serán erróneos.<br/>
+          2) Como $\cos(+\varphi) = \cos(-\varphi)$, indicar solo $\cos\varphi = 0{,}8$ es ambiguo: debes especificar siempre si es <strong>inductivo (retraso, $Q > 0$)</strong> o <strong>capacitivo (adelanto, $Q < 0$)</strong>.</p>
+        </div>
+
+        <h3 id="s3-2">3.2. Teorema de Boucherot</h3>
+        <p>El <strong>teorema de Boucherot</strong> (consecuencia directa del teorema de Tellegen y de las leyes de Kirchhoff) establece que, en cualquier circuito en régimen permanente sinusoidal a una única frecuencia, la suma de las potencias complejas generadas es igual a la suma de las potencias complejas consumidas:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Teorema de Boucherot</span>
+          $$\sum_{g=1}^{N_G} \bar{S}_g = \sum_{c=1}^{N_C} \bar{S}_c \implies \sum_{g=1}^{N_G} P_g = \sum_{c=1}^{N_C} P_c \quad\text{y}\quad \sum_{g=1}^{N_G} Q_g = \sum_{c=1}^{N_C} Q_c$$
+          $$\text{¡Atención! En general:}\qquad \sum_{g=1}^{N_G} S_g \neq \sum_{c=1}^{N_C} S_c$$
+        </div>
+
+        <p>Las potencias activas $P$ y reactivas $Q$ se suman algebraicamente (con su signo), pero las potencias aparentes $S$ <strong>no se suman escalarmente</strong> salvo que todas las cargas tengan exactamente el mismo ángulo $\varphi$. La potencia aparente total se obtiene siempre a partir de $S_T = \sqrt{P_T^2 + Q_T^2}$.</p>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Potencias en elementos pasivos y modelado de cargas</h2>
+
+        <h3 id="s4-1">4.1. Potencia en $R$, $L$, $C$ y máxima transferencia de potencia</h3>
+        <p>Para un dipolo pasivo de impedancia $\bar{Z} = R + jX = Z\angle\varphi$, la relación $\bar{V} = \bar{Z}\bar{I}$ permite expresar $\bar{S} = \bar{Z} I^2 = R I^2 + j X I^2$, o bien $\bar{S} = \frac{V^2}{\bar{Z}^*}$. En los tres elementos puros:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Elemento</th>
+              <th>Relación fasorial</th>
+              <th>Desfase $\varphi = \alpha_V - \alpha_I$</th>
+              <th>Potencia activa $P$ [W]</th>
+              <th>Potencia reactiva $Q$ [var]</th>
+              <th>Comportamiento de $\bar{I}$ respecto a $\bar{V}$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Resistencia $R$</strong></td>
+              <td>$\bar{V} = R\bar{I}_R$</td>
+              <td>$0$</td>
+              <td>$R I_R^2 = V^2 / R > 0$</td>
+              <td>$0$</td>
+              <td>En fase</td>
+            </tr>
+            <tr>
+              <td><strong>Bobina $X_L = \omega L$</strong></td>
+              <td>$\bar{V} = j X_L \bar{I}_L$</td>
+              <td>$+\pi/2$ ($+90^\circ$)</td>
+              <td>$0$</td>
+              <td>$+X_L I_L^2 = +V^2 / X_L > 0$</td>
+              <td>Retrasa $90^\circ$</td>
+            </tr>
+            <tr>
+              <td><strong>Condensador $X_C = \frac{1}{\omega C}$</strong></td>
+              <td>$\bar{V} = -j X_C \bar{I}_C$</td>
+              <td>$-\pi/2$ ($-90^\circ$)</td>
+              <td>$0$</td>
+              <td>$-X_C I_C^2 = -V^2 / X_C < 0$</td>
+              <td>Adelanta $90^\circ$</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box box-exam">
+          <div class="box-title">Pregunta real de examen (30/10/2024, Preg. 8) — Máxima transferencia de potencia</div>
+          <p><strong>Enunciado:</strong> Una fuente no ideal de equivalente Thévenin $U_{\text{th}} = 400\ \text{V}$ y $\bar{Z}_{\text{th}} = 0{,}3 + j1\ \Omega$ alimenta una carga $\bar{Z}_L$. ¿Cuál es el máximo valor de potencia activa que puede consumir la carga?<br/>
+          <strong>Resolución:</strong> Por el <strong>teorema de máxima transferencia de potencia</strong>, la carga debe ser el conjugado de la impedancia Thévenin: $\bar{Z}_L = \bar{Z}_{\text{th}}^* = 0{,}3 - j1\ \Omega$ (las reactancias se cancelan y $R_L = R_{\text{th}}$). Entonces $I = \frac{U_{\text{th}}}{2 R_{\text{th}}}$ y:</p>
+          $$P_{\max} = R_L I^2 = \frac{U_{\text{th}}^2}{4 R_{\text{th}}} = \frac{400^2}{4 \cdot 0{,}3} = 133\,333\ \text{W} = 133{,}33\ \text{kW}$$
+        </div>
+
+        <h3 id="s4-2">4.2. Circuitos con impedancias frente a circuitos con consumos</h3>
+        <p>En Electrotecnia existen dos formas habituales de especificar una carga:</p>
+        <ul>
+          <li><strong>Por su impedancia $\bar{Z}$:</strong> rige la ley lineal $\bar{V} = \bar{Z}\bar{I}$. Si todo el circuito consta solo de fuentes e impedancias, es un <strong>circuito lineal</strong> y se pueden aplicar impedancias equivalentes, divisores y el teorema de superposición.</li>
+          <li><strong>Por su consumo ($P, Q$ o $P, \cos\varphi$):</strong> rige la relación <strong>no lineal</strong> $\bar{S} = \bar{V}\bar{I}^*$. Si conocemos la tensión en bornes $\bar{V}$ de la carga, obtenemos inmediatamente su corriente mediante:
+            $$\bar{I}_L = \left(\frac{\bar{S}_L}{\bar{V}}\right)^* \qquad\text{donde}\qquad Q_L = P_L \tan\varphi_L = \pm \frac{P_L}{\cos\varphi_L}\sin\varphi_L$$
+          </li>
+        </ul>
+
+        <p><strong>Ejemplo (diapositiva 12):</strong> Carga de $P_L = 2{,}3\ \text{kW}$ con $\cos\varphi_L = 0{,}8$ (inductivo) conectada a $\bar{V} = 230\angle 0^\circ\ \text{V}$. Como es inductiva, $\varphi_L = +\arccos(0{,}8) = +36{,}87^\circ$ y $\sin\varphi_L = +0{,}6$, por tanto:</p>
+        <p>$$\bar{S}_L = 2{,}3 + j\,\frac{2{,}3}{0{,}8}\cdot 0{,}6 = 2{,}3 + j\,1{,}725\ \text{kVA} \implies \bar{I}_L = \left(\frac{2300 + j1725}{230\angle 0^\circ}\right)^* = (10 + j7{,}5)^* = 10 - j7{,}5 = 12{,}5\angle -36{,}87^\circ\ \text{A}$$</p>
+
+        <div class="box box-industry">
+          <div class="box-title">¿Por qué en ingeniería las cargas se dan por consumo y no por impedancia?</div>
+          <p>En la práctica industrial, la placa de características de un motor, horno o alumbrado especifica su potencia nominal $P$ y su factor de potencia $\cos\varphi$ a tensión nominal (no una impedancia fija $R + jX$). Además, en circuitos con consumos <strong>no se puede aplicar el teorema de superposición</strong>, porque la potencia es cuadrática y no lineal.</p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 6</h4>
+          <details>
+            <summary>1. Si dos cargas en paralelo consumen $S_1 = 10\ \text{kVA}$ (inductiva) y $S_2 = 10\ \text{kVA}$ (capacitiva), ¿la potencia aparente total es $20\ \text{kVA}$?</summary>
+            <div class="quiz-ans"><strong>No.</strong> Por el teorema de Boucherot se suman las potencias complejas ($\bar{S}_T = \bar{S}_1 + \bar{S}_2$), es decir, $P_T = P_1 + P_2$ y $Q_T = Q_1 + Q_2$. Al tener $Q_1 > 0$ y $Q_2 < 0$, las reactivas se cancelan parcial o totalmente y $S_T = \sqrt{P_T^2 + Q_T^2} < 20\ \text{kVA}$.</div>
+          </details>
+          <details>
+            <summary>2. En un dipolo con $\bar{V} = 230\angle 0^\circ\ \text{V}$ e $\bar{I} = 10\angle +30^\circ\ \text{A}$ (convenio consumidor), ¿el dipolo es inductivo o capacitivo?</summary>
+            <div class="quiz-ans"><strong>Capacitivo.</strong> La corriente adelanta $30^\circ$ a la tensión, luego $\varphi = \alpha_V - \alpha_I = -30^\circ < 0$ y $Q = V I \sin(-30^\circ) = -1150\ \text{var} < 0$.</div>
+          </details>
+          <details>
+            <summary>3. ¿A qué frecuencia oscila la potencia instantánea $p(t)$ en una red europea de $50\ \text{Hz}$?</summary>
+            <div class="quiz-ans">A <strong>$100\ \text{Hz}$</strong> ($2f$, o $2\omega = 200\pi\ \text{rad/s}$).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁG. A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+          <span class="badge badge-slate">Electrotecnia · Tema 6</span>
+        </div>
+        <h2 class="sec-title"><span class="sec-num">R</span> Repaso rápido de examen — Cálculo de Potencias</h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Potencia instantánea y convenio</h4>
+            <ul>
+              <li><strong>Convenio consumidor:</strong> $i(t)$ entra por $+$. $P > 0$ consumida, $P < 0$ generada.</li>
+              <li>$p(t) = v(t)i(t) = P + VI\cos(2\omega t + \alpha_V + \alpha_I)$.</li>
+              <li>Oscila a <strong>$2\omega$</strong> con amplitud $S = VI$ y valor medio $P = VI\cos\varphi$.</li>
+              <li>Con $\alpha_V = 0$: $p(t) = P(1+\cos 2\omega t) + Q\sin 2\omega t$.</li>
+              <li>Energía almacenada: $w_L = \frac{1}{2}Li^2$, $w_C = \frac{1}{2}Cv^2$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Potencia compleja y triángulo</h4>
+            <ul>
+              <li>$\bar{S} = \bar{V}\bar{I}^* = P + jQ\ [\text{VA}]$ (<strong>siempre $\bar{I}^*$</strong>).</li>
+              <li>$P = VI\cos\varphi\ [\text{W}]$, $Q = VI\sin\varphi\ [\text{var}]$, $S = \sqrt{P^2+Q^2}\ [\text{VA}]$.</li>
+              <li>Desfase: $\varphi = \alpha_V - \alpha_I$, $\text{FP} = P/S = \cos\varphi$.</li>
+              <li><strong>Inductivo (i):</strong> $\varphi > 0$, $Q > 0$, $\bar{I}$ retrasa a $\bar{V}$.</li>
+              <li><strong>Capacitivo (c):</strong> $\varphi < 0$, $Q < 0$, $\bar{I}$ adelanta a $\bar{V}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Elementos pasivos y máxima potencia</h4>
+            <ul>
+              <li><strong>Resistencia:</strong> $P = RI^2 = V^2/R$, $Q = 0$, $\varphi = 0$.</li>
+              <li><strong>Bobina:</strong> $P = 0$, $Q = +X_L I^2 = +V^2/X_L$, $\varphi = +90^\circ$.</li>
+              <li><strong>Condensador:</strong> $P = 0$, $Q = -X_C I^2 = -V^2/X_C$, $\varphi = -90^\circ$.</li>
+              <li><strong>Impedancia $\bar{Z}=R+jX$:</strong> $\bar{S} = \bar{Z}I^2 = V^2/\bar{Z}^*$.</li>
+              <li><strong>Máx. potencia:</strong> $\bar{Z}_L = \bar{Z}_{\text{th}}^* \implies P_{\max} = \dfrac{U_{\text{th}}^2}{4 R_{\text{th}}}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Boucherot y cargas por consumo</h4>
+            <ul>
+              <li><strong>Boucherot:</strong> $\sum P_g = \sum P_c$ y $\sum Q_g = \sum Q_c$, pero $\sum S_g \neq \sum S_c$.</li>
+              <li>Carga dada por $P, \cos\varphi$: $Q = \pm P\tan\varphi$ ($+$ si ind., $-$ si cap.).</li>
+              <li>Si se conoce $\bar{V}$ en bornes: $\bar{I} = (\bar{S}/\bar{V})^*$.</li>
+              <li>Con consumos el circuito es <strong>no lineal</strong>: prohibido aplicar superposición.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

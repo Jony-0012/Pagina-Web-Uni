@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 7 — Ejercicios de Potencias y Metodología | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · EJERCICIOS</span>
+      <h2>Tema 7<br/>Ejercicios de Potencias</h2>
+      <p>Árbol de la Electrotecnia + 5 Problemas tipo</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#metodo">Método: Árbol de la Electrotecnia</a></li>
+      <li><a href="#prob-1">Prob. 1 — Impedancias y consumos</a></li>
+      <li><a href="#prob-2">Prob. 2 — Teorema de Boucherot</a></li>
+      <li><a href="#prob-3">Prob. 3 — Circuito Thévenin-Carga</a></li>
+      <li><a href="#prob-4">Prob. 4 — Medida con vatímetros</a></li>
+      <li><a href="#prob-5">Prob. 5 — Potencias y acoplamientos</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen de Método (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Tema 7</span>
+          <span class="badge badge-slate">Metodología y Problemas Resueltos · ETSEIB — UPC</span>
+        </div>
+        <h1>Ejercicios de Cálculo de Potencias</h1>
+        <p class="doc-subtitle">Estrategia sistemática del Árbol de la Electrotecnia (AE) y resolución paso a paso de los cinco bloques fundamentales de problemas: impedancias y consumos, Boucherot, Thévenin-Carga, vatímetros y acoplamientos magnéticos.</p>
+      </header>
+
+      <!-- METODOLOGÍA: ÁRBOL DE LA ELECTROTECNIA -->
+      <section id="metodo">
+        <h2 class="sec-title"><span class="sec-num">00</span> El Árbol de la Electrotecnia (AE)</h2>
+        <p>Antes de escribir ecuaciones en un problema de circuitos monofásicos, identifica qué tipo de elementos contiene el circuito siguiendo el <strong>Árbol de la Electrotecnia</strong> de las clases de la ETSEIB:</p>
+
+        <figure>
+          <svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Árbol de la Electrotecnia para elegir el método de resolución">
+            <!-- Nodo raíz -->
+            <rect x="12" y="102" width="115" height="52" rx="7" fill="#1e3a8a"/>
+            <text x="69" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Circuito</text>
+            <text x="69" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Eléctrico</text>
+
+            <!-- Rama superior: Solo impedancias -->
+            <line x1="127" y1="115" x2="178" y2="55" stroke="#1d4ed8" stroke-width="2.2"/>
+            <rect x="178" y="25" width="132" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="244" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Solo impedancias</text>
+            <text x="244" y="67" text-anchor="middle" font-size="12" fill="#334155">V = Z · I (Lineal)</text>
+
+            <line x1="310" y1="54" x2="352" y2="54" stroke="#1d4ed8" stroke-width="1.8"/>
+            <rect x="352" y="15" width="312" height="78" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+            <text x="364" y="36" font-size="12" fill="#0f172a">• Corrientes de malla / tensiones de nudo (C.S.)</text>
+            <text x="364" y="56" font-size="12" fill="#0f172a">• Impedancias equivalentes y divisores</text>
+            <text x="364" y="76" font-size="12" fill="#0f172a">• Teorema de superposición y Thévenin</text>
+
+            <!-- Rama inferior: Impedancias y consumos -->
+            <line x1="127" y1="140" x2="178" y2="185" stroke="#dc2626" stroke-width="2.2"/>
+            <rect x="178" y="152" width="132" height="66" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="244" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Impedancias</text>
+            <text x="244" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">y consumos</text>
+            <text x="244" y="207" text-anchor="middle" font-size="11.5" fill="#7f1d1d">V=Z·I ; S=V·I*</text>
+
+            <!-- Subramas de consumos -->
+            <line x1="310" y1="172" x2="352" y2="132" stroke="#16a34a" stroke-width="1.8"/>
+            <rect x="352" y="106" width="312" height="48" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="364" y="126" font-size="12" font-weight="700" fill="#166534">Conocemos S y U en bornes del consumo:</text>
+            <text x="364" y="144" font-size="12" fill="#14532d">→ Directo: I = (S / U)*  y luego V = Z·I + Boucherot</text>
+
+            <line x1="310" y1="188" x2="352" y2="188" stroke="#d97706" stroke-width="1.8"/>
+            <rect x="352" y="162" width="312" height="48" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="364" y="182" font-size="12" font-weight="700" fill="#92400e">1 consumo SIN U en bornes conocida:</text>
+            <text x="364" y="200" font-size="12" fill="#78350f">→ Circuito Thévenin-Carga (Th-C): ecuación en U</text>
+
+            <line x1="310" y1="205" x2="352" y2="236" stroke="#7c3aed" stroke-width="1.8"/>
+            <rect x="352" y="218" width="312" height="36" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="364" y="240" font-size="12" font-weight="700" fill="#5b21b6">+1 consumo en paralelo con misma U → Boucherot</text>
+          </svg>
+          <figcaption><strong>Figura 1.</strong> Árbol de la Electrotecnia (AE): hoja de ruta para seleccionar la herramienta de cálculo correcta según si el circuito es puramente lineal o contiene consumos especificados por potencia.</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">Fundamentos de los bloques 4 y 5 (Vatímetros y Acoplamientos)</div>
+          <p><strong>Vatímetro (<span class="cat-term">wattímetre</span>):</strong> instrumento de 4 bornes formado por una bobina amperimétrica (en serie, impedancia ideal nula) y una bobina voltimétrica (en paralelo, impedancia ideal infinita). Su lectura es siempre:</p>
+          $$W = \text{Re}\left\{\bar{U}\cdot\bar{I}^*\right\} = U\,I\cos(\alpha_u - \alpha_i)\ [\text{W}]$$
+          <p>donde $\bar{U}$ es la tensión desde el borne marcado con punto ($+$) hacia el otro borne voltimétrico, e $\bar{I}$ es la corriente que entra por el borne marcado con punto de la bobina amperimétrica.</p>
+          <p><strong>Acoplamientos magnéticos (<span class="cat-term">acoblaments magnètics</span>):</strong> la potencia instantánea total en dos bobinas acopladas es $p(t) = p_1(t) + p_2(t) = \frac{d}{dt}\left(\frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 + M i_1 i_2\right) = \frac{dw(t)}{dt}$. La condición física de energía almacenada no negativa ($w(t) \ge 0$) impone $L_1 L_2 - M^2 \ge 0$ (siendo $L_1 L_2 = M^2$ el caso de <strong>acoplamiento perfecto</strong>, $k = M/\sqrt{L_1 L_2} = 1$).</p>
+        </div>
+      </section>
+
+      <!-- PROBLEMA 1 -->
+      <section id="prob-1" class="problem-card">
+        <div class="problem-header">
+          <h3>Problema 1 — Circuito mixto con impedancias y consumos ($U$ conocida)</h3>
+          <span class="problem-points">Bloque 1 · Nivel: Base</span>
+        </div>
+
+        <div class="statement">
+          <p><strong>Enunciado:</strong> Una fuente de tensión alterna $\bar{E}_g$ alimenta a través de una línea de impedancia $\bar{Z}_\ell = 0{,}5 + j1{,}5\ \Omega$ a dos cargas conectadas en paralelo bajo una tensión eficaz en bornes $U = 230\ \text{V}$: una impedancia $\bar{Z}_1 = 10 + j5\ \Omega$ y un receptor industrial de consumo $P_2 = 4{,}6\ \text{kW}$ con factor de potencia $\cos\varphi_2 = 0{,}8$ inductivo. Calcular: a) las corrientes $\bar{I}_1$, $\bar{I}_2$ y total $\bar{I}_T$ tomando $\bar{U}$ como referencia de fases; b) la tensión $\bar{E}_g$ del generador; c) la potencia compleja suministrada por el generador y comprobación mediante el teorema de Boucherot.</p>
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 600 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema circuito Problema 1">
+            <!-- Fuente -->
+            <circle cx="55" cy="85" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="55" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">~</text>
+            <text x="20" y="90" font-size="13" font-weight="700" fill="#1e3a8a">Eg</text>
+            <text x="55" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">+</text>
+            <!-- Línea superior e impedancia Zl -->
+            <line x1="55" y1="63" x2="55" y2="30" stroke="#1e293b" stroke-width="2"/>
+            <line x1="55" y1="30" x2="140" y2="30" stroke="#1e293b" stroke-width="2"/>
+            <rect x="140" y="18" width="85" height="24" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+            <text x="182" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">Zl = 0,5+j1,5</text>
+            <line x1="225" y1="30" x2="480" y2="30" stroke="#1e293b" stroke-width="2"/>
+            <!-- Flecha It -->
+            <line x1="245" y1="16" x2="290" y2="16" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="290,16 281,12 281,20" fill="#dc2626"/>
+            <text x="267" y="11" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">IT</text>
+            <!-- Rama Z1 -->
+            <circle cx="340" cy="30" r="3.5" fill="#1e293b"/>
+            <line x1="340" y1="30" x2="340" y2="55" stroke="#1e293b" stroke-width="2"/>
+            <rect x="322" y="55" width="36" height="60" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="340" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Z1</text>
+            <line x1="340" y1="115" x2="340" y2="140" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="340" cy="140" r="3.5" fill="#1e293b"/>
+            <!-- Rama Consumo S2 -->
+            <line x1="480" y1="30" x2="480" y2="50" stroke="#1e293b" stroke-width="2"/>
+            <rect x="425" y="50" width="110" height="70" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+            <text x="480" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">P2 = 4,6 kW</text>
+            <text x="480" y="94" text-anchor="middle" font-size="11.5" fill="#166534">cos φ2 = 0,8 (i)</text>
+            <line x1="480" y1="120" x2="480" y2="140" stroke="#1e293b" stroke-width="2"/>
+            <!-- Retorno -->
+            <line x1="55" y1="107" x2="55" y2="140" stroke="#1e293b" stroke-width="2"/>
+            <line x1="55" y1="140" x2="480" y2="140" stroke="#1e293b" stroke-width="2"/>
+            <!-- Tensión U -->
+            <text x="295" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">U = 230 V</text>
+            <text x="295" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">+</text>
+            <text x="295" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">−</text>
+          </svg>
+          <figcaption><strong>Esquema Prob. 1.</strong> Circuito mixto con una impedancia $\bar{Z}_1$ y un consumo $(P_2, \cos\varphi_2)$ en paralelo a tensión conocida.</figcaption>
+        </figure>
+
+        <div class="data-grid">
+          <div class="mini-card">
+            <h4>Datos conocidos</h4>
+            <ul>
+              <li>$\bar{U} = 230\angle 0^\circ\ \text{V}$ (referencia)</li>
+              <li>$\bar{Z}_\ell = 0{,}5 + j1{,}5\ \Omega$, $\bar{Z}_1 = 10 + j5\ \Omega$</li>
+              <li>$P_2 = 4600\ \text{W}$, $\cos\varphi_2 = 0{,}8$ (inductivo)</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Estrategia (AE)</h4>
+            <ul>
+              <li>Conocemos $U$ en bornes del consumo: cálculo directo $\bar{I}_2 = (\bar{S}_2/\bar{U})^*$.</li>
+              <li>Para la impedancia: ley de Ohm $\bar{I}_1 = \bar{U}/\bar{Z}_1$.</li>
+              <li>Verificación final con Boucherot.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="solution-toggle">
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <h4>Apartado a) Corrientes de rama y corriente total</h4>
+            <p>Para la impedancia $\bar{Z}_1 = 10 + j5 = 11{,}18\angle 26{,}57^\circ\ \Omega$:</p>
+            <div class="eq-card">
+              $$\bar{I}_1 = \frac{\bar{U}}{\bar{Z}_1} = \frac{230\angle 0^\circ}{10 + j5} = 18{,}40 - j9{,}20 = 20{,}57\angle -26{,}57^\circ\ \text{A}$$
+            </div>
+            <p>Para el consumo 2 ($\cos\varphi_2 = 0{,}8 \text{ ind.} \implies \varphi_2 = +36{,}87^\circ,\ \tan\varphi_2 = 0{,}75$): $Q_2 = P_2\tan\varphi_2 = 4600 \cdot 0{,}75 = 3450\ \text{var}$, luego $\bar{S}_2 = 4600 + j3450\ \text{VA}$ y:</p>
+            <div class="eq-card">
+              $$\bar{I}_2 = \left(\frac{\bar{S}_2}{\bar{U}}\right)^* = \left(\frac{4600 + j3450}{230\angle 0^\circ}\right)^* = 20{,}00 - j15{,}00 = 25{,}00\angle -36{,}87^\circ\ \text{A}$$
+            </div>
+            <p>Por ley de Kirchhoff de corrientes (LKC):</p>
+            $$\bar{I}_T = \bar{I}_1 + \bar{I}_2 = (18{,}40 + 20{,}00) - j(9{,}20 + 15{,}00) = 38{,}40 - j24{,}20 = 45{,}39\angle -32{,}22^\circ\ \text{A}$$
+
+            <h4>Apartado b) Tensión en el generador $\bar{E}_g$</h4>
+            <div class="eq-card">
+              $$\bar{E}_g = \bar{U} + \bar{Z}_\ell \bar{I}_T = 230 + (0{,}5 + j1{,}5)(38{,}40 - j24{,}20) = 285{,}50 + j45{,}50 = 289{,}10\angle 9{,}06^\circ\ \text{V}$$
+            </div>
+
+            <h4>Apartado c) Potencia del generador y balance de Boucherot</h4>
+            <p>Calculando directamente en el generador (convenio generador, pues $\bar{I}_T$ sale por $+$):</p>
+            $$\bar{S}_g = \bar{E}_g \bar{I}_T^* = (289{,}10\angle 9{,}06^\circ)(45{,}39\angle +32{,}22^\circ) = 9862{,}1 + j8656{,}3\ \text{VA}$$
+            <p>Comprobación mediante el <strong>teorema de Boucherot</strong> sumando todas las cargas y la línea:</p>
+            <ul>
+              <li>Carga 1: $\bar{S}_1 = \bar{Z}_1 I_1^2 = (10 + j5)\cdot 20{,}57^2 = 4232{,}0 + j2116{,}0\ \text{VA}$.</li>
+              <li>Carga 2: $\bar{S}_2 = 4600{,}0 + j3450{,}0\ \text{VA}$.</li>
+              <li>Línea: $\bar{S}_\ell = \bar{Z}_\ell I_T^2 = (0{,}5 + j1{,}5)\cdot 45{,}39^2 = 1030{,}1 + j3090{,}3\ \text{VA}$.</li>
+              <li>Suma total: $\bar{S}_1 + \bar{S}_2 + \bar{S}_\ell = (4232{,}0 + 4600{,}0 + 1030{,}1) + j(2116{,}0 + 3450{,}0 + 3090{,}3) = 9862{,}1 + j8656{,}3\ \text{VA} = \bar{S}_g\ \checkmark$.</li>
+            </ul>
+
+            <div class="final-answer">
+              Resultados: a) $\bar{I}_T = 45{,}39\angle -32{,}22^\circ\ \text{A}$; b) $\bar{E}_g = 289{,}10\angle 9{,}06^\circ\ \text{V}$; c) $\bar{S}_g = 9{,}86\ \text{kW} + j8{,}66\ \text{kvar}$ (Boucherot verificado).
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PROBLEMA 2 -->
+      <section id="prob-2" class="problem-card">
+        <div class="problem-header">
+          <h3>Problema 2 — Múltiples consumos y resolución pura por Boucherot</h3>
+          <span class="problem-points">Bloque 2 · Nivel: Medio</span>
+        </div>
+
+        <div class="statement">
+          <p><strong>Enunciado:</strong> En el extremo de una línea de impedancia $\bar{Z}_\ell = 0{,}4 + j0{,}8\ \Omega$ se mantienen $U = 230\ \text{V}$ eficaces alimentando dos receptores en paralelo: <strong>Carga A</strong> con $P_A = 3{,}5\ \text{kW}$ y $\cos\varphi_A = 0{,}7$ (inductivo); <strong>Carga B</strong> con $P_B = 2{,}0\ \text{kW}$ y $\cos\varphi_B = 0{,}85$ (capacitivo). Aplicando el teorema de Boucherot, determinar: a) la potencia aparente total y el factor de potencia del conjunto de cargas; b) la corriente por la línea y las pérdidas en esta; c) el módulo de la tensión en el origen de la línea $E_g$.</p>
+        </div>
+
+        <div class="data-grid">
+          <div class="mini-card">
+            <h4>Datos conocidos</h4>
+            <ul>
+              <li>$U = 230\ \text{V}$, $\bar{Z}_\ell = 0{,}4 + j0{,}8\ \Omega$</li>
+              <li>Carga A: $3{,}5\ \text{kW}$, $\cos\varphi_A = 0{,}7$ (i)</li>
+              <li>Carga B: $2{,}0\ \text{kW}$, $\cos\varphi_B = 0{,}85$ (c)</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Ventaja de Boucherot</h4>
+            <ul>
+              <li>No hace falta calcular fasores individuales $\bar{I}_A, \bar{I}_B$: basta sumar $P$ y $Q$ algebraicamente.</li>
+              <li>Luego $I = S_T / U$ y $E_g = S_g / I$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="solution-toggle">
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <h4>Apartado a) Balance de potencias en las cargas</h4>
+            <p>Calculamos la reactiva de cada carga cuidando el <strong>signo</strong> ($+$ inductiva, $-$ capacitiva):</p>
+            <ul>
+              <li>Carga A (inductiva): $\varphi_A = +\arccos(0{,}7) = +45{,}57^\circ \implies Q_A = 3500\tan(45{,}57^\circ) = +3570{,}7\ \text{var}$.</li>
+              <li>Carga B (capacitiva): $\varphi_B = -\arccos(0{,}85) = -31{,}79^\circ \implies Q_B = 2000\tan(-31{,}79^\circ) = -1239{,}5\ \text{var}$.</li>
+            </ul>
+            <p>Sumando por Boucherot:</p>
+            <div class="eq-card">
+              $$P_T = 3500 + 2000 = 5500\ \text{W} \qquad;\qquad Q_T = 3570{,}7 - 1239{,}5 = +2331{,}2\ \text{var}$$
+              $$S_T = \sqrt{5500^2 + 2331{,}2^2} = 5973{,}7\ \text{VA} \qquad;\qquad \cos\varphi_T = \frac{P_T}{S_T} = \frac{5500}{5973{,}7} = 0{,}921\ \text{(inductivo)}$$
+            </div>
+
+            <h4>Apartado b) Corriente de línea y pérdidas</h4>
+            <p>El módulo de la corriente de línea es $I = \frac{S_T}{U} = \frac{5973{,}7}{230} = 25{,}97\ \text{A}$ (con fase $-\arccos(0{,}921) = -22{,}97^\circ$ respecto a $\bar{U}$). Las potencias absorbidas por la línea son:</p>
+            $$P_\ell = R_\ell I^2 = 0{,}4 \cdot 25{,}97^2 = 269{,}8\ \text{W} \qquad;\qquad Q_\ell = X_\ell I^2 = 0{,}8 \cdot 25{,}97^2 = 539{,}7\ \text{var}$$
+
+            <h4>Apartado c) Tensión en el origen de la línea $E_g$</h4>
+            <p>Aplicando Boucherot a todo el circuito, la potencia entregada por la fuente es:</p>
+            $$P_g = P_T + P_\ell = 5769{,}8\ \text{W} \qquad;\qquad Q_g = Q_T + Q_\ell = 2870{,}9\ \text{var}$$
+            $$S_g = \sqrt{5769{,}8^2 + 2870{,}9^2} = 6444{,}6\ \text{VA} \implies E_g = \frac{S_g}{I} = \frac{6444{,}6}{25{,}97} = 248{,}13\ \text{V}$$
+
+            <div class="final-answer">
+              Resultados: a) $S_T = 5{,}97\ \text{kVA}$, $\cos\varphi_T = 0{,}921$ (i); b) $I = 25{,}97\ \text{A}$, $P_\ell = 269{,}8\ \text{W}$; c) $E_g = 248{,}13\ \text{V}$.
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PROBLEMA 3 -->
+      <section id="prob-3" class="problem-card">
+        <div class="problem-header">
+          <h3>Problema 3 — Circuito Thévenin-Carga (tensión en bornes desconocida)</h3>
+          <span class="problem-points">Bloque 3 · Nivel: Examen</span>
+        </div>
+
+        <div class="statement">
+          <p><strong>Enunciado:</strong> Una red eléctrica cuyo equivalente de Thévenin visto desde los bornes de conexión es $E_{\text{th}} = 240\ \text{V}$ y $\bar{Z}_{\text{th}} = 0{,}6 + j1{,}2\ \Omega$ alimenta una carga que consume $P = 4{,}0\ \text{kW}$ y $Q = 3{,}0\ \text{kvar}$ independientemente de pequeñas variaciones de tensión. <strong>No se conoce la tensión $U$ en bornes de la carga.</strong> Calcular: a) la tensión eficaz $U$ en bornes de la carga; b) la corriente eficaz $I$ consumida y el desfase entre $\bar{E}_{\text{th}}$ y $\bar{U}$.</p>
+        </div>
+
+        <div class="box box-error">
+          <div class="box-title">Trampa clásica de examen (Árbol de la Electrotecnia)</div>
+          <p>Aquí <strong>NO</strong> puedes escribir $\bar{I} = (\bar{S}/\bar{E}_{\text{th}})^*$ porque $E_{\text{th}} = 240\ \text{V}$ es la tensión <em>en vacío</em> de la red, no la tensión en bornes de la carga. Cuando solo conoces el equivalente Thévenin y el consumo $(P, Q)$, debes plantear la <strong>ecuación bicuadrada en $U$</strong> (método Thévenin-Carga).</p>
+        </div>
+
+        <details class="solution-toggle">
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <h4>Apartado a) Deducción y resolución de la ecuación bicuadrada en $U$</h4>
+            <p>Tomando la tensión desconocida en bornes como origen de fases, $\bar{U} = U\angle 0^\circ$, la corriente es $\bar{I} = \frac{P - jQ}{U}$. Sustituyendo en la ecuación de malla $\bar{E}_{\text{th}} = \bar{U} + (R_{\text{th}} + jX_{\text{th}})\bar{I}$:</p>
+            <div class="eq-card">
+              $$\bar{E}_{\text{th}} = \left(U + \frac{R_{\text{th}} P + X_{\text{th}} Q}{U}\right) + j\left(\frac{X_{\text{th}} P - R_{\text{th}} Q}{U}\right)$$
+            </div>
+            <p>Tomando módulos al cuadrado ($E_{\text{th}}^2 = \text{Re}^2 + \text{Im}^2$) y multiplicando por $U^2$, se obtiene siempre la ecuación bicuadrada:</p>
+            <div class="eq-card">
+              <span class="eq-label">Ecuación general Thévenin-Carga (Th-C)</span>
+              $$U^4 + \Big[2(R_{\text{th}} P + X_{\text{th}} Q) - E_{\text{th}}^2\Big] U^2 + (R_{\text{th}}^2 + X_{\text{th}}^2)(P^2 + Q^2) = 0$$
+            </div>
+            <p>Sustituimos los datos ($E_{\text{th}} = 240\ \text{V}$, $R_{\text{th}} = 0{,}6\ \Omega$, $X_{\text{th}} = 1{,}2\ \Omega$, $P = 4000\ \text{W}$, $Q = 3000\ \text{var}$):</p>
+            <ul>
+              <li>$2(R_{\text{th}} P + X_{\text{th}} Q) - E_{\text{th}}^2 = 2(0{,}6\cdot 4000 + 1{,}2\cdot 3000) - 240^2 = 12\,000 - 57\,600 = -45\,600\ \text{V}^2$.</li>
+              <li>$(R_{\text{th}}^2 + X_{\text{th}}^2)(P^2 + Q^2) = (0{,}36 + 1{,}44)(25\times 10^6) = 1{,}8 \cdot 25\times 10^6 = 4{,}5\times 10^7\ \text{V}^4$.</li>
+            </ul>
+            <p>Resolviendo para $U^2$:</p>
+            $$U^2 = \frac{45\,600 \pm \sqrt{45\,600^2 - 4\cdot 4{,}5\times 10^7}}{2} = \frac{45\,600 \pm 43\,582{,}1}{2} \implies \begin{cases} U_1 = \sqrt{44\,591{,}1} = \mathbf{211{,}17\ \text{V}} \\ U_2 = \sqrt{1008{,}9} = 31{,}77\ \text{V}\end{cases}$$
+            <p>En operación normal se toma siempre la <strong>solución de tensión alta</strong> ($U = 211{,}17\ \text{V}$); la solución baja corresponde a un punto inestable de altísima corriente y pérdidas.</p>
+
+            <h4>Apartado b) Corriente y verificación fasorial</h4>
+            <p>Con $U = 211{,}17\ \text{V}$ y $S = \sqrt{4000^2 + 3000^2} = 5000\ \text{VA}$:</p>
+            $$\bar{I} = \left(\frac{4000 + j3000}{211{,}17\angle 0^\circ}\right)^* = 23{,}68\angle -36{,}87^\circ\ \text{A}$$
+            <p>Comprobación: $\bar{E}_{\text{th}} = 211{,}17 + (0{,}6 + j1{,}2)(23{,}68\angle -36{,}87^\circ) = 240{,}00\angle +3{,}39^\circ\ \text{V}\ \checkmark$. El ángulo entre $\bar{E}_{\text{th}}$ y $\bar{U}$ es $3{,}39^\circ$.</p>
+
+            <div class="final-answer">
+              Resultados: a) $U = 211{,}17\ \text{V}$; b) $I = 23{,}68\ \text{A}$ ($\bar{I} = 23{,}68\angle -36{,}87^\circ\ \text{A}$ respecto a $\bar{U}$), ángulo de $\bar{E}_{\text{th}}$ respecto a $\bar{U}$ igual a $+3{,}39^\circ$.
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PROBLEMA 4 -->
+      <section id="prob-4" class="problem-card">
+        <div class="problem-header">
+          <h3>Problema 4 — Medida de potencias con vatímetros</h3>
+          <span class="problem-points">Bloque 4 · Nivel: Medio</span>
+        </div>
+
+        <div class="statement">
+          <p><strong>Enunciado:</strong> Una fuente de $\bar{E} = 230\angle 0^\circ\ \text{V}$ alimenta una impedancia serie $\bar{Z}_1 = 4 + j3\ \Omega$ conectada al paralelo de $\bar{Z}_2 = 10 + j10\ \Omega$ y $\bar{Z}_3 = 20 - j20\ \Omega$. Se instalan tres vatímetros ideales: $W_1$ mide la tensión de la fuente y la corriente total; $W_2$ mide la tensión en el paralelo $\bar{U}_p$ y la corriente $\bar{I}_2$ por $\bar{Z}_2$; $W_3$ tiene su bobina voltimétrica midiendo la caída de tensión en $\bar{Z}_1$ ($\bar{U}_{Z1} = \bar{E} - \bar{U}_p$) y su bobina amperimétrica midiendo $\bar{I}_2$. Determinar las indicaciones de $W_1$, $W_2$ y $W_3$.</p>
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conexión de vatímetro ideal con 4 bornes y terminales homólogos">
+            <!-- Fuente -->
+            <circle cx="50" cy="95" r="20" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="50" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">~</text>
+            <text x="18" y="100" font-size="13" font-weight="700" fill="#1e3a8a">E</text>
+            <line x1="50" y1="75" x2="50" y2="35" stroke="#1e293b" stroke-width="2"/>
+            <line x1="50" y1="35" x2="115" y2="35" stroke="#1e293b" stroke-width="2"/>
+            <!-- Vatímetro W1 -->
+            <circle cx="135" cy="35" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="135" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">W1</text>
+            <circle cx="115" cy="27" r="2.8" fill="#dc2626"/>
+            <circle cx="127" cy="53" r="2.8" fill="#dc2626"/>
+            <line x1="135" y1="51" x2="135" y2="150" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- Z1 -->
+            <line x1="151" y1="35" x2="210" y2="35" stroke="#1e293b" stroke-width="2"/>
+            <rect x="210" y="23" width="75" height="24" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="247" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Z1 = 4+j3</text>
+            <line x1="285" y1="35" x2="510" y2="35" stroke="#1e293b" stroke-width="2"/>
+            <!-- Rama Z2 con W2 -->
+            <circle cx="385" cy="35" r="3.5" fill="#1e293b"/>
+            <line x1="385" y1="35" x2="385" y2="55" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="385" cy="68" r="13" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="385" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">W2</text>
+            <line x1="385" y1="81" x2="385" y2="95" stroke="#1e293b" stroke-width="2"/>
+            <rect x="355" y="95" width="60" height="32" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="385" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Z2=10+j10</text>
+            <line x1="385" y1="127" x2="385" y2="150" stroke="#1e293b" stroke-width="2"/>
+            <!-- Rama Z3 -->
+            <line x1="510" y1="35" x2="510" y2="75" stroke="#1e293b" stroke-width="2"/>
+            <rect x="478" y="75" width="64" height="36" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+            <text x="510" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Z3=20−j20</text>
+            <line x1="510" y1="111" x2="510" y2="150" stroke="#1e293b" stroke-width="2"/>
+            <!-- Retorno -->
+            <line x1="50" y1="115" x2="50" y2="150" stroke="#1e293b" stroke-width="2"/>
+            <line x1="50" y1="150" x2="510" y2="150" stroke="#1e293b" stroke-width="2"/>
+            <text x="325" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Up</text>
+          </svg>
+          <figcaption><strong>Esquema Prob. 4.</strong> Circuito lineal con vatímetros ideales ($W_1$ en cabecera y $W_2$ en la rama de $\bar{Z}_2$). Los puntos rojos marcan los terminales homólogos.</figcaption>
+        </figure>
+
+        <details class="solution-toggle">
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <h4>1. Resolución del circuito lineal (solo impedancias)</h4>
+            <p>Calculamos el paralelo $\bar{Z}_p = \bar{Z}_2 \parallel \bar{Z}_3$ y la impedancia total:</p>
+            $$\bar{Z}_p = \frac{(10 + j10)(20 - j20)}{(10 + j10) + (20 - j20)} = \frac{400}{30 - j10} = 12{,}00 + j4{,}00\ \Omega$$
+            $$\bar{Z}_{\text{eq}} = \bar{Z}_1 + \bar{Z}_p = (4 + j3) + (12 + j4) = 16 + j7 = 17{,}46\angle 23{,}63^\circ\ \Omega$$
+            <p>Corriente total, tensión en el paralelo y corriente por $\bar{Z}_2$:</p>
+            <ul>
+              <li>$\bar{I} = \dfrac{230\angle 0^\circ}{16 + j7} = 13{,}17\angle -23{,}63^\circ\ \text{A}$.</li>
+              <li>$\bar{U}_p = \bar{I}\cdot \bar{Z}_p = (13{,}17\angle -23{,}63^\circ)(12{,}65\angle 18{,}43^\circ) = 166{,}59\angle -5{,}19^\circ\ \text{V}$.</li>
+              <li>$\bar{I}_2 = \dfrac{\bar{U}_p}{\bar{Z}_2} = \dfrac{166{,}59\angle -5{,}19^\circ}{14{,}14\angle 45^\circ} = 11{,}78\angle -50{,}19^\circ\ \text{A}$.</li>
+              <li>$\bar{U}_{Z1} = \bar{Z}_1 \bar{I} = (5\angle 36{,}87^\circ)(13{,}17\angle -23{,}63^\circ) = 65{,}85\angle +13{,}24^\circ\ \text{V}$.</li>
+            </ul>
+
+            <h4>2. Lecturas de los tres vatímetros</h4>
+            <div class="eq-card">
+              $$W_1 = \text{Re}\{\bar{E}\bar{I}^*\} = 230 \cdot 13{,}17 \cos(0^\circ - (-23{,}63^\circ)) = \mathbf{2775{,}1\ \text{W}}$$
+              $$W_2 = \text{Re}\{\bar{U}_p\bar{I}_2^*\} = 166{,}59 \cdot 11{,}78 \cos(-5{,}19^\circ - (-50{,}19^\circ)) = \mathbf{1387{,}5\ \text{W}} = R_2 I_2^2$$
+              $$W_3 = \text{Re}\{\bar{U}_{Z1}\bar{I}_2^*\} = 65{,}85 \cdot 11{,}78 \cos(13{,}24^\circ - (-50{,}19^\circ)) = \mathbf{346{,}9\ \text{W}}$$
+            </div>
+
+            <div class="final-answer">
+              Resultados: $W_1 = 2775{,}1\ \text{W}$ (potencia activa total), $W_2 = 1387{,}5\ \text{W}$ (potencia en $\bar{Z}_2$), $W_3 = 346{,}9\ \text{W}$ (lectura cruzada sin significado de potencia de un único elemento).
+            </div>
+
+            <div class="box box-exam">
+              <div class="box-title">Clave sobre vatímetros "cruzados"</div>
+              <p>Un vatímetro siempre obedece $W = \text{Re}\{\bar{U}\bar{I}^*\}$, aunque $\bar{U}$ y $\bar{I}$ pertenezcan a ramas distintas (como $W_3$). Si el desfase $|\alpha_u - \alpha_i|$ supera $90^\circ$, la lectura $W$ es <strong>negativa</strong>.</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PROBLEMA 5 -->
+      <section id="prob-5" class="problem-card">
+        <div class="problem-header">
+          <h3>Problema 5 — Potencias activa y reactiva en circuitos con acoplamientos magnéticos</h3>
+          <span class="problem-points">Bloque 5 · Nivel: Examen</span>
+        </div>
+
+        <div class="statement">
+          <p><strong>Enunciado:</strong> Una fuente $\bar{E} = 100\angle 0^\circ\ \text{V}$ ($50\ \text{Hz}$) alimenta el primario de dos bobinas acopladas magnéticamente de reactancias $X_1 = 10\ \Omega$, $X_2 = 20\ \Omega$ y reactancia mutua $X_M = 8\ \Omega$ (terminales homólogos en el extremo superior de ambas bobinas). El primario tiene una resistencia serie $R_1 = 2\ \Omega$ y el secundario cierra sobre una carga resistiva $R_L = 10\ \Omega$. Determinar: a) si el acoplamiento es físicamente realizable y su coeficiente de acoplamiento $k$; b) las corrientes $\bar{I}_1$ (entrando por el punto) e $\bar{I}_2$ (saliendo por el punto); c) la potencia compleja $\bar{S}_g$ suministrada por la fuente y su desglose en potencia activa disipada y reactiva del acoplamiento.</p>
+        </div>
+
+        <details class="solution-toggle">
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <h4>Apartado a) Condición física de realizabilidad</h4>
+            <p>La condición $L_1 L_2 - M^2 \ge 0$ equivale a $X_1 X_2 - X_M^2 \ge 0$:</p>
+            $$X_1 X_2 = 10 \cdot 20 = 200\ \Omega^2 > X_M^2 = 64\ \Omega^2 \implies k = \frac{X_M}{\sqrt{X_1 X_2}} = \frac{8}{\sqrt{200}} = 0{,}566 < 1\quad (\text{realizable }\checkmark)$$
+
+            <h4>Apartado b) Corrientes $\bar{I}_1$ e $\bar{I}_2$</h4>
+            <p>Con $\bar{I}_1$ entrando por el punto del primario e $\bar{I}_2$ saliendo por el punto del secundario, las ecuaciones de mallas son:</p>
+            $$\begin{cases} 100\angle 0^\circ = (2 + j10)\bar{I}_1 - j8\,\bar{I}_2 \\ 0 = -j8\,\bar{I}_1 + (10 + j20)\bar{I}_2 \end{cases}$$
+            <p>Despejando $\bar{I}_2 = \dfrac{j8}{10 + j20}\bar{I}_1$ y sustituyendo en la primera malla obtenemos la impedancia de entrada:</p>
+            <div class="eq-card">
+              $$\bar{Z}_{\text{in}} = (2 + j10) + \frac{X_M^2}{10 + j20} = (2 + j10) + \frac{64}{10 + j20} = (2 + j10) + (1{,}28 - j2{,}56) = 3{,}28 + j7{,}44\ \Omega$$
+            </div>
+            <p>Por tanto:</p>
+            $$\bar{I}_1 = \frac{100\angle 0^\circ}{3{,}28 + j7{,}44} = 12{,}30\angle -66{,}21^\circ\ \text{A} \qquad;\qquad \bar{I}_2 = \frac{j8}{10 + j20}\bar{I}_1 = 4{,}40\angle -39{,}64^\circ\ \text{A}$$
+
+            <h4>Apartado c) Balance de potencias activa y reactiva</h4>
+            <p>Potencia suministrada por la fuente:</p>
+            $$\bar{S}_g = \bar{E}\bar{I}_1^* = 100 \cdot 12{,}30\angle +66{,}21^\circ = \mathbf{496{,}1\ \text{W} + j\,1125{,}4\ \text{var}}$$
+            <p>Verificación por Boucherot:</p>
+            <ul>
+              <li><strong>Potencia activa:</strong> el acoplamiento ideal no disipa potencia activa; toda se disipa en $R_1$ y $R_L$:
+                $$P_{R1} + P_{RL} = 2\cdot 12{,}30^2 + 10\cdot 4{,}40^2 = 302{,}5 + 193{,}6 = 496{,}1\ \text{W} = P_g\ \checkmark$$
+              </li>
+              <li><strong>Potencia reactiva del acoplamiento:</strong> con $\bar{I}_1$ entrando por el punto e $\bar{I}_2$ saliendo por el punto (signo $-$ en el término mutuo):
+                $$Q_{\text{acop}} = X_1 I_1^2 + X_2 I_2^2 - 2 X_M\,\text{Re}\{\bar{I}_1\bar{I}_2^*\} = 10(12{,}30)^2 + 20(4{,}40)^2 - 2(8)(48{,}40) = 1125{,}4\ \text{var} = Q_g\ \checkmark$$
+              </li>
+            </ul>
+
+            <div class="final-answer">
+              Resultados: a) Realizable ($k = 0{,}566$); b) $\bar{I}_1 = 12{,}30\angle -66{,}21^\circ\ \text{A}$, $\bar{I}_2 = 4{,}40\angle -39{,}64^\circ\ \text{A}$; c) $\bar{S}_g = 496{,}1 + j1125{,}4\ \text{VA}$.
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- FICHA RESUMEN DE MÉTODO (1 PÁG. A4) -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker">
+          <span class="badge">Ficha Resumen de Método · 1 Página A4</span>
+          <span class="badge badge-slate">Electrotecnia · Tema 7</span>
+        </div>
+        <h2 class="sec-title"><span class="sec-num">R</span> Guía de resolución rápida — Ejercicios de Potencias</h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Árbol de decisión (AE)</h4>
+            <ul>
+              <li><strong>Solo impedancias:</strong> circuito lineal ($\bar{V}=\bar{Z}\bar{I}$). Usa mallas, nudos, equivalentes o superposición.</li>
+              <li><strong>Consumo con $U$ conocida:</strong> $\bar{I} = (\bar{S}/\bar{U})^*$ y luego $\bar{V}=\bar{Z}\bar{I}$.</li>
+              <li><strong>1 consumo SIN $U$ conocida:</strong> reduce el resto a Thévenin ($\bar{E}_{\text{th}}, \bar{Z}_{\text{th}}$) y resuelve la bicuadrada en $U$.</li>
+              <li><strong>Varios consumos misma $U$:</strong> agrupa con Boucherot ($P_T = \sum P$, $Q_T = \sum Q$).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Ecuación Thévenin-Carga (Th-C)</h4>
+            <ul>
+              <li>Fija $\bar{U} = U\angle 0^\circ \implies \bar{I} = (P - jQ)/U$.</li>
+              <li>$U^4 + \big[2(R_{\text{th}}P + X_{\text{th}}Q) - E_{\text{th}}^2\big]U^2 + (R_{\text{th}}^2+X_{\text{th}}^2)S^2 = 0$.</li>
+              <li>Escoge siempre la <strong>raíz mayor</strong> ($U$ nominal de servicio).</li>
+              <li>Si el discriminante es $< 0$, la red no puede suministrar esa potencia (colapso de tensión).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Medida con vatímetros</h4>
+            <ul>
+              <li>4 bornes: amperimétrica (cortocircuito ideal) y voltimétrica (circuito abierto ideal).</li>
+              <li>Lectura: $W = \text{Re}\{\bar{U}\bar{I}^*\} = UI\cos(\alpha_u - \alpha_i)$.</li>
+              <li>Respeta estrictamente los <strong>puntos homólogos</strong>: $I$ entra por el punto, $U$ medida desde el punto ($+$).</li>
+              <li>Puede dar lectura negativa si $|\alpha_u - \alpha_i| > 90^\circ$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Potencias en acoplamientos</h4>
+            <ul>
+              <li>Energía: $w(t) = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2 \ge 0$.</li>
+              <li>Restricción física: $L_1 L_2 \ge M^2 \iff k = M/\sqrt{L_1 L_2} \le 1$.</li>
+              <li>Un acoplamiento ideal <strong>no disipa $P$</strong> ($P_{\text{acop}} = 0$).</li>
+              <li>$Q_{\text{acop}} = X_1 I_1^2 + X_2 I_2^2 \pm 2 X_M \text{Re}\{\bar{I}_1\bar{I}_2^*\}$ ($+$ si ambas entran por punto, $-$ si una entra y otra sale).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

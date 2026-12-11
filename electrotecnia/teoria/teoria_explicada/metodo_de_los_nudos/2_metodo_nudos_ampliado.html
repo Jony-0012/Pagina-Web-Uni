@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 2.3 — Método de los Nudos Ampliado | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Método de los Nudos<br/>Parte 2: MN Ampliado</h2>
+      <p>2.º GETI · Circuitos monofásicos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Formulación matricial ampliada</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Cuándo usar el MN ampliado</a></li>
+          <li><a href="#s1-2">1.2 Sistema por bloques $[H][x]=[y]$</a></li>
+          <li><a href="#s1-3">1.3 Criterios de signos y potencia</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Elementos especiales</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Fuentes de tensión puras y reducción</a></li>
+          <li><a href="#s2-2">2.2 Bobinas acopladas ($Z_m$)</a></li>
+          <li><a href="#s2-3">2.3 Fuentes controladas</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Ejemplos resueltos</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Circuito C6 (FTP + acoplamiento + Thévenin)</a></li>
+          <li><a href="#s3-2">3.2 Circuito C4 (FTR vs. FTP y reducción)</a></li>
+          <li><a href="#s3-3">3.3 Circuito C12 (aparatos de medida)</a></li>
+          <li><a href="#s3-4">3.4 Circuito C13 (voltímetro y amperímetro)</a></li>
+          <li><a href="#s3-5">3.5 Exercise 10 (3 bobinas acopladas)</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Bloque 2 (Parte 2)</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Método de los Nudos Ampliado (MNA)</h1>
+        <p class="doc-subtitle">Extensión matricial $[H][x] = [y]$ para fuentes de tensión puras, bobinas magnéticamente acopladas y fuentes controladas, extracción de Thévenin desde $[G] = [H]^{-1}$ y reducción de sistemas.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Formulación matricial ampliada</h2>
+
+        <h3 id="s1-1">1.1. ¿Por qué hace falta ampliar el método típico?</h3>
+        <p>
+          El método de los nudos típico exige expresar todas las ramas en función de su admitancia $\bar{Y} = 1/\bar{Z}$. Sin embargo, en circuitos reales aparecen tres familias de elementos que <strong>no admiten una representación en admitancia directa</strong>:
+        </p>
+        <ul>
+          <li><strong>Fuentes de tensión puras (FTP)</strong> (<span class="cat-term">fonts de tensió pures</span>): sin impedancia en serie ($\bar{Z}=0 \Rightarrow \bar{Y}=\infty$), tanto referidas a tierra como flotantes.</li>
+          <li><strong>Bobinas acopladas magnéticamente</strong> (<span class="cat-term">bobines acoblades</span>): su tensión depende de la corriente propia y de las corrientes de otras ramas acopladas mediante $jX_M$.</li>
+          <li><strong>Fuentes controladas</strong> (<span class="cat-term">fonts controlades</span>): fuentes de tensión o de corriente cuyo valor depende de otra tensión o corriente del circuito.</li>
+        </ul>
+        <p>
+          El <strong>Método de los Nudos Ampliado</strong> (<span class="cat-term">mètode dels nusos ampliat / estès</span>) resuelve esto añadiendo las <strong>corrientes de las ramas especiales</strong> ($\bar{I}_m$ para bobinas acopladas y $\bar{I}_g$ para FTP) como incógnitas adicionales al vector de tensiones de nudo, junto con sus ecuaciones constitutivas.
+        </p>
+
+        <h3 id="s1-2">1.2. Algoritmo de 5 pasos y sistema por bloques $[H][x] = [y]$</h3>
+        <ol>
+          <li>Convertir a FC todas las FTR que puedan transformarse (opcional si se prefiere tratarlas como FTP).</li>
+          <li>Numerar los nudos: referencia $0$ y nudos independientes $1, \dots, n$.</li>
+          <li><strong>Asignar sentidos de referencia a las corrientes</strong> de todas las ramas de bobinas acopladas ($\bar{I}_{m1}, \bar{I}_{m2}, \dots$) y de todas las FTP ($\bar{I}_{g1}, \bar{I}_{g2}, \dots$).</li>
+          <li>Plantear el sistema matricial por bloques $[H][x] = [y]$.</li>
+          <li>Resolver $[x] = [H]^{-1}[y] = [G][y]$.</li>
+        </ol>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuación matricial del Método de los Nudos Ampliado ($[H][x] = [y]$)</span>
+          $$\begin{bmatrix} Y & A_m & A_g \\ A_m^T & -Z_m & 0 \\ A_g^T & 0 & 0 \end{bmatrix} \begin{bmatrix} V \\ I_m \\ I_g \end{bmatrix} = \begin{bmatrix} J \\ 0 \\ U_g \end{bmatrix}$$
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Bloque</th>
+              <th>Dimensión</th>
+              <th>Significado físico y construcción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>$Y$</strong></td>
+              <td>$n \times n$</td>
+              <td>Matriz de admitancias de nudo construida <strong>únicamente</strong> con los elementos pasivos <strong>no acoplados</strong> (ni bobinas acopladas ni FTP entran en $Y$).</td>
+            </tr>
+            <tr>
+              <td><strong>$A_m$</strong></td>
+              <td>$n \times b_m$</td>
+              <td>Matriz de incidencia nudo-rama de las bobinas acopladas: $+1$ si $\bar{I}_{ml}$ <strong>sale</strong> del nudo $k$, $-1$ si <strong>entra</strong>, $0$ si no incide.</td>
+            </tr>
+            <tr>
+              <td><strong>$A_g$</strong></td>
+              <td>$n \times b_g$</td>
+              <td>Matriz de incidencia nudo-rama de las FTP: $+1$ si $\bar{I}_{gl}$ <strong>sale</strong> del nudo $k$, $-1$ si <strong>entra</strong>, $0$ si no incide.</td>
+            </tr>
+            <tr>
+              <td><strong>$-Z_m$</strong></td>
+              <td>$b_m \times b_m$</td>
+              <td>Matriz de impedancias propias y mutuas de las ramas acopladas, <strong>cambiada de signo</strong>. En la diagonal: $-\bar{Z}_{kk} = -(R_k + jX_k)$; fuera de diagonal: $\mp jX_M$.</td>
+            </tr>
+            <tr>
+              <td><strong>$J,\; U_g$</strong></td>
+              <td>$n\times 1,\; b_g\times 1$</td>
+              <td>$J$: corrientes de fuentes independientes que entran a cada nudo. $U_g$: tensiones impuestas por las FTP.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 id="s1-3">1.3. Criterios de signos y simetría de $[H]$</h3>
+        <p>
+          La enorme ventaja de la formulación por bloques anterior es que, en circuitos sin fuentes controladas, la matriz $[H]$ es <strong>estrictamente simétrica</strong> ($[H] = [H]^T$). Para garantizar esa simetría automáticamente, respeta siempre dos convenios:
+        </p>
+        <ul>
+          <li><strong>Convenio para FTP ($A_g$ y $U_g$):</strong> asigna la flecha de $\bar{I}_g$ <strong>saliendo del terminal positivo ($+$) hacia el terminal negativo ($-$) por dentro de la fuente</strong> (criterio receptor en la fuente). Así, en la ecuación de KCL del nudo $+$ aparece $+\bar{I}_g$, en el nudo $-$ aparece $-\bar{I}_g$, y la fila de restricción $A_g^T V = U_g$ resulta directamente $\bar{V}_+ - \bar{V}_- = +\bar{U}_g$.</li>
+          <li><strong>Convenio para bobinas acopladas ($A_m$ y $-Z_m$):</strong> la fila $A_m^T V - Z_m I_m = 0$ expresa $\bar{V}_{\text{salida}} - \bar{V}_{\text{entrada}} = \sum \bar{Z}_{kl}\bar{I}_{ml}$. El acoplamiento mutuo $\bar{Z}_{kl}$ es <strong>$+jX_M$</strong> si ambas corrientes $\bar{I}_{mk}$ e $\bar{I}_{ml}$ entran por los terminales correspondientes (puntos $\bullet$) o ambas salen por ellos; y <strong>$-jX_M$</strong> si una entra por el punto y la otra sale. Al pasar al bloque $-Z_m$ de $[H]$, se cambia todo de signo (luego si ambas entran por $\bullet$, en $[H]$ aparece $-jX_M$).</li>
+        </ul>
+
+        <div class="box box-exam">
+          <div class="box-title">¡Atención al signo de la potencia de una FTP!</div>
+          <p>
+            Bajo el convenio estándar de la ETSEIB (donde $[H]$ es simétrica y $\bar{I}_g$ sale del nudo $+$ hacia el nudo $-$ por la rama de la fuente), $\bar{I}_g$ tiene <strong>criterio receptor</strong> respecto a $\bar{U}_g$. Por tanto:
+            $$\bar{S}_{\text{suministrada por la FTP}} = -\bar{U}_g \bar{I}_g^* \qquad \text{(y la potencia absorbida es } +\bar{U}_g \bar{I}_g^* \text{)}$$
+            Esta es una de las trampas más repetidas en exámenes tipo test de Electrotecnia.
+          </p>
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">Equivalente de Thévenin desde $[G] = [H]^{-1}$</div>
+          <p>
+            Las primeras $n$ filas y $n$ columnas de la inversa $[G] = [H]^{-1}$ siguen comportándose exactamente igual que la matriz de impedancias de nudo $[Z_N]$:
+            $$\bar{E}_{\text{Th}}(A,0) = \bar{V}_A, \quad \bar{Z}_{\text{Th}}(A,0) = g_{AA}; \qquad \bar{E}_{\text{Th}}(A,B) = \bar{V}_A - \bar{V}_B, \quad \bar{Z}_{\text{Th}}(A,B) = g_{AA} + g_{BB} - g_{AB} - g_{BA}$$
+            No importa cuántas FTP o bobinas acopladas haya en las filas/columnas inferiores de $[H]$.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Tratamiento de elementos especiales</h2>
+
+        <h3 id="s2-1">2.1. Fuentes de tensión puras: referidas a tierra, flotantes y reducción</h3>
+        <ul>
+          <li><strong>FTP conectada al nudo de referencia $0$:</strong> si una FTP de valor $\bar{U}_g$ tiene el terminal $+$ en el nudo $k$ y el $-$ en el nudo $0$, su columna en $A_g$ tiene un solo $+1$ en la fila $k$, y su fila de restricción es $\bar{V}_k = \bar{U}_g$.</li>
+          <li><strong>Reducción del sistema (eliminación de nudo conocido):</strong> si no necesitamos explícitamente la corriente $\bar{I}_g$ en el sistema, podemos <em>eliminar</em> la ecuación del nudo $k$ y la incógnita $\bar{I}_g$, sustituyendo $\bar{V}_k = \bar{U}_g$ en el resto de ecuaciones y pasando los términos conocidos al vector de la derecha (reduciendo el orden del sistema en $2$ ecuaciones).</li>
+          <li><strong>FTP flotante (entre nudos $i$ y $j$ distintos de $0$):</strong> en el MN ampliado basta poner $+1$ en el nudo $+$ ($i$) y $-1$ en el nudo $-$ ($j$) dentro de la columna de $A_g$; la ecuación añadida es $\bar{V}_i - \bar{V}_j = \bar{U}_g$. (En el método manual sin matriz ampliada esto equivale a formar un <strong>supernudo</strong> (<span class="cat-term">supernus</span>) englobando ambos nudos).</li>
+        </ul>
+
+        <h3 id="s2-2">2.2. Bobinas acopladas: absorción de impedancias en serie</h3>
+        <p>
+          Si una bobina acoplada $jX_1$ está conectada en serie con una resistencia $R_1$ (sin ningún otro elemento derivando del nudo intermedio), <strong>no hace falta crear un nudo intermedio</strong>: basta incluir $R_1$ directamente en la impedancia propia de la rama acoplada dentro de $-Z_m$, poniendo $-(R_1 + jX_1)$ en la diagonal de $-Z_m$. Esto ahorra una fila y una columna en $[H]$.
+        </p>
+
+        <h3 id="s2-3">2.3. Fuentes controladas</h3>
+        <p>
+          En presencia de <strong>fuentes controladas</strong> (o dependientes), el método de los nudos ampliado sigue siendo válido añadiendo sus ecuaciones de control, pero <strong>la matriz $[H]$ deja de ser simétrica</strong>:
+        </p>
+        <ul>
+          <li><strong>Fuente de corriente controlada por tensión (FCCT, $g_m \bar{V}_c$):</strong> no añade incógnitas; se pasa $g_m(\bar{V}_p - \bar{V}_q)$ al lado izquierdo modificando directamente los coeficientes de $[Y]$.</li>
+          <li><strong>Fuente de tensión controlada por tensión (FTCT, $\mu \bar{V}_c$):</strong> se añade su corriente $\bar{I}_g$ como en una FTP, y la ecuación de restricción es $\bar{V}_+ - \bar{V}_- - \mu(\bar{V}_p - \bar{V}_q) = 0$.</li>
+          <li><strong>Fuentes controladas por corriente (FCCC $\beta \bar{I}_c$ y FTCC $r_m \bar{I}_c$):</strong> se añade la corriente de control $\bar{I}_c$ como variable (si no lo era ya) y se incorpora la relación lineal en $[H]$.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Ejemplos resueltos del profesorado</h2>
+
+        <h3 id="s3-1">3.1. Circuito C6: FTP + bobinas acopladas + Thévenin y reducción</h3>
+        <p>
+          El circuito C6 combina una FTP de $400\angle 0^\circ\text{ V}$, una FC de $5\angle 90^\circ\text{ A}$, tres resistencias ($50\,\Omega$, $2\,\Omega$, $50\,\Omega$) y dos bobinas acopladas ($X_1 = 50\,\Omega$, $X_2 = 2\,\Omega$, $X_M = 9\,\Omega$). Se pide plantear el sistema completo y hallar el equivalente de Thévenin visto desde los terminales A–B.
+        </p>
+
+        <figure>
+          <svg viewBox="0 0 650 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema del circuito C6">
+            <g stroke="#1e293b" stroke-width="1.8" fill="none">
+              <!-- Barra superior -->
+              <line x1="70" y1="52" x2="110" y2="52"/>
+              <!-- Bobina 1 (50) -->
+              <rect x="110" y="45" width="44" height="14" fill="#1e293b"/>
+              <line x1="154" y1="52" x2="215" y2="52"/>
+              <!-- R=2 -->
+              <rect x="215" y="45" width="38" height="14" fill="#fff"/>
+              <line x1="253" y1="52" x2="345" y2="52"/>
+              <!-- Bobina 2 (2) -->
+              <rect x="345" y="45" width="44" height="14" fill="#1e293b"/>
+              <line x1="389" y1="52" x2="545" y2="52"/>
+              <!-- Barra inferior (nudo 0) -->
+              <line x1="70" y1="158" x2="545" y2="158"/>
+              <!-- FTP 400V -->
+              <line x1="70" y1="52" x2="70" y2="87"/>
+              <circle cx="70" cy="105" r="18" fill="#fff"/>
+              <path d="M61,105 Q65,97 70,105 T79,105"/>
+              <line x1="70" y1="123" x2="70" y2="158"/>
+              <!-- R=50 en nudo 1 (original 2) -->
+              <line x1="184" y1="52" x2="184" y2="85"/>
+              <rect x="176" y="85" width="16" height="40" fill="#fff"/>
+              <line x1="184" y1="125" x2="184" y2="158"/>
+              <!-- FC 5<90 en nudo 2 (original 3) -->
+              <line x1="295" y1="52" x2="295" y2="87"/>
+              <circle cx="295" cy="105" r="18" fill="#fff"/>
+              <line x1="295" y1="116" x2="295" y2="94"/>
+              <polygon points="295,94 291,101 299,101" fill="#1e293b"/>
+              <line x1="295" y1="123" x2="295" y2="158"/>
+              <!-- R=50 en nudo 3 (original 4) -->
+              <line x1="455" y1="52" x2="455" y2="85"/>
+              <rect x="447" y="85" width="16" height="40" fill="#fff"/>
+              <line x1="455" y1="125" x2="455" y2="158"/>
+              <!-- Terminales A y B -->
+              <circle cx="549" cy="52" r="4" fill="#fff"/>
+              <circle cx="549" cy="158" r="4" fill="#fff"/>
+              <!-- Tierra -->
+              <line x1="295" y1="158" x2="295" y2="173"/>
+              <line x1="283" y1="173" x2="307" y2="173"/>
+              <line x1="287" y1="178" x2="303" y2="178"/>
+            </g>
+            <!-- Puntos de acoplamiento -->
+            <g fill="#0f172a">
+              <circle cx="160" cy="64" r="3.5"/>
+              <circle cx="339" cy="64" r="3.5"/>
+            </g>
+            <!-- Flechas de corrientes asignadas -->
+            <g stroke="#2563eb" stroke-width="1.6" fill="#2563eb">
+              <!-- Im1 hacia la izquierda -->
+              <line x1="154" y1="30" x2="112" y2="30"/>
+              <polygon points="110,30 117,26 117,34"/>
+              <!-- Im2 hacia la derecha -->
+              <line x1="345" y1="30" x2="387" y2="30"/>
+              <polygon points="389,30 382,26 382,34"/>
+              <!-- Ig3 hacia abajo -->
+              <line x1="96" y1="86" x2="96" y2="122"/>
+              <polygon points="96,125 92,118 100,118"/>
+            </g>
+            <!-- Nudos -->
+            <g fill="#2563eb">
+              <circle cx="70" cy="52" r="3.8"/>
+              <circle cx="184" cy="52" r="3.8"/>
+              <circle cx="295" cy="52" r="3.8"/>
+              <circle cx="455" cy="52" r="3.8"/>
+              <circle cx="295" cy="158" r="3.8"/>
+            </g>
+            <g font-size="12" fill="#0f172a">
+              <text x="70" y="38" text-anchor="middle" font-weight="700" fill="#2563eb">4</text>
+              <text x="184" y="38" text-anchor="middle" font-weight="700" fill="#2563eb">1</text>
+              <text x="295" y="38" text-anchor="middle" font-weight="700" fill="#2563eb">2</text>
+              <text x="455" y="38" text-anchor="middle" font-weight="700" fill="#2563eb">3</text>
+              <text x="275" y="174" text-anchor="end" font-weight="700" fill="#2563eb">0</text>
+
+              <text x="132" y="21" text-anchor="middle" fill="#2563eb" font-weight="700">Iₘ₁</text>
+              <text x="367" y="21" text-anchor="middle" fill="#2563eb" font-weight="700">Iₘ₂</text>
+              <text x="104" y="110" fill="#2563eb" font-weight="700">I_g3</text>
+
+              <text x="47" y="109" text-anchor="end">400 V</text>
+              <text x="56" y="85" font-weight="700">+</text>
+              <text x="132" y="75" text-anchor="middle">j50 Ω</text>
+              <text x="234" y="75" text-anchor="middle">2 Ω</text>
+              <text x="367" y="75" text-anchor="middle">j2 Ω</text>
+              <text x="250" y="24" text-anchor="middle" fill="#64748b">(Xₘ = 9 Ω)</text>
+
+              <text x="168" y="109" text-anchor="end">50 Ω</text>
+              <text x="270" y="109" text-anchor="end">5∠90° A</text>
+              <text x="439" y="109" text-anchor="end">50 Ω</text>
+              <text x="562" y="56" font-weight="700">A</text>
+              <text x="562" y="162" font-weight="700">B</text>
+            </g>
+          </svg>
+          <figcaption>Figura 2.1 — Circuito C6. Ambas corrientes $\bar{I}_{m1}$ e $\bar{I}_{m2}$ entran por los terminales con punto $\bullet$, por lo que $Z_{m,12} = +j9\,\Omega$ (y en $[H]$ aparece $-j9$).</figcaption>
+        </figure>
+
+        <p><strong>a) Formulación completa $7\times 7$</strong> con incógnitas $[\bar{V}_4, \bar{V}_1, \bar{V}_2, \bar{V}_3, \bar{I}_{m1}, \bar{I}_{m2}, \bar{I}_{g3}]^T$:</p>
+        <div class="eq-card">
+          <span class="eq-label">Sistema $7\times 7$ de C6 y solución</span>
+          $$\begin{bmatrix} 0 & 0 & 0 & 0 & -1 & 0 & 1 \\ 0 & \frac{1}{2}+\frac{1}{50} & -\frac{1}{2} & 0 & 1 & 0 & 0 \\ 0 & -\frac{1}{2} & \frac{1}{2} & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & \frac{1}{50} & 0 & -1 & 0 \\ -1 & 1 & 0 & 0 & -j50 & -j9 & 0 \\ 0 & 0 & 1 & -1 & -j9 & -j2 & 0 \\ 1 & 0 & 0 & 0 & 0 & 0 & 0 \end{bmatrix} \begin{bmatrix} \bar{V}_4 \\ \bar{V}_1 \\ \bar{V}_2 \\ \bar{V}_3 \\ \bar{I}_{m1} \\ \bar{I}_{m2} \\ \bar{I}_{g3} \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 5\angle 90^\circ \\ 0 \\ 0 \\ 0 \\ 400\angle 0^\circ \end{bmatrix} \;\Rightarrow\; \begin{bmatrix} \bar{V}_4 \\ \bar{V}_1 \\ \bar{V}_2 \\ \bar{V}_3 \\ \bar{I}_{m1} \\ \bar{I}_{m2} \\ \bar{I}_{g3} \end{bmatrix} = \begin{bmatrix} 400 \\ 17{,}38 - j85{,}03 \\ 14{,}08 - j72{,}71 \\ 82{,}51 - j58{,}03 \\ -2{,}00 + j7{,}86 \\ 1{,}65 - j1{,}16 \\ -2{,}00 + j7{,}86 \end{bmatrix}$$
+        </div>
+        <p>
+          Como el terminal A es el nudo $3$ (4.ª posición del vector de incógnitas) y B es el nudo $0$, el equivalente de Thévenin se lee directamente de la 4.ª componente de $[x]$ y del elemento $g_{44}$ de $[H]^{-1}$:
+          $$\bar{U}_{\text{Th}} = \bar{V}_3 = 82{,}51 - j58{,}03 = 100{,}87\angle -35{,}12^\circ\text{ V}, \qquad \bar{Z}_{\text{Th}} = g_{44} = 15{,}802 + j8{,}543\,\Omega$$
+        </p>
+
+        <p><strong>b) Reducción a $5\times 5$:</strong> como el nudo de la FTP tiene potencial conocido $\bar{V}_4 = 400\angle 0^\circ\text{ V}$, eliminamos su fila, su columna y la incógnita $\bar{I}_{g3}$. En la ecuación de la bobina 1 ($-\bar{V}_4 + \bar{V}_1 - j50\bar{I}_{m1} - j9\bar{I}_{m2} = 0$), el término $-\bar{V}_4$ pasa a la derecha como $+400\angle 0^\circ$:</p>
+        <div class="eq-card">
+          <span class="eq-label">Sistema reducido $5\times 5$ de C6</span>
+          $$\begin{bmatrix} \frac{1}{2}+\frac{1}{50} & -\frac{1}{2} & 0 & 1 & 0 \\ -\frac{1}{2} & \frac{1}{2} & 0 & 0 & 1 \\ 0 & 0 & \frac{1}{50} & 0 & -1 \\ 1 & 0 & 0 & -j50 & -j9 \\ 0 & 1 & -1 & -j9 & -j2 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{V}_3 \\ \bar{I}_{m1} \\ \bar{I}_{m2} \end{bmatrix} = \begin{bmatrix} 0 \\ 5\angle 90^\circ \\ 0 \\ 400\angle 0^\circ \\ 0 \end{bmatrix}$$
+        </div>
+
+        <h3 id="s3-2">3.2. Circuito C4: FTR convertida a FC ($4\times 4$) vs. FTP + absorción de $R$ ($5\times 5$ y $3\times 3$)</h3>
+        <p>
+          Datos: $\bar{E} = 220\angle 0^\circ\text{ V}$, $R = 0{,}5\,\Omega$, $X_1 = 4\,\Omega$, $X_2 = 3\,\Omega$, $X_M = 3\,\Omega$, $X_C = 50\,\Omega$. Se busca el equivalente de Thévenin en A–B (desconectando las cargas $\bar{Z}_1, \bar{Z}_2$ a la derecha). Existen dos maneras equivalentes de plantear el sistema:
+        </p>
+        <ul>
+          <li><strong>Opción 1 (FTR $\to$ FC, sistema $4\times 4$):</strong> convertimos $(\bar{E}, R)$ en una FC de $\frac{220\angle 0^\circ}{0{,}5}\text{ A}$ en paralelo con $R=0{,}5\,\Omega$ en el nudo $1$. Las dos bobinas acopladas conectan $1$–$0$ y $2$–$0$ (ambas corrientes $\bar{I}_{m1}, \bar{I}_{m2}$ bajando hacia $0$, entrando por los puntos superiores):
+          $$\begin{bmatrix} \frac{1}{0{,}5} & 0 & 1 & 0 \\ 0 & \frac{1}{-j50} & 0 & 1 \\ 1 & 0 & -j4 & -j3 \\ 0 & 1 & -j3 & -j3 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{I}_{m1} \\ \bar{I}_{m2} \end{bmatrix} = \begin{bmatrix} \frac{220\angle 0^\circ}{0{,}5} \\ 0 \\ 0 \\ 0 \end{bmatrix} \;\Rightarrow\; \begin{cases} \bar{V}_{\text{Th}} = \bar{V}_2 = 165{,}16 + j19{,}70 = 166{,}33\angle 6{,}80^\circ\text{ V} \\ \bar{Z}_{\text{Th}} = g_{22} = 0{,}2858 + j0{,}7955\,\Omega \end{cases}$$</li>
+          <li><strong>Opción 2 (sin convertir FTR, absorbiendo $R$ en la rama acoplada 1):</strong> tratamos $\bar{E}$ como FTP en el nudo $1$ ($\bar{V}_1 = 220\angle 0^\circ$) y sumamos $R = 0{,}5\,\Omega$ a la impedancia propia de la bobina 1 ($-0{,}5 - j4$). En forma $5\times 5$ o reducida $3\times 3$ (eliminando $\bar{V}_1$ e $\bar{I}_{g3}$):
+          $$\begin{bmatrix} \frac{1}{-j50} & 0 & 1 \\ 0 & -0{,}5 - j4 & -j3 \\ 1 & -j3 & -j3 \end{bmatrix} \begin{bmatrix} \bar{V}_2 \\ \bar{I}_{m1} \\ \bar{I}_{m2} \end{bmatrix} = \begin{bmatrix} 0 \\ -220\angle 0^\circ \\ 0 \end{bmatrix}$$
+          Ambas opciones producen exactamente los mismos valores de $\bar{V}_2, \bar{I}_{m1}, \bar{I}_{m2}$ y $\bar{Z}_{\text{Th}}$.</li>
+        </ul>
+
+        <h3 id="s3-3">3.3. Circuito C12: Aparatos de medida ideales en el MN ampliado</h3>
+        <p>
+          En el circuito C12 aparecen un <strong>vatímetro ideal</strong> (bobina amperimétrica = cortocircuito; bobina voltimétrica = circuito abierto) y un <strong>amperímetro ideal</strong> (cortocircuito). Por ello, los aparatos de medida ideales <strong>no añaden nudos extra</strong>: la rama de la bobina de $4\,\Omega$ conecta directamente el nudo $1$ (fuente de $240\angle 0^\circ\text{ V}$) con el nudo $2$, donde concurren la bobina de $40\,\Omega$ (acoplada con $X_M = 10\,\Omega$) y la resistencia de $25\,\Omega$. Entre el nudo $3$ y tierra $0$ quedan en paralelo la rama $2 + j4\,\Omega$ y el condensador $-j20\,\Omega$.
+        </p>
+        <div class="eq-card">
+          <span class="eq-label">Sistema $6\times 6$ del circuito C12</span>
+          $$\begin{bmatrix} 0 & 0 & 0 & -1 & 0 & 1 \\ 0 & \frac{1}{25} & -\frac{1}{25} & 1 & 1 & 0 \\ 0 & -\frac{1}{25} & \frac{1}{25}+\frac{1}{-j20}+\frac{1}{2+j4} & 0 & -1 & 0 \\ -1 & 1 & 0 & -j4 & -j10 & 0 \\ 0 & 1 & -1 & -j10 & -j40 & 0 \\ 1 & 0 & 0 & 0 & 0 & 0 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{V}_3 \\ \bar{I}_{m1} \\ \bar{I}_{m2} \\ \bar{I}_{g3} \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 0 \\ 240\angle 0^\circ \end{bmatrix}$$
+        </div>
+        <p>
+          Nótese que $\bar{I}_{m1}$ va del nudo $2$ hacia el nudo $1$ (entrando por el punto derecho de la bobina de $4\,\Omega$) y $\bar{I}_{m2}$ va del nudo $2$ hacia el nudo $3$ (entrando por el punto superior de la bobina de $40\,\Omega$), por lo que el término mutuo es $-j10$.
+        </p>
+
+        <h3 id="s3-4">3.4. Circuito C13: Medida con voltímetro y amperímetro mediante Thévenin entre dos nudos</h3>
+        <p>
+          En el circuito C13, un aparato de medida $M$ se conectará entre los nudos $1$ y $2$ (ninguno es referencia $0$). A la izquierda hay una FTR de $230\angle 0^\circ\text{ V}$ en serie con $10\,\Omega$ y una bobina $X_1 = 50\,\Omega$ (punto arriba, en el nudo $1$) conectada a $0$; a la derecha hay una bobina $X_2 = 20\,\Omega$ (punto abajo, en el nudo $0$) en paralelo con $10\,\Omega$ entre el nudo $2$ y $0$, con acoplamiento $X_M = 30\,\Omega$.
+        </p>
+        <p>
+          Para que ambas corrientes entren por los puntos $\bullet$, asignamos $\bar{I}_{m1}$ saliendo de $1$ hacia $0$ ($A_m(1,1)=+1$) e $\bar{I}_{m2}$ saliendo de $0$ y entrando a $2$ ($A_m(2,2)=-1$). Así el bloque mutuo es $-j30$:
+        </p>
+        <div class="eq-card">
+          <span class="eq-label">Sistema $4\times 4$ de C13 en vacío y submatriz superior de $[G] = [H]^{-1}$</span>
+          $$\begin{bmatrix} \frac{1}{10} & 0 & 1 & 0 \\ 0 & \frac{1}{10} & 0 & -1 \\ 1 & 0 & -j50 & -j30 \\ 0 & -1 & -j30 & -j20 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{I}_{m1} \\ \bar{I}_{m2} \end{bmatrix} = \begin{bmatrix} \frac{230\angle 0^\circ}{10} \\ 0 \\ 0 \\ 0 \end{bmatrix} \;\Rightarrow\; \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{I}_{m1} \\ \bar{I}_{m2} \end{bmatrix} = \begin{bmatrix} 164{,}29 + j32{,}86 \\ -98{,}57 + j0 \\ 6{,}571 - j3{,}286 \\ -9{,}857 + j0 \end{bmatrix}$$
+          $$[G]_{2\times 2} = \begin{bmatrix} 7{,}1429 + j1{,}4286 & -4{,}2857 \\ -4{,}2857 & 2{,}8571 + j1{,}4286 \end{bmatrix}\,\Omega$$
+        </div>
+        <p>De aquí se responden directamente los cuatro apartados:</p>
+        <ul>
+          <li><strong>a) Tensión en vacío:</strong> $\bar{V}_{\text{Th}} = \bar{V}_1 - \bar{V}_2 = (164{,}29 + j32{,}86) - (-98{,}57) = 262{,}86 + j32{,}86\text{ V}$.</li>
+          <li><strong>b) Impedancia vista desde $M$:</strong> $\bar{Z}_{\text{Th}} = g_{11} + g_{22} - 2g_{12} = (7{,}1429 + j1{,}4286) + (2{,}8571 + j1{,}4286) - 2(-4{,}2857) = 18{,}571 + j2{,}857\,\Omega$.</li>
+          <li><strong>c) Indicación si $M$ es voltímetro ideal:</strong> $V_M = |\bar{V}_{\text{Th}}| = \sqrt{262{,}86^2 + 32{,}86^2} \approx 264{,}9\text{ V}$.</li>
+          <li><strong>d) Indicación si $M$ es amperímetro ideal:</strong> $I_M = \dfrac{|\bar{V}_{\text{Th}}|}{|\bar{Z}_{\text{Th}}|} = \dfrac{264{,}91}{18{,}79} \approx 14{,}10\text{ A}$.</li>
+        </ul>
+
+        <h3 id="s3-5">3.5. Exercise 10: Impedancia equivalente de 3 bobinas acopladas</h3>
+        <p>
+          Se desea hallar la impedancia equivalente vista desde el nudo $1$ y referencia $0$ de tres bobinas acopladas ($L_1$ entre $1$ y $0$; $L_2$ y $L_3$ en cortocircuito sobre el nudo $0$, todas con punto superior y corrientes hacia abajo) cuya matriz de acoplamiento es:
+          $$Z_m = j\begin{pmatrix} 20 & 5 & 8 \\ 5 & 13 & 2 \\ 8 & 2 & 20 \end{pmatrix}\,\Omega$$
+        </p>
+        <p>Existen dos métodos idénticos para calcular $\bar{Z}_{\text{eq}}$:</p>
+        <ul>
+          <li><strong>Método 1 (inyectar fuente de corriente $\bar{J}_1$ en el nudo 1):</strong>
+          $$\begin{bmatrix} 0 & 1 & 0 & 0 \\ 1 & -j20 & -j5 & -j8 \\ 0 & -j5 & -j13 & -j2 \\ 0 & -j8 & -j2 & -j20 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{I}_{m1} \\ \bar{I}_{m2} \\ \bar{I}_{m3} \end{bmatrix} = \begin{bmatrix} \bar{J}_1 \\ 0 \\ 0 \\ 0 \end{bmatrix} \;\Longrightarrow\; \bar{Z}_{\text{eq}} = \frac{\bar{V}_1}{\bar{J}_1} = g_{11} = j15{,}42\,\Omega$$</li>
+          <li><strong>Método 2 (aplicar fuente de tensión $\bar{E}$ en el nudo 1):</strong> al imponer $\bar{V}_1 = \bar{E}$, el sistema reducido $3\times 3$ para las corrientes es $-Z_m [I_m] = [-\bar{E},\, 0,\, 0]^T$, cuya solución da $\bar{I}_{m1} = -j0{,}0648\,\bar{E}$, y por tanto $\bar{Z}_{\text{eq}} = \bar{E}/\bar{I}_{m1} = j15{,}42\,\Omega$.</li>
+        </ul>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — MN Ampliado</h4>
+          <details>
+            <summary>1. ¿Entra la impedancia propia de una bobina acoplada en el bloque superior izquierdo $[Y]$ de la matriz $[H]$?</summary>
+            <div class="quiz-ans"><strong>No.</strong> Las bobinas acopladas se excluyen por completo del bloque $[Y]$; su impedancia propia y mutua aparece únicamente en el bloque $-Z_m$, y su conectividad en $A_m$ y $A_m^T$. Incluirla en $[Y]$ duplicaría el elemento.</div>
+          </details>
+          <details>
+            <summary>2. En el sistema estándar $[H][x]=[y]$ con $[H]$ simétrica, se obtiene $\bar{I}_g = -2 - j13\text{ A}$ para una FTP de $\bar{U}_g = 100\angle 0^\circ\text{ V}$. ¿Cuál es la potencia compleja suministrada por la fuente?</summary>
+            <div class="quiz-ans">Como $\bar{I}_g$ sigue criterio receptor (sale del nudo $+$ hacia el $-$), $\bar{S}_{\text{suministrada}} = -\bar{U}_g \bar{I}_g^* = -100(-2 + j13) = 200 - j1300\text{ VA}$.</div>
+          </details>
+          <details>
+            <summary>3. Dos bobinas acopladas tienen $X_M = 10\,\Omega$; la corriente $\bar{I}_{m1}$ entra por el punto $\bullet$ de la primera y $\bar{I}_{m2}$ sale por el punto $\bullet$ de la segunda. ¿Qué valor aparece en la posición $(1,2)$ del bloque $-Z_m$?</summary>
+            <div class="quiz-ans">Como una entra y la otra sale por el punto, $Z_{m,12} = -j10\,\Omega$; al cambiar de signo en el bloque $-Z_m$ de $[H]$, aparece <strong>$+j10$</strong>.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Método de los Nudos Ampliado — Repaso de examen
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Ecuación matricial por bloques</h4>
+            <ul>
+              <li>$\begin{bmatrix} Y & A_m & A_g \\ A_m^T & -Z_m & 0 \\ A_g^T & 0 & 0 \end{bmatrix} \begin{bmatrix} V \\ I_m \\ I_g \end{bmatrix} = \begin{bmatrix} J \\ 0 \\ U_g \end{bmatrix}$</li>
+              <li><strong>$[H]$ es simétrica</strong> si no hay fuentes controladas.</li>
+              <li>Las bobinas acopladas y las FTP <strong>NO</strong> entran en $[Y]$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Criterios de signos ($A_m, A_g, -Z_m$)</h4>
+            <ul>
+              <li><strong>Incidencia ($A_m, A_g$):</strong> $+1$ si la corriente <em>sale</em> del nudo; $-1$ si <em>entra</em>.</li>
+              <li><strong>FTP:</strong> asignar $\bar{I}_g$ saliendo del $+$ hacia el $-$ ($\bar{V}_+ - \bar{V}_- = \bar{U}_g$).</li>
+              <li><strong>Potencia suministrada por FTP:</strong> $\bar{S}_{\text{gen}} = -\bar{U}_g \bar{I}_g^*$.</li>
+              <li><strong>Acoplamiento en $-Z_m$:</strong> $-jX_M$ si ambas entran/salen por $\bullet$; $+jX_M$ si son opuestas.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Reducción y aparatos de medida</h4>
+            <ul>
+              <li><strong>FTP a tierra ($\bar{V}_k = \bar{U}_g$):</strong> puede eliminarse la fila/col de $k$ e $\bar{I}_g$, pasando los términos con $\bar{U}_g$ al lado derecho.</li>
+              <li><strong>$R$ en serie con bobina acoplada:</strong> absorberla en la diagonal de $-Z_m$ como $-(R + jX)$.</li>
+              <li><strong>Amperímetro ideal / bobina amperimétrica W:</strong> cortocircuito. <strong>Voltímetro ideal:</strong> circuito abierto.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Thévenin desde $[G] = [H]^{-1}$</h4>
+            <ul>
+              <li>Las primeras $n\times n$ entradas de $[G] = [H]^{-1}$ dan la impedancia de Thévenin:</li>
+              <li>Entre nudo $A$ y referencia $0$: $\bar{E}_{\text{Th}} = \bar{V}_A$, $\;\bar{Z}_{\text{Th}} = g_{AA}$.</li>
+              <li>Entre dos nudos $A$ y $B$: $\bar{E}_{\text{Th}} = \bar{V}_A - \bar{V}_B$, $\;\bar{Z}_{\text{Th}} = g_{AA} + g_{BB} - g_{AB} - g_{BA}$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

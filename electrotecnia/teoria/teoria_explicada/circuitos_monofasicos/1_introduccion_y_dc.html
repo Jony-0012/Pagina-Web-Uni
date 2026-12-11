@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monofásicos 1 — Introducción y Régimen Permanente en Continua | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Monofásicos 1<br/>Introducción y DC</h2>
+      <p>Circuitos monofásicos en régimen permanente</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Sistemas y circuitos eléctricos</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Clasificación de instalaciones</a></li>
+          <li><a href="#s1-2">1.2 Variables fundamentales</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Leyes de Kirchhoff y procedimiento</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Relaciones topológicas (KCL / KVL)</a></li>
+          <li><a href="#s2-2">2.2 Procedimiento general y "Flash"</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Elementos circuitales (relaciones u/i)</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Elementos activos (fuentes)</a></li>
+          <li><a href="#s3-2">3.2 Elementos pasivos lineales</a></li>
+          <li><a href="#s3-3">3.3 Elementos no lineales y Fourier</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Alimentación continua (DC) en R. Pte.</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Comportamiento de R, L y C en DC</a></li>
+          <li><a href="#s4-2">4.2 Ejemplos resueltos</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Bloque 1 · Tema 1</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Introducción a los circuitos monofásicos y régimen permanente en continua</h1>
+        <p class="doc-subtitle">Modelado de instalaciones eléctricas, leyes de Kirchhoff, relaciones constitutivas de elementos activos y pasivos, y análisis de circuitos en corriente continua (DC).</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Sistemas y circuitos eléctricos</h2>
+
+        <h3 id="s1-1">1.1. Clasificación de instalaciones y regímenes de estudio</h3>
+        <p>Una <strong>red eléctrica</strong> (<span class="cat-term">xarxa elèctrica</span>) es la interconexión de sistemas de generación, líneas de transporte/distribución y cargas eléctricas. Para analizar cómo fluye la energía entre dispositivos, la sustituimos por un <strong>circuito eléctrico</strong>: un modelo simplificado formado por elementos ideales conectados en lazos cerrados que ofrecen un camino de retorno a la corriente.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Tipos principales</th>
+                <th>Características y alcance en la asignatura</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tipo de instalación</strong></td>
+                <td>Monofásica / Trifásica</td>
+                <td>Monofásica (2 conductores, uso doméstico y baja potencia); Trifásica (3 o 4 conductores, transporte e industria).</td>
+              </tr>
+              <tr>
+                <td><strong>Tipo de alimentación</strong></td>
+                <td>Continua (DC) / Alterna (AC)</td>
+                <td>DC: magnitudes constantes en el tiempo (baterías, pilas). AC: magnitudes sinusoidales (red eléctrica a $50\ \text{Hz}$).</td>
+              </tr>
+              <tr>
+                <td><strong>Régimen de estudio</strong></td>
+                <td>Transitorio / Permanente</td>
+                <td>En esta asignatura nos centramos en el <strong>régimen permanente</strong> (<span class="cat-term">règim permanent</span>), una vez extinguida la respuesta transitoria inicial.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s1-2">1.2. Variables eléctricas fundamentales</h3>
+        <p>El análisis de un circuito consiste en determinar sus <strong>tensiones</strong> $u(t)$ o $v(t)$, sus <strong>corrientes</strong> $i(t)$ y las <strong>potencias</strong> intercambiadas.</p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Corriente eléctrica $i(t)$ [A]</h4>
+            <p>Tasa de variación temporal del flujo de carga eléctrica a través de una sección del conductor:</p>
+            <p>$$i(t) = \frac{\mathrm{d}q(t)}{\mathrm{d}t} \quad [\text{A} = \text{C/s}]$$</p>
+          </div>
+          <div class="mini-card">
+            <h4>Tensión eléctrica $u_{jk}(t)$ [V]</h4>
+            <p>Diferencia de potencial entre dos puntos $j$ y $k$; trabajo incremental necesario para mover una carga de prueba:</p>
+            <p>$$u_{jk}(t) = v_k(t) - v_j(t) = \frac{\mathrm{d}w}{\mathrm{d}q} \quad [\text{V} = \text{J/C}]$$</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Leyes de Kirchhoff y procedimiento general</h2>
+
+        <h3 id="s2-1">2.1. Relaciones topológicas: KCL y KVL</h3>
+        <p>Las leyes de Kirchhoff dependen únicamente de cómo están conectados los elementos (la <strong>topología</strong> del circuito), y son válidas tanto en continua como en alterna, y tanto para elementos lineales como no lineales.</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Primera Ley de Kirchhoff (KCL — Ley de nudos)</span>
+          $$\sum_{\text{Nudo}} i_k(t) = 0$$
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Segunda Ley de Kirchhoff (KVL — Ley de mallas)</span>
+          $$\sum_{\text{Malla}} u_k(t) = 0$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">Significado físico y criterio de signos</div>
+          <p>La <strong>KCL</strong> expresa la conservación de la carga eléctrica: en cualquier nudo (o superficie cerrada), la suma de corrientes entrantes es igual a la suma de corrientes salientes. La <strong>KVL</strong> expresa la conservación de la energía: la suma algebraica de tensiones a lo largo de cualquier camino cerrado es nula.</p>
+        </div>
+
+        <h3 id="s2-2">2.2. Procedimiento general y método "Flash"</h3>
+        <p>Para resolver cualquier circuito de impedancias desde cero se siguen cuatro pasos sistemáticos:</p>
+        <ol>
+          <li><strong>Colocar incógnitas:</strong> asignar sentidos de referencia a las corrientes $i_k$ y polaridades a las tensiones $u_k$.</li>
+          <li><strong>Escribir ecuaciones topológicas:</strong> plantear KCL en los nudos independientes y KVL en las mallas independientes.</li>
+          <li><strong>Aplicar relaciones $u/i$:</strong> sustituir las relaciones constitutivas de cada elemento (activos y pasivos).</li>
+          <li><strong>Resolver el sistema:</strong> obtener las ecuaciones finales y despejar las incógnitas.</li>
+        </ol>
+
+        <div class="box box-exam">
+          <div class="box-title">Procedimiento "Flash" (ahorro de incógnitas en examen)</div>
+          <p>Para reducir drásticamente el número de ecuaciones: <strong>(1)</strong> asigna el mínimo número posible de corrientes incógnita aplicando la KCL directamente sobre el esquema (por ejemplo, escribe $i_1 + i_2$ en la rama común en lugar de crear una tercera incógnita $i_3$); <strong>(2)</strong> escribe las ecuaciones de malla (KVL) sustituyendo directamente las caídas de tensión mediante las relaciones $u/i$; <strong>(3)</strong> resuelve el sistema reducido.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Elementos circuitales y relaciones u/i</h2>
+
+        <h3 id="s3-1">3.1. Elementos activos: fuentes independientes y controladas</h3>
+        <p>Los <strong>elementos activos</strong> son capaces de suministrar energía eléctrica al circuito. Se dividen en <strong>fuentes de tensión</strong> ($e$) y <strong>fuentes de corriente</strong> ($j$), que a su vez pueden ser:</p>
+        <ul>
+          <li><strong>No controladas (independientes):</strong> fijan una tensión $v = e(t)$ (independiente de la corriente $i$ que circule) o una corriente $i = j(t)$ (independiente de la tensión $v$ entre sus bornes).</li>
+          <li><strong>Controladas (dependientes):</strong> su valor depende de otra tensión o corriente del circuito: $e = f(i_k, u_k)$ o $j = g(i_k, u_k)$.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Conexión de fuentes ideales</th>
+                <th>Tensión equivalente $u$</th>
+                <th>Corriente equivalente $i$</th>
+                <th>Condición de validez</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fuentes de tensión en <strong>serie</strong></td>
+                <td>$u = \sum_{k=1}^{n} u_k$</td>
+                <td>$i = i_1 = \dots = i_n$</td>
+                <td>Siempre válida (KVL)</td>
+              </tr>
+              <tr>
+                <td>Fuentes de tensión en <strong>paralelo</strong></td>
+                <td>$u = u_1 = \dots = u_n$</td>
+                <td>$i = \sum_{k=1}^{n} i_k$</td>
+                <td>Solo si $u_1 = u_2 = \dots = u_n$</td>
+              </tr>
+              <tr>
+                <td>Fuentes de corriente en <strong>serie</strong></td>
+                <td>$u = \sum_{k=1}^{n} u_k$</td>
+                <td>$i = i_1 = \dots = i_n$</td>
+                <td>Solo si $i_1 = i_2 = \dots = i_n$</td>
+              </tr>
+              <tr>
+                <td>Fuentes de corriente en <strong>paralelo</strong></td>
+                <td>$u = u_1 = \dots = u_n$</td>
+                <td>$i = \sum_{k=1}^{n} i_k$</td>
+                <td>Siempre válida (KCL)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s3-2">3.2. Elementos pasivos lineales y convenio de concordancia</h3>
+        <p>Los <strong>elementos pasivos</strong> disipan energía (<strong>resistencia</strong>) o la almacenan temporalmente en forma de campo magnético (<strong>bobina</strong>, <span class="cat-term">bobina</span>) o campo eléctrico (<strong>condensador</strong>, <span class="cat-term">condensador</span>). Sus ecuaciones constitutivas requieren respetar el <strong>criterio de concordancia</strong> (convenio pasivo): la corriente $i(t)$ entra por el terminal positivo ($+$) de la tensión $v(t)$.</p>
+
+        <figure>
+          <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elementos pasivos lineales R, L y C con convenio de concordancia">
+            <!-- Resistencia -->
+            <g transform="translate(20, 15)">
+              <rect x="0" y="0" width="195" height="155" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="97" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">Resistencia R [Ω]</text>
+              <line x1="150" y1="55" x2="60" y2="55" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="60" y1="55" x2="60" y2="70" stroke="#1d4ed8" stroke-width="2"/>
+              <rect x="48" y="70" width="24" height="40" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="60" y1="110" x2="60" y2="125" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="60" y1="125" x2="150" y2="125" stroke="#1d4ed8" stroke-width="2"/>
+              <circle cx="150" cy="55" r="3.5" fill="#0f172a"/>
+              <circle cx="150" cy="125" r="3.5" fill="#0f172a"/>
+              <!-- flecha i_R hacia la izquierda (entrando al +) -->
+              <line x1="138" y1="45" x2="104" y2="45" stroke="#d97706" stroke-width="2"/>
+              <polygon points="100,45 109,41 109,49" fill="#d97706"/>
+              <text x="120" y="39" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">iR(t)</text>
+              <text x="150" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">+</text>
+              <text x="150" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">vR(t)</text>
+              <text x="150" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">−</text>
+              <text x="97" y="145" text-anchor="middle" font-size="12" font-family="monospace" fill="#1e3a8a">vR = R · iR(t)</text>
+            </g>
+
+            <!-- Bobina -->
+            <g transform="translate(242, 15)">
+              <rect x="0" y="0" width="195" height="155" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="97" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">Bobina L [H]</text>
+              <line x1="150" y1="55" x2="60" y2="55" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="60" y1="55" x2="60" y2="68" stroke="#1d4ed8" stroke-width="2"/>
+              <path d="M60,68 C74,68 74,79 60,79 C74,79 74,90 60,90 C74,90 74,101 60,101 C74,101 74,112 60,112" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+              <line x1="60" y1="112" x2="60" y2="125" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="60" y1="125" x2="150" y2="125" stroke="#1d4ed8" stroke-width="2"/>
+              <circle cx="150" cy="55" r="3.5" fill="#0f172a"/>
+              <circle cx="150" cy="125" r="3.5" fill="#0f172a"/>
+              <line x1="138" y1="45" x2="104" y2="45" stroke="#d97706" stroke-width="2"/>
+              <polygon points="100,45 109,41 109,49" fill="#d97706"/>
+              <text x="120" y="39" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">iL(t)</text>
+              <text x="150" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">+</text>
+              <text x="150" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">vL(t)</text>
+              <text x="150" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">−</text>
+              <text x="97" y="145" text-anchor="middle" font-size="12" font-family="monospace" fill="#1e3a8a">vL = L · diL/dt</text>
+            </g>
+
+            <!-- Condensador -->
+            <g transform="translate(464, 15)">
+              <rect x="0" y="0" width="195" height="155" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="97" y="22" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">Condensador C [F]</text>
+              <line x1="150" y1="55" x2="60" y2="55" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="60" y1="55" x2="60" y2="84" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="42" y1="84" x2="78" y2="84" stroke="#1d4ed8" stroke-width="3"/>
+              <line x1="42" y1="96" x2="78" y2="96" stroke="#1d4ed8" stroke-width="3"/>
+              <line x1="60" y1="96" x2="60" y2="125" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="60" y1="125" x2="150" y2="125" stroke="#1d4ed8" stroke-width="2"/>
+              <circle cx="150" cy="55" r="3.5" fill="#0f172a"/>
+              <circle cx="150" cy="125" r="3.5" fill="#0f172a"/>
+              <line x1="138" y1="45" x2="104" y2="45" stroke="#d97706" stroke-width="2"/>
+              <polygon points="100,45 109,41 109,49" fill="#d97706"/>
+              <text x="120" y="39" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">iC(t)</text>
+              <text x="150" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">+</text>
+              <text x="150" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">vC(t)</text>
+              <text x="150" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">−</text>
+              <text x="97" y="145" text-anchor="middle" font-size="12" font-family="monospace" fill="#1e3a8a">iC = C · dvC/dt</text>
+            </g>
+          </svg>
+          <figcaption>Figura 1.1 — Relaciones constitutivas de los tres elementos pasivos lineales bajo convenio de concordancia (corriente entrando por el terminal positivo).</figcaption>
+        </figure>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones constitutivas en el dominio temporal</span>
+          $$v_R(t) = R\,i_R(t) \qquad\qquad v_L(t) = L\frac{\mathrm{d}i_L(t)}{\mathrm{d}t} \qquad\qquad i_C(t) = C\frac{\mathrm{d}v_C(t)}{\mathrm{d}t}$$
+        </div>
+
+        <div class="box box-error">
+          <div class="box-title">Error crítico: olvidar la concordancia</div>
+          <p>Si en tu esquema dibujas la corriente $i(t)$ <strong>saliendo</strong> por el borne $+$ de un elemento pasivo, la relación cambia de signo ($v_R = -R i_R$, $v_L = -L\,\mathrm{d}i_L/\mathrm{d}t$, $i_C = -C\,\mathrm{d}v_C/\mathrm{d}t$). Mantén siempre el convenio pasivo en $R, L, C$ para evitar errores de signo.</p>
+        </div>
+
+        <h3 id="s3-3">3.3. Elementos pasivos no lineales y descomposición en Serie de Fourier</h3>
+        <p>Una carga <strong>lineal</strong> alimentada con una tensión sinusoidal $u(t)$ a $50\ \text{Hz}$ absorbe una corriente $i(t)$ perfectamente sinusoidal a la misma frecuencia. Por el contrario, una <strong>carga no lineal</strong> (rectificadores, fuentes conmutadas, iluminación LED, variadores) absorbe una corriente periódica distorsionada que puede descomponerse mediante la <strong>Serie de Fourier</strong> en una componente continua $I_0$, una onda <strong>fundamental</strong> ($f_1 = 50\ \text{Hz}$) y <strong>armónicos</strong> ($f_n = n \cdot f_1$):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Descomposición de Fourier de una corriente no sinusoidal</span>
+          $$i(t) = I_0 + \sum_{n=1}^{\infty} i_n(t) = I_0 + \sum_{n=1}^{\infty} I_{p,n}\cos(n\omega t + \alpha_n)$$
+        </div>
+
+        <p>Desde el punto de vista circuital, una carga no lineal se modela como un conjunto de <strong>fuentes de corriente en paralelo</strong>, una para la componente continua $I_0$ y una por cada frecuencia armónica $i_n(t)$.</p>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Circuitos con alimentación continua (DC) en régimen permanente</h2>
+
+        <h3 id="s4-1">4.1. Comportamiento de R, L y C en régimen permanente DC</h3>
+        <p>Cuando todas las fuentes independientes de un circuito lineal son de <strong>corriente continua</strong> ($e = E$, $j = J$ constantes), en régimen permanente todas las tensiones y corrientes del circuito son también constantes. Como la derivada temporal de una constante es cero ($\mathrm{d}/\mathrm{d}t = 0$), los elementos pasivos se simplifican drásticamente:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Elemento</th>
+                <th>Ecuación temporal</th>
+                <th>En régimen permanente DC ($\mathrm{d}/\mathrm{d}t = 0$)</th>
+                <th>Equivalente circuital DC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Resistencia</strong> $R$ [$\Omega$]</td>
+                <td>$v_R(t) = R\,i_R(t)$</td>
+                <td>$V_R = R\,I_R$</td>
+                <td>Resistencia $R$ (sin cambio)</td>
+              </tr>
+              <tr>
+                <td><strong>Bobina</strong> $L$ [$\text{H}$]</td>
+                <td>$v_L(t) = L\frac{\mathrm{d}i_L}{\mathrm{d}t}$</td>
+                <td>$V_L = 0\ \text{V}$ (con $I_L$ arbitraria)</td>
+                <td><span class="pill pill-green">Cortocircuito</span> (cable ideal)</td>
+              </tr>
+              <tr>
+                <td><strong>Condensador</strong> $C$ [$\text{F}$]</td>
+                <td>$i_C(t) = C\frac{\mathrm{d}v_C}{\mathrm{d}t}$</td>
+                <td>$I_C = 0\ \text{A}$ (con $V_C$ arbitraria)</td>
+                <td><span class="pill pill-amber">Circuito abierto</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">Procedimiento de resolución en DC</div>
+          <p><strong>Paso 1:</strong> Sustituye inmediatamente cada bobina por un <strong>cortocircuito</strong> y cada condensador por un <strong>circuito abierto</strong>. <strong>Paso 2:</strong> Asigna corrientes incógnita con el método Flash. <strong>Paso 3:</strong> Resuelve el circuito puramente resistivo resultante mediante Kirchhoff o divisores.</p>
+        </div>
+
+        <h3 id="s4-2">4.2. Ejemplos resueltos de clase</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3>Ejemplo 1.1 — Tensión en bornes del condensador en DC</h3>
+            <span class="problem-points">Divisor de tensión</span>
+          </div>
+          <div class="statement">
+            <p>Un circuito en régimen permanente continuo está alimentado por una fuente de tensión $E$ conectada en serie con $R_1$ y $L_1$. En los terminales de salida se conectan en paralelo un condensador $C$ y una rama serie formada por $R_2$ y $L_2$. Determina la tensión $V$ en bornes del condensador.</p>
+          </div>
+          <div class="solution-body">
+            <p>En régimen permanente DC: las bobinas $L_1$ y $L_2$ se comportan como <strong>cortocircuitos</strong> ($V_{L1} = V_{L2} = 0$) y el condensador $C$ como un <strong>circuito abierto</strong> ($I_C = 0$).</p>
+            <p>El circuito queda reducido a la fuente $E$ alimentando a $R_1$ y $R_2$ en serie. La tensión $V$ en bornes del condensador coincide con la caída de tensión en $R_2$:</p>
+            <div class="final-answer">$$I = \frac{E}{R_1 + R_2} \implies V = R_2 I = \frac{R_2}{R_1 + R_2}\,E$$</div>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3>Ejemplo 1.2 — Corriente de rama con fuente de corriente en DC</h3>
+            <span class="problem-points">Divisor de corriente</span>
+          </div>
+          <div class="statement">
+            <p>Una fuente de corriente continua $J$ alimenta en serie a $(R_1, L_1)$, seguidos de tres ramas en paralelo: un condensador $C$, una rama $(R_2, L_2)$ y una rama $(R_3, L_3)$. Determina la corriente $I_3$ que circula por la rama de $R_3$ y $L_3$.</p>
+          </div>
+          <div class="solution-body">
+            <p>En régimen permanente DC: $L_1, L_2, L_3$ son <strong>cortocircuitos</strong> y $C$ es un <strong>circuito abierto</strong> ($I_C = 0$). Toda la corriente $J$ atraviesa $R_1$ (que queda en serie con la fuente de corriente y no altera el reparto) y se divide entre las resistencias $R_2$ y $R_3$ en paralelo:</p>
+            <div class="final-answer">$$I_3 = \frac{R_2}{R_2 + R_3}\,J$$</div>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Monofásicos 1</h4>
+          <details>
+            <summary>1. En régimen permanente DC, ¿puede haber tensión distinta de cero en un condensador? ¿Y corriente en una bobina?</summary>
+            <div class="quiz-ans"><strong>Sí en ambos casos.</strong> En un condensador $I_C = 0$ (circuito abierto), pero la tensión $V_C$ entre sus bornes es la que imponga el resto del circuito. En una bobina $V_L = 0$ (cortocircuito), pero circula por ella una corriente continua $I_L$ no nula.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué no se pueden conectar dos fuentes ideales de tensión distinta ($E_1 \neq E_2$) en paralelo?</summary>
+            <div class="quiz-ans">Porque violaría la Segunda Ley de Kirchhoff (KVL): la malla cerrada formada por ambas fuentes obligaría a que $E_1 - E_2 = 0$, lo cual es una contradicción matemática (en la práctica produciría un cortocircuito).</div>
+          </details>
+          <details>
+            <summary>3. Si una resistencia $R_1$ está en serie con una fuente ideal de corriente $J$, ¿influye $R_1$ en la corriente que llega al resto del circuito?</summary>
+            <div class="quiz-ans"><strong>No.</strong> La fuente ideal impone exactamente la corriente $J$ en su rama independientemente de $R_1$. Sin embargo, $R_1$ sí afecta a la tensión en bornes de la fuente de corriente y a la potencia disipada.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Monofásicos 1 — Introducción y Régimen Permanente DC
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Leyes topológicas (siempre válidas)</h4>
+            <ul>
+              <li><strong>KCL (Nudos):</strong> $\sum_{\text{nudo}} i = 0$ (conservación de carga).</li>
+              <li><strong>KVL (Mallas):</strong> $\sum_{\text{malla}} u = 0$ (conservación de energía).</li>
+              <li><strong>Método Flash:</strong> colocar el mínimo de corrientes con KCL y escribir KVL con las relaciones $u/i$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Relaciones $u/i$ (convenio pasivo)</h4>
+            <ul>
+              <li>Corriente $i$ <strong>entrando por el $+$</strong> del elemento:</li>
+              <li>Resistencia: $v_R = R\,i_R$ [$\Omega$].</li>
+              <li>Bobina: $v_L = L\,\mathrm{d}i_L/\mathrm{d}t$ [$\text{H}$].</li>
+              <li>Condensador: $i_C = C\,\mathrm{d}v_C/\mathrm{d}t$ [$\text{F}$].</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Régimen permanente DC ($\mathrm{d}/\mathrm{d}t = 0$)</h4>
+            <ul>
+              <li><strong>Bobina ($L$):</strong> cortocircuito ($V_L = 0$).</li>
+              <li><strong>Condensador ($C$):</strong> circuito abierto ($I_C = 0$).</li>
+              <li><strong>Divisor tensión:</strong> $V_2 = \frac{R_2}{R_1+R_2}E$.</li>
+              <li><strong>Divisor corriente:</strong> $I_3 = \frac{R_2}{R_2+R_3}J$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Fuentes y cargas no lineales</h4>
+            <ul>
+              <li>Fuentes de tensión en serie se suman; de corriente en paralelo se suman.</li>
+              <li>Carga no lineal: corriente periódica en serie de Fourier $i(t) = I_0 + \sum I_{p,n}\cos(n\omega t + \alpha_n)$, modelada como fuentes de corriente en paralelo.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

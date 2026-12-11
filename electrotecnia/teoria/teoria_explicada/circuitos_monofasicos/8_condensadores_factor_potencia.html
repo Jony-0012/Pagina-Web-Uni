@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 8 — Condensadores y Factor de Potencia | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Tema 8<br/>Condensadores y FP</h2>
+      <p>Circuitos Monofásicos · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Compensación de reactiva (Q)</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Motivación física y pérdidas</a></li>
+          <li><a href="#s1-2">1.2 Dimensionado del condensador</a></li>
+          <li><a href="#s1-3">1.3 Interpretación fasorial y triángulo</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Sobrecompensación y acoplamientos</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Peligro de sobrecompensar</a></li>
+          <li><a href="#s2-2">2.2 Compensación con transformador</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Elevación de tensión</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Caída de tensión en líneas</a></li>
+          <li><a href="#s3-2">3.2 Ejemplo numérico y diagrama</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Tema 8</span>
+          <span class="badge badge-slate">Circuitos Monofásicos · ETSEIB — UPC</span>
+        </div>
+        <h1>Utilización de Condensadores: Compensación de Reactiva y Elevación de Tensión</h1>
+        <p class="doc-subtitle">Mejora del factor de potencia en cargas inductivas, dimensionado de baterías de condensadores, límites por sobrecompensación y regulación de tensión en líneas.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Compensación de la potencia reactiva ($Q$)</h2>
+
+        <h3 id="s1-1">1.1. ¿Cómo suministrar la misma potencia activa con menos corriente?</h3>
+        <p>La mayoría de cargas industriales (motores asíncronos, transformadores, reactancias) son de naturaleza <strong>inductiva</strong>: además de potencia activa $P_L$, demandan una potencia reactiva $Q_L > 0$. Para una tensión fija $V$, la corriente que circula por la red es:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Corriente de red en función del factor de potencia</span>
+          $$I_{\text{red}} = \frac{S_T}{V} = \frac{P_L}{V\cos\varphi_T}$$
+        </div>
+
+        <p>Cuanto menor es el <strong>factor de potencia</strong> (<span class="cat-term">factor de potència</span>) $\cos\varphi_T$, mayor es la corriente $I_{\text{red}}$ necesaria para entregar exactamente la misma potencia útil $P_L$. Esto provoca mayores pérdidas en las líneas ($P_{\text{pérd}} = R_\ell I_{\text{red}}^2 \propto 1/\cos^2\varphi_T$), mayores caídas de tensión, sobredimensionamiento de cables y transformadores, y penalizaciones en la factura eléctrica.</p>
+        <p>La solución consiste en conectar un <strong>condensador en paralelo</strong> (<span class="cat-term">condensador en paral·lel</span>) con la carga: el condensador genera localmente parte o toda la potencia reactiva que necesita la carga ($Q_C < 0$), de modo que la red deja de transportarla y $I_{\text{red}}$ se reduce drásticamente, manteniendo inalterada la corriente $\bar{I}_L$ que recibe la carga.</p>
+
+        <h3 id="s1-2">1.2. Dimensionado del condensador (ejemplo central)</h3>
+        <p>Consideremos una carga inductiva de $P_L = 2{,}3\ \text{kW}$ con $\cos\varphi_L = 0{,}6$ (inductivo) conectada a $\bar{V} = 230\angle 0^\circ\ \text{V}$ ($50\ \text{Hz}$):</p>
+        <ul>
+          <li><strong>Sin condensador:</strong> $\varphi_L = \arccos(0{,}6) = 53{,}13^\circ$, $\sin\varphi_L = 0{,}8$, $\tan\varphi_L = \frac{4}{3} \approx 1{,}333$.
+            $$Q_L = P_L\tan\varphi_L = 2{,}3 \cdot \frac{0{,}8}{0{,}6} = +3{,}067\ \text{kvar} \implies \bar{S}_L = 2{,}3 + j3{,}067\ \text{kVA}$$
+            $$\bar{I}_{\text{red}} = \bar{I}_L = \left(\frac{\bar{S}_L}{\bar{V}}\right)^* = 16{,}67\angle -53{,}13^\circ\ \text{A}$$
+          </li>
+          <li><strong>Con condensador en paralelo para alcanzar $\cos\varphi_T = 0{,}96$ (inductivo):</strong> el condensador ideal no consume potencia activa ($P_C = 0 \implies P_T = P_L$), y por Boucherot $Q_T = Q_L + Q_C$. Como $Q_T = P_L\tan\varphi_T$ y $Q_L = P_L\tan\varphi_L$:</li>
+        </ul>
+
+        <div class="eq-card">
+          <span class="eq-label">Fórmulas de diseño del condensador de compensación</span>
+          $$Q_C = Q_T - Q_L = P_L\big(\tan\varphi_T - \tan\varphi_L\big)\ [\text{var}]$$
+          $$X_C = \frac{V^2}{|Q_C|}\ [\Omega] \qquad;\qquad C = \frac{1}{\omega X_C} = \frac{|Q_C|}{\omega V^2}\ [\text{F}]$$
+        </div>
+
+        <p>Sustituyendo los valores ($\varphi_T = \arccos(0{,}96) = 16{,}26^\circ \implies \tan\varphi_T = 0{,}2917$):</p>
+        <ul>
+          <li>$Q_C = 2300\,(0{,}2917 - 1{,}3333) = -2395{,}8\ \text{var} \approx \mathbf{-2{,}40\ \text{kvar}}$.</li>
+          <li>$X_C = \dfrac{230^2}{2395{,}8} = \mathbf{22{,}08\ \Omega}$ (en las diapositivas $22{,}1\ \Omega$) y $C = \dfrac{1}{2\pi\cdot 50 \cdot 22{,}08} = \mathbf{144{,}2\ \mu\text{F}}$.</li>
+          <li><strong>Nueva corriente de red:</strong> $I_{\text{red}}' = \dfrac{2300}{230 \cdot 0{,}96} = \mathbf{10{,}42\ \text{A}}$ ($\bar{I}_{\text{red}}' = 10{,}42\angle -16{,}26^\circ\ \text{A}$).</li>
+        </ul>
+        <p>La corriente de red cae de $16{,}67\ \text{A}$ a $10{,}42\ \text{A}$ ($-37{,}5\%$), lo que <strong>reduce las pérdidas Joule en la línea en un $61\%$</strong> $\big(1 - (10{,}42/16{,}67)^2 = 0{,}609\big)$ entregando la misma potencia útil de $2{,}3\ \text{kW}$.</p>
+
+        <h3 id="s1-3">1.3. Interpretación fasorial y triángulo de potencias</h3>
+
+        <figure>
+          <svg viewBox="0 0 650 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema, diagrama fasorial y triángulo de potencias en compensación de reactiva">
+            <!-- Panel 1: Esquema paralelo -->
+            <text x="95" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Conexión en paralelo</text>
+            <line x1="15" y1="50" x2="175" y2="50" stroke="#1e293b" stroke-width="2"/>
+            <line x1="15" y1="165" x2="175" y2="165" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="15" cy="50" r="3.5" fill="#1e293b"/>
+            <circle cx="15" cy="165" r="3.5" fill="#1e293b"/>
+            <text x="15" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">+</text>
+            <text x="20" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">V</text>
+            <text x="15" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">−</text>
+            <!-- Flecha Ired -->
+            <line x1="25" y1="36" x2="62" y2="36" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="62,36 54,32 54,40" fill="#dc2626"/>
+            <text x="43" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">Ired</text>
+            <!-- Condensador -->
+            <circle cx="78" cy="50" r="3" fill="#1e293b"/>
+            <line x1="78" y1="50" x2="78" y2="98" stroke="#0d9488" stroke-width="2"/>
+            <line x1="63" y1="98" x2="93" y2="98" stroke="#0d9488" stroke-width="3"/>
+            <line x1="63" y1="112" x2="93" y2="112" stroke="#0d9488" stroke-width="3"/>
+            <line x1="78" y1="112" x2="78" y2="165" stroke="#0d9488" stroke-width="2"/>
+            <text x="54" y="110" font-size="11.5" font-weight="700" fill="#0f766e">XC</text>
+            <text x="90" y="78" font-size="11" font-weight="700" fill="#0f766e">IC</text>
+            <!-- Carga -->
+            <rect x="118" y="68" width="68" height="78" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="152" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">PL, QL</text>
+            <text x="152" y="118" text-anchor="middle" font-size="10.5" fill="#334155">cos φL (i)</text>
+            <line x1="152" y1="50" x2="152" y2="68" stroke="#1e293b" stroke-width="2"/>
+            <line x1="152" y1="146" x2="152" y2="165" stroke="#1e293b" stroke-width="2"/>
+
+            <!-- Panel 2: Diagrama fasorial -->
+            <text x="315" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Diagrama fasorial</text>
+            <line x1="230" y1="68" x2="395" y2="68" stroke="#1d4ed8" stroke-width="2.5"/>
+            <polygon points="395,68 386,63 386,73" fill="#1d4ed8"/>
+            <text x="382" y="57" font-size="12" font-weight="700" fill="#1d4ed8">V = 230∠0°</text>
+            <!-- Componente activa -->
+            <line x1="230" y1="68" x2="325" y2="68" stroke="#16a34a" stroke-width="3.2"/>
+            <text x="278" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">IL cos φL</text>
+            <!-- IL original -->
+            <line x1="230" y1="68" x2="325" y2="188" stroke="#1e40af" stroke-width="2.2"/>
+            <polygon points="325,188 316,184 323,178" fill="#1e40af"/>
+            <text x="242" y="160" font-size="12" font-weight="700" fill="#1e40af">IL (16,7 A)</text>
+            <!-- IC hacia arriba -->
+            <line x1="325" y1="188" x2="325" y2="98" stroke="#0d9488" stroke-width="2.4"/>
+            <polygon points="325,98 320,107 330,107" fill="#0d9488"/>
+            <text x="334" y="150" font-size="12" font-weight="700" fill="#0f766e">IC (+90°)</text>
+            <!-- Ired nueva -->
+            <line x1="230" y1="68" x2="325" y2="98" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,3"/>
+            <polygon points="325,98 315,99 318,91" fill="#dc2626"/>
+            <text x="334" y="96" font-size="12" font-weight="700" fill="#dc2626">Ired (10,4 A)</text>
+
+            <!-- Panel 3: Triángulo de potencias -->
+            <text x="530" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Triángulo de potencias</text>
+            <line x1="440" y1="175" x2="595" y2="175" stroke="#16a34a" stroke-width="2.8"/>
+            <text x="518" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">PT = PL = 2,3 kW</text>
+            <!-- QL -->
+            <line x1="595" y1="175" x2="595" y2="55" stroke="#1e40af" stroke-width="2.4"/>
+            <text x="603" y="115" font-size="11.5" font-weight="700" fill="#1e40af">QL</text>
+            <!-- SL -->
+            <line x1="440" y1="175" x2="595" y2="55" stroke="#1e40af" stroke-width="2.2"/>
+            <text x="502" y="102" font-size="12" font-weight="700" fill="#1e40af">SL</text>
+            <!-- QC hacia abajo -->
+            <line x1="588" y1="55" x2="588" y2="145" stroke="#0d9488" stroke-width="2.5"/>
+            <polygon points="588,145 583,136 593,136" fill="#0d9488"/>
+            <text x="562" y="108" font-size="11.5" font-weight="700" fill="#0f766e">QC</text>
+            <!-- QT y ST -->
+            <line x1="595" y1="175" x2="595" y2="145" stroke="#dc2626" stroke-width="3"/>
+            <text x="603" y="164" font-size="11.5" font-weight="700" fill="#dc2626">QT</text>
+            <line x1="440" y1="175" x2="595" y2="145" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,3"/>
+            <text x="520" y="152" font-size="12" font-weight="700" fill="#dc2626">ST</text>
+          </svg>
+          <figcaption><strong>Figura 1.</strong> Compensación de potencia reactiva: esquema en paralelo, reducción de la corriente de red $\bar{I}_{\text{red}} = \bar{I}_L + \bar{I}_C$ manteniendo constante la componente activa $I_L\cos\varphi_L$, y recorte del triángulo de potencias.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Sobrecompensación y compensación con acoplamientos</h2>
+
+        <h3 id="s2-1">2.1. ¿Siempre mejora el factor de potencia al conectar un condensador?</h3>
+        <p><strong>No.</strong> Si se conecta un condensador excesivamente grande (<strong>sobrecompensación</strong>, <span class="cat-term">sobrecompensació</span>), la potencia reactiva total $Q_T = Q_L + Q_C$ pasa a ser negativa (carácter capacitivo). Si $|Q_C| > 2 Q_L$, entonces $|Q_T| > Q_L$, por lo que:</p>
+        <ul>
+          <li>El ángulo $|\varphi_T|$ resulta <strong>mayor</strong> que el ángulo inicial $\varphi_L$, empeorando el factor de potencia ($\cos\varphi_T < \cos\varphi_L$).</li>
+          <li>La corriente total de red $I_{\text{red}}$ resulta <strong>mayor que la corriente original</strong> $I_L$.</li>
+        </ul>
+
+        <div class="box box-exam">
+          <div class="box-title">Pregunta real de examen (19/6/2026, Preg. 8)</div>
+          <p><strong>Enunciado:</strong> Queremos conectar un condensador en paralelo a una carga (impedancia resistiva-inductiva). ¿Cuál de las siguientes afirmaciones es <strong>falsa</strong>?</p>
+          <ol type="a">
+            <li><em>En menor o mayor grado, siempre acabaremos mejorando el factor de potencia.</em> $\longrightarrow$ <strong>¡FALSA!</strong> Si $|Q_C| > 2 Q_L$, el factor de potencia empeora.</li>
+            <li><em>Es posible que la corriente total sea mayor que la original.</em> $\longrightarrow$ Cierta (cuando $|Q_C| > 2 Q_L$).</li>
+            <li><em>El factor de potencia cambiará dependiendo de la frecuencia de la red.</em> $\longrightarrow$ Cierta ($X_L = \omega L$ y $X_C = 1/(\omega C)$ dependen de $f$).</li>
+            <li><em>A la frecuencia de resonancia del circuito, la corriente total es puramente resistiva.</em> $\longrightarrow$ Cierta ($Q_T = 0 \implies \cos\varphi_T = 1$).</li>
+          </ol>
+        </div>
+
+        <h3 id="s2-2">2.2. Compensación en circuitos con transformadores o acoplamientos magnéticos</h3>
+        <p>Cuando una carga $\bar{Z} = 2 + j1\ \Omega$ se alimenta a través de un transformador o acoplamiento magnético (por ejemplo, $X_1 = 50\ \Omega$, $X_2 = 5\ \Omega$, diapositiva 7), la red no solo suministra la reactiva de la carga $\bar{Z}$, sino también la reactiva de magnetización del núcleo (asociada a $X_1$) y de dispersión.</p>
+        <ul>
+          <li>Si el condensador se instala en el <strong>lado secundario</strong> (en bornes de $\bar{Z}$), descarga tanto la línea primaria como los devanados del transformador de la reactiva de la carga, reduciendo las pérdidas en el cobre del transformador.</li>
+          <li>Si se instala en el <strong>lado primario</strong> (en bornes de la red), compensa conjuntamente la reactiva de la carga <em>y</em> la de magnetización del acoplamiento, pero la corriente por el secundario y el transformador no disminuye. Para diseñarlo, se calcula primero la impedancia equivalente vista desde la red (reflejando $\bar{Z}$ al primario) y se anula o reduce la parte imaginaria de la admitancia de entrada $\text{Im}\{\bar{Y}_{\text{in}}\}$.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Elevación de tensión mediante condensadores</h2>
+
+        <h3 id="s3-1">3.1. Relación entre potencia reactiva y caída de tensión en una línea</h3>
+        <p>En una red real con impedancia serie $\bar{Z}_\ell = R_\ell + j X_\ell$ (donde normalmente $X_\ell > R_\ell$ en líneas aéreas y transformadores) que alimenta una carga $(P, Q)$ con tensión en el origen $E$ y tensión en la carga $V$, la caída de tensión longitudinal aproximada es:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Caída de tensión aproximada en una línea</span>
+          $$\Delta V = E - V \approx \frac{R_\ell P + X_\ell Q}{V}$$
+        </div>
+
+        <p>Esta ecuación revela la segunda gran aplicación industrial de los condensadores:</p>
+        <ul>
+          <li>Con una <strong>carga inductiva ($Q > 0$)</strong>, ambos términos suman positivamente y la tensión en la carga cae por debajo de la tensión de red ($V < E$).</li>
+          <li>Al conectar un <strong>condensador en paralelo ($Q_C < 0$)</strong>, la reactiva neta $Q_T = Q_L + Q_C$ disminuye, lo que <strong>eleva la tensión $V$ en bornes de la carga</strong>.</li>
+          <li>Si el conjunto resulta suficientemente <strong>capacitivo</strong> ($Q_T < 0$ tal que $X_\ell |Q_T| > R_\ell P$), la caída de tensión se vuelve negativa ($\Delta V < 0$) y se produce una <strong>elevación de tensión por encima de la tensión de la fuente ($V > E$)</strong> (análogo al <em>efecto Ferranti</em> en líneas largas en vacío).</li>
+        </ul>
+
+        <h3 id="s3-2">3.2. Ejemplo numérico y diagrama fasorial</h3>
+        <p>Una fuente de $E = 230\ \text{V}$ alimenta mediante una línea de $\bar{Z}_\ell = 0{,}5 + j2{,}0\ \Omega$ una carga de $P = 4{,}6\ \text{kW}$ y $Q_L = +3{,}45\ \text{kvar}$ ($\cos\varphi_L = 0{,}8$ inductivo). Resolviendo la ecuación exacta Thévenin-Carga en tres escenarios:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Escenario de compensación</th>
+              <th>Reactiva neta $Q_T$</th>
+              <th>Tensión en carga $V$</th>
+              <th>Efecto respecto a $E = 230\ \text{V}$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sin condensador ($\cos\varphi = 0{,}8$ i)</td>
+              <td>$+3{,}45\ \text{kvar}$</td>
+              <td><strong>$172{,}6\ \text{V}$</strong></td>
+              <td>Caída severa ($-25\%$)</td>
+            </tr>
+            <tr>
+              <td>Compensación total ($\cos\varphi = 1$)</td>
+              <td>$0\ \text{kvar}$</td>
+              <td><strong>$215{,}3\ \text{V}$</strong></td>
+              <td>Tensión recuperada ($-6{,}4\%$)</td>
+            </tr>
+            <tr>
+              <td>Sobrecarga capacitiva ($\cos\varphi = 0{,}8$ c)</td>
+              <td>$-3{,}45\ \text{kvar}$</td>
+              <td><strong>$244{,}4\ \text{V}$</strong></td>
+              <td><strong>Elevación de tensión ($+6{,}3\% > E$)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <figure>
+          <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama fasorial de caída y elevación de tensión en una línea">
+            <!-- Caso A: Inductivo (V < E) -->
+            <text x="155" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Carga inductiva: V &lt; E (caída)</text>
+            <line x1="30" y1="125" x2="175" y2="125" stroke="#1d4ed8" stroke-width="2.6"/>
+            <polygon points="175,125 166,120 166,130" fill="#1d4ed8"/>
+            <text x="100" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">V</text>
+            <!-- I retrasada -->
+            <line x1="30" y1="125" x2="95" y2="165" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="102" y="168" font-size="11.5" fill="#475569">I (retrasada)</text>
+            <!-- R*I -->
+            <line x1="175" y1="125" x2="210" y2="146" stroke="#ea580c" stroke-width="2.2"/>
+            <text x="188" y="156" font-size="11" font-weight="700" fill="#c2410c">R·I</text>
+            <!-- jX*I perpendicular hacia arriba-derecha -->
+            <line x1="210" y1="146" x2="262" y2="62" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="252" y="114" font-size="11" font-weight="700" fill="#b91c1c">jX·I</text>
+            <!-- E resultante (mas largo que V) -->
+            <line x1="30" y1="125" x2="262" y2="62" stroke="#0f172a" stroke-width="2.6"/>
+            <polygon points="262,62 251,61 255,70" fill="#0f172a"/>
+            <text x="140" y="82" font-size="12.5" font-weight="700" fill="#0f172a">E &gt; V</text>
+
+            <!-- Caso B: Capacitivo (V > E) -->
+            <text x="480" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Carga capacitiva: V &gt; E (elevación)</text>
+            <line x1="350" y1="125" x2="575" y2="125" stroke="#1d4ed8" stroke-width="2.6"/>
+            <polygon points="575,125 566,120 566,130" fill="#1d4ed8"/>
+            <text x="462" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">V (elevada)</text>
+            <!-- I adelantada -->
+            <line x1="350" y1="125" x2="415" y2="85" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="422" y="84" font-size="11.5" fill="#475569">I (adelantada)</text>
+            <!-- R*I -->
+            <line x1="575" y1="125" x2="605" y2="106" stroke="#ea580c" stroke-width="2.2"/>
+            <text x="598" y="128" font-size="11" font-weight="700" fill="#c2410c">R·I</text>
+            <!-- jX*I perpendicular hacia arriba-izquierda -->
+            <line x1="605" y1="106" x2="545" y2="48" stroke="#0d9488" stroke-width="2.2"/>
+            <text x="588" y="72" font-size="11" font-weight="700" fill="#0f766e">jX·I</text>
+            <!-- E resultante (más corto que V) -->
+            <line x1="350" y1="125" x2="545" y2="48" stroke="#0f172a" stroke-width="2.6"/>
+            <polygon points="545,48 534,47 538,56" fill="#0f172a"/>
+            <text x="448" y="74" font-size="12.5" font-weight="700" fill="#0f172a">E &lt; V</text>
+          </svg>
+          <figcaption><strong>Figura 2.</strong> Mecanismo fasorial de la caída de tensión (carga inductiva) frente a la elevación de tensión (carga capacitiva), donde el vector $j X_\ell \bar{I}$ apunta hacia atrás y hace que $|V| > |E|$.</figcaption>
+        </figure>
+
+        <div class="box box-industry">
+          <div class="box-title">Aplicación industrial: baterías automáticas de condensadores</div>
+          <p>En la práctica, la potencia reactiva de una fábrica varía a lo largo del día al arrancar y parar motores. Por ello se instalan <strong>baterías de condensadores con regulador automático de factor de potencia</strong> (en escalones), evitando tanto las penalizaciones por reactiva inductiva (tarifas cuando $\cos\varphi < 0{,}95$) como las sobretensiones peligrosas por exceso de condensadores en horas valle (noche o fines de semana).</p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 8</h4>
+          <details>
+            <summary>1. Al conectar un condensador en paralelo con un motor alimentado a tensión constante $V$, ¿cambia la potencia activa o la corriente que absorbe el motor?</summary>
+            <div class="quiz-ans"><strong>No.</strong> Como la tensión en bornes del motor sigue siendo $V$, ni $P_L$, ni $Q_L$, ni $\bar{I}_L$ del motor cambian. Solo cambia la corriente y la potencia reactiva que circulan <strong>aguas arriba</strong> (en la línea y la fuente).</div>
+          </details>
+          <details>
+            <summary>2. Si una carga absorbe $Q_L = +4\ \text{kvar}$ y conectamos un condensador de $Q_C = -10\ \text{kvar}$, ¿mejora o empeora el factor de potencia?</summary>
+            <div class="quiz-ans"><strong>Empeora.</strong> La reactiva total pasa a ser $Q_T = 4 - 10 = -6\ \text{kvar}$, cuyo valor absoluto ($6\ \text{kvar}$) es mayor que el inicial ($4\ \text{kvar}$). Estamos en <strong>sobrecompensación</strong> ($|Q_C| > 2 Q_L$).</div>
+          </details>
+          <details>
+            <summary>3. ¿Por qué las líneas de distribución con exceso de condensadores en horas de baja carga sufren sobretensiones?</summary>
+            <div class="quiz-ans">Porque cuando $Q_T < 0$ (capacitivo) y $P$ es pequeña, el término $X_\ell Q_T / V$ en $\Delta V \approx (R_\ell P + X_\ell Q_T)/V$ se vuelve negativo, haciendo que la tensión en el extremo receptor supere a la del emisor ($V > E$).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁG. A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+          <span class="badge badge-slate">Electrotecnia · Tema 8</span>
+        </div>
+        <h2 class="sec-title"><span class="sec-num">R</span> Repaso rápido de examen — Condensadores y Factor de Potencia</h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Compensación de reactiva ($Q$)</h4>
+            <ul>
+              <li>Objetivo: reducir $I_{\text{red}} = \dfrac{P_L}{V\cos\varphi_T}$ y pérdidas $R_\ell I_{\text{red}}^2$.</li>
+              <li>Condensador en paralelo: $P_T = P_L$ y $Q_T = Q_L + Q_C$.</li>
+              <li><strong>Potencia del condensador:</strong> $Q_C = P_L(\tan\varphi_T - \tan\varphi_L) < 0$.</li>
+              <li><strong>Reactancia y capacidad:</strong> $X_C = \dfrac{V^2}{|Q_C|}$, $C = \dfrac{|Q_C|}{\omega V^2}$.</li>
+              <li>La corriente de la carga $\bar{I}_L$ <strong>no cambia</strong> si $V$ es constante.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Límites y sobrecompensación</h4>
+            <ul>
+              <li>Compensación total ($\cos\varphi_T = 1$): $|Q_C| = Q_L$ (corriente mínima $I_{\min} = P_L/V$).</li>
+              <li><strong>Sobrecompensación:</strong> si $|Q_C| > Q_L$, el conjunto es capacitivo ($Q_T < 0$).</li>
+              <li>Si $|Q_C| > 2 Q_L \implies |Q_T| > Q_L$: el FP <strong>empeora</strong> y $I_{\text{red}} > I_L$.</li>
+              <li>Cuidado con el signo de $\tan\varphi_T$: positivo si el objetivo es inductivo, negativo si es capacitivo.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Elevación de tensión</h4>
+            <ul>
+              <li>Caída en línea $\bar{Z}_\ell = R_\ell + jX_\ell$: $\Delta V = E - V \approx \dfrac{R_\ell P + X_\ell Q_T}{V}$.</li>
+              <li>Reducir $Q_T$ con condensadores <strong>eleva $V$</strong> en la carga.</li>
+              <li>Si $Q_T < 0$ y $X_\ell |Q_T| > R_\ell P \implies V > E$ (sobretensión).</li>
+              <li>Si $V$ varía significativamente al conectar $C$, resolver con <strong>Thévenin-Carga</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Claves de examen y dependencias</h4>
+            <ul>
+              <li>$Q_C = -\omega C V^2$: depende de $V^2$ y de la frecuencia $f$.</li>
+              <li>Si la tensión real es $V' \neq V_{\text{nom}}$: $Q_C' = Q_{C,\text{nom}}\left(\dfrac{V'}{V_{\text{nom}}}\right)^2$.</li>
+              <li>En resonancia paralelo ($\text{Im}\{\bar{Y}_E\}=0$), $\cos\varphi_T = 1$ y la corriente de red está en fase con $\bar{V}$.</li>
+              <li>Instalar $C$ junto a la carga descarga tanto la línea como el transformador.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
