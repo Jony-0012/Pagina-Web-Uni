@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 4 — Cicles de Vapor (Rankine) | Termodinàmica · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TERMODINÀMICA · ETSEIB (UPC)</span>
+      <h2>Tema 4<br/>Cicles de Vapor</h2>
+      <p>Rankine simple, real, recalentamiento, regeneración y cogeneración</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. De Carnot al Rankine ideal simple</a></li>
+      <li><a href="#sec-2">2. Rankine real y exergía</a></li>
+      <li><a href="#sec-3">3. Recalentamiento intermedio</a></li>
+      <li>
+        <a href="#sec-4">4. Rankine regenerativo (CAA)</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 CAA abierto vs. cerrado</a></li>
+          <li><a href="#s4-2">4.2 Ejemplo resuelto (P8)</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-5">5. Cogeneración, binarios y ORC</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TERMODINÀMICA · Tema 4</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Ciclos de Potencia de Turbina de Vapor (Ciclo de Rankine)</h1>
+        <p class="doc-subtitle">Rankine ideal y real, efecto de los parámetros de diseño, recalentamiento intermedio, regeneración con calentadores abiertos y cerrados, cogeneración, ciclos binarios y ORC.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Del ciclo de Carnot al ciclo de Rankine ideal simple</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">¿Por qué no se usa Carnot de vapor? La idea de Rankine</div>
+          <p>Un Carnot dentro de la campana exigiría comprimir mezcla bifásica (cavitación/erosión), limitaría $T_H < T_c = 374\,^\circ\text{C}$ y produciría humedad excesiva en turbina. <strong>Rankine</strong> lo resuelve condensando hasta líquido saturado ($x_1=0$) para bombear líquido (trabajo diminuto) y sobrecalentando el vapor hasta $T_3$ alta.</p>
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 580 190" width="560" height="184" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama T-s del ciclo Rankine simple y con recalentamiento">
+            <defs>
+              <marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+            </defs>
+            <!-- Rankine simple -->
+            <text x="145" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Rankine simple ideal (T–s)</text>
+            <line x1="35" y1="170" x2="265" y2="170" stroke="#334155" stroke-width="1.5" marker-end="url(#ar4)"/>
+            <line x1="35" y1="170" x2="35" y2="28" stroke="#334155" stroke-width="1.5" marker-end="url(#ar4)"/>
+            <text x="270" y="174" font-size="12" font-weight="700">s</text>
+            <text x="22" y="34" font-size="12" font-weight="700">T</text>
+            <path d="M 62 166 Q 112 50 148 50 Q 184 50 236 166" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <polygon points="75,146 75,134 106,88 182,88 212,48 212,146" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+            <circle cx="75" cy="146" r="3" fill="#0f172a"/><text x="64" y="152" font-size="10.5" font-weight="700">1</text>
+            <circle cx="75" cy="134" r="3" fill="#0f172a"/><text x="64" y="134" font-size="10.5" font-weight="700">2</text>
+            <circle cx="212" cy="48" r="3" fill="#dc2626"/><text x="218" y="48" font-size="10.5" font-weight="700" fill="#dc2626">3</text>
+            <circle cx="212" cy="146" r="3" fill="#2563eb"/><text x="218" y="152" font-size="10.5" font-weight="700" fill="#2563eb">4</text>
+            <text x="145" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">Área = |wneto|</text>
+
+            <!-- Rankine con recalentamiento -->
+            <text x="435" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Rankine con recalentamiento (T–s)</text>
+            <line x1="325" y1="170" x2="555" y2="170" stroke="#334155" stroke-width="1.5" marker-end="url(#ar4)"/>
+            <line x1="325" y1="170" x2="325" y2="28" stroke="#334155" stroke-width="1.5" marker-end="url(#ar4)"/>
+            <text x="560" y="174" font-size="12" font-weight="700">s</text>
+            <text x="312" y="34" font-size="12" font-weight="700">T</text>
+            <path d="M 352 166 Q 402 50 438 50 Q 474 50 526 166" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <polyline points="365,146 365,134 396,88 472,88 492,48 492,98 532,48 532,146 365,146" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+            <line x1="492" y1="98" x2="492" y2="146" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="496" y="45" font-size="10.5" font-weight="700" fill="#dc2626">3</text>
+            <text x="480" y="106" font-size="10.5" font-weight="700">4</text>
+            <text x="536" y="45" font-size="10.5" font-weight="700" fill="#dc2626">5</text>
+            <text x="536" y="152" font-size="10.5" font-weight="700" fill="#16a34a">6 (x₆ &gt; x₄')</text>
+          </svg>
+          <figcaption><strong>Figura 4.1.</strong> Diagrama $T\text{-}s$ del ciclo Rankine ideal simple (izquierda) y con recalentamiento intermedio (derecha, desplazando la expansión hacia la derecha para proteger los álabes de la TBP).</figcaption>
+        </figure>
+
+        <div class="eq-card">
+          <span class="eq-label">Balances del ciclo Rankine simple (criterio ETSEIB: $w_T < 0$, $w_B > 0$, $q_H > 0$, $q_L < 0$)</span>
+          $$w_{B,s} = v_{l,1}(P_2 - P_1)\ [P\text{ en kPa}], \qquad q_H = h_3 - h_2, \qquad w_T = h_4 - h_3 < 0, \qquad q_L = h_1 - h_4 < 0$$
+          $$\eta_t = \frac{|w_{\text{neto}}|}{q_H} = \frac{|w_T| - w_B}{q_H} = 1 - \frac{|q_L|}{q_H} = 1 - \frac{\bar{T}_L}{\bar{T}_H}$$
+        </div>
+
+        <ul>
+          <li><strong>Bajar $P_{\text{cond}}$:</strong> $\eta_t \uparrow$, pero $x_4 \downarrow$ (más humedad).</li>
+          <li><strong>Subir $T_3$ (sobrecalentamiento):</strong> $\eta_t \uparrow$ y $x_4 \uparrow$ (limitado por metalurgia a $\sim 600\,^\circ\text{C}$).</li>
+          <li><strong>Subir $P_{\text{cald}}$ (a $T_3$ fija):</strong> $\eta_t \uparrow$, pero $x_4 \downarrow$ (exige recalentamiento por encima de $10\ \text{MPa}$).</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Ciclo Rankine real y análisis exergético</h2>
+        <p>En un ciclo real, la fricción en turbina ($\eta_{S,T} < 1$) y bomba ($\eta_{S,B} < 1$) genera entropía ($s_4 > s_3$, $s_2 > s_1$). Las potencias perdidas por Gouy-Stodola y el rendimiento exergético global son:</p>
+        <div class="eq-card">
+          <span class="eq-label">Rendimientos isentrópicos y exergía del ciclo Rankine</span>
+          $$h_4 = h_3 - \eta_{S,T}(h_3 - h_{4s}), \qquad h_2 = h_1 + \frac{v_{l,1}(P_2 - P_1)}{\eta_{S,B}}, \qquad \eta_{\text{ex}} = \frac{|\dot{W}_{\text{neta}}|}{\dot{Q}_H(1 - T_0/T_H)} = \frac{\eta_t}{\eta_C}$$
+          $$\dot{W}_{p,T} = \dot{m}T_0(s_4-s_3), \qquad \dot{W}_{p,H} = T_0\!\left[\dot{m}(s_3-s_2)-\frac{\dot{Q}_H}{T_H}\right], \qquad \dot{W}_{p,L} = |\dot{Q}_L| - \dot{m}T_0(s_4-s_1)$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Ciclo Rankine con recalentamiento intermedio</h2>
+        <p>Para mantener el título de salida $x_6 \ge 0{,}88\text{--}0{,}90$ con presiones de caldera elevadas, se expande el vapor en dos etapas (TAP $3\to 4$ y TBP $5\to 6$) con recalentamiento isobárico intermedio ($4\to 5$, normalmente $P_4 \approx 0{,}20\text{--}0{,}25\,P_3$ y $T_5 \approx T_3$):</p>
+        <div class="eq-card">
+          <span class="eq-label">Balances con recalentamiento</span>
+          $$q_H = (h_3 - h_2) + (h_5 - h_4), \qquad w_T = (h_4 - h_3) + (h_6 - h_5) < 0, \qquad \eta_t = \frac{|w_T| - w_B}{q_H}$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Ciclo Rankine regenerativo</h2>
+
+        <h3 id="s4-1">4.1. Calentadores de agua de alimentación (CAA): abierto vs. cerrado</h3>
+        <p>La regeneración extrae una fracción $y$ de vapor parcialmente expandido en la turbina para precalentar el agua de alimentación antes de la caldera, elevando $\bar{T}_H$ y $\eta_t$:</p>
+        <div class="eq-card">
+          <span class="eq-label">Balances de masa y energía en calentadores (base $\dot{m}_{\text{cald}} = 1\ \text{kg/s}$)</span>
+          $$\text{CAA abierto (mezcla):}\quad y\,h_{\text{vap}} + (1-y)h_{\text{agua,ent}} = h_{\text{liq.sat}} \implies y = \frac{h_{\text{liq.sat}} - h_{\text{agua,ent}}}{h_{\text{vap}} - h_{\text{agua,ent}}}$$
+          $$\text{CAA cerrado (superficie):}\quad y(h_{\text{vap}} - h_{\text{dren}}) = \dot{m}_{\text{agua,rel}}(h_{\text{agua,sal}} - h_{\text{agua,ent}})$$
+        </div>
+
+        <h3 id="s4-2">4.2. Ejemplo integrador resuelto: regeneración + recalentamiento</h3>
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad P8 — Rankine regenerativo (CAA abierto) con recalentamiento</h3>
+            <span class="problem-points">Ciclo completo</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una central de vapor de $|\dot{W}_{\text{neta}}| = 300\ \text{MW}$ opera con vapor entrando a la TAP a $16\ \text{MPa}$ y $550\,^\circ\text{C}$ (1). Se extrae una fracción $y$ a $3\ \text{MPa}$ (2) hacia un CAA abierto. El resto $(1-y)$ se expande hasta $1\ \text{MPa}$ (3), se recalienta hasta $550\,^\circ\text{C}$ (4) y se expande en la TBP hasta $0{,}015\ \text{MPa}$ (5). Del condensador sale líquido saturado (6) y del CAA abierto líquido saturado a $3\ \text{MPa}$ (8). Con turbinas isentrópicas y bombas despreciables, calcula $y$, $\dot{m}_1$ y $\eta_t$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Estado</th><th>Condición</th><th>$h$ (kJ/kg)</th><th>$s$ (kJ/(kg·K))</th><th>Fase / Título</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>$16\ \text{MPa},\ 550\,^\circ\text{C}$</td><td>3439,68</td><td>6,4844</td><td>Vapor sobrecalentado</td></tr>
+                  <tr><td>2</td><td>$3\ \text{MPa},\ s_2=s_1$</td><td>2962,52</td><td>6,4844</td><td>Vapor sobrecalentado</td></tr>
+                  <tr><td>3</td><td>$1\ \text{MPa},\ s_3=s_1$</td><td>2731,55</td><td>6,4844</td><td>Bifásico ($x_3=0{,}9774$)</td></tr>
+                  <tr><td>4</td><td>$1\ \text{MPa},\ 550\,^\circ\text{C}$</td><td>3588,14</td><td>7,9008</td><td>Vapor recalentado</td></tr>
+                  <tr><td>5</td><td>$0{,}015\ \text{MPa},\ s_5=s_4$</td><td>2563,51</td><td>7,9008</td><td>Bifásico ($x_5=0{,}9853$)</td></tr>
+                  <tr><td>6 $\approx$ 7</td><td>Líq. sat. $0{,}015\ \text{MPa}$</td><td>225,94</td><td>0,7549</td><td>Bomba B1 despreciable</td></tr>
+                  <tr><td>8 $\approx$ 9</td><td>Líq. sat. $3\ \text{MPa}$</td><td>1008,34</td><td>2,6455</td><td>Bomba B2 despreciable</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>1. Fracción extraída $y$ (balance CAA abierto):</strong> $y = \frac{h_8 - h_7}{h_2 - h_7} = \frac{1008{,}34 - 225{,}94}{2962{,}52 - 225{,}94} = 0{,}2859$.</p>
+            <p><strong>2. Trabajo neto específico y calor en caldera (por kg de caldera):</strong></p>
+            <p>$$|w_{\text{neto}}| = (h_1-h_2) + (1-y)(h_2-h_3) + (1-y)(h_4-h_5) = 1\,373{,}79\ \text{kJ/kg}$$</p>
+            <p>$$q_H = (h_1-h_9) + (1-y)(h_4-h_3) = 3\,043{,}03\ \text{kJ/kg}$$</p>
+            <div class="final-answer">$$y = 0{,}286, \qquad \dot{m}_1 = \frac{300\,000}{1\,373{,}79} = 218{,}37\ \text{kg/s}\ (786\,151\ \text{kg/h}), \qquad \eta_t = \frac{1\,373{,}79}{3\,043{,}03} = 45{,}2\,\%$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Fíjate en dos detalles clave de examen: (1) como la extracción $y$ ocurre <em>antes</em> del recalentador, solo la fracción $(1-y)$ pasa por el recalentador y por la TBP; (2) gracias a la combinación de regeneración + recalentamiento se alcanza $\eta_t = 45{,}2\,\%$ con un título de salida excelente ($x_5 = 0{,}985$).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5 -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Cogeneración, ciclos binarios y ORC</h2>
+        <p>En <strong>cogeneración</strong> se produce simultáneamente electricidad ($\dot{W}_{\text{neta}}$) y calor de proceso ($\dot{Q}_{\text{proc}}$), logrando factores de utilización del $70\text{--}85\,\%$. En <strong>ciclos binarios</strong> se acoplan dos fluidos (p. ej. Agua–R-717 o Mercurio–Agua), y en <strong>ORC</strong> se usa un fluido orgánico seco para aprovechar calor residual o geotermia ($80\text{--}300\,^\circ\text{C}$).</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Rendimiento eléctrico vs. factor de utilización en cogeneración</span>
+          $$\eta_t = \frac{|\dot{W}_{\text{neta}}|}{\dot{Q}_H}, \qquad\qquad \eta_{\text{global}} = \varepsilon_u = \frac{|\dot{W}_{\text{neta}}| + |\dot{Q}_{\text{proc}}|}{\dot{Q}_H} = 1 - \frac{|\dot{Q}_L|}{\dot{Q}_H}$$
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 4</h4>
+          <details>
+            <summary>1. En un Rankine con múltiples calentadores regenerativos, ¿por cuál se empieza a calcular las fracciones $y_i$?</summary>
+            <div class="quiz-ans">Siempre por el calentador de <strong>mayor presión</strong> ($y_1$), ya que su balance solo tiene una incógnita; después se desciende secuencialmente hacia los de menor presión ($y_2, y_3, \dots$).</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué las grandes centrales combinan varios CAA cerrados con un único CAA abierto?</summary>
+            <div class="quiz-ans">Porque cada CAA abierto exige una bomba adicional, pero tener un único CAA abierto permite que actúe como <strong>desaireador</strong> (elimina oxígeno disuelto que corroería la caldera).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 4 — Ciclos de Potencia de Vapor (Rankine)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Rankine simple y real</h4>
+            <ul>
+              <li>$w_{B,s} = v_{l,1}(P_2-P_1)$ (¡$P$ en $\text{kPa}$!); $w_B = w_{B,s}/\eta_{S,B}$.</li>
+              <li>$h_4 = h_3 - \eta_{S,T}(h_3 - h_{4s})$; $x_4, s_4$ se hallan con $h_4$.</li>
+              <li>$\eta_t = \frac{|w_T|-w_B}{q_H} = 1 - \frac{|q_L|}{q_H} = 1 - \frac{\bar{T}_L}{\bar{T}_H}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Parámetros y recalentamiento</h4>
+            <ul>
+              <li>$P_{\text{cond}}\downarrow \Rightarrow \eta_t\uparrow, x_4\downarrow$; $T_3\uparrow \Rightarrow \eta_t\uparrow, x_4\uparrow$; $P_{\text{cald}}\uparrow \Rightarrow \eta_t\uparrow, x_4\downarrow$.</li>
+              <li>Recalentamiento ($x_{\text{sal}} \ge 0{,}88$): $q_H = (h_3-h_2)+(h_5-h_4)$.</li>
+              <li>$w_T = (h_4-h_3)+(h_6-h_5)$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Regeneración (CAA)</h4>
+            <ul>
+              <li>CAA abierto: $y = \frac{h_{\text{liq.sat}}-h_{\text{agua,ent}}}{h_{\text{vap}}-h_{\text{agua,ent}}}$.</li>
+              <li>CAA cerrado: $y(h_{\text{vap}}-h_{\text{dren}}) = \dot{m}_{\text{agua,rel}}(h_{\text{sal}}-h_{\text{ent}})$.</li>
+              <li>Resolver siempre de <strong>mayor a menor presión</strong>.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Cogeneración y exergía</h4>
+            <ul>
+              <li>$\varepsilon_u = \eta_{\text{global}} = \frac{|\dot{W}_{\text{neta}}|+|\dot{Q}_{\text{proc}}|}{\dot{Q}_H} = 1 - \frac{|\dot{Q}_L|}{\dot{Q}_H}$.</li>
+              <li>$\eta_{\text{ex}} = \frac{\eta_t}{1-T_0/T_H} = \frac{\eta_t}{\eta_C}$ ($T_0, T_H$ en $\text{K}$).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

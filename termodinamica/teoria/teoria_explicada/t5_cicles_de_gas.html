@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 5 — Cicles de Gas | Termodinàmica · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TERMODINÀMICA · ETSEIB (UPC)</span>
+      <h2>Tema 5<br/>Cicles de Gas</h2>
+      <p>Otto, Diesel, Brayton, Turborreactor y Ciclo Combinado</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Otto, Diesel, Dual y Stirling</a></li>
+      <li><a href="#sec-2">2. Ciclo de Brayton (ideal y real)</a></li>
+      <li><a href="#sec-3">3. Turborreactor (propulsión)</a></li>
+      <li><a href="#sec-4">4. Ciclos combinados (HRSG)</a></li>
+      <li><a href="#sec-5">5. Brayton avanzado</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TERMODINÀMICA · Tema 5</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Ciclos de Potencia de Gas (<span class="cat-term">Cicles de Gas</span>)</h1>
+        <p class="doc-subtitle">Hipótesis de aire estándar frío, motores alternativos (Otto, Diesel, Dual, Stirling), turbina de gas (Brayton ideal y real), turborreactor, ciclo combinado Gas–Vapor y Brayton con regeneración, interenfriamiento y recalentamiento.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Motores alternativos: Otto, Diesel, Dual y Stirling</h2>
+
+        <p>Bajo las <strong>hipótesis de aire estándar frío</strong> ($k=1{,}4$, $c_p \approx 1{,}005$, $c_v \approx 0{,}718$, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$), con relación de compresión $r = V_1/V_2$ y relación de combustión $r_c = V_3/V_2$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Rendimientos térmicos de Otto, Diesel, Dual y Stirling</span>
+          $$\eta_{\text{Otto}} = 1 - \frac{1}{r^{k-1}}, \qquad \eta_{\text{Diesel}} = 1 - \frac{1}{r^{k-1}}\left[\frac{r_c^k - 1}{k(r_c - 1)}\right], \qquad \eta_{\text{Stirling}} = 1 - \frac{T_L}{T_H}$$
+          $$\eta_{\text{Dual}} = 1 - \frac{1}{r^{k-1}}\left[\frac{r_p r_c^k - 1}{(r_p - 1) + k\,r_p(r_c - 1)}\right]$$
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">Comparación clave Otto vs. Diesel</div>
+          <p>A <strong>igual relación de compresión $r$</strong>, $\eta_{\text{Otto}} > \eta_{\text{Diesel}}$ porque el corchete del Diesel es $> 1$. Sin embargo, en la práctica el Diesel comprime solo aire (sin riesgo de detonación) y opera con $r = 14\text{--}22$ frente a $r = 8\text{--}10$ en gasolina, logrando un rendimiento real superior.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Turbina de gas: Ciclo de Brayton (ideal y real)</h2>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones del Ciclo de Brayton ($r_p = P_2/P_1$, temperaturas en Kelvin)</span>
+          $$\text{Ideal:}\quad \frac{T_{2s}}{T_1} = \frac{T_3}{T_{4s}} = r_p^{\frac{k-1}{k}}, \qquad \eta_{t,\text{ideal}} = 1 - \frac{1}{r_p^{(k-1)/k}}, \qquad T_{2,w_{\text{máx}}} = \sqrt{T_1 T_3} \implies r_{p,w_{\text{máx}}} = \left(\frac{T_3}{T_1}\right)^{\frac{k}{2(k-1)}}$$
+          $$\text{Real:}\quad T_2 = T_1 + \frac{T_{2s}-T_1}{\eta_C}, \qquad T_4 = T_3 - \eta_T(T_3 - T_{4s}), \qquad r_{tr} = \frac{|w_C|}{|w_T|} = \frac{T_2 - T_1}{T_3 - T_4}$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad P5 — Ciclo de Brayton ideal y real</h3>
+            <span class="problem-points">Turbina de gas</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>En el compresor de una turbina de gas entran $\dot{V}_1 = 5\ \text{m}^3/\text{s}$ de aire a $100\ \text{kPa}$ y $300\ \text{K}$, con $r_p = 10$ y $T_3 = 1\,400\ \text{K}$ ($k=1{,}4$, $c_p=1{,}005$, $R=0{,}287\ \text{kJ/(kg}\cdot\text{K)}$). Calcula $\eta_t$, $r_{tr}$ y $\dot{W}_{\text{neta}}$ para: (a) ciclo ideal y (b) ciclo real con $\eta_C = \eta_T = 0{,}8$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Caudal másico y factor isentrópico:</strong> $\dot{m} = \frac{P_1\dot{V}_1}{RT_1} = \frac{100\cdot 5}{0{,}287\cdot 300} = 5{,}807\ \text{kg/s}$; $r_p^{(k-1)/k} = 10^{0{,}28571} = 1{,}9307$.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Estado</th><th>$T$ ideal (K)</th><th>$T$ real ($\eta=0{,}8$) (K)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1 (entrada compresor)</td><td>300,0</td><td>300,0</td></tr>
+                  <tr><td>2 (salida compresor)</td><td>579,2</td><td>649,0</td></tr>
+                  <tr><td>3 (entrada turbina)</td><td>1400,0</td><td>1400,0</td></tr>
+                  <tr><td>4 (salida turbina)</td><td>725,1</td><td>860,1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>2. Ciclo ideal:</strong> $\eta_t = 1 - 1/1{,}9307 = 48{,}2\,\%$, $r_{tr} = 279{,}2/674{,}9 = 41{,}4\,\%$, $\dot{W}_{\text{neta}} = 5{,}807(1{,}005)(674{,}9 - 279{,}2) = 2\,309\ \text{kW}$.</p>
+            <p><strong>3. Ciclo real:</strong> $\eta_t = \frac{539{,}9 - 349{,}0}{1\,400 - 649{,}0} = 25{,}4\,\%$, $r_{tr} = 349{,}0/539{,}9 = 64{,}6\,\%$, $\dot{W}_{\text{neta}} = 5{,}807(1{,}005)(539{,}9 - 349{,}0) = 1\,114\ \text{kW}$.</p>
+            <div class="final-answer">$$\text{Ideal: } \eta_t = 48{,}2\,\%,\ \dot{W}_{\text{neta}} = 2\,309\ \text{kW} \qquad\text{Real: } \eta_t = 25{,}4\,\%,\ \dot{W}_{\text{neta}} = 1\,114\ \text{kW}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>A diferencia de Rankine ($r_w \sim 1\,\%$), en una turbina de gas la relación de trabajo recuperado es altísima ($41\,\%$ en ideal, $65\,\%$ en real), por lo que bajar $\eta_C$ y $\eta_T$ al $80\,\%$ reduce la potencia neta a <strong>menos de la mitad</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Turborreactor (propulsión aérea)</h2>
+        <p>En un turborreactor la turbina produce exactamente el trabajo del compresor ($w_T = w_C \implies T_3 - T_4 = T_2 - T_1$) y el resto de la energía se expande en la tobera hasta $P_5 = P_a$ para generar empuje $F = \dot{m}(v_5 - v_a)$:</p>
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones del turborreactor (¡$c_p$ en $\text{J/(kg}\cdot\text{K)}$ con $v$ en $\text{m/s}$!)</span>
+          $$\text{Difusor }(a\to 1)\text{:}\quad T_1 = T_a + \frac{v_a^2}{2c_p}, \qquad \text{Eje:}\quad T_3 - T_4 = T_2 - T_1, \qquad \text{Tobera }(4\to 5)\text{:}\quad v_5 = \sqrt{2c_p(T_4 - T_5)}$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Ciclos combinados Gas–Vapor (Brayton + Rankine)</h2>
+        <p>Los humos de escape de la turbina de gas ($400\text{--}600\,^\circ\text{C}$) alimentan una <strong>caldera de recuperación (HRSG)</strong> que mueve un ciclo de Rankine sin quemar combustible adicional, alcanzando rendimientos récord del $58\text{--}62\,\%$:</p>
+        <div class="eq-card">
+          <span class="eq-label">Acoplamiento en HRSG y rendimiento global</span>
+          $$\dot{m}_{\text{aire}} c_p (T_4 - T_5) = \dot{m}_{\text{vapor}}(h_{\text{sal,vap}} - h_{\text{ent,agua}}) \implies \eta_t = \frac{w_g + w_v / (\dot{m}_a/\dot{m}_v)}{q_H}$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5 -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Brayton avanzado: regeneración, interenfriamiento y recalentamiento</h2>
+        <ul>
+          <li><strong>Regeneración ($T_4 > T_2$):</strong> precalienta el aire con gases de escape ($\eta_{\text{reg}} = \frac{T_x - T_2}{T_4 - T_2}$). Con regenerador ideal ($\eta_{\text{reg}}=1$): $\eta_{t,\text{reg,ideal}} = 1 - \frac{T_1}{T_3}r_p^{(k-1)/k}$ (¡al subir $r_p$, $\eta_t$ <em>disminuye</em>!).</li>
+          <li><strong>Interenfriamiento / Recalentamiento:</strong> presión intermedia óptima $P_i = \sqrt{P_{\text{baja}}\cdot P_{\text{alta}}}$. Por sí solos aumentan $w_{\text{neto}}$ pero suelen <em>empeorar</em> $\eta_t$; combinados con un regenerador disparan el rendimiento.</li>
+        </ul>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 5</h4>
+          <details>
+            <summary>1. ¿Por qué en un ciclo Brayton con regeneración ideal, aumentar $r_p$ reduce el rendimiento térmico?</summary>
+            <div class="quiz-ans">Porque al aumentar $r_p$ sube $T_2$ y baja $T_4$, reduciendo el margen $T_4 - T_2$ disponible para recuperar calor en el regenerador (cuando $T_2 \ge T_4$ la regeneración deja de ser posible).</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué interenfriamiento y recalentamiento sin regenerador suelen bajar $\eta_t$?</summary>
+            <div class="quiz-ans">Porque el aire sale más frío del compresor (exige más calor a baja temperatura) y los gases salen más calientes de la turbina (se desperdicia más calor al escape), rebajando la temperatura media de aporte.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 5 — Ciclos de Potencia de Gas
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Isentrópicas gas ideal (T en K)</h4>
+            <ul>
+              <li>$T_{2s}/T_1 = (P_2/P_1)^{(k-1)/k} = (v_1/v_2)^{k-1}$.</li>
+              <li>$k=1{,}4 \Rightarrow \frac{k-1}{k}=0{,}2857,\ \frac{k}{k-1}=3{,}5$.</li>
+              <li>$\dot{m} = P_1\dot{V}_1/(RT_1)$ ($R=0{,}287\ \text{kJ/(kg}\cdot\text{K)}$).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Otto, Diesel, Dual, Stirling</h4>
+            <ul>
+              <li>$\eta_{\text{Otto}} = 1 - r^{1-k}$ ($q_H = c_v\Delta T$).</li>
+              <li>$\eta_{\text{Diesel}} = 1 - r^{1-k}\frac{r_c^k-1}{k(r_c-1)}$ ($q_H = c_p\Delta T$, $r_c=T_3/T_2$).</li>
+              <li>$\eta_{\text{Stirling}} = 1 - T_L/T_H$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Brayton ideal, real y avanzado</h4>
+            <ul>
+              <li>Ideal: $\eta_t = 1 - r_p^{-(k-1)/k}$; $T_{2,w_{\text{máx}}} = \sqrt{T_1 T_3}$.</li>
+              <li>Real: $T_2 = T_1 + \frac{T_{2s}-T_1}{\eta_C}$, $T_4 = T_3 - \eta_T(T_3-T_{4s})$.</li>
+              <li>Regen. ideal: $\eta_t = 1 - \frac{T_1}{T_3}r_p^{(k-1)/k}$; $P_i = \sqrt{P_1 P_2}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Turborreactor y Ciclo Combinado</h4>
+            <ul>
+              <li>Difusor: $T_1 = T_a + \frac{v_a^2}{2c_p}$; Tobera: $v_5 = \sqrt{2c_p(T_4-T_5)}$ ($c_p$ en $\text{J/(kg}\cdot\text{K)}$).</li>
+              <li>HRSG: $\dot{m}_a c_p(T_4-T_5) = \dot{m}_v\Delta h_v$.</li>
+              <li>$\eta_{\text{CC}} = \frac{w_g + w_v/(\dot{m}_a/\dot{m}_v)}{q_H}$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 3 — Entropia i Exergia | Termodinàmica · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TERMODINÀMICA · ETSEIB (UPC)</span>
+      <h2>Tema 3<br/>Entropia i Exergia</h2>
+      <p>2.º Principio, $\eta_{\text{is}}$, Gouy-Stodola y $\eta_{\text{ex}}$</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Balance de entropía en VC</a></li>
+      <li><a href="#sec-2">2. Rendimientos isentrópicos ($\eta$)</a></li>
+      <li>
+        <a href="#sec-3">3. Exergía, Gouy-Stodola y $\eta_{\text{ex}}$</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Exergía de flujo y balance</a></li>
+          <li><a href="#s3-2">3.2 Rendimiento exergético por equipo</a></li>
+          <li><a href="#s3-3">3.3 Ejemplos resueltos (P24 y P26)</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TERMODINÀMICA · Tema 3</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Balances de Entropía y Exergía en Sistemas Abiertos</h1>
+        <p class="doc-subtitle">Segundo Principio en régimen estacionario y transitorio, rendimientos isentrópicos en turbomáquinas y toberas, exergía de flujo, Teorema de Gouy-Stodola y rendimiento exergético.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Segundo Principio y balance de entropía en VC</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">La entropía como contador de irreversibilidades</div>
+          <p>La entropía cruza la frontera de un volumen de control con la <strong>masa</strong> ($\dot{m}s$) y con el <strong>calor</strong> ($\dot{Q}/T_{\text{ent}}$), pero <strong>nunca con el trabajo</strong>. Toda irreversibilidad (fricción, mezcla, válvula, salto $\Delta T$) genera entropía ($\Delta S_{\text{uni}} > 0$). Si un cálculo da $\Delta S_{\text{uni}} < 0$, el proceso es imposible o hay un error de signos.</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Balances de entropía en Volumen de Control ($\Delta S_{\text{uni}} = S_{\text{gen,uni}} \ge 0$, $T_{\text{ent}}$ en Kelvin)</span>
+          $$\text{General tasas:}\quad \Delta\dot{S}_{\text{uni}} = \frac{\mathrm{d}S_{vc}}{\mathrm{d}t} + \sum\dot{m}_s s_s - \sum\dot{m}_e s_e - \sum\frac{\dot{Q}_j}{T_{\text{ent},j}} \ge 0$$
+          $$\text{FEE (1 ent., 1 sal.):}\quad \Delta\dot{S}_{\text{uni}} = \dot{m}(s_2 - s_1) - \frac{\dot{Q}}{T_{\text{ent}}} \ge 0 \qquad (\text{adiab. rev.: } s_2 = s_1;\ \text{real: } s_2 > s_1)$$
+          $$\text{Transitorio finito:}\quad \Delta S_{\text{uni}} = (m_f s_f - m_i s_i) + m_s s_s - m_e s_e - \frac{Q}{T_{\text{ent}}} \ge 0$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Rendimientos isentrópicos en equipos adiabáticos</h2>
+
+        <p>El ideal de un equipo adiabático es un proceso <strong>isentrópico</strong> ($s_{2s} = s_1$). Las irreversibilidades siempre desplazan el estado real $2$ hacia la derecha ($s_2 > s_{2s}$) y hacia arriba ($h_2 > h_{2s}$) sobre la isobara $P_2$.</p>
+
+        <figure>
+          <svg viewBox="0 0 580 185" width="560" height="178" xmlns="http://www.w3.org/2000/svg" aria-label="Diagramas h-s de expansión en turbina y compresión en compresor">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+              <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+              <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+            </defs>
+            <!-- Turbina -->
+            <text x="140" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Turbina adiabática (diagrama h–s)</text>
+            <line x1="40" y1="165" x2="255" y2="165" stroke="#334155" stroke-width="1.5" marker-end="url(#ah)"/>
+            <line x1="40" y1="165" x2="40" y2="30" stroke="#334155" stroke-width="1.5" marker-end="url(#ah)"/>
+            <text x="260" y="169" font-size="12" font-weight="700">s</text>
+            <text x="26" y="36" font-size="12" font-weight="700">h</text>
+            <path d="M 85 75 Q 155 55 235 40" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+            <path d="M 85 155 Q 155 130 235 100" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="240" y="44" font-size="11" fill="#475569">P₁</text>
+            <text x="240" y="104" font-size="11" fill="#475569">P₂</text>
+            <line x1="135" y1="62" x2="135" y2="136" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ahb)"/>
+            <line x1="135" y1="62" x2="178" y2="122" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#ahr)"/>
+            <circle cx="135" cy="62" r="3.5" fill="#0f172a"/><text x="122" y="58" font-size="11" font-weight="700">1</text>
+            <circle cx="135" cy="138" r="3.5" fill="#2563eb"/><text x="120" y="148" font-size="11" font-weight="700" fill="#2563eb">2s</text>
+            <circle cx="180" cy="123" r="3.5" fill="#dc2626"/><text x="186" y="128" font-size="11" font-weight="700" fill="#dc2626">2 (real)</text>
+
+            <!-- Compresor -->
+            <text x="435" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Compresor adiabático (diagrama h–s)</text>
+            <line x1="335" y1="165" x2="550" y2="165" stroke="#334155" stroke-width="1.5" marker-end="url(#ah)"/>
+            <line x1="335" y1="165" x2="335" y2="30" stroke="#334155" stroke-width="1.5" marker-end="url(#ah)"/>
+            <text x="555" y="169" font-size="12" font-weight="700">s</text>
+            <text x="321" y="36" font-size="12" font-weight="700">h</text>
+            <path d="M 380 85 Q 450 62 530 40" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+            <path d="M 380 155 Q 450 132 530 105" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="535" y="44" font-size="11" fill="#475569">P₂</text>
+            <text x="535" y="109" font-size="11" fill="#475569">P₁</text>
+            <line x1="430" y1="138" x2="430" y2="70" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ahb)"/>
+            <line x1="430" y1="138" x2="474" y2="56" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#ahr)"/>
+            <circle cx="430" cy="138" r="3.5" fill="#0f172a"/><text x="418" y="148" font-size="11" font-weight="700">1</text>
+            <circle cx="430" cy="68" r="3.5" fill="#2563eb"/><text x="412" y="64" font-size="11" font-weight="700" fill="#2563eb">2s</text>
+            <circle cx="475" cy="54" r="3.5" fill="#dc2626"/><text x="482" y="54" font-size="11" font-weight="700" fill="#dc2626">2 (real)</text>
+          </svg>
+          <figcaption><strong>Figura 3.1.</strong> Expansión en turbina (izquierda: $|w_{\text{real}}| < |w_{\text{iso}}|$) y compresión en compresor (derecha: $w_{\text{real}} > w_{\text{iso}}$). En ambos casos $s_2 > s_{2s}$ y $h_2 > h_{2s}$.</figcaption>
+        </figure>
+
+        <div class="eq-card">
+          <span class="eq-label">Rendimientos isentrópicos (exclusivos de equipos adiabáticos, siempre $0 < \eta < 1$)</span>
+          $$\eta_T = \frac{h_2 - h_1}{h_{2s} - h_1} = \frac{h_1 - h_2}{h_1 - h_{2s}}, \qquad \eta_C = \frac{h_{2s} - h_1}{h_2 - h_1}, \qquad \eta_B = \frac{v(P_2 - P_1)}{h_2 - h_1}, \qquad \eta_{\text{tobera}} = \frac{h_2 - h_1}{h_{2s} - h_1} \approx \frac{v_2^2}{v_{2s}^2}$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Exergía, Gouy-Stodola y rendimiento exergético</h2>
+
+        <h3 id="s3-1">3.1. Exergía de flujo, trabajo maximal y Teorema de Gouy-Stodola</h3>
+        <p>La <strong>exergía</strong> mide la <em>calidad</em> de la energía: el máximo trabajo útil obtenible al llevar un sistema reversiblemente hasta el <strong>estado muerto</strong> $(T_0, P_0)$.</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Exergía de trabajo, calor, flujo y Teorema de Gouy-Stodola (FEE)</span>
+          $$E_x(W) = |W|, \qquad E_x(Q) = |Q|\left(1 - \frac{T_0}{T}\right), \qquad E_x(Q_0) = 0$$
+          $$e_{x,i} = (h_i - h_0) - T_0(s_i - s_0) + \frac{c_i^2}{2} + gz_i, \qquad W_{\text{maximal},1\to 2} = m(e_{x,2} - e_{x,1})$$
+          $$\sum |E_{x,\text{entradas}}| - \sum |E_{x,\text{salidas}}| = \Delta E_{x,\text{perd}} = W_{\text{perd}} = T_0\,\Delta S_{\text{uni}} \ge 0$$
+        </div>
+
+        <h3 id="s3-2">3.2. Rendimiento exergético ($\eta_{\text{ex}}$) por equipo</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Equipo adiabático</th>
+                <th>Exergía recuperada</th>
+                <th>Exergía suministrada</th>
+                <th>Rendimiento exergético $\eta_{\text{ex}}$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Turbina ($1\to 2$)</strong></td>
+                <td>$|\dot{W}_T|$</td>
+                <td>$\dot{E}_{x,1} - \dot{E}_{x,2} = |\dot{W}_{\text{max}}|$</td>
+                <td>$\eta_{\text{ex},T} = \frac{h_1 - h_2}{e_{x,1} - e_{x,2}} = 1 - \frac{\dot{W}_{\text{perd}}}{|\dot{W}_{\text{max}}|}$</td>
+              </tr>
+              <tr>
+                <td><strong>Compresor / Bomba</strong></td>
+                <td>$\dot{E}_{x,2} - \dot{E}_{x,1}$</td>
+                <td>$\dot{W}_C$</td>
+                <td>$\eta_{\text{ex},C} = \frac{e_{x,2} - e_{x,1}}{h_2 - h_1}$</td>
+              </tr>
+              <tr>
+                <td><strong>Cámara de mezcla</strong></td>
+                <td>$\dot{m}_3 e_{x,3}$</td>
+                <td>$\dot{m}_1 e_{x,1} + \dot{m}_2 e_{x,2}$</td>
+                <td>$\eta_{\text{ex,mez}} = \frac{\dot{m}_3 e_{x,3}}{\dot{m}_1 e_{x,1} + \dot{m}_2 e_{x,2}}$</td>
+              </tr>
+              <tr>
+                <td><strong>Intercambiador</strong></td>
+                <td>$\dot{m}_f(e_{x,2f}-e_{x,1f})$</td>
+                <td>$\dot{m}_c(e_{x,1c}-e_{x,2c})$</td>
+                <td>$\eta_{\text{ex,int}} = \frac{\dot{m}_f(e_{x,2f}-e_{x,1f})}{\dot{m}_c(e_{x,1c}-e_{x,2c})}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s3-3">3.3. Ejemplo integrador resuelto</h3>
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad P26 — Turbina adiabática: $\dot{W}$, $\dot{W}_{\text{iso}}$, $\dot{W}_{\text{maximal}}$, $\dot{W}_{\text{perd}}$ y $\eta_{\text{ex}}$</h3>
+            <span class="problem-points">Entropía + Exergía</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>$1\ \text{kg/s}$ de vapor de agua saturado a $10\ \text{bar}$ se expande en una turbina adiabática ($\eta_T = 0{,}75$) hasta $P_2 = 0{,}1\ \text{MPa}$. Con $P_0 = 100\ \text{kPa}$ y $T_0 = 298\ \text{K}$ ($h_0 = 104{,}92\ \text{kJ/kg}$, $s_0 = 0{,}3672\ \text{kJ/(kg}\cdot\text{K)}$), calcula $\dot{W}$, $\dot{W}_{\text{iso}}$, $\dot{W}_{\text{maximal}}$, $\dot{W}_{\text{perd}}$ y $\eta_{\text{ex}}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Estado</th><th>$P$ (MPa)</th><th>$x$</th><th>$h$ (kJ/kg)</th><th>$s$ (kJ/(kg·K))</th><th>$e_x$ (kJ/kg)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1 (vapor sat.)</td><td>1,0</td><td>1,000</td><td>2777,11</td><td>6,5850</td><td>819,29</td></tr>
+                  <tr><td>2s (isentrópico)</td><td>0,1</td><td>0,8722</td><td>2386,51</td><td>6,5850</td><td>—</td></tr>
+                  <tr><td>2 (real, $\eta_T=0{,}75$)</td><td>0,1</td><td>0,9155</td><td>2484,16</td><td>6,8470</td><td>448,27</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>1. Trabajos ($\dot{m}=1\ \text{kg/s}$):</strong> $\dot{W} = h_2-h_1 = -292{,}95\ \text{kW}$; $\dot{W}_{\text{iso}} = h_{2s}-h_1 = -390{,}60\ \text{kW}$; $\dot{W}_{\text{maximal}} = e_{x,2}-e_{x,1} = -371{,}02\ \text{kW}$.</p>
+            <p><strong>2. Trabajo perdido (Gouy-Stodola):</strong> $\dot{W}_{\text{perd}} = T_0\dot{m}(s_2-s_1) = 298(6{,}8470 - 6{,}5850) = 78{,}07\ \text{kW}$ (coincide con $|\dot{W}_{\text{maximal}}| - |\dot{W}| = 371{,}02 - 292{,}95$).</p>
+            <div class="final-answer">$$\dot{W} = -292{,}95\ \text{kW}, \qquad \dot{W}_{\text{perd}} = 78{,}07\ \text{kW}, \qquad \eta_{\text{ex},T} = \frac{292{,}95}{371{,}02} = 0{,}790\ (79{,}0\,\%)$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Observa que $\eta_{\text{ex},T} = 79{,}0\,\% > \eta_T = 75{,}0\,\%$: en la expansión real, la fricción recalienta el vapor de salida ($e_{x,2} > e_{x,2s}$), de modo que parte de la energía no convertida en trabajo sigue disponible como exergía en la corriente saliente.</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 3</h4>
+          <details>
+            <summary>1. ¿Por qué en una central térmica la mayor destrucción de exergía ocurre en la caldera y no en el condensador?</summary>
+            <div class="quiz-ans">Porque el calor evacuado en el condensador está a una temperatura muy cercana a $T_0$ (exergía casi nula, $\sim 2\,\%$), mientras que en la caldera hay combustión irreversible y un salto térmico enorme entre los gases a $>1\,000\,^\circ\text{C}$ y el agua/vapor ($\sim 60\,\%$ de toda la exergía destruida).</div>
+          </details>
+          <details>
+            <summary>2. ¿Cuál es la diferencia entre $\dot{W}_{\text{iso}}$ y $\dot{W}_{\text{maximal}}$?</summary>
+            <div class="quiz-ans">$\dot{W}_{\text{iso}}$ es el trabajo adiabático reversible entre $1$ y $2s$ ($s_{2s}=s_1$); $\dot{W}_{\text{maximal}}$ es el trabajo reversible entre $1$ y el estado real $2$ intercambiando calor con el ambiente $T_0$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 3 — Entropía y Exergía en Sistemas Abiertos
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Balance de entropía ($\ge 0$)</h4>
+            <ul>
+              <li>FEE (1 ent/1 sal): $\Delta\dot{S}_{\text{uni}} = \dot{m}(s_2-s_1) - \dot{Q}/T_{\text{ent}} \ge 0$.</li>
+              <li>Transitorio: $(m_f s_f - m_i s_i) + m_s s_s - m_e s_e - Q/T_{\text{ent}} \ge 0$.</li>
+              <li>$T_{\text{ent}}$ y $T_0$ <strong>siempre en Kelvin</strong>.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Rendimientos isentrópicos ($< 1$)</h4>
+            <ul>
+              <li>Turbina: $\eta_T = \frac{h_2-h_1}{h_{2s}-h_1}$; Tobera: $\eta_{\text{tob}} = \frac{h_2-h_1}{h_{2s}-h_1} \approx \frac{v_2^2}{v_{2s}^2}$.</li>
+              <li>Compresor: $\eta_C = \frac{h_{2s}-h_1}{h_2-h_1}$; Bomba: $\eta_B = \frac{v(P_2-P_1)}{h_2-h_1}$.</li>
+              <li>Exclusivos de equipos <strong>adiabáticos</strong> ($\dot{Q}=0$).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Exergía y Gouy-Stodola</h4>
+            <ul>
+              <li>$e_{x,i} = (h_i - h_0) - T_0(s_i - s_0) + c_i^2/2 + gz_i$.</li>
+              <li>$E_x(W)=|W|$; $E_x(Q)=|Q|(1-T_0/T)$; $E_x(Q_0)=0$.</li>
+              <li>$\sum|E_{x,\text{ent}}| - \sum|E_{x,\text{sal}}| = W_{\text{perd}} = T_0\Delta S_{\text{uni}} \ge 0$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Rendimiento exergético ($\le 1$)</h4>
+            <ul>
+              <li>$\eta_{\text{ex},T} = \frac{h_1-h_2}{e_{x,1}-e_{x,2}}$; $\eta_{\text{ex},C} = \frac{e_{x,2}-e_{x,1}}{h_2-h_1}$.</li>
+              <li>$\eta_{\text{ex,int}} = \frac{\dot{m}_f(e_{x,2f}-e_{x,1f})}{\dot{m}_c(e_{x,1c}-e_{x,2c})}$.</li>
+              <li>Comprueba $W_{\text{perd}}$ por Gouy-Stodola y por balance de exergía.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

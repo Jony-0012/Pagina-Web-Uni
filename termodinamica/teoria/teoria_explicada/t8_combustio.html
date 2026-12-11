@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 8 — Combustió | Termodinàmica · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TERMODINÀMICA · ETSEIB (UPC)</span>
+      <h2>Tema 8<br/>Combustió</h2>
+      <p>Estequiometría, PCS/PCI, FEE, sistema cerrado y $T_{\text{adi}}$</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Estequiometría, PCS y PCI</a></li>
+      <li><a href="#sec-2">2. Balances de energía y $T_{\text{adi}}$</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TERMODINÀMICA · Tema 8</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Mezclas Reactivas: Combustión (<span class="cat-term">Combustió</span>)</h1>
+        <p class="doc-subtitle">Estequiometría con exceso de aire, entalpías estándar de formación y combustión (PCS vs. PCI), balances en sistemas abiertos y cerrados, y cálculo de la temperatura adiabática de llama.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Estequiometría, exceso de aire, PCS y PCI</h2>
+
+        <p>Modelamos el aire seco como $21\,\%\ \text{O}_2 + 79\,\%\ \text{N}_2$ ($3{,}76\ \text{mol N}_2$ por cada $\text{mol O}_2$). Para un hidrocarburo $\text{C}_a\text{H}_b$ con exceso de aire $e$ (en tanto por uno):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Reacción general, entalpía de combustión, PCS y PCI</span>
+          $$\text{C}_a\text{H}_b + \left(a+\frac{b}{4}\right)(1+e)(\text{O}_2 + 3{,}76\,\text{N}_2) \longrightarrow a\,\text{CO}_2 + \frac{b}{2}\,\text{H}_2\text{O} + e\left(a+\frac{b}{4}\right)\text{O}_2 + 3{,}76(1+e)\left(a+\frac{b}{4}\right)\text{N}_2$$
+          $$\Delta h_c^\circ = \sum_P n_P \Delta h_{f,P}^\circ - \sum_R n_R \Delta h_{f,R}^\circ, \qquad \Delta h_c^\circ(\text{H}_2\text{O gas}) = -\text{PCI}\cdot\frac{M_{\text{comb}}}{1\,000}\ [\text{kJ/mol}]$$
+        </div>
+
+        <div class="box box-error">
+          <div class="box-title">Error crítico: $\text{H}_2\text{O}$ gas vs. líquido en la Tabla E6</div>
+          <p>La columna $\Delta h_c^\circ$ de la Tabla E6 está tabulada para <strong>agua líquida</strong> ($\text{PCS}$). Si los humos salen a alta temperatura ($T_P > 100\,^\circ\text{C}$), el agua es <strong>vapor</strong>: usa siempre $\Delta h_c^\circ(\text{H}_2\text{O gas}) = -\text{PCI}\cdot M/1\,000$ o calcúlalo con $\Delta h_f^\circ(\text{H}_2\text{O}, g) = -241{,}826\ \text{kJ/mol}$.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Balances de energía y temperatura adiabática de llama</h2>
+
+        <div class="eq-card">
+          <span class="eq-label">Sistema abierto (FEE), temperatura adiabática ($T_{\text{adi}}$) y sistema cerrado rígido</span>
+          $$\text{FEE:}\quad q + w = -\sum_R n_R(\bar{h}-\bar{h}^\circ)_R + \Delta h_c^\circ + \sum_P n_P(\bar{h}-\bar{h}^\circ)_P, \qquad \dot{Q}+\dot{W} = \dot{n}_{\text{comb}}(q+w)$$
+          $$\text{Adiabática }(q=w=0)\text{:}\quad \sum_P n_P(\bar{h}(T_{\text{adi}})-\bar{h}^\circ)_P = -\Delta h_c^\circ + \sum_R n_R(\bar{h}(T_R)-\bar{h}^\circ)_R$$
+          $$\text{Cerrado rígido:}\quad q + w = \Delta h_c - R\left(\sum_{P,\text{gas}} n_P T_P - \sum_{R,\text{gas}} n_R T_R\right), \qquad P_{\text{máx}} = P_R\frac{\sum n_{P,\text{gas}}}{\sum n_{R,\text{gas}}}\frac{T_{\text{adi}}}{T_R}$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad P3 — Exceso de aire en combustión adiabática de metano</h3>
+            <span class="problem-points">FEE adiabático</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Metano ($\text{CH}_4$) a $25\,^\circ\text{C}$ se quema adiabáticamente con aire a $25\,^\circ\text{C}$ saliendo los humos a $800\ \text{K}$. Determina el exceso de aire $e$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Reacción:</strong> $\text{CH}_4 + 2(1+e)(\text{O}_2 + 3{,}76\,\text{N}_2) \to \text{CO}_2 + 2\,\text{H}_2\text{O}(g) + 2e\,\text{O}_2 + 7{,}52(1+e)\,\text{N}_2$.</p>
+            <p><strong>2. Entalpía de combustión ($\text{H}_2\text{O}$ gas):</strong> $\Delta h_c^\circ = -\text{PCI}\cdot M/1\,000 = -50\,025\cdot 0{,}016043 = -802{,}55\ \text{kJ/mol}$. Reactivos a $298\ \text{K} \Rightarrow (\bar{h}-\bar{h}^\circ)_R = 0$.</p>
+            <p><strong>3. Balance adiabático a $800\ \text{K}$</strong> ($\text{CO}_2=22{,}815$, $\text{H}_2\text{O}=18{,}004$, $\text{O}_2=15{,}838$, $\text{N}_2=15{,}046\ \text{kJ/mol}$):</p>
+            <div class="final-answer">$$802{,}55 = 1(22{,}815) + 2(18{,}004) + 2e(15{,}838) + 7{,}52(1+e)(15{,}046) \implies e = 435{,}4\,\%$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Un exceso de aire tan elevado ($\sim 400\,\%$) es típico de las cámaras de combustión de turbinas de gas para diluir los humos y mantener $T_P$ por debajo del límite metalúrgico de los álabes.</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 8</h4>
+          <details>
+            <summary>1. ¿Qué valor de $R$ debes usar en el término $-R\Delta(nT)$ del balance en sistema cerrado?</summary>
+            <div class="quiz-ans">$R = 8{,}314\times 10^{-3}\ \text{kJ/(mol}\cdot\text{K)}$ (¡no $8{,}314$, que está en $\text{J}$!), e incluir únicamente los <strong>moles gaseosos</strong>.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué una caldera de condensación doméstica anuncia rendimientos $> 100\,\%$?</summary>
+            <div class="quiz-ans">Porque por convención el rendimiento se refiere al $\text{PCI}$, pero al condensar el agua de los humos recupera parte del calor latente acercándose al $\text{PCS}$ ($\text{PCS} > \text{PCI}$).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 8 — Combustión
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Estequiometría</h4>
+            <ul>
+              <li>Aire seco: $\text{O}_2 + 3{,}76\,\text{N}_2$ ($M_{\text{aire}} = 28{,}97\ \text{g/mol}$).</li>
+              <li>$100\,\%$ exceso de aire $\Rightarrow 1+e = 2$ (doble del teórico).</li>
+              <li>$\text{RAC} = m_{\text{aire}}/m_{\text{comb}}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Entalpías (Tablas E4–E6)</h4>
+            <ul>
+              <li>$\Delta h_f^\circ(\text{elementos}) = 0$; $\text{CO}_2 = -393{,}5$; $\text{H}_2\text{O}(g) = -241{,}8\ \text{kJ/mol}$.</li>
+              <li>$\Delta h_c^\circ(\text{H}_2\text{O gas}) = -\text{PCI}\cdot M/1\,000$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Sistema abierto (FEE) y $T_{\text{adi}}$</h4>
+            <ul>
+              <li>$q+w = -\sum n_R(\bar{h}-\bar{h}^\circ)_R + \Delta h_c^\circ + \sum n_P(\bar{h}-\bar{h}^\circ)_P$.</li>
+              <li>$T_{\text{adi}}$: $q=w=0$, tanteo + interpolación en pp. 6–27.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Sistema cerrado rígido</h4>
+            <ul>
+              <li>Restar $R\left(\sum n_P T_P - \sum n_R T_R\right)_{\text{gas}}$ con $R = 8{,}314\times 10^{-3}\ \text{kJ/(mol}\cdot\text{K)}$.</li>
+              <li>$P_{\text{máx}} = P_R\frac{\sum n_{P,\text{gas}}}{\sum n_{R,\text{gas}}}\frac{T_{\text{adi}}}{T_R}$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

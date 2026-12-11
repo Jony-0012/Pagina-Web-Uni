@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 7 — Aire Humit (Psicrometria) | Termodinàmica · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TERMODINÀMICA · ETSEIB (UPC)</span>
+      <h2>Tema 7<br/>Aire Humit</h2>
+      <p>Psicrometría, climatización y torres de refrigeración</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Propiedades del aire húmedo</a></li>
+      <li><a href="#sec-2">2. Procesos psicrométricos y torres</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TERMODINÀMICA · Tema 7</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Mezclas No Reactivas: Aire Húmedo (<span class="cat-term">Aire Humit</span>)</h1>
+        <p class="doc-subtitle">Humedad absoluta y relativa, entalpía por kg de aire seco, temperatura de rocío y bulbo húmedo, diagrama psicrométrico, procesos de climatización y torres de refrigeración.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Propiedades termodinámicas del aire húmedo</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">¿Por qué todo se refiere a «kg de aire seco»?</div>
+          <p>En cualquier equipo de climatización o torre de refrigeración el agua entra, condensa o se evapora, pero el flujo másico de <strong>aire seco</strong> ($\dot{m}_a$) permanece rigurosamente constante. Referir $\omega$, $h$ y $v$ a $1\ \text{kg}$ de aire seco simplifica todos los balances a restas directas.</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones fundamentales del aire húmedo ($P = P_a + P_v$)</span>
+          $$\omega = \frac{m_v}{m_a} = 0{,}622\frac{P_v}{P - P_v}\ \left[\frac{\text{kg vapor}}{\text{kg a.s.}}\right], \qquad \phi = \frac{P_v}{P_{\text{sat}}(T)}, \qquad v = \frac{R_a T[\text{K}]}{P_a}\ (R_a = 0{,}287)$$
+          $$h = h_a + \omega h_v \approx 1{,}005\,T[^\circ\text{C}] + \omega(2500{,}9 + 1{,}82\,T[^\circ\text{C}])\ \left[\frac{\text{kJ}}{\text{kg a.s.}}\right]$$
+        </div>
+
+        <ul>
+          <li><strong>Temperatura de rocío ($T_r$):</strong> $T_{\text{sat}}(P_v)$ a $\omega = \text{cte}$ (inicio de condensación).</li>
+          <li><strong>Temperatura de bulbo húmedo ($T_{bh}$):</strong> coincide prácticamente con la saturación adiabática ($\omega_1 = \frac{c_{pa}(T_2-T_1)+\omega_2\Delta h_{lv2}}{h_{v1}-h_{l2}}$). Siempre se cumple $T_r \le T_{bh} \le T_{\text{seca}}$ (iguales solo si $\phi = 100\,\%$).</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Procesos psicrométricos y torres de refrigeración</h2>
+
+        <figure>
+          <svg viewBox="0 0 460 185" width="440" height="178" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa de procesos en el diagrama psicrométrico">
+            <defs>
+              <marker id="aps" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+              <marker id="apsr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+              <marker id="apsb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+              <marker id="apsg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+            </defs>
+            <text x="230" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Mapa de procesos en el diagrama psicrométrico</text>
+            <line x1="65" y1="162" x2="395" y2="162" stroke="#334155" stroke-width="1.5" marker-end="url(#aps)"/>
+            <line x1="395" y1="162" x2="395" y2="30" stroke="#334155" stroke-width="1.5" marker-end="url(#aps)"/>
+            <text x="372" y="176" font-size="11.5" font-weight="700">Tseca</text>
+            <text x="404" y="40" font-size="11.5" font-weight="700">ω</text>
+            <!-- Curva saturación -->
+            <path d="M 75 154 Q 170 132 245 34" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <text x="145" y="92" font-size="10.5" font-weight="700" fill="#2563eb" transform="rotate(-38 145 92)">ϕ = 100 %</text>
+            <!-- Punto central -->
+            <circle cx="260" cy="112" r="4" fill="#0f172a"/>
+            <!-- Flechas -->
+            <line x1="260" y1="112" x2="345" y2="112" stroke="#dc2626" stroke-width="2" marker-end="url(#apsr)"/>
+            <text x="348" y="116" font-size="10.5" font-weight="700" fill="#dc2626">Calent. (ω=cte)</text>
+            <line x1="260" y1="112" x2="260" y2="52" stroke="#16a34a" stroke-width="2" marker-end="url(#apsg)"/>
+            <text x="266" y="54" font-size="10.5" font-weight="700" fill="#16a34a">Humidif.</text>
+            <line x1="260" y1="112" x2="205" y2="75" stroke="#ea580c" stroke-width="2" marker-end="url(#aps)"/>
+            <text x="172" y="64" font-size="10.5" font-weight="700" fill="#ea580c">Evap. (h≈cte)</text>
+            <line x1="260" y1="112" x2="185" y2="145" stroke="#2563eb" stroke-width="2" marker-end="url(#apsb)"/>
+            <text x="195" y="154" font-size="10.5" font-weight="700" fill="#2563eb">Enfr. + Deshum.</text>
+          </svg>
+          <figcaption><strong>Figura 7.1.</strong> Direcciones características de los procesos de acondicionamiento de aire en el diagrama psicrométrico.</figcaption>
+        </figure>
+
+        <div class="eq-card">
+          <span class="eq-label">Balances de masa de agua y energía en procesos psicrométricos</span>
+          $$\text{Deshumidificación:}\quad \dot{m}_l = \dot{m}_a(\omega_1 - \omega_2), \qquad \dot{Q} = \dot{m}_a(h_2 - h_1) + \dot{m}_l h_{l2} < 0$$
+          $$\text{Mezcla adiabática (regla de la palanca):}\quad \frac{\dot{m}_{a1}}{\dot{m}_{a2}} = \frac{\omega_2 - \omega_3}{\omega_3 - \omega_1} = \frac{h_2 - h_3}{h_3 - h_1} \approx \frac{T_2 - T_3}{T_3 - T_1}$$
+          $$\text{Torre de refrigeración (reposición en balsa):}\quad \dot{m}_{l5} = \dot{m}_a(\omega_4 - \omega_3), \qquad \dot{m}_{l5}h_{l5} + \dot{m}_l(h_{l1}-h_{l2}) + \dot{m}_a(h_3-h_4) = 0$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad — Enfriamiento con deshumidificación</h3>
+            <span class="problem-points">Psicrometría</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un caudal $\dot{V}_1 = 10\ \text{m}^3/\text{min}$ de aire húmedo a $101{,}3\ \text{kPa}$, $30\,^\circ\text{C}$ y $\phi_1 = 80\,\%$ se enfría hasta salir saturado a $14\,^\circ\text{C}$ (el condensado sale a $14\,^\circ\text{C}$). Calcula el caudal de agua condensada $\dot{m}_l$ y la potencia frigorífica $\dot{Q}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Estado</th><th>$T$ ($^\circ$C)</th><th>$\phi$ (%)</th><th>$\omega$ (kg/kg a.s.)</th><th>$h$ (kJ/kg a.s.)</th><th>$v$ (m³/kg a.s.)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1 (entrada)</td><td>30</td><td>80</td><td>0,02158</td><td>85,29</td><td>0,8884</td></tr>
+                  <tr><td>2 (salida sat.)</td><td>14</td><td>100</td><td>0,00997</td><td>39,26</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>1. Caudal de aire seco:</strong> $\dot{m}_a = \dot{V}_1 / v_1 = 10 / 0{,}8884 = 11{,}256\ \text{kg a.s./min}$.</p>
+            <p><strong>2. Condensado y potencia frigorífica ($h_{l2} = 58{,}8\ \text{kJ/kg}$):</strong></p>
+            <div class="final-answer">$$\dot{m}_l = 11{,}256(0{,}02158 - 0{,}00997) = 0{,}131\ \text{kg/min}, \qquad \dot{Q} = 11{,}256(39{,}26-85{,}29) + 0{,}131(58{,}8) = -510{,}3\ \text{kJ/min}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Observa que al calcular $v_1 = R_a T_1 / P_{a1}$ se debe usar la <strong>presión parcial del aire seco</strong> $P_{a1} = P - P_{v1} = 97{,}93\ \text{kPa}$ (no la total $101{,}3\ \text{kPa}$) y $T_1$ en Kelvin ($303{,}15\ \text{K}$).</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 7</h4>
+          <details>
+            <summary>1. ¿Por qué al calentar aire en invierno ($\omega = \text{cte}$) la humedad relativa $\phi$ disminuye?</summary>
+            <div class="quiz-ans">Porque $P_v$ permanece constante, pero al subir $T$ aumenta exponencialmente la presión de saturación $P_{\text{sat}}(T)$, por lo que $\phi = P_v/P_{\text{sat}}(T)$ baja.</div>
+          </details>
+          <details>
+            <summary>2. En una mezcla adiabática de dos corrientes, ¿se pueden sumar directamente los caudales volumétricos $\dot{V}_1 + \dot{V}_2$?</summary>
+            <div class="quiz-ans"><strong>No.</strong> Primero hay que convertir a caudales másicos de aire seco ($\dot{m}_a = \dot{V}/v$), sumar $\dot{m}_{a3} = \dot{m}_{a1} + \dot{m}_{a2}$, y al final calcular $\dot{V}_3 = \dot{m}_{a3} v_3$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 7 — Aire Húmedo (Psicrometría)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Propiedades (por kg a.s.)</h4>
+            <ul>
+              <li>$\omega = 0{,}622\frac{P_v}{P-P_v}$; $\phi = \frac{P_v}{P_{\text{sat}}(T)}$; $v = \frac{0{,}287\,T[\text{K}]}{P_a}$.</li>
+              <li>$h \approx 1{,}005\,T[^\circ\text{C}] + \omega(2500{,}9+1{,}82\,T[^\circ\text{C}])$.</li>
+              <li>$T_r \le T_{bh} \le T_{\text{seca}}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Procesos básicos</h4>
+            <ul>
+              <li>Simple ($\omega=\text{cte}$): $\dot{Q} = \dot{m}_a(h_2-h_1)$.</li>
+              <li>Deshumidificación: $\dot{Q} = \dot{m}_a(h_2-h_1) + \dot{m}_l h_{l2}$.</li>
+              <li>Evaporativo adiab.: $h \approx \text{cte}$, $T_{bh} \approx \text{cte}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Mezcla y torres</h4>
+            <ul>
+              <li>Mezcla: $\frac{\dot{m}_{a1}}{\dot{m}_{a2}} = \frac{\omega_2-\omega_3}{\omega_3-\omega_1} = \frac{h_2-h_3}{h_3-h_1}$.</li>
+              <li>Torre: $\dot{m}_{l5} = \dot{m}_a(\omega_4-\omega_3)$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Errores críticos</h4>
+            <ul>
+              <li>Dividir $\omega$ por $1\,000$ al pasar de $\text{g/kg}$ a $\text{kg/kg}$.</li>
+              <li>Usar $P_a = P - P_v$ (no $P$ total) en $v = R_a T/P_a$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
