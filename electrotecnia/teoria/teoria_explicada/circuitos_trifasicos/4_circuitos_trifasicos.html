@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circuitos Trifásicos IV — Cálculo de Potencias | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">Electrotecnia · ETSEIB (UPC)</span>
+      <h2>Circuitos Trifásicos IV<br/>Cálculo de Potencias</h2>
+      <p>Bloque 3.4 · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Potencia instantánea trifásica</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1. Caso general y desequilibrado</a></li>
+          <li><a href="#s1-2">1.2. Caso equilibrado: potencia constante</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Potencia en carga en estrella (Y)</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1. Formulación general y FP efectivo</a></li>
+          <li><a href="#s2-2">2.2. Estrella desequilibrada (con y sin neutro)</a></li>
+          <li><a href="#s2-3">2.3. Estrella equilibrada</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Potencia en carga en triángulo ($\Delta$)</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1. Triángulo desequilibrado</a></li>
+          <li><a href="#s3-2">3.2. Triángulo equilibrado</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Cargas por consumo e impedancia equivalente</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1. Conversión consumo–impedancia</a></li>
+          <li><a href="#s4-2">4.2. Impacto del desequilibrio en pérdidas</a></li>
+        </ul>
+      </li>
+      <li><a href="#autoevaluacion">Autoevaluación rápida</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Circuitos Trifásicos IV</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Cálculo de Potencias en Circuitos Trifásicos</h1>
+        <p class="doc-subtitle">Potencia instantánea constante en sistemas equilibrados, potencia compleja en cargas en estrella ($\text{Y}$) y triángulo ($\Delta$), factor de potencia efectivo (IEEE 1459) y modelado de consumos industriales.</p>
+      </header>
+
+      <!-- ======================== SECCIÓN 1 ======================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Potencia instantánea trifásica</h2>
+
+        <h3 id="s1-1">1.1. Caso general y sistema desequilibrado</h3>
+        <p>En cualquier sistema trifásico conectado en estrella (<span class="cat-term">connexió en estrella</span>, $\text{Y}$) con tensiones de fase $u_{AN}(t), u_{BN}(t), u_{CN}(t)$ y corrientes de línea $i_A(t), i_B(t), i_C(t)$, la <strong>potencia eléctrica instantánea total</strong> es la suma algebraica de las potencias instantáneas de cada una de las tres fases:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencia instantánea trifásica (caso general)</span>
+          $$p(t) = p_A(t) + p_B(t) + p_C(t) = u_{AN}(t)\,i_A(t) + u_{BN}(t)\,i_B(t) + u_{CN}(t)\,i_C(t)$$
+        </div>
+
+        <p>Si el sistema es <strong>desequilibrado</strong> (ya sea por asimetría en las tensiones de alimentación o por impedancias distintas en cada fase), las componentes oscilantes a doble frecuencia ($2\omega$) de cada fase no se cancelan al sumarse. Por ejemplo, con una carga simétrica $\bar{Z}_A = \bar{Z}_B = \bar{Z}_C = \frac{3}{2}\angle 30^\circ\,\Omega$ alimentada con $u_{AN}(t) = \cos(100\pi t)\,\text{V}$, $u_{CN}(t) = \cos(100\pi t + 2\pi/3)\,\text{V}$ y una caída del $20\,\%$ en la fase B ($u_{BN}(t) = 0{,}8\cos(100\pi t - 2\pi/3)\,\text{V}$), la potencia instantánea resulta pulsante:</p>
+        <p>$$p(t) = 0{,}762 - 0{,}12\cos\!\left(200\pi t - \frac{2\pi}{3}\right)\,\text{W}$$</p>
+
+        <h3 id="s1-2">1.2. Sistema equilibrado y simétrico: potencia instantánea constante</h3>
+        <p>Consideremos ahora un sistema trifásico <strong>simétrico y equilibrado</strong> de secuencia directa, con tensión de fase eficaz $U_F = U_L / \sqrt{3}$ y corriente eficaz $I_F = I_L$ desfasada un ángulo $\varphi$ respecto a su tensión de fase:</p>
+        <p>
+          $$u_{AN}(t) = \sqrt{2}\,U_F\cos(\omega t), \qquad i_A(t) = \sqrt{2}\,I_F\cos(\omega t - \varphi)$$
+          $$u_{BN}(t) = \sqrt{2}\,U_F\cos(\omega t - 120^\circ), \qquad i_B(t) = \sqrt{2}\,I_F\cos(\omega t - \varphi - 120^\circ)$$
+          $$u_{CN}(t) = \sqrt{2}\,U_F\cos(\omega t + 120^\circ), \qquad i_C(t) = \sqrt{2}\,I_F\cos(\omega t - \varphi + 120^\circ)$$
+        </p>
+        <p>Aplicando la identidad trigonométrica $\cos a \cos b = \frac{1}{2}[\cos(a-b) + \cos(a+b)]$ y teniendo en cuenta que la suma de tres cosenos iguales desfasados $120^\circ$ es nula ($\cos\alpha + \cos(\alpha - 120^\circ) + \cos(\alpha + 120^\circ) = 0$), todas las componentes pulsantes a $2\omega$ se cancelan exactamente:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencia instantánea en sistemas trifásicos equilibrados</span>
+          $$p(t) = 3\,U_F I_F \cos\varphi = \sqrt{3}\,U_L I_L \cos\varphi = P = \text{constante}$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 640 220" width="100%" role="img" aria-label="Potencia instantánea en sistema trifásico equilibrado">
+            <!-- Ejes -->
+            <line x1="50" y1="170" x2="610" y2="170" stroke="#475569" stroke-width="1.5"/>
+            <line x1="50" y1="20" x2="50" y2="190" stroke="#475569" stroke-width="1.5"/>
+            <text x="615" y="174" font-size="12" fill="#334155" font-family="sans-serif">t</text>
+            <text x="14" y="28" font-size="12" fill="#334155" font-family="sans-serif">p(t)</text>
+            <text x="36" y="174" font-size="11" fill="#64748b" font-family="sans-serif">0</text>
+            <!-- Grid horizontal -->
+            <line x1="50" y1="50" x2="600" y2="50" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+            <line x1="50" y1="130" x2="600" y2="130" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+            <!-- Potencia de fase A (azul) -->
+            <path d="M 50 90 Q 85 55, 120 90 T 190 90 T 260 90 T 330 90 T 400 90 T 470 90 T 540 90 T 600 105" fill="none" stroke="#2563eb" stroke-width="2" opacity="0.85" transform="translate(0,40)"/>
+            <!-- Potencia de fase B (rojo) -->
+            <path d="M 50 108 Q 73 125, 97 90 T 167 90 T 237 90 T 307 90 T 377 90 T 447 90 T 517 90 T 587 90" fill="none" stroke="#dc2626" stroke-width="2" opacity="0.85" transform="translate(0,40)"/>
+            <!-- Potencia de fase C (ámbar) -->
+            <path d="M 50 72 Q 62 55, 73 90 T 143 90 T 213 90 T 283 90 T 353 90 T 423 90 T 493 90 T 563 90" fill="none" stroke="#d97706" stroke-width="2" opacity="0.85" transform="translate(0,40)"/>
+            <!-- Potencia total constante (verde oscuro) -->
+            <line x1="50" y1="50" x2="600" y2="50" stroke="#0f766e" stroke-width="3.2"/>
+            <text x="58" y="42" font-size="12" font-weight="bold" fill="#0f766e" font-family="sans-serif">p(t) = p_A(t) + p_B(t) + p_C(t) = 3·U_F·I_F·cos φ = P (constante)</text>
+            <!-- Leyenda -->
+            <rect x="405" y="182" width="12" height="3" fill="#2563eb"/><text x="422" y="187" font-size="11" fill="#334155">p_A(t)</text>
+            <rect x="465" y="182" width="12" height="3" fill="#dc2626"/><text x="482" y="187" font-size="11" fill="#334155">p_B(t)</text>
+            <rect x="525" y="182" width="12" height="3" fill="#d97706"/><text x="542" y="187" font-size="11" fill="#334155">p_C(t)</text>
+          </svg>
+          <figcaption>Figura 1. En un sistema trifásico equilibrado, aunque cada fase intercambia potencia pulsante a frecuencia $2\omega$ (llegando a valores negativos si $\varphi \neq 0$), la potencia instantánea total $p(t)$ es estrictamente constante.</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">Ventaja mecánica y energética fundamental</div>
+          <p>A diferencia de un sistema monofásico (donde la potencia oscila a $100\,\text{Hz}$ pasando por cero dos veces por ciclo), un motor trifásico equilibrado recibe potencia mecánica constante en el eje. Esto elimina vibraciones, reduce esfuerzos mecánicos y permite máquinas mucho más compactas y eficientes.</p>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 2 ======================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Potencia compleja en carga en estrella ($\text{Y}$)</h2>
+
+        <h3 id="s2-1">2.1. Expresión general y factor de potencia efectivo (IEEE Std 1459)</h3>
+        <p>Para una carga conectada en estrella (<span class="cat-term">càrrega en estrella</span>) con centro de estrella $h$ (conectado o no al neutro $n$ de la red), la potencia compleja total (<span class="cat-term">potència complexa</span>) es siempre la suma de las potencias complejas de cada rama:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencia compleja en estrella (equilibrada o desequilibrada)</span>
+          $$\bar{S} = \bar{S}_a + \bar{S}_b + \bar{S}_c = \bar{V}_{ah}\bar{I}_a^* + \bar{V}_{bh}\bar{I}_b^* + \bar{V}_{ch}\bar{I}_c^* = \bar{Z}_a I_a^2 + \bar{Z}_b I_b^2 + \bar{Z}_c I_c^2 = \frac{V_{ah}^2}{\bar{Z}_a^*} + \frac{V_{bh}^2}{\bar{Z}_b^*} + \frac{V_{ch}^2}{\bar{Z}_c^*}$$
+        </div>
+
+        <p>A partir de $\bar{S} = P + jQ$, el <strong>factor de potencia vectorial</strong> se define como $FP_V = \frac{P}{|\bar{S}|} = \frac{P}{\sqrt{P^2 + Q^2}}$. Sin embargo, en <strong>sistemas desequilibrados</strong> cada fase posee su propio ángulo $\varphi_a, \varphi_b, \varphi_c$, por lo que no existe un único $\cos\varphi$ global y $FP_V$ sobreestima la eficiencia real del transporte (pues no penaliza el desequilibrio de corrientes ni la corriente de neutro).</p>
+        <p>Por ello, la norma <strong>IEEE Std 1459-2011</strong> recomienda emplear el <strong>factor de potencia efectivo</strong> (<span class="cat-term">factor de potència efectiu</span>, $FP_e$):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencia aparente efectiva y factor de potencia efectivo (IEEE 1459)</span>
+          $$FP_e = \frac{P}{S_e}, \qquad S_e = 3\,U_e\,I_e$$
+          $$U_e = \sqrt{\frac{U_{ab}^2 + U_{bc}^2 + U_{ca}^2}{9}}, \qquad I_e = \sqrt{\frac{I_a^2 + I_b^2 + I_c^2 + \rho\,I_n^2}{3}}$$
+        </div>
+        <p>Donde $\rho = r_n / r_f$ es la relación de resistencias entre el conductor neutro y los conductores de fase (habitualmente $\rho = 1$ si son de igual sección; en sistemas de 3 hilos, $I_n = 0$). Si la red de tensiones es simétrica de tensión de línea $U_L$, entonces $U_e = U_L / \sqrt{3} = U_F$.</p>
+
+        <div class="box box-exam">
+          <div class="box-title">Trampa habitual de examen: $FP_V \neq \cos\varphi$ en cargas desequilibradas</div>
+          <p>Nunca escribas $FP = \cos\varphi$ si la carga es desequilibrada: no existe un único ángulo $\varphi$ de la carga. Además, recuerda que al calcular $\bar{S}_f = V_f^2 / \bar{Z}_f^*$ la impedancia del denominador va <strong>conjugada</strong> ($\bar{Z}_f^*$); olvidar el conjugado invierte el signo de la potencia reactiva $Q$.</p>
+        </div>
+
+        <h3 id="s2-2">2.2. Carga en estrella desequilibrada</h3>
+
+        <!-- EJERCICIO 1 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Estrella desequilibrada con neutro conectado</h3>
+            <span class="problem-points">Y · 4 hilos</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una red trifásica simétrica de 4 hilos y tensión de línea $U_L = 400\,\text{V}$ alimenta una carga conectada en estrella ($\text{Y}$) con el centro de estrella conectado al neutro ($h \equiv n$). Las impedancias por fase son: $\bar{Z}_a = 10\,\Omega$, $\bar{Z}_b = 3 + j4 = 5\angle 53{,}13^\circ\,\Omega$ y $\bar{Z}_c = j5\,\Omega$. Calcula la potencia compleja total $\bar{S}$, el factor de potencia de cada fase, el factor de potencia vectorial $FP_V$ y el factor de potencia efectivo $FP_e$ (asumiendo $\rho = 1$).</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensiones de fase sobre las impedancias:</strong> al estar el neutro conectado ($h \equiv n$), cada impedancia soporta la tensión de fase eficaz $U_F = V_{an} = V_{bn} = V_{cn} = \frac{U_L}{\sqrt{3}} = \frac{400}{\sqrt{3}} \approx 230{,}94\,\text{V}$, cuyo cuadrado es $U_F^2 = \frac{400^2}{3} = 53333{,}33\,\text{V}^2$.</p>
+            <p><strong>2. Potencia compleja por fase y total:</strong></p>
+            $$\bar{S}_a = \frac{V_{an}^2}{\bar{Z}_a^*} = \frac{53333{,}33}{10} = 5333{,}33\,\text{W} \qquad (\varphi_a = 0^\circ,\; FP_a = 1)$$
+            $$\bar{S}_b = \frac{V_{bn}^2}{\bar{Z}_b^*} = \frac{53333{,}33}{3 - j4} = \frac{53333{,}33\,(3 + j4)}{25} = 6400 + j8533{,}33\,\text{VA} \qquad (\varphi_b = 53{,}13^\circ,\; FP_b = 0{,}6)$$
+            $$\bar{S}_c = \frac{V_{cn}^2}{\bar{Z}_c^*} = \frac{53333{,}33}{-j5} = j10666{,}67\,\text{var} \qquad (\varphi_c = 90^\circ,\; FP_c = 0)$$
+            $$\bar{S} = \bar{S}_a + \bar{S}_b + \bar{S}_c = 11733{,}33 + j19200{,}0\,\text{VA}$$
+            <p><strong>3. Factor de potencia vectorial ($FP_V$):</strong></p>
+            $$S = |\bar{S}| = \sqrt{11733{,}33^2 + 19200^2} = 22501{,}4\,\text{VA} \implies FP_V = \frac{P}{S} = \frac{11733{,}33}{22501{,}4} = 0{,}521$$
+            <p><strong>4. Corrientes y factor de potencia efectivo ($FP_e$):</strong> tomando $\bar{V}_{an} = 230{,}94\angle 0^\circ\,\text{V}$, $\bar{V}_{bn} = 230{,}94\angle -120^\circ\,\text{V}$ y $\bar{V}_{cn} = 230{,}94\angle 120^\circ\,\text{V}$:</p>
+            $$\bar{I}_a = 23{,}09\angle 0^\circ\,\text{A}, \qquad \bar{I}_b = 46{,}19\angle -173{,}13^\circ\,\text{A}, \qquad \bar{I}_c = 46{,}19\angle 30^\circ\,\text{A}$$
+            $$\bar{I}_n = \bar{I}_a + \bar{I}_b + \bar{I}_c = 17{,}25 + j17{,}56\,\text{A} \implies I_n = 24{,}61\,\text{A}$$
+            $$I_e = \sqrt{\frac{23{,}09^2 + 46{,}19^2 + 46{,}19^2 + 24{,}61^2}{3}} = 42{,}45\,\text{A}, \qquad U_e = \frac{400}{\sqrt{3}} = 230{,}94\,\text{V}$$
+            $$S_e = 3\,U_e\,I_e = 3 \cdot 230{,}94 \cdot 42{,}45 = 29410\,\text{VA} \implies FP_e = \frac{11733{,}33}{29410} = 0{,}399$$
+            <div class="final-answer">
+              $\bar{S} = 11{,}73 + j19{,}20\,\text{kVA}$ &nbsp;|&nbsp; $FP_V = 0{,}521$ &nbsp;|&nbsp; $FP_e = 0{,}399$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al estar el neutro conectado, las tres fases son eléctricamente independientes entre sí y cada una ve exactamente la tensión de fase $U_L/\sqrt{3}$. Sin embargo, la fuerte asimetría de las cargas hace circular $24{,}61\,\text{A}$ por el conductor neutro, aumentando las pérdidas por efecto Joule en la línea. Por eso $FP_e = 0{,}399$ es notablemente inferior a $FP_V = 0{,}521$: refleja el coste real de transportar energía en un sistema desequilibrado.</p>
+          </div>
+        </div>
+
+        <!-- EJERCICIO 2 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Estrella desequilibrada sin neutro conectado (Millman)</h3>
+            <span class="problem-points">Y · 3 hilos</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una red trifásica simétrica de tensión de línea $U_L = 380\,\text{V}$ (secuencia directa) alimenta una carga en estrella ($\text{Y}$) con el <strong>neutro desconectado</strong> ($I_n = 0$), formada por $\bar{Z}_a = 500\,\Omega$, $\bar{Z}_b = 500\,\Omega$ y $\bar{Z}_c = -j500\,\Omega$. Determina las tensiones de fase sobre cada impedancia, la potencia compleja total $\bar{S}$, el factor de potencia vectorial $FP_V$ y el factor de potencia efectivo $FP_e$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensiones reales sobre las impedancias mediante el teorema de Millman:</strong> al no existir conductor neutro, el potencial del centro de estrella $h$ se desplaza respecto a $n$. Con $\bar{Y}_a = \bar{Y}_b = 2\,\text{mS}$, $\bar{Y}_c = j2\,\text{mS}$ y tomando $\bar{V}_{an} = \frac{380}{\sqrt{3}}\angle 0^\circ\,\text{V}$ ($\bar{V}_{ab} = 380\angle 30^\circ\,\text{V}$, $\bar{V}_{ac} = 380\angle -30^\circ\,\text{V}$):</p>
+            $$\bar{V}_{ah} = \frac{\bar{V}_{ab}\bar{Y}_b + \bar{V}_{ac}\bar{Y}_c}{\bar{Y}_a + \bar{Y}_b + \bar{Y}_c} = 328{,}3\angle 18{,}4^\circ\,\text{V}$$
+            $$\bar{V}_{bh} = \bar{V}_{ah} + \bar{V}_{ba} = 87{,}9\angle -101{,}6^\circ\,\text{V}$$
+            $$\bar{V}_{ch} = \bar{V}_{ah} + \bar{V}_{ca} = 294{,}3\angle 93{,}4^\circ\,\text{V}$$
+            <p><strong>2. Potencia compleja total:</strong></p>
+            $$\bar{S} = \frac{V_{ah}^2}{\bar{Z}_a^*} + \frac{V_{bh}^2}{\bar{Z}_b^*} + \frac{V_{ch}^2}{\bar{Z}_c^*} = \frac{328{,}3^2}{500} + \frac{87{,}9^2}{500} + \frac{294{,}3^2}{+j500}$$
+            $$\bar{S} = 215{,}6 + 15{,}5 - j173{,}2 = 231{,}1 - j173{,}2\,\text{VA}$$
+            <p><strong>3. Factores de potencia ($FP_V$ y $FP_e$):</strong></p>
+            $$S = \sqrt{231{,}1^2 + (-173{,}2)^2} = 288{,}8\,\text{VA} \implies FP_V = \frac{231{,}1}{288{,}8} = 0{,}800$$
+            <p>Con $I_a = 328{,}3/500 = 0{,}657\,\text{A}$, $I_b = 87{,}9/500 = 0{,}176\,\text{A}$, $I_c = 294{,}3/500 = 0{,}589\,\text{A}$ e $I_n = 0$:</p>
+            $$I_e = \sqrt{\frac{0{,}657^2 + 0{,}176^2 + 0{,}589^2}{3}} = 0{,}519\,\text{A}, \qquad S_e = 3\cdot\frac{380}{\sqrt{3}}\cdot 0{,}519 = 341{,}8\,\text{VA} \implies FP_e = \frac{231{,}1}{341{,}8} = 0{,}676$$
+            <div class="final-answer">
+              $\bar{S} = 231{,}1 - j173{,}2\,\text{VA}$ (capacitiva) &nbsp;|&nbsp; $FP_V = 0{,}800$ &nbsp;|&nbsp; $FP_e = 0{,}676$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al abrir el neutro, el desplazamiento del punto $h$ somete a la fase $a$ a $328{,}3\,\text{V}$ (muy por encima de los $219{,}4\,\text{V}$ nominales) y deja a la fase $b$ con solo $87{,}9\,\text{V}$. Como la única reactancia es un condensador ($\bar{Z}_c = -j500\,\Omega$), la potencia reactiva total es <strong>negativa</strong> ($Q = -173{,}2\,\text{var}$). Cuidado con el conjugado: $\bar{Z}_c^* = +j500\,\Omega$, y $1/(+j) = -j$.</p>
+          </div>
+        </div>
+
+        <h3 id="s2-3">2.3. Carga en estrella equilibrada</h3>
+        <p>Si la carga en estrella es <strong>equilibrada</strong> ($\bar{Z}_a = \bar{Z}_b = \bar{Z}_c = \bar{Z}_Y$), el centro de estrella $h$ coincide siempre con el potencial del neutro ($h \equiv n$, esté conectado o no). Usando el operador $a = 1\angle 120^\circ$ ($\bar{V}_{bn} = a^2\bar{V}_{an}$, $\bar{I}_b = a^2\bar{I}_a$, y $a^2(a^2)^* = |a|^4 = 1$):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencias en carga en estrella equilibrada</span>
+          $$\bar{S} = 3\,\bar{V}_{an}\bar{I}_a^* = 3\,\frac{U_F^2}{\bar{Z}_Y^*} = \frac{U_L^2}{\bar{Z}_Y^*}$$
+          $$P = 3\,U_F I_L \cos\varphi = \sqrt{3}\,U_L I_L \cos\varphi, \qquad Q = 3\,U_F I_L \sin\varphi = \sqrt{3}\,U_L I_L \sin\varphi$$
+        </div>
+
+        <!-- EJERCICIO 3 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Estrella equilibrada (neutro conectado o aislado)</h3>
+            <span class="problem-points">Y · Equilibrada</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una carga equilibrada en estrella ($\text{Y}$) con $\bar{Z}_Y = 5{,}82 + j2{,}86 = 6{,}48\angle 26{,}17^\circ\,\Omega$ se conecta a una red trifásica simétrica de tensión de línea $U_L = 380\,\text{V}$. Calcula la potencia compleja total $\bar{S}$ y el factor de potencia.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p>Por ser equilibrada, $h \equiv n$ y las tres fases consumen exactamente la misma potencia compleja. Usando el circuito equivalente monofásico en estrella ($U_F = 380/\sqrt{3}\,\text{V}$):</p>
+            $$\bar{S}_a = \frac{U_F^2}{\bar{Z}_Y^*} = \frac{(380/\sqrt{3})^2}{5{,}82 - j2{,}86} = 6661{,}6 + j3273{,}6\,\text{VA}$$
+            $$\bar{S} = 3\,\bar{S}_a = \frac{U_L^2}{\bar{Z}_Y^*} = 19984{,}8 + j9820{,}8\,\text{VA} \approx 19{,}98 + j9{,}82\,\text{kVA}$$
+            $$FP = \frac{P}{S} = \cos\varphi = \cos(26{,}17^\circ) = 0{,}897\text{ (inductivo)}$$
+            <div class="final-answer">
+              $\bar{S} = 19{,}98 + j9{,}82\,\text{kVA}$ &nbsp;|&nbsp; $FP = FP_e = \cos(26{,}2^\circ) = 0{,}897\text{ (i)}$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>En cualquier sistema simétrico y equilibrado, $FP_a = FP_b = FP_c = FP_V = FP_e = \cos\varphi$, donde $\varphi$ es el argumento de la impedancia por fase $\bar{Z}_Y$. Además, la fórmula $\bar{S} = U_L^2 / \bar{Z}_Y^*$ evita dividir por $\sqrt{3}$ y luego multiplicar por $3$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 3 ======================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Potencia compleja en carga en triángulo ($\Delta$)</h2>
+
+        <p>En una carga conectada en triángulo (<span class="cat-term">connexió en triangle</span>, $\Delta$), cada impedancia $\bar{Z}_{ab}, \bar{Z}_{bc}, \bar{Z}_{ca}$ está sometida directamente a la <strong>tensión de línea</strong> ($V_{ab} = V_{bc} = V_{ca} = U_L$ si la red es simétrica):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencia compleja en triángulo (caso general)</span>
+          $$\bar{S} = \bar{S}_{ab} + \bar{S}_{bc} + \bar{S}_{ca} = \bar{V}_{ab}\bar{I}_{ab}^* + \bar{V}_{bc}\bar{I}_{bc}^* + \bar{V}_{ca}\bar{I}_{ca}^* = \frac{V_{ab}^2}{\bar{Z}_{ab}^*} + \frac{V_{bc}^2}{\bar{Z}_{bc}^*} + \frac{V_{ca}^2}{\bar{Z}_{ca}^*}$$
+        </div>
+
+        <h3 id="s3-1">3.1. Carga en triángulo desequilibrada</h3>
+
+        <!-- EJERCICIO 4 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Triángulo desequilibrado con compensación aparente de $Q$</h3>
+            <span class="problem-points">$\Delta$ · Desequilibrada</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>A una red trifásica simétrica de tensión de línea $U_L = 400\,\text{V}$ se conecta una carga en triángulo ($\Delta$) desequilibrada formada por $\bar{Z}_{ab} = -j20\,\Omega$, $\bar{Z}_{bc} = j20\,\Omega$ y $\bar{Z}_{ca} = 20\,\Omega$. Calcula la potencia compleja total $\bar{S}$, el factor de potencia vectorial $FP_V$ y el factor de potencia efectivo $FP_e$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Potencias de rama y total:</strong> cada rama ve la tensión de línea $U_L = 400\,\text{V}$ ($U_L^2 = 160000\,\text{V}^2$):</p>
+            $$\bar{S}_{ab} = \frac{400^2}{+j20} = -j8000\,\text{var}, \qquad \bar{S}_{bc} = \frac{400^2}{-j20} = +j8000\,\text{var}, \qquad \bar{S}_{ca} = \frac{400^2}{20} = 8000\,\text{W}$$
+            $$\bar{S} = \bar{S}_{ab} + \bar{S}_{bc} + \bar{S}_{ca} = 8000 + j0\,\text{VA} \implies FP_V = \frac{P}{S} = \frac{8000}{8000} = 1$$
+            <p><strong>2. Corrientes de rama y de línea:</strong> tomando $\bar{V}_{ab} = 400\angle 30^\circ\,\text{V}$, $\bar{V}_{bc} = 400\angle -90^\circ\,\text{V}$ y $\bar{V}_{ca} = 400\angle 150^\circ\,\text{V}$:</p>
+            $$\bar{I}_{ab} = 20\angle 120^\circ\,\text{A}, \qquad \bar{I}_{bc} = 20\angle -180^\circ\,\text{A}, \qquad \bar{I}_{ca} = 20\angle 150^\circ\,\text{A}$$
+            $$\bar{I}_a = \bar{I}_{ab} - \bar{I}_{ca} = 10{,}35\angle 45^\circ\,\text{A}, \qquad \bar{I}_b = \bar{I}_{bc} - \bar{I}_{ab} = 20\angle -120^\circ\,\text{A}, \qquad \bar{I}_c = \bar{I}_{ca} - \bar{I}_{bc} = 10{,}35\angle 75^\circ\,\text{A}$$
+            <p><strong>3. Factor de potencia efectivo ($FP_e$):</strong></p>
+            $$I_e = \sqrt{\frac{10{,}35^2 + 20^2 + 10{,}35^2}{3}} = 14{,}31\,\text{A}, \qquad S_e = 3\cdot\frac{400}{\sqrt{3}}\cdot 14{,}31 = 9914\,\text{VA}$$
+            $$FP_e = \frac{P}{S_e} = \frac{8000}{9914} = 0{,}807$$
+            <div class="final-answer">
+              $\bar{S} = 8000 + j0\,\text{VA}$ &nbsp;|&nbsp; $FP_V = 1$ &nbsp;|&nbsp; $FP_e = 0{,}807$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Este ejemplo demuestra magistralmente por qué $FP_V$ resulta engañoso en cargas desequilibradas: aunque la reactiva del condensador ($-8\,\text{kvar}$) y de la bobina ($+8\,\text{kvar}$) se cancelan en la suma total ($Q = 0 \implies FP_V = 1$), las corrientes por las tres líneas son muy distintas ($10{,}35\,\text{A}$, $20\,\text{A}$ y $10{,}35\,\text{A}$). El factor de potencia efectivo $FP_e = 0{,}807$ captura correctamente este desequilibrio.</p>
+          </div>
+        </div>
+
+        <h3 id="s3-2">3.2. Carga en triángulo equilibrada</h3>
+        <p>Si $\bar{Z}_{ab} = \bar{Z}_{bc} = \bar{Z}_{ca} = \bar{Z}_\Delta$, entonces $\bar{S} = 3\,\bar{V}_{ab}\bar{I}_{ab}^* = 3\,\frac{U_L^2}{\bar{Z}_\Delta^*}$. Sustituyendo $\bar{V}_{ab} = \bar{V}_{an} - \bar{V}_{bn}$ y relacionando con la corriente de línea $\bar{I}_a = \sqrt{3}\,I_{ab}\angle(\varphi_{I_{ab}} - 30^\circ)$, se demuestra la identidad fundamental:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Invariancia de la fórmula de potencia en términos de magnitudes de línea</span>
+          $$\bar{S} = 3\,\bar{V}_{ab}\bar{I}_{ab}^* = 3\,\bar{V}_{an}\bar{I}_a^* \implies \begin{cases} P = \sqrt{3}\,U_L I_L \cos\varphi \\ Q = \sqrt{3}\,U_L I_L \sin\varphi \end{cases} \quad (\text{tanto en Y como en }\Delta)$$
+        </div>
+
+        <!-- EJERCICIO 5 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Triángulo equilibrado</h3>
+            <span class="problem-points">$\Delta$ · Equilibrada</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una carga equilibrada en triángulo ($\Delta$) con $\bar{Z}_\Delta = 8{,}66 + j5 = 10\angle 30^\circ\,\Omega$ se conecta a una red trifásica simétrica de tensión de línea $U_L = 400\,\text{V}$. Calcula la potencia compleja total $\bar{S}$ y el factor de potencia.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p>Cada rama del triángulo soporta directamente $U_L = 400\,\text{V}$:</p>
+            $$\bar{S}_{ab} = \frac{U_L^2}{\bar{Z}_\Delta^*} = \frac{400^2}{10\angle -30^\circ} = 16000\angle 30^\circ = 13856{,}4 + j8000{,}0\,\text{VA}$$
+            $$\bar{S} = 3\,\bar{S}_{ab} = 41569{,}2 + j24000{,}0\,\text{VA} \approx 41{,}57 + j24{,}00\,\text{kVA}$$
+            $$FP = \cos(30^\circ) = 0{,}866\text{ (inductivo)}$$
+            <div class="final-answer">
+              $\bar{S} = 41{,}57 + j24{,}00\,\text{kVA}$ &nbsp;|&nbsp; $FP = \cos(30^\circ) = 0{,}866\text{ (i)}$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Si las mismas tres impedancias de $10\angle 30^\circ\,\Omega$ se conectaran en estrella en lugar de en triángulo a la misma red de $400\,\text{V}$, la potencia consumida sería exactamente la tercera parte ($\bar{S}_Y = \bar{S}_\Delta / 3$). Esta propiedad se aprovecha industrialmente en el arranque estrella-triángulo de motores asíncronos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 4 ======================== -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Cargas por consumo e impedancia equivalente</h2>
+
+        <h3 id="s4-1">4.1. De potencia consumida ($\bar{S}$) a corriente e impedancia equivalente</h3>
+        <p>En ingeniería eléctrica, los motores y receptores industriales suelen especificarse por su potencia activa $P$ (o aparente $S$) y su factor de potencia $\cos\varphi$ (indicando si es inductivo `(i)` o capacitivo `(c)`), sin indicar si sus devanados internos están en $\text{Y}$ o en $\Delta$. Como la carga es equilibrada, siempre podemos resolverla mediante el <strong>circuito equivalente monofásico en estrella</strong>:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Corriente de línea e impedancias equivalentes ($\text{Y}$ y $\Delta$)</span>
+          $$\bar{I}_a = \left(\frac{\bar{S}}{3\,\bar{V}_{an}}\right)^*, \qquad \bar{I}_b = a^2\bar{I}_a, \qquad \bar{I}_c = a\bar{I}_a$$
+          $$\bar{Z}_Y = \frac{U_L^2}{\bar{S}^*}, \qquad \bar{Z}_\Delta = 3\,\frac{U_L^2}{\bar{S}^*} \implies \bar{Z}_\Delta = 3\,\bar{Z}_Y$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="Triángulo de potencias y relación estrella-triángulo">
+            <!-- Triángulo de potencias (izquierda) -->
+            <text x="20" y="24" font-size="13" font-weight="bold" fill="#0f172a">Triángulo de potencias (carga inductiva)</text>
+            <polygon points="40,165 250,165 250,65" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/>
+            <line x1="40" y1="165" x2="250" y2="165" stroke="#0f766e" stroke-width="3"/>
+            <line x1="250" y1="165" x2="250" y2="65" stroke="#dc2626" stroke-width="3"/>
+            <line x1="40" y1="165" x2="250" y2="65" stroke="#1e40af" stroke-width="3"/>
+            <path d="M 85 165 A 45 45 0 0 0 80 146" fill="none" stroke="#475569" stroke-width="1.5"/>
+            <text x="92" y="157" font-size="12" fill="#334155">φ &gt; 0</text>
+            <text x="115" y="184" font-size="12" font-weight="bold" fill="#0f766e">P = √3·U_L·I_L·cos φ [W]</text>
+            <text x="258" y="120" font-size="12" font-weight="bold" fill="#dc2626">Q = √3·U_L·I_L·sin φ [var]</text>
+            <text x="90" y="102" font-size="12" font-weight="bold" fill="#1e40af" transform="rotate(-25 130 115)">S = √3·U_L·I_L [VA]</text>
+            <!-- Equivalencia Y - Delta (derecha) -->
+            <line x1="395" y1="20" x2="395" y2="185" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+            <text x="415" y="24" font-size="13" font-weight="bold" fill="#0f172a">Equivalencia de impedancias</text>
+            <!-- Estrella -->
+            <line x1="465" y1="55" x2="465" y2="105" stroke="#1e293b" stroke-width="2"/>
+            <line x1="465" y1="105" x2="425" y2="140" stroke="#1e293b" stroke-width="2"/>
+            <line x1="465" y1="105" x2="505" y2="140" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="465" cy="105" r="3.5" fill="#0f766e"/>
+            <text x="435" y="165" font-size="12" font-weight="bold" fill="#0f766e">Z_Y = U_L² / S*</text>
+            <!-- Flecha doble -->
+            <text x="515" y="108" font-size="16" font-weight="bold" fill="#475569">⇔</text>
+            <!-- Triángulo -->
+            <polygon points="585,55 545,135 625,135" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <text x="535" y="165" font-size="12" font-weight="bold" fill="#1e40af">Z_Δ = 3·Z_Y</text>
+          </svg>
+          <figcaption>Figura 2. Triángulo de potencias en sistemas trifásicos equilibrados y relación de equivalencia $\bar{Z}_\Delta = 3\bar{Z}_Y$ a igual potencia consumida $\bar{S}$ y tensión de línea $U_L$.</figcaption>
+        </figure>
+
+        <!-- EJERCICIO 6 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Corrientes e impedancias equivalentes de un motor trifásico</h3>
+            <span class="problem-points">Consumo $\bar{S}$</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un motor trifásico equilibrado conectado a una red simétrica de tensión de línea $U_L = 400\,\text{V}$ consume una potencia activa $P = 10\,\text{kW}$ con un factor de potencia $\cos\varphi = 0{,}8$ inductivo. Calcula los fasores de corriente de línea ($\bar{I}_a, \bar{I}_b, \bar{I}_c$, tomando $\bar{V}_{an}$ como origen de fases) y las impedancias equivalentes por fase si el motor estuviera conectado en estrella ($\bar{Z}_Y$) o en triángulo ($\bar{Z}_\Delta$).</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Potencia compleja del motor:</strong> con $\cos\varphi = 0{,}8\text{ (i)}$, tenemos $\varphi = +36{,}87^\circ$ y $\sin\varphi = 0{,}6$:</p>
+            $$Q = \frac{P}{\cos\varphi}\sin\varphi = \frac{10000}{0{,}8}\cdot 0{,}6 = 7500\,\text{var} \implies \bar{S} = 10000 + j7500\,\text{VA} = 12500\angle 36{,}87^\circ\,\text{VA}$$
+            <p><strong>2. Corrientes de línea (circuito equivalente monofásico en estrella):</strong> con $\bar{V}_{an} = \frac{400}{\sqrt{3}}\angle 0^\circ = 230{,}94\angle 0^\circ\,\text{V}$:</p>
+            $$\bar{I}_a = \left(\frac{\bar{S}}{3\,\bar{V}_{an}}\right)^* = \left(\frac{12500\angle 36{,}87^\circ}{3 \cdot 230{,}94\angle 0^\circ}\right)^* = 18{,}04\angle -36{,}87^\circ\,\text{A}$$
+            $$\bar{I}_b = a^2\bar{I}_a = 18{,}04\angle -156{,}87^\circ\,\text{A}, \qquad \bar{I}_c = a\bar{I}_a = 18{,}04\angle 83{,}13^\circ\,\text{A}$$
+            <p><strong>3. Impedancias equivalentes ($\text{Y}$ y $\Delta$):</strong></p>
+            $$\bar{Z}_Y = \frac{U_L^2}{\bar{S}^*} = \frac{400^2}{10000 - j7500} = 10{,}24 + j7{,}68\,\Omega = 12{,}80\angle 36{,}87^\circ\,\Omega$$
+            $$\bar{Z}_\Delta = 3\,\bar{Z}_Y = 30{,}72 + j23{,}04\,\Omega = 38{,}40\angle 36{,}87^\circ\,\Omega$$
+            <div class="final-answer">
+              $\bar{I}_a = 18{,}04\angle -36{,}87^\circ\,\text{A}$ &nbsp;|&nbsp; $\bar{Z}_Y = 10{,}24 + j7{,}68\,\Omega$ &nbsp;|&nbsp; $\bar{Z}_\Delta = 30{,}72 + j23{,}04\,\Omega$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al ser la carga inductiva ($\varphi > 0$), la corriente de línea $\bar{I}_a$ <strong>atrasa</strong> $36{,}87^\circ$ respecto a la tensión de fase $\bar{V}_{an}$. Fíjate en que no hace falta conocer la conexión interna del motor para calcular las corrientes de línea; solo influye si se pide la impedancia de cada devanado interno ($\bar{Z}_\Delta = 3\bar{Z}_Y$).</p>
+          </div>
+        </div>
+
+        <h3 id="s4-2">4.2. Efecto del desequilibrio sobre las pérdidas de transporte</h3>
+
+        <!-- EJERCICIO 7 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Pérdidas en línea: carga desequilibrada vs. equilibrada equivalente</h3>
+            <span class="problem-points">Caso completo</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una red trifásica simétrica de tensión de línea $U_L = 400\,\text{V}$ alimenta una carga resistiva desequilibrada conectada en triángulo ($\Delta$) con $R_{AB} = 10\,\Omega$, $R_{BC} = 20\,\Omega$ y $R_{CA} = 30\,\Omega$. Calcula:</p>
+            <ol>
+              <li>Las potencias activa y reactiva totales y el factor de potencia vectorial $FP_V$.</li>
+              <li>El factor de potencia efectivo $FP_e$.</li>
+              <li>La carga trifásica resistiva equilibrada en triángulo ($R_\Delta$) que consume la misma potencia activa $P$.</li>
+              <li>Suponiendo que cada conductor de línea tiene una resistencia $r = 1\,\Omega$ (despreciando la caída de tensión para el cálculo de corrientes), las pérdidas de transporte $\Delta P$ en ambos casos y su interpretación.</li>
+            </ol>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Potencias y $FP_V$:</strong></p>
+            $$\bar{S} = \frac{400^2}{10} + \frac{400^2}{20} + \frac{400^2}{30} = 16000 + 8000 + 5333{,}3 = 29{,}33\,\text{kW} + j0\,\text{kvar}$$
+            $$FP_V = \frac{P}{S} = 1$$
+            <p><strong>2. Corrientes de línea y $FP_e$:</strong> con $\bar{U}_{AB} = 400\angle 30^\circ\,\text{V}$, $\bar{U}_{BC} = 400\angle -90^\circ\,\text{V}$, $\bar{U}_{CA} = 400\angle 150^\circ\,\text{V}$:</p>
+            $$\bar{I}_A = \frac{\bar{U}_{AB}}{R_{AB}} - \frac{\bar{U}_{CA}}{R_{CA}} \implies I_A = 48{,}01\,\text{A}; \qquad I_B = 52{,}91\,\text{A}; \qquad I_C = 29{,}06\,\text{A}; \qquad I_n = 0$$
+            $$U_e = \frac{400}{\sqrt{3}} = 230{,}94\,\text{V}, \qquad I_e = \sqrt{\frac{48{,}01^2 + 52{,}91^2 + 29{,}06^2}{3}} = 44{,}53\,\text{A}$$
+            $$S_e = 3\,U_e\,I_e = 30{,}85\,\text{kVA} \implies FP_e = \frac{29{,}33}{30{,}85} = 0{,}951$$
+            <p><strong>3. Carga equilibrada equivalente en triángulo:</strong></p>
+            $$P = 3\,\frac{U_L^2}{R_\Delta} \implies R_\Delta = 3\,\frac{400^2}{29333{,}3} = 16{,}36\,\Omega \implies I_{\text{eq}} = \sqrt{3}\,\frac{400}{16{,}36} = 42{,}34\,\text{A}$$
+            <p><strong>4. Pérdidas de transporte por efecto Joule ($r = 1\,\Omega$):</strong></p>
+            $$\Delta P_{\text{deseq}} = r\,(I_A^2 + I_B^2 + I_C^2) = 1\cdot(48{,}01^2 + 52{,}91^2 + 29{,}06^2) = 5{,}95\,\text{kW}$$
+            $$\Delta P_{\text{eq}} = 3\,r\,I_{\text{eq}}^2 = 3 \cdot 1 \cdot 42{,}34^2 = 5{,}38\,\text{kW}$$
+            <div class="final-answer">
+              $P = 29{,}33\,\text{kW}$, $Q = 0$, $FP_V = 1$, $FP_e = 0{,}951$ &nbsp;|&nbsp; $R_\Delta = 16{,}36\,\Omega$ &nbsp;|&nbsp; $\Delta P_{\text{deseq}} = 5{,}95\,\text{kW} > \Delta P_{\text{eq}} = 5{,}38\,\text{kW}$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Para exactamente la misma potencia útil entregada ($29{,}33\,\text{kW}$) y con $Q = 0$, la carga desequilibrada produce un <strong>$10{,}6\,\%$ más de pérdidas</strong> en la línea de distribución que la carga equilibrada ($5{,}95\,\text{kW}$ frente a $5{,}38\,\text{kW}$). De hecho, el cociente de pérdidas cumple exactamente $\Delta P_{\text{eq}} / \Delta P_{\text{deseq}} = FP_e^2 = 0{,}951^2 \approx 0{,}904$, lo que demuestra el significado físico directo del factor de potencia efectivo de la norma IEEE 1459.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== AUTOEVALUACIÓN ======================== -->
+      <section id="autoevaluacion">
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Potencias en sistemas trifásicos</h4>
+          <details>
+            <summary>1. ¿Por qué la potencia instantánea $p(t)$ es constante en un sistema trifásico equilibrado pero pulsante en uno desequilibrado?</summary>
+            <div class="quiz-ans">En un sistema equilibrado, las tres componentes oscilantes de frecuencia $2\omega$ tienen idéntica amplitud y están desfasadas $120^\circ$ entre sí, por lo que su suma instantánea es cero en todo instante. Si existe desequilibrio, las amplitudes o desfases ya no son simétricos y queda una componente pulsante residual a $2\omega$.</div>
+          </details>
+          <details>
+            <summary>2. Una carga en triángulo desequilibrada tiene $Q_{\text{total}} = 0$ y $FP_V = 1$. ¿Significa eso que las pérdidas en línea son mínimas?</summary>
+            <div class="quiz-ans">No. Aunque la potencia reactiva total sea nula, si las corrientes de las tres fases no son iguales en módulo, $I_e > I_{\text{eq}}$ y por tanto $FP_e < 1$, lo que implica mayores pérdidas Joule en la línea que una carga equilibrada equivalente.</div>
+          </details>
+          <details>
+            <summary>3. Si una carga equilibrada consume $\bar{S}$ a tensión de línea $U_L$, ¿cuál es la relación entre $\bar{Z}_\Delta$ y $\bar{Z}_Y$?</summary>
+            <div class="quiz-ans">$\bar{Z}_\Delta = 3\bar{Z}_Y$, con $\bar{Z}_Y = U_L^2 / \bar{S}^*$. Esto se debe a que en triángulo cada impedancia soporta $U_L$ ($\sqrt{3}$ veces más tensión que en estrella), por lo que debe tener el triple de impedancia para consumir la misma potencia.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ======================== FICHA RESUMEN ======================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title">
+          <span class="sec-num">R</span> Repaso rápido — Cálculo de Potencias Trifásicas
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Potencia instantánea</h4>
+            <ul>
+              <li>General: $p(t) = p_A(t) + p_B(t) + p_C(t)$.</li>
+              <li>Equilibrado: $p(t) = 3U_F I_F \cos\varphi = \sqrt{3}U_L I_L \cos\varphi = P = \text{cte}$.</li>
+              <li>Desequilibrado: aparece rizado a frecuencia $2\omega$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Cargas equilibradas ($\text{Y}$ y $\Delta$)</h4>
+            <ul>
+              <li>$\bar{S} = 3\bar{V}_{an}\bar{I}_a^* = P + jQ$.</li>
+              <li>$P = \sqrt{3}\,U_L I_L \cos\varphi$, &nbsp; $Q = \sqrt{3}\,U_L I_L \sin\varphi$.</li>
+              <li>Corriente de línea: $\bar{I}_a = \left(\dfrac{\bar{S}}{3\bar{V}_{an}}\right)^*$.</li>
+              <li>Impedancias: $\bar{Z}_Y = \dfrac{U_L^2}{\bar{S}^*}$, &nbsp; $\bar{Z}_\Delta = 3\bar{Z}_Y$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Cargas desequilibradas</h4>
+            <ul>
+              <li>Estrella ($\text{Y}$): $\bar{S} = \sum_{f=a,b,c} \dfrac{V_{fh}^2}{\bar{Z}_f^*}$. Si neutro aislado, hallar $V_{fh}$ por <strong>Millman</strong>.</li>
+              <li>Triángulo ($\Delta$): $\bar{S} = \sum \dfrac{V_{fg}^2}{\bar{Z}_{fg}^*}$ (con $V_{fg} = U_L$ si red simétrica).</li>
+              <li>Nunca usar $FP = \cos\varphi$ si la carga es desequilibrada.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Factor de potencia efectivo (IEEE 1459)</h4>
+            <ul>
+              <li>$FP_e = \dfrac{P}{S_e} = \dfrac{P}{3\,U_e\,I_e} \le FP_V$.</li>
+              <li>$U_e = \sqrt{\dfrac{U_{ab}^2 + U_{bc}^2 + U_{ca}^2}{9}}$ ($= U_L/\sqrt{3}$ si simétrica).</li>
+              <li>$I_e = \sqrt{\dfrac{I_a^2 + I_b^2 + I_c^2 + \rho I_n^2}{3}}$ ($I_n = 0$ en 3 hilos).</li>
+              <li>Pérdidas en línea: $\Delta P_{\text{eq}} / \Delta P_{\text{deseq}} = FP_e^2$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

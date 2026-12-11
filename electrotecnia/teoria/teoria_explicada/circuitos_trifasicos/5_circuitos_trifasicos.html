@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circuitos Trifásicos V — Ejercicios de Potencia, Vatímetros y Steinmetz | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">Electrotecnia · ETSEIB (UPC)</span>
+      <h2>Circuitos Trifásicos V<br/>Potencias, Aron y Steinmetz</h2>
+      <p>Bloque 3.4 (cont.) · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Resolución de instalaciones (IBR)</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1. Cargas mixtas y múltiples motores</a></li>
+          <li><a href="#s1-2">1.2. Reconfiguración e indicador de secuencia</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Medida de potencias y Montaje Aron</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1. Tabla de montajes con vatímetros</a></li>
+          <li><a href="#s2-2">2.2. Aplicación y faltas en Montaje Aron</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Redes asimétricas y circuito de Steinmetz</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1. Efectos de la asimetría de red</a></li>
+          <li><a href="#s3-2">3.2. Simetrizador de Steinmetz</a></li>
+        </ul>
+      </li>
+      <li><a href="#autoevaluacion">Autoevaluación rápida</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Circuitos Trifásicos V</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Aplicaciones de Potencia Trifásica, Medida con Vatímetros y Simetrización</h1>
+        <p class="doc-subtitle">Metodología IBR en instalaciones mixtas, medida de $P$ y $Q$ mediante vatímetros y montaje Aron, análisis de averías y errores de conexionado, redes asimétricas y circuito simetrizador de Steinmetz.</p>
+      </header>
+
+      <!-- ======================== SECCIÓN 1 ======================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Resolución sistemática de instalaciones (IBR)</h2>
+
+        <p>Ante cualquier circuito trifásico con múltiples cargas en paralelo, se aplica la estrategia <strong>IBR</strong> (<em>Identificar, Buscar y Resolver</em>): identificar el tipo de red ($U_L$ o $U_F$, 3 o 4 hilos) y de cada carga (equilibrada $\text{Y}/\Delta$ o desequilibrada), buscar las corrientes parciales usando el circuito equivalente monofásico para la parte equilibrada y fase a fase para la parte desequilibrada, y sumar fasorialmente las corrientes en las líneas de alimentación.</p>
+
+        <h3 id="s1-1">1.1. Instalaciones mixtas y grupos de motores</h3>
+
+        <!-- EJERCICIO 1 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Instalación mixta: 5 motores equilibrados + carga en estrella desequilibrada</h3>
+            <span class="problem-points">Red 4 hilos · Mixta</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una red trifásica simétrica de 4 hilos y tensión de línea $U_L = 380\,\text{V}$ alimenta en paralelo:</p>
+            <ul>
+              <li><strong>5 motores trifásicos idénticos</strong> conectados en triángulo ($\Delta$), consumiendo cada uno $P_L = 10\,\text{kW}$ con $\cos\varphi_L = 0{,}8\text{ (i)}$.</li>
+              <li><strong>Una carga en estrella ($\text{Y}$) desequilibrada con neutro conectado</strong> ($h \equiv n$): fase $a$ con $P_a = 3\,\text{kW}, Q_a = 1\,\text{kvar}$; fase $b$ con $S_b = 5\,\text{kVA}, \cos\varphi_b = 0{,}96\text{ (i)}$; fase $c$ con $P_c = 3\,\text{kW}, \cos\varphi_c = 1$.</li>
+            </ul>
+            <p>Calcula las corrientes totales de línea ($\bar{I}_a^T, \bar{I}_b^T, \bar{I}_c^T$), la corriente por el neutro ($\bar{I}_n$) y las impedancias equivalentes $\bar{Z}_a, \bar{Z}_b, \bar{Z}_c$ y $\bar{Z}_\Delta$ de cada motor.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensiones de fase de referencia:</strong> $U_F = \frac{380}{\sqrt{3}} = 219{,}39\,\text{V}$, con $\bar{V}_{an} = 219{,}39\angle 0^\circ\,\text{V}$, $\bar{V}_{bn} = 219{,}39\angle -120^\circ\,\text{V}$ y $\bar{V}_{cn} = 219{,}39\angle 120^\circ\,\text{V}$.</p>
+            <p><strong>2. Corrientes del grupo de 5 motores (equilibrado):</strong> cada motor consume $\bar{S} = 10 + j7{,}5\,\text{kVA}$, por lo que los 5 consumen $5\bar{S} = 50 + j37{,}5\,\text{kVA}$:</p>
+            $$\bar{I}_a^M = \left(\frac{5\,\bar{S}}{3\,\bar{V}_{an}}\right)^* = \left(\frac{50000 + j37500}{3 \cdot 219{,}39\angle 0^\circ}\right)^* = 94{,}96\angle -36{,}87^\circ\,\text{A}$$
+            $$\bar{I}_b^M = a^2\bar{I}_a^M = 94{,}96\angle -156{,}87^\circ\,\text{A}, \qquad \bar{I}_c^M = a\bar{I}_a^M = 94{,}96\angle 83{,}13^\circ\,\text{A}$$
+            <p><strong>3. Corrientes de la carga en estrella desequilibrada:</strong> con $\bar{S}_a = 3000 + j1000\,\text{VA}$, $\bar{S}_b = 4800 + j1400\,\text{VA}$ ($\sin\varphi_b = 0{,}28$) y $\bar{S}_c = 3000 + j0\,\text{VA}$:</p>
+            $$\bar{I}_a = \left(\frac{\bar{S}_a}{\bar{V}_{an}}\right)^* = 14{,}41\angle -18{,}43^\circ\,\text{A}, \qquad \bar{I}_b = \left(\frac{\bar{S}_b}{\bar{V}_{bn}}\right)^* = 22{,}79\angle -136{,}26^\circ\,\text{A}, \qquad \bar{I}_c = \left(\frac{\bar{S}_c}{\bar{V}_{cn}}\right)^* = 13{,}67\angle 120^\circ\,\text{A}$$
+            <p><strong>4. Corrientes totales de línea y corriente de neutro:</strong></p>
+            $$\bar{I}_a^T = \bar{I}_a + \bar{I}_a^M = 108{,}7\angle -34{,}5^\circ\,\text{A}, \qquad \bar{I}_b^T = \bar{I}_b + \bar{I}_b^M = 116{,}5\angle -152{,}9^\circ\,\text{A}, \qquad \bar{I}_c^T = \bar{I}_c + \bar{I}_c^M = 106{,}2\angle 87{,}5^\circ\,\text{A}$$
+            $$\bar{I}_n = \bar{I}_a + \bar{I}_b + \bar{I}_c = 12{,}8\angle -138{,}6^\circ\,\text{A}$$
+            <p><strong>5. Impedancias equivalentes:</strong></p>
+            $$\bar{Z}_a = \frac{V_{an}^2}{\bar{S}_a^*} = 14{,}44 + j4{,}81\,\Omega, \qquad \bar{Z}_b = \frac{V_{bn}^2}{\bar{S}_b^*} = 9{,}24 + j2{,}70\,\Omega, \qquad \bar{Z}_c = \frac{V_{cn}^2}{\bar{S}_c^*} = 16{,}04\,\Omega$$
+            $$\bar{Z}_\Delta = 3\,\frac{U_L^2}{\bar{S}^*} = 3\,\frac{380^2}{10000 - j7500} = 27{,}72 + j20{,}79\,\Omega$$
+            <div class="final-answer">
+              $\bar{I}_a^T = 108{,}7\angle -34{,}5^\circ\,\text{A}$ &nbsp;|&nbsp; $\bar{I}_b^T = 116{,}5\angle -152{,}9^\circ\,\text{A}$ &nbsp;|&nbsp; $\bar{I}_c^T = 106{,}2\angle 87{,}5^\circ\,\text{A}$ &nbsp;|&nbsp; $\bar{I}_n = 12{,}8\angle -138{,}6^\circ\,\text{A}$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Observa que los 5 motores equilibrados en $\Delta$ no aportan corriente al neutro ($\bar{I}_a^M + \bar{I}_b^M + \bar{I}_c^M = 0$). Toda la corriente $\bar{I}_n$ proviene exclusivamente de la carga desequilibrada en estrella. Además, las corrientes se suman siempre <strong>fasorialmente</strong> (nunca sumando módulos).</p>
+          </div>
+        </div>
+
+        <!-- EJERCICIO 2 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Agrupación de múltiples cargas trifásicas equilibradas</h3>
+            <span class="problem-points">Teorema de Boucherot</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>A una red simétrica de tensión de línea $U_L = 400\,\text{V}$ se conectan en paralelo tres grupos de receptores equilibrados: (1) 3 motores en $\Delta$ de $P_{L1} = 20\,\text{kW}, \cos\varphi_{L1} = 0{,}6\text{ (i)}$ cada uno; (2) 10 motores en $\text{Y}$ de $P_{L2} = 4\,\text{kW}, Q_{L2} = 2{,}5\,\text{kvar}$ cada uno; (3) 3 cargas en $\text{Y}$ de $S_{L3} = 2\,\text{kVA}, \cos\varphi_{L3} = 1$ cada una. Calcula el módulo de la corriente total de línea $I_a$ y la impedancia por fase de un receptor de cada grupo.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Potencia compleja total por Boucherot:</strong> al ser todas las cargas equilibradas, sumamos directamente potencias activas y reactivas:</p>
+            $$\bar{S}_{1,\text{tot}} = 3\left(20 + j\frac{20}{0{,}6}\cdot 0{,}8\right) = 60 + j80\,\text{kVA}$$
+            $$\bar{S}_{2,\text{tot}} = 10\,(4 + j2{,}5) = 40 + j25\,\text{kVA}, \qquad \bar{S}_{3,\text{tot}} = 3\,(2 + j0) = 6 + j0\,\text{kVA}$$
+            $$\bar{S}_T = (60 + 40 + 6) + j(80 + 25 + 0) = 106 + j105\,\text{kVA} \implies S_T = 149{,}20\,\text{kVA}$$
+            <p><strong>2. Corriente total de línea:</strong></p>
+            $$\bar{I}_a = \left(\frac{\bar{S}_T}{3\,\bar{V}_{an}}\right)^* = 215{,}35\angle -44{,}73^\circ\,\text{A} \implies I_a = I_b = I_c = 215{,}35\,\text{A}$$
+            <p><strong>3. Impedancias unitarias según su conexión ($\Delta$ o $\text{Y}$):</strong></p>
+            $$\bar{Z}_{\Delta 1} = 3\,\frac{400^2}{20000 - j26666{,}7} = 8{,}64 + j11{,}52\,\Omega, \qquad \bar{Z}_{Y2} = \frac{400^2}{4000 - j2500} = 28{,}8 + j18{,}0\,\Omega, \qquad \bar{Z}_{Y3} = \frac{400^2}{2000} = 80\,\Omega$$
+            <div class="final-answer">
+              $I_a = 215{,}35\,\text{A}$ &nbsp;|&nbsp; $\bar{Z}_{\Delta 1} = 8{,}64 + j11{,}52\,\Omega$ &nbsp;|&nbsp; $\bar{Z}_{Y2} = 28{,}8 + j18{,}0\,\Omega$ &nbsp;|&nbsp; $\bar{Z}_{Y3} = 80\,\Omega$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>El teorema de Boucherot permite sumar potencias complejas de cargas equilibradas independientemente de si están conectadas en estrella o en triángulo. Solo al hallar la impedancia interna de cada máquina importa el factor $3$ entre $\bar{Z}_\Delta$ y $\bar{Z}_Y$.</p>
+          </div>
+        </div>
+
+        <h3 id="s1-2">1.2. Reconfiguración de impedancias e indicador de secuencia de fases</h3>
+
+        <!-- EJERCICIO 3 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Reconexión de impedancias en $\text{Y}$, $\Delta$, serie y paralelo</h3>
+            <span class="problem-points">Equivalencias</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Conectadas a una red simétrica de tensión de línea $U_L = 400\,\text{V}$, una impedancia monofásica $\bar{Z}_1$ conectada entre dos fases consume $P_1 = 1\,\text{kW}, Q_1 = 0$, y una carga equilibrada en estrella de impedancias $\bar{Z}_Y$ consume $\bar{S}_2 = 2 + j1\,\text{kVA}$. Determina $\bar{Z}_1$, $\bar{Z}_Y$ y la potencia compleja $\bar{S}$ consumida en las siguientes configuraciones a la misma red de $400\,\text{V}$: (a) las tres $\bar{Z}_Y$ conectadas en $\Delta$; (b) dos estrellas de $\bar{Z}_Y$ en serie por fase; (c) dos triángulos de $\bar{Z}_Y$ en paralelo; (d) una estrella de $\bar{Z}_Y$ en serie con un triángulo de $\bar{Z}_Y$; (e) la estrella original añadiendo $\bar{Z}_1$ en serie en la fase $a$ (neutro aislado).</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>0. Impedancias base:</strong></p>
+            $$\bar{Z}_1 = \frac{U_L^2}{\bar{S}_1^*} = \frac{400^2}{1000} = 160\,\Omega, \qquad \bar{Z}_Y = \frac{U_L^2}{\bar{S}_2^*} = \frac{400^2}{2000 - j1000} = 64 + j32\,\Omega$$
+            <p><strong>(a) En triángulo:</strong> $\bar{S}_a = 3\,\dfrac{U_L^2}{\bar{Z}_Y^*} = 3\,\bar{S}_2 = 6 + j3\,\text{kVA}$.</p>
+            <p><strong>(b) Dos estrellas en serie ($2\bar{Z}_Y$ por fase):</strong> $\bar{S}_b = \dfrac{U_L^2}{2\bar{Z}_Y^*} = \dfrac{\bar{S}_2}{2} = 1 + j0{,}5\,\text{kVA}$.</p>
+            <p><strong>(c) Dos triángulos en paralelo ($\bar{Z}_Y/2$ por rama):</strong> $\bar{S}_c = 3\,\dfrac{U_L^2}{(\bar{Z}_Y/2)^*} = 6\,\bar{S}_2 = 12 + j6\,\text{kVA}$.</p>
+            <p><strong>(d) Estrella en serie con triángulo:</strong> pasando el triángulo a su estrella equivalente ($\bar{Z}_Y/3$), la impedancia total por fase es $\bar{Z}_Y + \bar{Z}_Y/3 = \frac{4}{3}\bar{Z}_Y$, luego $\bar{S}_d = \dfrac{U_L^2}{(\frac{4}{3}\bar{Z}_Y)^*} = \dfrac{3}{4}\,\bar{S}_2 = 1{,}5 + j0{,}75\,\text{kVA}$.</p>
+            <p><strong>(e) $\bar{Z}_1$ en serie con la fase $a$ (estrella desequilibrada sin neutro):</strong> las ramas son $\bar{Z}_a = \bar{Z}_1 + \bar{Z}_Y = 224 + j32\,\Omega$ y $\bar{Z}_b = \bar{Z}_c = 64 + j32\,\Omega$. Aplicando Millman para obtener $U_{ah}, U_{bh}, U_{ch}$:</p>
+            $$\bar{S}_e = \frac{U_{ah}^2}{(\bar{Z}_1 + \bar{Z}_Y)^*} + \frac{U_{bh}^2}{\bar{Z}_Y^*} + \frac{U_{ch}^2}{\bar{Z}_Y^*} = 1452{,}83 + j584{,}91\,\text{VA}$$
+            <div class="final-answer">
+              $\bar{Z}_1 = 160\,\Omega$, $\bar{Z}_Y = 64 + j32\,\Omega$ &nbsp;|&nbsp; (a) $3\bar{S}_2$ &nbsp;|&nbsp; (b) $\frac{1}{2}\bar{S}_2$ &nbsp;|&nbsp; (c) $6\bar{S}_2$ &nbsp;|&nbsp; (d) $\frac{3}{4}\bar{S}_2$ &nbsp;|&nbsp; (e) $1452{,}8 + j584{,}9\,\text{VA}$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Para todas las configuraciones equilibradas (a–d), el truco más rápido es reducir siempre al <strong>equivalente en estrella por fase</strong> y comparar con $\bar{S}_2 = U_L^2 / \bar{Z}_Y^*$. Solo cuando se rompe la simetría (apartado e) es imprescindible acudir a Millman.</p>
+          </div>
+        </div>
+
+        <!-- EJERCICIO 4 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Indicador de secuencia de fases con dos bombillas y un condensador</h3>
+            <span class="problem-points">Aplicación Millman</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>El circuito en estrella sin neutro formado por dos bombillas resistivas iguales ($R = 500\,\Omega$) en las fases $A$ y $B$ y un condensador ($X_C = 500\,\Omega$) en la fase $C$ se conecta a una red trifásica simétrica de secuencia directa y tensión de línea $U_L = 380\,\text{V}$. Calcula la potencia consumida por cada bombilla e indica cuál ilumina más.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p>Aplicando el teorema de Millman (idéntico al Ejercicio 2 del Tema IV, con $\bar{Y}_A = \bar{Y}_B = 1/500\,\text{S}$ y $\bar{Y}_C = j/500\,\text{S}$):</p>
+            $$\bar{U}_{AF} = \frac{\bar{U}_{AB}\bar{Y}_B + \bar{U}_{AC}\bar{Y}_C}{\bar{Y}_A + \bar{Y}_B + \bar{Y}_C} = 328{,}30\angle 18{,}43^\circ\,\text{V}, \qquad \bar{U}_{BF} = \bar{U}_{BA} + \bar{U}_{AF} = 87{,}97\angle -101{,}57^\circ\,\text{V}$$
+            $$P_A = \frac{U_{AF}^2}{R} = \frac{328{,}30^2}{500} = 215{,}56\,\text{W}, \qquad P_B = \frac{U_{BF}^2}{R} = \frac{87{,}97^2}{500} = 15{,}48\,\text{W}$$
+            <div class="final-answer">
+              $P_A = 215{,}56\,\text{W}$ &nbsp;|&nbsp; $P_B = 15{,}48\,\text{W}$ &nbsp;|&nbsp; Ilumina mucho más la bombilla de la <strong>fase A</strong> (secuencia directa $A$-$B$-$C$).
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Este montaje es el clásico <em>secuencímetro de Varley</em>: en secuencia directa ($A$-$B$-$C$), la bombilla que precede al condensador en dos fases ($A$) brilla intensamente ($14$ veces más potencia que $B$). Si la red tuviera secuencia inversa ($A$-$C$-$B$), los papeles se invertirían e iluminaría más la bombilla $B$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 2 ======================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Medida de potencias con vatímetros y Montaje Aron</h2>
+
+        <h3 id="s2-1">2.1. Principio de medida y tabla comparativa de montajes</h3>
+        <p>Un <strong>vatímetro</strong> (<span class="cat-term">wattímetre</span>) dispone de una bobina amperimétrica (en serie con la corriente $\bar{I}$) y una bobina voltimétrica (en paralelo con la tensión $\bar{V}$). Si la corriente entra por el borne homólogo (punto $\bullet$) y el positivo de $\bar{V}$ coincide con el borne homólogo de tensión, su lectura es:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Lectura de un vatímetro ideal</span>
+          $$W = \text{Re}\{\bar{V}\,\bar{I}^*\} = V\,I\,\cos(\varphi_V - \varphi_I)$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 640 195" width="100%" role="img" aria-label="Esquema del montaje Aron con dos vatímetros">
+            <!-- Líneas a, b, c -->
+            <text x="16" y="44" font-size="13" font-weight="bold" fill="#0f172a">a</text>
+            <line x1="35" y1="40" x2="150" y2="40" stroke="#1e40af" stroke-width="2.2"/>
+            <line x1="186" y1="40" x2="430" y2="40" stroke="#1e40af" stroke-width="2.2"/>
+            <text x="16" y="104" font-size="13" font-weight="bold" fill="#0f172a">b</text>
+            <line x1="35" y1="100" x2="250" y2="100" stroke="#1e40af" stroke-width="2.2"/>
+            <line x1="286" y1="100" x2="430" y2="100" stroke="#1e40af" stroke-width="2.2"/>
+            <text x="16" y="164" font-size="13" font-weight="bold" fill="#0f172a">c</text>
+            <line x1="35" y1="160" x2="430" y2="160" stroke="#1e40af" stroke-width="2.2"/>
+            <!-- Vatímetro W1 -->
+            <circle cx="168" cy="40" r="18" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+            <text x="157" y="45" font-size="13" font-weight="bold" fill="#92400e">W₁</text>
+            <circle cx="145" cy="32" r="3" fill="#dc2626"/>
+            <circle cx="176" cy="18" r="3" fill="#dc2626"/>
+            <polyline points="145,40 145,18 168,18 168,22" fill="none" stroke="#b45309" stroke-width="1.5"/>
+            <line x1="168" y1="58" x2="168" y2="160" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="168" cy="160" r="3.5" fill="#1e40af"/>
+            <!-- Vatímetro W2 -->
+            <circle cx="268" cy="100" r="18" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+            <text x="257" y="105" font-size="13" font-weight="bold" fill="#92400e">W₂</text>
+            <circle cx="245" cy="92" r="3" fill="#dc2626"/>
+            <circle cx="276" cy="78" r="3" fill="#dc2626"/>
+            <polyline points="245,100 245,78 268,78 268,82" fill="none" stroke="#b45309" stroke-width="1.5"/>
+            <line x1="268" y1="118" x2="268" y2="160" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="268" cy="160" r="3.5" fill="#1e40af"/>
+            <!-- Corrientes -->
+            <text x="330" y="33" font-size="12" font-weight="bold" fill="#0f766e">I_a →</text>
+            <text x="330" y="93" font-size="12" font-weight="bold" fill="#0f766e">I_b →</text>
+            <text x="330" y="153" font-size="12" font-weight="bold" fill="#0f766e">I_c →</text>
+            <!-- Carga -->
+            <rect x="430" y="25" width="185" height="150" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+            <text x="458" y="65" font-size="13" font-weight="bold" fill="#0f172a">Carga Trifásica</text>
+            <text x="458" y="85" font-size="11.5" fill="#475569">(3 hilos, Y o Δ)</text>
+            <text x="444" y="118" font-size="12" font-weight="bold" fill="#0f766e">P = W₁ + W₂ (siempre)</text>
+            <text x="444" y="142" font-size="12" font-weight="bold" fill="#1e40af">Q = √3·(W₁ − W₂)</text>
+            <text x="444" y="158" font-size="10.5" fill="#64748b">(red simétrica + carga eq.)</text>
+          </svg>
+          <figcaption>Figura 1. Conexión Aron (<span class="cat-term">muntatge Aron</span>) de dos vatímetros con referencia común en la fase $c$: $W_1 = \text{Re}\{\bar{V}_{ac}\bar{I}_a^*\}$ y $W_2 = \text{Re}\{\bar{V}_{bc}\bar{I}_b^*\}$. Para saber el signo en $Q = \sqrt{3}(W_+ - W_-)$, usa la regla cíclica <code>...b c a b c a...</code>: respecto a la fase común ($c$), la fase anterior ($b$) lleva signo $-$ y la siguiente ($a$) lleva signo $+$.</figcaption>
+        </figure>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Montaje</th>
+              <th>Hilos / Vatímetros</th>
+              <th>Potencia activa $P$</th>
+              <th>Potencia reactiva $Q$</th>
+              <th>Condiciones de validez</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>(1) 2 vatímetros con neutro</strong></td>
+              <td>4 hilos ($W_1$ en $a$-$n$; $W_3$ en $c$ con $V_{ab}$)</td>
+              <td>$3\,W_1$</td>
+              <td>$\sqrt{3}\,W_3$</td>
+              <td>Alimentación simétrica directa y carga equilibrada.</td>
+            </tr>
+            <tr>
+              <td><strong>(2) 3 vatímetros (estrella)</strong></td>
+              <td>4 hilos ($W_a, W_b, W_c$ respecto a $n$)</td>
+              <td>$W_a + W_b + W_c$</td>
+              <td>—</td>
+              <td><strong>Cualquier</strong> alimentación y <strong>cualquier</strong> carga.</td>
+            </tr>
+            <tr>
+              <td><strong>(3) Conexión Aron</strong></td>
+              <td>3 hilos ($W_1$ en $a$-$c$; $W_2$ en $b$-$c$)</td>
+              <td>$W_1 + W_2$</td>
+              <td>$\sqrt{3}\,(W_1 - W_2)$</td>
+              <td>$P$: <strong>siempre</strong> en 3 hilos ($I_n=0$). $Q$: solo alimentación simétrica directa y carga equilibrada.</td>
+            </tr>
+            <tr>
+              <td><strong>(4) 3 vatímetros en 3 hilos</strong></td>
+              <td>3 hilos ($W_1, W_2$ Aron + $W_3$ en $c$ con $V_{ab}$)</td>
+              <td>$W_1 + W_2$</td>
+              <td>$\frac{1}{\sqrt{3}}[(W_1 - W_2) + 2W_3]$</td>
+              <td>$P$: siempre en 3 hilos. $Q$: alimentación simétrica directa y <strong>carga cualquiera</strong> (incluso desequilibrada).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box box-exam">
+          <div class="box-title">Lectura negativa en el montaje Aron y regla del signo para $Q$</div>
+          <p>En el montaje Aron, cuando $|\varphi| > 60^\circ$ ($\cos\varphi < 0{,}5$), uno de los dos vatímetros marca un valor <strong>negativo</strong>; es perfectamente normal y debe sumarse con su signo. Para no equivocarte en el signo de $Q = \sqrt{3}(W_+ - W_-)$, escribe la secuencia directa repetida <code>...b c a b c a...</code>: sitúa la fase común (p. ej. $c$); la fase a su derecha ($a$) es $W_+$ y la de su izquierda ($b$) es $W_-$. Si la común fuera $a$, sería $Q = \sqrt{3}(W_b - W_c)$.</p>
+        </div>
+
+        <h3 id="s2-2">2.2. Ejercicios de medida y análisis de averías en vatímetros</h3>
+
+        <!-- EJERCICIO 5 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Medida con 3 vatímetros y Montaje Aron en grupo de 5 motores</h3>
+            <span class="problem-points">Montaje Aron</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Los 5 motores trifásicos equilibrados ($P_L = 10\,\text{kW}, \cos\varphi_L = 0{,}8\text{ (i)}$ cada uno) alimentados a $U_L = 380\,\text{V}$ se miden simultáneamente con tres vatímetros fase-neutro ($W_a, W_b, W_c$) y con un montaje Aron ($W_1$ en fase $a$ y $W_2$ en fase $b$, con referencia común en fase $c$). Calcula la lectura de cada vatímetro y verifica $P$ y $Q$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Corrientes de línea:</strong> del Ejercicio 1, $\bar{I}_a = 94{,}96\angle -36{,}87^\circ\,\text{A}$, $\bar{I}_b = 94{,}96\angle -156{,}87^\circ\,\text{A}$, $\bar{I}_c = 94{,}96\angle 83{,}13^\circ\,\text{A}$.</p>
+            <p><strong>2. Lectura de los 3 vatímetros fase-neutro:</strong></p>
+            $$W_a = W_b = W_c = \text{Re}\{\bar{V}_{an}\bar{I}_a^*\} = \frac{380}{\sqrt{3}}\cdot 94{,}96\cdot\cos(36{,}87^\circ) = 16{,}67\,\text{kW} \implies P = 3\,W_a = 50\,\text{kW}$$
+            <p><strong>3. Lectura del montaje Aron:</strong> con $\bar{V}_{ac} = 380\angle -30^\circ\,\text{V}$ y $\bar{V}_{bc} = 380\angle -90^\circ\,\text{V}$:</p>
+            $$W_1 = \text{Re}\{\bar{V}_{ac}\bar{I}_a^*\} = 380 \cdot 94{,}96 \cdot \cos(-30^\circ + 36{,}87^\circ) = 35{,}82\,\text{kW}$$
+            $$W_2 = \text{Re}\{\bar{V}_{bc}\bar{I}_b^*\} = 380 \cdot 94{,}96 \cdot \cos(-90^\circ + 156{,}87^\circ) = 14{,}18\,\text{kW}$$
+            <p><strong>4. Verificación de $P$ y $Q$:</strong></p>
+            $$P = W_1 + W_2 = 35{,}82 + 14{,}18 = 50{,}0\,\text{kW}, \qquad Q = \sqrt{3}\,(W_1 - W_2) = \sqrt{3}\,(35{,}82 - 14{,}18) = 37{,}5\,\text{kvar}$$
+            <div class="final-answer">
+              $W_a = W_b = W_c = 16{,}67\,\text{kW}$ &nbsp;|&nbsp; $W_1 = 35{,}82\,\text{kW}$, $W_2 = 14{,}18\,\text{kW}$ &nbsp;|&nbsp; $P = 50\,\text{kW}$, $Q = 37{,}5\,\text{kvar}$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Las lecturas individuales $W_1$ y $W_2$ no tienen significado físico aislado por fase, pero su suma siempre da $P$ y su diferencia por $\sqrt{3}$ da exactamente $Q = 5\cdot 7{,}5 = 37{,}5\,\text{kvar}$. Comprueba que $W_1 > W_2$ porque la carga es inductiva ($Q > 0$).</p>
+          </div>
+        </div>
+
+        <!-- EJERCICIO 6 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Montaje Aron ante apertura de interruptores $m$ y $n$ en fase $c$</h3>
+            <span class="problem-points">Examen ETSEIB</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una red simétrica de 3 hilos ($U_L = 400\,\text{V}$) alimenta una carga equilibrada en estrella sin neutro de $\bar{Z} = 3{,}61 + j2{,}08 = 4{,}17\angle 30^\circ\,\Omega$ a través de un montaje Aron ($W_1$ en $a$, $W_2$ en $b$, común en $c$). En la fase $c$ hay dos interruptores: $m$ <strong>antes</strong> del punto de conexión de las bobinas voltimétricas, y $n$ <strong>después</strong> (hacia la carga). Calcula las lecturas de $W_1$ y $W_2$ en los tres casos: (1) $m$ y $n$ cerrados; (2) $m$ cerrado y $n$ abierto; (3) $m$ abierto y $n$ cerrado.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Caso 1 ($m$ y $n$ cerrados — funcionamiento normal):</strong></p>
+            $$\bar{I}_a = \frac{\bar{V}_{an}}{\bar{Z}} = \frac{230{,}94\angle 0^\circ}{4{,}17\angle 30^\circ} = 55{,}43\angle -30^\circ\,\text{A}, \qquad \bar{S} = \frac{400^2}{3{,}61 - j2{,}08} = 33275 + j19172\,\text{VA}$$
+            $$W_1 = \text{Re}\{\bar{V}_{ac}\bar{I}_a^*\} = 22172\,\text{W}, \qquad W_2 = \text{Re}\{\bar{V}_{bc}\bar{I}_b^*\} = 11103\,\text{W} \quad (W_1 + W_2 = 33275\,\text{W})$$
+            <p><strong>Caso 2 ($m$ cerrado, $n$ abierto — fase $c$ de la carga abierta):</strong> ahora $\bar{I}_c = 0$, luego las impedancias de $a$ y $b$ quedan en serie entre las fases $a$ y $b$:</p>
+            $$\bar{I}_a = -\bar{I}_b = \frac{\bar{V}_{ab}}{2\bar{Z}} = \frac{400\angle 30^\circ}{2 \cdot 4{,}17\angle 30^\circ} = 48{,}00\angle 0^\circ\,\text{A}$$
+            $$\bar{S} = \bar{Z}I_a^2 + \bar{Z}I_b^2 = 16637 + j9586\,\text{VA}$$
+            <p>Como $m$ está cerrado, las bobinas voltimétricas siguen conectadas a la fase $c$ de la red ($\bar{V}_{ac}$ y $\bar{V}_{bc}$):</p>
+            $$W_1 = \text{Re}\{\bar{V}_{ac}\bar{I}_a^*\} = 16620\,\text{W}, \qquad W_2 = \text{Re}\{\bar{V}_{bc}\bar{I}_b^*\} = 16{,}9\,\text{W} \quad (W_1 + W_2 = 16637\,\text{W})$$
+            <p><strong>Caso 3 ($m$ abierto, $n$ cerrado — fase $c$ de la red abierta):</strong> las corrientes de la carga son idénticas al Caso 2 ($\bar{I}_c = 0$, $\bar{I}_a = -\bar{I}_b = 48{,}00\angle 0^\circ\,\text{A}$), pero ahora el punto común de las voltimétricas queda conectado al centro de estrella $h$ a través de la impedancia sin corriente de la fase $c$:</p>
+            $$W_1 = \text{Re}\{\bar{V}_{ah}\bar{I}_a^*\} = \text{Re}\{\bar{Z}I_a^2\} = 8318{,}7\,\text{W}, \qquad W_2 = \text{Re}\{\bar{V}_{bh}\bar{I}_b^*\} = \text{Re}\{\bar{Z}I_b^2\} = 8318{,}7\,\text{W}$$
+            <div class="final-answer">
+              (1) $W_1 = 22172\,\text{W},\; W_2 = 11103\,\text{W}$ &nbsp;|&nbsp; (2) $W_1 = 16620\,\text{W},\; W_2 = 16{,}9\,\text{W}$ &nbsp;|&nbsp; (3) $W_1 = W_2 = 8318{,}7\,\text{W}$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Fíjate en la belleza del resultado: tanto en el Caso 2 como en el Caso 3 la potencia activa total consumida cae exactamente a la mitad ($16637\,\text{W}$), y en ambos casos $W_1 + W_2 = P$ sigue siendo exacto. Sin embargo, las lecturas individuales cambian drásticamente porque al abrir $m$ el punto común de las bobinas voltimétricas pasa de la fase $c$ de la red al punto neutro flotante $h$ de la carga.</p>
+          </div>
+        </div>
+
+        <!-- EJERCICIO 7 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Errores de conexionado: cruce de neutro y aparato $M$ ($V$ vs. $A$)</h3>
+            <span class="problem-points">Averías · Millman</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p><strong>Parte A (Cruce neutro–fase $c$):</strong> A una red simétrica de 4 hilos ($U_L = 400\,\text{V}$) se conecta una carga en estrella de $\bar{Z} = 10 + j5\,\Omega$ con neutro, pero por error se intercambian los conductores $c$ y $n$ antes de la carga (el centro de estrella $h$ queda conectado a la fase $c$, la tercera impedancia queda conectada al neutro $n$, y las voltimétricas de $W_1, W_2$ quedan en $n$). Calcula $\bar{I}_a, \bar{I}_b, \bar{I}_n$, $\bar{S}$, $W_1$ y $W_2$.</p>
+            <p><strong>Parte B (Instrumento $M$ entre fases $a$ y $b$):</strong> Una red de $U_L = 400\,\text{V}$ alimenta una estrella equilibrada de $\bar{Z}_C = 33{,}01\,\Omega$ a través de una línea de $\bar{Z}_L = 1{,}5 + j2{,}6\,\Omega$ por fase. Se conecta un aparato $M$ entre los puntos medios de las fases $a$ y $b$ (entre $\bar{Z}_L$ y $\bar{Z}_C$). Calcula las lecturas cuando $M$ es un voltímetro ideal ($M=V$) y las corrientes cuando $M$ es un amperímetro ideal ($M=A$).</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Parte A (Cruce neutro–fase $c$):</strong> las tres impedancias quedan sometidas a $\bar{V}_{ac}$, $\bar{V}_{bc}$ y $\bar{V}_{cn}$ (módulos $400\,\text{V}$, $400\,\text{V}$ y $400/\sqrt{3}\,\text{V}$):</p>
+            $$\bar{I}_a = \frac{\bar{V}_{ac}}{\bar{Z}} = 35{,}78\angle -56{,}56^\circ\,\text{A}, \qquad \bar{I}_b = \frac{\bar{V}_{bc}}{\bar{Z}} = 35{,}78\angle -116{,}56^\circ\,\text{A}, \qquad \bar{I}_n = \frac{\bar{V}_{cn}}{\bar{Z}} = 20{,}66\angle 93{,}43^\circ\,\text{A}$$
+            $$\bar{S} = \frac{400^2 + 400^2 + (400/\sqrt{3})^2}{10 - j5} = 29866{,}7 + j14933{,}3\,\text{VA}$$
+            $$W_1 = \text{Re}\{\bar{V}_{an}\bar{I}_a^*\} = 4552{,}5\,\text{W}, \qquad W_2 = \text{Re}\{\bar{V}_{bn}\bar{I}_b^*\} = 8247{,}5\,\text{W}$$
+            <p><strong>Parte B — Si $M = V$ (voltímetro ideal, circuito abierto):</strong> el sistema es completamente equilibrado:</p>
+            $$\bar{I}_a = \frac{\bar{V}_{an}}{\bar{Z}_L + \bar{Z}_C} \implies I_a = I_b = I_c = 6{,}67\,\text{A}, \qquad V_M = \sqrt{3}\,|\bar{Z}_C\bar{I}_a| = 381{,}54\,\text{V}$$
+            $$W_1 = \text{Re}\{\bar{V}_{ac}\bar{I}_a^*\} = 2405{,}3\,\text{W}, \qquad W_2 = \text{Re}\{\bar{V}_{bc}\bar{I}_b^*\} = 2204{,}8\,\text{W}$$
+            <p><strong>Parte B — Si $M = A$ (amperímetro ideal, cortocircuito entre nodos intermedios $a'$ y $b'$):</strong> los puntos medios de $a$ y $b$ se unen en un único nudo $h'$, dejando las dos $\bar{Z}_C$ en paralelo ($\bar{Z}_C/2$) en serie con la $\bar{Z}_C$ de la fase $c$. Aplicando Millman al nudo $h'$:</p>
+            $$\bar{I}_a = \frac{\bar{V}_{ah'}}{\bar{Z}_L} = 59{,}14 - j36{,}34\,\text{A}, \qquad \bar{I}_c = \frac{\bar{V}_{ch'}}{\bar{Z}_L + \bar{Z}_C + \bar{Z}_C/2} = -2{,}89 - j6{,}01\,\text{A}$$
+            $$\bar{I}_Z = -\frac{\bar{I}_c}{2} \implies A_M = |\bar{I}_a - \bar{I}_Z| \approx 67\,\text{A} \quad (\text{y el amperímetro en fase } c \text{ marca } I_c = 6{,}67\,\text{A})$$
+            <div class="final-answer">
+              Parte A: $\bar{S} = 29{,}87 + j14{,}93\,\text{kVA}$, $W_1 = 4552{,}5\,\text{W}$, $W_2 = 8247{,}5\,\text{W}$ &nbsp;|&nbsp; Parte B ($M=V$): $I = 6{,}67\,\text{A}$, $V_M = 381{,}54\,\text{V}$ &nbsp;|&nbsp; ($M=A$): cortocircuito bifásico ($I_a \approx 69{,}4\,\text{A}$, $I_c = 6{,}67\,\text{A}$).
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>En la Parte A, $W_1 + W_2 = 12800\,\text{W} \neq 29866{,}7\,\text{W}$ porque el sistema tiene 4 hilos con corriente de neutro (Aron solo mide $P$ en sistemas de 3 hilos). En la Parte B, conectar por error un amperímetro donde debía ir un voltímetro provoca un <strong>cortocircuito bifásico</strong> aguas arriba de la carga, disparando la corriente de $6{,}67\,\text{A}$ a casi $70\,\text{A}$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 3 ======================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Redes asimétricas y circuito simetrizador de Steinmetz</h2>
+
+        <h3 id="s3-1">3.1. Causas y efectos de la asimetría en redes de potencia</h3>
+        <p>En instalaciones reales, las tensiones de red pueden volverse <strong>asimétricas</strong> (<span class="cat-term">xarxes asimètriques</span>) debido a asimetrías constructivas de generadores, transformadores y líneas, o a caídas de tensión desiguales provocadas por corrientes desequilibradas. Sus consecuencias principales son:</p>
+        <ul>
+          <li><strong>Aumento de pérdidas Joule</strong> en líneas, transformadores y devanados.</li>
+          <li><strong>Rizado de potencia</strong> (<em>power ripple</em>) a frecuencia $2\omega$.</li>
+          <li><strong>Creación de un campo magnético inverso</strong> en motores trifásicos (componente de secuencia inversa), que frena el rotor y produce sobrecalentamientos severos.</li>
+        </ul>
+
+        <!-- EJERCICIO 8 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Motor trifásico bajo red simétrica vs. red asimétrica</h3>
+            <span class="problem-points">Red asimétrica</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un motor de inducción conectado en triángulo ($\Delta$) consume una potencia activa total $P = 40\,\text{kW}$ con un ángulo de desfase $\varphi = 26^\circ$ inductivo. (1) Suponiendo una red simétrica de $U_L = 400\,\text{V}$, calcula la corriente de línea $I$ y el factor de potencia efectivo $FP_e$. (2) Si las tensiones de línea medidas son asimétricas: $U_{AB} = 380\,\text{V}$ y $U_{BC} = 420\,\text{V}$ retrasada $100^\circ$ respecto a $\bar{U}_{AB}$, y el motor mantiene el mismo consumo por fase ($\bar{S}_{\text{fase}} = \bar{S}/3$), halla las corrientes de línea $I_A, I_B, I_C$ y $FP_e$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Red simétrica ($400\,\text{V}$):</strong> $Q = P\tan 26^\circ = 19{,}51\,\text{kvar}$, $FP_e = \cos 26^\circ = 0{,}8988$:</p>
+            $$I = \frac{P}{\sqrt{3}\,U_L\cos 26^\circ} = \frac{40000}{\sqrt{3}\cdot 400 \cdot 0{,}8988} = 64{,}24\,\text{A}$$
+            <p><strong>2. Red asimétrica:</strong> tomando $\bar{U}_{AB} = 380\angle 30^\circ\,\text{V}$ y $\bar{U}_{BC} = 420\angle (30^\circ - 100^\circ) = 420\angle -70^\circ\,\text{V}$, por la ley de tensiones de Kirchhoff en el triángulo de tensiones:</p>
+            $$\bar{U}_{CA} = -(\bar{U}_{AB} + \bar{U}_{BC}) \implies U_{CA} = 516{,}8\,\text{V}$$
+            <p>Con $\bar{S}_{\text{fase}} = (40 + j19{,}51)/3 = 13{,}33 + j6{,}50\,\text{kVA}$ en cada rama del triángulo:</p>
+            $$\bar{I}_{AB} = \left(\frac{\bar{S}_{\text{fase}}}{\bar{U}_{AB}}\right)^*, \quad \bar{I}_{BC} = \left(\frac{\bar{S}_{\text{fase}}}{\bar{U}_{BC}}\right)^*, \quad \bar{I}_{CA} = \left(\frac{\bar{S}_{\text{fase}}}{\bar{U}_{CA}}\right)^*$$
+            $$\bar{I}_A = \bar{I}_{AB} - \bar{I}_{CA} \implies I_A = 60{,}77\,\text{A}, \qquad I_B = 57{,}01\,\text{A}, \qquad I_C = 58{,}94\,\text{A}$$
+            $$U_e = \sqrt{\frac{380^2 + 420^2 + 516{,}8^2}{9}} = 255{,}6\,\text{V}, \qquad I_e = \sqrt{\frac{60{,}77^2 + 57{,}01^2 + 58{,}94^2}{3}} = 58{,}93\,\text{A}$$
+            $$FP_e = \frac{P}{3\,U_e\,I_e} = \frac{40000}{45184} = 0{,}8865$$
+            <div class="final-answer">
+              (1) $I = 64{,}24\,\text{A}$, $FP_e = 0{,}8988$ &nbsp;|&nbsp; (2) $I_A = 60{,}77\,\text{A}$, $I_B = 57{,}01\,\text{A}$, $I_C = 58{,}94\,\text{A}$, $FP_e = 0{,}8865$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La suma fasorial de las tres tensiones de línea siempre es cero ($\bar{U}_{AB} + \bar{U}_{BC} + \bar{U}_{CA} = 0$), por lo que bastan dos tensiones y su ángulo relativo para determinar la tercera. Al existir asimetría en la red, el factor de potencia efectivo cae de $0{,}8988$ a $0{,}8865$ incluso manteniendo la misma potencia por fase.</p>
+          </div>
+        </div>
+
+        <h3 id="s3-2">3.2. Circuito simetrizador de Steinmetz</h3>
+        <p>El <strong>circuito de Steinmetz</strong> (<span class="cat-term">circuit simetritzador de Steinmetz</span>) permite equilibrar las corrientes de línea ($\bar{I}_B = a^2\bar{I}_A$, $\bar{I}_C = a\bar{I}_A$) de una carga desequilibrada conectada en triángulo ($\bar{Y}_{AB}, \bar{Y}_{BC}, \bar{Y}_{CA}$) alimentada por una red simétrica, añadiendo elementos puramente reactivos (bobinas y/o condensadores) en paralelo con sus ramas. Imponiendo simetría en las corrientes de línea por LKC y ley de Ohm se obtiene la <strong>condición de Steinmetz</strong>:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Condición de simetrización de Steinmetz (secuencia directa)</span>
+          $$\bar{Y}_{AB} + a\,\bar{Y}_{BC} + a^2\,\bar{Y}_{CA} = 0 \qquad \text{con } a = 1\angle 120^\circ = -\tfrac{1}{2} + j\tfrac{\sqrt{3}}{2},\quad a^2 = 1\angle -120^\circ = -\tfrac{1}{2} - j\tfrac{\sqrt{3}}{2}$$
+        </div>
+
+        <p>En el caso clásico de una carga resistiva monofásica $R$ conectada entre $A$ y $B$, se consigue simetrizar perfectamente la corriente de línea (y además con $\cos\varphi = 1$) conectando un condensador de reactancia $X_C$ entre $B$ y $C$ y una bobina de reactancia $X_L$ entre $C$ y $A$ tales que:</p>
+        <p>$$\frac{1}{R} + a\,\frac{1}{-jX} + a^2\,\frac{1}{jX} = 0 \implies X_C = X_L = \sqrt{3}\,R$$</p>
+
+        <!-- EJERCICIO 9 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Diseño de simetrizadores de Steinmetz (Práctica 3 y Test)</h3>
+            <span class="problem-points">Steinmetz</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p><strong>Parte A:</strong> Una carga desequilibrada en triángulo tiene $\bar{Z}_1 = 3 - j\,\Omega$ (entre $A$-$B$), $\bar{Z}_2 = 2 + j\,\Omega$ (entre $B$-$C$) y $\bar{Z}_3 = 5 + j5\,\Omega$ (entre $C$-$A$). Diseña las reactancias $X_4$ (en paralelo con $\bar{Z}_2$) y $X_5$ (en paralelo con $\bar{Z}_3$) para que las corrientes de línea $\bar{I}_A, \bar{I}_B, \bar{I}_C$ sean simétricas.</p>
+            <p><strong>Parte B:</strong> En un triángulo formado por $R = 1\,\Omega$ entre $A$-$B$, $X_C = 1\,\Omega$ entre $B$-$C$ y $X_L = 1\,\Omega$ entre $C$-$A$, ¿qué elemento debe conectarse en paralelo entre las fases $A$ y $B$ para simetrizar el conjunto?</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Parte A:</strong> imponiendo la condición de Steinmetz $\bar{Y}_{AB} + a\bar{Y}_{BC} + a^2\bar{Y}_{CA} = 0$:</p>
+            $$\frac{1}{3 - j} + a\left(\frac{1}{2 + j} + \frac{1}{jX_4}\right) + a^2\left(\frac{1}{5 + j5} + \frac{1}{jX_5}\right) = 0$$
+            <p>Separando parte real y parte imaginaria obtenemos un sistema lineal de 2 ecuaciones con 2 incógnitas ($1/X_4$ y $1/X_5$):</p>
+            $$\text{Re}\{\dots\} = 0 \quad \text{y} \quad \text{Im}\{\dots\} = 0 \implies X_4 = -1{,}70\,\Omega, \qquad X_5 = -2{,}32\,\Omega$$
+            <p><strong>Parte B:</strong> para que la resistencia total $R_{\text{eq}}$ entre $A$-$B$ quede simetrizada por $X_C = X_L = X = 1\,\Omega$, debe cumplirse $X = \sqrt{3}\,R_{\text{eq}} \implies R_{\text{eq}} = \frac{1}{\sqrt{3}} = 0{,}5774\,\Omega$. Conectando una resistencia $R_p$ en paralelo con $R = 1\,\Omega$:</p>
+            $$\frac{1}{R_{\text{eq}}} = \frac{1}{R} + \frac{1}{R_p} \implies \sqrt{3} = 1 + \frac{1}{R_p} \implies R_p = \frac{1}{\sqrt{3} - 1} = 1{,}366\,\Omega$$
+            <div class="final-answer">
+              Parte A: $X_4 = -1{,}70\,\Omega$ y $X_5 = -2{,}32\,\Omega$ (ambos condensadores) &nbsp;|&nbsp; Parte B: resistencia $R_p = 1{,}366\,\Omega$ en paralelo entre $A$ y $B$.
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>En la Parte A, como tanto $X_4$ como $X_5$ salen negativos, ambos elementos compensadores son <strong>condensadores</strong> ($\bar{Z} = jX = -j|X|$). Al añadir únicamente reactancias puras, no se altera la potencia activa consumida por la instalación, pero se eliminan por completo la corriente de secuencia inversa y el desequilibrio de líneas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== AUTOEVALUACIÓN ======================== -->
+      <section id="autoevaluacion">
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Vatímetros, Aron y Steinmetz</h4>
+          <details>
+            <summary>1. ¿Es válido el montaje Aron para medir la potencia activa $P$ de una carga desequilibrada de 3 hilos?</summary>
+            <div class="quiz-ans">Sí. En cualquier sistema de 3 hilos ($I_a + I_b + I_c = 0$), la suma $P = W_1 + W_2$ es siempre exacta, sea la carga equilibrada o desequilibrada. Lo que <strong>no</strong> es válido si la carga es desequilibrada es la fórmula $Q = \sqrt{3}(W_1 - W_2)$.</div>
+          </details>
+          <details>
+            <summary>2. En un montaje Aron sobre carga equilibrada, $W_1 = 10\,\text{kW}$ y $W_2 = -2\,\text{kW}$. ¿Cuál es la potencia activa $P$ y el factor de potencia?</summary>
+            <div class="quiz-ans">$P = 10 + (-2) = 8\,\text{kW}$ y $Q = \sqrt{3}(10 - (-2)) = 20{,}78\,\text{kvar}$. Por tanto $\tan\varphi = Q/P = 2{,}598 \implies \varphi = 68{,}95^\circ$ y $\cos\varphi = 0{,}359 < 0{,}5$.</div>
+          </details>
+          <details>
+            <summary>3. ¿Qué relación deben cumplir $X_C$ y $X_L$ para simetrizar una carga resistiva $R$ conectada entre dos fases mediante un circuito de Steinmetz?</summary>
+            <div class="quiz-ans">$X_C = X_L = \sqrt{3}\,R$ (con el condensador en la fase siguiente a $R$ según la secuencia directa y la bobina en la restante).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ======================== FICHA RESUMEN ======================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title">
+          <span class="sec-num">R</span> Repaso rápido — Vatímetros, Aron y Steinmetz
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Estrategia IBR en instalaciones</h4>
+            <ul>
+              <li>Cargas equilibradas en paralelo: sumar $\bar{S}_T = \sum \bar{S}_k$ (Boucherot) y hallar $\bar{I}_a = (\bar{S}_T / 3\bar{V}_{an})^*$.</li>
+              <li>Mixtas: separar parte equilibrada + desequilibrada y sumar fasorialmente las corrientes.</li>
+              <li>Reconexiones: $\bar{S}_\Delta = 3\bar{S}_Y$ para las mismas impedancias.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Vatímetros y Montaje Aron</h4>
+            <ul>
+              <li>Lectura general: $W = \text{Re}\{\bar{V}\bar{I}^*\}$ (respetando bornes homólogos $\bullet$).</li>
+              <li>3 vatímetros (4 hilos): $P = W_a + W_b + W_c$ siempre.</li>
+              <li>Aron (3 hilos, común $c$): $P = W_1 + W_2$ (siempre); $Q = \sqrt{3}(W_1 - W_2)$ (red simétrica directa + carga equilibrada).</li>
+              <li>Regla del signo para $Q$: <code>...b c a b c a...</code> (derecha $+$, izquierda $-$).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Averías y errores típicos</h4>
+            <ul>
+              <li>Si $|\varphi| > 60^\circ$, un vatímetro Aron da lectura negativa.</li>
+              <li>Si se abre una fase de red antes de las voltimétricas, el punto común pasa al neutro flotante $h$.</li>
+              <li>Amperímetro entre fases $\Rightarrow$ cortocircuito bifásico (resolver por Millman).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Redes asimétricas y Steinmetz</h4>
+            <ul>
+              <li>Red asimétrica: $\bar{U}_{AB} + \bar{U}_{BC} + \bar{U}_{CA} = 0$; genera rizado $2\omega$ y campo inverso en motores.</li>
+              <li>Condición de Steinmetz: $\bar{Y}_{AB} + a\bar{Y}_{BC} + a^2\bar{Y}_{CA} = 0$.</li>
+              <li>Caso clásico ($R$ en $AB$, $X_C$ en $BC$, $X_L$ en $CA$): $X_C = X_L = \sqrt{3}\,R$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

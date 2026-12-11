@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circuitos Trifásicos VI — Compensación, Fase-Neutro y Unifilar | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">Electrotecnia · ETSEIB (UPC)</span>
+      <h2>Circuitos Trifásicos VI<br/>Compensación, FN y Unifilar</h2>
+      <p>Bloques 3.5, 3.6 y 4.1 · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Compensación de potencia reactiva</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1. Cálculo de baterías de condensadores</a></li>
+          <li><a href="#s1-2">1.2. Conexión en estrella vs. triángulo</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Esquema equivalente Fase-Neutro</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1. Reglas de reducción monofásica</a></li>
+          <li><a href="#s2-2">2.2. Resolución con líneas con impedancia</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Redes de distribución y esquema unifilar</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1. Del esquema FN al esquema unifilar</a></li>
+          <li><a href="#s3-2">3.2. Redes radiales ramificadas</a></li>
+        </ul>
+      </li>
+      <li><a href="#autoevaluacion">Autoevaluación rápida</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Circuitos Trifásicos VI</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Compensación de Potencia Reactiva, Esquema Fase-Neutro y Esquema Unifilar</h1>
+        <p class="doc-subtitle">Dimensionado de baterías de condensadores ($\text{Y}$ y $\Delta$), resolución sistemática de circuitos trifásicos equilibrados mediante el esquema equivalente Fase-Neutro e introducción al esquema unifilar de redes de distribución.</p>
+      </header>
+
+      <!-- ======================== SECCIÓN 1 ======================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Compensación de potencia reactiva</h2>
+
+        <h3 id="s1-1">1.1. Fundamento y cálculo de la potencia reactiva capacitiva ($Q_C$)</h3>
+        <p>Las instalaciones industriales (motores asíncronos, transformadores) tienen carácter inductivo ($Q_L > 0$), lo que incrementa la corriente de línea sin aportar potencia útil, aumentando las pérdidas Joule y las caídas de tensión. Para corregir el factor de potencia desde $\cos\varphi_L$ hasta un valor objetivo $\cos\varphi_T$, se conecta en paralelo con la carga una <strong>batería de condensadores</strong> (<span class="cat-term">bateria de condensadors</span>) que aporta potencia reactiva negativa ($Q_C < 0$) sin modificar la potencia activa ($P_T = P_L$):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Potencia reactiva necesaria de la batería de condensadores</span>
+          $$P_T = P_L, \qquad Q_T = Q_L + Q_C \implies Q_C = P_L\,(\tan\varphi_T - \tan\varphi_L) < 0$$
+        </div>
+
+        <h3 id="s1-2">1.2. Dimensionado en estrella ($\text{Y}$) frente a triángulo ($\Delta$)</h3>
+        <p>Una vez conocida la potencia reactiva trifásica $|Q_C|$ y la tensión de línea $U_L$ en bornes de la batería, la reactancia capacitiva por fase ($X_C = \frac{1}{\omega C}$) y la capacidad por condensador dependen de la conexión elegida:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Reactancia y capacidad por fase en estrella ($\text{Y}$) y en triángulo ($\Delta$)</span>
+          $$\text{Conexión Y: } X_{CY} = \frac{U_L^2}{|Q_C|} \implies C_Y = \frac{|Q_C|}{\omega\,U_L^2} \qquad\qquad \text{Conexión }\Delta\text{: } X_{C\Delta} = 3\,\frac{U_L^2}{|Q_C|} = 3\,X_{CY} \implies C_\Delta = \frac{C_Y}{3} = \frac{|Q_C|}{3\,\omega\,U_L^2}$$
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">¿Por qué en baja tensión industrial se prefieren baterías en triángulo ($\Delta$)?</div>
+          <p>Para aportar la misma potencia reactiva $|Q_C|$, la conexión en triángulo necesita condensadores de <strong>capacidad 3 veces menor</strong> ($C_\Delta = C_Y / 3$), lo que reduce significativamente el volumen y coste del equipo. La contrapartida es que cada condensador en $\Delta$ debe soportar la tensión de línea completa $U_L$ (en vez de $U_L/\sqrt{3}$), razón por la cual en alta tensión a veces se recurre a conexiones en estrella.</p>
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 640 195" width="100%" role="img" aria-label="Triángulo de potencias y diagrama fasorial en compensación reactiva">
+            <!-- Izquierda: Triángulo de potencias -->
+            <text x="20" y="22" font-size="13" font-weight="bold" fill="#0f172a">Triángulo de potencias</text>
+            <line x1="35" y1="165" x2="260" y2="165" stroke="#0f766e" stroke-width="2.8"/>
+            <line x1="260" y1="165" x2="260" y2="45" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="35" y1="165" x2="260" y2="45" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>
+            <line x1="35" y1="165" x2="260" y2="115" stroke="#1e40af" stroke-width="2.8"/>
+            <!-- Flecha QC hacia abajo -->
+            <line x1="274" y1="48" x2="274" y2="112" stroke="#d97706" stroke-width="2.5"/>
+            <polygon points="274,115 269,106 279,106" fill="#d97706"/>
+            <text x="125" y="183" font-size="12" font-weight="bold" fill="#0f766e">P_T = P_L</text>
+            <text x="282" y="84" font-size="11.5" font-weight="bold" fill="#d97706">Q_C &lt; 0</text>
+            <text x="266" y="146" font-size="11.5" font-weight="bold" fill="#1e40af">Q_T</text>
+            <text x="108" y="156" font-size="11" fill="#1e40af">φ_T</text>
+            <text x="72" y="138" font-size="11" fill="#64748b">φ_L</text>
+            <!-- Separador -->
+            <line x1="340" y1="15" x2="340" y2="185" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+            <!-- Derecha: Diagrama fasorial fase a -->
+            <text x="365" y="22" font-size="13" font-weight="bold" fill="#0f172a">Diagrama fasorial (fase a)</text>
+            <!-- Van horizontal -->
+            <line x1="380" y1="95" x2="605" y2="95" stroke="#dc2626" stroke-width="2.2"/>
+            <polygon points="610,95 600,90 600,100" fill="#dc2626"/>
+            <text x="580" y="85" font-size="12" font-weight="bold" fill="#dc2626">V_an</text>
+            <!-- IaL (atrasada 36.87°) -->
+            <line x1="380" y1="95" x2="540" y2="165" stroke="#334155" stroke-width="2.2"/>
+            <polygon points="544,167 534,167 538,158" fill="#334155"/>
+            <text x="462" y="162" font-size="12" font-weight="bold" fill="#334155">I_aL (−36,9°)</text>
+            <!-- IaC (adelantada +90°) desde punta de IaL hacia arriba -->
+            <line x1="540" y1="165" x2="540" y2="128" stroke="#d97706" stroke-width="2.4"/>
+            <polygon points="540,124 535,133 545,133" fill="#d97706"/>
+            <text x="548" y="150" font-size="12" font-weight="bold" fill="#d97706">I_aC (+90°)</text>
+            <!-- IaT (resultante reducida, -16.26°) -->
+            <line x1="380" y1="95" x2="537" y2="125" stroke="#1e40af" stroke-width="2.8"/>
+            <polygon points="540,126 530,129 532,120" fill="#1e40af"/>
+            <text x="480" y="114" font-size="12" font-weight="bold" fill="#1e40af">I_aT (−16,3°)</text>
+          </svg>
+          <figcaption>Figura 1. Efecto de la batería de condensadores: la corriente capacitiva $\bar{I}_{aC}$ (adelantada $90^\circ$ respecto a $\bar{V}_{an}$) cancela parcialmente la componente reactiva de $\bar{I}_{aL}$, reduciendo el módulo de la corriente total $\bar{I}_{aT}$ sin alterar la componente activa.</figcaption>
+        </figure>
+
+        <!-- EJERCICIO 1 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Compensación de un motor trifásico hasta $\cos\varphi_T = 0{,}96$</h3>
+            <span class="problem-points">Batería Y / $\Delta$</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un motor trifásico equilibrado conectado a una red simétrica de tensión de línea $U_L = 400\,\text{V}$ consume $P_L = 2\,\text{kW}$ con $\cos\varphi_L = 0{,}8\text{ (i)}$. Se desea mejorar el factor de potencia del conjunto a $\cos\varphi_T = 0{,}96\text{ (i)}$ mediante una batería de condensadores en paralelo. Calcula: (1) la potencia reactiva $Q_C$ necesaria; (2) las corrientes $\bar{I}_{aL}$, $\bar{I}_{aC}$ y $\bar{I}_{aT}$; (3) la reactancia por fase si la batería se conecta en estrella ($X_{CY}$) o en triángulo ($X_{C\Delta}$).</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Potencia reactiva de la batería:</strong> $\varphi_L = \arccos(0{,}8) = 36{,}87^\circ$ y $\varphi_T = \arccos(0{,}96) = 16{,}26^\circ$:</p>
+            $$Q_C = P_L\,(\tan\varphi_T - \tan\varphi_L) = 2000\,(\tan 16{,}26^\circ - \tan 36{,}87^\circ) = 2000\,(0{,}2917 - 0{,}7500) = -916{,}7\,\text{var}$$
+            <p><strong>2. Corrientes de línea (con $\bar{V}_{an} = \frac{400}{\sqrt{3}}\angle 0^\circ = 230{,}94\angle 0^\circ\,\text{V}$):</strong></p>
+            $$\bar{I}_{aL} = \left(\frac{2000 + j1500}{3 \cdot 230{,}94\angle 0^\circ}\right)^* = 3{,}61\angle -36{,}87^\circ\,\text{A}$$
+            $$\bar{I}_{aC} = \left(\frac{-j916{,}7}{3 \cdot 230{,}94\angle 0^\circ}\right)^* = 1{,}32\angle 90^\circ\,\text{A}$$
+            $$\bar{I}_{aT} = \bar{I}_{aL} + \bar{I}_{aC} = 3{,}00\angle -16{,}26^\circ\,\text{A}$$
+            <p><strong>3. Reactancias por fase en estrella y en triángulo:</strong></p>
+            $$X_{CY} = \frac{U_L^2}{|Q_C|} = \frac{400^2}{916{,}7} = 174{,}5\,\Omega, \qquad X_{C\Delta} = 3\,\frac{U_L^2}{|Q_C|} = 3\,X_{CY} = 523{,}6\,\Omega$$
+            <div class="final-answer">
+              $Q_C = -916{,}7\,\text{var}$ &nbsp;|&nbsp; $I_{aL} = 3{,}61\,\text{A} \to I_{aT} = 3{,}00\,\text{A}$ &nbsp;|&nbsp; $X_{CY} = 174{,}5\,\Omega$, $X_{C\Delta} = 523{,}6\,\Omega$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La compensación reduce la corriente en la línea un $17\,\%$ (de $3{,}61\,\text{A}$ a $3{,}00\,\text{A}$), lo que disminuye las pérdidas por efecto Joule en los cables en un $31\,\%$ ($1 - (3{,}00/3{,}61)^2$). Ten en cuenta que la corriente dentro del motor ($\bar{I}_{aL}$) <strong>no cambia</strong>: la mejora se produce únicamente aguas arriba del punto de conexión de la batería.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 2 ======================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Esquema equivalente monofásico Fase-Neutro (FN)</h2>
+
+        <h3 id="s2-1">2.1. Reglas de reducción al circuito Fase-Neutro</h3>
+        <p>Cuando un circuito trifásico tiene <strong>alimentación simétrica</strong> y todas sus líneas y cargas son <strong>equilibradas</strong>, todos los centros de estrella ($h$) están al mismo potencial que el neutro de la red ($h \equiv n$). Esto permite resolver el sistema completo analizando una sola fase (habitualmente la fase $a$) mediante el <strong>esquema Fase-Neutro</strong> (<span class="cat-term">esquema fase-neutre</span>, FN) y obtener las otras dos fases aplicando $a^2$ y $a$.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Elemento en el circuito trifásico</th>
+              <th>Equivalente en el esquema Fase-Neutro (fase $a$)</th>
+              <th>Observación clave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Red ideal de tensión de línea $U_L$</td>
+              <td>Fuente $\bar{V}_{an} = \dfrac{U_L}{\sqrt{3}}\angle 0^\circ$</td>
+              <td>Tensión de fase ($U_F$).</td>
+            </tr>
+            <tr>
+              <td>Red real con tensión en vacío $U_0$ y potencia de cortocircuito $S_{cc}$</td>
+              <td>Fuente $\dfrac{U_0}{\sqrt{3}}\angle 0^\circ$ en serie con $X_{cc} = \dfrac{U_0^2}{S_{cc}}$</td>
+              <td>$X_{cc}$ se calcula con $U_0$ de línea y $S_{cc}$ trifásica.</td>
+            </tr>
+            <tr>
+              <td>Impedancia serie de línea $\bar{Z}_C$ por conductor</td>
+              <td>Impedancia serie $\bar{Z}_C$</td>
+              <td><strong>No se divide por 3</strong> (ya es por fase).</td>
+            </tr>
+            <tr>
+              <td>Carga equilibrada en estrella ($\bar{Z}_Y$)</td>
+              <td>Impedancia $\bar{Z}_Y$ entre fase $a$ y neutro $n$</td>
+              <td>Se mantiene igual.</td>
+            </tr>
+            <tr>
+              <td>Carga equilibrada en triángulo ($\bar{Z}_\Delta$)</td>
+              <td>Impedancia $\bar{Z}_Y = \bar{Z}_\Delta / 3$ entre fase $a$ y neutro $n$</td>
+              <td>Conversión $\Delta \to \text{Y}$ obligatoria.</td>
+            </tr>
+            <tr>
+              <td>Consumo trifásico equilibrado ($\bar{S}_L = P_L + jQ_L$)</td>
+              <td>Consumo monofásico $\bar{S}_L / 3$ (mismo $\cos\varphi_L$)</td>
+              <td>Las potencias trifásicas se dividen por 3.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <figure>
+          <svg viewBox="0 0 640 165" width="100%" role="img" aria-label="Esquema equivalente monofásico Fase-Neutro">
+            <!-- Fuente -->
+            <circle cx="52" cy="88" r="18" fill="#eff6ff" stroke="#1e40af" stroke-width="2"/>
+            <text x="45" y="93" font-size="13" font-weight="bold" fill="#1e40af">~</text>
+            <text x="14" y="55" font-size="11.5" font-weight="bold" fill="#1e40af">V_an = U_L/√3∠0°</text>
+            <line x1="52" y1="70" x2="52" y2="40" stroke="#1e293b" stroke-width="2"/>
+            <line x1="52" y1="106" x2="52" y2="140" stroke="#1e293b" stroke-width="2"/>
+            <!-- Línea superior (fase a) -->
+            <line x1="52" y1="40" x2="115" y2="40" stroke="#dc2626" stroke-width="2.2"/>
+            <!-- Impedancia de línea Zc -->
+            <rect x="115" y="31" width="54" height="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+            <text x="131" y="44" font-size="11.5" font-weight="bold" fill="#991b1b">Z_C</text>
+            <line x1="169" y1="40" x2="545" y2="40" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="190" y="31" font-size="11.5" font-weight="bold" fill="#0f766e">I_aT →</text>
+            <!-- Línea inferior (neutro n) -->
+            <line x1="52" y1="140" x2="545" y2="140" stroke="#1e293b" stroke-width="2"/>
+            <text x="64" y="154" font-size="11.5" font-weight="bold" fill="#334155">n (neutro común h ≡ n)</text>
+            <!-- Rama 1: Zy -->
+            <line x1="270" y1="40" x2="270" y2="66" stroke="#1e293b" stroke-width="1.8"/>
+            <rect x="255" y="66" width="30" height="48" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+            <text x="261" y="94" font-size="11.5" font-weight="bold" fill="#0f172a">Z_Y</text>
+            <line x1="270" y1="114" x2="270" y2="140" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="278" y="58" font-size="11" fill="#0f766e">I_a1</text>
+            <!-- Rama 2: ZD/3 -->
+            <line x1="395" y1="40" x2="395" y2="66" stroke="#1e293b" stroke-width="1.8"/>
+            <rect x="376" y="66" width="38" height="48" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+            <text x="380" y="94" font-size="11" font-weight="bold" fill="#0f172a">Z_Δ/3</text>
+            <line x1="395" y1="114" x2="395" y2="140" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="403" y="58" font-size="11" fill="#0f766e">I_a2</text>
+            <!-- Rama 3: SL/3 -->
+            <line x1="545" y1="40" x2="545" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+            <rect x="505" y="62" width="80" height="54" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="526" y="86" font-size="12" font-weight="bold" fill="#0f766e">S_L / 3</text>
+            <text x="521" y="104" font-size="10.5" fill="#334155">cos φ_L</text>
+            <line x1="545" y1="116" x2="545" y2="140" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="553" y="56" font-size="11" fill="#0f766e">I_a3</text>
+          </svg>
+          <figcaption>Figura 2. Esquema equivalente monofásico Fase-Neutro (FN) correspondiente a una red trifásica equilibrada con impedancia serie $\bar{Z}_C$ y tres cargas en paralelo ($\text{Y}$, $\Delta$ y motor de potencia $\bar{S}_L$).</figcaption>
+        </figure>
+
+        <!-- EJERCICIO 2 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Resolución por esquema Fase-Neutro de tres cargas en paralelo</h3>
+            <span class="problem-points">Esquema FN</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una red trifásica simétrica de tensión de línea $U_L = 400\,\text{V}$ (con impedancia de línea despreciable, $\bar{Z}_C = 0\,\Omega$) alimenta en paralelo tres cargas equilibradas: (1) una estrella de $\bar{Z}_Y = 8 + j6\,\Omega$; (2) un triángulo de $\bar{Z}_\Delta = 18 + j24\,\Omega$; y (3) un motor de $P_L = 3000\,\text{W}$ con $\cos\varphi_L = 0{,}96\text{ (i)}$. Calcula las corrientes parciales $\bar{I}_{a1}, \bar{I}_{a2}, \bar{I}_{a3}$ y la corriente total de línea $\bar{I}_{aT}$ usando el esquema Fase-Neutro.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Reducción al circuito Fase-Neutro:</strong> $\bar{V}_{an} = \frac{400}{\sqrt{3}}\angle 0^\circ = 230{,}94\angle 0^\circ\,\text{V}$, $\bar{Z}_Y = 8 + j6\,\Omega$, $\bar{Z}_\Delta/3 = 6 + j8\,\Omega$, y motor por fase $P_L/3 = 1000\,\text{W}$, $Q_L/3 = \frac{1000}{0{,}96}\cdot 0{,}28 = 291{,}67\,\text{var}$.</p>
+            <p><strong>2. Corrientes por cada rama:</strong></p>
+            $$\bar{I}_{a1} = \frac{230{,}94\angle 0^\circ}{8 + j6} = 23{,}09\angle -36{,}87^\circ\,\text{A}$$
+            $$\bar{I}_{a2} = \frac{230{,}94\angle 0^\circ}{6 + j8} = 23{,}09\angle -53{,}13^\circ\,\text{A}$$
+            $$\bar{I}_{a3} = \left(\frac{1000 + j291{,}67}{230{,}94\angle 0^\circ}\right)^* = 4{,}51\angle -16{,}26^\circ\,\text{A}$$
+            <p><strong>3. Corriente total en la fase $a$:</strong></p>
+            $$\bar{I}_{aT} = \bar{I}_{a1} + \bar{I}_{a2} + \bar{I}_{a3} = 49{,}7\angle -42{,}5^\circ\,\text{A}$$
+            <div class="final-answer">
+              $\bar{I}_{a1} = 23{,}1\angle -36{,}87^\circ\,\text{A}$ &nbsp;|&nbsp; $\bar{I}_{a2} = 23{,}1\angle -53{,}13^\circ\,\text{A}$ &nbsp;|&nbsp; $\bar{I}_{a3} = 4{,}51\angle -16{,}26^\circ\,\text{A}$ &nbsp;|&nbsp; $\bar{I}_{aT} = 49{,}7\angle -42{,}5^\circ\,\text{A}$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>El esquema Fase-Neutro convierte un circuito trifásico complejo en un simple circuito monofásico paralelo. Si la impedancia de línea $\bar{Z}_C$ no fuera nula, la tensión en bornes de las cargas ya no sería $\bar{V}_{an}$ y habría que incluir $\bar{Z}_C$ en serie (como en el ejercicio siguiente).</p>
+          </div>
+        </div>
+
+        <h3 id="s2-2">2.2. Compensación y caída de tensión en líneas con impedancia serie</h3>
+
+        <!-- EJERCICIO 3 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Línea con impedancia serie: compensación a $\cos\varphi_T = 1$ vs. regulación de tensión</h3>
+            <span class="problem-points">Examen ETSEIB · FN</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una línea trifásica equilibrada de impedancia $\bar{Z} = R + jX = 0{,}05 + j0{,}15\,\Omega$ por conductor se alimenta en origen a tensión de línea $U_1 = 380\,\text{V}$. En su extremo receptor ($U_2$) alimenta una carga equilibrada de potencia constante $P = 100\,\text{kW}, \cos\varphi = 0{,}8\text{ (i)}$ en paralelo con una batería de condensadores conectada en triángulo ($\Delta$) de reactancia $X_C$ por fase. Usando el esquema Fase-Neutro, determina:</p>
+            <ol>
+              <li>Si se compensa el conjunto receptor a $\cos\varphi_T = 1$, la tensión de línea en recepción $U_2$ y la reactancia $X_C$ de cada condensador del triángulo.</li>
+              <li>La reactancia $X_C$ necesaria para que la tensión en recepción sea exactamente igual a la de origen ($U_2 = 380\,\text{V}$).</li>
+            </ol>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Planteamiento en el esquema Fase-Neutro:</strong> $U_{AN} = \frac{380}{\sqrt{3}} = 219{,}39\,\text{V}$, $P_N = \frac{100}{3} = 33{,}33\,\text{kW/fase}$, $Q_N = P_N\tan(36{,}87^\circ) = 25{,}00\,\text{kvar/fase}$, y la batería en $\Delta$ pasa a estrella equivalente $X_{CN} = X_C / 3$. Aplicando el balance de tensión en una impedancia serie $\bar{Z} = R + jX$ alimentando una potencia monofásica $P_T + jQ_T$ a tensión $U_{2N}$:</p>
+            $$U_{2N}^4 + U_{2N}^2\,(2RP_T + 2XQ_T - U_{AN}^2) + (R^2 + X^2)(P_T^2 + Q_T^2) = 0$$
+            <p><strong>Apartado (a): $\cos\varphi_T = 1 \implies P_T = P_N = 33333{,}3\,\text{W},\; Q_T = 0$:</strong></p>
+            <p>Sustituyendo $R = 0{,}05$, $X = 0{,}15$, $U_{AN} = 219{,}39\,\text{V}$ en la ecuación bicuadrada y tomando la raíz física superior:</p>
+            $$U_{2N}^4 - 44800\,U_{2N}^2 + 27{,}78\times 10^6 = 0 \implies U_{2N} = 210{,}16\,\text{V} \implies U_2 = \sqrt{3}\,U_{2N} = 364{,}0\,\text{V}$$
+            <p>Como $Q_{CN} = Q_T - Q_N = -25000\,\text{var/fase}$:</p>
+            $$X_{CN} = \frac{U_{2N}^2}{|Q_{CN}|} = \frac{210{,}16^2}{25000} = 1{,}767\,\Omega \implies X_C = 3\,X_{CN} = 5{,}30\,\Omega$$
+            <p><strong>Apartado (b): mantener $U_2 = 380\,\text{V} \implies U_{2N} = U_{AN} = 219{,}39\,\text{V}$:</strong></p>
+            <p>En la misma ecuación, $U_{2N}^4 - U_{2N}^2 U_{AN}^2 = 0$, quedando una ecuación de segundo grado en $Q_T$:</p>
+            $$0{,}025\,Q_T^2 + 14440\,Q_T + 188{,}22\times 10^6 = 0 \implies Q_T = -13342{,}5\,\text{var/fase} \quad (\text{la otra raíz } -564\,\text{kvar no es física})$$
+            <p>La potencia reactiva que debe aportar la batería por fase es $Q_{CN} = Q_T - Q_N = -13342{,}5 - 25000 = -38342{,}5\,\text{var/fase}$ ($-115{,}03\,\text{kvar}$ trifásicos):</p>
+            $$X_{CN} = \frac{U_{2N}^2}{|Q_{CN}|} = \frac{219{,}39^2}{38342{,}5} = 1{,}255\,\Omega \implies X_C = 3\,X_{CN} = 3{,}766\,\Omega$$
+            <div class="final-answer">
+              (a) $U_2 = 364{,}0\,\text{V}$, $X_C = 5{,}30\,\Omega$ &nbsp;|&nbsp; (b) $Q_{C,\text{3f}} = -115{,}0\,\text{kvar}$, $X_C = 3{,}766\,\Omega$
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Este ejercicio ilustra dos estrategias reales de ingeniería: con $\cos\varphi_T = 1$ la caída de tensión en la línea no desaparece ($U_2$ baja a $364\,\text{V}$ por la componente resistiva $RP_T$). Para anular completamente la caída de tensión ($U_2 = U_1 = 380\,\text{V}$), es necesario <strong>sobrecompensar</strong> la instalación haciéndola ligeramente capacitiva ($Q_T < 0$), de modo que el término $XQ_T < 0$ compense la caída resistiva $RP_T > 0$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 3 ======================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Introducción a las redes de distribución: esquema unifilar</h2>
+
+        <h3 id="s3-1">3.1. Del esquema Fase-Neutro al esquema unifilar</h3>
+        <p>En redes de distribución trifásicas equilibradas con varios tramos de línea ($\bar{Z}_{12}, \bar{Z}_{23}, \bar{Z}_{34}$) y múltiples puntos de consumo, dibujar los 3 o 4 conductores resulta innecesariamente farragoso. Puesto que la red es simétrica y las cargas equilibradas, se simplifica el esquema Fase-Neutro omitiendo el conductor de retorno (neutro $0$) y representando cada nudo de conexión mediante una <strong>barra vertical</strong> numerada (1, 2, 3, 4...). Esta representación estándar se denomina <strong>esquema unifilar</strong> (<span class="cat-term">esquema unifilar</span>).</p>
+
+        <h3 id="s3-2">3.2. Redes radiales ramificadas y corrientes de nudo</h3>
+        <p>En una red radial ramificada (como la de la Figura 3, con alimentación en el nudo 1, línea troncal 1–2–3 y derivación 2–4), cada carga equilibrada conectada al nudo $k$ de potencia trifásica $\bar{S}_{Lk}$ absorbe una corriente de fase dada por su tensión real de nudo $\bar{V}_{ank}$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Corriente absorbida por una carga trifásica equilibrada en el nudo $k$</span>
+          $$\bar{I}_{ak} = \left(\frac{\bar{S}_{Lk}}{3\,\bar{V}_{ank}}\right)^* \qquad (k = 2, 3, 4, \dots)$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="Esquema unifilar de red de distribución radial ramificada">
+            <!-- Nudo 1 (Barra) -->
+            <circle cx="80" cy="24" r="11" fill="#eff6ff" stroke="#1e40af" stroke-width="1.6"/>
+            <text x="76" y="28" font-size="12" font-weight="bold" fill="#1e40af">1</text>
+            <line x1="80" y1="42" x2="80" y2="105" stroke="#0f172a" stroke-width="4.5"/>
+            <!-- Fuente en Nudo 1 -->
+            <circle cx="38" cy="74" r="14" fill="#ffffff" stroke="#1e40af" stroke-width="1.8"/>
+            <text x="32" y="79" font-size="13" font-weight="bold" fill="#1e40af">~</text>
+            <line x1="52" y1="74" x2="80" y2="74" stroke="#1e40af" stroke-width="2"/>
+            <text x="14" y="106" font-size="11.5" font-weight="bold" fill="#1e40af">U (V_an1)</text>
+            <!-- Tramo Z12 -->
+            <line x1="80" y1="74" x2="255" y2="74" stroke="#1e40af" stroke-width="2.2"/>
+            <text x="155" y="64" font-size="12" font-weight="bold" fill="#991b1b">Z₁₂</text>
+            <!-- Nudo 2 (Barra) -->
+            <circle cx="255" cy="24" r="11" fill="#eff6ff" stroke="#1e40af" stroke-width="1.6"/>
+            <text x="251" y="28" font-size="12" font-weight="bold" fill="#1e40af">2</text>
+            <line x1="255" y1="42" x2="255" y2="122" stroke="#0f172a" stroke-width="4.5"/>
+            <!-- Tramo Z23 -->
+            <line x1="255" y1="74" x2="490" y2="74" stroke="#1e40af" stroke-width="2.2"/>
+            <text x="360" y="64" font-size="12" font-weight="bold" fill="#991b1b">Z₂₃</text>
+            <!-- Nudo 3 (Barra) -->
+            <circle cx="490" cy="24" r="11" fill="#eff6ff" stroke="#1e40af" stroke-width="1.6"/>
+            <text x="486" y="28" font-size="12" font-weight="bold" fill="#1e40af">3</text>
+            <line x1="490" y1="42" x2="490" y2="105" stroke="#0f172a" stroke-width="4.5"/>
+            <!-- Consumo en Nudo 3 -->
+            <polyline points="490,74 545,74 545,120" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+            <polygon points="545,126 540,115 550,115" fill="#0f766e"/>
+            <text x="554" y="106" font-size="12" font-weight="bold" fill="#0f766e">I_a3 (S_L3)</text>
+            <!-- Derivación Z24 -->
+            <polyline points="255,108 305,108 305,142 390,142" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+            <text x="330" y="133" font-size="12" font-weight="bold" fill="#991b1b">Z₂₄</text>
+            <!-- Nudo 4 (Barra) -->
+            <line x1="390" y1="118" x2="390" y2="172" stroke="#0f172a" stroke-width="4.5"/>
+            <circle cx="364" cy="166" r="11" fill="#eff6ff" stroke="#1e40af" stroke-width="1.6"/>
+            <text x="360" y="170" font-size="12" font-weight="bold" fill="#1e40af">4</text>
+            <!-- Consumo en Nudo 4 -->
+            <polyline points="390,142 435,142 435,172" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+            <polygon points="435,178 430,167 440,167" fill="#0f766e"/>
+            <text x="444" y="168" font-size="12" font-weight="bold" fill="#0f766e">I_a4 (S_L4)</text>
+          </svg>
+          <figcaption>Figura 3. Esquema unifilar de una red de distribución radial ramificada con 4 nudos (barras). Cada impedancia de tramo ($\bar{Z}_{12}, \bar{Z}_{23}, \bar{Z}_{24}$) corresponde a la impedancia por fase, mientras que las tensiones nominales ($U$) y potencias ($\bar{S}_{L3}, \bar{S}_{L4}$) se suelen indicar en valores trifásicos.</figcaption>
+        </figure>
+
+        <div class="box box-exam">
+          <div class="box-title">Cuidado con las unidades al leer un esquema unifilar</div>
+          <p>En un esquema unifilar es estándar rotular la tensión de alimentación como <strong>tensión de línea</strong> ($U$, p. ej. $400\,\text{V}$ o $20\,\text{kV}$) y las cargas como <strong>potencias trifásicas</strong> ($P_L, Q_L$), mientras que las impedancias de línea ($\bar{Z}_{12}$) son <strong>impedancias por fase</strong>. Al pasar a ecuaciones del circuito Fase-Neutro, recuerda siempre usar $V_{an1} = U/\sqrt{3}$ y $S_{Lk}/3$.</p>
+        </div>
+      </section>
+
+      <!-- ======================== AUTOEVALUACIÓN ======================== -->
+      <section id="autoevaluacion">
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Compensación, Fase-Neutro y Unifilar</h4>
+          <details>
+            <summary>1. Si una batería de condensadores en estrella necesita $C_Y = 30\,\mu\text{F}$ por fase, ¿qué capacidad $C_\Delta$ necesita si se reconecta en triángulo para aportar la misma $Q_C$?</summary>
+            <div class="quiz-ans">$C_\Delta = C_Y / 3 = 10\,\mu\text{F}$ por fase (reactancia $X_{C\Delta} = 3 X_{CY}$), ya que en triángulo cada condensador queda sometido a $U_L$ en lugar de $U_L/\sqrt{3}$.</div>
+          </details>
+          <details>
+            <summary>2. En el esquema Fase-Neutro, ¿se divide por 3 la impedancia serie de los conductores de línea $\bar{Z}_C$?</summary>
+            <div class="quiz-ans"><strong>No.</strong> La impedancia de línea $\bar{Z}_C$ ya corresponde a un único conductor de fase. Solo se dividen por 3 las impedancias conectadas en triángulo ($\bar{Z}_\Delta / 3$) y las potencias trifásicas ($\bar{S}_L / 3$).</div>
+          </details>
+          <details>
+            <summary>3. ¿Es suficiente compensar una carga a $\cos\varphi_T = 1$ para anular completamente la caída de tensión en una línea real ($R + jX$)?</summary>
+            <div class="quiz-ans">No. Con $\cos\varphi_T = 1$ ($Q_T = 0$) se anula la caída reactiva, pero persiste la caída resistiva debida a $R\,P_T$. Para igualar $U_2 = U_1$ hay que sobrecompensar ($Q_T < 0$, carga neta capacitiva).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ======================== FICHA RESUMEN ======================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title">
+          <span class="sec-num">R</span> Repaso rápido — Compensación, Fase-Neutro y Unifilar
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Compensación de potencia reactiva</h4>
+            <ul>
+              <li>$P_T = P_L$ (no cambia); &nbsp; $Q_C = P_L(\tan\varphi_T - \tan\varphi_L) < 0$.</li>
+              <li>Estrella ($\text{Y}$): $X_{CY} = \dfrac{U_L^2}{|Q_C|}$, &nbsp; $C_Y = \dfrac{|Q_C|}{\omega U_L^2}$.</li>
+              <li>Triángulo ($\Delta$): $X_{C\Delta} = 3 X_{CY}$, &nbsp; $C_\Delta = \dfrac{C_Y}{3}$.</li>
+              <li>Reduce $I_L$ aguas arriba; la corriente del motor no cambia.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Reglas del esquema Fase-Neutro (FN)</h4>
+            <ul>
+              <li>Válido solo en <strong>redes simétricas + cargas equilibradas</strong> ($h \equiv n$).</li>
+              <li>Fuente: $\bar{V}_{an} = \dfrac{U_L}{\sqrt{3}}\angle 0^\circ$ (si red real: $X_{cc} = \dfrac{U_0^2}{S_{cc}}$).</li>
+              <li>Línea serie $\bar{Z}_C$ y carga $\bar{Z}_Y$: <strong>igual</strong>.</li>
+              <li>Carga $\bar{Z}_\Delta \to \bar{Z}_\Delta/3$; potencia $\bar{S}_L \to \bar{S}_L/3$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Línea serie con potencia constante</h4>
+            <ul>
+              <li>Bicuadrada monofásica en $U_{2N}$: $U_{2N}^4 + U_{2N}^2(2RP_T + 2XQ_T - U_{AN}^2) + (R^2+X^2)(P_T^2+Q_T^2) = 0$.</li>
+              <li>Para $U_2 = U_1$: $U_{2N} = U_{AN} \implies$ ecuación cuadrática en $Q_T$ (requiere $Q_T < 0$, sobrecompensación).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Esquema unifilar de redes de distribución</h4>
+            <ul>
+              <li>Simplifica el esquema FN omitiendo el neutro de retorno.</li>
+              <li>Barras = nudos (1, 2, 3...); tramos = $\bar{Z}_{ij}$ por fase.</li>
+              <li>Corriente en nudo $k$: $\bar{I}_{ak} = \left(\dfrac{\bar{S}_{Lk}}{3\,\bar{V}_{ank}}\right)^*$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circuitos Trifásicos 2 — Cálculo de Corrientes | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Circuitos Trifásicos 2<br/>Cálculo de Corrientes</h2>
+      <p>Tema 3 (3.3) · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Carga en estrella (Y) con neutro</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Neutro conectado: desequilibrada</a></li>
+          <li><a href="#s1-2">1.2 Neutro conectado: equilibrada</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Carga en estrella (Y) sin neutro</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Teorema de Millman y neutro flotante</a></li>
+          <li><a href="#s2-2">2.2 Sin neutro: carga desequilibrada</a></li>
+          <li><a href="#s2-3">2.3 Sin neutro: carga equilibrada</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Carga en triángulo (Δ)</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Ecuaciones generales fase y línea</a></li>
+          <li><a href="#s3-2">3.2 Triángulo desequilibrado</a></li>
+          <li><a href="#s3-3">3.3 Triángulo equilibrado y equiv. en Y</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-4">4. Cuadro resumen de los 6 casos</a></li>
+      <li><a href="#quiz-2">Autoevaluación rápida</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Circuitos Trifásicos 2</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Cálculo de Corrientes en Circuitos Trifásicos</h1>
+        <p class="doc-subtitle">Resolución completa de cargas en estrella ($\text{Y}$) con y sin neutro (Teorema de Millman), cargas en triángulo ($\Delta$), circuito equivalente monofásico en estrella y clasificación de los sistemas de corrientes resultantes.</p>
+      </header>
+
+      <!-- ======================== SECCIÓN 1 ======================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Carga en estrella ($\text{Y}$) con neutro conectado</h2>
+
+        <p>
+          En una carga conectada en <strong>estrella ($\text{Y}$)</strong> con impedancias $\bar{Z}_a, \bar{Z}_b, \bar{Z}_c$ unidas en el punto común $h$ y alimentada por un generador simétrico y equilibrado de tensión de línea $U_L = U$ (tensión de fase $U_F = U/\sqrt{3}$), las corrientes de línea coinciden con las corrientes de fase de la carga:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones generales en carga en estrella ($\text{Y}$)</span>
+          $$\bar{I}_a = \frac{\bar{V}_{ah}}{\bar{Z}_a}, \qquad \bar{I}_b = \frac{\bar{V}_{bh}}{\bar{Z}_b}, \qquad \bar{I}_c = \frac{\bar{V}_{ch}}{\bar{Z}_c}, \qquad \bar{I}_n = \bar{I}_a + \bar{I}_b + \bar{I}_c$$
+        </div>
+
+        <p>
+          Cuando el interruptor de neutro $S$ está <strong>cerrado</strong> (sistema de 4 hilos con conductor neutro ideal de impedancia nula), el neutro de la carga $h$ queda fijado al mismo potencial que el neutro del generador $n$ ($h \equiv n$). Por tanto, las tensiones sobre las tres impedancias son directamente las <strong>tensiones de fase del generador</strong> ($\bar{V}_{ah} = \bar{V}_{an}$, $\bar{V}_{bh} = \bar{V}_{bn}$, $\bar{V}_{ch} = \bar{V}_{cn}$), y cada fase se resuelve de forma completamente independiente.
+        </p>
+
+        <h3 id="s1-1">1.1. Estrella con neutro conectado y carga desequilibrada</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Estrella desequilibrada con neutro conectado (4 hilos)</h3>
+            <span class="problem-points">Caso 3.3.1.1.1</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>
+              Una red trifásica simétrica y equilibrada de secuencia directa y <strong>tensión de línea $U_L = 400\text{ V}$</strong> alimenta una carga conectada en <strong>estrella ($\text{Y}$) con neutro conectado</strong> ($h \equiv n$) formada por las impedancias:
+            </p>
+            $$\bar{Z}_a = 10\,\Omega, \qquad \bar{Z}_b = 3 + j4 = 5\angle 53{,}1^\circ\,\Omega, \qquad \bar{Z}_c = j5 = 5\angle 90^\circ\,\Omega$$
+            <p>Calcula los fasores de corriente en las tres fases ($\bar{I}_a, \bar{I}_b, \bar{I}_c$) y la corriente por el conductor neutro ($\bar{I}_n$), e indica el tipo de sistema de corrientes obtenido.</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p>Al estar el neutro conectado ($h \equiv n$), cada impedancia recibe su tensión de fase $U_F = 400/\sqrt{3} \approx 230{,}94\text{ V}$:</p>
+            $$\bar{I}_a = \frac{\bar{V}_{an}}{\bar{Z}_a} = \frac{\frac{400}{\sqrt{3}}\angle 0^\circ}{10\angle 0^\circ} = 23{,}1\angle 0^\circ\text{ A}$$
+            $$\bar{I}_b = \frac{\bar{V}_{bn}}{\bar{Z}_b} = \frac{\frac{400}{\sqrt{3}}\angle -120^\circ}{5\angle 53{,}1^\circ} = 46{,}2\angle -173{,}1^\circ\text{ A}$$
+            $$\bar{I}_c = \frac{\bar{V}_{cn}}{\bar{Z}_c} = \frac{\frac{400}{\sqrt{3}}\angle 120^\circ}{5\angle 90^\circ} = 46{,}2\angle 30^\circ\text{ A}$$
+            <p>La corriente por el neutro se obtiene por la suma fasorial (en forma binómica):</p>
+            $$\bar{I}_n = \bar{I}_a + \bar{I}_b + \bar{I}_c = 23{,}09 + (-45{,}85 - j5{,}55) + (40{,}00 + j23{,}09) = 17{,}24 + j17{,}54 = 24{,}6\angle 45{,}6^\circ\text{ A}$$
+
+            <div class="final-answer">
+              <strong>Resultado:</strong> $\bar{I}_a = 23{,}1\angle 0^\circ\text{ A}$, $\bar{I}_b = 46{,}2\angle -173{,}1^\circ\text{ A}$, $\bar{I}_c = 46{,}2\angle 30^\circ\text{ A}$, $\bar{I}_n = 24{,}6\angle 45{,}6^\circ\text{ A}$. Sistema de corrientes <strong>no simétrico y desequilibrado</strong> ($\bar{I}_n \neq 0$).
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>
+              El conductor neutro absorbe el desequilibrio de corrientes entre fases y garantiza que cada impedancia mantenga constante su tensión nominal de fase ($230{,}9\text{ V}$), exactamente como ocurre en un edificio de viviendas donde cada planta se conecta a una fase distinta. Como los módulos y desfases de las corrientes no son iguales y su suma es distinta de cero, el sistema de corrientes es <strong>no simétrico y desequilibrado</strong>.
+            </p>
+          </div>
+        </div>
+
+        <h3 id="s1-2">1.2. Estrella con neutro conectado y carga equilibrada</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Estrella equilibrada con neutro conectado</h3>
+            <span class="problem-points">Caso 3.3.1.1.2</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>
+              La misma red trifásica de secuencia directa con <strong>tensión de línea $U_L = 400\text{ V}$</strong> alimenta una carga equilibrada en <strong>estrella ($\text{Y}$) con neutro conectado</strong> de impedancia por fase:
+            </p>
+            $$\bar{Z}_a = \bar{Z}_b = \bar{Z}_c = \bar{Z}_Y = 8 + j6 = 10\angle 36{,}9^\circ\,\Omega$$
+            <p>Calcula $\bar{I}_a$, $\bar{I}_b$, $\bar{I}_c$ y $\bar{I}_n$.</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p>Aplicando el <strong>circuito equivalente monofásico en estrella</strong> (fase $a$) con $U_F = 400/\sqrt{3}\text{ V}$:</p>
+            $$\bar{I}_a = \frac{\bar{V}_{an}}{\bar{Z}_Y} = \frac{\frac{400}{\sqrt{3}}\angle 0^\circ}{10\angle 36{,}9^\circ} = 23{,}1\angle -36{,}9^\circ\text{ A}$$
+            <p>Por simetría (operador $a^2 = 1\angle -120^\circ$ y $a = 1\angle 120^\circ$):</p>
+            $$\bar{I}_b = a^2 \bar{I}_a = 23{,}1\angle -156{,}9^\circ\text{ A}, \qquad \bar{I}_c = a \bar{I}_a = 23{,}1\angle 83{,}1^\circ\text{ A}$$
+            <p>Corriente por el neutro:</p>
+            $$\bar{I}_n = \bar{I}_a + \bar{I}_b + \bar{I}_c = \bar{I}_a(1 + a^2 + a) = 0\text{ A}$$
+
+            <div class="final-answer">
+              <strong>Resultado:</strong> $\bar{I}_a = 23{,}1\angle -36{,}9^\circ\text{ A}$, $\bar{I}_b = 23{,}1\angle -156{,}9^\circ\text{ A}$, $\bar{I}_c = 23{,}1\angle 83{,}1^\circ\text{ A}$, $\bar{I}_n = 0\text{ A}$. Sistema de corrientes <strong>simétrico y equilibrado</strong>.
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>
+              Cuando tanto el generador como la carga son equilibrados, todas las corrientes retrasan el mismo ángulo $\varphi = 36{,}9^\circ$ respecto a su tensión de fase y $\bar{I}_n = 0$. En la práctica, basta con resolver una sola fase (el <span class="cat-term">circuit equivalent monofàsic</span> en estrella) y desplazar $\pm 120^\circ$ para obtener las otras dos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 2 ======================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Carga en estrella ($\text{Y}$) sin neutro conectado</h2>
+
+        <h3 id="s2-1">2.1. Neutro flotante y Teorema de Millman</h3>
+        <p>
+          Cuando el interruptor $S$ está <strong>abierto</strong> (sistema de 3 hilos sin conexión de neutro), el punto común $h$ de la estrella queda como <span class="cat-term">neutre flotant</span> (neutro flotante): su potencial ya no está obligado a coincidir con $n$ ($h \neq n$ en general), pero sí se cumple obligatoriamente la LCK en el nudo $h$:
+        </p>
+        $$\bar{I}_a + \bar{I}_b + \bar{I}_c = 0 \implies \bar{V}_{ah}\bar{Y}_a + \bar{V}_{bh}\bar{Y}_b + \bar{V}_{ch}\bar{Y}_c = 0$$
+        <p>
+          donde $\bar{Y}_k = 1/\bar{Z}_k$ son las admitancias de cada fase. Usando la relación de Chasles ($\bar{V}_{bh} = \bar{V}_{ah} + \bar{V}_{ba}$ y $\bar{V}_{ch} = \bar{V}_{ah} + \bar{V}_{ca}$), se despeja directamente la tensión de la fase $a$ de la carga, obteniendo el <span class="cat-term">teorema de Millman</span> (Teorema de Millman):
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Teorema de Millman para estrella sin neutro ($\bar{Y}_N = 0$)</span>
+          $$\bar{V}_{ah} = \frac{\bar{V}_{ab}\bar{Y}_b + \bar{V}_{ac}\bar{Y}_c}{\bar{Y}_a + \bar{Y}_b + \bar{Y}_c}$$
+          $$\bar{V}_{bh} = \bar{V}_{ah} + \bar{V}_{ba} = \bar{V}_{ah} - \bar{V}_{ab}, \qquad \bar{V}_{ch} = \bar{V}_{ah} + \bar{V}_{ca} = \bar{V}_{ah} - \bar{V}_{ac}$$
+        </div>
+
+        <p>
+          De forma más general, el Teorema de Millman permite calcular también la tensión de desplazamiento del neutro $\bar{V}_{hn}$ (o $\bar{U}_{ON}$) respecto al neutro del generador, e incluso contemplar un conductor neutro con impedancia finita $\bar{Z}_N$ ($\bar{Y}_N = 1/\bar{Z}_N$):
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Formas alternativas del Teorema de Millman</span>
+          $$\text{Desplazamiento del neutro (sin neutro): } \bar{V}_{hn} = \frac{\bar{V}_{an}\bar{Y}_a + \bar{V}_{bn}\bar{Y}_b + \bar{V}_{cn}\bar{Y}_c}{\bar{Y}_a + \bar{Y}_b + \bar{Y}_c}$$
+          $$\text{Con impedancia de neutro }\bar{Z}_N\text{: } \bar{V}_{ah} = \frac{\bar{V}_{ab}\bar{Y}_b + \bar{V}_{ac}\bar{Y}_c + \bar{V}_{an}\bar{Y}_N}{\bar{Y}_a + \bar{Y}_b + \bar{Y}_c + \bar{Y}_N}$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 700 245" width="100%" role="img" aria-label="Desplazamiento del neutro h en una carga en estrella desequilibrada sin neutro">
+            <defs>
+              <marker id="arr-r2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <polygon points="0 0, 8 3.5, 0 7" fill="#dc2626"/>
+              </marker>
+              <marker id="arr-b2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <polygon points="0 0, 8 3.5, 0 7" fill="#7c2d12"/>
+              </marker>
+              <marker id="arr-k2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <polygon points="0 0, 8 3.5, 0 7" fill="#0f172a"/>
+              </marker>
+            </defs>
+
+            <!-- Triángulo abc centrado en n=(175,125), R=95 -->
+            <!-- a=(270,125), c=(127.5,42.7), b=(127.5,207.3) -->
+            <line x1="128" y1="207" x2="266" y2="127" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-r2)"/>
+            <line x1="128" y1="43" x2="128" y2="202" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-r2)"/>
+            <line x1="270" y1="125" x2="132" y2="45" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-r2)"/>
+
+            <!-- Tensiones de fase del generador (marrón) -->
+            <line x1="175" y1="125" x2="264" y2="125" stroke="#7c2d12" stroke-width="1.8" marker-end="url(#arr-b2)"/>
+            <line x1="175" y1="125" x2="131" y2="202" stroke="#7c2d12" stroke-width="1.8" marker-end="url(#arr-b2)"/>
+            <line x1="175" y1="125" x2="131" y2="48" stroke="#7c2d12" stroke-width="1.8" marker-end="url(#arr-b2)"/>
+
+            <!-- Neutro desplazado h=(148, 152) -->
+            <line x1="148" y1="152" x2="265" y2="126" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-k2)"/>
+            <line x1="148" y1="152" x2="130" y2="202" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-k2)"/>
+            <line x1="148" y1="152" x2="130" y2="49" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-k2)"/>
+
+            <circle cx="175" cy="125" r="4" fill="#7c2d12"/>
+            <text x="181" y="118" font-size="12" font-weight="700" fill="#7c2d12">n</text>
+            <circle cx="148" cy="152" r="4.5" fill="#0f172a"/>
+            <text x="155" y="166" font-size="12.5" font-weight="700" fill="#0f172a">h (≠ n)</text>
+
+            <text x="278" y="129" font-size="13" font-weight="700" fill="#1e293b">a</text>
+            <text x="114" y="218" font-size="13" font-weight="700" fill="#1e293b">b</text>
+            <text x="114" y="38" font-size="13" font-weight="700" fill="#1e293b">c</text>
+
+            <text x="218" y="152" font-size="11.5" font-weight="700" fill="#0f172a">V_ah</text>
+            <text x="102" y="176" font-size="11.5" font-weight="700" fill="#0f172a">V_bh</text>
+            <text x="148" y="96" font-size="11.5" font-weight="700" fill="#0f172a">V_ch</text>
+
+            <!-- Caja de interpretación derecha -->
+            <rect x="330" y="28" width="350" height="190" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="350" y="54" font-size="13" font-weight="700" fill="#0f172a">Efecto del neutro flotante (h ≠ n)</text>
+            <text x="350" y="80" font-size="12" fill="#334155">• Al abrir el neutro S en una carga desequilibrada,</text>
+            <text x="360" y="97" font-size="12" fill="#334155">el punto h se desplaza respecto al baricentro n.</text>
+            <text x="350" y="122" font-size="12" fill="#334155">• Las tensiones sobre las cargas (V_ah, V_bh, V_ch)</text>
+            <text x="360" y="139" font-size="12" fill="#334155">dejan de ser iguales a U/√3: unas sufren</text>
+            <text x="360" y="156" font-size="12" font-weight="700" fill="#dc2626">sobretensión y otras subtensión.</text>
+            <text x="350" y="182" font-size="12" fill="#334155">• Si hay reactancias L y C, h puede incluso</text>
+            <text x="360" y="199" font-size="12" font-weight="700" fill="#1d4ed8">salirse fuera del triángulo abc.</text>
+          </svg>
+          <figcaption>Figura 1. Desplazamiento del neutro $h$ en una carga en estrella desequilibrada sin conductor neutro: las tensiones reales en la carga son $\bar{V}_{ah}, \bar{V}_{bh}, \bar{V}_{ch}$ (trazo discontinuo).</figcaption>
+        </figure>
+
+        <div class="box box-error">
+          <div class="box-title">Trampa de examen: ¡Millman NO vale si hay acoplamiento magnético!</div>
+          <p>
+            El Teorema de Millman asume que la corriente en cada rama depende únicamente de su propia tensión ($\bar{I}_a = \bar{V}_{ah}\bar{Y}_a$). Si en un problema aparecen <strong>bobinas acopladas magnéticamente ($X_m \neq 0$)</strong> entre dos fases de la estrella, $\bar{I}_a$ depende también de $\bar{I}_b$, por lo que <strong>NO puede aplicarse Millman</strong>: debes plantear las ecuaciones de mallas o nudos incluyendo las caídas mutuas $\pm j X_m \bar{I}$.
+          </p>
+        </div>
+
+        <h3 id="s2-2">2.2. Estrella sin neutro y carga desequilibrada</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Estrella desequilibrada sin neutro (Teorema de Millman)</h3>
+            <span class="problem-points">Caso 3.3.1.2.1</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>
+              Una red trifásica simétrica y equilibrada de secuencia directa y <strong>tensión de línea $U_L = 380\text{ V}$</strong> alimenta una carga conectada en <strong>estrella ($\text{Y}$) sin neutro conectado</strong> ($S$ abierto) con las impedancias:
+            </p>
+            $$\bar{Z}_a = 500\,\Omega, \qquad \bar{Z}_b = 500\,\Omega, \qquad \bar{Z}_c = -j500\,\Omega$$
+            <p>Calcula las tensiones de fase en la carga ($\bar{V}_{ah}, \bar{V}_{bh}, \bar{V}_{ch}$) y las corrientes de línea ($\bar{I}_a, \bar{I}_b, \bar{I}_c$).</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Admitancias de cada rama:</strong></p>
+            $$\bar{Y}_a = \frac{1}{500}\text{ S}, \qquad \bar{Y}_b = \frac{1}{500}\text{ S}, \qquad \bar{Y}_c = \frac{1}{-j500} = j\frac{1}{500}\text{ S}$$
+
+            <p><strong>2. Teorema de Millman para $\bar{V}_{ah}$</strong> (con $\bar{V}_{ab} = 380\angle 30^\circ\text{ V}$ y $\bar{V}_{ac} = -\bar{V}_{ca} = 380\angle -30^\circ\text{ V}$):</p>
+            $$\bar{V}_{ah} = \frac{\bar{V}_{ab}\bar{Y}_b + \bar{V}_{ac}\bar{Y}_c}{\bar{Y}_a + \bar{Y}_b + \bar{Y}_c} = \frac{380\angle 30^\circ\cdot\frac{1}{500} + 380\angle -30^\circ\cdot\frac{1}{-j500}}{\frac{1}{500} + \frac{1}{500} + \frac{1}{-j500}} = \frac{380\angle 30^\circ + 380\angle 60^\circ}{2 + j1}$$
+            $$\bar{V}_{ah} = \frac{(329{,}1 + j190{,}0) + (190{,}0 + j329{,}1)}{2{,}236\angle 26{,}6^\circ} = \frac{734{,}1\angle 45^\circ}{2{,}236\angle 26{,}6^\circ} = 328{,}3\angle 18{,}4^\circ\text{ V}$$
+
+            <p><strong>3. Tensiones restantes por relación de Chasles:</strong></p>
+            $$\bar{V}_{bh} = \bar{V}_{ah} + \bar{V}_{ba} = 328{,}3\angle 18{,}4^\circ - 380\angle 30^\circ = 87{,}9\angle -101{,}6^\circ\text{ V}$$
+            $$\bar{V}_{ch} = \bar{V}_{ah} + \bar{V}_{ca} = 328{,}3\angle 18{,}4^\circ + 380\angle 150^\circ = 294{,}3\angle 93{,}4^\circ\text{ V}$$
+
+            <p><strong>4. Corrientes de línea:</strong></p>
+            $$\bar{I}_a = \frac{\bar{V}_{ah}}{\bar{Z}_a} = \frac{328{,}3\angle 18{,}4^\circ}{500} = 0{,}656\angle 18{,}4^\circ\text{ A}$$
+            $$\bar{I}_b = \frac{\bar{V}_{bh}}{\bar{Z}_b} = \frac{87{,}9\angle -101{,}6^\circ}{500} = 0{,}175\angle -101{,}6^\circ\text{ A}$$
+            $$\bar{I}_c = \frac{\bar{V}_{ch}}{\bar{Z}_c} = \frac{294{,}3\angle 93{,}4^\circ}{500\angle -90^\circ} = 0{,}588\angle 183{,}4^\circ\text{ A}$$
+
+            <div class="final-answer">
+              <strong>Resultado:</strong> $\bar{V}_{ah} = 328{,}3\angle 18{,}4^\circ\text{ V}$, $\bar{V}_{bh} = 87{,}9\angle -101{,}6^\circ\text{ V}$, $\bar{V}_{ch} = 294{,}3\angle 93{,}4^\circ\text{ V}$; $\bar{I}_a = 0{,}656\angle 18{,}4^\circ\text{ A}$, $\bar{I}_b = 0{,}175\angle -101{,}6^\circ\text{ A}$, $\bar{I}_c = 0{,}588\angle 183{,}4^\circ\text{ A}$. Sistema de corrientes <strong>no simétrico pero equilibrado</strong> ($\bar{I}_a + \bar{I}_b + \bar{I}_c = 0$).
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>
+              Observa el peligro físico de una rotura del conductor neutro en una instalación desequilibrada: la tensión nominal de fase era $380/\sqrt{3} = 219{,}4\text{ V}$, pero la fase $a$ sufre una <strong>sobretensión del 50 %</strong> ($328{,}3\text{ V}$, destruyendo equipos conectados a ella) mientras la fase $b$ cae a solo $87{,}9\text{ V}$. Además, fíjate en que al no existir hilo neutro, las corrientes suman cero ($\bar{I}_a + \bar{I}_b + \bar{I}_c = 0$), por lo que el sistema de corrientes es <strong>equilibrado</strong> aunque sea <strong>no simétrico</strong>.
+            </p>
+          </div>
+        </div>
+
+        <h3 id="s2-3">2.3. Estrella sin neutro y carga equilibrada</h3>
+        <p>
+          Si la carga en estrella sin neutro es <strong>equilibrada</strong> ($\bar{Y}_a = \bar{Y}_b = \bar{Y}_c = \bar{Y}_Y$), el Teorema de Millman demuestra inmediatamente que el neutro flotante coincide exactamente con el neutro del generador:
+        </p>
+        $$\bar{V}_{ah} = \frac{\bar{V}_{ab}\bar{Y}_Y + \bar{V}_{ac}\bar{Y}_Y}{3\bar{Y}_Y} = \frac{1}{3}(\bar{V}_{ab} + \bar{V}_{ac}) = \frac{1}{3}(\bar{V}_{an} - \bar{V}_{bn} + \bar{V}_{an} - \bar{V}_{cn}) = \frac{1}{3}\cdot 3\bar{V}_{an} = \bar{V}_{an} \implies h \equiv n$$
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Estrella equilibrada sin neutro conectado</h3>
+            <span class="problem-points">Caso 3.3.1.2.2</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>
+              Una red trifásica simétrica y equilibrada de secuencia directa con <strong>tensión de línea $U_L = 380\text{ V}$</strong> alimenta una carga equilibrada en <strong>estrella ($\text{Y}$) sin neutro conectado</strong> de impedancia:
+            </p>
+            $$\bar{Z}_a = \bar{Z}_b = \bar{Z}_c = \bar{Z}_Y = 5 + j3 = 5{,}83\angle 30{,}9^\circ\,\Omega$$
+            <p>Calcula las tres corrientes de línea ($\bar{I}_a, \bar{I}_b, \bar{I}_c$).</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p>Al ser la estrella equilibrada y la alimentación simétrica y equilibrada, se cumple $h \equiv n$, por lo que aplicamos directamente el <strong>circuito equivalente monofásico en estrella</strong> con $U_F = 380/\sqrt{3} = 219{,}4\text{ V}$:</p>
+            $$\bar{I}_a = \frac{\bar{V}_{an}}{\bar{Z}_Y} = \frac{\frac{380}{\sqrt{3}}\angle 0^\circ}{5{,}83\angle 30{,}9^\circ} = 37{,}6\angle -30{,}9^\circ\text{ A}$$
+            <p>Desfasando $-120^\circ$ y $+120^\circ$ para las otras dos fases:</p>
+            $$\bar{I}_b = 37{,}6\angle -150{,}9^\circ\text{ A}, \qquad \bar{I}_c = 37{,}6\angle 89{,}1^\circ\text{ A}$$
+
+            <div class="final-answer">
+              <strong>Resultado:</strong> $\bar{I}_a = 37{,}6\angle -30{,}9^\circ\text{ A}$, $\bar{I}_b = 37{,}6\angle -150{,}9^\circ\text{ A}$, $\bar{I}_c = 37{,}6\angle 89{,}1^\circ\text{ A}$. Sistema de corrientes <strong>simétrico y equilibrado</strong>.
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>
+              Para una carga equilibrada alimentada por una red simétrica y equilibrada, <strong>el resultado es idéntico con neutro conectado o sin neutro conectado</strong>: el punto $h$ permanece siempre al potencial del neutro $n$ ($V_{hn} = 0$). Esto justifica que los motores trifásicos equilibrados se conecten solo con 3 conductores de fase.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 3 ======================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Carga en triángulo ($\Delta$)</h2>
+
+        <h3 id="s3-1">3.1. Ecuaciones generales: corrientes de fase y corrientes de línea</h3>
+        <p>
+          En una carga conectada en <strong>triángulo ($\Delta$)</strong> no existe punto neutro; cada impedancia ($\bar{Z}_{ab}, \bar{Z}_{bc}, \bar{Z}_{ca}$) está conectada directamente entre dos fases de la red, por lo que soporta exactamente la <strong>tensión de línea ($U_L = U$)</strong>.
+        </p>
+        <p>
+          Primero se calculan las <strong>corrientes de fase</strong> ($\bar{I}_{ab}, \bar{I}_{bc}, \bar{I}_{ca}$, que circulan por el interior de cada rama del triángulo) y, a continuación, se aplican las LCK en los vértices $a, b, c$ para obtener las <strong>corrientes de línea</strong> ($\bar{I}_a, \bar{I}_b, \bar{I}_c$):
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Corrientes de fase y corrientes de línea en carga en triángulo ($\Delta$)</span>
+          $$\bar{I}_{ab} = \frac{\bar{V}_{ab}}{\bar{Z}_{ab}} = \frac{U\angle 30^\circ}{\bar{Z}_{ab}}, \qquad \bar{I}_{bc} = \frac{\bar{V}_{bc}}{\bar{Z}_{bc}} = \frac{U\angle -90^\circ}{\bar{Z}_{bc}}, \qquad \bar{I}_{ca} = \frac{\bar{V}_{ca}}{\bar{Z}_{ca}} = \frac{U\angle 150^\circ}{\bar{Z}_{ca}}$$
+          $$\bar{I}_a = \bar{I}_{ab} - \bar{I}_{ca}, \qquad \bar{I}_b = \bar{I}_{bc} - \bar{I}_{ab}, \qquad \bar{I}_c = \bar{I}_{ca} - \bar{I}_{bc} \quad \Longrightarrow \quad \bar{I}_a + \bar{I}_b + \bar{I}_c = 0$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 740 245" width="100%" role="img" aria-label="Circuito en triángulo y relación fasorial entre corrientes de fase y de línea">
+            <defs>
+              <marker id="arr-bl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#1d4ed8"/>
+              </marker>
+              <marker id="arr-gr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#16a34a"/>
+              </marker>
+            </defs>
+
+            <!-- PANEL IZQUIERDO: Circuito triángulo con sentidos de corriente -->
+            <rect x="10" y="10" width="375" height="225" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="197" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Sentidos de referencia en triángulo (Δ)</text>
+            <!-- Barras a, b, c -->
+            <line x1="35" y1="50" x2="360" y2="50" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="35" y1="72" x2="360" y2="72" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="35" y1="94" x2="360" y2="94" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="20" y="54" font-size="12" font-weight="700" fill="#1e293b">a</text>
+            <text x="20" y="76" font-size="12" font-weight="700" fill="#1e293b">b</text>
+            <text x="20" y="98" font-size="12" font-weight="700" fill="#1e293b">c</text>
+
+            <!-- Bajadas con flechas I_a, I_b, I_c -->
+            <line x1="95" y1="50" x2="95" y2="195" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="95" y1="100" x2="95" y2="128" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arr-gr)"/>
+            <text x="78" y="122" font-size="11.5" font-weight="700" fill="#16a34a">I_a</text>
+
+            <line x1="205" y1="72" x2="205" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="205" y1="100" x2="205" y2="128" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arr-gr)"/>
+            <text x="188" y="122" font-size="11.5" font-weight="700" fill="#16a34a">I_b</text>
+
+            <line x1="315" y1="94" x2="315" y2="195" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="315" y1="100" x2="315" y2="128" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arr-gr)"/>
+            <text x="323" y="122" font-size="11.5" font-weight="700" fill="#16a34a">I_c</text>
+
+            <!-- Z_ab -->
+            <line x1="95" y1="148" x2="128" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="128" y="139" width="44" height="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="150" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Z_ab</text>
+            <line x1="172" y1="148" x2="205" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="128" y1="168" x2="170" y2="168" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-bl)"/>
+            <text x="150" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">I_ab</text>
+
+            <!-- Z_bc -->
+            <line x1="205" y1="148" x2="238" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="238" y="139" width="44" height="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="260" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Z_bc</text>
+            <line x1="282" y1="148" x2="315" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="238" y1="168" x2="280" y2="168" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-bl)"/>
+            <text x="260" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">I_bc</text>
+
+            <!-- Z_ca -->
+            <line x1="95" y1="195" x2="183" y2="195" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="183" y="186" width="44" height="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="205" y="199" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Z_ca</text>
+            <line x1="227" y1="195" x2="315" y2="195" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="282" y1="212" x2="240" y2="212" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-bl)"/>
+            <text x="262" y="226" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">I_ca</text>
+
+            <!-- PANEL DERECHO: Relación fasorial en triángulo equilibrado -->
+            <rect x="400" y="10" width="330" height="225" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="565" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Triángulo equilibrado: I_L = √3 · I_F ∠ −30°</text>
+
+            <!-- Origen O=(490, 125) -->
+            <!-- I_ab a 0° (longitud 75) -->
+            <line x1="490" y1="125" x2="565" y2="125" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr-bl)"/>
+            <text x="568" y="121" font-size="11.5" font-weight="700" fill="#1d4ed8">I_ab</text>
+            <!-- I_ca a +120° (longitud 75) -> (-37.5, -65) -->
+            <line x1="490" y1="125" x2="452" y2="60" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-bl)"/>
+            <text x="430" y="58" font-size="11" font-weight="600" fill="#64748b">I_ca</text>
+            <!-- -I_ca a -60° (longitud 75) -> (+37.5, +65) -->
+            <line x1="490" y1="125" x2="528" y2="190" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-bl)"/>
+            <text x="515" y="206" font-size="11.5" font-weight="700" fill="#1d4ed8">−I_ca</text>
+            <!-- Suma I_a = I_ab - I_ca a -30° (longitud 75*sqrt(3)=130) -> (112.5, 65) -->
+            <line x1="490" y1="125" x2="602" y2="190" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arr-gr)"/>
+            <text x="608" y="196" font-size="12" font-weight="700" fill="#16a34a">I_a = √3 I_ab ∠−30°</text>
+
+            <!-- Paralelogramo -->
+            <line x1="565" y1="125" x2="602" y2="190" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <line x1="528" y1="190" x2="602" y2="190" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Ángulo -30° -->
+            <path d="M 535 125 A 45 45 0 0 1 529 147" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="537" y="144" font-size="10.5" font-weight="700" fill="#dc2626">−30°</text>
+
+            <text x="415" y="222" font-size="11" fill="#475569">Equivalencia exacta: Z_Y = Z_Δ / 3 → I_a = V_an / (Z_Δ/3)</text>
+          </svg>
+          <figcaption>Figura 2. Esquema de corrientes en una carga en triángulo ($\Delta$) y composición fasorial $\bar{I}_a = \bar{I}_{ab} - \bar{I}_{ca}$ en el caso equilibrado.</figcaption>
+        </figure>
+
+        <h3 id="s3-2">3.2. Carga en triángulo desequilibrada</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Triángulo desequilibrado a 400 V</h3>
+            <span class="problem-points">Caso 3.3.2.1</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>
+              Una red trifásica simétrica y equilibrada de secuencia directa y <strong>tensión de línea $U_L = 400\text{ V}$</strong> alimenta una carga en <strong>triángulo ($\Delta$) desequilibrada</strong> con impedancias:
+            </p>
+            $$\bar{Z}_{ab} = -j20\,\Omega, \qquad \bar{Z}_{bc} = j20\,\Omega, \qquad \bar{Z}_{ca} = 20\,\Omega$$
+            <p>Calcula las corrientes de fase ($\bar{I}_{ab}, \bar{I}_{bc}, \bar{I}_{ca}$) y las corrientes de línea ($\bar{I}_a, \bar{I}_b, \bar{I}_c$).</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Corrientes de fase (aplicando directamente las tensiones de línea):</strong></p>
+            $$\bar{I}_{ab} = \frac{\bar{V}_{ab}}{\bar{Z}_{ab}} = \frac{400\angle 30^\circ}{20\angle -90^\circ} = 20\angle 120^\circ\text{ A}$$
+            $$\bar{I}_{bc} = \frac{\bar{V}_{bc}}{\bar{Z}_{bc}} = \frac{400\angle -90^\circ}{20\angle 90^\circ} = 20\angle -180^\circ\text{ A}$$
+            $$\bar{I}_{ca} = \frac{\bar{V}_{ca}}{\bar{Z}_{ca}} = \frac{400\angle 150^\circ}{20\angle 0^\circ} = 20\angle 150^\circ\text{ A}$$
+
+            <p><strong>2. Corrientes de línea por LCK en los vértices:</strong></p>
+            $$\bar{I}_a = \bar{I}_{ab} - \bar{I}_{ca} = 20\angle 120^\circ - 20\angle 150^\circ = (-10 + j17{,}32) - (-17{,}32 + j10) = 7{,}32 + j7{,}32 = 10{,}35\angle 45^\circ\text{ A}$$
+            $$\bar{I}_b = \bar{I}_{bc} - \bar{I}_{ab} = 20\angle -180^\circ - 20\angle 120^\circ = -20 - (-10 + j17{,}32) = -10 - j17{,}32 = 20\angle -120^\circ\text{ A}$$
+            $$\bar{I}_c = \bar{I}_{ca} - \bar{I}_{bc} = 20\angle 150^\circ - 20\angle -180^\circ = (-17{,}32 + j10) - (-20) = 2{,}68 + j10 = 10{,}35\angle 75^\circ\text{ A}$$
+
+            <div class="final-answer">
+              <strong>Resultado:</strong> Corrientes de fase: $\bar{I}_{ab} = 20\angle 120^\circ\text{ A}$, $\bar{I}_{bc} = 20\angle -180^\circ\text{ A}$, $\bar{I}_{ca} = 20\angle 150^\circ\text{ A}$. Corrientes de línea: $\bar{I}_a = 10{,}3\angle 45^\circ\text{ A}$, $\bar{I}_b = 20\angle -120^\circ\text{ A}$, $\bar{I}_c = 10{,}3\angle 75^\circ\text{ A}$. Sistema de corrientes de línea <strong>no simétrico pero equilibrado</strong> ($\bar{I}_a + \bar{I}_b + \bar{I}_c = 0$).
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>
+              ¡Atención a una trampa clásica! Aunque las tres impedancias tienen el mismo módulo ($20\,\Omega$) y por tanto las tres corrientes de fase tienen el mismo módulo ($20\text{ A}$), <strong>la carga NO es equilibrada</strong> porque los argumentos de $\bar{Z}_{ab}, \bar{Z}_{bc}, \bar{Z}_{ca}$ son distintos ($-90^\circ, +90^\circ, 0^\circ$). En consecuencia, <strong>NO se cumple $I_L = \sqrt{3}\,I_F$</strong>: de hecho, $I_a = 10{,}3\text{ A}$ es incluso menor que $I_{ab} = 20\text{ A}$.
+            </p>
+          </div>
+        </div>
+
+        <h3 id="s3-3">3.3. Carga en triángulo equilibrada y circuito equivalente monofásico en estrella</h3>
+        <p>
+          Cuando la carga en triángulo es <strong>equilibrada</strong> ($\bar{Z}_{ab} = \bar{Z}_{bc} = \bar{Z}_{ca} = \bar{Z}_\Delta$), la relación entre la corriente de línea $\bar{I}_a$ y la tensión de fase del generador $\bar{V}_{an}$ se simplifica extraordinariamente:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Equivalencia de triángulo equilibrado a estrella equilibrada ($\bar{Z}_Y = \bar{Z}_\Delta / 3$)</span>
+          $$\bar{I}_a = \bar{I}_{ab} - \bar{I}_{ca} = \frac{\bar{V}_{ab} - \bar{V}_{ca}}{\bar{Z}_\Delta} = \frac{3\,\bar{V}_{an}}{\bar{Z}_\Delta} = \frac{\bar{V}_{an}}{\bar{Z}_\Delta / 3} \qquad \Longrightarrow \qquad \frac{I_L}{I_F} = \sqrt{3}, \quad \bar{I}_a = \sqrt{3}\,\bar{I}_{ab}\angle -30^\circ$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">Regla de oro en sistemas equilibrados: circuito equivalente monofásico en estrella</div>
+          <p>
+            Cualquier carga equilibrada en triángulo de impedancia $\bar{Z}_\Delta$ consume exactamente las mismas corrientes de línea que una carga equilibrada en estrella de impedancia $\bar{Z}_Y = \bar{Z}_\Delta / 3$. Por eso, ante cualquier red equilibrada (incluso con impedancias de línea en serie o varias cargas en paralelo), la estrategia más rápida y segura es <strong>convertir todo a estrella equivalente ($\bar{Z}_Y = \bar{Z}_\Delta / 3$) y resolver únicamente la fase $a$ con la tensión de fase $\bar{V}_{an} = \frac{U_L}{\sqrt{3}}\angle 0^\circ$</strong>.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Triángulo equilibrado a 400 V (dos métodos)</h3>
+            <span class="problem-points">Caso 3.3.2.2</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>
+              Una red trifásica simétrica y equilibrada de secuencia directa y <strong>tensión de línea $U_L = 400\text{ V}$</strong> alimenta una carga equilibrada en <strong>triángulo ($\Delta$)</strong> de impedancia:
+            </p>
+            $$\bar{Z}_{ab} = \bar{Z}_{bc} = \bar{Z}_{ca} = \bar{Z}_\Delta = 8{,}66 + j5 = 10\angle 30^\circ\,\Omega$$
+            <p>Calcula las corrientes de fase ($\bar{I}_{ab}, \bar{I}_{bc}, \bar{I}_{ca}$) y las corrientes de línea ($\bar{I}_a, \bar{I}_b, \bar{I}_c$).</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método A — Circuito equivalente monofásico en estrella (preferente para corrientes de línea):</strong></p>
+            <p>Convertimos la carga en triángulo equilibrado a su estrella equivalente $\bar{Z}_Y = \bar{Z}_\Delta / 3 = \frac{10}{3}\angle 30^\circ\,\Omega$ y aplicamos la tensión de fase $\bar{V}_{an} = \frac{400}{\sqrt{3}}\angle 0^\circ\text{ V}$:</p>
+            $$\bar{I}_a = \frac{\bar{V}_{an}}{\bar{Z}_Y} = \frac{\frac{400}{\sqrt{3}}\angle 0^\circ}{\frac{10}{3}\angle 30^\circ} = 40\sqrt{3}\angle -30^\circ = 69{,}3\angle -30^\circ\text{ A}$$
+            <p>Por simetría (secuencia directa):</p>
+            $$\bar{I}_b = a^2\bar{I}_a = 69{,}3\angle -150^\circ\text{ A}, \qquad \bar{I}_c = a\bar{I}_a = 69{,}3\angle 90^\circ\text{ A}$$
+
+            <p><strong>Método B — Corrientes de fase en el triángulo y paso a línea:</strong></p>
+            $$\bar{I}_{ab} = \frac{\bar{V}_{ab}}{\bar{Z}_\Delta} = \frac{400\angle 30^\circ}{10\angle 30^\circ} = 40\angle 0^\circ\text{ A}, \qquad \bar{I}_{bc} = 40\angle -120^\circ\text{ A}, \qquad \bar{I}_{ca} = 40\angle 120^\circ\text{ A}$$
+            $$\bar{I}_a = \sqrt{3}\,\bar{I}_{ab}\angle -30^\circ = \sqrt{3}\cdot 40\angle(0^\circ - 30^\circ) = 69{,}3\angle -30^\circ\text{ A}$$
+
+            <div class="final-answer">
+              <strong>Resultado:</strong> Corrientes de fase: $\bar{I}_{ab} = 40\angle 0^\circ\text{ A}$, $\bar{I}_{bc} = 40\angle -120^\circ\text{ A}$, $\bar{I}_{ca} = 40\angle 120^\circ\text{ A}$. Corrientes de línea: $\bar{I}_a = 69{,}3\angle -30^\circ\text{ A}$, $\bar{I}_b = 69{,}3\angle -150^\circ\text{ A}$, $\bar{I}_c = 69{,}3\angle 90^\circ\text{ A}$. Sistema <strong>simétrico y equilibrado</strong>.
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>
+              Ambos métodos conducen exactamente al mismo resultado. En secuencia directa, para un triángulo equilibrado la corriente de línea $\bar{I}_a$ es $\sqrt{3}$ veces mayor que $\bar{I}_{ab}$ y <strong>retrasa $30^\circ$</strong> respecto a ella. Nota también que si conectamos las mismas tres impedancias de $10\angle 30^\circ\,\Omega$ en triángulo en lugar de en estrella, la corriente de línea absorbida de la red se multiplica por <strong>3</strong> (de $23{,}1\text{ A}$ a $69{,}3\text{ A}$), principio en el que se basa el arranque estrella–triángulo de motores de inducción.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 4 ======================== -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Cuadro resumen de los 6 casos de cálculo</h2>
+        <p>La siguiente tabla sintetiza el método óptimo y el comportamiento de las corrientes para todas las configuraciones estudiadas bajo red simétrica y equilibrada:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Conexión</th>
+              <th>Neutro</th>
+              <th>Carga</th>
+              <th>Herramienta de cálculo</th>
+              <th>Sistema de corrientes de línea</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Estrella ($\text{Y}$)</strong></td>
+              <td>Conectado ($h \equiv n$)</td>
+              <td>Desequilibrada</td>
+              <td>Ley de Ohm por fase con $\bar{V}_{an}, \bar{V}_{bn}, \bar{V}_{cn}$; $\bar{I}_n = \sum\bar{I}$</td>
+              <td>No simétrico y <strong>desequilibrado</strong> ($\bar{I}_n \neq 0$)</td>
+            </tr>
+            <tr>
+              <td><strong>Estrella ($\text{Y}$)</strong></td>
+              <td>Conectado ($h \equiv n$)</td>
+              <td>Equilibrada</td>
+              <td><strong>Equivalente monofásico en $\text{Y}$</strong> ($\bar{I}_n = 0$)</td>
+              <td><strong>Simétrico y equilibrado</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Estrella ($\text{Y}$)</strong></td>
+              <td>Sin neutro ($h \neq n$)</td>
+              <td>Desequilibrada</td>
+              <td><strong>Teorema de Millman</strong> ($\bar{V}_{ah}$) + Chasles</td>
+              <td>No simétrico pero <strong>equilibrado</strong> ($\sum\bar{I}=0$)</td>
+            </tr>
+            <tr>
+              <td><strong>Estrella ($\text{Y}$)</strong></td>
+              <td>Sin neutro ($h \equiv n$)</td>
+              <td>Equilibrada</td>
+              <td><strong>Equivalente monofásico en $\text{Y}$</strong></td>
+              <td><strong>Simétrico y equilibrado</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Triángulo ($\Delta$)</strong></td>
+              <td>No existe</td>
+              <td>Desequilibrada</td>
+              <td>Corrientes de fase con $\bar{V}_{ab}, \bar{V}_{bc}, \bar{V}_{ca}$ + LCK en vértices</td>
+              <td>No simétrico pero <strong>equilibrado</strong> ($\sum\bar{I}=0$)</td>
+            </tr>
+            <tr>
+              <td><strong>Triángulo ($\Delta$)</strong></td>
+              <td>No existe</td>
+              <td>Equilibrada</td>
+              <td><strong>Equivalente monofásico en $\text{Y}$</strong> con $\bar{Z}_Y = \bar{Z}_\Delta/3$ (o $I_L = \sqrt{3} I_F \angle -30^\circ$)</td>
+              <td><strong>Simétrico y equilibrado</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ======================== QUIZ ======================== -->
+      <section id="quiz-2">
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Cálculo de Corrientes</h4>
+          <details>
+            <summary>1. ¿En cuál de los 6 casos es posible que la suma de las tres corrientes de línea $\bar{I}_a + \bar{I}_b + \bar{I}_c$ sea distinta de cero?</summary>
+            <div class="quiz-ans">Únicamente en la <strong>estrella desequilibrada con neutro conectado</strong> (4 hilos), ya que el conductor neutro proporciona el camino de retorno para $\bar{I}_n = \bar{I}_a + \bar{I}_b + \bar{I}_c \neq 0$. En todos los sistemas de 3 hilos (estrella sin neutro o triángulo), la LCK exige $\bar{I}_a + \bar{I}_b + \bar{I}_c = 0$.</div>
+          </details>
+          <details>
+            <summary>2. En una carga en triángulo con $\bar{Z}_{ab} = 10\,\Omega$, $\bar{Z}_{bc} = j10\,\Omega$ y $\bar{Z}_{ca} = -j10\,\Omega$, ¿se puede usar $I_L = \sqrt{3}\,I_F$?</summary>
+            <div class="quiz-ans">No. Aunque los módulos de las impedancias sean iguales, sus argumentos son diferentes, por lo que la carga está <strong>desequilibrada</strong>. Hay que calcular cada corriente de fase y restar fasorialmente ($\bar{I}_a = \bar{I}_{ab} - \bar{I}_{ca}$, etc.).</div>
+          </details>
+          <details>
+            <summary>3. ¿Cuándo falla la fórmula clásica del Teorema de Millman $\bar{V}_{ah} = \frac{\bar{V}_{ab}\bar{Y}_b + \bar{V}_{ac}\bar{Y}_c}{\bar{Y}_a + \bar{Y}_b + \bar{Y}_c}$?</summary>
+            <div class="quiz-ans">Cuando existen <strong>acoplamientos magnéticos ($X_m \neq 0$)</strong> entre ramas de la estrella (o fuentes independientes/dependientes en las ramas que no se hayan tenido en cuenta), ya que entonces $\bar{I}_k \neq \bar{V}_{kh}\bar{Y}_k$.</div>
+          </details>
+          <details>
+            <summary>4. Si una misma carga equilibrada se reconecta de estrella ($\text{Y}$) a triángulo ($\Delta$) en la misma red, ¿cuánto aumenta la corriente de línea?</summary>
+            <div class="quiz-ans">Aumenta un factor de <strong>3</strong>: en estrella $I_{L,Y} = \frac{U/\sqrt{3}}{Z}$, mientras que en triángulo $I_{L,\Delta} = \sqrt{3}\frac{U}{Z} = 3\frac{U/\sqrt{3}}{Z} = 3\,I_{L,Y}$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ======================== FICHA RESUMEN ======================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Circuitos Trifásicos 2 — Repaso rápido de examen
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Estrella ($\text{Y}$) con neutro conectado ($h \equiv n$)</h4>
+            <ul>
+              <li>Cada fase recibe $\bar{V}_{an}, \bar{V}_{bn}, \bar{V}_{cn}$ ($U_F = U/\sqrt{3}$).</li>
+              <li>$\bar{I}_a = \bar{V}_{an}/\bar{Z}_a$, $\bar{I}_b = \bar{V}_{bn}/\bar{Z}_b$, $\bar{I}_c = \bar{V}_{cn}/\bar{Z}_c$.</li>
+              <li>$\bar{I}_n = \bar{I}_a + \bar{I}_b + \bar{I}_c$ ($\bar{I}_n = 0$ si equilibrada).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Estrella ($\text{Y}$) sin neutro — Teorema de Millman</h4>
+            <ul>
+              <li><strong>Equilibrada:</strong> $h \equiv n \implies$ equivalente monofásico.</li>
+              <li><strong>Desequilibrada ($h \neq n$):</strong>
+                $$\bar{V}_{ah} = \frac{\bar{V}_{ab}\bar{Y}_b + \bar{V}_{ac}\bar{Y}_c}{\bar{Y}_a + \bar{Y}_b + \bar{Y}_c}$$
+              </li>
+              <li>$\bar{V}_{bh} = \bar{V}_{ah} + \bar{V}_{ba}$, $\bar{V}_{ch} = \bar{V}_{ah} + \bar{V}_{ca}$.</li>
+              <li><strong>Atención:</strong> no usar Millman si hay acoplamiento $X_m$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Carga en triángulo ($\Delta$)</h4>
+            <ul>
+              <li>Corrientes de fase: $\bar{I}_{ab} = \bar{V}_{ab}/\bar{Z}_{ab}$, etc. (tensión $U_L = U$).</li>
+              <li>Corrientes de línea: $\bar{I}_a = \bar{I}_{ab} - \bar{I}_{ca}$, $\bar{I}_b = \bar{I}_{bc} - \bar{I}_{ab}$, $\bar{I}_c = \bar{I}_{ca} - \bar{I}_{bc}$.</li>
+              <li><strong>Si es equilibrado:</strong> $\bar{I}_a = \sqrt{3}\,\bar{I}_{ab}\angle -30^\circ$ y $\bar{Z}_Y = \bar{Z}_\Delta / 3$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Circuito equivalente monofásico (cargas equilibradas)</h4>
+            <ul>
+              <li>Pasa cualquier $\Delta$ equilibrado a $\text{Y}$: $\bar{Z}_Y = \bar{Z}_\Delta / 3$.</li>
+              <li>Resuelve solo la fase $a$ con $\bar{V}_{an} = \frac{U_L}{\sqrt{3}}\angle 0^\circ$.</li>
+              <li>$\bar{I}_b = a^2\bar{I}_a$ ($-120^\circ$), $\bar{I}_c = a\bar{I}_a$ ($+120^\circ$).</li>
+              <li>Comprobación siempre en 3 hilos: $\bar{I}_a + \bar{I}_b + \bar{I}_c = 0$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

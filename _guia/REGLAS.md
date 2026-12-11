@@ -28,5 +28,12 @@ Lee este archivo + la plantilla correspondiente (`_guia/plantillas/`) + la ficha
   - `.box-error`: errores típicos que invalidan un problema.
 - **Formato listo para exportar a PDF A4:** no rompas tablas ni figuras entre páginas; en apuntes de teoría incluye siempre la sección final `.summary-sheet` condensada en 1 página A4.
 
+## 3b. Formato obligatorio para ejercicios y ejemplos resueltos (regla permanente)
+Siempre que se incluya un ejercicio o ejemplo resuelto (en apuntes de teoría, colecciones de ejercicios o exámenes), debe identificarse visualmente de inmediato como ejercicio y separar estrictamente en **3 bloques diferenciados** dentro de `<div class="problem-card">`:
+1. **Cabecera identificativa (`.problem-header`):** incluir siempre `<span class="problem-badge">Ejercicio</span>` junto al título (`<h3>`) y la etiqueta lateral (`.problem-points`).
+2. **Enunciado (`.statement`):** encabezado por `<div class="block-label">Enunciado</div>`. Contiene únicamente el planteamiento y datos proporcionados al alumno, sin mezclar pasos de solución.
+3. **Resolución (`.solution-body`):** encabezado por `<div class="block-label">Resolución paso a paso</div>` (puede ir directamente o dentro de `<details class="solution-toggle" open>`). Contiene las ecuaciones, sustituciones numéricas y el resultado destacado en `<div class="final-answer">`.
+4. **Explicación (`.explanation-box`):** encabezado por `<div class="block-label">Explicación e interpretación</div>`. Bloque separado al final del ejercicio que explica el razonamiento, el significado físico del resultado y errores frecuentes a evitar.
+
 ## 4. No tocar archivos antiguos sin orden explícita
 - No modifiques apuntes antiguos de otras asignaturas ni el portal (`index.html`, `app.js`, `styles.css`) cuando solo se pida generar un tema, ejercicio o examen nuevo.

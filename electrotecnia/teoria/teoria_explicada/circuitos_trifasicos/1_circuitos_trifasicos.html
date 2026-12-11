@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circuitos Trifásicos 1 — Justificación y Elementos | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Circuitos Trifásicos 1<br/>Justificación y Elementos</h2>
+      <p>Tema 3 (3.1 – 3.2) · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Justificación de los sistemas trifásicos</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 De tres sistemas monofásicos al trifásico</a></li>
+          <li><a href="#s1-2">1.2 Comparativa: monofásico vs. trifásico</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Elementos de un circuito trifásico</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Conductores: 3 hilos y 4 hilos</a></li>
+          <li><a href="#s2-2">2.2 Generador trifásico y relación de Chasles</a></li>
+          <li><a href="#s2-3">2.3 Clasificación: simétrico y equilibrado</a></li>
+          <li><a href="#s2-4">2.4 Referencia de ángulos y operador $a$</a></li>
+          <li><a href="#s2-5">2.5 Cargas en estrella ($\text{Y}$) y triángulo ($\Delta$)</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-3">3. Ejercicio resuelto de aplicación</a></li>
+      <li><a href="#quiz-1">Autoevaluación rápida</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Circuitos Trifásicos 1</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Circuitos Trifásicos en Régimen Permanente: Justificación y Elementos</h1>
+        <p class="doc-subtitle">Por qué se emplean sistemas trifásicos en potencia, relaciones entre tensiones de línea ($U_L$) y de fase ($U_F$), clasificación de generadores y configuraciones de carga en estrella ($\text{Y}$) y triángulo ($\Delta$).</p>
+      </header>
+
+      <!-- ======================== SECCIÓN 1 ======================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Justificación de los sistemas trifásicos</h2>
+
+        <h3 id="s1-1">1.1. De tres sistemas monofásicos independientes al sistema trifásico</h3>
+        <p>
+          Un <span class="cat-term">sistema trifàsic</span> (sistema trifásico) en régimen permanente sinusoidal puede entenderse inicialmente como la agrupación de tres circuitos monofásicos independientes —fases $A$, $B$ y $C$— alimentados por tres fuentes de tensión $\bar{E}_{AA'}$, $\bar{E}_{BB'}$ y $\bar{E}_{CC'}$ que suministran corriente a tres impedancias $\bar{Z}_A$, $\bar{Z}_B$ y $\bar{Z}_C$. Si operan de forma aislada, se requieren <strong>6 conductores</strong> ($A, A', B, B', C, C'$), circulando por cada circuito:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Corrientes en tres circuitos monofásicos independientes</span>
+          $$\bar{I}_A = \frac{\bar{E}_{AA'}}{\bar{Z}_A}, \qquad \bar{I}_B = \frac{\bar{E}_{BB'}}{\bar{Z}_B}, \qquad \bar{I}_C = \frac{\bar{E}_{CC'}}{\bar{Z}_C}$$
+        </div>
+
+        <p>
+          Al unir los terminales de retorno de los tres generadores en un único nudo común ($A' \equiv B' \equiv C' \equiv N$, denominado <strong>neutro</strong>) y unir igualmente los retornos de las tres cargas en un nudo $F$ conectado a $N$, el circuito pasa de necesitar 6 conductores a emplear únicamente <strong>4 conductores</strong> (las tres fases $A, B, C$ y el neutro $N$). La corriente de retorno por el conductor neutro cumple la Ley de Corrientes de Kirchhoff (LCK):
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Corriente por el conductor neutro</span>
+          $$\bar{I}_N = \bar{I}_A + \bar{I}_B + \bar{I}_C$$
+        </div>
+
+        <p>
+          La gran ventaja aparece cuando las tres fuentes tienen igual módulo y están desfasadas $120^\circ$ entre sí, y las tres cargas son idénticas ($\bar{Z}_A = \bar{Z}_B = \bar{Z}_C$): las tres corrientes tienen igual módulo y están desfasadas $120^\circ$, por lo que su suma fasorial se anula ($\bar{I}_N = 0\text{ A}$). En ese caso, <strong>el conductor neutro puede eliminarse</strong> y transportar la misma potencia trifásica con tan solo <strong>3 conductores</strong> en lugar de 6.
+        </p>
+
+        <figure>
+          <svg viewBox="0 0 760 270" width="100%" role="img" aria-label="Evolución de tres sistemas monofásicos a un sistema trifásico de 4 hilos">
+            <!-- Panel izquierdo: 3 monofásicos -->
+            <rect x="10" y="10" width="320" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="170" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">3 circuitos monofásicos (6 hilos)</text>
+            <!-- Circuito A -->
+            <circle cx="65" cy="75" r="14" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+            <text x="65" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">E_A</text>
+            <line x1="65" y1="61" x2="65" y2="52" stroke="#2563eb" stroke-width="2"/>
+            <line x1="65" y1="52" x2="255" y2="52" stroke="#2563eb" stroke-width="2"/>
+            <line x1="65" y1="89" x2="65" y2="98" stroke="#2563eb" stroke-width="2"/>
+            <line x1="65" y1="98" x2="255" y2="98" stroke="#2563eb" stroke-width="2"/>
+            <rect x="245" y="61" width="20" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <line x1="255" y1="52" x2="255" y2="61" stroke="#2563eb" stroke-width="2"/>
+            <line x1="255" y1="89" x2="255" y2="98" stroke="#2563eb" stroke-width="2"/>
+            <text x="282" y="79" font-size="11" font-weight="600" fill="#1e3a8a">Z_A</text>
+            <text x="155" y="48" font-size="10" fill="#2563eb">A (I_A →)</text>
+            <text x="155" y="110" font-size="10" fill="#64748b">A'</text>
+
+            <!-- Circuito B -->
+            <circle cx="65" cy="145" r="14" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+            <text x="65" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">E_B</text>
+            <line x1="65" y1="131" x2="65" y2="122" stroke="#dc2626" stroke-width="2"/>
+            <line x1="65" y1="122" x2="255" y2="122" stroke="#dc2626" stroke-width="2"/>
+            <line x1="65" y1="159" x2="65" y2="168" stroke="#dc2626" stroke-width="2"/>
+            <line x1="65" y1="168" x2="255" y2="168" stroke="#dc2626" stroke-width="2"/>
+            <rect x="245" y="131" width="20" height="28" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <line x1="255" y1="122" x2="255" y2="131" stroke="#dc2626" stroke-width="2"/>
+            <line x1="255" y1="159" x2="255" y2="168" stroke="#dc2626" stroke-width="2"/>
+            <text x="282" y="149" font-size="11" font-weight="600" fill="#991b1b">Z_B</text>
+            <text x="155" y="118" font-size="10" fill="#dc2626">B (I_B →)</text>
+            <text x="155" y="180" font-size="10" fill="#64748b">B'</text>
+
+            <!-- Circuito C -->
+            <circle cx="65" cy="215" r="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+            <text x="65" y="219" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">E_C</text>
+            <line x1="65" y1="201" x2="65" y2="192" stroke="#16a34a" stroke-width="2"/>
+            <line x1="65" y1="192" x2="255" y2="192" stroke="#16a34a" stroke-width="2"/>
+            <line x1="65" y1="229" x2="65" y2="238" stroke="#16a34a" stroke-width="2"/>
+            <line x1="65" y1="238" x2="255" y2="238" stroke="#16a34a" stroke-width="2"/>
+            <rect x="245" y="201" width="20" height="28" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <line x1="255" y1="192" x2="255" y2="201" stroke="#16a34a" stroke-width="2"/>
+            <line x1="255" y1="229" x2="255" y2="238" stroke="#16a34a" stroke-width="2"/>
+            <text x="282" y="219" font-size="11" font-weight="600" fill="#166534">Z_C</text>
+            <text x="155" y="188" font-size="10" fill="#16a34a">C (I_C →)</text>
+            <text x="155" y="250" font-size="10" fill="#64748b">C'</text>
+
+            <!-- Flecha central -->
+            <path d="M342 135 L378 135 L378 125 L398 140 L378 155 L378 145 L342 145 Z" fill="#1d4ed8"/>
+
+            <!-- Panel derecho: Trifásico 4 hilos -->
+            <rect x="410" y="10" width="340" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="580" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Sistema trifásico (4 hilos: A, B, C y N)</text>
+
+            <!-- Generador agrupado -->
+            <rect x="425" y="48" width="90" height="192" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="470" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">GENERADOR</text>
+            <!-- Barra común N generador -->
+            <line x1="442" y1="75" x2="442" y2="215" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="442" cy="135" r="3.5" fill="#334155"/>
+
+            <!-- Fuentes A, B, C -->
+            <line x1="442" y1="75" x2="466" y2="75" stroke="#2563eb" stroke-width="2"/>
+            <circle cx="480" cy="75" r="14" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+            <text x="480" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb">E_AN</text>
+            <line x1="494" y1="75" x2="640" y2="75" stroke="#2563eb" stroke-width="2"/>
+
+            <line x1="442" y1="125" x2="466" y2="125" stroke="#dc2626" stroke-width="2"/>
+            <circle cx="480" cy="125" r="14" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+            <text x="480" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">E_BN</text>
+            <line x1="494" y1="125" x2="640" y2="125" stroke="#dc2626" stroke-width="2"/>
+
+            <line x1="442" y1="175" x2="466" y2="175" stroke="#16a34a" stroke-width="2"/>
+            <circle cx="480" cy="175" r="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+            <text x="480" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">E_CN</text>
+            <line x1="494" y1="175" x2="640" y2="175" stroke="#16a34a" stroke-width="2"/>
+
+            <!-- Conductor Neutro -->
+            <line x1="442" y1="215" x2="718" y2="215" stroke="#334155" stroke-width="2.5"/>
+            <text x="575" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">← N : I_N = I_A + I_B + I_C</text>
+
+            <!-- Etiquetas líneas -->
+            <text x="570" y="69" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2563eb">A (I_A →)</text>
+            <text x="570" y="119" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dc2626">B (I_B →)</text>
+            <text x="570" y="169" text-anchor="middle" font-size="10.5" font-weight="600" fill="#16a34a">C (I_C →)</text>
+
+            <!-- Carga agrupada -->
+            <rect x="630" y="48" width="108" height="192" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="684" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">CARGA</text>
+
+            <!-- Impedancias -->
+            <rect x="640" y="65" width="42" height="20" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="661" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Z_A</text>
+            <line x1="682" y1="75" x2="718" y2="75" stroke="#2563eb" stroke-width="2"/>
+
+            <rect x="640" y="115" width="42" height="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="661" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Z_B</text>
+            <line x1="682" y1="125" x2="718" y2="125" stroke="#dc2626" stroke-width="2"/>
+
+            <rect x="640" y="165" width="42" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="661" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Z_C</text>
+            <line x1="682" y1="175" x2="718" y2="175" stroke="#16a34a" stroke-width="2"/>
+
+            <!-- Barra común F (= N) carga -->
+            <line x1="718" y1="75" x2="718" y2="215" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="718" cy="125" r="3.5" fill="#334155"/>
+            <text x="729" y="129" font-size="10" font-weight="700" fill="#334155">F</text>
+          </svg>
+          <figcaption>Figura 1. Paso de tres circuitos monofásicos independientes (6 conductores) a un sistema trifásico de 4 hilos con neutro común $N$.</figcaption>
+        </figure>
+
+        <h3 id="s1-2">1.2. Comparativa: circuitos monofásicos frente a trifásicos</h3>
+        <p>
+          La elección entre suministro monofásico o trifásico responde a criterios técnicos y económicos claros:
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Sistema</th>
+              <th>Ventajas principales</th>
+              <th>Ámbito típico de uso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Monofásico</strong><br/>(2 hilos: fase + neutro)</td>
+              <td>
+                <ul>
+                  <li>Instalaciones más baratas para potencias pequeñas.</li>
+                  <li>Fáciles de entender, proteger e instalar.</li>
+                </ul>
+              </td>
+              <td>Viviendas, alumbrado, pequeños electrodomésticos y tomas de corriente de baja potencia.</td>
+            </tr>
+            <tr>
+              <td><strong>Trifásico</strong><br/>(3 o 4 hilos)</td>
+              <td>
+                <ul>
+                  <li><strong>Mayor capacidad de transmisión de potencia</strong> por unidad de peso de conductor (menor sección de cobre).</li>
+                  <li><strong>Potencia instantánea constante</strong>, $p(t) = \text{cte.}$, en sistemas equilibrados (evita vibraciones y pulsaciones de par).</li>
+                  <li><strong>Generación natural de campos magnéticos rotatorios</strong> en máquinas eléctricas (motores de inducción y síncronos).</li>
+                </ul>
+              </td>
+              <td>Generación, transporte y distribución de energía eléctrica; motores industriales y grandes receptores.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física: potencia instantánea constante</div>
+          <p>
+            En un circuito monofásico, la potencia instantánea $p(t)$ oscila al doble de la frecuencia de red ($2\omega$), pasando dos veces por cero en cada ciclo. En un sistema trifásico equilibrado, la suma de las tres potencias instantáneas $p_A(t) + p_B(t) + p_C(t)$ cancela exactamente los términos oscilantes a $2\omega$, entregando una potencia total constante $p(t) = P = 3 U_F I_F \cos\varphi = \sqrt{3}\, U_L I_L \cos\varphi$. Esto proporciona un par mecánico suave en los motores eléctricos.
+          </p>
+        </div>
+      </section>
+
+      <!-- ======================== SECCIÓN 2 ======================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Elementos de un circuito trifásico</h2>
+
+        <h3 id="s2-1">2.1. Conductores: sistemas de 3 hilos y de 4 hilos</h3>
+        <p>
+          Una red trifásica de baja o media tensión dispone de tres conductores activos o <strong>fases</strong> ($A, B, C$, también denotadas $a, b, c$ o $L_1, L_2, L_3$) y, opcionalmente, un cuarto conductor denominado <strong>neutro</strong> ($N$ o $n$):
+        </p>
+        <ul>
+          <li><strong>Circuito trifásico de 3 hilos ($A, B, C$):</strong> usado en transporte de alta tensión y alimentación directa de cargas trifásicas equilibradas (como motores trifásicos).</li>
+          <li><strong>Circuito trifásico de 4 hilos ($A, B, C$ y $N$):</strong> usado en distribución de baja tensión ($400 / 230\text{ V}$ en Europa), ya que permite alimentar simultáneamente cargas trifásicas (entre fases, a $U_L = 400\text{ V}$) y cargas monofásicas (entre una fase y el neutro, a $U_F = 230\text{ V}$, como iluminación o enchufes).</li>
+        </ul>
+
+        <div class="box box-industry">
+          <div class="box-title">Contexto industrial: red europea de baja tensión</div>
+          <p>
+            En España y la Unión Europea (norma UNE-EN 50160), la red trifásica de baja tensión tiene una <strong>tensión de línea</strong> nominal $U_L = 400\text{ V}$ (antiguamente $380\text{ V}$, todavía presente en algunos enunciados de exámenes) y una <strong>tensión de fase</strong> $U_F = 400/\sqrt{3} \approx 230\text{ V}$ a $f = 50\text{ Hz}$. Por eso el enchufe doméstico da $230\text{ V}$ (fase–neutro) y un motor trifásico industrial se conecta a $400\text{ V}$ (entre fases).
+          </p>
+        </div>
+
+        <h3 id="s2-2">2.2. Generador trifásico y relación de Chasles</h3>
+        <p>
+          En los bornes de un generador trifásico con cuatro salidas ($a, b, c$ y neutro $n$) se definen dos conjuntos fundamentales de tensiones fasoriales:
+        </p>
+        <ul>
+          <li><strong>Tensiones de línea</strong> (<span class="cat-term">tensions de línia</span> o compuestas): diferencias de potencial entre dos conductores de fase: $\bar{V}_{ab}$, $\bar{V}_{bc}$, $\bar{V}_{ca}$. Su módulo eficaz en un sistema simétrico se denota $U_L$ (o simplemente $U$).</li>
+          <li><strong>Tensiones de fase</strong> (<span class="cat-term">tensions de fase</span> o simples): diferencias de potencial entre cada fase y el neutro: $\bar{V}_{an}$, $\bar{V}_{bn}$, $\bar{V}_{cn}$. Su módulo eficaz en un sistema simétrico y equilibrado es $U_F = U/\sqrt{3}$.</li>
+        </ul>
+        <p>
+          Por definición de diferencia de potencial ($\bar{V}_{xy} = \bar{V}_x - \bar{V}_y$), las tensiones cumplen siempre la <strong>relación de Chasles</strong> («juego de letras»), con independencia de si el generador es equilibrado o no:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Relación de Chasles (válida para cualquier generador trifásico)</span>
+          $$\bar{V}_{ab} + \bar{V}_{bc} + \bar{V}_{ca} = 0$$
+          $$\bar{V}_{ab} = \bar{V}_{an} - \bar{V}_{bn}, \qquad \bar{V}_{bc} = \bar{V}_{bn} - \bar{V}_{cn}, \qquad \bar{V}_{ca} = \bar{V}_{cn} - \bar{V}_{an}$$
+        </div>
+
+        <p>
+          Geométricamente, $\bar{V}_{ab} + \bar{V}_{bc} + \bar{V}_{ca} = 0$ significa que las tres tensiones de línea forman <strong>siempre un triángulo cerrado</strong> de vértices $a, b, c$. El punto neutro $n$ puede situarse en cualquier posición respecto al triángulo (y en particular respecto a su centro de masa o baricentro $g$).
+        </p>
+
+        <h3 id="s2-3">2.3. Clasificación del generador: simétrico vs. equilibrado</h3>
+        <p>
+          En Electrotecnia (ETSEIB) se distinguen con rigor dos propiedades independientes del sistema de tensiones (y análogamente de un sistema de corrientes):
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de generador</th>
+              <th>Condición matemática</th>
+              <th>Interpretación geométrica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Simétrico</strong></td>
+              <td>$V_{ab} = V_{bc} = V_{ca} = U$</td>
+              <td>El triángulo de tensiones de línea $abc$ es <strong>equilátero</strong> de lado $U$ (aunque $n$ no coincida con el centro $g$).</td>
+            </tr>
+            <tr>
+              <td><strong>Equilibrado</strong></td>
+              <td>$\bar{V}_{an} + \bar{V}_{bn} + \bar{V}_{cn} = 0$</td>
+              <td>El neutro $n$ coincide con el baricentro $g$ del triángulo ($n \equiv g$), aunque el triángulo no sea equilátero.</td>
+            </tr>
+            <tr>
+              <td><strong>Simétrico y equilibrado</strong></td>
+              <td>$V_{ab} = V_{bc} = V_{ca} = U$<br/>y $\bar{V}_{an} + \bar{V}_{bn} + \bar{V}_{cn} = 0$</td>
+              <td>Triángulo <strong>equilátero</strong> con $n \equiv g$. Las tres tensiones de fase tienen igual módulo $U_F = U/\sqrt{3}$ y están desfasadas $120^\circ$.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box box-exam">
+          <div class="box-title">Clave de examen: distinción entre simétrico y equilibrado</div>
+          <p>
+            No confundas ambos conceptos: un sistema de tres fasores es <strong>equilibrado</strong> cuando su suma vectorial es cero ($\bar{X}_a + \bar{X}_b + \bar{X}_c = 0$), y es <strong>simétrico</strong> cuando sus módulos son iguales y están desfasados $120^\circ$ (o, en tensiones de línea, forman triángulo equilátero). Por ejemplo, las corrientes de línea en una carga desequilibrada en estrella sin neutro son <em>no simétricas pero sí equilibradas</em> (ya que $\bar{I}_a + \bar{I}_b + \bar{I}_c = 0$).
+          </p>
+        </div>
+
+        <h3 id="s2-4">2.4. Referencia de ángulos (secuencia directa) y operador $a$</h3>
+        <p>
+          Salvo que un enunciado indique secuencia inversa, en los problemas de la asignatura trabajamos con un generador <strong>simétrico y equilibrado de secuencia directa (o positiva)</strong> (<span class="cat-term">seqüència directa</span>, orden de paso $a - b - c$), tomando la tensión de fase $\bar{V}_{an}$ como origen de ángulos ($0^\circ$). Para expresar giros de $120^\circ$ se define el operador fasorial $a$:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Operador de giro $a$</span>
+          $$a = 1\angle 120^\circ = -\frac{1}{2} + j\frac{\sqrt{3}}{2}, \qquad a^2 = 1\angle -120^\circ = -\frac{1}{2} - j\frac{\sqrt{3}}{2}, \qquad 1 + a + a^2 = 0$$
+        </div>
+
+        <p>
+          Con esta referencia estándar, las <strong>tensiones de fase</strong> ($U_F = U/\sqrt{3}$) y las <strong>tensiones de línea</strong> ($U_L = U$) quedan completamente determinadas:
+        </p>
+
+        <div class="eq-card">
+          <span class="eq-label">Tensiones de fase ($U_F = U/\sqrt{3}$) y de línea ($U_L = U$) en secuencia directa</span>
+          $$\begin{aligned}
+            \bar{V}_{an} &= \frac{U}{\sqrt{3}}\angle 0^\circ & \bar{V}_{ab} &= U\angle 30^\circ = \sqrt{3}\,\bar{V}_{an}\angle 30^\circ \\
+            \bar{V}_{bn} &= \frac{U}{\sqrt{3}}\angle -120^\circ = a^2\bar{V}_{an} & \bar{V}_{bc} &= U\angle -90^\circ = a^2\bar{V}_{ab} \\
+            \bar{V}_{cn} &= \frac{U}{\sqrt{3}}\angle 120^\circ = a\bar{V}_{an} & \bar{V}_{ca} &= U\angle 150^\circ = a\bar{V}_{ab}
+          \end{aligned}$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 700 280" width="100%" role="img" aria-label="Diagrama fasorial de tensiones de fase y de línea en secuencia directa">
+            <defs>
+              <marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <polygon points="0 0, 8 3.5, 0 7" fill="#dc2626"/>
+              </marker>
+              <marker id="arr-brown" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <polygon points="0 0, 8 3.5, 0 7" fill="#7c2d12"/>
+              </marker>
+            </defs>
+
+            <!-- Ejes de referencia ligeros -->
+            <line x1="60" y1="140" x2="360" y2="140" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"/>
+            <line x1="190" y1="20" x2="190" y2="260" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"/>
+
+            <!-- Vértices del triángulo equilátero centrado en n=(190,140), radio R=110 -->
+            <!-- a = (300, 140), c = (135, 44.7), b = (135, 235.3) -->
+            <!-- Tensiones de línea (rojo): V_ab va de b hacia a, V_bc de c hacia b, V_ca de a hacia c -->
+            <line x1="135" y1="235" x2="296" y2="142" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+            <line x1="135" y1="45" x2="135" y2="230" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+            <line x1="300" y1="140" x2="139" y2="47" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+
+            <!-- Tensiones de fase (marrón): desde n=(190,140) hacia a, b, c -->
+            <line x1="190" y1="140" x2="294" y2="140" stroke="#7c2d12" stroke-width="2.4" marker-end="url(#arr-brown)"/>
+            <line x1="190" y1="140" x2="138" y2="230" stroke="#7c2d12" stroke-width="2.4" marker-end="url(#arr-brown)"/>
+            <line x1="190" y1="140" x2="138" y2="50" stroke="#7c2d12" stroke-width="2.4" marker-end="url(#arr-brown)"/>
+
+            <!-- Punto n -->
+            <circle cx="190" cy="140" r="4" fill="#1e293b"/>
+            <text x="176" y="145" font-size="13" font-weight="700" fill="#1e293b">n</text>
+
+            <!-- Etiquetas vértices -->
+            <text x="308" y="144" font-size="14" font-weight="700" fill="#1e293b">a</text>
+            <text x="122" y="246" font-size="14" font-weight="700" fill="#1e293b">b</text>
+            <text x="122" y="42" font-size="14" font-weight="700" fill="#1e293b">c</text>
+
+            <!-- Etiquetas fasores -->
+            <text x="238" y="132" font-size="12" font-weight="700" fill="#7c2d12">V_an (0°)</text>
+            <text x="168" y="200" font-size="11.5" font-weight="700" fill="#7c2d12">V_bn (-120°)</text>
+            <text x="166" y="88" font-size="11.5" font-weight="700" fill="#7c2d12">V_cn (+120°)</text>
+
+            <text x="228" y="206" font-size="12" font-weight="700" fill="#dc2626">V_ab (+30°)</text>
+            <text x="64" y="145" font-size="12" font-weight="700" fill="#dc2626">V_bc (-90°)</text>
+            <text x="228" y="80" font-size="12" font-weight="700" fill="#dc2626">V_ca (+150°)</text>
+
+            <!-- Arco 30° en b -->
+            <line x1="135" y1="235" x2="185" y2="235" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+            <path d="M 168 235 A 33 33 0 0 0 163 219" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+            <text x="172" y="229" font-size="10.5" fill="#dc2626">30°</text>
+
+            <!-- Panel explicativo derecho -->
+            <rect x="385" y="28" width="295" height="224" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="405" y="54" font-size="13" font-weight="700" fill="#0f172a">Relaciones clave (sec. directa)</text>
+            <text x="405" y="80" font-size="12" fill="#334155">• Módulo línea / fase:</text>
+            <text x="420" y="99" font-size="12.5" font-weight="700" fill="#dc2626">U_L = √3 · U_F   (U_F = U / √3)</text>
+            <text x="405" y="125" font-size="12" fill="#334155">• Adelanto de la tensión de línea:</text>
+            <text x="420" y="144" font-size="12.5" font-weight="700" fill="#1d4ed8">V_ab adelanta +30° a V_an</text>
+            <text x="405" y="170" font-size="12" fill="#334155">• Tensiones opuestas (Chasles):</text>
+            <text x="420" y="189" font-size="12" font-weight="600" fill="#334155">V_ac = -V_ca = U ∠ -30°</text>
+            <text x="420" y="208" font-size="12" font-weight="600" fill="#334155">V_ba = -V_ab = U ∠ -150°</text>
+            <text x="405" y="234" font-size="11.5" fill="#64748b">Regla práctica: la flecha de V_xy apunta hacia x.</text>
+          </svg>
+          <figcaption>Figura 2. Diagrama fasorial de un generador trifásico simétrico y equilibrado de secuencia directa ($a-b-c$) con $\bar{V}_{an}$ en el origen de fases ($0^\circ$).</figcaption>
+        </figure>
+
+        <div class="box box-error">
+          <div class="box-title">Error frecuente: confundir tensión nominal de línea con tensión de fase</div>
+          <p>
+            Cuando un enunciado dice simplemente <em>«red trifásica de $400\text{ V}$»</em> (o $380\text{ V}$, $20\text{ kV}$, etc.) sin especificar más, <strong>siempre se refiere a la tensión eficaz de línea $U_L = U$</strong>. La tensión de fase será $U_F = U/\sqrt{3}$ ($230{,}9\text{ V}$ para $400\text{ V}$, o $219{,}4\text{ V}$ para $380\text{ V}$). Olvidar el factor $\sqrt{3}$ al calcular corrientes en una carga en estrella invalida el problema completo.
+          </p>
+        </div>
+
+        <h3 id="s2-5">2.5. Cargas trifásicas: configuración en estrella ($\text{Y}$) y en triángulo ($\Delta$)</h3>
+        <p>
+          Una carga trifásica está compuesta por tres impedancias que pueden conectarse a la red de dos formas fundamentales:
+        </p>
+        <ul>
+          <li>
+            <strong>Configuración en estrella ($\text{Y}$)</strong> (<span class="cat-term">connexió en estrella</span>): un extremo de cada impedancia ($\bar{Z}_a, \bar{Z}_b, \bar{Z}_c$) se conecta a una fase de la red ($a, b, c$) y los otros tres extremos se unen en un punto común llamado <strong>neutro de la carga</strong> ($h$). Este punto $h$ puede conectarse al neutro del generador $n$ (interruptor $S$ cerrado, sistema de 4 hilos) o dejarse aislado/flotante (interruptor $S$ abierto, sistema de 3 hilos).
+          </li>
+          <li>
+            <strong>Configuración en triángulo ($\Delta$ o $\text{D}$)</strong> (<span class="cat-term">connexió en triangle</span>): las tres impedancias ($\bar{Z}_{ab}, \bar{Z}_{bc}, \bar{Z}_{ca}$) se conectan directamente entre pares de fases, formando un lazo cerrado sin conexión al conductor neutro.
+          </li>
+        </ul>
+
+        <div class="eq-card">
+          <span class="eq-label">Condición de carga equilibrada (<span class="cat-term">càrrega equilibrada</span>)</span>
+          $$\text{Estrella equilibrada: }\bar{Z}_a = \bar{Z}_b = \bar{Z}_c = \bar{Z}_Y \qquad\qquad \text{Triángulo equilibrado: }\bar{Z}_{ab} = \bar{Z}_{bc} = \bar{Z}_{ca} = \bar{Z}_\Delta$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 760 250" width="100%" role="img" aria-label="Esquema de carga en estrella Y con interruptor de neutro S y carga en triángulo Delta">
+            <!-- Líneas de alimentación superiores -->
+            <line x1="50" y1="30" x2="730" y2="30" stroke="#1d4ed8" stroke-width="2.2"/>
+            <line x1="50" y1="54" x2="730" y2="54" stroke="#1d4ed8" stroke-width="2.2"/>
+            <line x1="50" y1="78" x2="730" y2="78" stroke="#1d4ed8" stroke-width="2.2"/>
+            <line x1="50" y1="102" x2="400" y2="102" stroke="#475569" stroke-width="2" stroke-dasharray="6 3"/>
+
+            <circle cx="50" cy="30" r="4" fill="#1e293b"/><text x="32" y="34" font-size="13" font-weight="700" fill="#1e293b">a</text>
+            <circle cx="50" cy="54" r="4" fill="#1e293b"/><text x="32" y="58" font-size="13" font-weight="700" fill="#1e293b">b</text>
+            <circle cx="50" cy="78" r="4" fill="#1e293b"/><text x="32" y="82" font-size="13" font-weight="700" fill="#1e293b">c</text>
+            <circle cx="50" cy="102" r="4" fill="#475569"/><text x="32" y="106" font-size="13" font-weight="700" fill="#475569">n</text>
+            <text x="72" y="47" font-size="12" font-weight="700" fill="#dc2626">U_L = U</text>
+
+            <!-- PANEL IZQUIERDO: ESTRELLA (Y) -->
+            <text x="230" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Configuración en Estrella (Y)</text>
+            <!-- Bajadas a, b, c -->
+            <circle cx="190" cy="30" r="3.5" fill="#1d4ed8"/>
+            <line x1="190" y1="30" x2="190" y2="140" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="180" y="140" width="20" height="44" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="166" y="166" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e3a8a">Z_a</text>
+            <line x1="190" y1="184" x2="190" y2="206" stroke="#1d4ed8" stroke-width="2"/>
+
+            <circle cx="255" cy="54" r="3.5" fill="#1d4ed8"/>
+            <line x1="255" y1="54" x2="255" y2="140" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="245" y="140" width="20" height="44" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="236" y="166" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e3a8a">Z_b</text>
+            <line x1="255" y1="184" x2="255" y2="206" stroke="#1d4ed8" stroke-width="2"/>
+
+            <circle cx="320" cy="78" r="3.5" fill="#1d4ed8"/>
+            <line x1="320" y1="78" x2="320" y2="140" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="310" y="140" width="20" height="44" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="301" y="166" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e3a8a">Z_c</text>
+            <line x1="320" y1="184" x2="320" y2="206" stroke="#1d4ed8" stroke-width="2"/>
+
+            <!-- Punto común h e interruptor S -->
+            <line x1="125" y1="206" x2="320" y2="206" stroke="#1d4ed8" stroke-width="2.4"/>
+            <circle cx="255" cy="206" r="4" fill="#dc2626"/>
+            <text x="264" y="220" font-size="12" font-weight="700" fill="#dc2626">h (neutro carga)</text>
+
+            <circle cx="125" cy="102" r="3.5" fill="#475569"/>
+            <line x1="125" y1="102" x2="125" y2="144" stroke="#475569" stroke-width="2"/>
+            <circle cx="125" cy="144" r="3" fill="#475569"/>
+            <line x1="125" y1="176" x2="112" y2="148" stroke="#dc2626" stroke-width="2.2"/>
+            <circle cx="125" cy="176" r="3" fill="#475569"/>
+            <line x1="125" y1="176" x2="125" y2="206" stroke="#475569" stroke-width="2"/>
+            <text x="104" y="166" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">S</text>
+
+            <!-- PANEL DERECHO: TRIÁNGULO (Delta) -->
+            <text x="580" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Configuración en Triángulo (Δ)</text>
+            <!-- Bajadas a, b, c -->
+            <circle cx="485" cy="30" r="3.5" fill="#1d4ed8"/>
+            <line x1="485" y1="30" x2="485" y2="200" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="580" cy="54" r="3.5" fill="#1d4ed8"/>
+            <line x1="580" y1="54" x2="580" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="675" cy="78" r="3.5" fill="#1d4ed8"/>
+            <line x1="675" y1="78" x2="675" y2="200" stroke="#1d4ed8" stroke-width="2"/>
+
+            <!-- Z_ab entre a y b -->
+            <line x1="485" y1="148" x2="512" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="512" y="138" width="42" height="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="533" y="131" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Z_ab</text>
+            <line x1="554" y1="148" x2="580" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="485" cy="148" r="3.5" fill="#1d4ed8"/>
+            <circle cx="580" cy="148" r="3.5" fill="#1d4ed8"/>
+
+            <!-- Z_bc entre b y c -->
+            <line x1="580" y1="148" x2="607" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="607" y="138" width="42" height="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="628" y="131" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Z_bc</text>
+            <line x1="649" y1="148" x2="675" y2="148" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="675" cy="148" r="3.5" fill="#1d4ed8"/>
+
+            <!-- Z_ca entre c y a -->
+            <line x1="485" y1="200" x2="559" y2="200" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="559" y="190" width="42" height="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="580" y="183" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Z_ca</text>
+            <line x1="601" y1="200" x2="675" y2="200" stroke="#1d4ed8" stroke-width="2"/>
+          </svg>
+          <figcaption>Figura 3. Conexión de una carga trifásica en estrella ($\text{Y}$) con interruptor de neutro $S$ (izquierda) y en triángulo ($\Delta$, derecha).</figcaption>
+        </figure>
+      </section>
+
+      <!-- ======================== SECCIÓN 3 ======================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Ejercicio resuelto de aplicación</h2>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Fasores de tensión de fase y de línea en una red de 400 V</h3>
+            <span class="problem-points">Aplicación directa</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>
+              Una red trifásica simétrica y equilibrada de secuencia directa ($a-b-c$) tiene una tensión nominal de línea $U_L = 400\text{ V}$. Tomando $\bar{V}_{an}$ como referencia de fase ($0^\circ$):
+            </p>
+            <ol>
+              <li>Determina los fasores de las tres tensiones de fase ($\bar{V}_{an}, \bar{V}_{bn}, \bar{V}_{cn}$).</li>
+              <li>Obtén los fasores de las tres tensiones de línea ($\bar{V}_{ab}, \bar{V}_{bc}, \bar{V}_{ca}$) aplicando la relación de Chasles y comprueba que $\bar{V}_{ab} + \bar{V}_{bc} + \bar{V}_{ca} = 0$.</li>
+            </ol>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensiones de fase ($U_F = U_L / \sqrt{3}$):</strong></p>
+            <p>Calculamos primero el módulo eficaz de la tensión de fase:</p>
+            $$U_F = \frac{U_L}{\sqrt{3}} = \frac{400}{\sqrt{3}} \approx 230{,}94\text{ V}$$
+            <p>En secuencia directa con $\bar{V}_{an}$ en $0^\circ$, cada fase retrasa $120^\circ$ respecto a la anterior:</p>
+            $$\bar{V}_{an} = 230{,}94\angle 0^\circ\text{ V}, \qquad \bar{V}_{bn} = 230{,}94\angle -120^\circ\text{ V}, \qquad \bar{V}_{cn} = 230{,}94\angle 120^\circ\text{ V}$$
+
+            <p><strong>2. Tensiones de línea mediante la relación de Chasles:</strong></p>
+            $$\bar{V}_{ab} = \bar{V}_{an} - \bar{V}_{bn} = 230{,}94\angle 0^\circ - 230{,}94\angle -120^\circ = 230{,}94\left[1 - \left(-\tfrac{1}{2} - j\tfrac{\sqrt{3}}{2}\right)\right]$$
+            $$\bar{V}_{ab} = 230{,}94\left(\frac{3}{2} + j\frac{\sqrt{3}}{2}\right) = 230{,}94\cdot\sqrt{3}\angle 30^\circ = 400\angle 30^\circ\text{ V}$$
+            <p>Aplicando el operador $a = 1\angle 120^\circ$ (y $a^2 = 1\angle -120^\circ$):</p>
+            $$\bar{V}_{bc} = a^2\bar{V}_{ab} = 400\angle -90^\circ\text{ V}, \qquad \bar{V}_{ca} = a\bar{V}_{ab} = 400\angle 150^\circ\text{ V}$$
+            <p>Comprobación de la suma:</p>
+            $$\bar{V}_{ab} + \bar{V}_{bc} + \bar{V}_{ca} = \bar{V}_{ab}(1 + a^2 + a) = 400\angle 30^\circ \cdot 0 = 0\text{ V}$$
+
+            <div class="final-answer">
+              <strong>Resultado:</strong> Tensiones de fase: $\bar{V}_{an} = 230{,}9\angle 0^\circ\text{ V}$, $\bar{V}_{bn} = 230{,}9\angle -120^\circ\text{ V}$, $\bar{V}_{cn} = 230{,}9\angle 120^\circ\text{ V}$. Tensiones de línea: $\bar{V}_{ab} = 400\angle 30^\circ\text{ V}$, $\bar{V}_{bc} = 400\angle -90^\circ\text{ V}$, $\bar{V}_{ca} = 400\angle 150^\circ\text{ V}$.
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>
+              El factor $\sqrt{3}$ y el adelanto de $+30^\circ$ de $\bar{V}_{ab}$ sobre $\bar{V}_{an}$ proceden directamente de la resta vectorial de dos fasores de igual módulo separados $120^\circ$. Memorizar esta tabla estándar de ángulos ($0^\circ, -120^\circ, 120^\circ$ para fase; $30^\circ, -90^\circ, 150^\circ$ para línea) ahorra tiempo y evita errores de signo al resolver circuitos en estrella y en triángulo. Recuerda además que $\bar{V}_{ac} = -\bar{V}_{ca} = 400\angle -30^\circ\text{ V}$, muy usada en el Teorema de Millman.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== QUIZ ======================== -->
+      <section id="quiz-1">
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Fundamentos de Circuitos Trifásicos</h4>
+          <details>
+            <summary>1. ¿Por qué en un sistema trifásico equilibrado se puede prescindir del conductor neutro?</summary>
+            <div class="quiz-ans">Porque las tres corrientes de fase tienen igual módulo y están desfasadas $120^\circ$ entre sí, por lo que su suma fasorial es nula ($\bar{I}_N = \bar{I}_A + \bar{I}_B + \bar{I}_C = 0$). Al no circular corriente por el neutro, puede suprimirse y operar con 3 hilos.</div>
+          </details>
+          <details>
+            <summary>2. Si un generador trifásico cumple $V_{ab} = V_{bc} = V_{ca} = 400\text{ V}$, ¿es necesariamente equilibrado?</summary>
+            <div class="quiz-ans">No necesariamente. Esa condición garantiza que el generador es <strong>simétrico</strong> (triángulo equilátero), pero para ser además <strong>equilibrado</strong> debe cumplirse $\bar{V}_{an} + \bar{V}_{bn} + \bar{V}_{cn} = 0$, es decir, que el neutro $n$ coincida con el centro de masa $g$ del triángulo.</div>
+          </details>
+          <details>
+            <summary>3. En secuencia directa con $\bar{V}_{an} = \frac{U}{\sqrt{3}}\angle 0^\circ$, ¿cuál es el ángulo de $\bar{V}_{ac}$?</summary>
+            <div class="quiz-ans">Como $\bar{V}_{ca} = U\angle 150^\circ$, su opuesta es $\bar{V}_{ac} = -\bar{V}_{ca} = U\angle (150^\circ - 180^\circ) = U\angle -30^\circ$.</div>
+          </details>
+          <details>
+            <summary>4. ¿Qué tensión soporta cada impedancia en una carga conectada en triángulo ($\Delta$) frente a una en estrella ($\text{Y}$) con neutro conectado?</summary>
+            <div class="quiz-ans">En <strong>triángulo ($\Delta$)</strong> cada impedancia queda sometida directamente a la <strong>tensión de línea $U_L = U$</strong>. En <strong>estrella ($\text{Y}$) con neutro conectado</strong> (o equilibrada), cada impedancia queda sometida a la <strong>tensión de fase $U_F = U/\sqrt{3}$</strong>.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ======================== FICHA RESUMEN ======================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Circuitos Trifásicos 1 — Repaso rápido de examen
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Ventajas del sistema trifásico</h4>
+            <ul>
+              <li>Paso de 6 hilos (3 monofásicos) a 4 hilos ($A, B, C, N$) o 3 hilos ($A, B, C$ si $\bar{I}_N = 0$).</li>
+              <li>Mayor capacidad de transmisión de potencia con menos cobre.</li>
+              <li>Potencia instantánea constante $p(t) = \text{cte.}$ en régimen equilibrado.</li>
+              <li>Generación de campos magnéticos rotatorios en máquinas eléctricas.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Relación de Chasles y clasificación</h4>
+            <ul>
+              <li><strong>Siempre:</strong> $\bar{V}_{ab} + \bar{V}_{bc} + \bar{V}_{ca} = 0$ y $\bar{V}_{ab} = \bar{V}_{an} - \bar{V}_{bn}$.</li>
+              <li><strong>Simétrico:</strong> $V_{ab} = V_{bc} = V_{ca} = U$ (triángulo equilátero).</li>
+              <li><strong>Equilibrado:</strong> $\bar{V}_{an} + \bar{V}_{bn} + \bar{V}_{cn} = 0$ ($n \equiv g$).</li>
+              <li><strong>Operador $a$:</strong> $a = 1\angle 120^\circ$, $a^2 = 1\angle -120^\circ$, $1 + a + a^2 = 0$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Tabla de tensiones (secuencia directa)</h4>
+            <ul>
+              <li><strong>Tensiones de fase ($U_F = U/\sqrt{3}$):</strong><br/>$\bar{V}_{an} = \frac{U}{\sqrt{3}}\angle 0^\circ$, $\bar{V}_{bn} = \frac{U}{\sqrt{3}}\angle -120^\circ$, $\bar{V}_{cn} = \frac{U}{\sqrt{3}}\angle 120^\circ$.</li>
+              <li><strong>Tensiones de línea ($U_L = U$):</strong><br/>$\bar{V}_{ab} = U\angle 30^\circ$, $\bar{V}_{bc} = U\angle -90^\circ$, $\bar{V}_{ca} = U\angle 150^\circ$.</li>
+              <li><strong>Útiles para Millman:</strong> $\bar{V}_{ac} = U\angle -30^\circ$, $\bar{V}_{ba} = U\angle -150^\circ$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Cargas y trampas de examen</h4>
+            <ul>
+              <li><strong>Estrella ($\text{Y}$):</strong> $\bar{Z}_a, \bar{Z}_b, \bar{Z}_c$ con neutro $h$. Equilibrada si $\bar{Z}_a = \bar{Z}_b = \bar{Z}_c = \bar{Z}_Y$.</li>
+              <li><strong>Triángulo ($\Delta$):</strong> $\bar{Z}_{ab}, \bar{Z}_{bc}, \bar{Z}_{ca}$ entre fases. Equilibrada si $\bar{Z}_{ab} = \bar{Z}_{bc} = \bar{Z}_{ca} = \bar{Z}_\Delta$.</li>
+              <li><strong>Trampa:</strong> «Red de $400\text{ V}$» siempre significa $U_L = 400\text{ V}$ ($U_F = 230{,}9\text{ V}$).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
