@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 3.3 — Criteris de Fallada Elàstica | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · ETSEIB (UPC)</span>
+      <h2>Tema 3.3<br/>Criteris de Fallada</h2>
+      <p>Seguridad, Rankine, Tresca, von Mises, Mohr-Coulomb y Tsai-Wu</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-0">0. Nomenclatura y convenios</a></li>
+      <li><a href="#sec-1">1. Seguridad y punto de diseño ($\gamma_F, \gamma_M, \gamma_S$)</a></li>
+      <li><a href="#sec-2">2. Mecanismos de fallo y Haigh-Westergaard</a></li>
+      <li>
+        <a href="#sec-3">3. Criterios isótropos simétricos</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Rankine, Tresca y von Mises</a></li>
+          <li><a href="#s3-2">3.2 Comparativa gráfica y ejemplo</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-4">4. Curva intrínseca y Mohr-Coulomb</a></li>
+      <li>
+        <a href="#sec-5">5. Ortotropía: Tsai-Hill y Tsai-Wu</a>
+        <ul class="toc-sub">
+          <li><a href="#s5-1">5.1 Ejemplo compuesto a 10°</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-6">6. Actividad integradora: llave fija (MEF)</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Tema 3.3</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Criterios de Fallo Elástico (<span class="cat-term">Criteris de Fallada Elàstica</span>)</h1>
+        <p class="doc-subtitle">Coeficientes de seguridad, mecanismos de clivaje y deslizamiento, criterios de Rankine, Tresca-Guest y von Mises, materiales frágiles asimétricos (Mohr-Coulomb) y compuestos ortótropos (Tsai-Hill y Tsai-Wu).</p>
+      </header>
+
+      <!-- SECCIÓN 0 -->
+      <section id="sec-0">
+        <h2 class="sec-title"><span class="sec-num">00</span> Nomenclatura y convenios (UPC)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Significado y convenio ETSEIB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$\gamma_F,\ \gamma_M,\ \gamma_S$</td>
+                <td>Mayoración de solicitaciones ($\gamma_F > 1$), minoración de resistencia ($\gamma_M > 1$) y coeficiente global $\gamma_S = \sigma_e/\sigma_{\text{eq}} \ge \gamma_M\gamma_F$.</td>
+              </tr>
+              <tr>
+                <td>$\sigma_e,\ \sigma_e^t,\ \sigma_e^c$</td>
+                <td>Límite elástico (o de rotura en frágiles) uniaxial: simétrico ($\sigma_e$), a tracción ($\sigma_e^t > 0$) y a compresión ($\sigma_e^c > 0$ en valor absoluto).</td>
+              </tr>
+              <tr>
+                <td>$\sigma_{\text{eq}}$</td>
+                <td>Tensión equivalente del criterio elegido ($\sigma_{\text{eq}} \ge \sigma_e \implies$ fallo elástico).</td>
+              </tr>
+              <tr>
+                <td>$c',\ \phi,\ \varphi$</td>
+                <td>Cohesión ($c'$), ángulo de fricción interna ($\phi$) y ángulo del plano de rotura ($\varphi$) en Mohr-Coulomb ($2\varphi = 90^\circ + \phi$).</td>
+              </tr>
+              <tr>
+                <td>$f_{1,t},\ f_{1,c},\ f_{2,t},\ f_{2,c},\ f_{12}$</td>
+                <td>Resistencias en los ejes de ortotropía $(1,2)$: tracción ($t$), compresión ($c$) y cortadura ($f_{12}$).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Punto de diseño y coeficientes de seguridad</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">¿Por qué existen $\gamma_F$ y $\gamma_M$?</div>
+          <p>En ingeniería nunca conocemos con certeza exacta ni las cargas máximas reales (<strong>solicitaciones</strong>) ni la resistencia exacta de cada lote de material (<strong>resistencias</strong>): ambas son variables aleatorias. Las normativas aplican un coeficiente de mayoración $\gamma_F > 1$ a las cargas y uno de minoración $\gamma_M > 1$ a la resistencia para garantizar una probabilidad de fallo admisible.</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Condición de seguridad y escala de $\gamma_S$</span>
+          $$\frac{\sigma_e}{\gamma_M} \ge \sigma_{\text{eq}}\cdot\gamma_F \iff \gamma_S = \frac{\sigma_e}{\sigma_{\text{eq}}} \ge \gamma_M\,\gamma_F$$
+        </div>
+
+        <ul>
+          <li>$\gamma_S > \gamma_M\gamma_F$: seguridad añadida, riesgo mínimo.</li>
+          <li>$\gamma_S = \gamma_M\gamma_F$: seguridad mínima exigida por normativa.</li>
+          <li>$1 < \gamma_S < \gamma_M\gamma_F$: riesgo alto, bajo responsabilidad del ingeniero.</li>
+          <li>$\gamma_S < 1$: peligro inminente, fallo elástico muy probable.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Mecanismos físicos de fallo y Espacio de Haigh-Westergaard</h2>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Clivaje (rotura frágil)</h4>
+            <p>Se rompe la cohesión entre planos atómicos al superar la <strong>tensión normal</strong> $\sigma$. Ejemplo: una barra de tiza a flexión rompe por sección plana $\perp \sigma_I$, y a torsión rompe en hélice a $45^\circ$ (también $\perp \sigma_I$).</p>
+          </div>
+          <div class="mini-card">
+            <h4>Deslizamiento plástico (material dúctil)</h4>
+            <p>Los planos cristalinos deslizan irreversiblemente unos sobre otros por acción de la <strong>tensión tangencial</strong> $\tau$. Ejemplo: el acero a torsión plastifica en el plano transversal donde actúa $\tau_{\text{máx}}$.</p>
+          </div>
+        </div>
+
+        <p>Como es inviable ensayar todas las combinaciones 3D $(\sigma_{1^*}, \sigma_{2^*}, \sigma_{3^*})$, los criterios comparan un estado 3D con un único parámetro medido en el <strong>ensayo uniaxial de referencia</strong>, donde en el instante de fallo se cumple:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Valores límite en el ensayo uniaxial de referencia</span>
+          $$\sigma_{Ie} = \sigma_e, \qquad \varepsilon_{Ie} = \frac{\sigma_e}{E}, \qquad \tau_{\text{máx},e} = \frac{\sigma_e}{2}, \qquad \tau_{Oe} = \frac{\sqrt{2}}{3}\sigma_e$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Criterios clásicos para materiales isótropos</h2>
+
+        <h3 id="s3-1">3.1. Rankine, Tresca-Guest y von Mises</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Material típico</th>
+                <th>Tensión equivalente $\sigma_{\text{eq}}$</th>
+                <th>Superficie 3D (Haigh-Westergaard) / 2D</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rankine</strong> ($\sigma$ máx.)</td>
+                <td>Frágil (clivaje)</td>
+                <td>Tracción: $\sigma_I \le \frac{\sigma_e^t}{\gamma_S}$<br/>Compresión: $|\sigma_{III}| \le \frac{\sigma_e^c}{\gamma_S}$</td>
+                <td>Cubo / Cuadrado (en simétricos).</td>
+              </tr>
+              <tr>
+                <td><strong>Tresca-Guest</strong> ($\tau_{\text{máx}}$)</td>
+                <td>Dúctil simétrico</td>
+                <td>$\sigma_{\text{eq}} = \sigma_I - \sigma_{III} \le \frac{\sigma_e}{\gamma_S}$</td>
+                <td>Prisma hexagonal infinito (eje hidrostático) / Hexágono.</td>
+              </tr>
+              <tr>
+                <td><strong>von Mises</strong> ($\tau_O$, energía distorsión)</td>
+                <td>Dúctil simétrico (metales)</td>
+                <td>$\sigma_{\text{eq}} = \sqrt{\frac{1}{2}\big[(\sigma_{1^*}-\sigma_{2^*})^2 + (\sigma_{2^*}-\sigma_{3^*})^2 + (\sigma_{1^*}-\sigma_{3^*})^2\big]} \le \frac{\sigma_e}{\gamma_S}$</td>
+                <td>Cilindro circular infinito / Elipse $\sigma_{1^*}^2 - \sigma_{1^*}\sigma_{2^*} + \sigma_{2^*}^2 = \sigma_e^2$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">Relación clave entre Tresca y von Mises</div>
+          <p>En cualquier estado tensional se cumple siempre $\sigma_{\text{eq}}^{\text{Tresca}} \ge \sigma_{\text{eq}}^{\text{vM}}$ (la máxima diferencia es de un $15{,}5\,\%$ en cortante pura, donde $\sigma_{\text{eq}}^{\text{Tresca}} = 2\tau$ frente a $\sigma_{\text{eq}}^{\text{vM}} = \sqrt{3}\tau$). Por ello, <strong>Tresca es siempre más conservador que von Mises</strong>. Además, ambos son totalmente <strong>insensibles a la presión hidrostática</strong> ($\sigma_I = \sigma_{II} = \sigma_{III} \implies \sigma_{\text{eq}} = 0$).</p>
+        </div>
+
+        <h3 id="s3-2">3.2. Comparativa gráfica en tensión plana y ejemplo</h3>
+        <figure>
+          <svg viewBox="0 0 600 245" width="580" height="236" xmlns="http://www.w3.org/2000/svg" aria-label="Comparativa en tensión plana de Rankine, Tresca y von Mises y envolvente Mohr-Coulomb">
+            <defs>
+              <marker id="af" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+            </defs>
+            <!-- Izquierda: Rankine / Tresca / von Mises en tensión plana -->
+            <text x="145" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Tensión plana (material simétrico)</text>
+            <!-- Cuadrado Rankine -->
+            <rect x="85" y="68" width="120" height="120" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2"/>
+            <!-- Elipse von Mises (rotada 45°) -->
+            <ellipse cx="145" cy="128" rx="84.85" ry="49" transform="rotate(-45 145 128)" fill="#fee2e2" fill-opacity="0.45" stroke="#dc2626" stroke-width="2.2"/>
+            <!-- Hexágono Tresca -->
+            <polygon points="205,128 205,68 145,68 85,128 85,188 145,188" fill="#dcfce7" fill-opacity="0.6" stroke="#16a34a" stroke-width="2"/>
+            <!-- Ejes -->
+            <line x1="40" y1="128" x2="255" y2="128" stroke="#334155" stroke-width="1.5" marker-end="url(#af)"/>
+            <line x1="145" y1="230" x2="145" y2="28" stroke="#334155" stroke-width="1.5" marker-end="url(#af)"/>
+            <text x="260" y="132" font-size="12" font-weight="700">σ₁*</text>
+            <text x="150" y="34" font-size="12" font-weight="700">σ₂*</text>
+            <text x="210" y="142" font-size="10.5" font-weight="700" fill="#0f172a">σe</text>
+            <text x="150" y="62" font-size="10.5" font-weight="700" fill="#0f172a">σe</text>
+            <text x="208" y="55" font-size="11" font-weight="700" fill="#dc2626">von Mises</text>
+            <text x="48" y="88" font-size="11" font-weight="700" fill="#16a34a">Tresca</text>
+            <text x="208" y="185" font-size="11" font-weight="700" fill="#2563eb">Rankine</text>
+
+            <!-- Derecha: Mohr-Coulomb en el plano (σ, τ) -->
+            <text x="455" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Envolvente lineal de Mohr-Coulomb</text>
+            <line x1="320" y1="138" x2="585" y2="138" stroke="#334155" stroke-width="1.5" marker-end="url(#af)"/>
+            <line x1="470" y1="225" x2="470" y2="32" stroke="#334155" stroke-width="1.5" marker-end="url(#af)"/>
+            <text x="588" y="142" font-size="12" font-weight="700">σ</text>
+            <text x="476" y="38" font-size="12" font-weight="700">τ</text>
+            <!-- Círculo compresión y círculo tracción -->
+            <circle cx="410" cy="138" r="60" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="490" cy="138" r="20" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Rectas envolventes -->
+            <line x1="340" y1="62" x2="555" y2="138" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="340" y1="214" x2="555" y2="138" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="334" y="153" font-size="11" font-weight="700" fill="#1e3a8a">−σeᶜ</text>
+            <text x="506" y="153" font-size="11" font-weight="700" fill="#1e3a8a">σeᵗ</text>
+            <text x="475" y="102" font-size="11" font-weight="700" fill="#dc2626">c'</text>
+            <text x="524" y="124" font-size="11" font-weight="700" fill="#dc2626">ϕ</text>
+            <text x="455" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">τf = c' − σf tan ϕ  (2φ = 90° + ϕ)</text>
+          </svg>
+          <figcaption><strong>Figura 3.4.</strong> Izquierda: regiones seguras en tensión plana para Rankine (cuadrado), Tresca (hexágono inscrito) y von Mises (elipse circunscrita). Derecha: rectas envolventes de Mohr-Coulomb tangentes a los círculos límite de compresión y tracción.</figcaption>
+        </figure>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 3.8 — Comparación de Rankine, Tresca y von Mises</h3>
+            <span class="problem-points">Criterios clásicos</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>En un punto sometido a tensión plana actúan $\sigma_{1^*}=160\ \text{MPa}$, $\sigma_{2^*}=-80\ \text{MPa}$ y $\sigma_{3^*}=0\ \text{MPa}$. Calcula la tensión equivalente $\sigma_{\text{eq}}$ según Rankine, Tresca-Guest y von Mises.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p>Ordenamos: $\sigma_I = 160\ \text{MPa}$, $\sigma_{II} = 0\ \text{MPa}$, $\sigma_{III} = -80\ \text{MPa}$.</p>
+            <ul>
+              <li><strong>Rankine:</strong> $\sigma_{\text{eq}}^t = \sigma_I = 160\ \text{MPa}$, $\sigma_{\text{eq}}^c = |\sigma_{III}| = 80\ \text{MPa}$.</li>
+              <li><strong>Tresca-Guest:</strong> $\sigma_{\text{eq}} = \sigma_I - \sigma_{III} = 160 - (-80) = 240\ \text{MPa}$.</li>
+              <li><strong>von Mises:</strong> $\sigma_{\text{eq}} = \sqrt{\frac{1}{2}\big[(160-0)^2 + (0-(-80))^2 + (160-(-80))^2\big]} = \sqrt{44\,800} \approx 211{,}7\ \text{MPa}$.</li>
+            </ul>
+            <div class="final-answer">$$\sigma_{\text{eq}}^{\text{Rankine}} = 160\ \text{MPa} \quad < \quad \sigma_{\text{eq}}^{\text{vM}} = 211{,}7\ \text{MPa} \quad < \quad \sigma_{\text{eq}}^{\text{Tresca}} = 240\ \text{MPa}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Cuando las tensiones principales tienen signos opuestos (segundo/cuarto cuadrante en tensión plana), las tensiones cortantes son muy altas y Tresca/von Mises son mucho más exigentes que Rankine. Tresca resulta un $13{,}4\,\%$ más conservador que von Mises en este punto.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Curva intrínseca y Teoría de Mohr-Coulomb</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Materiales frágiles asimétricos ($\sigma_e^c \gg \sigma_e^t$)</div>
+          <p>Hormigones, rocas, suelos y cerámicas resisten mucho más a compresión que a tracción: la compresión cierra microfisuras y aumenta la fricción interna. En el plano $(\sigma,\tau)$, el fallo ocurre cuando el círculo mayor $\sigma_I$–$\sigma_{III}$ toca la <strong>curva envolvente intrínseca</strong>, que Mohr-Coulomb aproxima mediante dos rectas simétricas ($\tau_f = c' + \sigma_f \tan\phi$, $2\varphi = 90^\circ + \phi$).</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Criterio de Mohr-Coulomb en tensión plana ($\sigma_I > 0$, $\sigma_{III} < 0$)</span>
+          $$\sigma_{\text{eq}} = \sigma_I - \frac{\sigma_e^t}{\sigma_e^c}\,\sigma_{III} \ge \sigma_e^t \implies \text{FALLO ELÁSTICO} \qquad\qquad \gamma_S = \frac{\sigma_e^t}{\sigma_{\text{eq}}}$$
+        </div>
+
+        <p>Si el material es simétrico ($\sigma_e^t = \sigma_e^c = \sigma_e$, es decir $\phi = 0$), Mohr-Coulomb se reduce exactamente al criterio de <strong>Tresca</strong> ($\sigma_I - \sigma_{III} \ge \sigma_e$).</p>
+      </section>
+
+      <!-- SECCIÓN 5 -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Ortotropía resistente en tensión plana: Tsai-Hill y Tsai-Wu</h2>
+
+        <p>En láminas de material compuesto (fibra de carbono/vidrio + resina), las resistencias dependen de la dirección. Siempre debemos rotar primero el tensor tensión a los <strong>ejes de ortotropía $(1,2)$</strong> (eje $1$: fibra; eje $2$: matriz perpendicular) para obtener $(\sigma_1, \sigma_2, \sigma_{12})$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Criterios de Tsai-Hill (simétrico) y Tsai-Wu (asimétrico tracción/compresión)</span>
+          $$\text{Tsai-Hill:}\quad A = \frac{\sigma_1^2}{f_1^2} - \frac{\sigma_1\sigma_2}{f_1^2} + \frac{\sigma_2^2}{f_2^2} + \frac{\sigma_{12}^2}{f_{12}^2} \le 1, \qquad \gamma_S = \frac{1}{\sqrt{A}}$$
+          $$\text{Tsai-Wu:}\quad \underbrace{\left(\frac{1}{f_{1,t}}-\frac{1}{f_{1,c}}\right)\sigma_1 + \left(\frac{1}{f_{2,t}}-\frac{1}{f_{2,c}}\right)\sigma_2}_{B} + \underbrace{\frac{\sigma_1^2}{f_{1,t}f_{1,c}} + \frac{\sigma_2^2}{f_{2,t}f_{2,c}} + \frac{\sigma_{12}^2}{f_{12}^2} - \frac{\sigma_1\sigma_2}{\sqrt{f_{1,t}f_{1,c}f_{2,t}f_{2,c}}}}_{A} \le 1$$
+          $$\text{Coeficiente de seguridad en Tsai-Wu }(A\gamma_S^2 + B\gamma_S = 1)\text{:}\qquad \gamma_S = \frac{-B + \sqrt{|B^2 + 4A|}}{2A}$$
+        </div>
+
+        <h3 id="s5-1">5.1. Ejemplo resuelto: material compuesto a $10^\circ$</h3>
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad 3.15 — Compuesto con fibras a $10^\circ$ (Criterio de Tsai-Wu)</h3>
+            <span class="problem-points">Ortotropía</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una probeta plana de material compuesto con fibras orientadas a $10^\circ$ respecto a la dirección de carga soporta una tracción uniaxial de $200\ \text{MPa}$. Sus resistencias en ejes de ortotropía son $f_{1,t}=275$, $f_{1,c}=110$, $f_{2,t}=10$, $f_{2,c}=30$ y $f_{12}=35\ \text{MPa}$. Determina $\gamma_S$ según Tsai-Wu e identifica el modo de fallo más probable.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensiones en ejes de ortotropía $(1,2)$ (rotación $10^\circ$):</strong></p>
+            <p>$$\sigma_1 = 200\cos^2 10^\circ \approx 194\ \text{MPa}, \qquad \sigma_2 = 200\sin^2 10^\circ \approx 6\ \text{MPa}, \qquad \sigma_{12} = 200\sin 10^\circ\cos 10^\circ \approx 34\ \text{MPa}$$</p>
+            <p><strong>2. Términos $B$ y $A$ de Tsai-Wu:</strong></p>
+            <p>$$B = 194\left(\frac{1}{275}-\frac{1}{110}\right) + 6\left(\frac{1}{10}-\frac{1}{30}\right) = -1{,}058 + 0{,}402 = -0{,}656$$</p>
+            <p>$$A = \frac{194^2}{275\cdot 110} + \frac{6^2}{10\cdot 30} + \frac{34^2}{35^2} - \frac{194\cdot 6}{\sqrt{275\cdot 110\cdot 10\cdot 30}} = 1{,}244 + 0{,}121 + 0{,}955 - 0{,}388 = 1{,}932$$</p>
+            <p>Como $A + B = 1{,}276 \ge 1$, se produce fallo elástico.</p>
+            <p><strong>3. Coeficiente de seguridad $\gamma_S$:</strong></p>
+            <div class="final-answer">$$\gamma_S = \frac{-(-0{,}656) + \sqrt{(-0{,}656)^2 + 4(1{,}932)}}{2(1{,}932)} = 0{,}91 < 1 \quad (\text{fallo por cortadura fibra–resina, } \tfrac{\sigma_{12}^2}{f_{12}^2} = 0{,}955)$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Aunque la fibra aguantaría $275\ \text{MPa}$ a $0^\circ$, desalinear la carga tan solo $10^\circ$ induce una tensión cortante $\sigma_{12} = 34\ \text{MPa}$ casi igual a $f_{12} = 35\ \text{MPa}$, provocando el fallo prematuro por deslizamiento entre fibra y resina.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6 -->
+      <section id="sec-6">
+        <h2 class="sec-title"><span class="sec-num">06</span> Actividad integradora: análisis MEF de una llave fija</h2>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad 3.16 — Borde libre en una llave fija (Examen ETSEIB)</h3>
+            <span class="problem-points">Integración Tema 3</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>El análisis MEF en tensión plana de una llave fija sometida a $F = 1\,000\ \text{N}$ proporciona en un punto $A$ del borde libre un máximo de $\sigma_I = 450\ \text{MPa}$ y $\sigma_{12} = -225\ \text{MPa}$ en la base $(1,2)$. Determina: (a) $[\sigma]$ en ejes principales y en $(1,2,3)$; (b) $\sigma_{\text{eq}}$ según Rankine, Tresca y von Mises; y (c) la carga máxima admisible si $\sigma_e = 900\ \text{MPa}$ y $\gamma_S \ge 1{,}2$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Borde libre en tensión plana:</strong> en $A$ no hay carga superficial ($\mathbf{f}=[\sigma]\mathbf{n}_{\text{borde}}=\mathbf{0}$), luego la normal al borde es principal con tensión nula ($\sigma_{II}=0$) y fuera del plano $\sigma_{III}=0$: $[\sigma]_{I,II,III} = \operatorname{diag}(450,\ 0,\ 0)\ \text{MPa}$ (tracción uniaxial pura tangente al borde).</p>
+            <p><strong>2. Base $(1,2,3)$:</strong> el círculo de Mohr plano tiene centro $C=225$ y radio $R=225\ \text{MPa}$. Como $\sigma_{12}=-225=-R$, los ejes $(1,2)$ están a $45^\circ$ de $(I,II)$ y soportan $\sigma_{11}=\sigma_{22}=225\ \text{MPa}$:</p>
+            <p>$$[\sigma]_{1,2,3} = \begin{bmatrix} 225 & -225 & 0 \\ -225 & 225 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{MPa}$$</p>
+            <p><strong>3. Criterios y carga máxima admisible:</strong> al ser tracción uniaxial pura, los tres criterios coinciden exactamente: $\sigma_{\text{eq}}^{\text{Rankine}} = \sigma_{\text{eq}}^{\text{Tresca}} = \sigma_{\text{eq}}^{\text{vM}} = 450\ \text{MPa}$. Con $\sigma_{\text{adm}} = \frac{900}{1{,}2} = 750\ \text{MPa}$ y por linealidad elástica:</p>
+            <div class="final-answer">$$F_{\text{máx}} = 1\,000\ \text{N}\cdot\frac{750}{450} = 1\,666{,}7\ \text{N}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>En cualquier punto de un <strong>borde libre</strong> de una chapa en tensión plana, el estado tensional es siempre <strong>uniaxial tangente al borde</strong>. Por eso Rankine, Tresca y von Mises coinciden exactamente en $A$ (los tres criterios pasan por el punto $(\sigma_e, 0)$).</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 3.3</h4>
+          <details>
+            <summary>1. ¿Por qué un acero sometido a una presión hidrostática enorme en el fondo del océano no plastifica según Tresca ni von Mises?</summary>
+            <div class="quiz-ans">Porque en un estado hidrostático $\sigma_I = \sigma_{II} = \sigma_{III} = -p$, por lo que $\tau_{\text{máx}} = 0$ y $\tau_O = 0$ (no hay parte desviadora $[s]=[0]$). Tanto Tresca como von Mises dan $\sigma_{\text{eq}} = 0$.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué una barra de tiza retorcida a torsión pura rompe formando una hélice a $45^\circ$?</summary>
+            <div class="quiz-ans">Porque la tiza es un material frágil que falla por <strong>Rankine</strong> (clivaje $\perp \sigma_I$). En torsión pura (cortante pura), la tracción principal máxima $\sigma_I = +\tau$ está inclinada a $45^\circ$ respecto al eje de la barra.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 3.3 — Criteris de Fallada Elàstica
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Seguridad y diseño</h4>
+            <ul>
+              <li>$\gamma_S = \frac{\sigma_e}{\sigma_{\text{eq}}} \ge \gamma_M\gamma_F$ (seguridad normativa).</li>
+              <li>Uniaxial referencia: $\tau_e = \frac{\sigma_e}{2}$, $\tau_{Oe} = \frac{\sqrt{2}}{3}\sigma_e$.</li>
+              <li>Siempre se cumple: $\sigma_{\text{eq}}^{\text{Tresca}} \ge \sigma_{\text{eq}}^{\text{vM}}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Isótropos simétricos</h4>
+            <ul>
+              <li><strong>Rankine (frágil):</strong> $\sigma_I \le \sigma_e^t/\gamma_S$ y $|\sigma_{III}| \le \sigma_e^c/\gamma_S$.</li>
+              <li><strong>Tresca (dúctil):</strong> $\sigma_{\text{eq}} = \sigma_I - \sigma_{III}$.</li>
+              <li><strong>von Mises (dúctil):</strong> $\sigma_{\text{eq}} = \sqrt{\frac{1}{2}\big[(\sigma_1^*-\sigma_2^*)^2+(\sigma_2^*-\sigma_3^*)^2+(\sigma_1^*-\sigma_3^*)^2\big]}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Asimétricos (Mohr-Coulomb)</h4>
+            <ul>
+              <li>Envolvente lineal: $\tau_f = c' + \sigma_f\tan\phi$, $2\varphi = 90^\circ + \phi$.</li>
+              <li>Tensión plana ($\sigma_I > 0, \sigma_{III} < 0$): $\sigma_{\text{eq}} = \sigma_I - \frac{\sigma_e^t}{\sigma_e^c}\sigma_{III} \le \frac{\sigma_e^t}{\gamma_S}$.</li>
+              <li>Si $\sigma_e^t = \sigma_e^c \implies$ se reduce a Tresca.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Ortótropos (ejes fibra 1, matriz 2)</h4>
+            <ul>
+              <li><strong>Tsai-Hill:</strong> $A = \frac{\sigma_1^2}{f_1^2}-\frac{\sigma_1\sigma_2}{f_1^2}+\frac{\sigma_2^2}{f_2^2}+\frac{\sigma_{12}^2}{f_{12}^2} \le 1$, $\gamma_S = 1/\sqrt{A}$.</li>
+              <li><strong>Tsai-Wu:</strong> $B + A \le 1$, con $\gamma_S = \frac{-B+\sqrt{|B^2+4A|}}{2A}$.</li>
+              <li>¡Rotar siempre $[\sigma]$ a ejes $(1,2)$ del material antes de evaluar!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

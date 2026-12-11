@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 5 — Elasticitat Lineal i MEF | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · ETSEIB (UPC)</span>
+      <h2>Tema 5<br/>Elasticitat Lineal</h2>
+      <p>Problema elástico, 2D, axisimetría y MEF</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-0">0. Nomenclatura y convenios</a></li>
+      <li><a href="#sec-1">1. Planteamiento del problema elástico</a></li>
+      <li><a href="#sec-2">2. Métodos de resolución</a></li>
+      <li>
+        <a href="#sec-3">3. Elasticidad bidimensional</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Tensión plana</a></li>
+          <li><a href="#s3-2">3.2 Deformación plana</a></li>
+          <li><a href="#s3-3">3.3 Axisimetría</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Método de los Elementos Finits (MEF)</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Discretización y $[N]$ (CST)</a></li>
+          <li><a href="#s4-2">4.2 $[B]$, $[S]$, PTV y $[K_e]$</a></li>
+          <li><a href="#s4-3">4.3 Ensamblaje y sistema reducido</a></li>
+          <li><a href="#s4-4">4.4 Guía operacional, $h$/$p$ y singularidades</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Tema 5</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Elasticidad Lineal e Introducción al MEF</h1>
+        <p class="doc-subtitle">El sistema cerrado de 15 ecuaciones del problema elástico, Navier–Cauchy y Michell–Beltrami, simplificaciones 2D (tensión plana, deformación plana y axisimetría) y formulación matricial del Método de los Elementos Finitos.</p>
+      </header>
+
+      <!-- SECCIÓN 0 -->
+      <section id="sec-0">
+        <h2 class="sec-title"><span class="sec-num">00</span> Nomenclatura y convenios (UPC)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Significado físico</th>
+                <th>Convenio / Fórmula ETSEIB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$(1\equiv r,\ 2\equiv z,\ 3\equiv \theta)$</td>
+                <td>Coordenadas cilíndricas (axisimetría)</td>
+                <td>$r$: radial, $z$: axial, $\theta$: circunferencial</td>
+              </tr>
+              <tr>
+                <td>$[\sigma],\ [\varepsilon],\ \mathbf{u}$</td>
+                <td>Incógnitas del problema elástico (15)</td>
+                <td>6 tensiones + 6 deformaciones + 3 desplazamientos</td>
+              </tr>
+              <tr>
+                <td>$\{\varepsilon\}_{2\text{D}}$ vs $\{\varepsilon\}_{\text{MEF}}$</td>
+                <td>Vectores columna de deformación 2D</td>
+                <td>En 5.3: $\{\varepsilon_{11},\varepsilon_{22},\varepsilon_{12}\}^T$; en MEF: $\{\varepsilon_{11},\varepsilon_{22},2\varepsilon_{12}\}^T = \{\varepsilon_{11},\varepsilon_{22},\gamma_{12}\}^T$</td>
+              </tr>
+              <tr>
+                <td>$[N],\ [L],\ [B],\ [D],\ [S]$</td>
+                <td>Matrices elementales del MEF</td>
+                <td>$\{u_P\}=[N]\{u_e\}$; $\{\varepsilon\}=[B]\{u_e\}$ ($[B]=[L][N]$); $\{\sigma\}=[D]\{\varepsilon\}=[S]\{u_e\}$</td>
+              </tr>
+              <tr>
+                <td>$[K_e],\ [K_{EG}]$</td>
+                <td>Matrices de rigidez elemental y global</td>
+                <td>$[K_e] = \int_V [B]^T[D][B]\,\mathrm{d}V$ (simétrica y singular antes de enlaces)</td>
+              </tr>
+              <tr>
+                <td>$\{u_E\},\{u_S\},\{P_E\},\{P_S\}$</td>
+                <td>Partición del sistema reducido (MEF)</td>
+                <td>$E$: gdl libres ($\{u_E\}$ incógnita); $S$: gdl restringidos ($\{u_S\}=\{0\}$, reacciones $\{P_S\}$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Planteamiento del problema elástico</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Las tres piezas de MMC en un único sistema cerrado</div>
+          <p>El <strong>Problema Elástico</strong> reúne la cinemática (Tema 2), la estática (Tema 3) y el modelo constitutivo (Tema 4): conocidos la <strong>geometría</strong>, el <strong>material $(E,\nu)$</strong> y las <strong>condiciones de contorno</strong> (enlaces, $\mathbf{f}$ y $\mathbf{b}$), buscamos los campos $[\sigma]$, $[\varepsilon]$ y $\mathbf{u}$ en todo el sólido.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>15 incógnitas</h4>
+            <p><strong>6</strong> tensiones ($[\sigma]$ simétrico) + <strong>6</strong> deformaciones ($[\varepsilon]$ simétrico) + <strong>3</strong> desplazamientos ($\mathbf{u} = \{u_1, u_2, u_3\}^T$).</p>
+          </div>
+          <div class="mini-card">
+            <h4>15 ecuaciones</h4>
+            <p><strong>3</strong> de equilibrio ($\operatorname{div}[\sigma]+\mathbf{b}=\mathbf{0}$, más $[\sigma]\mathbf{n}=\mathbf{f}$ en contorno) + <strong>6</strong> constitutivas (Hooke/Lamé) + <strong>6</strong> cinemáticas ($\varepsilon_{ij} = \frac{1}{2}(u_{i,j}+u_{j,i})$).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Métodos de resolución</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Familia</th>
+                <th>Subtipo</th>
+                <th>Técnicas principales (ETSEIB)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2"><strong>Métodos Analíticos</strong></td>
+                <td>Generales (Teoría de la Elasticidad)</td>
+                <td>Directo (<strong>Navier–Cauchy</strong>), Semi-inverso (<strong>Michell–Beltrami</strong>), Inverso (<strong>Función de Airy</strong>).</td>
+              </tr>
+              <tr>
+                <td>Particulares (Resistencia de Materiales)</td>
+                <td>Barras, vigas, placas, membranas, estructuras de barras.</td>
+              </tr>
+              <tr>
+                <td><strong>Métodos Numéricos</strong></td>
+                <td>Discretización computacional</td>
+                <td>Diferencias Finitas, <strong>Elementos Finitos (MEF)</strong>, Elementos de Contorno.</td>
+              </tr>
+              <tr>
+                <td><strong>Métodos Experimentales</strong></td>
+                <td>Medida sobre prototipo real</td>
+                <td>Fotoelasticidad, Extensometría eléctrica, Correlación de Imagen Digital (DIC), Moiré.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuación de Navier–Cauchy (Método Directo, incógnita $\mathbf{u}$)</span>
+          $$(\lambda + G)\,\operatorname{grad}(\operatorname{div}\mathbf{u}) + G\,\Delta\mathbf{u} + \mathbf{b} = \mathbf{0} \qquad (\text{+ condiciones de contorno})$$
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones de Michell–Beltrami (Método Semi-inverso, incógnita $[\sigma]$)</span>
+          $$\Delta\sigma_{ii} + \frac{1}{1+\nu}\frac{\partial^2 I_1}{\partial x_i^2} - \frac{\nu}{1+\nu}\Delta I_1 + 2\frac{\partial b_i}{\partial x_i} = 0, \qquad \Delta\sigma_{ij} + \frac{1}{1+\nu}\frac{\partial^2 I_1}{\partial x_i\partial x_j} + \frac{\partial b_i}{\partial x_j} + \frac{\partial b_j}{\partial x_i} = 0\ (i\neq j)$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 5.1 — Barra vertical bajo peso propio (Navier–Cauchy)</h3>
+            <span class="problem-points">Método directo</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una barra vertical de peso específico $\rho g$ ($\mathbf{b}=\{0,\ 0,\ -\rho g\}^T$) presenta un campo de desplazamientos $u_1 = -\nu a x_1 x_3$, $u_2 = -\nu a x_2 x_3$, $u_3 = \frac{1}{2}a\big(x_3^2 + \nu(x_1^2+x_2^2)\big)$. Determina la constante $a$ mediante la ecuación de Navier–Cauchy.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Divergencia y gradiente:</strong> $\operatorname{div}\mathbf{u} = (-\nu - \nu + 1)ax_3 = (1-2\nu)ax_3 \implies \operatorname{grad}(\operatorname{div}\mathbf{u}) = \{0,\ 0,\ (1-2\nu)a\}^T$.</p>
+            <p><strong>2. Laplaciano:</strong> $\Delta\mathbf{u} = \{0,\ 0,\ (1+2\nu)a\}^T$.</p>
+            <p><strong>3. Sustitución en la 3.ª ecuación de Navier–Cauchy</strong> (usando $\lambda + G = \frac{G}{1-2\nu}$ y $2G(1+\nu)=E$):</p>
+            <div class="final-answer">$$\frac{G}{1-2\nu}(1-2\nu)a + G(1+2\nu)a - \rho g = 2G(1+\nu)a - \rho g = Ea - \rho g = 0 \implies a = \frac{\rho g}{E}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al formular el problema en desplazamientos $\mathbf{u}$, la compatibilidad se cumple automáticamente y basta satisfacer las 3 ecuaciones de Navier–Cauchy y las condiciones de contorno.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Elasticidad bidimensional</h2>
+
+        <h3 id="s3-1">3.1. Tensión plana (<span class="cat-term">tensió plana</span>)</h3>
+        <p>Se aplica a <strong>placas delgadas</strong> (espesor pequeño según $x_3$) cargadas únicamente en el plano $1$–$2$, con caras $x_3=\pm h/2$ libres: $\sigma_{33}=\sigma_{13}=\sigma_{23}=0$. Sin embargo, por efecto Poisson la deformación en el espesor <strong>no es nula</strong>:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Tensión plana: deformación fuera del plano y matrices 2D (notación $\{\varepsilon_{11},\varepsilon_{22},\varepsilon_{12}\}^T$)</span>
+          $$\varepsilon_{33} = -\frac{\nu}{E}(\sigma_{11}+\sigma_{22}) = -\frac{\nu}{1-\nu}(\varepsilon_{11}+\varepsilon_{22})$$
+          $$\begin{Bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{12} \end{Bmatrix} = \frac{1}{E}\begin{bmatrix} 1 & -\nu & 0 \\ -\nu & 1 & 0 \\ 0 & 0 & 1+\nu \end{bmatrix}\begin{Bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \end{Bmatrix}, \qquad \begin{Bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \end{Bmatrix} = \frac{E}{1-\nu^2}\begin{bmatrix} 1 & \nu & 0 \\ \nu & 1 & 0 \\ 0 & 0 & 1-\nu \end{bmatrix}\begin{Bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{12} \end{Bmatrix}$$
+        </div>
+
+        <h3 id="s3-2">3.2. Deformación plana (<span class="cat-term">deformació plana</span>)</h3>
+        <p>Se aplica a <strong>sólidos prismáticos muy largos según $x_3$</strong> (presas, túneles, tuberías, muros de contención) con cargas uniformes a lo largo de $x_3$ y deformación axial impedida: $\varepsilon_{33}=\varepsilon_{13}=\varepsilon_{23}=0$. Como el material no puede contraerse libremente, aparece una <strong>tensión axial de reacción no nula</strong>:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Deformación plana: tensión fuera del plano y matrices 2D</span>
+          $$\sigma_{33} = \lambda\varepsilon_V = \nu(\sigma_{11}+\sigma_{22}) \qquad (\text{con }\Delta T\text{, añadir }-E\alpha\Delta T)$$
+          $$\begin{Bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \end{Bmatrix} = \frac{E}{(1+\nu)(1-2\nu)}\begin{bmatrix} 1-\nu & \nu & 0 \\ \nu & 1-\nu & 0 \\ 0 & 0 & 1-2\nu \end{bmatrix}\begin{Bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{12} \end{Bmatrix}, \qquad \begin{Bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{12} \end{Bmatrix} = \frac{1+\nu}{E}\begin{bmatrix} 1-\nu & -\nu & 0 \\ -\nu & 1-\nu & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{Bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{12} \end{Bmatrix}$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 5.2 — Comparación entre Tensión Plana y Deformación Plana</h3>
+            <span class="problem-points">Elasticidad 2D</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un punto de un elemento de acero ($E=200\,000\ \text{MPa}$, $\nu=0{,}3$) soporta $\sigma_{11}=100\ \text{MPa}$, $\sigma_{22}=40\ \text{MPa}$ y $\sigma_{12}=0$. Compara las deformaciones en el plano y las magnitudes fuera del plano en (a) Tensión Plana y (b) Deformación Plana.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>(a) Tensión Plana ($\sigma_{33}=0$):</strong></p>
+            <p>$$\varepsilon_{11} = \frac{100-0{,}3(40)}{200\,000} = 4{,}40\times 10^{-4}, \qquad \varepsilon_{22} = \frac{40-0{,}3(100)}{200\,000} = 0{,}50\times 10^{-4}, \qquad \varepsilon_{33} = -\frac{0{,}3}{200\,000}(140) = -2{,}10\times 10^{-4}$$</p>
+            <p><strong>(b) Deformación Plana ($\varepsilon_{33}=0$):</strong> aparece $\sigma_{33} = 0{,}3(100+40) = +42\ \text{MPa}$, que rigidiza el plano por efecto Poisson:</p>
+            <div class="final-answer">$$\varepsilon_{11} = \frac{1{,}3}{200\,000}[0{,}7(100)-0{,}3(40)] = 3{,}77\times 10^{-4}, \qquad \varepsilon_{22} = \frac{1{,}3}{200\,000}[-0{,}3(100)+0{,}7(40)] = -0{,}13\times 10^{-4}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>En deformación plana, impedir el adelgazamiento en $x_3$ genera una tracción $\sigma_{33}=+42\ \text{MPa}$ que, a su vez, contrae el material en el plano $1$–$2$, llegando incluso a cambiar el signo de $\varepsilon_{22}$ (de alargamiento a acortamiento).</p>
+          </div>
+        </div>
+
+        <h3 id="s3-3">3.3. Simetría de revolución (Axisimetría)</h3>
+        <p>En piezas de revolución (depósitos cilíndricos, tuberías a presión, discos giratorios) con cargas simétricas respecto al eje $z$, nada depende de $\theta$ y $u_\theta = 0$. Al expandirse radialmente un anillo de radio $r$ una cantidad $u_r$, su perímetro crece de $2\pi r$ a $2\pi(r+u_r)$, generando la <strong>deformación circunferencial</strong> $\varepsilon_\theta = u_r/r$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Cinemática y equilibrio en axisimetría ($1\equiv r,\ 2\equiv z,\ 3\equiv\theta$)</span>
+          $$\varepsilon_r = \frac{\partial u_r}{\partial r}, \qquad \varepsilon_z = \frac{\partial u_z}{\partial z}, \qquad \varepsilon_{rz} = \frac{1}{2}\left(\frac{\partial u_r}{\partial z}+\frac{\partial u_z}{\partial r}\right), \qquad \varepsilon_\theta = \frac{u_r}{r}$$
+          $$\frac{\partial \sigma_r}{\partial r} + \frac{\partial \sigma_{rz}}{\partial z} + \frac{\sigma_r - \sigma_\theta}{r} + b_r = 0, \qquad \frac{\partial \sigma_{rz}}{\partial r} + \frac{\partial \sigma_z}{\partial z} + \frac{\sigma_{rz}}{r} + b_z = 0$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Introducción al Método de los Elementos Finitos (MEF)</h2>
+
+        <h3 id="s4-1">4.1. Discretización del continuo y funciones de interpolación $[N]$</h3>
+        <div class="box box-physics">
+          <div class="box-title">De $\infty$ grados de libertad a $n$ nodos</div>
+          <p>El MEF divide el sólido en una <strong>malla</strong> de elementos simples conectados en un número finito de <strong>nodes</strong>. Conocidos los desplazamientos nodales $\{u_e\}$, el desplazamiento de cualquier punto interior $P$ se interpola mediante funciones polinómicas llamadas <strong>funciones de forma</strong> $[N]$: $\{u_P\} = [P]\{A\} = [P][C]^{-1}\{u_e\} = [N]\{u_e\}$. Cada función $N_\alpha$ vale $1$ en su propio nodo $\alpha$ y $0$ en los demás ($\sum N_\alpha = 1$).</p>
+        </div>
+
+        <p>En un elemento triangular lineal 2D (<strong>CST</strong>, <em>Constant Strain Triangle</em>, 3 nodos y 6 gdl), los desplazamientos son lineales en $(x_1, x_2)$, por lo que $[B]$ y $[S]$ son <strong>constantes</strong> dentro de todo el elemento.</p>
+
+        <h3 id="s4-2">4.2. Deformaciones $[B]$, tensiones $[S]$, PTV y matriz de rigidez $[K_e]$</h3>
+        <div class="box box-error">
+          <div class="box-title">Cambio de convenio crítico en el MEF: factor $2$ en $\gamma_{12}$</div>
+          <p>Para escribir la densidad de energía como producto escalar matricial $\{\varepsilon\}^T\{\sigma\} = \sigma_{11}\varepsilon_{11}+\sigma_{22}\varepsilon_{22}+2\sigma_{12}\varepsilon_{12}$, en el MEF se usa $\{\varepsilon\} = \{\varepsilon_{11},\ \varepsilon_{22},\ 2\varepsilon_{12}\}^T$. Por coherencia, la tercera fila de $[D]$ lleva un factor $\frac{1}{2}$ respecto a la sección 3: en TP aparece $\frac{1-\nu}{2}$ y en DP aparece $\frac{1-2\nu}{2}$.</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones fundamentales del MEF (Principio de los Trabajos Virtuales)</span>
+          $$\{u_P\} = [N]\{u_e\}, \qquad \{\varepsilon\} = [L]\{u\} = [L][N]\{u_e\} = [B]\{u_e\}, \qquad \{\sigma\} = [D]\{\varepsilon\} = [D][B]\{u_e\} = [S]\{u_e\}$$
+          $$\{F_e\} + \underbrace{\int_A [N]^T\{f\}\,\mathrm{d}A}_{\{F_e^f\}} + \underbrace{\int_V [N]^T\{b\}\,\mathrm{d}V}_{\{F_e^b\}} = \underbrace{\left(\int_V [B]^T[D][B]\,\mathrm{d}V\right)}_{[K_e]}\{u_e\}$$
+        </div>
+
+        <p>La <strong>Matriz de Rigidez Elemental</strong> $[K_e]$ es siempre <strong>simétrica y singular</strong> (no invertible antes de imponer enlaces, porque el elemento libre puede desplazarse como sólido rígido). El coeficiente $k_{ij}$ es la fuerza que aparece en el gdl $i$ al imponer un desplazamiento unitario $u_j=1$ manteniendo todos los demás nulos.</p>
+
+        <h3 id="s4-3">4.3. Ensamblaje global $[K_{EG}]$ y sistema reducido</h3>
+        <p>Ensamblando todos los elementos se obtiene $\{P_{EG}\} = [K_{EG}]\{u_{EG}\}$. Separando los grados de libertad <strong>libres ($E$)</strong> de los <strong>restringidos ($S$, con $\{u_S\}=\{0\}$)</strong> se elimina la singularidad:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Partición del sistema global, resolución y postproceso</span>
+          $$\begin{Bmatrix} P_E \\ P_S \end{Bmatrix} = \begin{bmatrix} K_E & K_{ES} \\ K_{SE} & K_S \end{bmatrix}\begin{Bmatrix} u_E \\ 0 \end{Bmatrix} \implies \begin{cases} \text{Sistema reducido:}\quad \{u_E\} = [K_E]^{-1}\{P_E\} \\ \text{Reacciones en apoyos:}\quad \{P_S\} = [K_{SE}]\{u_E\} \\ \text{Postproceso por elemento:}\quad \{\varepsilon\} = [B]\{u_e\},\quad \{\sigma\} = [S]\{u_e\} \end{cases}$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 5.3 — Barra escalonada con 2 elementos finitos 1D</h3>
+            <span class="problem-points">MEF completo</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una barra de acero ($E = 200\,000\ \text{MPa}$) empotrada en el nodo 1 ($u_1 = 0$) consta de dos tramos en serie: elemento 1 ($L_1 = 100\ \text{mm}$, $A_1 = 200\ \text{mm}^2$) y elemento 2 ($L_2 = 100\ \text{mm}$, $A_2 = 100\ \text{mm}^2$). Se aplica $F = 20\,000\ \text{N}$ en el nodo 3. Calcula $u_2, u_3$, la reacción $R_1$ y las tensiones en ambos elementos.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Rigideces elementales ($[K_e] = \frac{EA}{L}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}$):</strong> $k_1 = \frac{200\,000\times 200}{100} = 4\times 10^5\ \text{N/mm}$, $k_2 = \frac{200\,000\times 100}{100} = 2\times 10^5\ \text{N/mm}$.</p>
+            <p><strong>2. Ensamblaje global (nodos 1, 2, 3):</strong></p>
+            <p>$$\begin{Bmatrix} R_1 \\ 0 \\ 20\,000 \end{Bmatrix} = 10^5\begin{bmatrix} 4 & -4 & 0 \\ -4 & 6 & -2 \\ 0 & -2 & 2 \end{bmatrix}\begin{Bmatrix} 0 \\ u_2 \\ u_3 \end{Bmatrix}$$</p>
+            <p><strong>3. Sistema reducido (eliminando fila y columna 1 por $u_1=0$):</strong></p>
+            <p>$$10^5\begin{bmatrix} 6 & -2 \\ -2 & 2 \end{bmatrix}\begin{Bmatrix} u_2 \\ u_3 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 20\,000 \end{Bmatrix} \implies u_2 = 0{,}05\ \text{mm}, \qquad u_3 = 0{,}15\ \text{mm}$$</p>
+            <p><strong>4. Reacción y postproceso:</strong> $R_1 = -4\times 10^5(0{,}05) = -20\,000\ \text{N}$.</p>
+            <div class="final-answer">$$u_2 = 0{,}05\ \text{mm},\quad u_3 = 0{,}15\ \text{mm},\quad R_1 = -20\,000\ \text{N},\quad \sigma^{(1)} = 100\ \text{MPa},\quad \sigma^{(2)} = 200\ \text{MPa}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Verifica el equilibrio global ($R_1 + F = 0$) y la resistencia de materiales ($\sigma^{(1)} = F/A_1 = 100\ \text{MPa}$, $\sigma^{(2)} = F/A_2 = 200\ \text{MPa}$): en barras prismáticas con carga axial nodal, el elemento lineal 1D da la <strong>solución exacta</strong>.</p>
+          </div>
+        </div>
+
+        <h3 id="s4-4">4.4. Guía operacional, convergencia ($h$ vs $p$) y singularidades</h3>
+        <ul>
+          <li><strong>3 fases del MEF:</strong> (1) <em>Preproceso</em> (geometría, material, malla, $[N],[B],[D],[K_e]$); (2) <em>Resolución</em> (ensamblaje, sistema reducido $\{u_E\}=[K_E]^{-1}\{P_E\}$, reacciones $\{P_S\}$); (3) <em>Postproceso</em> ($\{\varepsilon\}=[B]\{u_e\}$, $\{\sigma\}=[S]\{u_e\}$).</li>
+          <li><strong>Mejora de precisión:</strong> reducir el tamaño de los elementos (<strong>método $h$</strong>) o aumentar el grado polinómico de $[N]$ (<strong>método $p$</strong>).</li>
+          <li><strong>Singularidades:</strong> en cargas estrictamente puntuales o apoyos puntuales idealizados, la teoría elástica predice tensión infinita; <strong>no tiene sentido refinar la malla</strong> en esos puntos porque la tensión diverge artificialmente.</li>
+        </ul>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 5</h4>
+          <details>
+            <summary>1. ¿Por qué la matriz global $[K_{EG}]$ es singular antes de aplicar las condiciones de contorno?</summary>
+            <div class="quiz-ans">Porque sin apoyos (enlaces) el sólido puede trasladarse y girar como un sólido rígido ($\{u_{EG}\} \neq \{0\}$) sin deformarse ni generar fuerzas elásticas ($\{P_{EG}\}=\{0\}$), lo que implica $\det[K_{EG}] = 0$.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué la tercera fila de $[D]$ en el MEF lleva $\frac{1-\nu}{2}$ (en TP) en lugar de $1-\nu$?</summary>
+            <div class="quiz-ans">Porque en el MEF el vector de deformaciones usa la distorsión de ingeniería $\gamma_{12} = 2\varepsilon_{12}$ para que la densidad de energía sea $\{\varepsilon\}^T\{\sigma\}$, y como $\sigma_{12} = 2G\varepsilon_{12} = G\gamma_{12}$, aparece el factor $1/2$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 5 — Elasticitat Lineal i MEF
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Problema elástico (15 = 15)</h4>
+            <ul>
+              <li>15 incógnitas: $6\ [\sigma] + 6\ [\varepsilon] + 3\ \mathbf{u}$.</li>
+              <li>15 ecuaciones: $3$ equilibrio $+ 6$ Hooke/Lamé $+ 6$ cinemática.</li>
+              <li><strong>Navier–Cauchy ($\mathbf{u}$):</strong> $(\lambda+G)\operatorname{grad}(\operatorname{div}\mathbf{u})+G\Delta\mathbf{u}+\mathbf{b}=\mathbf{0}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Tensión plana vs Deformación plana</h4>
+            <ul>
+              <li><strong>TP (placas finas):</strong> $\sigma_{i3}=0$, pero $\varepsilon_{33} = -\frac{\nu}{1-\nu}(\varepsilon_{11}+\varepsilon_{22}) \neq 0$.</li>
+              <li><strong>DP (sólidos largos):</strong> $\varepsilon_{i3}=0$, pero $\sigma_{33} = \nu(\sigma_{11}+\sigma_{22}) \neq 0$.</li>
+              <li><strong>Axisimetría:</strong> $\varepsilon_\theta = u_r/r$ (deformación circunferencial).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Formulación del MEF</h4>
+            <ul>
+              <li>$\{u_P\}=[N]\{u_e\}$; $\{\varepsilon\}=[B]\{u_e\}$; $\{\sigma\}=[D][B]\{u_e\}=[S]\{u_e\}$.</li>
+              <li>$[K_e] = \int_V [B]^T[D][B]\,\mathrm{d}V$ (simétrica y singular).</li>
+              <li>Convenio MEF: $\{\varepsilon\}=\{\varepsilon_{11},\varepsilon_{22},2\varepsilon_{12}\}^T$ ($\Rightarrow$ factor $1/2$ en fila 3 de $[D]$).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Sistema reducido y modelado</h4>
+            <ul>
+              <li>$\{u_E\}=[K_E]^{-1}\{P_E\}$; reacciones $\{P_S\}=[K_{SE}]\{u_E\}$.</li>
+              <li>Precisión: <strong>método $h$</strong> (malla fina) o <strong>método $p$</strong> (grado de $[N]$).</li>
+              <li>No refinar en <strong>singularidades</strong> (cargas/apoyos puntuales ideales).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
