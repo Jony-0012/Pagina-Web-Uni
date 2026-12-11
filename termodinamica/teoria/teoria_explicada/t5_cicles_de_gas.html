@@ -83,7 +83,8 @@
           </div>
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
-            <p><strong>1. Caudal másico y factor isentrópico:</strong> $\dot{m} = \frac{P_1\dot{V}_1}{RT_1} = \frac{100\cdot 5}{0{,}287\cdot 300} = 5{,}807\ \text{kg/s}$; $r_p^{(k-1)/k} = 10^{0{,}28571} = 1{,}9307$.</p>
+            <p><strong>1. Caudal másico y factor isentrópico:</strong> usando los datos del enunciado ($P_1 = 100\ \text{kPa}$, $\dot{V}_1 = 5\ \text{m}^3/\text{s}$, $T_1 = 300\ \text{K}$, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$, $r_p = 10$, $k = 1{,}4$):</p>
+            <p>$$\dot{m} = \frac{P_1\dot{V}_1}{RT_1} = \frac{100\cdot 5}{0{,}287\cdot 300} = 5{,}807\ \text{kg/s}, \qquad r_p^{(k-1)/k} = 10^{(1{,}4-1)/1{,}4} = 1{,}9307$$</p>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -97,9 +98,16 @@
                 </tbody>
               </table>
             </div>
-            <p><strong>2. Ciclo ideal:</strong> $\eta_t = 1 - 1/1{,}9307 = 48{,}2\,\%$, $r_{tr} = 279{,}2/674{,}9 = 41{,}4\,\%$, $\dot{W}_{\text{neta}} = 5{,}807(1{,}005)(674{,}9 - 279{,}2) = 2\,309\ \text{kW}$.</p>
-            <p><strong>3. Ciclo real:</strong> $\eta_t = \frac{539{,}9 - 349{,}0}{1\,400 - 649{,}0} = 25{,}4\,\%$, $r_{tr} = 349{,}0/539{,}9 = 64{,}6\,\%$, $\dot{W}_{\text{neta}} = 5{,}807(1{,}005)(539{,}9 - 349{,}0) = 1\,114\ \text{kW}$.</p>
-            <div class="final-answer">$$\text{Ideal: } \eta_t = 48{,}2\,\%,\ \dot{W}_{\text{neta}} = 2\,309\ \text{kW} \qquad\text{Real: } \eta_t = 25{,}4\,\%,\ \dot{W}_{\text{neta}} = 1\,114\ \text{kW}$$</div>
+            <p><strong>2. Ciclo ideal:</strong> con las temperaturas ideales de la tabla ($T_1, T_2, T_3, T_4$) y $c_p = 1{,}005\ \text{kJ/(kg}\cdot\text{K)}$ del enunciado:</p>
+            <p>$$\eta_t = 1 - \frac{1}{r_p^{(k-1)/k}} = 1 - \frac{1}{1{,}9307} = 48{,}2\,\%, \qquad r_{tr} = \frac{T_2 - T_1}{T_3 - T_4} = \frac{279{,}2}{674{,}9} = 41{,}4\,\%$$</p>
+            <p>$$\dot{W}_{\text{neta}} = \dot{m}\,c_p\big[(T_3 - T_4) - (T_2 - T_1)\big] = 5{,}807\,(1{,}005)\,(674{,}9 - 279{,}2) = 2\,309\ \text{kW}$$</p>
+            <p><strong>3. Ciclo real ($\eta_C = \eta_T = 0{,}8$):</strong> usando las temperaturas reales de la tabla ($T_{2r}, T_{4r}$):</p>
+            <p>$$\eta_t = \frac{(T_3 - T_{4r}) - (T_{2r} - T_1)}{T_3 - T_{2r}} = \frac{539{,}9 - 349{,}0}{1\,400 - 649{,}0} = 25{,}4\,\%, \qquad r_{tr} = \frac{T_{2r} - T_1}{T_3 - T_{4r}} = \frac{349{,}0}{539{,}9} = 64{,}6\,\%$$</p>
+            <p>$$\dot{W}_{\text{neta}} = \dot{m}\,c_p\big[(T_3 - T_{4r}) - (T_{2r} - T_1)\big] = 5{,}807\,(1{,}005)\,(539{,}9 - 349{,}0) = 1\,114\ \text{kW}$$</p>
+            <div class="final-answer">$$\begin{aligned}
+\text{Ideal:} &\quad \eta_t = 48{,}2\,\%, \quad \dot{W}_{\text{neta}} = 2\,309\ \text{kW} \\
+\text{Real:} &\quad \eta_t = 25{,}4\,\%, \quad \dot{W}_{\text{neta}} = 1\,114\ \text{kW}
+\end{aligned}$$</div>
           </div>
           <div class="explanation-box">
             <div class="block-label">Explicación e interpretación</div>
