@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 5 — Ensayos de transformadores, grupos de conexión e índice horario | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Transformadores V<br/>Ensayos e índice horario</h2>
+      <p>Tema 5 (5.7 – 5.8) · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Ensayos de transformadores</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Parámetros del transformador real</a></li>
+          <li><a href="#s1-2">1.2 Ensayo de cortocircuito</a></li>
+          <li><a href="#s1-3">1.3 Ensayo de vacío</a></li>
+          <li><a href="#s1-4">1.4 Comparativa y referencia de lado</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Grupos de conexión e índice horario</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Notación normalizada</a></li>
+          <li><a href="#s2-2">2.2 Determinación gráfica (caso Dy5)</a></li>
+          <li><a href="#s2-3">2.3 Vacío/ideal vs. real en carga</a></li>
+          <li><a href="#s2-4">2.4 Ejercicio de examen</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-quiz">3. Autoevaluación rápida</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág. A4)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Transformadores (Parte 5)</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Ensayos de transformadores, grupos de conexión e índice horario</h1>
+        <p class="doc-subtitle">Determinación experimental de los parámetros del circuito equivalente ($r, x, g, b$) mediante los ensayos de cortocircuito y vacío, e interpretación de los grupos de conexión y el desfase magnético en transformadores trifásicos.</p>
+      </header>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 1: ENSAYOS DE TRANSFORMADORES                            -->
+      <!-- ================================================================ -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Ensayos de transformadores</h2>
+
+        <h3 id="s1-1">1.1. Parámetros del transformador real</h3>
+        <p>El circuito equivalente aproximado de un transformador real en valores por unidad (p.u.) —válido tanto para transformadores monofásicos como para el esquema fase-neutro de transformadores trifásicos— queda completamente definido por <strong>cuatro parámetros adimensionales</strong> referidos a la base nominal del propio transformador ($S_B = S_N$, $U_{B1} = U_{N1}$, $U_{B2} = U_{N2}$):</p>
+        <ul>
+          <li><strong>Rama serie ($r, x$):</strong> modela la resistencia de los devanados (pérdidas por efecto Joule en el cobre, $P_{\text{Cu}}$) y la reactancia de dispersión del flujo magnético. Se obtiene mediante el <strong>ensayo de cortocircuito</strong> (<span class="cat-term">assaig de curtcircuit</span>).</li>
+          <li><strong>Rama paralelo o de magnetización ($g, b$):</strong> modela las pérdidas en el núcleo ferromagnético (pérdidas en el hierro $P_{\text{Fe}}$: histéresis y corrientes de Foucault) mediante la conductancia $g$, y la magnetización del núcleo mediante la susceptancia inductiva $b$. Se obtiene mediante el <strong>ensayo de vacío</strong> (<span class="cat-term">assaig en buit</span>).</li>
+        </ul>
+
+        <div class="eq-card">
+          <span class="eq-label">Parámetros en p.u. a partir de los dos ensayos normalizados</span>
+          $$\text{Cortocircuito }(W_{cc}, \varepsilon_{cc}): \quad r = \frac{W_{cc}}{S_N}, \qquad x = \sqrt{\varepsilon_{cc}^2 - r^2}$$
+          $$\text{Vacío }(W_0, i_0): \quad g = \frac{W_0}{S_N}, \qquad b = \sqrt{i_0^2 - g^2}$$
+        </div>
+
+        <h3 id="s1-2">1.2. Ensayo de cortocircuito</h3>
+        <p>El objetivo del ensayo de cortocircuito es medir las <strong>pérdidas nominales en el cobre ($P_{\text{Cu}} = W_{cc}$)</strong> y la <strong>tensión de cortocircuito ($\varepsilon_{cc} = u_{1cc}$)</strong> sin necesidad de disipar la potencia nominal completa del transformador en una carga externa:</p>
+        <ul>
+          <li><strong>Montaje experimental:</strong> se cortocircuita el devanado secundario ($\underline{u}_{2cc} = 0$, habitualmente el lado de baja tensión) y se alimenta el primario (lado de alta tensión) mediante una fuente regulable (autotransformador) elevando suavemente la tensión desde cero hasta que el amperímetro marque la <strong>corriente nominal</strong> ($I_{1cc} = I_{N1}$, es decir, $i_{1cc} = 1\text{ pu}$).</li>
+          <li><strong>Lecturas:</strong> tensión reducida de cortocircuito $U_{1cc}$ (típicamente $4\%$–$12\%$ de $U_{N1}$), corriente nominal $I_{1cc} = I_{N1}$ y potencia activa $W_{1cc}$ medida por el vatímetro.</li>
+          <li><strong>Hipótesis física:</strong> como la tensión aplicada es muy pequeña ($u_{1cc} \ll 1\text{ pu}$) y las pérdidas en el hierro son proporcionales al cuadrado de la tensión ($P_{\text{Fe}} \propto u^2$), la rama paralelo absorbe una corriente y potencia despreciables ($i_0 \approx 0$, $P_{\text{Fe}} \approx 0$). Por tanto, toda la potencia leída corresponde a pérdidas en el cobre ($W_{1cc} \approx P_{\text{Cu}}$) y $i_{2cc} \approx i_{1cc}$.</li>
+        </ul>
+
+        <figure>
+          <svg viewBox="0 0 760 190" width="100%" role="img" aria-label="Montaje experimental y circuito equivalente en p.u. del ensayo de cortocircuito">
+            <rect x="8" y="8" width="744" height="174" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <!-- Título izquierdo -->
+            <text x="190" y="28" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Montaje real (ensayo de cortocircuito)</text>
+            <!-- Alimentación izquierda -->
+            <circle cx="42" cy="68" r="3.5" fill="#0f172a"/>
+            <circle cx="42" cy="148" r="3.5" fill="#0f172a"/>
+            <line x1="42" y1="68" x2="255" y2="68" stroke="#0f172a" stroke-width="2"/>
+            <line x1="42" y1="148" x2="255" y2="148" stroke="#0f172a" stroke-width="2"/>
+            <text x="26" y="112" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">U_1cc</text>
+            <!-- Voltímetro V1 -->
+            <line x1="82" y1="68" x2="82" y2="148" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="82" cy="108" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="82" y="112" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">V_1</text>
+            <!-- Amperímetro A1 -->
+            <circle cx="136" cy="68" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="136" y="72" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">A_1</text>
+            <text x="136" y="47" font-size="11" fill="#0369a1" text-anchor="middle">I_1cc = I_N1</text>
+            <!-- Vatímetro W1 -->
+            <circle cx="195" cy="68" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="195" y="72" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">W_1</text>
+            <line x1="195" y1="82" x2="195" y2="148" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <!-- Núcleo del transformador -->
+            <path d="M 255 68 Q 268 78 255 88 Q 268 98 255 108 Q 268 118 255 128 Q 268 138 255 148" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <line x1="274" y1="68" x2="274" y2="148" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="281" y1="68" x2="281" y2="148" stroke="#0f172a" stroke-width="2.5"/>
+            <path d="M 300 68 Q 287 78 300 88 Q 287 98 300 108 Q 287 118 300 128 Q 287 138 300 148" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <!-- Cortocircuito en secundario -->
+            <line x1="300" y1="68" x2="355" y2="68" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="300" y1="148" x2="355" y2="148" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="355" y1="68" x2="355" y2="148" stroke="#dc2626" stroke-width="2.6"/>
+            <text x="330" y="57" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">I_2cc →</text>
+            <text x="355" y="166" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">Cortocircuito (U_2cc = 0)</text>
+
+            <!-- Separador -->
+            <line x1="400" y1="20" x2="400" y2="170" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+            <!-- Título derecho -->
+            <text x="575" y="28" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Circuito equivalente en p.u.</text>
+            <!-- Circuito p.u. -->
+            <circle cx="435" cy="70" r="3.5" fill="#0f172a"/>
+            <circle cx="435" cy="148" r="3.5" fill="#0f172a"/>
+            <text x="435" y="114" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">u_1cc</text>
+            <line x1="435" y1="70" x2="475" y2="70" stroke="#0f172a" stroke-width="2"/>
+            <rect x="475" y="60" width="44" height="20" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="497" y="74" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">r</text>
+            <line x1="519" y1="70" x2="540" y2="70" stroke="#0f172a" stroke-width="2"/>
+            <path d="M 540 70 Q 549 55 558 70 Q 567 55 576 70 Q 585 55 594 70 Q 603 55 612 70" fill="none" stroke="#0369a1" stroke-width="2.2"/>
+            <text x="576" y="52" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">x</text>
+            <line x1="612" y1="70" x2="710" y2="70" stroke="#0f172a" stroke-width="2"/>
+            <line x1="435" y1="148" x2="710" y2="148" stroke="#0f172a" stroke-width="2"/>
+            <!-- Rama paralelo en gris (cortocircuitada / despreciable) -->
+            <line x1="642" y1="70" x2="642" y2="148" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <line x1="670" y1="70" x2="670" y2="148" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <text x="656" y="114" font-size="10" fill="#64748b" text-anchor="middle">b, g (≈0)</text>
+            <!-- Corto final -->
+            <line x1="710" y1="70" x2="710" y2="148" stroke="#dc2626" stroke-width="2.6"/>
+            <text x="710" y="166" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">u_2cc = 0</text>
+          </svg>
+          <figcaption>Figura 1. Montaje del ensayo de cortocircuito y su modelo reducido en p.u., donde la rama paralelo queda prácticamente cortocircuitada.</figcaption>
+        </figure>
+
+        <!-- EJERCICIO 1 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Ensayo de cortocircuito de un transformador monofásico</h3>
+            <span class="problem-points">Tema 5.7.1 · Ej. 1</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>A un transformador monofásico de $S_N = 500\text{ VA}$ y tensiones nominales $120\text{ V}/70\text{ V}$ se le realiza un ensayo de cortocircuito alimentando por el lado de $120\text{ V}$ (primario) con el secundario cortocircuitado hasta alcanzar la corriente nominal $I_{1cc} = I_{N1} = 4{,}167\text{ A}$. Las lecturas obtenidas son:</p>
+            <ul>
+              <li>Tensión de cortocircuito: $U_{1cc} = 9{,}6\text{ V}$.</li>
+              <li>Potencia activa consumida: $W_{1cc} = 7{,}5\text{ W}$.</li>
+            </ul>
+            <p>Calcular los parámetros serie en p.u. ($r$ y $x$), la corriente de cortocircuito en el secundario $I_{2cc}$, y la impedancia serie equivalente en ohmios referida al primario ($120\text{ V}$) y al secundario ($70\text{ V}$).</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1) Elegir base (base nominal propia del transformador monofásico):</strong></p>
+            <p>Con $S_B = S_N = 500\text{ VA}$, $U_{B1} = 120\text{ V}$ y $U_{B2} = 70\text{ V}$ (datos de placa), calculamos las corrientes e impedancias base en cada lado (al ser monofásico, <strong>no</strong> aparece $\sqrt{3}$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              I_{B1} &= \frac{S_B}{U_{B1}} = \frac{500}{120} = 4{,}167\text{ A}, \qquad Z_{B1} = \frac{U_{B1}^2}{S_B} = \frac{120^2}{500} = 28{,}80\,\Omega \\
+              I_{B2} &= \frac{S_B}{U_{B2}} = \frac{500}{70} = 7{,}143\text{ A}, \qquad Z_{B2} = \frac{U_{B2}^2}{S_B} = \frac{70^2}{500} = 9{,}80\,\Omega
+              \end{aligned}$$
+            </div>
+            <p><strong>2) Reducir las lecturas a p.u.:</strong></p>
+            <div class="eq-card">
+              $$u_{1cc} = \frac{U_{1cc}}{U_{B1}} = \frac{9{,}6}{120} = 0{,}08\text{ pu}, \qquad i_{1cc} = \frac{I_{1cc}}{I_{B1}} = \frac{4{,}167}{4{,}167} = 1\text{ pu}, \qquad w_{1cc} = \frac{W_{1cc}}{S_B} = \frac{7{,}5}{500} = 0{,}015\text{ pu}$$
+            </div>
+            <p><strong>3) y 4) Obtener $r$ y $x$ en p.u.:</strong> en el circuito equivalente serie en p.u., $w_{1cc} = r\cdot i_{1cc}^2$ y $u_{1cc} = \sqrt{r^2 + x^2}\cdot i_{1cc}$. Sustituyendo $i_{1cc} = 1\text{ pu}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              r &= \frac{w_{1cc}}{i_{1cc}^2} = \frac{0{,}015}{1^2} = 0{,}015\text{ pu} \\
+              x &= \sqrt{\left(\frac{u_{1cc}}{i_{1cc}}\right)^2 - r^2} = \sqrt{0{,}08^2 - 0{,}015^2} = 0{,}07858\text{ pu} \approx 0{,}0785\text{ pu}
+              \end{aligned}$$
+            </div>
+            <p><strong>5) Corriente secundaria e impedancia equivalente en ohmios según lado de referencia:</strong></p>
+            <p>Al despreciar la corriente de magnetización, $i_{2cc} \approx i_{1cc} = 1\text{ pu}$, luego $I_{2cc} = i_{2cc}\cdot I_{B2} = 1 \cdot 7{,}143 = 7{,}143\text{ A}$. Para expresar la impedancia en ohmios:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \text{Referida al primario (120 V):}\quad \underline{Z}_{\text{eq},1} &= (r + jx)\cdot Z_{B1} = (0{,}015 + j0{,}07858)\cdot 28{,}80 = 0{,}432 + j2{,}263\,\Omega \\
+              \text{Referida al secundario (70 V):}\quad \underline{Z}_{\text{eq},2} &= (r + jx)\cdot Z_{B2} = (0{,}015 + j0{,}07858)\cdot 9{,}80 = 0{,}147 + j0{,}770\,\Omega
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              $r = 0{,}015\text{ pu}$, $x = 0{,}0785\text{ pu}$, $I_{2cc} = 7{,}143\text{ A}$ &nbsp;|&nbsp; $\underline{Z}_{\text{eq},1} = 0{,}432 + j2{,}263\,\Omega$ (lado 120 V) &nbsp;|&nbsp; $\underline{Z}_{\text{eq},2} = 0{,}147 + j0{,}770\,\Omega$ (lado 70 V)
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La gran ventaja del sistema p.u. es que $r = 0{,}015\text{ pu}$ y $x = 0{,}0785\text{ pu}$ son <strong>idénticos</strong> independientemente de por qué lado se realice el ensayo. En cambio, en ohmios reales siempre debe especificarse el lado de referencia: observa que $\underline{Z}_{\text{eq},1} / \underline{Z}_{\text{eq},2} = (120/70)^2 = 2{,}939 = r_t^2$. Además, si el ensayo se realizase a una corriente distinta de la nominal ($i_{1cc} \neq 1\text{ pu}$), las fórmulas generales $r = w_{1cc}/i_{1cc}^2$ y $z = u_{1cc}/i_{1cc}$ siguen dando exactamente los mismos parámetros.</p>
+          </div>
+        </div>
+
+        <h3 id="s1-3">1.3. Ensayo de vacío</h3>
+        <p>El objetivo del ensayo de vacío es determinar las <strong>pérdidas nominales en el hierro ($P_{\text{Fe}} = W_0$)</strong> y la <strong>corriente de vacío ($I_0$, $i_0$)</strong>, además de comprobar la relación de transformación $r_t$:</p>
+        <ul>
+          <li><strong>Montaje experimental:</strong> se deja uno de los devanados en <strong>circuito abierto</strong> ($I_{20} = 0$, habitualmente el lado de alta tensión por seguridad) y se aplica la <strong>tensión nominal</strong> por el otro devanado ($U_{10} = U_{N1}$, es decir, $u_{10} = 1\text{ pu}$, habitualmente el lado de baja tensión).</li>
+          <li><strong>Lecturas:</strong> tensión nominal $U_{10} = U_{N1}$, corriente de vacío $I_{10}$ (muy pequeña, típicamente $1\%$–$5\%$ de $I_{N1}$), potencia activa $W_{10}$ y tensión inducida en el lado abierto $U_{20}$.</li>
+          <li><strong>Hipótesis física:</strong> como la corriente de vacío es muy reducida ($i_{10} \ll 1\text{ pu}$), la caída de tensión en la rama serie $(r + jx)\cdot i_{10}$ y las pérdidas en el cobre $r\cdot i_{10}^2$ son despreciables frente a la tensión nominal y a las pérdidas en el núcleo. Por tanto, toda la potencia medida corresponde a <strong>pérdidas en el hierro ($W_{10} \approx P_{\text{Fe}}$)</strong> y $u_{20} \approx u_{10} = 1\text{ pu}$.</li>
+        </ul>
+
+        <figure>
+          <svg viewBox="0 0 760 190" width="100%" role="img" aria-label="Montaje experimental y circuito equivalente en p.u. del ensayo de vacío">
+            <rect x="8" y="8" width="744" height="174" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <!-- Título izquierdo -->
+            <text x="190" y="28" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Montaje real (ensayo de vacío, por BT)</text>
+            <!-- Alimentación izquierda -->
+            <circle cx="42" cy="68" r="3.5" fill="#0f172a"/>
+            <circle cx="42" cy="148" r="3.5" fill="#0f172a"/>
+            <line x1="42" y1="68" x2="255" y2="68" stroke="#0f172a" stroke-width="2"/>
+            <line x1="42" y1="148" x2="255" y2="148" stroke="#0f172a" stroke-width="2"/>
+            <text x="26" y="112" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">U_10</text>
+            <!-- Voltímetro V1 -->
+            <line x1="82" y1="68" x2="82" y2="148" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="82" cy="108" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="82" y="112" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">V_1</text>
+            <text x="82" y="166" font-size="10" fill="#0369a1" text-anchor="middle">U_10 = U_N1</text>
+            <!-- Amperímetro A1 -->
+            <circle cx="136" cy="68" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="136" y="72" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">A_1</text>
+            <text x="136" y="47" font-size="11" fill="#0369a1" text-anchor="middle">I_10</text>
+            <!-- Vatímetro W1 -->
+            <circle cx="195" cy="68" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="195" y="72" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">W_1</text>
+            <line x1="195" y1="82" x2="195" y2="148" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <!-- Núcleo del transformador -->
+            <path d="M 255 68 Q 268 78 255 88 Q 268 98 255 108 Q 268 118 255 128 Q 268 138 255 148" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <line x1="274" y1="68" x2="274" y2="148" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="281" y1="68" x2="281" y2="148" stroke="#0f172a" stroke-width="2.5"/>
+            <path d="M 300 68 Q 287 78 300 88 Q 287 98 300 108 Q 287 118 300 128 Q 287 138 300 148" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <!-- Circuito abierto en secundario con V2 -->
+            <line x1="300" y1="68" x2="355" y2="68" stroke="#0f172a" stroke-width="2"/>
+            <line x1="300" y1="148" x2="355" y2="148" stroke="#0f172a" stroke-width="2"/>
+            <line x1="342" y1="68" x2="342" y2="148" stroke="#475569" stroke-width="1.4"/>
+            <circle cx="342" cy="108" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="342" y="112" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">V_2</text>
+            <text x="330" y="57" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">I_20 = 0</text>
+            <text x="342" y="166" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">Abierto (U_20)</text>
+
+            <!-- Separador -->
+            <line x1="400" y1="20" x2="400" y2="170" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+            <!-- Título derecho -->
+            <text x="575" y="28" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Circuito equivalente en p.u.</text>
+            <!-- Circuito p.u. -->
+            <circle cx="435" cy="70" r="3.5" fill="#0f172a"/>
+            <circle cx="435" cy="148" r="3.5" fill="#0f172a"/>
+            <text x="435" y="114" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">u_10 = 1</text>
+            <line x1="435" y1="70" x2="710" y2="70" stroke="#0f172a" stroke-width="2"/>
+            <line x1="435" y1="148" x2="710" y2="148" stroke="#0f172a" stroke-width="2"/>
+            <!-- Rama paralelo activa (b y g) -->
+            <line x1="485" y1="70" x2="485" y2="85" stroke="#0369a1" stroke-width="2"/>
+            <path d="M 485 85 Q 473 93 485 101 Q 473 109 485 117 Q 473 125 485 133" fill="none" stroke="#0369a1" stroke-width="2"/>
+            <line x1="485" y1="133" x2="485" y2="148" stroke="#0369a1" stroke-width="2"/>
+            <text x="467" y="113" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">b</text>
+            <line x1="530" y1="70" x2="530" y2="88" stroke="#dc2626" stroke-width="2"/>
+            <rect x="521" y="88" width="18" height="42" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="530" y1="130" x2="530" y2="148" stroke="#dc2626" stroke-width="2"/>
+            <text x="550" y="113" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">g</text>
+            <!-- Rama serie en gris (sin corriente) -->
+            <rect x="580" y="61" width="38" height="18" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="599" y="74" font-size="10" fill="#64748b" text-anchor="middle">r</text>
+            <rect x="630" y="61" width="38" height="18" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="649" y="74" font-size="10" fill="#64748b" text-anchor="middle">x</text>
+            <!-- Bornes abiertos -->
+            <circle cx="710" cy="70" r="3.5" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+            <circle cx="710" cy="148" r="3.5" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+            <text x="710" y="113" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">u_20 = u_10</text>
+            <text x="695" y="57" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">i_20 = 0</text>
+          </svg>
+          <figcaption>Figura 2. Montaje del ensayo de vacío y su circuito equivalente en p.u., donde toda la corriente $i_{10}$ circula por la rama de magnetización $(g, b)$.</figcaption>
+        </figure>
+
+        <!-- EJERCICIO 2 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Ensayo de vacío del transformador monofásico</h3>
+            <span class="problem-points">Tema 5.7.2 · Ej. 2</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Al mismo transformador monofásico de $S_N = 500\text{ VA}$ ($120\text{ V}/70\text{ V}$) se le realiza un ensayo de vacío alimentando por el lado de baja tensión ($70\text{ V}$) a tensión nominal $U_{10} = 70\text{ V}$ con el lado de alta tensión ($120\text{ V}$) en circuito abierto ($I_{20} = 0$). Las lecturas obtenidas son:</p>
+            <ul>
+              <li>Potencia activa de vacío: $W_{10} = 5\text{ W}$.</li>
+              <li>Corriente de vacío: $I_{10} = 0{,}35\text{ A}$.</li>
+            </ul>
+            <p>Calcular la conductancia $g$ y la susceptancia $b$ en p.u., la tensión en vacío $U_{20}$ en el lado abierto, y los parámetros equivalentes $R_{\text{Fe}}$ y $X_\mu$ referidos al lado de $70\text{ V}$ y al de $120\text{ V}$.</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1) Elegir base (con el lado alimentado de $70\text{ V}$ como lado 1):</strong></p>
+            <p>$S_B = 500\text{ VA}$, $U_{B1} = 70\text{ V}$, $U_{B2} = 120\text{ V}$. Las bases de corriente e impedancia son:</p>
+            <div class="eq-card">
+              $$I_{B1} = \frac{500}{70} = 7{,}143\text{ A}, \quad Z_{B1} = \frac{70^2}{500} = 9{,}80\,\Omega \quad (\text{lado 70 V}); \qquad Z_{B2} = \frac{120^2}{500} = 28{,}80\,\Omega \quad (\text{lado 120 V})$$
+            </div>
+            <p><strong>2) Reducir las lecturas a p.u.:</strong></p>
+            <div class="eq-card">
+              $$u_{10} = \frac{U_{10}}{U_{B1}} = \frac{70}{70} = 1\text{ pu}, \qquad i_{10} = \frac{I_{10}}{I_{B1}} = \frac{0{,}35}{7{,}143} = 0{,}0490\text{ pu} \approx 0{,}05\text{ pu}, \qquad w_{10} = \frac{W_{10}}{S_B} = \frac{5}{500} = 0{,}01\text{ pu}$$
+            </div>
+            <p><strong>3) y 4) Obtener $g$ y $b$ en p.u.:</strong> en el circuito equivalente en vacío, $w_{10} = g\cdot u_{10}^2$ y $i_{10} = \sqrt{g^2 + b^2}\cdot u_{10}$. Con $u_{10} = 1\text{ pu}$ (usando $i_{10} = 0{,}05\text{ pu}$ como en las diapositivas de clase):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              g &= \frac{w_{10}}{u_{10}^2} = \frac{0{,}01}{1^2} = 0{,}01\text{ pu} \\
+              b &= \sqrt{\left(\frac{i_{10}}{u_{10}}\right)^2 - g^2} = \sqrt{0{,}05^2 - 0{,}01^2} = 0{,}0490\text{ pu}
+              \end{aligned}$$
+            </div>
+            <p><strong>5) Tensión en vacío y parámetros reales en ohmios:</strong> como $u_{20} = u_{10} = 1\text{ pu}$, resulta $U_{20} = u_{20}\cdot U_{B2} = 1 \cdot 120 = 120\text{ V}$. Como $g = Z_B / R_{\text{Fe}}$ y $b = Z_B / X_\mu$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \text{Referidos al lado de 70 V:}\quad R_{\text{Fe},70} &= \frac{Z_{B1}}{g} = \frac{9{,}80}{0{,}01} = 980\,\Omega, \qquad X_{\mu,70} = \frac{Z_{B1}}{b} = \frac{9{,}80}{0{,}049} = 200\,\Omega \\
+              \text{Referidos al lado de 120 V:}\quad R_{\text{Fe},120} &= \frac{Z_{B2}}{g} = \frac{28{,}80}{0{,}01} = 2880\,\Omega, \qquad X_{\mu,120} = \frac{Z_{B2}}{b} = \frac{28{,}80}{0{,}049} = 587{,}8\,\Omega
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              $g = 0{,}01\text{ pu}$, $b = 0{,}049\text{ pu}$, $U_{20} = 120\text{ V}$ &nbsp;|&nbsp; Lado 70 V: $R_{\text{Fe}} = 980\,\Omega$, $X_\mu = 200\,\Omega$ &nbsp;|&nbsp; Lado 120 V: $R_{\text{Fe}} = 2880\,\Omega$, $X_\mu = 587{,}8\,\Omega$
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>A diferencia del ensayo de cortocircuito (que se hace por AT para manejar corrientes pequeñas), el ensayo de vacío se realiza normalmente por <strong>Baja Tensión (BT)</strong> porque resulta más seguro y sencillo disponer en laboratorio de una fuente a tensión nominal de BT que de AT. En cualquier caso, los valores en p.u. ($g = 0{,}01\text{ pu}$, $b = 0{,}049\text{ pu}$) son invariantes respecto al lado ensayado. Fíjate también en el orden de magnitud: $R_{\text{Fe}}$ y $X_\mu$ son cientos de veces mayores que $R_{\text{eq}}$ y $X_{\text{eq}}$.</p>
+          </div>
+        </div>
+
+        <h3 id="s1-4">1.4. Tabla comparativa de los ensayos</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>Ensayo de cortocircuito</th>
+              <th>Ensayo de vacío</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Condición en el otro lado</strong></td>
+              <td>Cortocircuito ($U_{2cc} = 0$)</td>
+              <td>Circuito abierto ($I_{20} = 0$)</td>
+            </tr>
+            <tr>
+              <td><strong>Lado habitual de alimentación</strong></td>
+              <td>Alta Tensión (AT) — corriente más pequeña</td>
+              <td>Baja Tensión (BT) — tensión más segura</td>
+            </tr>
+            <tr>
+              <td><strong>Magnitud ajustada a nominal</strong></td>
+              <td>Corriente nominal ($I_{1cc} = I_{N1}$, $i_{1cc} = 1\text{ pu}$)</td>
+              <td>Tensión nominal ($U_{10} = U_{N1}$, $u_{10} = 1\text{ pu}$)</td>
+            </tr>
+            <tr>
+              <td><strong>Pérdidas medidas ($W$)</strong></td>
+              <td>Pérdidas en el cobre ($P_{\text{Cu}}$ nominales)</td>
+              <td>Pérdidas en el hierro ($P_{\text{Fe}}$ nominales)</td>
+            </tr>
+            <tr>
+              <td><strong>Parámetros determinados</strong></td>
+              <td>Rama serie: $r = W_{cc}/S_N$, $x = \sqrt{\varepsilon_{cc}^2 - r^2}$</td>
+              <td>Rama paralelo: $g = W_0/S_N$, $b = \sqrt{i_0^2 - g^2}$</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 2: GRUPOS DE CONEXIÓN E ÍNDICE HORARIO                   -->
+      <!-- ================================================================ -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Grupos de conexión e índice horario en transformadores trifásicos</h2>
+
+        <h3 id="s2-1">2.1. Notación normalizada</h3>
+        <p>Un transformador trifásico se identifica mediante su <strong>grupo de conexión</strong> (<span class="cat-term">grup de connexió</span>) y su <strong>índice horario</strong> (<span class="cat-term">índex horari</span>), expresados como <strong>dos letras seguidas de un número entero del $0$ al $11$</strong> (por ejemplo, <code>Dy5</code>, <code>Yyn0</code>, <code>Dyn11</code>):</p>
+        <ul>
+          <li><strong>1.ª letra:</strong> tipo de conexión del devanado primario (<code>Y</code> estrella, <code>D</code> triángulo, <code>Z</code> zigzag).</li>
+          <li><strong>2.ª letra:</strong> tipo de conexión del devanado secundario (<code>y</code> estrella, <code>d</code> triángulo, <code>z</code> zigzag). Si aparece la letra <code>n</code> (o <code>N</code>), indica que el <strong>neutro es accesible</strong> (<span class="cat-term">neutre accessible</span>).</li>
+          <li><strong>Mayúscula vs. minúscula:</strong> la <strong>letra en mayúsculas</strong> indica siempre cuál es el devanado de <strong>Alta Tensión (AT)</strong>, y la minúscula indica el de <strong>Baja Tensión (BT)</strong>. Así, <code>Dy5</code> es un transformador reductor (primario AT en triángulo, secundario BT en estrella), mientras que <code>yD5</code> sería elevador (primario BT en estrella, secundario AT en triángulo).</li>
+          <li><strong>Número ($ih \in \{0, 1, \dots, 11\}$):</strong> indica el <strong>desfase magnético</strong> entre las tensiones homólogas (de fase o de línea) del secundario respecto al primario, medido en múltiplos de $30^\circ$ en sentido horario (como las agujas de un reloj):
+            $$\text{fase}(\underline{U}_{an}) = \text{fase}(\underline{U}_{AN}) - ih \cdot 30^\circ$$
+            La aguja grande (minutero) señala el fasor de primario $\underline{U}_{AN}$ en las <strong>12 (0)</strong>, y la aguja pequeña señala el fasor homólogo del secundario $\underline{U}_{an}$ en la hora $ih$.</li>
+        </ul>
+
+        <div class="box box-physics">
+          <div class="box-title">Relación entre tensiones de línea ($U_L$) y de fase ($U_F$) en cada devanado</div>
+          <p>Al analizar un transformador trifásico, recuerda que las tensiones nominales de placa ($U_{N1}/U_{N2}$) son siempre <strong>tensiones de línea</strong> ($U_L$). Según la conexión de cada devanado:</p>
+          <ul>
+            <li>Devanado en <strong>estrella (Y / y):</strong> $U_F = U_L / \sqrt{3}$ y $I_F = I_L$.</li>
+            <li>Devanado en <strong>triángulo (D / d):</strong> $U_F = U_L$ y $I_F = I_L / \sqrt{3}$.</li>
+          </ul>
+          <p>En una conexión mixta como <code>Dy</code> o <code>Yd</code>, la relación de espiras por columna $N_1/N_2$ difiere en un factor $\sqrt{3}$ de la relación de tensiones de línea $r_t = U_{N1}/U_{N2}$.</p>
+        </div>
+
+        <h3 id="s2-2">2.2. Determinación gráfica del índice horario: ejemplo <code>Dy5</code></h3>
+        <p>Para determinar el índice horario a partir del esquema interno de bobinas (con sus puntos de polaridad o bornes homólogos) se sigue un procedimiento sistemático en 3 pasos:</p>
+        <ol>
+          <li><strong>Dibujar el triángulo de tensiones de línea del primario ($A, B, C$):</strong> tomando la tensión simple $\underline{U}_{AN}$ apuntando hacia arriba (las 12 del reloj), el sistema directo (secuencia positiva, giro antihorario $\omega t$) sitúa $A$ arriba, $B$ abajo a la derecha ($-120^\circ$) y $C$ abajo a la izquierda ($+120^\circ$).</li>
+          <li><strong>Aplicar la condición de polaridad en cada columna magnética:</strong> los devanados arrollados sobre la misma columna comparten el mismo flujo magnético ($\phi_a, \phi_b, \phi_c$). Por tanto, las tensiones con igual sentido respecto a los puntos de polaridad están <strong>en fase</strong>. En el esquema <code>Dy5</code> de la Figura 3, la columna izquierda enlaza la bobina primaria conectada entre $A$ y $B$ ($\underline{U}_{AB}$) con la bobina secundaria conectada en sentido opuesto respecto al neutro ($\underline{U}_{na} = -\underline{U}_{an}$), luego:
+            $$\text{fase}(\underline{U}_{AB}) = \text{fase}(\underline{U}_{na}) = \text{fase}(-\underline{U}_{an})$$
+          </li>
+          <li><strong>Construir la estrella secundaria ($a, b, c$) y medir el ángulo de retraso:</strong> trazando $\underline{U}_{an}$ paralelo y en sentido contrario a $\underline{U}_{AB}$ (y análogamente $\underline{U}_{bn} \parallel -\underline{U}_{BC}$, $\underline{U}_{cn} \parallel -\underline{U}_{CA}$), se comprueba que $\underline{U}_{an}$ queda retrasado exactamente $150^\circ = 5 \cdot 30^\circ$ respecto a $\underline{U}_{AN}$ (apunta a las <strong>5 en punto</strong>): grupo de conexión <strong><code>Dy5</code></strong>.</li>
+        </ol>
+
+        <figure>
+          <svg viewBox="0 0 760 245" width="100%" role="img" aria-label="Diagrama fasorial de determinación del índice horario Dy5 y esfera de reloj">
+            <rect x="8" y="8" width="744" height="229" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <!-- PANEL IZQUIERDO: Triángulo primario + Estrella secundaria -->
+            <text x="195" y="28" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Diagrama fasorial: Dy5</text>
+            <!-- Centro N, n en (195, 138) -->
+            <!-- Triángulo A(195,53), B(269,180), C(121,180) -->
+            <polygon points="195,53 269,180 121,180" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="195" y="45" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">A</text>
+            <text x="280" y="186" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">B</text>
+            <text x="110" y="186" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">C</text>
+            <!-- Vector U_AN -->
+            <line x1="195" y1="138" x2="195" y2="57" stroke="#0369a1" stroke-width="2.2" stroke-dasharray="4,3"/>
+            <polygon points="195,53 190,63 200,63" fill="#0369a1"/>
+            <text x="186" y="102" font-size="11" font-weight="700" fill="#0369a1" text-anchor="end">U_AN</text>
+            <text x="180" y="150" font-size="11" font-weight="700" fill="#475569">N, n</text>
+            <!-- Etiqueta U_AB -->
+            <text x="242" y="110" font-size="11" font-weight="600" fill="#0f172a">U_AB</text>
+            <!-- Estrella secundaria a, b, c (retrasada 150° respecto a A, es decir dirección 300° = -60° desde horizontal -> ángulo reloj 5h: dx = +sin(150°)=+0.5, dy = -cos(150°)=+0.866) -->
+            <!-- Radio secundario = 68 -->
+            <!-- a: (195 + 34, 138 + 59) = (229, 197) -->
+            <line x1="195" y1="138" x2="226" y2="192" stroke="#dc2626" stroke-width="2.4"/>
+            <polygon points="229,197 220,191 228,186" fill="#dc2626"/>
+            <text x="235" y="207" font-size="13" font-weight="700" fill="#dc2626">a (U_an)</text>
+            <!-- b: retrasado 120° desde a -> 9 en punto (izquierda): (195 - 68, 138) = (127, 138) -->
+            <line x1="195" y1="138" x2="133" y2="138" stroke="#dc2626" stroke-width="2.4"/>
+            <polygon points="127,138 137,133 137,143" fill="#dc2626"/>
+            <text x="118" y="142" font-size="13" font-weight="700" fill="#dc2626" text-anchor="end">b</text>
+            <!-- c: 1 en punto: (195 + 34, 138 - 59) = (229, 79) -->
+            <line x1="195" y1="138" x2="226" y2="84" stroke="#dc2626" stroke-width="2.4"/>
+            <polygon points="229,79 228,90 220,85" fill="#dc2626"/>
+            <text x="236" y="79" font-size="13" font-weight="700" fill="#dc2626">c</text>
+            <!-- Giro wt -->
+            <path d="M 315 160 A 28 28 0 0 0 322 125" fill="none" stroke="#475569" stroke-width="1.6"/>
+            <polygon points="322,121 317,129 326,129" fill="#475569"/>
+            <text x="330" y="145" font-size="11" font-style="italic" fill="#475569">ωt</text>
+
+            <!-- Separador -->
+            <line x1="390" y1="20" x2="390" y2="225" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+            <!-- PANEL DERECHO: Reloj de índice horario IH 5 -->
+            <text x="575" y="28" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Lectura del índice horario (IH 5)</text>
+            <!-- Esfera del reloj centro (575, 135), radio 76 -->
+            <circle cx="575" cy="135" r="76" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+            <!-- Números principales del reloj -->
+            <text x="575" y="52" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">0 (12)</text>
+            <text x="659" y="139" font-size="11" font-weight="600" fill="#64748b" text-anchor="start">3</text>
+            <text x="575" y="226" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">6</text>
+            <text x="491" y="139" font-size="11" font-weight="600" fill="#64748b" text-anchor="end">9</text>
+            <text x="617" y="212" font-size="12" font-weight="700" fill="#dc2626" text-anchor="start">5</text>
+            <text x="530" y="65" font-size="11" font-weight="600" fill="#64748b" text-anchor="end">11</text>
+            <!-- Aguja U_AN (a las 12) -->
+            <line x1="575" y1="135" x2="575" y2="66" stroke="#0369a1" stroke-width="3"/>
+            <polygon points="575,60 569,72 581,72" fill="#0369a1"/>
+            <text x="598" y="80" font-size="12" font-weight="700" fill="#0369a1">U_AN</text>
+            <!-- Aguja U_an (a las 5: dx = +34, dy = +59) -->
+            <line x1="575" y1="135" x2="607" y2="191" stroke="#dc2626" stroke-width="3"/>
+            <polygon points="611,197 601,190 610,185" fill="#dc2626"/>
+            <text x="620" y="195" font-size="12" font-weight="700" fill="#dc2626">U_an</text>
+            <!-- Arco de 150° -->
+            <path d="M 575 95 A 40 40 0 0 1 595 170" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+            <polygon points="595,170 597,160 588,165" fill="#2563eb"/>
+            <text x="642" y="114" font-size="11" font-weight="700" fill="#1d4ed8">−5·30° = −150°</text>
+          </svg>
+          <figcaption>Figura 3. Construcción fasorial del grupo <code>Dy5</code> y lectura en el reloj de índice horario: $\underline{U}_{an}$ retrasa $150^\circ$ respecto a $\underline{U}_{AN}$.</figcaption>
+        </figure>
+
+        <h3 id="s2-3">2.3. Desfase en vacío (o transformador ideal) frente a transformador real en carga</h3>
+        <p>Es fundamental distinguir el desfase magnético puro debido al grupo de conexión del desfase total cuando el transformador real opera con carga:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Relación de fases entre secundario y primario</span>
+          $$\begin{aligned}
+          \text{TR en vacío o TR ideal:}\quad &\text{fase}(\underline{U}_{an}) = \text{fase}(\underline{U}_{AN}) - ih \cdot 30^\circ \\
+          \text{TR real en carga:}\quad &\text{fase}(\underline{U}_{an}) = \text{fase}(\underline{U}_{AN}) - ih \cdot 30^\circ + \varphi_{an}
+          \end{aligned}$$
+        </div>
+
+        <p>En el transformador real en carga, $\varphi_{an}$ es el ángulo adicional producido por la caída de tensión interna en la impedancia serie $(r + jx)\underline{i}$. Por su parte, las corrientes homólogas de línea en un transformador ideal cumplen el mismo desfase que las tensiones: $\text{fase}(\underline{I}_a) = \text{fase}(\underline{I}_A) - ih \cdot 30^\circ$.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Grupo</th>
+              <th>Primario (AT)</th>
+              <th>Secundario (BT)</th>
+              <th>Desfase $\angle U_2 - \angle U_1$</th>
+              <th>Uso habitual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Yy0</code> / <code>Yyn0</code></td>
+              <td>Estrella ($U_F = U_L/\sqrt{3}$)</td>
+              <td>Estrella (con neutro)</td>
+              <td>$0^\circ$</td>
+              <td>Transporte y subestaciones de potencia</td>
+            </tr>
+            <tr>
+              <td><code>Dd0</code></td>
+              <td>Triángulo ($U_F = U_L$)</td>
+              <td>Triángulo ($U_F = U_L$)</td>
+              <td>$0^\circ$</td>
+              <td>Cargas industriales equilibradas sin neutro</td>
+            </tr>
+            <tr>
+              <td><code>Dy5</code> / <code>Dyn5</code></td>
+              <td>Triángulo ($U_F = U_L$)</td>
+              <td>Estrella (con neutro)</td>
+              <td>$-150^\circ$</td>
+              <td>Distribución europea (MT/BT)</td>
+            </tr>
+            <tr>
+              <td><code>Dyn11</code></td>
+              <td>Triángulo ($U_F = U_L$)</td>
+              <td>Estrella (con neutro)</td>
+              <td>$-330^\circ \equiv +30^\circ$</td>
+              <td>Centros de transformación MT/BT (estándar actual)</td>
+            </tr>
+            <tr>
+              <td><code>Yd11</code></td>
+              <td>Estrella ($U_F = U_L/\sqrt{3}$)</td>
+              <td>Triángulo ($U_F = U_L$)</td>
+              <td>$-330^\circ \equiv +30^\circ$</td>
+              <td>Estaciones elevadoras de centrales generadoras</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box box-industry">
+          <div class="box-title">Por qué <code>Dyn11</code> domina en centros de transformación MT/BT</div>
+          <p>El secundario en estrella con neutro accesible (<code>yn</code>) permite suministrar simultáneamente $400\text{ V}$ entre fases y $230\text{ V}$ fase-neutro a cargas monofásicas. El primario en triángulo (<code>D</code>) atrapa las corrientes armónicas triples (3.º, 9.º...) impidiendo que se propaguen a la red de media tensión, y soporta mejor cargas desequilibradas en baja tensión.</p>
+        </div>
+
+        <h3 id="s2-4">2.4. Ejercicio de examen sobre índice horario</h3>
+
+        <!-- EJERCICIO 3 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Ángulo entre tensiones primaria y secundaria en un <code>Dyn5</code></h3>
+            <span class="problem-points">Examen 17/1/25 · Preg. 14</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un sistema eléctrico trifásico se alimenta de un generador ideal ($26\text{ kV}$, $50\text{ Hz}$) conectado a un transformador <strong>ideal</strong> de $25/0{,}4\text{ kV}$, $625\text{ kVA}$ y grupo de conexión <code>Dyn5</code>, que alimenta una carga de $450\text{ kVA}$ con $\cos\varphi = 0{,}8\text{ (i)}$.</p>
+            <p>Hallar el ángulo del fasor de tensión $\underline{U}_{AN,1}$ del primario del transformador <strong>respecto del</strong> fasor de tensión $\underline{U}_{AN,2}$ del secundario del transformador:</p>
+            <p>a) $150^\circ$ &emsp; b) $-150^\circ$ &emsp; c) $36{,}87^\circ$ &emsp; d) $-36{,}87^\circ$</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1) Identificar el desfase magnético del grupo <code>Dyn5</code>:</strong></p>
+            <p>El índice horario es $ih = 5$ (dato del grupo <code>Dyn5</code>). Al tratarse de un transformador <strong>ideal</strong> (dato del enunciado), no existe caída de tensión interna ($\varphi_{an} = 0$) y la relación de fases entre secundario y primario es exactamente:</p>
+            <div class="eq-card">
+              $$\text{fase}(\underline{U}_{AN,2}) = \text{fase}(\underline{U}_{AN,1}) - ih \cdot 30^\circ = \text{fase}(\underline{U}_{AN,1}) - 5\cdot 30^\circ = \text{fase}(\underline{U}_{AN,1}) - 150^\circ$$
+            </div>
+            <p><strong>2) Calcular el ángulo pedido (primario respecto del secundario):</strong></p>
+            <p>El enunciado pide $\text{fase}(\underline{U}_{AN,1}) - \text{fase}(\underline{U}_{AN,2})$. Despejando de la ecuación anterior:</p>
+            <div class="eq-card">
+              $$\text{fase}(\underline{U}_{AN,1}) - \text{fase}(\underline{U}_{AN,2}) = +150^\circ$$
+            </div>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>a) $+150^\circ$</strong> ($\underline{U}_{AN,1}$ adelanta $150^\circ$ respecto a $\underline{U}_{AN,2}$)
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Esta pregunta contiene dos trampas clásicas de examen en la ETSEIB:</p>
+            <ul>
+              <li><strong>Trampa del signo (referencia invertida):</strong> el índice horario define el desfase del <em>secundario respecto al primario</em> ($-150^\circ$), pero la pregunta pide el ángulo del <em>primario respecto al secundario</em> ($+150^\circ$).</li>
+              <li><strong>Datos distractores:</strong> el factor de potencia de la carga ($\cos\varphi = 0{,}8 \Rightarrow \varphi = 36{,}87^\circ$) y la potencia ($450\text{ kVA}$) no intervienen en el desfase entre tensiones porque el transformador es <strong>ideal</strong> (impedancia serie nula).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 3: AUTOEVALUACIÓN RÁPIDA                                 -->
+      <!-- ================================================================ -->
+      <section id="sec-quiz">
+        <h2 class="sec-title"><span class="sec-num">03</span> Autoevaluación rápida</h2>
+
+        <div class="quiz-block">
+          <h4>Comprobación conceptual — Ensayos e índice horario</h4>
+          <details>
+            <summary>1. ¿Por qué en el ensayo de cortocircuito se desprecian las pérdidas en el hierro ($P_{\text{Fe}}$)?</summary>
+            <div class="quiz-ans">Porque para hacer circular la corriente nominal con el secundario cortocircuitado basta aplicar una tensión muy reducida ($U_{1cc} \approx 4\%\text{–}12\%$ de $U_{N1}$). Como $P_{\text{Fe}} \propto U^2$, las pérdidas en el hierro se reducen a menos del $1\%$ de su valor nominal y son despreciables frente a $P_{\text{Cu}}$.</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué en el ensayo de vacío se alimenta habitualmente por el lado de baja tensión?</summary>
+            <div class="quiz-ans">Porque hay que aplicar la tensión nominal completa del devanado alimentado. Hacerlo por BT es mucho más seguro y requiere una fuente de menor tensión que hacerlo por AT, obteniéndose exactamente los mismos parámetros $g$ y $b$ en p.u.</div>
+          </details>
+          <details>
+            <summary>3. ¿Qué significa el código <code>Dyn11</code> en la placa de un transformador trifásico?</summary>
+            <div class="quiz-ans">Primario de Alta Tensión en triángulo (<code>D</code>), secundario de Baja Tensión en estrella con neutro accesible (<code>yn</code>), e índice horario $11$: en vacío o ideal, la tensión secundaria retrasa $11\cdot 30^\circ = 330^\circ$ (es decir, <strong>adelanta $30^\circ$</strong>) respecto a la tensión primaria.</div>
+          </details>
+          <details>
+            <summary>4. ¿Se pueden conectar en paralelo un transformador <code>Dy5</code> y uno <code>Dyn11</code> de igual relación de transformación?</summary>
+            <div class="quiz-ans"><strong>No.</strong> Sus índices horarios difieren ($5$ vs. $11$, desfase de $180^\circ$ entre sus secundarios), lo que viola la condición necesaria de acoplamiento en paralelo y provocaría un cortocircuito directo entre ambos secundarios al cerrar el interruptor.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- FICHA RESUMEN (1 PÁGINA A4)                                      -->
+      <!-- ================================================================ -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+          <span class="badge badge-slate">Electrotecnia · ETSEIB</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Repaso rápido: Ensayos, grupos de conexión e índice horario
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Ensayo de cortocircuito ($P_{\text{Cu}}$)</h4>
+            <ul>
+              <li>Secundario en corto ($u_{2cc}=0$), se ajusta $I_{1cc}=I_{N1}$ ($i_{1cc}=1\text{ pu}$).</li>
+              <li>Se mide $U_{1cc}$ (tensión baja, $P_{\text{Fe}}\approx 0$) y $W_{1cc} = P_{\text{Cu}}$.</li>
+              <li><strong>En p.u.:</strong> $r = \dfrac{W_{1cc}}{S_N}$, $\;\varepsilon_{cc} = \dfrac{U_{1cc}}{U_{N1}}$, $\;x = \sqrt{\varepsilon_{cc}^2 - r^2}$.</li>
+              <li><strong>En $\Omega$ (lado $k$):</strong> $R_{\text{eq},k} = r Z_{Bk}$, $\;X_{\text{eq},k} = x Z_{Bk}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Ensayo de vacío ($P_{\text{Fe}}$)</h4>
+            <ul>
+              <li>Secundario abierto ($i_{20}=0$), se aplica $U_{10}=U_{N1}$ ($u_{10}=1\text{ pu}$) por BT.</li>
+              <li>Se mide $I_{10}$ (corriente pequeña, $P_{\text{Cu}}\approx 0$), $W_{10} = P_{\text{Fe}}$ y $U_{20}$.</li>
+              <li><strong>En p.u.:</strong> $g = \dfrac{W_{10}}{S_N}$, $\;i_0 = \dfrac{I_{10}}{I_{N1}}$, $\;b = \sqrt{i_0^2 - g^2}$.</li>
+              <li><strong>En $\Omega$ (lado $k$):</strong> $R_{\text{Fe},k} = Z_{Bk}/g$, $\;X_{\mu,k} = Z_{Bk}/b$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Grupos de conexión e índice horario</h4>
+            <ul>
+              <li><strong>1.ª letra:</strong> primario; <strong>2.ª letra:</strong> secundario; <code>n</code>: neutro accesible.</li>
+              <li><strong>MAYÚSCULA = AT</strong>, minúscula = BT (<code>Y</code> estrella, <code>D</code> triángulo, <code>Z</code> zigzag).</li>
+              <li><strong>Índice horario ($0\text{–}11$):</strong> $\underline{U}_{AN}$ a las 12, $\underline{U}_{an}$ a la hora $ih$.</li>
+              <li><strong>Ideal / vacío:</strong> $\angle\underline{U}_{an} = \angle\underline{U}_{AN} - ih\cdot 30^\circ$.</li>
+              <li><strong>Real en carga:</strong> $\angle\underline{U}_{an} = \angle\underline{U}_{AN} - ih\cdot 30^\circ + \varphi_{an}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Claves de examen</h4>
+            <ul>
+              <li><strong>Bases monofásicas vs. trifásicas:</strong> $I_B = S_B/U_B$ (monofásico) vs. $I_B = S_B/(\sqrt{3}\,U_B)$ (trifásico). $Z_B = U_B^2/S_B$ en ambos.</li>
+              <li><strong>Ojo con el sentido del ángulo:</strong> $\angle U_2 - \angle U_1 = -ih\cdot 30^\circ$, pero $\angle U_1 - \angle U_2 = +ih\cdot 30^\circ$.</li>
+              <li><strong>Grupos típicos:</strong> <code>Yy0</code> ($0^\circ$), <code>Dy5</code> ($-150^\circ$), <code>Dyn11</code> / <code>Yd11</code> ($+30^\circ$).</li>
+              <li>Para acoplar en paralelo es imprescindible <strong>mismo $ih$</strong> y misma $r_t$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

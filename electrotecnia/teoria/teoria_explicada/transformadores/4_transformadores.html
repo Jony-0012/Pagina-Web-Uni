@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 4 — Transformadores en serie, paralelo y redes mixtas | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Transformadores IV<br/>Serie, paralelo y miscelánea</h2>
+      <p>Tema 5 (5.4 – 5.6) · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Transformadores en serie</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Justificación y zonas de tensión</a></li>
+          <li><a href="#s1-2">1.2 Método de los 5 pasos y cambio de base</a></li>
+          <li><a href="#s1-3">1.3 Ejercicios resueltos en cascada</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Transformadores en paralelo</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Justificación industrial</a></li>
+          <li><a href="#s2-2">2.2 Condiciones de acoplamiento</a></li>
+          <li><a href="#s2-3">2.3 Método Thévenin–Carga y ejercicio</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Miscelánea de conexiones</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Redes con líneas y acoplamientos mixtos</a></li>
+          <li><a href="#s3-2">3.2 Red con generador real y MNA</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-quiz">4. Autoevaluación rápida</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág. A4)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotecnia · Transformadores (Parte 4)</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Transformadores en serie, en paralelo y redes mixtas</h1>
+        <p class="doc-subtitle">Análisis de sistemas eléctricos trifásicos con múltiples transformadores en cascada, acoplamiento en paralelo y redes de distribución mediante el sistema por unidad (p.u.) y cambios de base.</p>
+      </header>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 1: TRANSFORMADORES EN SERIE                              -->
+      <!-- ================================================================ -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Transformadores en serie (en cascada)</h2>
+
+        <h3 id="s1-1">1.1. Justificación en el sistema eléctrico de potencia</h3>
+        <p>En un sistema eléctrico real la energía atraviesa varios niveles de tensión desde la generación hasta el consumo: central generadora ($3\text{–}36\text{ kV}$) → estación elevadora → red de transporte ($110\text{–}380\text{ kV}$) → subestación transformadora → red de reparto ($25\text{–}132\text{ kV}$) → red de distribución en media tensión ($3\text{–}30\text{ kV}$) → centro de transformación → cliente residencial ($230/400\text{ V}$). Por tanto, es habitual encontrar dos o más <strong>transformadores en serie o en cascada</strong> (<span class="cat-term">transformadors en sèrie / en cascada</span>) separados por líneas de transporte o distribución.</p>
+
+        <figure>
+          <svg viewBox="0 0 760 155" width="100%" role="img" aria-label="Esquema unifilar de dos transformadores en serie con tres zonas de tensión base">
+            <rect x="8" y="8" width="744" height="139" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <!-- Zonas de tensión -->
+            <line x1="205" y1="22" x2="205" y2="112" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+            <line x1="275" y1="22" x2="275" y2="112" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+            <line x1="515" y1="22" x2="515" y2="112" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+            <line x1="585" y1="22" x2="585" y2="112" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+            <!-- Etiquetas de bases -->
+            <text x="115" y="34" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">Zona 1: U_B1^(P)</text>
+            <text x="395" y="34" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">Zona 2: U_B2^(P)</text>
+            <text x="665" y="34" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">Zona 3: U_B3^(P)</text>
+            <!-- Generador / Red -->
+            <circle cx="70" cy="74" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <path d="M 60 74 Q 65 64 70 74 T 80 74" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="70" y="109" font-size="12" fill="#334155" text-anchor="middle">Red (U_0, S_cc)</text>
+            <!-- Línea 1 + barras -->
+            <line x1="90" y1="74" x2="170" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <line x1="120" y1="67" x2="128" y2="81" stroke="#0f172a" stroke-width="1.4"/>
+            <line x1="126" y1="67" x2="134" y2="81" stroke="#0f172a" stroke-width="1.4"/>
+            <line x1="132" y1="67" x2="140" y2="81" stroke="#0f172a" stroke-width="1.4"/>
+            <line x1="170" y1="54" x2="170" y2="94" stroke="#0f172a" stroke-width="3.5"/>
+            <text x="170" y="108" font-size="11" fill="#475569" text-anchor="middle">Bus 1</text>
+            <!-- TR A -->
+            <line x1="170" y1="74" x2="215" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="230" cy="74" r="15" fill="none" stroke="#0369a1" stroke-width="2.2"/>
+            <circle cx="250" cy="74" r="15" fill="none" stroke="#0369a1" stroke-width="2.2"/>
+            <line x1="265" y1="74" x2="310" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <text x="240" y="106" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">TR A (r_tA)</text>
+            <!-- Bus 2 y Línea intermedia -->
+            <line x1="310" y1="54" x2="310" y2="94" stroke="#0f172a" stroke-width="3.5"/>
+            <text x="310" y="108" font-size="11" fill="#475569" text-anchor="middle">Bus 2</text>
+            <line x1="310" y1="74" x2="480" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <rect x="360" y="65" width="70" height="18" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+            <text x="395" y="78" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Z_L</text>
+            <line x1="480" y1="54" x2="480" y2="94" stroke="#0f172a" stroke-width="3.5"/>
+            <text x="480" y="108" font-size="11" fill="#475569" text-anchor="middle">Bus 3</text>
+            <!-- TR B -->
+            <line x1="480" y1="74" x2="525" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="540" cy="74" r="15" fill="none" stroke="#0369a1" stroke-width="2.2"/>
+            <circle cx="560" cy="74" r="15" fill="none" stroke="#0369a1" stroke-width="2.2"/>
+            <line x1="575" y1="74" x2="625" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <text x="550" y="106" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">TR B (r_tB)</text>
+            <!-- Bus 4 y Carga -->
+            <line x1="625" y1="54" x2="625" y2="94" stroke="#0f172a" stroke-width="3.5"/>
+            <text x="625" y="108" font-size="11" fill="#475569" text-anchor="middle">Bus 4</text>
+            <line x1="625" y1="74" x2="695" y2="74" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="695,69 707,74 695,79" fill="#0f172a"/>
+            <text x="720" y="78" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">Carga</text>
+            <!-- Flecha de S_B común -->
+            <line x1="65" y1="130" x2="715" y2="130" stroke="#dc2626" stroke-width="1.6"/>
+            <polygon points="65,126 55,130 65,134" fill="#dc2626"/>
+            <polygon points="715,126 725,130 715,134" fill="#dc2626"/>
+            <rect x="305" y="119" width="170" height="20" rx="4" fill="#fef2f2"/>
+            <text x="390" y="133" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">Potencia base común S_B^(P)</text>
+          </svg>
+          <figcaption>Figura 1. División en zonas de tensión base para dos transformadores en serie con una única potencia base común $S_B^{(P)}$.</figcaption>
+        </figure>
+
+        <h3 id="s1-2">1.2. Método de los 5 pasos en valores por unidad (p.u.) y cambio de base</h3>
+        <p>En lugar de referir manualmente todas las impedancias en ohmios a un único lado mediante sucesivas multiplicaciones por $r_t^2$, en Electrotecnia se resuelve sistemáticamente en <strong>valores por unidad</strong> (<span class="cat-term">valors per unitat, p.u.</span>) siguiendo <strong>5 pasos</strong>:</p>
+        <ol>
+          <li><strong>Elegir base del problema $(P)$:</strong> se escoge una <strong>única potencia aparente trifásica base</strong> $S_B^{(P)}$ para toda la red y una tensión de línea base $U_{B1}^{(P)}$ en una zona cualquiera. Las tensiones base del resto de zonas quedan <strong>encadenadas obligatoriamente</strong> por las relaciones de transformación nominales de cada transformador:
+            $$\frac{U_{B1}^{(P)}}{U_{B2}^{(P)}} = r_t^{(A)} = \frac{U_{N1}^{(A)}}{U_{N2}^{(A)}}, \qquad \frac{U_{B2}^{(P)}}{U_{B3}^{(P)}} = r_t^{(B)} = \frac{U_{N1}^{(B)}}{U_{N2}^{(B)}}$$
+          </li>
+          <li><strong>Reducir a p.u.:</strong> se expresan tensiones, potencias e impedancias de línea en la base $(P)$ de la zona donde se encuentran:
+            $$u^{(P)} = \frac{U}{U_{Bi}^{(P)}}, \qquad \underline{s}^{(P)} = \frac{\underline{S}}{S_B^{(P)}}, \qquad \underline{z}_L^{(P)} = \frac{\underline{Z}_L}{Z_{Bi}^{(P)}}, \qquad Z_{Bi}^{(P)} = \frac{(U_{Bi}^{(P)})^2}{S_B^{(P)}}$$
+          </li>
+          <li><strong>Viajar al esquema equivalente F-N en p.u. (con cambio de base):</strong> los datos de placa de cada transformador ($\varepsilon_{cc}$, $W_{cc}$ o $r, x$) vienen referidos a la <strong>propia base nominal</strong> del transformador $(A)$ o $(B)$. Para incluirlos en el circuito único de la base del problema $(P)$ se aplica el <strong>cambio de base</strong> (<span class="cat-term">canvi de base</span>).</li>
+          <li><strong>Resolver el circuito monofásico fase-neutro (F-N) en p.u.:</strong> en el mundo p.u. los transformadores ideales desaparecen (relación $1:1$) y todas las ramas quedan conectadas galvánicamente.</li>
+          <li><strong>Volver al mundo real:</strong> se recuperan las magnitudes reales (tensiones de línea $U_L$ y corrientes de línea $I_L$) multiplicando por la base de la zona correspondiente:
+            $$U_i = u_i^{(P)} \cdot U_{Bi}^{(P)}, \qquad I_i = i_i^{(P)} \cdot I_{Bi}^{(P)}, \qquad I_{Bi}^{(P)} = \frac{S_B^{(P)}}{\sqrt{3}\, U_{Bi}^{(P)}}$$
+          </li>
+        </ol>
+
+        <div class="eq-card">
+          <span class="eq-label">Fórmula general de cambio de base de impedancias en p.u.</span>
+          $$\underline{z}^{(P)} = \underline{z}^{(A)} \cdot \frac{\left(U_{N1}^{(A)}\right)^2}{S_N^{(A)}} \cdot \frac{S_B^{(P)}}{\left(U_{B1}^{(P)}\right)^2} = \underline{z}^{(A)} \cdot \frac{S_B^{(P)}}{S_N^{(A)}} \cdot \left(\frac{U_{N1}^{(A)}}{U_{B1}^{(P)}}\right)^2$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">Por qué funciona el cambio de base</div>
+          <p>El primer factor $\underline{z}^{(A)} \cdot (U_{N1}^{(A)})^2 / S_N^{(A)}$ convierte la impedancia en p.u. de la base propia $(A)$ a ohmios reales $\underline{Z}$ (referidos al primario del transformador). El segundo factor divide esos ohmios reales entre la impedancia base del problema $Z_{B1}^{(P)} = (U_{B1}^{(P)})^2 / S_B^{(P)}$. Cuando la tensión base elegida coincide con la tensión nominal del transformador ($U_{B1}^{(P)} = U_{N1}^{(A)}$), el factor de tensiones es $1$ y basta escalar por la relación de potencias: $\underline{z}^{(P)} = \underline{z}^{(A)} \cdot \frac{S_B^{(P)}}{S_N^{(A)}}$.</p>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">Error típico de examen: bases de tensión no coincidentes</div>
+          <p>Si en cascada el primario del segundo transformador tiene una tensión nominal ligeramente distinta del secundario del primero (por ejemplo, $\text{TR}_A$: $66/11\text{ kV}$ y $\text{TR}_B$: $10{,}5\text{ kV}/400\text{ V}$), la tensión base de la zona 2 es $U_{B2}^{(P)} = 11\text{ kV}$ (impuesta por $\text{TR}_A$), pero la zona 3 <strong>NO</strong> es $400\text{ V}$, sino $U_{B3}^{(P)} = 11000 \cdot \frac{400}{10500} = 419{,}05\text{ V}$. Además, en el cambio de base de $\text{TR}_B$ aparecerá el factor $\left(\frac{10{,}5}{11}\right)^2 \neq 1$.</p>
+        </div>
+
+        <h3 id="s1-3">1.3. Ejercicios resueltos de transformadores en serie</h3>
+
+        <!-- EJERCICIO 1 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Cortocircuito con dos transformadores en cascada</h3>
+            <span class="problem-points">Tema 5.4.2 · Ej. 1</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un circuito trifásico está formado por una red de tensión de vacío $U_0 = 25\text{ kV}$ (tensión de línea), un transformador $\text{TR}_A$, una línea de impedancia despreciable ($\underline{Z}_L \approx 0\,\Omega$), un transformador $\text{TR}_B$ y una carga. Las características nominales son:</p>
+            <ul>
+              <li>$\text{TR}_A$: $S_{NA} = 10\text{ MVA}$, $25/6\text{ kV}$, $\varepsilon_{ccA} = 0{,}08$, $W_{ccA} = 70\text{ kW}$.</li>
+              <li>$\text{TR}_B$: $S_{NB} = 1\text{ MVA}$, $6/0{,}4\text{ kV}$, $\varepsilon_{ccB} = 0{,}05$, $W_{ccB} = 10\text{ kW}$.</li>
+            </ul>
+            <p>Determinar la corriente en el primario de $\text{TR}_B$ (lado de $6\text{ kV}$) al producirse un cortocircuito trifásico en bornes de la carga:</p>
+            <ol type="a">
+              <li>Suponiendo que el conjunto formado por la red, $\text{TR}_A$ y la línea se comporta como una fuente ideal de $U_{0\,\text{eq}} = 6\text{ kV}$ y potencia de cortocircuito $S_{cc\,\text{eq}} = \infty$.</li>
+              <li>Considerando explícitamente la red ideal ($U_0 = 25\text{ kV}$), el transformador $\text{TR}_A$ y la línea ($\underline{Z}_L = 0$).</li>
+            </ol>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Apartado a) Red + $\text{TR}_A$ + línea como fuente ideal ($S_{cc\,\text{eq}} = \infty$)</strong></p>
+            <p><strong>1) Elegir base:</strong> como solo interviene $\text{TR}_B$, adoptamos su propia base nominal $(B)$: $S_B^{(B)} = 1\text{ MVA}$, $U_{B1}^{(B)} = 6\text{ kV}$, $U_{B2}^{(B)} = 400\text{ V}$.</p>
+            <p><strong>2) Reducir a p.u.:</strong> a partir de los datos de placa de $\text{TR}_B$ ($W_{ccB} = 10\text{ kW} = 0{,}01\text{ MVA}$, $S_{NB} = 1\text{ MVA}$, $\varepsilon_{ccB} = 0{,}05$) y de la fuente ($U_{0\,\text{eq}} = 6\text{ kV}$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              u_{0\,\text{eq}}^{(B)} &= \frac{U_{0\,\text{eq}}}{U_{B1}^{(B)}} = \frac{6\text{ kV}}{6\text{ kV}} = 1\text{ pu}^{(B)} \\
+              r_B^{(B)} &= \frac{W_{ccB}}{S_{NB}} = \frac{10\text{ kW}}{1000\text{ kVA}} = 0{,}01\text{ pu}^{(B)} \\
+              x_B^{(B)} &= \sqrt{\varepsilon_{ccB}^2 - \left(r_B^{(B)}\right)^2} = \sqrt{0{,}05^2 - 0{,}01^2} = 0{,}04899\text{ pu}^{(B)} \approx 0{,}0489\text{ pu}^{(B)}
+              \end{aligned}$$
+            </div>
+            <p><strong>3) y 4) Circuito equivalente F-N en p.u. y resolución:</strong> con $\underline{u}_1^{(B)} = 1\angle 0^\circ\text{ pu}$ y cortocircuito en el secundario ($\underline{u}_2^{(B)} = 0$), la impedancia total en p.u. es $\left|\underline{z}_B^{(B)}\right| = \sqrt{(r_B^{(B)})^2 + (x_B^{(B)})^2} = \varepsilon_{ccB} = 0{,}05\text{ pu}^{(B)}$:</p>
+            <div class="eq-card">
+              $$i_{cc}^{(B)} = \frac{u_{0\,\text{eq}}^{(B)}}{\sqrt{\left(r_B^{(B)}\right)^2 + \left(x_B^{(B)}\right)^2}} = \frac{1}{0{,}05} = 20\text{ pu}^{(B)}$$
+            </div>
+            <p><strong>5) Volver al mundo real:</strong> calculamos la corriente base en el primario de $\text{TR}_B$ (zona de $6\text{ kV}$) y multiplicamos:</p>
+            <div class="eq-card">
+              $$I_{B1}^{(B)} = \frac{S_B^{(B)}}{\sqrt{3}\, U_{B1}^{(B)}} = \frac{10^6\text{ VA}}{\sqrt{3}\cdot 6000\text{ V}} = 96{,}225\text{ A}$$
+              $$I_{cc1} = i_{cc}^{(B)} \cdot I_{B1}^{(B)} = 20 \cdot 96{,}225\text{ A} = 1924{,}5\text{ A} \approx 1{,}925\text{ kA}$$
+            </div>
+
+            <p><strong>Apartado b) Considerando la red, $\text{TR}_A$ y la línea</strong></p>
+            <p><strong>1) Elegir base común $(P)$:</strong> tomamos $S_B^{(P)} = 10\text{ MVA}$ (potencia de $\text{TR}_A$) y $U_{B1}^{(P)} = 25\text{ kV}$. Encadenando por las relaciones de transformación ($25/6\text{ kV}$ y $6/0{,}4\text{ kV}$):</p>
+            <div class="eq-card">
+              $$S_B^{(P)} = 10\text{ MVA}, \quad U_{B1}^{(P)} = 25\text{ kV}, \quad U_{B2}^{(P)} = 6\text{ kV}, \quad U_{B3}^{(P)} = 400\text{ V}$$
+            </div>
+            <p><strong>2) Parámetros propios de cada transformador y reducción:</strong></p>
+            <p>Para la tensión de la red ($U_0 = 25\text{ kV}$, dato): $u_0^{(P)} = \frac{U_0}{U_{B1}^{(P)}} = \frac{25}{25} = 1\text{ pu}^{(P)}$. Para $\text{TR}_A$ en su propia base $(A)$ ($W_{ccA} = 70\text{ kW}$, $S_{NA} = 10\text{ MVA}$, $\varepsilon_{ccA} = 0{,}08$):</p>
+            <div class="eq-card">
+              $$r_A^{(A)} = \frac{W_{ccA}}{S_{NA}} = \frac{70}{10000} = 0{,}007\text{ pu}^{(A)}, \qquad x_A^{(A)} = \sqrt{\varepsilon_{ccA}^2 - \left(r_A^{(A)}\right)^2} = \sqrt{0{,}08^2 - 0{,}007^2} = 0{,}0797\text{ pu}^{(A)}$$
+            </div>
+            <p><strong>3) Cambio de base a $(P)$:</strong> como las tensiones base coinciden con las nominales de ambos transformadores, solo se escala por la relación de potencias base:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{z}_A^{(P)} &= \underline{z}_A^{(A)} \cdot \frac{S_B^{(P)}}{S_{NA}} = (0{,}007 + j0{,}0797)\cdot\frac{10}{10} = 0{,}007 + j0{,}0797\text{ pu}^{(P)} \\
+              \underline{z}_B^{(P)} &= \underline{z}_B^{(B)} \cdot \frac{S_B^{(P)}}{S_{NB}} = (0{,}01 + j0{,}04899)\cdot\frac{10}{1} = 0{,}100 + j0{,}4899\text{ pu}^{(P)}
+              \end{aligned}$$
+            </div>
+            <p><strong>4) Resolver en el circuito serie F-N en p.u.:</strong> con $\underline{z}_L^{(P)} = 0$ y cortocircuito en bornes de carga ($\underline{u}_2^{(P)} = 0$), ambas impedancias quedan en serie:</p>
+            <div class="eq-card">
+              $$\underline{z}_{\text{tot}}^{(P)} = \underline{z}_A^{(P)} + \underline{z}_B^{(P)} = (0{,}007 + 0{,}100) + j(0{,}0797 + 0{,}4899) = 0{,}107 + j0{,}5696\text{ pu}^{(P)}$$
+              $$i_{cc}^{(P)} = \frac{u_0^{(P)}}{\left|\underline{z}_{\text{tot}}^{(P)}\right|} = \frac{1}{\sqrt{0{,}107^2 + 0{,}5696^2}} = \frac{1}{0{,}5796} = 1{,}725\text{ pu}^{(P)}$$
+            </div>
+            <p><strong>5) Volver al mundo real en el primario de $\text{TR}_B$ (Zona 2, $U_{B2}^{(P)} = 6\text{ kV}$):</strong></p>
+            <div class="eq-card">
+              $$I_{B2}^{(P)} = \frac{S_B^{(P)}}{\sqrt{3}\, U_{B2}^{(P)}} = \frac{10\cdot 10^6\text{ VA}}{\sqrt{3}\cdot 6000\text{ V}} = 962{,}25\text{ A}$$
+              $$I_{2cc} = i_{cc}^{(P)} \cdot I_{B2}^{(P)} = 1{,}725 \cdot 962{,}25\text{ A} = 1660\text{ A} = 1{,}66\text{ kA}$$
+            </div>
+
+            <div class="final-answer">
+              a) Fuente ideal aguas arriba: $I_{cc1} = 1{,}925\text{ kA}$ &nbsp;|&nbsp; b) Considerando $\text{TR}_A$: $I_{2cc} = 1{,}66\text{ kA}$
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al tener en cuenta la impedancia serie de $\text{TR}_A$, la impedancia total vista desde el punto de falta aumenta y la corriente de cortocircuito disminuye un $13{,}8\%$ (de $1{,}925\text{ kA}$ a $1{,}66\text{ kA}$). Observa también la importancia del cambio de base: aunque $\varepsilon_{ccB} = 0{,}05$ parece más pequeño que $\varepsilon_{ccA} = 0{,}08$ en sus respectivas placas, al llevar ambos a la base común de $10\text{ MVA}$ resulta $\left|\underline{z}_B^{(P)}\right| = 0{,}50\text{ pu}$ frente a $\left|\underline{z}_A^{(P)}\right| = 0{,}08\text{ pu}$. El transformador de menor potencia nominal domina claramente la limitación de la corriente de cortocircuito.</p>
+          </div>
+        </div>
+
+        <!-- EJERCICIO 2 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Cálculo de tensiones en cascada con carga intermedia</h3>
+            <span class="problem-points">Tema 5.4.2 · Ej. 2</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un sistema trifásico conecta en serie el transformador $\text{TR}_{AB}$ ($220/65\text{ kV}$, $30\text{ MVA}$, $u_{cc} = 0{,}15$, pérdidas despreciables) y el transformador $\text{TR}_{BC}$ ($65/25\text{ kV}$, $15\text{ MVA}$, $u_{cc} = 0{,}12$, pérdidas despreciables). En el nudo intermedio $B$ hay conectada una carga $S_B = 15\text{ MVA}$ con $\cos\varphi_B = 0{,}8\text{ (i)}$, y en el nudo final $C$ una carga $S_C = 10\text{ MVA}$ con $\cos\varphi_C = 0{,}8\text{ (i)}$. Sabiendo que la tensión de línea en $C$ es $U_C = 24\text{ kV}$, hallar las tensiones de línea en los nudos $A$ y $B$.</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1) Elegir base común $(P)$:</strong> tomamos $S_B^{(P)} = 30\text{ MVA}$ y las tensiones nominales encadenadas: $U_{B1}^{(P)} = 220\text{ kV}$ (zona $A$), $U_{B2}^{(P)} = 65\text{ kV}$ (zona $B$), $U_{B3}^{(P)} = 25\text{ kV}$ (zona $C$).</p>
+            <p><strong>2) Reducir cargas y tensión conocida a p.u.:</strong> para $\cos\varphi = 0{,}8\text{ (i)}$, se tiene $\sin\varphi = +\sqrt{1 - 0{,}8^2} = +0{,}6$ (carga inductiva consume $Q > 0$). Tomamos $\underline{u}_C^{(P)}$ como referencia de fase ($0^\circ$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{s}_B^{(P)} &= \frac{S_B(\cos\varphi_B + j\sin\varphi_B)}{S_B^{(P)}} = \frac{15(0{,}8 + j0{,}6)}{30} = 0{,}4 + j0{,}3\text{ pu}^{(P)} \\
+              \underline{s}_C^{(P)} &= \frac{S_C(\cos\varphi_C + j\sin\varphi_C)}{S_B^{(P)}} = \frac{10(0{,}8 + j0{,}6)}{30} = 0{,}2667 + j0{,}2\text{ pu}^{(P)} \\
+              \underline{u}_C^{(P)} &= \frac{U_C}{U_{B3}^{(P)}}\angle 0^\circ = \frac{24}{25}\angle 0^\circ = 0{,}96\angle 0^\circ\text{ pu}^{(P)}
+              \end{aligned}$$
+            </div>
+            <p><strong>3) Reactancias en base común $(P)$:</strong> al despreciar pérdidas ($r = 0$), $x = u_{cc}$:</p>
+            <div class="eq-card">
+              $$x_{AB}^{(P)} = x_{AB}^{(A)}\cdot\frac{30}{30} = 0{,}15\text{ pu}^{(P)}, \qquad x_{BC}^{(P)} = x_{BC}^{(B)}\cdot\frac{S_B^{(P)}}{S_{N}^{(B)}} = 0{,}12\cdot\frac{30}{15} = 0{,}24\text{ pu}^{(P)}$$
+            </div>
+            <p><strong>4) Resolver avanzando desde el final ($C$) hacia la cabecera ($A$):</strong></p>
+            <p>Primero obtenemos la corriente de la carga $C$ mediante $\underline{s}_C = \underline{u}_C \underline{i}_C^*$ y la tensión en $B$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{i}_C^{(P)} &= \left(\frac{\underline{s}_C^{(P)}}{\underline{u}_C^{(P)}}\right)^* = \frac{0{,}2667 - j0{,}2}{0{,}96} = 0{,}2778 - j0{,}2083\text{ pu}^{(P)} \\
+              \underline{u}_B^{(P)} &= \underline{u}_C^{(P)} + j x_{BC}^{(P)} \underline{i}_C^{(P)} = 0{,}96 + j0{,}24(0{,}2778 - j0{,}2083) \\
+              &= 1{,}0100 + j0{,}0667 = 1{,}0122\angle 3{,}78^\circ\text{ pu}^{(P)}
+              \end{aligned}$$
+            </div>
+            <p>A continuación hallamos la corriente de la carga intermedia $B$ y aplicamos Kirchhoff en el nudo $B$ ($\underline{i}_{AB} = \underline{i}_B + \underline{i}_C$) para calcular $\underline{u}_A$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{i}_B^{(P)} &= \frac{\left(\underline{s}_B^{(P)}\right)^*}{\left(\underline{u}_B^{(P)}\right)^*} = \frac{0{,}4 - j0{,}3}{1{,}0100 - j0{,}0667} = 0{,}4138 - j0{,}2697 = 0{,}4940\angle -33{,}09^\circ\text{ pu}^{(P)} \\
+              \underline{i}_{AB}^{(P)} &= \underline{i}_B^{(P)} + \underline{i}_C^{(P)} = (0{,}4138 + 0{,}2778) + j(-0{,}2697 - 0{,}2083) = 0{,}6916 - j0{,}4780\text{ pu}^{(P)} \\
+              \underline{u}_A^{(P)} &= \underline{u}_B^{(P)} + j x_{AB}^{(P)} \underline{i}_{AB}^{(P)} = (1{,}0100 + j0{,}0667) + j0{,}15(0{,}6916 - j0{,}4780) \\
+              &= 1{,}0817 + j0{,}1704 = 1{,}0950\angle 8{,}95^\circ\text{ pu}^{(P)}
+              \end{aligned}$$
+            </div>
+            <p><strong>5) Volver al mundo real:</strong> multiplicando los módulos por la tensión base de cada zona:</p>
+            <div class="eq-card">
+              $$U_B = u_B^{(P)}\cdot U_{B2}^{(P)} = 1{,}0122 \cdot 65\text{ kV} = 65{,}79\text{ kV}, \qquad U_A = u_A^{(P)}\cdot U_{B1}^{(P)} = 1{,}0950 \cdot 220\text{ kV} = 240{,}91\text{ kV}$$
+            </div>
+
+            <div class="final-answer">
+              $U_B = 65{,}79\text{ kV}$ (tensión de línea) &nbsp;|&nbsp; $U_A = 240{,}91\text{ kV}$ (tensión de línea)
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Cuando se conoce la tensión en el extremo receptor ($C$), el problema radial se resuelve directamente «aguas arriba» sin necesidad de iterar ni resolver ecuaciones bicuadradas. Observa el detalle crucial en el cálculo de $\underline{i}_B$: como $\underline{u}_B$ tiene un ángulo no nulo ($+3{,}78^\circ$), debe usarse su conjugado $\underline{u}_B^*$ en el denominador ($\underline{i}_B = \underline{s}_B^* / \underline{u}_B^*$). Además, al ser ambas cargas inductivas, la tensión crece de $0{,}96\text{ pu}$ en $C$ a $1{,}012\text{ pu}$ en $B$ y $1{,}095\text{ pu}$ en $A$ para compensar las caídas reactivas en serie.</p>
+          </div>
+        </div>
+
+        <!-- EJERCICIO 3 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Encadenamiento de bases cuando las tensiones nominales no coinciden</h3>
+            <span class="problem-points">Preguntas tipo test · ETSEIB</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Se consideran dos sistemas trifásicos con dos transformadores en cascada:</p>
+            <ol type="a">
+              <li>Red con $\text{TR}_1$ ($66/11\text{ kV}$, $150\text{ kVA}$) y $\text{TR}_2$ ($10{,}5\text{ kV}/400\text{ V}$, $200\text{ kVA}$). Se elige $S_B^{(P)} = 150\text{ kVA}$ y tensión base de $66\text{ kV}$ en el primario de $\text{TR}_1$ (nudo 2). Calcular la tensión base y la corriente base en el secundario de $\text{TR}_2$ (nudo 5).</li>
+              <li>Red con $\text{TR}_A$ ($230/66\text{ kV}$, $50\text{ MVA}$, $\varepsilon_{ccA} = 8\%$) y $\text{TR}_B$ ($66/25\text{ kV}$, $30\text{ MVA}$, $\varepsilon_{ccB} = 10\%$). Si se eligen las tensiones base $230/66/25\text{ kV}$ y $S_B^{(P)} = 100\text{ MVA}$, calcular las reactancias en p.u. de ambos transformadores (despreciando pérdidas).</li>
+            </ol>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Apartado a) Bases encadenadas y corriente base en el nudo 5:</strong></p>
+            <p>Partimos de $U_{B1}^{(P)} = 66\text{ kV}$ y $S_B^{(P)} = 150\text{ kVA}$ (datos). Aplicando la relación de transformación de $\text{TR}_1$ ($66/11$) y luego la de $\text{TR}_2$ ($10{,}5\text{ kV}/400\text{ V}$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \frac{U_{B1}^{(P)}}{U_{B2}^{(P)}} &= \frac{66\text{ kV}}{11\text{ kV}} \;\Rightarrow\; U_{B2}^{(P)} = 11\text{ kV} \\
+              \frac{U_{B2}^{(P)}}{U_{B3}^{(P)}} &= \frac{10500\text{ V}}{400\text{ V}} \;\Rightarrow\; U_{B3}^{(P)} = 11000\cdot\frac{400}{10500} = 419{,}05\text{ V} \\
+              I_{B3}^{(P)} &= \frac{S_B^{(P)}}{\sqrt{3}\, U_{B3}^{(P)}} = \frac{150\cdot 10^3\text{ VA}}{\sqrt{3}\cdot 419{,}05\text{ V}} = 206{,}66\text{ A}
+              \end{aligned}$$
+            </div>
+            <p><strong>Apartado b) Reactancias en base $S_B^{(P)} = 100\text{ MVA}$:</strong></p>
+            <p>Al coincidir las tensiones base ($230/66/25\text{ kV}$) con las nominales de placa, el factor de tensiones vale $1$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              x_A^{(P)} &= x_A^{(A)}\cdot\frac{S_B^{(P)}}{S_{NA}} = 0{,}08\cdot\frac{100}{50} = 2\cdot x_A^{(A)} = 0{,}16\text{ pu}^{(P)} \\
+              x_B^{(P)} &= x_B^{(B)}\cdot\frac{S_B^{(P)}}{S_{NB}} = 0{,}10\cdot\frac{100}{30} = \frac{10}{3}\cdot x_B^{(B)} = 0{,}3333\text{ pu}^{(P)}
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              a) $U_{B3}^{(P)} = 419{,}05\text{ V}$, $I_{B3}^{(P)} = 206{,}66\text{ A}$ &nbsp;|&nbsp; b) $x_A^{(P)} = 0{,}16\text{ pu}$, $x_B^{(P)} = 0{,}3333\text{ pu}$
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La regla de oro en sistemas en cascada es que solo se elige <strong>una</strong> tensión base libremente; todas las demás quedan fijadas rígidamente por las relaciones de transformación $r_t$. Solo así los transformadores ideales del modelo se simplifican a relación $1:1$ en p.u. Si en el apartado a) hubiéramos puesto $U_{B3} = 400\text{ V}$, habría aparecido un transformador ideal residual de relación $11/10{,}5 = 1{,}0476$ dentro del circuito p.u.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 2: TRANSFORMADORES EN PARALELO                           -->
+      <!-- ================================================================ -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Transformadores en paralelo</h2>
+
+        <h3 id="s2-1">2.1. Justificación industrial</h3>
+        <p>Acoplar dos o más transformadores en paralelo (<span class="cat-term">transformadors en paral·lel</span>), compartiendo las mismas barras primarias y secundarias, responde a dos necesidades prácticas habituales:</p>
+        <ul>
+          <li><strong>Seguridad y continuidad de servicio (redundancia):</strong> en instalaciones críticas como hospitales, aeropuertos o centros de datos, si un transformador falla o entra en mantenimiento, el otro mantiene el suministro.</li>
+          <li><strong>Ampliación de potencia y eficiencia:</strong> si una instalación con un transformador de $630\text{ kVA}$ ($20\text{ kV}/400\text{ V}$) pasa de alimentar $P_2 = 400\text{ kW}$ ($\cos\varphi_2 = 0{,}8\text{ (i)}$, carga de $\frac{400/0{,}8}{630} = 0{,}79\text{ pu}$) a $P_2 = 720\text{ kW}$, quedaría gravemente sobrecargado ($\frac{720/0{,}8}{630} = 1{,}43\text{ pu}$). Añadiendo un segundo transformador de $400\text{ kVA}$ en paralelo (potencia conjunta $1030\text{ kVA}$), el índice de carga global baja a $\frac{720/0{,}8}{1030} = 0{,}87\text{ pu}$, dentro de los límites nominales.</li>
+        </ul>
+
+        <h3 id="s2-2">2.2. Condiciones de acoplamiento en paralelo</h3>
+        <p>Para conectar transformadores trifásicos en paralelo existen tres niveles progresivos de exigencia, donde cada nivel incluye al anterior:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Nivel de acoplamiento</th>
+              <th>Condiciones requeridas</th>
+              <th>Efecto físico y reparto de carga</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Condición Necesaria (CN)</strong></td>
+              <td>Igual relación de transformación ($r_{tA} = r_{tB}$) e igual índice horario / desfase ($ih_A = ih_B$).</td>
+              <td>Evita <strong>corrientes de circulación en vacío</strong> entre secundarios. Con carga, el reparto cumple $c_A \varepsilon_{ccA} = c_B \varepsilon_{ccB}$ (se sobrecarga antes el de menor $\varepsilon_{cc}$).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Acoplamiento Correcto (AC)</strong></td>
+              <td>CN + igual tensión de cortocircuito en p.u. ($\varepsilon_{ccA} = \varepsilon_{ccB}$).</td>
+              <td>Garantiza el <strong>mismo índice de carga</strong> ($c_A = c_B$): ambos alcanzan su corriente nominal simultáneamente, aprovechando el $100\%$ de $S_{NA} + S_{NB}$.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Acoplamiento Óptimo (AO)</strong></td>
+              <td>AC + igual ángulo de cortocircuito ($\varphi_{ccA} = \varphi_{ccB}$, es decir, $w_{ccA} = w_{ccB}$ en p.u., o $r_A/x_A = r_B/x_B$).</td>
+              <td>Las corrientes $\underline{I}_{2A}$ e $\underline{I}_{2B}$ están exactamente <strong>en fase</strong> ($|\underline{I}_{2A}| + |\underline{I}_{2B}| = |\underline{I}_2|$), minimizando las <strong>pérdidas en el cobre ($P_{\text{Cu}}$)</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box box-exam">
+          <div class="box-title">Aclaración clave sobre $w_{ccA} = w_{ccB}$ en el acoplamiento óptimo</div>
+          <p>La condición de ángulo de cortocircuito idéntico ($\cos\varphi_{ccA} = r_A^{(A)}/\varepsilon_{ccA} = r_B^{(B)}/\varepsilon_{ccB} = \cos\varphi_{ccB}$) exige, cuando $\varepsilon_{ccA} = \varepsilon_{ccB}$, que coincidan las pérdidas de cortocircuito <strong>en por unidad</strong> ($w_{ccA} = W_{ccA}/S_{NA} = W_{ccB}/S_{NB} = w_{ccB}$), <em>no</em> las pérdidas absolutas en kW (un transformador de $630\text{ kVA}$ tendrá lógicamente más kW de pérdidas que uno de $400\text{ kVA}$).</p>
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 740 185" width="100%" role="img" aria-label="Circuito equivalente fase-neutro en p.u. de dos transformadores en paralelo alimentando una carga PQ">
+            <rect x="8" y="8" width="724" height="169" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <!-- Fuente u1 -->
+            <circle cx="72" cy="95" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <text x="72" y="65" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">u_1^(P) = 1∠0°</text>
+            <text x="56" y="80" font-size="13" font-weight="700" fill="#0f172a">+</text>
+            <text x="58" y="122" font-size="14" font-weight="700" fill="#0f172a">−</text>
+            <line x1="72" y1="75" x2="72" y2="48" stroke="#0f172a" stroke-width="2"/>
+            <line x1="72" y1="115" x2="72" y2="152" stroke="#0f172a" stroke-width="2"/>
+            <!-- Retorno neutro -->
+            <line x1="72" y1="152" x2="625" y2="152" stroke="#0f172a" stroke-width="2"/>
+            <!-- Tramo entrada -->
+            <line x1="72" y1="48" x2="155" y2="48" stroke="#0f172a" stroke-width="2"/>
+            <line x1="155" y1="48" x2="155" y2="112" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="155" cy="48" r="3.5" fill="#0f172a"/>
+            <!-- Rama TA (roja) -->
+            <line x1="155" y1="48" x2="215" y2="48" stroke="#dc2626" stroke-width="2.2"/>
+            <rect x="215" y="38" width="52" height="20" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="241" y="52" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">r_A^(P)</text>
+            <line x1="267" y1="48" x2="295" y2="48" stroke="#dc2626" stroke-width="2.2"/>
+            <path d="M 295 48 Q 305 32 315 48 Q 325 32 335 48 Q 345 32 355 48 Q 365 32 375 48" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="335" y="30" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">x_A^(P)</text>
+            <line x1="375" y1="48" x2="455" y2="48" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="415" y="40" font-size="11" font-weight="600" fill="#991b1b" text-anchor="middle">i_2A^(P) →</text>
+            <!-- Rama TB (verde) -->
+            <line x1="155" y1="112" x2="215" y2="112" stroke="#15803d" stroke-width="2.2"/>
+            <rect x="215" y="102" width="52" height="20" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+            <text x="241" y="116" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">r_B^(P)</text>
+            <line x1="267" y1="112" x2="295" y2="112" stroke="#15803d" stroke-width="2.2"/>
+            <path d="M 295 112 Q 305 96 315 112 Q 325 96 335 112 Q 345 96 355 112 Q 365 96 375 112" fill="none" stroke="#15803d" stroke-width="2.2"/>
+            <text x="335" y="94" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">x_B^(P)</text>
+            <line x1="375" y1="112" x2="455" y2="112" stroke="#15803d" stroke-width="2.2"/>
+            <text x="415" y="104" font-size="11" font-weight="600" fill="#166534" text-anchor="middle">i_2B^(P) →</text>
+            <!-- Unión secundario y carga -->
+            <line x1="455" y1="48" x2="455" y2="112" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="455" cy="80" r="3.5" fill="#0f172a"/>
+            <line x1="455" y1="80" x2="575" y2="80" stroke="#0f172a" stroke-width="2"/>
+            <text x="515" y="70" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">i_2^(P) →</text>
+            <!-- Bloque carga PQ -->
+            <rect x="575" y="55" width="100" height="75" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="625" y="88" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Carga PQ</text>
+            <text x="625" y="106" font-size="12" fill="#1e3a8a" text-anchor="middle">s_2^(P) = p + jq</text>
+            <line x1="625" y1="130" x2="625" y2="152" stroke="#0f172a" stroke-width="2"/>
+            <!-- Tensión u2 -->
+            <text x="540" y="112" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">+ u_2^(P) −</text>
+          </svg>
+          <figcaption>Figura 2. Esquema equivalente fase-neutro (F-N) reducido a p.u. de dos transformadores en paralelo con igual relación de transformación e índice horario.</figcaption>
+        </figure>
+
+        <h3 id="s2-3">2.3. Método Thévenin–Carga para cargas de potencia constante</h3>
+        <p>Cuando se conoce la tensión en la cabecera ($\underline{u}_1$) y la potencia compleja absorbida por la carga ($\underline{s}_2 = p + jq$), el problema es <strong>no lineal</strong> porque la corriente $\underline{i}_2 = (\underline{s}_2 / \underline{u}_2)^*$ depende de la tensión desconocida $\underline{u}_2$. Reduciendo todo lo que hay aguas arriba de la carga a su equivalente Thévenin ($\underline{u}_{\text{Th}}, \underline{z}_{\text{Th}} = r_{\text{Th}} + jx_{\text{Th}}$), el módulo de la tensión en la carga $u_2$ se obtiene de la <strong>ecuación bicuadrada</strong>:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuación bicuadrada Thévenin–Carga (en p.u.)</span>
+          $$u_2^4 - \left[u_{\text{Th}}^2 - 2\operatorname{Re}\!\left(\underline{z}_{\text{Th}}\cdot \underline{s}^*\right)\right] u_2^2 + z_{\text{Th}}^2\, s^2 = 0$$
+        </div>
+
+        <p>De las dos raíces positivas para $u_2^2$, se selecciona siempre la <strong>raíz mayor</strong> (próxima a $1\text{ pu}$, régimen de operación estable; la menor corresponde al punto inestable de colapso de tensión). Conocido $u_2$, la carga se sustituye por su impedancia equivalente $\underline{z}_{\text{load}} = u_2^2 / \underline{s}^*$ y el circuito queda completamente lineal.</p>
+
+        <!-- EJERCICIO 4 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Reparto de carga en dos transformadores en paralelo</h3>
+            <span class="problem-points">Tema 5.5.2 · Ej. 4</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Dos transformadores trifásicos con igual índice horario operan en paralelo alimentados por una red a tensión de línea $U_1 = 20\text{ kV}$:</p>
+            <ul>
+              <li>$\text{TA}$: $S_{NA} = 630\text{ kVA}$, $20\text{ kV}/400\text{ V}$, $W_{ccA} = 5{,}8\text{ kW}$, $\varepsilon_{ccA} = 6\%$.</li>
+              <li>$\text{TB}$: $S_{NB} = 400\text{ kVA}$, $20\text{ kV}/400\text{ V}$, $W_{ccB} = 4{,}25\text{ kW}$, $\varepsilon_{ccB} = 6\%$.</li>
+            </ul>
+            <p>En barras secundarias se conecta una carga trifásica de $P_2 = 720\text{ kW}$ con factor de potencia $\cos\varphi_2 = 0{,}8\text{ (i)}$. Determinar la tensión de línea en la carga $U_2$, las corrientes secundarias $I_{2A}$ e $I_{2B}$ y los índices de carga $c_A$ y $c_B$.</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1) Elegir base común $(P)$:</strong> tomamos la suma de potencias nominales como potencia base: $S_B^{(P)} = 630 + 400 = 1030\text{ kVA}$, $U_{B1}^{(P)} = 20\text{ kV}$, $U_{B2}^{(P)} = 400\text{ V}$.</p>
+            <p><strong>2) Reducir tensión y carga a p.u.:</strong> como $\cos\varphi_2 = 0{,}8\text{ (i)}$, se tiene $\tan\varphi_2 = 0{,}75$ y $Q_2 = P_2\tan\varphi_2 = 720 \cdot 0{,}75 = 540\text{ kvar}$ (equivalentemente $S_2 = \frac{720}{0{,}8} = 900\text{ kVA}$ y $\underline{S}_2 = 720 + j540\text{ kVA}$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              u_1^{(P)} &= \frac{U_1}{U_{B1}^{(P)}} = \frac{20}{20} = 1\text{ pu}^{(P)} \\
+              \underline{s}_2^{(P)} &= \frac{\underline{S}_2}{S_B^{(P)}} = \frac{720 + j540}{1030} = 0{,}6990 + j0{,}5243\text{ pu}^{(P)}, \qquad s_2^{(P)} = \frac{900}{1030} = 0{,}8738\text{ pu}^{(P)}
+              \end{aligned}$$
+            </div>
+            <p><strong>3) Impedancias propias y cambio a la base común $(P)$:</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              r_A^{(A)} &= \frac{5{,}8}{630} = 0{,}00921\text{ pu}^{(A)}, \qquad x_A^{(A)} = \sqrt{0{,}06^2 - 0{,}00921^2} = 0{,}05929\text{ pu}^{(A)} \\
+              r_B^{(B)} &= \frac{4{,}25}{400} = 0{,}01063\text{ pu}^{(B)}, \qquad x_B^{(B)} = \sqrt{0{,}06^2 - 0{,}01063^2} = 0{,}05905\text{ pu}^{(B)} \\
+              \underline{z}_A^{(P)} &= \frac{1030}{630}\underline{z}_A^{(A)} = 0{,}0151 + j0{,}0969\text{ pu}^{(P)} \\
+              \underline{z}_B^{(P)} &= \frac{1030}{400}\underline{z}_B^{(B)} = 0{,}0274 + j0{,}1521\text{ pu}^{(P)}
+              \end{aligned}$$
+            </div>
+            <p><strong>4) Equivalente Thévenin visto desde la carga y resolución bicuadrada:</strong></p>
+            <div class="eq-card">
+              $$\underline{u}_{\text{Th}} = 1\angle 0^\circ\text{ pu}^{(P)}, \qquad \underline{z}_{\text{Th}} = \frac{1}{\frac{1}{\underline{z}_A^{(P)}} + \frac{1}{\underline{z}_B^{(P)}}} = 0{,}00976 + j0{,}05920\text{ pu}^{(P)}$$
+            </div>
+            <p>Con $z_{\text{Th}} = \sqrt{0{,}00976^2 + 0{,}05920^2} = 0{,}0600\text{ pu}$ y $\operatorname{Re}(\underline{z}_{\text{Th}}\underline{s}_2^*) = 0{,}00976\cdot 0{,}6990 + 0{,}05920\cdot 0{,}5243 = 0{,}03786$, planteamos la bicuadrada:</p>
+            <div class="eq-card">
+              $$u_2^4 - \left[1^2 - 2(0{,}03786)\right]u_2^2 + (0{,}0600 \cdot 0{,}8738)^2 = 0$$
+              $$u_2^4 - 0{,}92428\,u_2^2 + 0{,}002749 = 0 \;\Rightarrow\; u_2^{(P)} = 0{,}95984\text{ pu}^{(P)}$$
+            </div>
+            <p>Calculamos la impedancia equivalente de la carga y las corrientes en p.u. (con $\underline{u}_{\text{Th}} = 1\angle 0^\circ$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{z}_{\text{load}} &= \frac{\left(u_2^{(P)}\right)^2}{\left(\underline{s}_2^{(P)}\right)^*} = \frac{0{,}95984^2}{0{,}6990 - j0{,}5243} = 0{,}8435 + j0{,}6327\text{ pu}^{(P)} \\
+              \underline{i}_2^{(P)} &= \frac{\underline{u}_{\text{Th}}}{\underline{z}_{\text{Th}} + \underline{z}_{\text{load}}} = 0{,}91034\angle -39{,}04^\circ\text{ pu}^{(P)} \\
+              \underline{u}_2^{(P)} &= \underline{z}_{\text{load}}\cdot \underline{i}_2^{(P)} = 0{,}95984\angle -2{,}17^\circ\text{ pu}^{(P)} \\
+              \underline{i}_{2A}^{(P)} &= \frac{\underline{u}_{\text{Th}} - \underline{u}_2^{(P)}}{\underline{z}_A^{(P)}} = 0{,}55686\angle -39{,}57^\circ\text{ pu}^{(P)} \\
+              \underline{i}_{2B}^{(P)} &= \frac{\underline{u}_{\text{Th}} - \underline{u}_2^{(P)}}{\underline{z}_B^{(P)}} = 0{,}35357\angle -38{,}20^\circ\text{ pu}^{(P)}
+              \end{aligned}$$
+            </div>
+            <p><strong>5) Volver al mundo real e índices de carga:</strong> la corriente base en el secundario ($400\text{ V}$) es $I_{B2}^{(P)} = \frac{1030\cdot 10^3}{\sqrt{3}\cdot 400} = 1486{,}68\text{ A}$, y las corrientes nominales secundarias son $I_{N2}^{(A)} = \frac{630\cdot 10^3}{\sqrt{3}\cdot 400} = 909{,}33\text{ A}$ e $I_{N2}^{(B)} = \frac{400\cdot 10^3}{\sqrt{3}\cdot 400} = 577{,}35\text{ A}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              U_2 &= u_2^{(P)}\cdot U_{B2}^{(P)} = 0{,}95984 \cdot 400 = 383{,}9\text{ V} \\
+              I_{2A} &= i_{2A}^{(P)}\cdot I_{B2}^{(P)} = 0{,}55686 \cdot 1486{,}68 = 827{,}87\text{ A} \;\Rightarrow\; c_A = \frac{I_{2A}}{I_{N2}^{(A)}} = \frac{827{,}87}{909{,}33} = 0{,}9104\text{ pu}^{(A)} \\
+              I_{2B} &= i_{2B}^{(P)}\cdot I_{B2}^{(P)} = 0{,}35357 \cdot 1486{,}68 = 525{,}64\text{ A} \;\Rightarrow\; c_B = \frac{I_{2B}}{I_{N2}^{(B)}} = \frac{525{,}64}{577{,}35} = 0{,}9104\text{ pu}^{(B)}
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              $U_2 = 383{,}9\text{ V}$ &nbsp;|&nbsp; $I_{2A} = 827{,}87\text{ A}$, $I_{2B} = 525{,}64\text{ A}$ &nbsp;|&nbsp; $c_A = c_B = 91{,}04\%$
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Ambos transformadores presentan exactamente el mismo índice de carga ($91{,}04\%$) porque cumplen la condición de <strong>acoplamiento correcto</strong> ($\varepsilon_{ccA} = \varepsilon_{ccB} = 6\%$). Sin embargo, el acoplamiento no es estrictamente óptimo porque sus pérdidas relativas difieren ligeramente ($w_{ccA} = 0{,}921\%$ frente a $w_{ccB} = 1{,}063\%$); esto se aprecia en el pequeño desfase entre sus corrientes ($-39{,}57^\circ$ frente a $-38{,}20^\circ$), apenas $1{,}37^\circ$ de diferencia.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 3: MISCELÁNEA DE CONEXIONES                              -->
+      <!-- ================================================================ -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Miscelánea de conexiones y redes mixtas</h2>
+
+        <h3 id="s3-1">3.1. Redes con líneas de enlace, doble alimentación e interruptores</h3>
+        <p>En redes reales de distribución los transformadores aparecen combinados con líneas de enlace, interruptores de acoplamiento y múltiples cabeceras. El método de los 5 pasos en p.u. sigue siendo universal: se convierten las líneas ($\underline{z}_L = \underline{Z}_L / Z_{Bi}$) y todos los transformadores a una base común $(P)$ y se aplica análisis de circuitos estándar (Thévenin–Carga para cargas $PQ$, divisores de corriente/tensión o cortocircuitos).</p>
+
+        <!-- EJERCICIO 5 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Dos transformadores con enlace reactivo en el secundario</h3>
+            <span class="problem-points">Tema 5.6 · Ej. 5</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Dos transformadores trifásicos idénticos ($100/25\text{ kV}$, $25\text{ MVA}$, $u_{cc} = 0{,}12$, pérdidas despreciables) están conectados en su primario a una misma barra $A$ que se mantiene en todos los casos a $U_A = 100\text{ kV}$ (tensión de línea). Sus secundarios alimentan respectivamente los nudos $B$ y $C$, los cuales están enlazados mediante una reactancia de línea $X = 4\,\Omega$ por fase.</p>
+            <ol type="a">
+              <li>Si el nudo $B$ se carga con $S_B = 20\text{ MVA}$, $\cos\varphi = 0{,}8\text{ (i)}$ y el nudo $C$ está en vacío, ¿qué corrientes (en el secundario) suministra cada transformador?</li>
+              <li>Si se origina un cortocircuito trifásico en $C$ estando el nudo $B$ en vacío, ¿cuál es la corriente total de cortocircuito y la contribución de cada transformador (vistas desde el secundario)?</li>
+            </ol>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1) y 2) Base común y parámetros en p.u.:</strong> como los dos transformadores son idénticos, elegimos su propia base: $S_B = 25\text{ MVA}$, $U_{1B} = 100\text{ kV}$, $U_{2B} = 25\text{ kV}$. La impedancia base y corriente base del secundario ($25\text{ kV}$) son:</p>
+            <div class="eq-card">
+              $$Z_{2B} = \frac{U_{2B}^2}{S_B} = \frac{(25\cdot 10^3)^2}{25\cdot 10^6} = 25\,\Omega, \qquad I_{2B} = \frac{S_B}{\sqrt{3}\, U_{2B}} = \frac{25\cdot 10^6}{\sqrt{3}\cdot 25000} = 577{,}35\text{ A}$$
+            </div>
+            <p>Reducimos a p.u. los transformadores ($r = 0 \Rightarrow x = u_{cc} = 0{,}12\text{ pu}$), la reactancia de enlace $X = 4\,\Omega$, la tensión de cabecera y la carga en $B$:</p>
+            <div class="eq-card">
+              $$x_4 = \frac{X}{Z_{2B}} = \frac{4}{25} = 0{,}16\text{ pu}, \qquad u_A = \frac{100}{100} = 1\text{ pu}, \qquad \underline{s}_B = \frac{20(0{,}8 + j0{,}6)}{25} = 0{,}64 + j0{,}48\text{ pu}$$
+            </div>
+
+            <p><strong>Apartado a) Carga en $B$ y $C$ en vacío:</strong></p>
+            <p>El transformador 1 alimenta directamente a $B$ a través de $jx = j0{,}12$, mientras que el transformador 2 llega a $B$ a través de $jx + jx_4 = j0{,}28$ (en paralelo con el transformador 1). El equivalente Thévenin visto desde $B$ es:</p>
+            <div class="eq-card">
+              $$u_{\text{Th}} = u_A = 1\text{ pu}, \qquad \underline{z}_{\text{Th}} = \frac{1}{\frac{1}{j0{,}12} + \frac{1}{j0{,}12 + j0{,}16}} = j0{,}084\text{ pu}$$
+            </div>
+            <p>Aplicando la ecuación bicuadrada con $z_{\text{Th}} = 0{,}084$, $s = 0{,}8$ y $\operatorname{Re}(\underline{z}_{\text{Th}}\underline{s}_B^*) = \operatorname{Re}\!\big((j0{,}084)(0{,}64 - j0{,}48)\big) = 0{,}04032$:</p>
+            <div class="eq-card">
+              $$u_B^4 - \left[1^2 - 2(0{,}04032)\right]u_B^2 + (0{,}084\cdot 0{,}8)^2 = 0$$
+              $$u_B^4 - 0{,}91936\,u_B^2 + 0{,}004516 = 0 \;\Rightarrow\; u_B^2 = 0{,}91442 \;\Rightarrow\; u_B = 0{,}9563\text{ pu} \;(U_B = 23{,}906\text{ kV})$$
+            </div>
+            <p>Con $\underline{z}_{\text{load}} = \frac{0{,}9563^2}{0{,}64 - j0{,}48} = 0{,}9145 + j0{,}6859\text{ pu}$ y referencia $\underline{u}_A = 1\angle 0^\circ$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{i}_B &= \frac{1\angle 0^\circ}{j0{,}084 + 0{,}9145 + j0{,}6859} = 0{,}8365\angle -40{,}09^\circ\text{ pu} \\
+              \underline{u}_B &= \underline{z}_{\text{load}}\cdot \underline{i}_B = 0{,}9563\angle -3{,}22^\circ\text{ pu} \\
+              \underline{i}_1 &= \frac{\underline{u}_A - \underline{u}_B}{j0{,}12} = 0{,}5854\angle -40{,}10^\circ\text{ pu} \;\Rightarrow\; I_{12} = 0{,}5854 \cdot 577{,}35 = 338\text{ A} \\
+              \underline{i}_2 &= \frac{\underline{u}_A - \underline{u}_B}{j0{,}28} = 0{,}2509\angle -40{,}15^\circ\text{ pu} \;\Rightarrow\; I_{22} = 0{,}2509 \cdot 577{,}35 = 145\text{ A}
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartado b) Cortocircuito trifásico en $C$ con $B$ en vacío:</strong></p>
+            <p>Al poner $\underline{u}_C = 0$, la rama del transformador 1 queda sometida a $\underline{u}_A$ sobre $j(x + x_4) = j0{,}28$ y la del transformador 2 sobre $jx = j0{,}12$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{i}_{1cc} &= \frac{1\angle 0^\circ}{j0{,}12 + j0{,}16} = -j3{,}5714\text{ pu} \;\Rightarrow\; I_{1cc2} = 3{,}5714 \cdot 577{,}35 = 2062\text{ A} \\
+              \underline{i}_{2cc} &= \frac{1\angle 0^\circ}{j0{,}12} = -j8{,}3333\text{ pu} \;\Rightarrow\; I_{2cc2} = 8{,}3333 \cdot 577{,}35 = 4812\text{ A} \\
+              \underline{i}_{cc} &= \underline{i}_{1cc} + \underline{i}_{2cc} = -j11{,}9047\text{ pu} \;\Rightarrow\; I_{cc2} = 11{,}9047 \cdot 577{,}35 = 6874\text{ A}
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              a) $I_{12} = 338\text{ A}$, $I_{22} = 145\text{ A}$ &nbsp;|&nbsp; b) $I_{cc2} = 6874\text{ A}$ ($I_{1cc2} = 2062\text{ A}$, $I_{2cc2} = 4812\text{ A}$)
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al ser ambas ramas puramente inductivas, el reparto de corriente sigue exactamente la relación inversa de reactancias: $\frac{I_1}{I_2} = \frac{0{,}28}{0{,}12} = \frac{7}{3} = 2{,}333$ (en el apartado a, $338/145 = 2{,}33$; en el apartado b, $4812/2062 = 2{,}33$). La reactancia de enlace $X = 4\,\Omega$ actúa como un limitador de corriente para el transformador remoto respecto al punto de consumo o de falta.</p>
+          </div>
+        </div>
+
+        <!-- EJERCICIO 6 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Red de doble alimentación con interruptor de acoplamiento</h3>
+            <span class="problem-points">Tema 5.6 · Ej. 6</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Dos transformadores idénticos ($110/25\text{ kV}$, $25\text{ MVA}$, $u_{cc} = 0{,}10$, pérdidas despreciables) se alimentan desde dos cabeceras $A$ y $B$ que mantienen la misma tensión (módulo y ángulo) de $110\text{ kV}$. El transformador $A$ enlaza con la carga en el nudo $C$ mediante una línea de $4\text{ km}$, y el transformador $B$ enlaza con $C$ mediante un interruptor $M$ y una línea de $6\text{ km}$. La impedancia de las líneas es $\underline{Z}_{\text{lin}} = (0{,}25 + j0{,}25)\,\Omega/\text{km}$. La carga en $C$ es de $25\text{ MVA}$ con $\cos\varphi = 0{,}8\text{ (i)}$.</p>
+            <ol type="a">
+              <li>Con el interruptor $M$ abierto, hallar la tensión de línea en el nudo $C$ y en los secundarios de ambos transformadores.</li>
+              <li>Con $M$ abierto, ¿qué corrientes circulan por las dos líneas?</li>
+              <li>Con $M$ cerrado se produce un cortocircuito trifásico en $C$. ¿Qué corrientes circulan por ambas líneas?</li>
+            </ol>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Base y reducción a p.u.:</strong> tomamos $S_B = 25\text{ MVA}$, $U_{1B} = 110\text{ kV}$, $U_{2B} = 25\text{ kV}$. Así $Z_{2B} = \frac{25000^2}{25\cdot 10^6} = 25\,\Omega$ e $I_{2B} = \frac{25\cdot 10^6}{\sqrt{3}\cdot 25000} = 577{,}35\text{ A}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              x &= 0{,}10\text{ pu}, \qquad u_A = u_B = 1\text{ pu}, \qquad \underline{s}_C = \frac{25(0{,}8 + j0{,}6)}{25} = 0{,}8 + j0{,}6\text{ pu} \\
+              \underline{z}_{A,\text{lin}} &= \frac{(0{,}25 + j0{,}25)\cdot 4}{25} = 0{,}04 + j0{,}04\text{ pu} \\
+              \underline{z}_{B,\text{lin}} &= \frac{(0{,}25 + j0{,}25)\cdot 6}{25} = 0{,}06 + j0{,}06\text{ pu}
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartados a) y b) Interruptor $M$ abierto:</strong></p>
+            <p>La rama $B$ queda en circuito abierto ($I_{B,\text{lin}} = 0$, luego el secundario de $B$ está en vacío a tensión nominal $U_{B,\text{sec}} = 25\text{ kV}$). La rama $A$ alimenta toda la carga con equivalente Thévenin $\underline{u}_{\text{Th}} = 1\angle 0^\circ$ y $\underline{z}_{\text{Th}} = jx + \underline{z}_{A,\text{lin}} = 0{,}04 + j0{,}14\text{ pu}$ ($z_{\text{Th}} = 0{,}1456\text{ pu}$):</p>
+            <div class="eq-card">
+              $$\operatorname{Re}(\underline{z}_{\text{Th}}\underline{s}_C^*) = 0{,}04\cdot 0{,}8 + 0{,}14\cdot 0{,}6 = 0{,}1160$$
+              $$u_C^4 - (1 - 2\cdot 0{,}1160)u_C^2 + 0{,}1456^2\cdot 1^2 = 0 \;\Rightarrow\; u_C^2 = 0{,}73933 \;\Rightarrow\; u_C = 0{,}85984\text{ pu}$$
+            </div>
+            <p>Calculamos $U_C$, la impedancia de carga $\underline{z}_{\text{load}} = \frac{0{,}85984^2}{0{,}8 - j0{,}6} = 0{,}59146 + j0{,}44359\text{ pu}$, la corriente de la línea $A$ y la tensión en el secundario del transformador $A$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              U_C &= 0{,}85984 \cdot 25 = 21{,}496\text{ kV} \\
+              \underline{i}_A &= \frac{1\angle 0^\circ}{\underline{z}_{\text{Th}} + \underline{z}_{\text{load}}} = 0{,}8541 - j0{,}7894 = 1{,}1630\angle -42{,}74^\circ\text{ pu} \\
+              I_{A,\text{lin}} &= 1{,}1630 \cdot 577{,}35 = 671{,}46\text{ A}, \qquad I_{B,\text{lin}} = 0\text{ A} \\
+              \underline{u}_{A,\text{sec}} &= \underline{z}_{A,\text{lin}}\underline{i}_A + \underline{u}_C = 0{,}9250\angle -5{,}30^\circ\text{ pu} \;\Rightarrow\; U_{A,\text{sec}} = 0{,}9250 \cdot 25 = 23{,}125\text{ kV}
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartado c) Interruptor $M$ cerrado y cortocircuito trifásico en $C$:</strong></p>
+            <p>Con $\underline{u}_C = 0$ y $\underline{u}_A = \underline{u}_B = 1\angle 0^\circ$, cada cabecera aporta corriente de falta de forma independiente:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{i}_{Acc} &= \frac{1\angle 0^\circ}{0{,}04 + j0{,}14} = 6{,}8680\angle -74{,}05^\circ\text{ pu} \;\Rightarrow\; I_{Acc} = 6{,}8680 \cdot 577{,}35 = 3965\text{ A} \\
+              \underline{i}_{Bcc} &= \frac{1\angle 0^\circ}{0{,}06 + j0{,}16} = 5{,}8521\angle -69{,}44^\circ\text{ pu} \;\Rightarrow\; I_{Bcc} = 5{,}8521 \cdot 577{,}35 = 3379\text{ A}
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              a) $U_C = 21{,}496\text{ kV}$, $U_{A,\text{sec}} = 23{,}125\text{ kV}$, $U_{B,\text{sec}} = 25\text{ kV}$ &nbsp;|&nbsp; b) $I_A = 671{,}46\text{ A}$, $I_B = 0\text{ A}$ &nbsp;|&nbsp; c) $I_{Acc} = 3965\text{ A}$, $I_{Bcc} = 3379\text{ A}$
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Con $M$ abierto, la caída de tensión total hasta $C$ es muy severa ($-14\%$), lo que obliga al transformador $A$ a suministrar $1{,}163\text{ pu}$ de corriente (sobrecarga del $16{,}3\%$) para entregar la potencia nominal de $25\text{ MVA}$ a tensión reducida. En el apartado c), al existir un cortocircuito en $C$, el nudo $C$ queda a potencial cero y desacopla las dos ramas de alimentación: la corriente en cada línea depende únicamente de su propia impedancia (transformador + línea).</p>
+          </div>
+        </div>
+
+        <h3 id="s3-2">3.2. Modelado de red no ideal ($S_{cc}$ finita), condensadores y método de los nudos (MNA)</h3>
+        <p>En problemas de examen completos (como los de las convocatorias de 2024–2025) suelen aparecer tres elementos adicionales que se integran directamente en el esquema p.u.:</p>
+        <ul>
+          <li><strong>Red o generador no ideal (potencia de cortocircuito $S_{cc}$ finita):</strong> se modela como una fuente de tensión ideal $\underline{u}_g = U_g / U_{B1}$ en serie con una reactancia inductiva pura:
+            $$x_g^{(P)} = \frac{S_B^{(P)}}{S_{cc}} \cdot \left(\frac{U_g}{U_{B1}^{(P)}}\right)^2$$
+          </li>
+          <li><strong>Batería de condensadores (potencia reactiva nominal $Q_{NC}$ a tensión $U_{NC}$):</strong> en p.u. equivale a una reactancia capacitiva $-jx_C^{(P)}$ conectada entre fase y neutro:
+            $$x_C^{(P)} = \frac{S_B^{(P)}}{Q_{NC}} \cdot \left(\frac{U_{NC}}{U_{Bi}^{(P)}}\right)^2 \qquad \text{o bien desde } C\text{ (en estrella): } x_C^{(P)} = \frac{1}{\omega C \cdot Z_{Bi}^{(P)}}$$
+          </li>
+          <li><strong>Método de los nudos modificado (MNA) en p.u.:</strong> para redes malladas con varios nudos, se escribe el sistema matricial $\mathbf{Y}_{\text{MNA}}\cdot \mathbf{v} = \mathbf{i}$ directamente en p.u., sustituyendo las cargas $PQ$ por fuentes de corriente $\underline{i}_k = (\underline{s}_k / \underline{u}_k)^*$ y añadiendo la ecuación de ligadura de la fuente de tensión ideal $\underline{v}_g = \underline{u}_g$.</li>
+        </ul>
+
+        <!-- EJERCICIO 7 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Cortocircuito progresivo con generador de $S_{cc}$ finita</h3>
+            <span class="problem-points">Tema 5.6 · Ej. 7</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un circuito trifásico está formado por un generador de tensión de vacío $U_0 = 65\text{ kV}$ y potencia de cortocircuito $S_{cc} = 50\text{ MVA}$ (reactancia inductiva pura), seguido del interruptor $D_1$ (punto 1), el transformador $\text{TR}_A$ ($5\text{ MVA}$, $65/12\text{ kV}$, $\varepsilon_{ccA} = 0{,}085$, $W_{ccA} = 65\text{ kW}$), el interruptor $D_2$ (punto 2), el transformador $\text{TR}_B$ ($1\text{ MVA}$, $12/0{,}4\text{ kV}$, $\varepsilon_{ccB} = 0{,}065$, $W_{ccB} = 15\text{ kW}$) y el interruptor $D_3$ (punto 3). Calcular la intensidad real de cortocircuito en $D_1$, $D_2$ y $D_3$ cuando el cortocircuito se produce respectivamente en los puntos 1, 2 y 3.</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1) Elegir base común $(P)$:</strong> $S_B^{(P)} = 5\text{ MVA}$, $U_{B1}^{(P)} = 65\text{ kV}$, $U_{B2}^{(P)} = 12\text{ kV}$, $U_{B3}^{(P)} = 400\text{ V}$. Corrientes base por zona:</p>
+            <div class="eq-card">
+              $$I_{B1} = \frac{5\cdot 10^6}{\sqrt{3}\cdot 65000} = 44{,}41\text{ A}, \quad I_{B2} = \frac{5\cdot 10^6}{\sqrt{3}\cdot 12000} = 240{,}56\text{ A}, \quad I_{B3} = \frac{5\cdot 10^6}{\sqrt{3}\cdot 400} = 7216{,}88\text{ A}$$
+            </div>
+            <p><strong>2) y 3) Impedancias en la base común $(P)$:</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              x_g^{(P)} &= \frac{S_B^{(P)}}{S_{cc}} = \frac{5}{50} = 0{,}10\text{ pu}^{(P)} \\
+              r_A^{(P)} &= \frac{65}{5000} = 0{,}013\text{ pu}^{(P)}, \qquad x_A^{(P)} = \sqrt{0{,}085^2 - 0{,}013^2} = 0{,}0840\text{ pu}^{(P)} \\
+              r_B^{(B)} &= \frac{15}{1000} = 0{,}015\text{ pu}^{(B)}, \qquad x_B^{(B)} = \sqrt{0{,}065^2 - 0{,}015^2} = 0{,}06325\text{ pu}^{(B)} \\
+              \underline{z}_B^{(P)} &= \frac{5}{1}(0{,}015 + j0{,}06325) = 0{,}075 + j0{,}3162\text{ pu}^{(P)}
+              \end{aligned}$$
+            </div>
+            <p><strong>4) y 5) Corrientes de cortocircuito para cada punto de falta ($u_0^{(P)} = 1\text{ pu}$):</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \text{Falta en 1:}\quad i_{cc}^{(1)} &= \frac{1}{|j0{,}10|} = 10\text{ pu} \;\Rightarrow\; I_{cc\,D1}^{(1)} = 10 \cdot 44{,}41 = 444{,}12\text{ A} \\
+              \text{Falta en 2:}\quad i_{cc}^{(2)} &= \frac{1}{|0{,}013 + j(0{,}10 + 0{,}0840)|} = \frac{1}{0{,}18446} = 5{,}421\text{ pu} \\
+              &\Rightarrow I_{cc\,D2}^{(2)} = 5{,}421 \cdot 240{,}56 = 1304\text{ A} \quad (I_{cc\,D1}^{(2)} = 5{,}421 \cdot 44{,}41 = 240{,}77\text{ A}) \\
+              \text{Falta en 3:}\quad i_{cc}^{(3)} &= \frac{1}{|(0{,}013 + 0{,}075) + j(0{,}10 + 0{,}0840 + 0{,}3162)|} = \frac{1}{0{,}5079} = 1{,}969\text{ pu} \\
+              &\Rightarrow I_{cc\,D3}^{(3)} = 1{,}969 \cdot 7216{,}88 = 14{,}21\text{ kA} \quad (I_{cc\,D2}^{(3)} = 473{,}63\text{ A},\; I_{cc\,D1}^{(3)} = 87{,}44\text{ A})
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              a) $I_{cc\,D1}^{(1)} = 444{,}12\text{ A}$ &nbsp;|&nbsp; b) $I_{cc\,D2}^{(2)} = 1304\text{ A}$ &nbsp;|&nbsp; c) $I_{cc\,D3}^{(3)} = 14{,}21\text{ kA}$
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Aunque la corriente en p.u. <strong>disminuye</strong> a medida que la falta se aleja del generador ($10\text{ pu} \to 5{,}42\text{ pu} \to 1{,}97\text{ pu}$) porque se acumulan más impedancias en serie, la corriente real en amperios en el punto de falta <strong>aumenta drásticamente</strong> ($444\text{ A} \to 1{,}30\text{ kA} \to 14{,}21\text{ kA}$) debido a la reducción de tensión ($65\text{ kV} \to 12\text{ kV} \to 400\text{ V}$). Por eso los interruptores de baja tensión deben soportar poderes de corte de decenas de kiloamperios.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 4: AUTOEVALUACIÓN RÁPIDA                                 -->
+      <!-- ================================================================ -->
+      <section id="sec-quiz">
+        <h2 class="sec-title"><span class="sec-num">04</span> Autoevaluación rápida</h2>
+
+        <div class="quiz-block">
+          <h4>Comprobación conceptual — Transformadores en serie, paralelo y redes mixtas</h4>
+          <details>
+            <summary>1. En un sistema con dos transformadores en cascada, ¿cuántas tensiones base puedes elegir libremente?</summary>
+            <div class="quiz-ans">Solo <strong>una</strong>. El resto de tensiones base en las demás zonas quedan fijadas obligatoriamente por las relaciones de transformación nominales $U_{Bi}/U_{B(i+1)} = r_t$, junto con una única potencia base común $S_B^{(P)}$ para toda la red.</div>
+          </details>
+          <details>
+            <summary>2. Si dos transformadores en paralelo tienen igual $r_t$ e igual índice horario, pero $\varepsilon_{ccA} = 4\%$ y $\varepsilon_{ccB} = 6\%$, ¿cuál se sobrecargará primero?</summary>
+            <div class="quiz-ans">El transformador <strong>A</strong> (el de menor $\varepsilon_{cc}$). Al cumplirse $c_A \varepsilon_{ccA} = c_B \varepsilon_{ccB}$, se tiene $c_A = \frac{6}{4} c_B = 1{,}5\, c_B$, por lo que A alcanza su $100\%$ de carga cuando B solo está al $66{,}7\%$.</div>
+          </details>
+          <details>
+            <summary>3. ¿Qué diferencia hay entre acoplamiento correcto (AC) y acoplamiento óptimo (AO)?</summary>
+            <div class="quiz-ans">El acoplamiento correcto ($\varepsilon_{ccA} = \varepsilon_{ccB}$, más CN) asegura el mismo índice de carga ($c_A = c_B$). El acoplamiento óptimo añade $\varphi_{ccA} = \varphi_{ccB}$ (igual relación $r/x$, o igual $w_{cc}$ en p.u.), poniendo las corrientes en fase y minimizando las pérdidas en el cobre $P_{\text{Cu}}$.</div>
+          </details>
+          <details>
+            <summary>4. En la ecuación bicuadrada Thévenin–Carga para $u_2$, aparecen dos raíces reales positivas. ¿Cuál se descarta y por qué?</summary>
+            <div class="quiz-ans">Se descarta la <strong>raíz menor</strong> (muy por debajo de $1\text{ pu}$), ya que corresponde a un punto de operación inestable con corrientes excesivas (colapso de tensión). La solución física normal es siempre la raíz mayor, próxima a $1\text{ pu}$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- FICHA RESUMEN (1 PÁGINA A4)                                      -->
+      <!-- ================================================================ -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+          <span class="badge badge-slate">Electrotecnia · ETSEIB</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Repaso rápido: Transformadores en serie, paralelo y redes mixtas
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Método de los 5 pasos (p.u.)</h4>
+            <ul>
+              <li><strong>1) Base común $(P)$:</strong> 1 potencia $S_B^{(P)}$ para toda la red; tensiones base encadenadas $U_{Bi}^{(P)} / U_{B(i+1)}^{(P)} = r_t$.</li>
+              <li><strong>2) Reducir:</strong> $u = U/U_{Bi}$, $\underline{s} = \underline{S}/S_B$, $\underline{z}_L = \underline{Z}_L/Z_{Bi}$ con $Z_{Bi} = U_{Bi}^2/S_B$.</li>
+              <li><strong>3) Viajar (cambio de base):</strong>
+                $$\underline{z}^{(P)} = \underline{z}^{(A)} \frac{S_B^{(P)}}{S_N^{(A)}}\left(\frac{U_{N1}^{(A)}}{U_{B1}^{(P)}}\right)^2$$
+              </li>
+              <li><strong>4) Resolver</strong> el circuito F-N único en p.u.</li>
+              <li><strong>5) Volver:</strong> $U_i = u_i U_{Bi}$, $I_i = i_i I_{Bi}$ con $I_{Bi} = \frac{S_B^{(P)}}{\sqrt{3}\,U_{Bi}^{(P)}}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Acoplamiento en paralelo</h4>
+            <ul>
+              <li><strong>Condición Necesaria (CN):</strong> $r_{tA} = r_{tB}$ e $ih_A = ih_B$ (sin corriente de circulación en vacío). Reparto: $c_A \varepsilon_{ccA} = c_B \varepsilon_{ccB}$.</li>
+              <li><strong>Acoplamiento Correcto (AC):</strong> CN + $\varepsilon_{ccA} = \varepsilon_{ccB} \Rightarrow c_A = c_B$ (máximo aprovechamiento de $S_{NA} + S_{NB}$).</li>
+              <li><strong>Acoplamiento Óptimo (AO):</strong> AC + $\varphi_{ccA} = \varphi_{ccB}$ ($w_{ccA} = w_{ccB}$ en p.u.) $\Rightarrow$ corrientes en fase, mínimas $P_{\text{Cu}}$.</li>
+              <li><strong>Índice de carga:</strong> $c_k = I_{2k}/I_{N2}^{(k)} = i_{2k}^{(k)}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Thévenin–Carga y elementos de red</h4>
+            <ul>
+              <li><strong>Ecuación bicuadrada ($u_{\text{Th}}, \underline{z}_{\text{Th}}, \underline{s}$):</strong>
+                $$u_2^4 - \left[u_{\text{Th}}^2 - 2\operatorname{Re}(\underline{z}_{\text{Th}}\underline{s}^*)\right]u_2^2 + z_{\text{Th}}^2 s^2 = 0$$
+                (elegir siempre la raíz mayor; luego $\underline{z}_{\text{load}} = u_2^2 / \underline{s}^*$).
+              </li>
+              <li><strong>Red no ideal ($S_{cc}$):</strong> $x_g^{(P)} = \frac{S_B^{(P)}}{S_{cc}}\left(\frac{U_g}{U_{B1}^{(P)}}\right)^2$.</li>
+              <li><strong>Condensadores:</strong> $x_C^{(P)} = \frac{S_B^{(P)}}{Q_{NC}}\left(\frac{U_{NC}}{U_{Bi}^{(P)}}\right)^2 = \frac{1}{\omega C Z_{Bi}^{(P)}}$.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Checklist anti-errores de examen</h4>
+            <ul>
+              <li>Si las tensiones nominales entre trafos en cascada no coinciden, <strong>no</strong> fuerces $U_{Bi} = U_{Ni}$: encadena con $r_t$ y aplica el factor $(U_{N}/U_B)^2$.</li>
+              <li>En cargas $PQ$, usar siempre el conjugado: $\underline{i} = \underline{s}^* / \underline{u}^*$.</li>
+              <li>Carga inductiva (i): $Q > 0$, $\underline{s} = p + jq$; capacitiva (c): $Q < 0$.</li>
+              <li>Las pérdidas de cortocircuito $W_{cc}$ son $P_{\text{Cu}}$ nominales: $r^{(A)} = W_{ccA}/S_{NA}$ y $x^{(A)} = \sqrt{\varepsilon_{ccA}^2 - (r^{(A)})^2}$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

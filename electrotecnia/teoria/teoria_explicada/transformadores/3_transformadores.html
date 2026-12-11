@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transformadores III — Transformadores Trifásicos, Reducción y Ejercicios | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Transformadores III<br/>Transformadores Trifásicos</h2>
+      <p>Tema 5 (5.3) · Apuntes y problemas</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Constitución y conexiones</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1. Tipos, conexiones y grupo horario</a></li>
+          <li><a href="#s1-2">1.2. Placa de características</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Reducción y bases trifásicas</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1. Esquema fase-neutro y reducción</a></li>
+          <li><a href="#s2-2">2.2. Bases de trabajo trifásicas</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Ejercicios trifásicos resueltos</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1. Carga, cortocircuito y vacío</a></li>
+          <li><a href="#s3-2">3.2. Red con línea + transformador</a></li>
+          <li><a href="#s3-3">3.3. Motor Y vs. Δ y resistencia Δ</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Tema 5 (Parte III)</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Transformadores III: Transformadores Trifásicos</h1>
+        <p class="doc-subtitle">Constitución, conexiones Estrella/Triángulo/Zig-zag, grupo horario, placa de características, reducción del esquema fase-neutro, bases de trabajo trifásicas y problemas resueltos.</p>
+      </header>
+
+      <!-- ==================== SECCIÓN 1 ==================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Constitución, conexiones y placa de características</h2>
+
+        <h3 id="s1-1">1.1. Tipos constructivos, conexiones y grupo de conexión</h3>
+        <p>Un <strong>transformador trifásico</strong> (<span class="cat-term">transformador trifàsic</span>) puede realizarse mediante un banco de tres transformadores monofásicos independientes o, de forma mucho más compacta y económica, integrando los tres devanados sobre un único núcleo ferromagnético de <strong>3 columnas</strong> (la suma de flujos equilibrados es nula: $\phi_A + \phi_B + \phi_C = 0$) o de <strong>5 columnas</strong> (usado en muy grandes potencias para reducir altura y ofrecer camino de retorno a flujos homopolares). Según su aislamiento y refrigeración se distinguen <em>transformadores secos</em> (resina encapsulada, centros urbanos/interiores) y <em>transformadores en baño de aceite</em> (con radiadores de aletas, intemperie y altas potencias).</p>
+
+        <p>Los devanados trifásicos admiten tres tipos de conexión:</p>
+        <ul>
+          <li><strong>Estrella</strong> (<span class="cat-term">connexió estrella</span>, <strong>Y</strong> en AT / <strong>y</strong> en BT): permite sacar el punto neutro (<strong>n</strong>). Tensión de fase $U_F = U_L / \sqrt{3}$, corriente de fase $I_F = I_L$.</li>
+          <li><strong>Triángulo</strong> (<span class="cat-term">connexió triangle</span>, <strong>D</strong> en AT / <strong>d</strong> en BT): sin neutro accesible. Tensión de fase $U_F = U_L$, corriente de fase $I_F = I_L / \sqrt{3}$.</li>
+          <li><strong>Zig-zag</strong> (<strong>z</strong>, usada únicamente en BT): cada fase se divide en dos semibobinas en columnas distintas para equilibrar cargas fuertemente desequilibradas.</li>
+        </ul>
+
+        <figure>
+          <svg viewBox="0 0 680 185" width="100%" height="auto" role="img" aria-label="Conexiones de devanados trifásicos: Estrella (Y), Triángulo (D) y Zig-zag (z)">
+            <!-- Estrella -->
+            <rect x="10" y="10" width="205" height="165" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="112" y="29" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Estrella (Y / y)</text>
+            <circle cx="52" cy="48" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="112" cy="48" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="172" cy="48" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="52" y="42" font-size="10" text-anchor="middle">A</text>
+            <text x="112" y="42" font-size="10" text-anchor="middle">B</text>
+            <text x="172" y="42" font-size="10" text-anchor="middle">C</text>
+            <line x1="52" y1="51" x2="52" y2="75" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="45" y="75" width="14" height="36" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+            <line x1="52" y1="111" x2="52" y2="136" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="112" y1="51" x2="112" y2="75" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="105" y="75" width="14" height="36" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+            <line x1="112" y1="111" x2="112" y2="136" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="172" y1="51" x2="172" y2="75" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="165" y="75" width="14" height="36" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+            <line x1="172" y1="111" x2="172" y2="136" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="52" y1="136" x2="172" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="112" cy="136" r="3" fill="#dc2626"/>
+            <text x="112" y="154" font-size="10" fill="#dc2626" text-anchor="middle">Neutro (n) accesible</text>
+
+            <!-- Triangulo -->
+            <rect x="237" y="10" width="206" height="165" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="340" y="29" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Triángulo (D / d)</text>
+            <circle cx="280" cy="48" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="340" cy="48" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="400" cy="48" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="280" y="42" font-size="10" text-anchor="middle">A</text>
+            <text x="340" y="42" font-size="10" text-anchor="middle">B</text>
+            <text x="400" y="42" font-size="10" text-anchor="middle">C</text>
+            <line x1="280" y1="51" x2="280" y2="75" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="273" y="75" width="14" height="36" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+            <line x1="340" y1="51" x2="340" y2="75" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="333" y="75" width="14" height="36" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+            <line x1="400" y1="51" x2="400" y2="75" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="393" y="75" width="14" height="36" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+            <!-- Conexiones delta -->
+            <polyline points="280,111 280,132 315,132 332,62 340,62" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+            <polyline points="340,111 340,132 375,132 392,62 400,62" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+            <polyline points="400,111 400,142 260,142 260,62 280,62" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="340" y="162" font-size="10" fill="#475569" text-anchor="middle">Sin neutro · Lazo cerrado</text>
+
+            <!-- Zig-zag -->
+            <rect x="465" y="10" width="205" height="165" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="567" y="29" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Zig-zag (z, solo BT)</text>
+            <circle cx="508" cy="48" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="568" cy="48" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="628" cy="48" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="508" y="42" font-size="10" text-anchor="middle">a</text>
+            <text x="568" y="42" font-size="10" text-anchor="middle">b</text>
+            <text x="628" y="42" font-size="10" text-anchor="middle">c</text>
+            <line x1="508" y1="51" x2="508" y2="62" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="502" y="62" width="12" height="22" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+            <rect x="502" y="100" width="12" height="22" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+            <line x1="568" y1="51" x2="568" y2="62" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="562" y="62" width="12" height="22" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+            <rect x="562" y="100" width="12" height="22" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+            <line x1="628" y1="51" x2="628" y2="62" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="622" y="62" width="12" height="22" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+            <rect x="622" y="100" width="12" height="22" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+            <!-- Cruces zig-zag -->
+            <polyline points="508,84 508,92 568,92 568,100" fill="none" stroke="#0369a1" stroke-width="1.3"/>
+            <polyline points="568,84 568,92 628,92 628,100" fill="none" stroke="#0369a1" stroke-width="1.3"/>
+            <polyline points="628,84 628,96 490,96 490,100 508,100" fill="none" stroke="#0369a1" stroke-width="1.3"/>
+            <line x1="508" y1="122" x2="508" y2="136" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="568" y1="122" x2="568" y2="136" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="628" y1="122" x2="628" y2="136" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="508" y1="136" x2="628" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="567" y="156" font-size="10" fill="#475569" text-anchor="middle">Dos semibobinas por fase + neutro</text>
+          </svg>
+          <figcaption><strong>Figura 1.</strong> Configuraciones de los devanados de un transformador trifásico: estrella, triángulo y zig-zag.</figcaption>
+        </figure>
+
+        <p>El <strong>grupo de conexión</strong> o <strong>índice horario</strong> (<span class="cat-term">índex horari</span>) clasifica la conexión y el desfase entre AT y BT mediante un código como <code>Dyn5</code>, <code>Yd11</code>, <code>Dd0</code> o <code>Yz5</code>:</p>
+        <ul>
+          <li><strong>Letra mayúscula:</strong> conexión del lado de Alta Tensión (AT).</li>
+          <li><strong>Letra minúscula:</strong> conexión del lado de Baja Tensión (BT); si lleva <code>n</code> tras <code>y</code> o <code>z</code>, el neutro es accesible.</li>
+          <li><strong>Número ($0\text{–}11$):</strong> desfase angular de la tensión de BT respecto a la de AT en múltiplos de $30^\circ$ (como las horas de un reloj: <code>11</code> significa adelanto de $30^\circ$, <code>5</code> retraso de $150^\circ$).</li>
+        </ul>
+
+        <h3 id="s1-2">1.2. Placa de características (valores nominales)</h3>
+        <div class="box box-exam">
+          <div class="box-title">¡Atención siempre a Línea vs. Fase en placa de características!</div>
+          <p>En cualquier transformador trifásico, los valores de placa se expresan <strong>siempre</strong> como:</p>
+          <ul>
+            <li>$S_N$: <strong>potencia aparente trifásica total</strong> ($\text{kVA}$ o $\text{MVA}$).</li>
+            <li>$U_{N1}, U_{N2}$: <strong>tensiones nominales de línea</strong> (entre fases), independientemente de si los devanados están en Y o en $\Delta$.</li>
+            <li>$I_{N1}, I_{N2}$: <strong>corrientes nominales de línea</strong>, dadas por $I_{Ni} = \dfrac{S_N}{\sqrt{3}\,U_{Ni}}$.</li>
+            <li>$W_0, W_{cc}$: <strong>potencias trifásicas totales</strong> de pérdidas en el hierro y en el cobre.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 2 ==================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Reducción del esquema fase-neutro y bases trifásicas</h2>
+
+        <h3 id="s2-1">2.1. Paso al esquema fase-neutro y reducción (regla de las 3 preguntas)</h3>
+        <p>En régimen trifásico equilibrado, todo el sistema (red, líneas, transformador trifásico y cargas en estrella $\bar{Z}_Y$, triángulo $\bar{Z}_D$ o potencia $\bar{S}_L$) se analiza mediante su <strong>esquema equivalente fase-neutro</strong> (en estrella equivalente): las tensiones pasan a ser de fase ($U/\sqrt{3}$), las impedancias en triángulo se dividen por $3$ ($\bar{Z}_D / 3$) y las potencias trifásicas se dividen por $3$ ($\bar{S}_L / 3$).</p>
+
+        <figure>
+          <svg viewBox="0 0 680 185" width="100%" height="auto" role="img" aria-label="Reducción del esquema fase-neutro trifásico al circuito reducido en pu">
+            <!-- Izquierda: Fase-Neutro Real -->
+            <rect x="8" y="10" width="318" height="164" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="167" y="28" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Esquema Fase-Neutro (Mundo Real)</text>
+            <circle cx="28" cy="68" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="28" cy="144" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="20" y="110" font-size="9.5" text-anchor="middle">U/√3</text>
+            <line x1="31" y1="68" x2="54" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="54" y="61" width="26" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="67" y="56" font-size="9.5" text-anchor="middle">Z₁</text>
+            <line x1="80" y1="68" x2="108" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="31" y1="144" x2="108" y2="144" stroke="#1e293b" stroke-width="1.6"/>
+            <!-- TR -->
+            <circle cx="118" cy="106" r="15" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+            <circle cx="136" cy="106" r="15" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+            <line x1="146" y1="68" x2="174" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="174" y="61" width="26" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="187" y="56" font-size="9.5" text-anchor="middle">Z₂</text>
+            <line x1="200" y1="68" x2="305" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="146" y1="144" x2="305" y2="144" stroke="#1e293b" stroke-width="1.6"/>
+            <!-- Cargas en paralelo -->
+            <line x1="226" y1="68" x2="226" y2="88" stroke="#1e293b" stroke-width="1.4"/>
+            <rect x="220" y="88" width="12" height="32" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.4"/>
+            <line x1="226" y1="120" x2="226" y2="144" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="226" y="159" font-size="9.5" text-anchor="middle">Z_Y</text>
+            <line x1="262" y1="68" x2="262" y2="88" stroke="#1e293b" stroke-width="1.4"/>
+            <rect x="256" y="88" width="12" height="32" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+            <line x1="262" y1="120" x2="262" y2="144" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="262" y="159" font-size="9.5" fill="#dc2626" text-anchor="middle">Z_D/3</text>
+            <line x1="298" y1="68" x2="298" y2="88" stroke="#1e293b" stroke-width="1.4"/>
+            <rect x="288" y="88" width="20" height="32" fill="#f0fdf4" stroke="#059669" stroke-width="1.4"/>
+            <line x1="298" y1="120" x2="298" y2="144" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="298" y="159" font-size="9.5" fill="#059669" text-anchor="middle">S_L/3</text>
+
+            <!-- Flecha -->
+            <line x1="330" y1="95" x2="358" y2="95" stroke="#059669" stroke-width="2.5"/>
+            <polygon points="356,90 366,95 356,100" fill="#059669"/>
+            <text x="346" y="84" font-size="9.5" font-weight="bold" fill="#059669" text-anchor="middle">÷ X_B</text>
+
+            <!-- Derecha: Reducido -->
+            <rect x="370" y="10" width="302" height="164" rx="6" fill="#ecfdf5" stroke="#059669"/>
+            <text x="521" y="28" font-size="11" font-weight="bold" fill="#047857" text-anchor="middle">Esquema Fase-Neutro Reducido (pu)</text>
+            <circle cx="390" cy="68" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="390" cy="144" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="381" y="110" font-size="10" text-anchor="middle">u</text>
+            <line x1="393" y1="68" x2="412" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="412" y="61" width="24" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="424" y="56" font-size="9.5" text-anchor="middle">z₁</text>
+            <line x1="436" y1="68" x2="452" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="452" y="61" width="30" height="14" fill="#fff" stroke="#1e3a8a" stroke-width="1.6"/>
+            <text x="467" y="56" font-size="9.5" fill="#1e3a8a" text-anchor="middle">z_cc</text>
+            <line x1="482" y1="68" x2="514" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+            <!-- YFe -->
+            <line x1="498" y1="68" x2="498" y2="88" stroke="#1e293b" stroke-width="1.3"/>
+            <rect x="493" y="88" width="10" height="32" fill="#fff" stroke="#1e293b" stroke-width="1.3"/>
+            <line x1="498" y1="120" x2="498" y2="144" stroke="#1e293b" stroke-width="1.3"/>
+            <text x="498" y="159" font-size="9" text-anchor="middle">y_Fe</text>
+            <rect x="514" y="61" width="24" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="526" y="56" font-size="9.5" text-anchor="middle">z₂</text>
+            <line x1="538" y1="68" x2="652" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="393" y1="144" x2="652" y2="144" stroke="#1e293b" stroke-width="1.6"/>
+            <!-- Cargas reducidas -->
+            <line x1="572" y1="68" x2="572" y2="88" stroke="#1e293b" stroke-width="1.4"/>
+            <rect x="566" y="88" width="12" height="32" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.4"/>
+            <line x1="572" y1="120" x2="572" y2="144" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="572" y="159" font-size="9.5" text-anchor="middle">z_Y</text>
+            <line x1="608" y1="68" x2="608" y2="88" stroke="#1e293b" stroke-width="1.4"/>
+            <rect x="602" y="88" width="12" height="32" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+            <line x1="608" y1="120" x2="608" y2="144" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="608" y="159" font-size="9.5" fill="#dc2626" text-anchor="middle">z_D</text>
+            <line x1="646" y1="68" x2="646" y2="88" stroke="#1e293b" stroke-width="1.4"/>
+            <rect x="636" y="88" width="20" height="32" fill="#f0fdf4" stroke="#059669" stroke-width="1.4"/>
+            <line x1="646" y1="120" x2="646" y2="144" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="646" y="159" font-size="9.5" fill="#059669" text-anchor="middle">s_L</text>
+          </svg>
+          <figcaption><strong>Figura 2.</strong> Conversión de una red trifásica equilibrada al esquema equivalente fase-neutro y posterior reducción al mundo pu.</figcaption>
+        </figure>
+
+        <div class="eq-card">
+          <span class="eq-label">Magnitudes base en sistemas trifásicos</span>
+          $$\text{Bases: } \begin{cases} S_B \text{ (potencia trifásica)} \\ U_{B1}, U_{B2} \text{ (tensiones de línea) con } \dfrac{U_{B1}}{U_{B2}} = r_t \end{cases} \;\Longrightarrow\; I_{Bi} = \frac{S_B}{\sqrt{3}\,U_{Bi}}\text{ (línea)}, \quad Z_{Bi} = \frac{U_{Bi}^2}{S_B}\text{ (fase, F-n / Y)}$$
+        </div>
+
+        <p>La elegancia del sistema por unidad trifásico radica en que los factores $\sqrt{3}$ y $3$ se cancelan automáticamente para tensiones y potencias, pero <strong>NO para impedancias en triángulo</strong>:</p>
+        $$u = \frac{U/\sqrt{3}}{U_{B1}/\sqrt{3}} = \frac{U}{U_{B1}}, \qquad i_2 = \frac{I_2}{I_{B2}}, \qquad \bar{s}_L = \frac{\bar{S}_L/3}{S_B/3} = \frac{\bar{S}_L}{S_B}, \qquad \bar{z}_Y = \frac{\bar{Z}_Y}{Z_{B2}}, \qquad \bar{z}_D = \frac{\bar{Z}_D / 3}{Z_{B2}}$$
+
+        <div class="box box-error">
+          <div class="box-title">Las 3 preguntas obligatorias antes de reducir cualquier magnitud trifásica</div>
+          <ol>
+            <li><strong>¿Qué magnitud es?</strong> (tensión, corriente, impedancia o potencia).</li>
+            <li><strong>¿De dónde?</strong> (lado 1 o lado 2 del transformador $\to$ base $1$ o base $2$).</li>
+            <li><strong>¿De qué tipo?</strong> (línea o fase; estrella $\text{Y}$ o triángulo $\Delta$). Si es impedancia en $\Delta$, <strong>¡siempre dividir por $3$ antes de dividir por $Z_{Bi}$!</strong></li>
+          </ol>
+        </div>
+
+        <h3 id="s2-2">2.2. Bases de trabajo en transformadores trifásicos</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Base de trabajo (trifásico)</th>
+              <th>$S_B$</th>
+              <th>$U_{B1}$</th>
+              <th>$U_{B2}$</th>
+              <th>$I_{Bi}$ y $Z_{Bi}$ resultantes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Base pu (recomendada)</strong></td>
+              <td>$S_N$</td>
+              <td>$U_{N1}$</td>
+              <td>$U_{N2}$</td>
+              <td>$I_{Bi} = \dfrac{S_N}{\sqrt{3}\,U_{Ni}} = I_{Ni}$, $Z_{Bi} = \dfrac{U_{Ni}^2}{S_N} = Z_{Ni}$</td>
+            </tr>
+            <tr>
+              <td><strong>Reducido al Primario</strong></td>
+              <td>$3$</td>
+              <td>$\sqrt{3}$</td>
+              <td>$\sqrt{3}\,\dfrac{U_{N2}}{U_{N1}}$</td>
+              <td>En el esquema fase-neutro, primario en valores de fase reales ($U/\sqrt{3}, I_L, Z_Y$)</td>
+            </tr>
+            <tr>
+              <td><strong>Reducido al Secundario</strong></td>
+              <td>$3$</td>
+              <td>$\sqrt{3}\,\dfrac{U_{N1}}{U_{N2}}$</td>
+              <td>$\sqrt{3}$</td>
+              <td>En el esquema fase-neutro, secundario en valores de fase reales ($U/\sqrt{3}, I_L, Z_Y$)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== SECCIÓN 3 ==================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Ejercicios resueltos de transformadores trifásicos</h2>
+
+        <h3 id="s3-1">3.1. Carga, cortocircuito y vacío en transformador trifásico ($1\text{ MVA}$, $25\text{ kV}/400\text{ V}$)</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Transformador trifásico en carga: tensión, corrientes, $ic$, $cdt$ y $\eta$</h3>
+            <span class="problem-points">Diapositiva 10</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un transformador trifásico de $S_N = 1\text{ MVA}$ y tensiones nominales de línea $U_{N1}/U_{N2} = 25\text{ kV}/400\text{ V}$ presenta $W_{cc} = 13\text{ kW}$, $u_{cc} = 0{,}085\text{ pu}$ y $W_0 = 5\text{ kW}$. Se alimenta en el primario con tensión de línea $U_1 = 25{,}5\text{ kV}$ y suministra a una carga trifásica equilibrada $S_2 = 800\text{ kVA}$ con $\cos\varphi_2 = 0{,}8$ inductivo. Calcula $U_2$ (línea), $I_1$ (línea), $I_2$ (línea), $ic$, $cdt$ y $\eta$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Paso 1 — Elegir base pu trifásica:</strong></p>
+            <p>Tomamos $S_B = 1\text{ MVA}$ (trifásica), $U_{B1} = 25\text{ kV}$ (línea) y $U_{B2} = 400\text{ V}$ (línea). Con $I_{Bi} = S_B / (\sqrt{3}U_{Bi})$ y $Z_{Bi} = U_{Bi}^2 / S_B$:</p>
+            $$I_{B1} = \frac{10^6}{\sqrt{3}\cdot 25\,000} = 23{,}094\text{ A}, \qquad I_{B2} = \frac{10^6}{\sqrt{3}\cdot 400} = 1443{,}4\text{ A}$$
+            $$Z_{B1} = \frac{25\,000^2}{10^6} = 625\,\Omega, \qquad Z_{B2} = \frac{400^2}{10^6} = 0{,}16\,\Omega$$
+
+            <p><strong>Paso 2 — Parámetros pu del transformador y reducción de datos:</strong></p>
+            <p>De los ensayos ($W_{cc}=13\text{ kW}$, $u_{cc}=0{,}085$, $W_0=5\text{ kW}$ sobre $S_N = 1000\text{ kVA}$):</p>
+            $$r = \frac{W_{cc}}{S_N} = \frac{13}{1000} = 0{,}013\text{ pu}, \qquad x = \sqrt{u_{cc}^2 - r^2} = \sqrt{0{,}085^2 - 0{,}013^2} = 0{,}0840\text{ pu}, \qquad g = \frac{W_0}{S_N} = 0{,}005\text{ pu}$$
+            <p>Reducción de $U_1$ (línea, lado 1) y $S_2$ (trifásica):</p>
+            $$u_1 = \frac{U_1}{U_{B1}} = \frac{25{,}5}{25} = 1{,}02\text{ pu}, \qquad s_2 = \frac{S_2}{S_B} = \frac{800}{1000} = 0{,}8\text{ pu}$$
+            <p>Con $\cos\varphi_2 = 0{,}8\text{ (i)} \Rightarrow \sin\varphi_2 = 0{,}6$, luego $p_2 = 0{,}8\cdot 0{,}8 = 0{,}64\text{ pu}$ y $q_2 = 0{,}8\cdot 0{,}6 = 0{,}48\text{ pu}$.</p>
+
+            <p><strong>Pasos 3 y 4 — Resolver en el mundo reducido (2.ª simplificación, ecuación bicuadrada):</strong></p>
+            $$u_1^2 = \left(u_2 + \frac{r p_2 + x q_2}{u_2}\right)^2 + \left(\frac{x p_2 - r q_2}{u_2}\right)^2$$
+            <p>Sustituyendo $u_1 = 1{,}02$, $r p_2 + x q_2 = 0{,}04864$ y $x p_2 - r q_2 = 0{,}04752$:</p>
+            $$u_2 = 0{,}9686\text{ pu}, \qquad i_1 \approx i_2 = \frac{s_2}{u_2} = \frac{0{,}8}{0{,}9686} = 0{,}8259\text{ pu}$$
+
+            <p><strong>Pasos 5 y 6 — Volver al mundo real e indicadores:</strong></p>
+            $$U_2 = u_2 \cdot U_{B2} = 0{,}9686 \cdot 400 = 387{,}4\text{ V (línea)}$$
+            $$I_1 = i_1 \cdot I_{B1} = 0{,}8259 \cdot 23{,}094 = 19{,}07\text{ A (línea)}, \qquad I_2 = i_2 \cdot I_{B2} = 0{,}8259 \cdot 1443{,}4 = 1{,}192\text{ kA (línea)}$$
+            $$ic = i_1 = 0{,}8259\text{ pu}\;(82{,}6\%), \qquad cdt = u_1 - u_2 = 1{,}02 - 0{,}9686 = 0{,}0514\text{ pu}\;(5{,}14\%)$$
+            $$\eta = \frac{p_2}{p_2 + r\,i_1^2 + g\,u_2^2} = \frac{0{,}64}{0{,}64 + 0{,}013\cdot 0{,}8259^2 + 0{,}005\cdot 0{,}9686^2} = 0{,}9792\;(97{,}92\%)$$
+
+            <div class="final-answer">
+              $U_2 = 387{,}4\text{ V}$ (línea), $I_1 = 19{,}07\text{ A}$ (línea), $I_2 = 1{,}192\text{ kA}$ (línea), $ic = 82{,}6\%$, $cdt = 5{,}14\%$, $\eta = 97{,}92\%$.
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Una vez en base pu, las ecuaciones del transformador trifásico son <strong>idénticas</strong> a las del monofásico: el factor $\sqrt{3}$ aparece únicamente al calcular $I_{Bi} = S_B/(\sqrt{3}U_{Bi})$ en el paso 1 y al volver al mundo real en el paso 5.</p>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Cortocircuito trifásico (con $X_a$) y funcionamiento en vacío</h3>
+            <span class="problem-points">Diapositivas 11–12</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Para el mismo transformador trifásico ($1\text{ MVA}$, $25\text{ kV}/400\text{ V}$, $r = 0{,}013\text{ pu}$, $x = 0{,}0840\text{ pu}$, $u_{cc} = 0{,}085\text{ pu}$, $g = 0{,}005\text{ pu}$, sin dato de $i_0$) alimentado con tensión de línea $U_1 = 25{,}5\text{ kV}$ ($u_1 = 1{,}02\text{ pu}$), determina:</p>
+            <ol>
+              <li>La corriente de cortocircuito trifásico en bornes secundarios ($U_2 = 0$) y la reactancia por fase $X_a$ (en serie en AT) necesaria para limitarla a $3\,I_N$.</li>
+              <li>La corriente de vacío $I_{10}$ (línea) y la tensión secundaria en vacío $U_{20}$ (línea) si se abre el secundario ($I_{20} = 0$).</li>
+            </ol>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Cortocircuito trifásico y reactancia limitadora $X_a$:</strong></p>
+            <p>Con $u_2 = 0$, la corriente de cortocircuito en pu es:</p>
+            $$i_{1cc} = i_{2cc} = \frac{u_1}{u_{cc}} = \frac{1{,}02}{0{,}085} = 12\text{ pu}$$
+            <p>En amperios de línea (usando $I_{B1} = 23{,}094\text{ A}$ e $I_{B2} = 1443{,}4\text{ A}$): $I_{1cc} = 277{,}1\text{ A}$ y $I_{2cc} = 17{,}32\text{ kA}$.</p>
+            <p>Para limitar a $i_{cc} = 3\text{ pu}$ añadiendo una bobina $x_a$ por fase en serie:</p>
+            $$\sqrt{r^2 + (x + x_a)^2} = \frac{u_1}{3} = \frac{1{,}02}{3} = 0{,}34\text{ pu} \;\Longrightarrow\; x + x_a = \sqrt{0{,}34^2 - 0{,}013^2} = 0{,}33975\text{ pu}$$
+            $$x_a = 0{,}33975 - 0{,}0840 = 0{,}25575\text{ pu} \;\Longrightarrow\; X_a = x_a \cdot Z_{B1} = 0{,}25575 \cdot 625 = 159{,}84\,\Omega/\text{fase}$$
+
+            <p><strong>2. Funcionamiento en vacío (solo se conoce $g = 0{,}005\text{ pu}$):</strong></p>
+            <p>Al no proporcionarse $i_0$, la rama paralelo queda representada únicamente por la conductancia $g = 0{,}005\text{ pu}$ ($r_{\text{Fe}} = 1/g = 200\text{ pu}$):</p>
+            $$\bar{i}_{10} = \frac{\bar{u}_1}{r + jx + 1/g} = \frac{1{,}02\angle 0^\circ}{0{,}013 + j0{,}084 + 200} = 0{,}00510\angle -0{,}0241^\circ\text{ pu}$$
+            $$\bar{u}_{20} = \bar{i}_{10}\,\frac{1}{g} = (0{,}00510\angle -0{,}0241^\circ)\cdot 200 = 1{,}0199\angle -0{,}0241^\circ\text{ pu}$$
+            <p>Volviendo al mundo real (línea): $I_{10} = 0{,}00510 \cdot 23{,}094 = 0{,}1178\text{ A}$ y $U_{20} = 1{,}0199 \cdot 400 = 407{,}97\text{ V}$.</p>
+
+            <div class="final-answer">
+              Cortocircuito: $i_{cc} = 12\text{ pu}$ ($I_{2cc} = 17{,}32\text{ kA}$), $X_a = 159{,}84\,\Omega/\text{fase}$ en AT. Vacío: $I_{10} = 0{,}1178\text{ A}$ (línea), $U_{20} = 407{,}97\text{ V}$ (línea).
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Nótese que $X_a = 159{,}84\,\Omega$ se obtiene multiplicando $x_a$ por $Z_{B1} = U_{B1}^2/S_B$, que es una <strong>impedancia de fase (estrella/línea)</strong>, exactamente la reactancia que debe insertarse en cada una de las tres fases de AT. En vacío, al no conocerse $b$, $I_{10}$ representa solo la componente activa de pérdidas en el hierro (por eso sale casi en fase con $u_1$).</p>
+          </div>
+        </div>
+
+        <h3 id="s3-2">3.2. Red trifásica con línea de alimentación y transformador</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Línea de AT + transformador trifásico de $10\text{ MVA}$</h3>
+            <span class="problem-points">Diapositiva 13</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una red de potencia infinita ($S_{cc} = \infty$) de tensión de línea $U_g$ alimenta, a través de una línea trifásica de impedancia por fase $\bar{Z}_L = j12\,\Omega$, un transformador trifásico de $S_N = 10\text{ MVA}$, $110\text{ kV}/25\text{ kV}$, $W_{cc} = 50\text{ kW}$, $u_{cc} = 0{,}12\text{ pu}$. En el secundario hay una carga equilibrada de $S_2 = 8\text{ MVA}$, $\cos\varphi_2 = 0{,}8\text{ (i)}$ a tensión de línea $U_2 = 24\text{ kV}$. Calcula $U_g$ (línea), el índice de carga $ic$ y la caída de tensión total $cdt$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Paso 1 — Base pu trifásica:</strong></p>
+            <p>$S_B = 10\text{ MVA}$, $U_{B1} = 110\text{ kV}$, $U_{B2} = 25\text{ kV}$. La impedancia base de fase en el lado de $110\text{ kV}$ es:</p>
+            $$Z_{B1} = \frac{U_{B1}^2}{S_B} = \frac{110\,000^2}{10 \cdot 10^6} = 1210\,\Omega$$
+
+            <p><strong>Paso 2 — Parámetros en pu y reducción de la línea y la carga:</strong></p>
+            <p>Del transformador ($W_{cc} = 50\text{ kW} = 0{,}05\text{ MW}$, $u_{cc} = 0{,}12\text{ pu}$):</p>
+            $$r = \frac{W_{cc}}{S_N} = \frac{0{,}05}{10} = 0{,}005\text{ pu}, \qquad x = \sqrt{u_{cc}^2 - r^2} = \sqrt{0{,}12^2 - 0{,}005^2} = 0{,}1199\text{ pu}$$
+            <p>De la línea (lado 1, impedancia de fase $\to$ dividir por $Z_{B1}$) y de la carga (lado 2):</p>
+            $$\bar{z}_L = \frac{\bar{Z}_L}{Z_{B1}} = \frac{j12}{1210} = j0{,}009917\text{ pu}, \qquad u_2 = \frac{24}{25} = 0{,}96\text{ pu}, \qquad s_2 = \frac{8}{10} = 0{,}8\text{ pu}$$
+
+            <p><strong>Pasos 3 y 4 — Resolver en el mundo reducido:</strong></p>
+            <p>Tomando $\bar{u}_2 = 0{,}96\angle 0^\circ\text{ pu}$ y $\varphi_2 = +36{,}87^\circ$ ($\cos\varphi_2 = 0{,}8\text{ (i)}$):</p>
+            $$\bar{i}_1 \approx \bar{i}_2 = \left(\frac{\bar{s}_2}{\bar{u}_2}\right)^* = \frac{0{,}8}{0{,}96}\angle -36{,}87^\circ = 0{,}8333\angle -36{,}87^\circ\text{ pu}$$
+            $$\begin{aligned}
+            \bar{u}_g &= (\bar{z}_L + r + jx)\,\bar{i}_1 + \bar{u}_2 \\
+            &= (0{,}005 + j0{,}1298)\cdot(0{,}8333\angle -36{,}87^\circ) + 0{,}96\angle 0^\circ \\
+            &= 1{,}0282 + j0{,}0840 = 1{,}0316\angle 4{,}67^\circ\text{ pu}
+            \end{aligned}$$
+
+            <p><strong>Pasos 5 y 6 — Volver al mundo real e indicadores:</strong></p>
+            $$U_g = u_g \cdot U_{B1} = 1{,}0316 \cdot 110 = 113{,}5\text{ kV (línea)}$$
+            $$ic = i_1 = 0{,}833\text{ pu}\;(83{,}3\%), \qquad cdt = |\bar{u}_g| - |\bar{u}_2| = 1{,}0316 - 0{,}96 = 0{,}0716\text{ pu}\;(7{,}16\%)$$
+
+            <div class="final-answer">
+              $U_g = 113{,}5\text{ kV}$ (línea), $ic = 83{,}3\%$, $cdt = 7{,}16\%$.
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al reducir todo a una única base común ($S_B = 10\text{ MVA}$), la línea de $110\text{ kV}$ y el transformador quedan simplemente en serie ($\bar{z}_L + \bar{z}_{cc}$). Además, nótese que en un transformador de $10\text{ MVA}$ la resistencia $r = 0{,}005\text{ pu}$ es $24$ veces menor que la reactancia $x = 0{,}12\text{ pu}$, lo que justifica la 3.ª simplificación en grandes subestaciones.</p>
+          </div>
+        </div>
+
+        <h3 id="s3-3">3.3. Cargas impedancia en Estrella ($\text{Y}$) vs. Triángulo ($\Delta$)</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Motor conectado en Estrella ($\text{Y}$) vs. Triángulo ($\Delta$) — TR real e ideal</h3>
+            <span class="problem-points">Diapositivas 14–15</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un transformador trifásico de $200\text{ kVA}$, $11\text{ kV}/400\text{ V}$ ($W_{cc} = 3\text{ kW}$, $u_{cc} = 0{,}08\text{ pu}$, $W_0 = 2\text{ kW}$) se alimenta en el primario con tensión de línea $U_1 = 11\text{ kV}$ y alimenta un motor cuya impedancia por fase es $\bar{Z}_M = 4 + j2\,\Omega$. Calcula la tensión de línea en bornes del motor $U_2$ y las corrientes en ambos casos:</p>
+            <ol>
+              <li>Si el motor se conecta en <strong>Estrella ($\text{Y}$)</strong> y si se conecta en <strong>Triángulo ($\Delta$)</strong> (con el TR real).</li>
+              <li>Compara con el caso en que el transformador se supone <strong>ideal</strong> ($r = x = 0$).</li>
+            </ol>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Paso 1 — Base pu trifásica:</strong></p>
+            <p>$S_B = 200\text{ kVA}$, $U_{B1} = 11\text{ kV}$, $U_{B2} = 400\text{ V}$:</p>
+            $$I_{B1} = \frac{200\,000}{\sqrt{3}\cdot 11\,000} = 10{,}50\text{ A}, \qquad I_{B2} = \frac{200\,000}{\sqrt{3}\cdot 400} = 288{,}7\text{ A}, \qquad Z_{B2} = \frac{400^2}{200\,000} = 0{,}8\,\Omega$$
+
+            <p><strong>Paso 2 — Parámetros pu y reducción de $\bar{Z}_M$ según conexión ($\text{Y}$ o $\Delta$):</strong></p>
+            <p>Parámetros del TR: $r = 3/200 = 0{,}015\text{ pu}$, $x = \sqrt{0{,}08^2 - 0{,}015^2} = 0{,}07858\text{ pu}$. Tensión primaria: $u_1 = 11/11 = 1\text{ pu}$.</p>
+            <p>¡Atención a la 3.ª pregunta (¿tipo $\text{Y}$ o $\Delta$?) al reducir $\bar{Z}_M = 4 + j2\,\Omega$ (lado 2):</p>
+            $$\bar{z}_M^Y = \frac{\bar{Z}_M}{Z_{B2}} = \frac{4 + j2}{0{,}8} = 5 + j2{,}5\text{ pu} \quad (\text{Estrella})$$
+            $$\bar{z}_M^\Delta = \frac{\bar{Z}_M / 3}{Z_{B2}} = \frac{(4 + j2)/3}{0{,}8} = 1{,}667 + j0{,}833\text{ pu} \quad (\text{Triángulo})$$
+
+            <p><strong>1. Resolución con transformador real ($\bar{i}_2 = \bar{u}_1 / (r + jx + \bar{z}_M)$):</strong></p>
+            <ul>
+              <li><strong>Conexión Y:</strong> $\bar{i}_2 = \dfrac{1\angle 0^\circ}{5{,}015 + j2{,}579} = 0{,}1773\angle -27{,}21^\circ\text{ pu} \;\Rightarrow\; \bar{u}_2 = \bar{z}_M^Y\,\bar{i}_2 = 0{,}9913\angle -0{,}65^\circ\text{ pu} \;\Rightarrow\; U_2 = 0{,}9913\cdot 400 = 396{,}5\text{ V}\approx 397\text{ V}$.</li>
+              <li><strong>Conexión $\Delta$:</strong> $\bar{i}_2 = \dfrac{1\angle 0^\circ}{1{,}682 + j0{,}912} = 0{,}5227\angle -28{,}47^\circ\text{ pu} \;\Rightarrow\; \bar{u}_2 = \bar{z}_M^\Delta\,\bar{i}_2 = 0{,}9741\angle -1{,}90^\circ\text{ pu} \;\Rightarrow\; U_2 = 0{,}9741\cdot 400 = 389{,}6\text{ V}\approx 390\text{ V}$.</li>
+            </ul>
+
+            <p><strong>2. Comparación con transformador ideal ($r = x = 0 \Rightarrow \bar{u}_2 = \bar{u}_1 = 1\text{ pu} \Rightarrow U_2 = 400\text{ V}$):</strong></p>
+            <ul>
+              <li><strong>Conexión Y:</strong> $\bar{i}_2 = \dfrac{1}{5 + j2{,}5} = 0{,}1789\angle -26{,}57^\circ\text{ pu} \;\Rightarrow\; I_1 = 1{,}88\text{ A}$, $I_2 = 51{,}6\text{ A}$ (línea).</li>
+              <li><strong>Conexión $\Delta$:</strong> $\bar{i}_2 = \dfrac{1}{1{,}667 + j0{,}833} = 0{,}5367\angle -26{,}57^\circ\text{ pu} \;\Rightarrow\; I_1 = 5{,}63\text{ A}$, $I_2 = 154{,}9\text{ A}$ (línea).</li>
+            </ul>
+
+            <div class="final-answer">
+              TR real: $U_2 = 396{,}5\text{ V}$ (Y) y $U_2 = 389{,}6\text{ V}$ ($\Delta$). TR ideal: $U_2 = 400\text{ V}$ en ambos casos, con $I_2 = 51{,}6\text{ A}$ (Y) y $I_2 = 154{,}9\text{ A}$ ($\Delta$, exactamente el triple).
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al conectar la misma impedancia en triángulo en lugar de estrella, su impedancia equivalente en estrella se divide por $3$, por lo que absorbe aproximadamente el <strong>triple de corriente</strong> (exactamente el triple con TR ideal, y algo menos en el TR real debido a la mayor caída de tensión interna: $10{,}4\text{ V}$ en $\Delta$ frente a $3{,}5\text{ V}$ en Y). Esto explica el principio del arranque estrella-triángulo en motores de inducción.</p>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Determinación de una resistencia en triángulo $R_L$ conocida $U_2$</h3>
+            <span class="problem-points">Diapositiva 16</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un transformador trifásico de $200\text{ kVA}$, $25\text{ kV}/400\text{ V}$ ($W_{cc} = 3\text{ kW}$, $u_{cc} = 5\%$) se alimenta en el primario con tensión de línea $U_1 = 25\text{ kV}$ y alimenta una carga puramente resistiva equilibrada conectada en <strong>triángulo</strong> (resistencia $R_L$ por rama). Si la tensión de línea medida en bornes de la carga es $U_2 = 395\text{ V}$, calcula el valor óhmico de $R_L$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Paso 1 — Base pu y parámetros:</strong></p>
+            <p>$S_B = 200\text{ kVA}$, $U_{B1} = 25\text{ kV}$, $U_{B2} = 400\text{ V} \Rightarrow Z_{B2} = 400^2 / 200\,000 = 0{,}8\,\Omega$.</p>
+            $$r = \frac{3}{200} = 0{,}015\text{ pu}, \qquad x = \sqrt{0{,}05^2 - 0{,}015^2} = 0{,}04770\text{ pu}$$
+            $$u_1 = \frac{25}{25} = 1\text{ pu}, \qquad u_2 = \frac{395}{400} = 0{,}9875\text{ pu}$$
+
+            <p><strong>Paso 2 — Resolver en pu (carga resistiva pura: $q_L = 0$):</strong></p>
+            <p>Aplicamos la ecuación exacta de caída de tensión con $q_L = 0$ para despejar la potencia activa $p_L$:</p>
+            $$u_1^2 = \left(u_2 + \frac{r\,p_L}{u_2}\right)^2 + \left(\frac{x\,p_L}{u_2}\right)^2$$
+            <p>Sustituyendo $u_1 = 1$, $u_2 = 0{,}9875$, $r = 0{,}015$ y $x = 0{,}04770$, se obtiene $p_L = 0{,}776\text{ pu}$. De $p_L = u_2^2 / r_L$ despejamos la resistencia reducida en estrella equivalente:</p>
+            $$r_L = \frac{u_2^2}{p_L} = \frac{0{,}9875^2}{0{,}776} = 1{,}2566\text{ pu}$$
+
+            <p><strong>Paso 3 — Volver al mundo real (conexión en triángulo):</strong></p>
+            <p>Como $r_L$ representa la resistencia equivalente en estrella reducida ($r_L = \dfrac{R_L / 3}{Z_{B2}}$), despejamos $R_L$:</p>
+            $$R_L = 3 \cdot Z_{B2} \cdot r_L = 3 \cdot 0{,}8 \cdot 1{,}2566 = 3{,}016\,\Omega$$
+
+            <div class="final-answer">
+              $R_L = 3{,}02\,\Omega$ (por rama del triángulo).
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Este ejercicio ilustra el error más frecuente en exámenes de trifásico: olvidar multiplicar por $3$ al volver de la resistencia equivalente de fase ($r_L \cdot Z_{B2} = 1{,}005\,\Omega$ en estrella) a la resistencia real conectada en triángulo ($R_L = 3{,}02\,\Omega$).</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Transformadores III</h4>
+          <details>
+            <summary>1. ¿Qué significa el código de grupo de conexión <code>Dyn11</code>?</summary>
+            <div class="quiz-ans">Devanado de Alta Tensión en triángulo (<code>D</code>), devanado de Baja Tensión en estrella con neutro accesible (<code>yn</code>) y desfase horario <code>11</code> (la tensión de BT adelanta $30^\circ$ respecto a la de AT).</div>
+          </details>
+          <details>
+            <summary>2. En un transformador trifásico, ¿por qué $Z_{Bi} = U_{Bi}^2 / S_B$ no lleva ningún factor $3$ ni $\sqrt{3}$?</summary>
+            <div class="quiz-ans">Porque $Z_{Bi} = \dfrac{U_{F,Bi}}{I_{Bi}} = \dfrac{U_{Bi}/\sqrt{3}}{S_B / (\sqrt{3}U_{Bi})} = \dfrac{U_{Bi}^2}{S_B}$: los dos factores $\sqrt{3}$ se simplifican exactamente, resultando directamente una impedancia base de fase (estrella).</div>
+          </details>
+          <details>
+            <summary>3. Si una carga en triángulo $\bar{Z}_D$ se reduce a pu con $Z_{B2}$, ¿cuál es la fórmula correcta?</summary>
+            <div class="quiz-ans">Primero se pasa a su estrella equivalente ($\bar{Z}_Y = \bar{Z}_D / 3$) y luego se divide por $Z_{B2}$: $\bar{z}_D = \dfrac{\bar{Z}_D / 3}{Z_{B2}}$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== FICHA RESUMEN ==================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Transformadores III — Repaso rápido de examen
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Placa y grupo de conexión</h4>
+            <ul>
+              <li>$S_N, W_0, W_{cc}$: <strong>potencias trifásicas totales</strong>.</li>
+              <li>$U_{N1}, U_{N2}$: <strong>tensiones de línea</strong>; $I_{Ni} = S_N / (\sqrt{3}U_{Ni})$ (línea).</li>
+              <li>Grupo horario (ej. <code>Dyn5</code>): Mayúscula = AT, minúscula = BT, <code>n</code> = neutro accesible, número $\times 30^\circ$ = desfase.</li>
+              <li>Núcleo de 3 columnas ($\phi_A+\phi_B+\phi_C=0$) o 5 columnas.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Bases trifásicas (base pu)</h4>
+            <ul>
+              <li>$S_B = S_N$ (trifásica), $U_{B1} = U_{N1}$, $U_{B2} = U_{N2}$ (línea).</li>
+              <li>$I_{Bi} = \dfrac{S_B}{\sqrt{3}\,U_{Bi}}$ (corriente de línea).</li>
+              <li>$Z_{Bi} = \dfrac{U_{Bi}^2}{S_B}$ (impedancia de fase, F-n / Y).</li>
+              <li>En pu: $r = W_{cc}/S_N$, $x = \sqrt{u_{cc}^2-r^2}$, $g = W_0/S_N$, $b = \sqrt{i_0^2-g^2}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Regla de las 3 preguntas al reducir</h4>
+            <ul>
+              <li><strong>1) ¿Qué?</strong> ($U, I, Z, S$) · <strong>2) ¿De dónde?</strong> (lado 1 o 2) · <strong>3) ¿Tipo?</strong> (línea/fase, Y/$\Delta$).</li>
+              <li>Tensiones y potencias: $u = U/U_{Bi}$ y $s = S/S_B$ (valen igual línea y fase).</li>
+              <li>Impedancia en estrella: $\bar{z}_Y = \bar{Z}_Y / Z_{Bi}$.</li>
+              <li><strong>Impedancia en triángulo:</strong> $\bar{z}_D = (\bar{Z}_D / 3) / Z_{Bi}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Claves de examen trifásico</h4>
+            <ul>
+              <li>Una vez en pu, el esquema fase-neutro se resuelve <strong>exactamente igual</strong> que un transformador monofásico.</li>
+              <li>Reactancia limitadora $X_a = x_a Z_{B1}$ es por fase en línea de AT.</li>
+              <li>Al pasar de $\text{Y}$ a $\Delta$ una misma impedancia, la corriente se multiplica aprox. por $3$ y aumenta la caída de tensión.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

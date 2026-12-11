@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transformadores II — Parámetros, Ensayos y Ejercicios Monofásicos | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Transformadores II<br/>Ensayos y Ejercicios Monofásicos</h2>
+      <p>Tema 5 (5.2.5) · Apuntes y problemas</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Parámetros e indicadores</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1. Parámetros desde ensayos</a></li>
+          <li><a href="#s1-2">1.2. Caída de tensión y rendimiento</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Regímenes en base pu</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1. Funcionamiento en carga</a></li>
+          <li><a href="#s2-2">2.2. Cortocircuito y reactancia Xa</a></li>
+          <li><a href="#s2-3">2.3. Funcionamiento en vacío</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Circuitos referidos a 1.º y 2.º</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1. Referido al Primario</a></li>
+          <li><a href="#s3-2">3.2. Referido al Secundario</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Tema 5 (Parte II)</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Transformadores II: Ensayos, Indicadores y Ejercicios Monofásicos</h1>
+        <p class="doc-subtitle">Cálculo de parámetros en por unidad y en ohmios (referidos al primario o al secundario), caída de tensión, índice de carga, rendimiento, cortocircuito y funcionamiento en vacío.</p>
+      </header>
+
+      <!-- ==================== SECCIÓN 1 ==================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Obtención de parámetros e indicadores de funcionamiento</h2>
+
+        <h3 id="s1-1">1.1. De los ensayos de cortocircuito y vacío al circuito equivalente</h3>
+        <p>Los fabricantes no entregan directamente ohmios, sino los resultados normalizados del <strong>ensayo de cortocircuito</strong> (<span class="cat-term">assaig de curtcircuit</span>: $W_{cc}$ y $\varepsilon_{cc}$ o $u_{cc}$) y del <strong>ensayo de vacío</strong> (<span class="cat-term">assaig de buit</span>: $W_0$ e $i_0$). A partir de ellos se obtienen inmediatamente los cuatro parámetros en <strong>base pu del transformador</strong> ($S_B = S_N$, $U_{B1} = U_{N1}$, $U_{B2} = U_{N2}$):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Parámetros del esquema equivalente en L en base por unidad (pu)</span>
+          $$r = \frac{W_{cc}}{S_N}, \qquad x = \sqrt{\varepsilon_{cc}^2 - r^2}, \qquad g = \frac{W_0}{S_N}, \qquad b = \sqrt{i_0^2 - g^2}$$
+        </div>
+
+        <p>donde $\varepsilon_{cc}$ e $i_0$ se introducen en tanto por uno (por ejemplo, $\varepsilon_{cc} = 8\% = 0{,}08\text{ pu}$, $i_0 = 5\% = 0{,}05\text{ pu}$). Si se desea trabajar con el circuito equivalente en ohmios <strong>referido al primario ($P$)</strong> o <strong>referido al secundario ($S$)</strong>, basta multiplicar la impedancia serie por $Z_{Bi}$ y dividir la admitancia paralelo por $Z_{Bi}$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Paso de base pu a circuito referido al Primario ($P$) o al Secundario ($S$)</span>
+          $$\bar{Z}_{cc}^P = (r + jx)\,\frac{U_{N1}^2}{S_N}, \qquad \bar{Y}_{\text{Fe}}^P = (g - jb)\,\frac{S_N}{U_{N1}^2}$$
+          $$\bar{Z}_{cc}^S = (r + jx)\,\frac{U_{N2}^2}{S_N}, \qquad \bar{Y}_{\text{Fe}}^S = (g - jb)\,\frac{S_N}{U_{N2}^2}$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 680 205" width="100%" height="auto" role="img" aria-label="Esquema equivalente en L en pu y diagrama fasorial en carga inductiva">
+            <!-- Esquema en L -->
+            <rect x="8" y="10" width="350" height="184" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="183" y="29" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Esquema equivalente en L (base pu, AT/BT)</text>
+            <circle cx="32" cy="78" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="32" cy="148" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="18" y="117" font-size="11" fill="#1e293b">ū₁</text>
+            <line x1="35" y1="78" x2="72" y2="78" stroke="#1e293b" stroke-width="1.8"/>
+            <polygon points="52,73 62,78 52,83" fill="#0369a1"/>
+            <text x="53" y="67" font-size="11" fill="#0369a1">ī₁</text>
+            <rect x="72" y="70" width="36" height="16" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="90" y="64" font-size="11" text-anchor="middle">r</text>
+            <line x1="108" y1="78" x2="124" y2="78" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M124,78 Q130,64 136,78 Q142,64 148,78 Q154,64 160,78" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="142" y="64" font-size="11" text-anchor="middle">x</text>
+            <line x1="160" y1="78" x2="320" y2="78" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="35" y1="148" x2="320" y2="148" stroke="#1e293b" stroke-width="1.8"/>
+            <!-- Rama paralelo -->
+            <line x1="210" y1="78" x2="210" y2="96" stroke="#1e293b" stroke-width="1.5"/>
+            <path d="M210,96 Q220,101 210,106 Q220,111 210,116 Q220,121 210,126" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="210" y1="126" x2="210" y2="148" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="197" y="115" font-size="10.5" text-anchor="end">b</text>
+            <line x1="252" y1="78" x2="252" y2="96" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="246" y="96" width="12" height="30" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="252" y1="126" x2="252" y2="148" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="268" y="115" font-size="10.5">g</text>
+            <polygon points="228,84 233,93 238,84" fill="#dc2626"/>
+            <text x="234" y="72" font-size="10" fill="#dc2626" text-anchor="middle">īFe</text>
+            <!-- Salida -->
+            <polygon points="288,73 298,78 288,83" fill="#0369a1"/>
+            <text x="292" y="67" font-size="11" fill="#0369a1">ī₂</text>
+            <circle cx="323" cy="78" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="323" cy="148" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="334" y="117" font-size="11">ū₂</text>
+            <text x="183" y="176" font-size="10" fill="#475569" text-anchor="middle">P_Cu = r·i₁² · Sₙ (cobre) · P_Fe = g·u₂² · Sₙ (hierro)</text>
+
+            <!-- Diagrama fasorial -->
+            <rect x="372" y="10" width="300" height="184" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="522" y="29" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Diagrama fasorial (carga inductiva)</text>
+            <!-- Origen en (405, 130) -->
+            <line x1="405" y1="130" x2="585" y2="130" stroke="#1e3a8a" stroke-width="2.2"/>
+            <polygon points="583,125 595,130 583,135" fill="#1e3a8a"/>
+            <text x="500" y="146" font-size="11" font-weight="bold" fill="#1e3a8a">ū₂ (ref. 0°)</text>
+            <!-- Corriente I2 retrasada -->
+            <line x1="405" y1="130" x2="495" y2="176" stroke="#0369a1" stroke-width="2"/>
+            <polygon points="494,170 503,180 489,179" fill="#0369a1"/>
+            <text x="458" y="177" font-size="11" font-weight="bold" fill="#0369a1">ī₂ (≈ ī₁)</text>
+            <path d="M442,130 A37,37 0 0,1 436,146" fill="none" stroke="#0369a1" stroke-width="1.2"/>
+            <text x="448" y="144" font-size="10" fill="#0369a1">φ₂</text>
+            <!-- Caida r*I2 paralela a I2 -->
+            <line x1="595" y1="130" x2="622" y2="144" stroke="#059669" stroke-width="1.8"/>
+            <text x="617" y="154" font-size="9.5" fill="#059669">r·ī₁</text>
+            <!-- Caida jx*I2 perpendicular a I2 -->
+            <line x1="622" y1="144" x2="652" y2="85" stroke="#d97706" stroke-width="1.8"/>
+            <text x="646" y="122" font-size="9.5" fill="#d97706">jx·ī₁</text>
+            <!-- U1 resultante -->
+            <line x1="405" y1="130" x2="645" y2="87" stroke="#dc2626" stroke-width="2.2"/>
+            <polygon points="642,82 654,85 644,92" fill="#dc2626"/>
+            <text x="520" y="96" font-size="11" font-weight="bold" fill="#dc2626">ū₁ = ū₂ + (r + jx)ī₁</text>
+          </svg>
+          <figcaption><strong>Figura 1.</strong> Esquema equivalente en L del transformador en base pu (izquierda) y diagrama fasorial en carga inductiva mostrando la caída de tensión interna (derecha).</figcaption>
+        </figure>
+
+        <h3 id="s1-2">1.2. Indicadores de funcionamiento: índice de carga, caída de tensión y rendimiento</h3>
+        <div class="eq-card">
+          <span class="eq-label">Indicadores clave de explotación (expresados en pu)</span>
+          $$ic = \frac{I_1}{I_{N1}} = \frac{I_2}{I_{N2}} = i_1 \approx i_2, \qquad cdt = |\bar{u}_1| - |\bar{u}_2|, \qquad \eta = \frac{p_2}{p_1} = \frac{p_2}{p_2 + \underbrace{r\,i_1^2}_{p_{\text{Cu}}} + \underbrace{g\,u_2^2}_{p_{\text{Fe}}}}$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">Distinción esencial: pérdidas en el hierro ($P_{\text{Fe}}$) vs. pérdidas en el cobre ($P_{\text{Cu}}$)</div>
+          <ul>
+            <li><strong>Pérdidas en el hierro ($P_{\text{Fe}} = g u_2^2 S_N \approx W_0$):</strong> dependen del cuadrado de la <em>tensión</em> (y por tanto del flujo magnético), prácticamente constantes desde vacío hasta plena carga. Se miden en el <strong>ensayo de vacío</strong>.</li>
+            <li><strong>Pérdidas en el cobre ($P_{\text{Cu}} = r i_1^2 S_N = W_{cc}\cdot ic^2$):</strong> dependen del cuadrado de la <em>corriente</em> (índice de carga). Son nulas en vacío y crecen cuadráticamente con la carga. Se miden en el <strong>ensayo de cortocircuito</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 2 ==================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Ejercicios monofásicos en base por unidad (pu)</h2>
+        <p>Los cinco ejercicios de este tema emplean el mismo transformador monofásico real de placa:</p>
+        <p><strong>Datos comunes del TR:</strong> $S_N = 200\text{ kVA}$, $U_{N1}/U_{N2} = 11\text{ kV}/400\text{ V}$ ($r_t = 27{,}5$), ensayo de cortocircuito $W_{cc} = 3\text{ kW}$, $\varepsilon_{cc} = 8\%$; ensayo de vacío $W_0 = 2\text{ kW}$, $i_0 = 5\%$.</p>
+
+        <h3 id="s2-1">2.1. Funcionamiento en carga (base pu)</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Transformador monofásico en carga inductiva (base pu)</h3>
+            <span class="problem-points">Diapositivas 4–6</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>El transformador monofásico de $200\text{ kVA}$, $11\text{ kV}/400\text{ V}$ ($W_{cc}=3\text{ kW}$, $\varepsilon_{cc}=8\%$, $W_0=2\text{ kW}$, $i_0=5\%$) alimenta una carga de potencia activa $P_2 = 100\text{ kW}$ con factor de potencia $\cos\varphi_2 = 0{,}8$ inductivo a una tensión secundaria $U_2 = 390\text{ V}$. Trabajando en <strong>base pu</strong>, calcula:</p>
+            <ol>
+              <li>Los parámetros en pu del esquema equivalente ($r, x, g, b$).</li>
+              <li>La tensión primaria $U_1$ y las corrientes reales $I_1$ e $I_2$ (comprobando si se puede despreciar $\bar{i}_{\text{Fe}}$).</li>
+              <li>El índice de carga $ic$, la caída de tensión (<span class="cat-term">caiguda de tensió</span>) $cdt$ y el rendimiento (<span class="cat-term">rendiment</span>) $\eta$.</li>
+            </ol>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Paso 1 — Elegir base pu y calcular bases derivadas:</strong></p>
+            <p>Elegimos los valores nominales del transformador (datos de placa): $S_B = 200\text{ kVA}$, $U_{B1} = 11\text{ kV}$, $U_{B2} = 400\text{ V}$. Aplicando $I_{Bi} = S_B/U_{Bi}$ y $Z_{Bi} = U_{Bi}^2/S_B$:</p>
+            $$I_{B1} = I_{N1} = \frac{200\,000}{11\,000} = 18{,}182\text{ A}, \qquad I_{B2} = I_{N2} = \frac{200\,000}{400} = 500\text{ A}$$
+            $$Z_{B1} = \frac{11\,000^2}{200\,000} = 605\,\Omega, \qquad Z_{B2} = \frac{400^2}{200\,000} = 0{,}8\,\Omega$$
+
+            <p><strong>Paso 2 — Parámetros en pu y reducción de los datos de carga:</strong></p>
+            <p>A partir de $W_{cc} = 3\text{ kW}$, $\varepsilon_{cc} = 0{,}08$, $W_0 = 2\text{ kW}$ e $i_0 = 0{,}05$ (datos de ensayos):</p>
+            $$r = \frac{W_{cc}}{S_N} = \frac{3}{200} = 0{,}015\text{ pu}, \qquad x = \sqrt{\varepsilon_{cc}^2 - r^2} = \sqrt{0{,}08^2 - 0{,}015^2} = 0{,}07858\text{ pu}$$
+            $$g = \frac{W_0}{S_N} = \frac{2}{200} = 0{,}01\text{ pu}, \qquad b = \sqrt{i_0^2 - g^2} = \sqrt{0{,}05^2 - 0{,}01^2} = 0{,}04899\text{ pu}$$
+            <p>Reducimos la tensión secundaria $U_2 = 390\text{ V}$ (lado 2 $\to$ dividir por $U_{B2}$) y la potencia $P_2 = 100\text{ kW}$ (dividir por $S_B$):</p>
+            $$u_2 = \frac{U_2}{U_{B2}} = \frac{390}{400} = 0{,}975\text{ pu}, \qquad p_2 = \frac{P_2}{S_B} = \frac{100}{200} = 0{,}5\text{ pu}$$
+
+            <p><strong>Pasos 3 y 4 — Resolver en el mundo reducido:</strong></p>
+            <p>Tomamos $\bar{u}_2 = 0{,}975\angle 0^\circ\text{ pu}$ como referencia de fases. Con $\cos\varphi_2 = 0{,}8\text{ (i)} \Rightarrow \varphi_2 = +36{,}87^\circ$ y $s_2 = p_2 / \cos\varphi_2 = 0{,}5 / 0{,}8 = 0{,}625\text{ pu}$:</p>
+            $$\bar{i}_2 = \left(\frac{\bar{s}_2}{\bar{u}_2}\right)^* = \left(\frac{0{,}625\angle 36{,}87^\circ}{0{,}975\angle 0^\circ}\right)^* = 0{,}6410\angle -36{,}87^\circ\text{ pu}$$
+            <p>Comprobamos la magnitud de la corriente de vacío $\bar{i}_{\text{Fe}} = (g - jb)\bar{u}_2$:</p>
+            $$|\bar{i}_{\text{Fe}}| = |g - jb|\,u_2 = i_0\,u_2 = 0{,}05 \cdot 0{,}975 = 0{,}04875\text{ pu} \ll 0{,}6410\text{ pu}$$
+            <p>Dado que $|\bar{i}_{\text{Fe}}| \ll |\bar{i}_2|$, aplicamos la 2.ª simplificación ($\bar{i}_1 = \bar{i}_{\text{Fe}} + \bar{i}_2 \approx \bar{i}_2$) para hallar $\bar{u}_1$:</p>
+            $$\begin{aligned}
+            \bar{u}_1 &= (r + jx)\,\bar{i}_1 + \bar{u}_2 \\
+            &= (0{,}015 + j0{,}07858)\cdot(0{,}6410\angle -36{,}87^\circ) + 0{,}975\angle 0^\circ \\
+            &= 1{,}0129 + j0{,}0345 = 1{,}0135\angle 1{,}95^\circ\text{ pu}
+            \end{aligned}$$
+
+            <p><strong>Paso 5 — Volver al mundo real ($X = X^r \cdot X_B$):</strong></p>
+            $$U_1 = u_1 \cdot U_{B1} = 1{,}0135 \cdot 11\,000 = 11\,148{,}5\text{ V}$$
+            $$I_1 = i_1 \cdot I_{B1} = 0{,}6410 \cdot 18{,}182 = 11{,}65\text{ A}, \qquad I_2 = i_2 \cdot I_{B2} = 0{,}6410 \cdot 500 = 320{,}5\text{ A}$$
+
+            <p><strong>Paso 6 — Indicadores ($ic$, $cdt$ y $\eta$):</strong></p>
+            $$ic = \frac{I_1}{I_{N1}} = i_1 = 0{,}641\text{ pu} \quad (64{,}1\%)$$
+            $$cdt = |\bar{u}_1| - |\bar{u}_2| = 1{,}0135 - 0{,}975 = 0{,}0385\text{ pu} \quad (3{,}85\%)$$
+            $$\eta = \frac{p_2}{p_2 + r\,i_1^2 + g\,u_2^2} = \frac{0{,}5}{0{,}5 + 0{,}015\cdot 0{,}641^2 + 0{,}01\cdot 0{,}975^2} = \frac{0{,}5}{0{,}51567} = 0{,}9696 \quad (96{,}96\%)$$
+
+            <div class="final-answer">
+              $U_1 = 11\,148{,}5\text{ V}$, $I_1 = 11{,}65\text{ A}$, $I_2 = 320{,}5\text{ A}$, $ic = 64{,}1\%$, $cdt = 3{,}85\%$, $\eta = 96{,}96\%$.
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Para mantener $390\text{ V}$ en el secundario con carga inductiva al $64{,}1\%$ de corriente nominal, el primario debe alimentarse ligeramente por encima de su tensión nominal ($11{,}15\text{ kV}$ vs. $11\text{ kV}$). Aunque despreciamos la rama paralelo para calcular $\bar{i}_1$ y $\bar{u}_1$, en el cálculo del rendimiento $\eta$ <strong>sí debemos incluir las pérdidas en el hierro</strong> ($g u_2^2 = 0{,}00951\text{ pu} \equiv 1{,}90\text{ kW}$) junto con las del cobre ($r i_1^2 = 0{,}00616\text{ pu} \equiv 1{,}23\text{ kW}$).</p>
+          </div>
+        </div>
+
+        <h3 id="s2-2">2.2. Cortocircuito en secundario y reactancia limitadora $X_a$</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Cortocircuito en bornes secundarios y limitación con $X_a$</h3>
+            <span class="problem-points">Diapositiva 7</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>El mismo transformador ($200\text{ kVA}$, $11\text{ kV}/400\text{ V}$, $r = 0{,}015\text{ pu}$, $x = 0{,}07858\text{ pu}$, $\varepsilon_{cc} = 8\%$) está alimentado en el primario con $U_1 = 11{,}148\text{ kV}$ ($u_1 = 1{,}0135\text{ pu}$) cuando se produce un cortocircuito franco en el secundario ($U_2 = 0\text{ V}$). Calcula:</p>
+            <ol>
+              <li>Las corrientes de cortocircuito en pu y en amperios ($I_{1cc}, I_{2cc}$).</li>
+              <li>La reactancia adicional $X_a$ (en ohmios, conectada en serie en el primario) necesaria para limitar la corriente de cortocircuito a $3\,I_N$.</li>
+            </ol>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Corrientes de cortocircuito sin reactancia limitadora:</strong></p>
+            <p>Con $u_2 = 0\text{ pu}$, la rama paralelo queda cortocircuitada ($\bar{i}_{\text{Fe}} = 0$) de forma <em>exacta</em> en el esquema en L (AT/BT). Toda la tensión $u_1 = 1{,}0135\text{ pu}$ cae sobre $\bar{z}_{cc} = r + jx$ (cuyo módulo es $|\bar{z}_{cc}| = \varepsilon_{cc} = 0{,}08\text{ pu}$):</p>
+            $$i_{1cc} = i_{2cc} = \frac{u_1}{\sqrt{r^2 + x^2}} = \frac{u_1}{\varepsilon_{cc}} = \frac{1{,}0135}{0{,}08} = 12{,}669\text{ pu}$$
+            <p>Volviendo al mundo real con $I_{B1} = 18{,}182\text{ A}$ e $I_{B2} = 500\text{ A}$ (calculados en el ejercicio anterior):</p>
+            $$I_{1cc} = i_{1cc} \cdot I_{B1} = 12{,}669 \cdot 18{,}182 = 230{,}3\text{ A}, \qquad I_{2cc} = i_{2cc} \cdot I_{B2} = 12{,}669 \cdot 500 = 6334{,}5\text{ A}$$
+
+            <p><strong>2. Reactancia adicional $X_a$ para limitar $i_{cc} = 3\text{ pu}$:</strong></p>
+            <p>Imponemos la condición $I_{1cc} = 3 I_{N1} \iff i_{1cc} = 3\text{ pu}$ con una reactancia adicional $x_a$ en serie:</p>
+            $$i_{1cc} = \frac{u_1}{\sqrt{r^2 + (x + x_a)^2}} = 3\text{ pu}$$
+            <p>Despejando $x_a$ con $u_1 = 1{,}0135\text{ pu}$, $r = 0{,}015\text{ pu}$ y $x = 0{,}07858\text{ pu}$:</p>
+            $$\sqrt{r^2 + (x + x_a)^2} = \frac{1{,}0135}{3} = 0{,}33783\text{ pu}$$
+            $$x + x_a = \sqrt{0{,}33783^2 - 0{,}015^2} = 0{,}33750\text{ pu} \;\Longrightarrow\; x_a = 0{,}33750 - 0{,}07858 = 0{,}2589\text{ pu}$$
+            <p>Como $X_a$ se instala en el lado primario, volvemos al mundo real multiplicando por $Z_{B1} = 605\,\Omega$:</p>
+            $$X_a = x_a \cdot Z_{B1} = 0{,}2589 \cdot 605 = 156{,}6\,\Omega$$
+
+            <div class="final-answer">
+              Sin limitación: $i_{cc} = 12{,}67\text{ pu}$ ($I_{1cc} = 230{,}3\text{ A}$, $I_{2cc} = 6{,}33\text{ kA}$). Para limitar a $3\,I_N$: $x_a = 0{,}2589\text{ pu} \Rightarrow X_a = 156{,}6\,\Omega$ en el primario.
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La tensión porcentual de cortocircuito $\varepsilon_{cc}$ controla directamente la severidad de las faltas: a tensión nominal ($u_1 = 1\text{ pu}$), la corriente de cortocircuito en pu es simplemente $1/\varepsilon_{cc}$ (con $\varepsilon_{cc} = 8\%$, son $12{,}5$ veces la corriente nominal). Un valor alto de $\varepsilon_{cc}$ protege frente a cortocircuitos, pero a cambio aumenta la caída de tensión en servicio normal: este compromiso es clave en el diseño de transformadores.</p>
+          </div>
+        </div>
+
+        <h3 id="s2-3">2.3. Funcionamiento en vacío</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Corriente y tensión de vacío (base pu)</h3>
+            <span class="problem-points">Diapositiva 8</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>El mismo transformador ($200\text{ kVA}$, $11\text{ kV}/400\text{ V}$, $r = 0{,}015\text{ pu}$, $x = 0{,}07858\text{ pu}$, $g = 0{,}01\text{ pu}$, $b = 0{,}04899\text{ pu}$) se alimenta en el primario con $U_1 = 11{,}148\text{ kV}$ ($u_1 = 1{,}0135\text{ pu}$) dejando el secundario en circuito abierto ($I_{20} = 0$). Calcula la corriente absorbida en vacío $I_{10}$ y la tensión en bornes del secundario $U_{20}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Elección del modelo:</strong></p>
+            <p>Al estar el secundario abierto ($\bar{i}_{20} = 0$), <strong>no podemos despreciar la rama paralelo</strong> (si lo hiciéramos saldría $\bar{i}_{10} = 0$). Usamos la 1.ª simplificación (esquema en L) donde la impedancia de la rama paralelo es $\bar{z}_{\text{Fe}} = \dfrac{1}{g - jb}$:</p>
+            $$\bar{z}_{\text{Fe}} = \frac{1}{0{,}01 - j0{,}04899} = 4{,}00 + j19{,}60 = 20{,}00\angle 78{,}46^\circ\text{ pu}$$
+
+            <p><strong>2. Corriente de vacío $\bar{i}_{10}$ y tensión secundaria $\bar{u}_{20}$ en pu:</strong></p>
+            <p>Con $\bar{u}_1 = 1{,}0135\angle 0^\circ\text{ pu}$, aplicamos la ley de Ohm a la serie $\bar{z}_{cc} + \bar{z}_{\text{Fe}}$:</p>
+            $$\bar{i}_{10} = \bar{i}_{\text{Fe}} = \frac{\bar{u}_1}{r + jx + \dfrac{1}{g - jb}} = \frac{1{,}0135\angle 0^\circ}{(0{,}015 + j0{,}07858) + (4{,}00 + j19{,}60)} = 0{,}05047\angle -78{,}47^\circ\text{ pu}$$
+            $$\bar{u}_{20} = \bar{i}_{10}\,\frac{1}{g - jb} = (0{,}05047\angle -78{,}47^\circ)(20{,}00\angle 78{,}46^\circ) = 1{,}0095\angle -0{,}01^\circ\text{ pu}$$
+
+            <p><strong>3. Vuelta al mundo real:</strong></p>
+            <p>Multiplicando por $I_{B1} = 18{,}182\text{ A}$ y $U_{B2} = 400\text{ V}$:</p>
+            $$I_{10} = i_{10} \cdot I_{B1} = 0{,}05047 \cdot 18{,}182 = 0{,}918\text{ A}, \qquad U_{20} = u_{20} \cdot U_{B2} = 1{,}0095 \cdot 400 = 403{,}8\text{ V}$$
+
+            <div class="final-answer">
+              $I_{10} = 0{,}918\text{ A}$ (con ángulo $-78{,}47^\circ$, fuertemente inductiva), $U_{20} = 403{,}8\text{ V}$.
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La corriente de vacío es muy pequeña ($\approx 5\%$ de $I_{N1}$) y casi puramente inductiva ($\varphi_0 \approx 78{,}5^\circ$), porque la componente magnetizante ($b$) domina sobre la de pérdidas en el hierro ($g$). Como $|\bar{z}_{\text{Fe}}| = 20\text{ pu} \gg |\bar{z}_{cc}| = 0{,}08\text{ pu}$, la caída de tensión en vacío es despreciable ($u_{20} = 1{,}0095 \approx u_1 = 1{,}0135$).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 3 ==================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Ejercicios con circuito referido al Primario y al Secundario</h2>
+
+        <h3 id="s3-1">3.1. Resolución con circuito equivalente referido al Primario ($P$)</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Carga impedancia resuelta en circuito referido al Primario</h3>
+            <span class="problem-points">Diapositivas 9–10</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>El transformador de $200\text{ kVA}$, $11\text{ kV}/400\text{ V}$ ($r = 0{,}015\text{ pu}$, $x = 0{,}07858\text{ pu}$, $g = 0{,}01\text{ pu}$, $b = 0{,}04899\text{ pu}$) se alimenta en el primario con $U_1 = 11\text{ kV}$ y tiene conectada en el secundario una carga de impedancia $\bar{Z}_2 = 1 + j0{,}4\,\Omega$. Resuelve el circuito <strong>referido al Primario</strong> para hallar $I_1$, $I_2$, $U_2$ e $ic$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Paso 1 — Elegir base (reducido al Primario):</strong></p>
+            <p>Fijamos $S_B = 1$, $U_{B1} = 1$ y $U_{B2} = \dfrac{1}{r_t} = \dfrac{400}{11\,000}$. Por tanto: $I_{B1} = 1$, $I_{B2} = r_t = 27{,}5$, $Z_{B1} = 1$ y $Z_{B2} = \dfrac{1}{r_t^2} = \left(\dfrac{400}{11\,000}\right)^2$.</p>
+
+            <p><strong>Paso 2 — Reducir datos y parámetros del transformador al Primario:</strong></p>
+            <p>Las magnitudes del primario no cambian; las del secundario se dividen por su base ($U_{B2}, Z_{B2}$):</p>
+            $$U_1^P = \frac{U_1}{U_{B1}} = 11\,000\text{ V}, \qquad \bar{Z}_2^P = \frac{\bar{Z}_2}{Z_{B2}} = (1 + j0{,}4)\left(\frac{11\,000}{400}\right)^2 = 756{,}25 + j302{,}5\,\Omega$$
+            <p>Parámetros del transformador referidos al Primario (multiplicando por $Z_{N1} = U_{N1}^2/S_N = 605\,\Omega$):</p>
+            $$\bar{Z}_{cc}^P = (r + jx)\,\frac{U_{N1}^2}{S_N} = (0{,}015 + j0{,}07858)\cdot 605 = 9{,}075 + j47{,}54\,\Omega$$
+            $$\bar{Y}_{\text{Fe}}^P = (g - jb)\,\frac{S_N}{U_{N1}^2} = \frac{0{,}01 - j0{,}04899}{605} = 10^{-5}(1{,}65 - j8{,}10)\,\Omega^{-1}$$
+
+            <p><strong>Pasos 3 y 4 — Resolver el circuito referido al Primario (2.ª simplificación):</strong></p>
+            <p>Despreciando la rama paralelo en carga, $\bar{Z}_{cc}^P$ y $\bar{Z}_2^P$ quedan en serie:</p>
+            $$\bar{Z}_{\text{eq}}^P = \bar{Z}_{cc}^P + \bar{Z}_2^P = (9{,}075 + 756{,}25) + j(47{,}54 + 302{,}5) = 765{,}33 + j350{,}04 = 841{,}57\angle 24{,}58^\circ\,\Omega$$
+            $$\bar{I}_1^P = \bar{I}_2^P = \frac{\bar{U}_1^P}{\bar{Z}_{\text{eq}}^P} = \frac{11\,000\angle 0^\circ}{841{,}57\angle 24{,}58^\circ} = 13{,}07\angle -24{,}58^\circ\text{ A}$$
+            $$\bar{U}_2^P = \bar{Z}_2^P\,\bar{I}_2^P = (814{,}50\angle 21{,}80^\circ)(13{,}07\angle -24{,}58^\circ) = 10\,646\angle -2{,}78^\circ\text{ V}$$
+
+            <p><strong>Paso 5 — Volver al mundo real e índice de carga:</strong></p>
+            $$I_1 = I_1^P \cdot 1 = 13{,}07\text{ A}, \qquad I_2 = I_2^P \cdot r_t = 13{,}07 \cdot 27{,}5 = 359{,}4\text{ A}$$
+            $$U_2 = U_2^P \cdot \frac{1}{r_t} = 10\,646 \cdot \frac{400}{11\,000} = 387{,}1\text{ V}, \qquad ic = \frac{I_1}{I_{N1}} = \frac{13{,}07}{18{,}182} = 0{,}719\text{ pu}\;(71{,}9\%)$$
+
+            <div class="final-answer">
+              $I_1 = 13{,}07\text{ A}$, $I_2 = 359{,}4\text{ A}$, $U_2 = 387{,}1\text{ V}$, $ic = 71{,}9\%$.
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Cuando la carga viene dada como impedancia $\bar{Z}_2$ y se conoce $U_1$, el circuito equivalente simplificado es un simple divisor de tensión. En el circuito referido al primario, las tensiones y corrientes del primario se leen directamente en voltios y amperios reales, mientras que al volver al secundario siempre hay que deshacer el factor $r_t$ ($U_2 = U_2^P / r_t$, $I_2 = r_t I_2^P$).</p>
+          </div>
+        </div>
+
+        <h3 id="s3-2">3.2. Resolución con circuito equivalente referido al Secundario ($S$)</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Carga de potencia conocida resuelta en circuito referido al Secundario</h3>
+            <span class="problem-points">Diapositivas 11–12</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>El mismo transformador ($200\text{ kVA}$, $11\text{ kV}/400\text{ V}$, $r = 0{,}015\text{ pu}$, $x = 0{,}07858\text{ pu}$, $g = 0{,}01\text{ pu}$, $b = 0{,}04899\text{ pu}$) se alimenta en el primario con $U_1 = 11{,}5\text{ kV}$ y alimenta una carga que absorbe $S_2 = 120\text{ kVA}$ con $\cos\varphi_2 = 0{,}96$ inductivo. Trabajando en el circuito <strong>referido al Secundario</strong>, calcula $U_2$, $I_1$, $I_2$, $ic$, $cdt^S$ y $\eta$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Paso 1 — Elegir base (reducido al Secundario):</strong></p>
+            <p>Fijamos $S_B = 1$, $U_{B1} = r_t = \dfrac{11\,000}{400} = 27{,}5$ y $U_{B2} = 1$. Entonces $I_{B1} = 1/r_t$, $I_{B2} = 1$, $Z_{B1} = r_t^2$ y $Z_{B2} = 1$.</p>
+
+            <p><strong>Paso 2 — Reducir datos y parámetros al Secundario:</strong></p>
+            $$U_1^S = \frac{U_1}{U_{B1}} = \frac{11\,500}{27{,}5} = 418{,}18\text{ V}, \qquad S_2^S = \frac{S_2}{S_B} = 120\text{ kVA}$$
+            <p>Parámetros del transformador referidos al Secundario (con $Z_{N2} = U_{N2}^2/S_N = 0{,}8\,\Omega$):</p>
+            $$\bar{Z}_{cc}^S = (r + jx)\,\frac{U_{N2}^2}{S_N} = (0{,}015 + j0{,}07858)\cdot 0{,}8 = 0{,}012 + j0{,}06286\,\Omega$$
+            $$\bar{Y}_{\text{Fe}}^S = (g - jb)\,\frac{S_N}{U_{N2}^2} = \frac{0{,}01 - j0{,}04899}{0{,}8} = 0{,}0125 - j0{,}06124\,\Omega^{-1}$$
+
+            <p><strong>Pasos 3 y 4 — Resolver en el Secundario (Teorema del Coseno / ecuación bicuadrada):</strong></p>
+            <p>Conocemos $U_1^S$ y la potencia de carga $P_2 = S_2\cos\varphi_2 = 120\cdot 0{,}96 = 115{,}2\text{ kW}$, $Q_2 = S_2\sin\varphi_2 = 120\cdot 0{,}28 = 33{,}6\text{ kvar}$. De $\bar{U}_1^S = \bar{U}_2^S + (R^S + jX^S)\bar{I}_2^S$ con $I_2^S = S_2/U_2^S$ resulta la relación exacta:</p>
+            $$(U_1^S)^2 = \left(U_2^S + \frac{R^S P_2 + X^S Q_2}{U_2^S}\right)^2 + \left(\frac{X^S P_2 - R^S Q_2}{U_2^S}\right)^2$$
+            <p>Sustituyendo $U_1^S = 418{,}18\text{ V}$, $R^S P_2 + X^S Q_2 = 3494{,}5\text{ V}^2$ y $X^S P_2 - R^S Q_2 = 6838{,}3\text{ V}^2$, y tomando la raíz física próxima a $U_1^S$:</p>
+            $$U_2^S = 409{,}3\text{ V}, \qquad I_1^S = I_2^S = \frac{S_2^S}{U_2^S} = \frac{120\,000}{409{,}3} = 293{,}2\text{ A}$$
+
+            <p><strong>Paso 5 — Volver al mundo real e indicadores:</strong></p>
+            $$U_2 = U_2^S \cdot 1 = 409{,}3\text{ V}, \qquad I_2 = I_2^S \cdot 1 = 293{,}2\text{ A}, \qquad I_1 = I_1^S \cdot \frac{1}{r_t} = \frac{293{,}2}{27{,}5} = 10{,}66\text{ A}$$
+            $$ic = \frac{I_2}{I_{N2}} = \frac{293{,}2}{500} = 0{,}586\text{ pu}\;(58{,}6\%), \qquad cdt^S = U_1^S - U_2^S = 418{,}18 - 409{,}3 = 8{,}88\text{ V}$$
+            $$\eta = \frac{P_2}{P_2 + R^S (I_1^S)^2 + G^S (U_2^S)^2} = \frac{115\,200}{115\,200 + 0{,}012\cdot 293{,}2^2 + 0{,}0125\cdot 409{,}3^2} = 0{,}9736\;(97{,}4\%)$$
+
+            <div class="final-answer">
+              $U_2 = 409{,}3\text{ V}$, $I_2 = 293{,}2\text{ A}$, $I_1 = 10{,}66\text{ A}$, $ic = 58{,}6\%$, $cdt^S = 8{,}88\text{ V}$, $\eta = 97{,}4\%$.
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Cuando el enunciado da la tensión aguas arriba ($U_1$) y la potencia aguas abajo ($S_2, \cos\varphi_2$), no se conoce inicialmente la corriente $I_2$ porque depende de $U_2$. La ecuación bicuadrada (equivalente al teorema del coseno en el triángulo fasorial de tensiones) resuelve $U_2$ de forma exacta sin iteraciones. En la práctica industrial, nótese cómo un rendimiento del $97{,}4\%$ es típico de un transformador de distribución bien cargado.</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Transformadores II</h4>
+          <details>
+            <summary>1. Si se duplica la corriente de carga de un transformador (manteniendo constante la tensión), ¿cómo varían $P_{\text{Fe}}$ y $P_{\text{Cu}}$?</summary>
+            <div class="quiz-ans">$P_{\text{Fe}}$ permanece prácticamente constante (depende de $U^2$), mientras que $P_{\text{Cu}}$ se multiplica por $4$ (depende de $I^2$).</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué en un cortocircuito en bornes secundarios ($U_2 = 0$) se anula la corriente por la rama paralelo en el esquema en L (AT/BT)?</summary>
+            <div class="quiz-ans">Porque en el esquema en L (AT/BT) la rama paralelo está conectada en bornes del secundario; al ser $U_2 = 0$, la tensión sobre $g$ y $b$ es nula y no circula corriente por ellas.</div>
+          </details>
+          <details>
+            <summary>3. ¿Cuándo se alcanza el rendimiento máximo de un transformador?</summary>
+            <div class="quiz-ans">El rendimiento $\eta(ic)$ alcanza su máximo cuando las pérdidas en el cobre igualan a las pérdidas en el hierro ($P_{\text{Cu}} = P_{\text{Fe}} \Rightarrow ic_{\text{opt}} = \sqrt{W_0 / W_{cc}}$).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== FICHA RESUMEN ==================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Transformadores II — Repaso rápido de examen
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Parámetros desde ensayos (base pu)</h4>
+            <ul>
+              <li>Cortocircuito ($W_{cc}, \varepsilon_{cc}$): $r = W_{cc}/S_N$, $x = \sqrt{\varepsilon_{cc}^2 - r^2}$.</li>
+              <li>Vacío ($W_0, i_0$): $g = W_0/S_N$, $b = \sqrt{i_0^2 - g^2}$.</li>
+              <li>Referido al Primario: $\bar{Z}_{cc}^P = (r+jx)Z_{N1}$, $\bar{Y}_{\text{Fe}}^P = (g-jb)/Z_{N1}$.</li>
+              <li>Referido al Secundario: $\bar{Z}_{cc}^S = (r+jx)Z_{N2}$, $\bar{Y}_{\text{Fe}}^S = (g-jb)/Z_{N2}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Indicadores de explotación</h4>
+            <ul>
+              <li>Índice de carga: $ic = I_1/I_{N1} = I_2/I_{N2} = i_1$ (en pu).</li>
+              <li>Caída de tensión: $cdt = |\bar{u}_1| - |\bar{u}_2|$ (pu).</li>
+              <li>Rendimiento: $\eta = \dfrac{p_2}{p_2 + r\,i_1^2 + g\,u_2^2}$.</li>
+              <li>¡Ojo!: $P_{\text{Cu}} = r i_1^2 S_N$ (carga), $P_{\text{Fe}} = g u_2^2 S_N$ (tensión).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Regímenes extremos (cc y vacío)</h4>
+            <ul>
+              <li><strong>Cortocircuito ($u_2 = 0$):</strong> $i_{cc} = u_1 / \varepsilon_{cc}$.</li>
+              <li><strong>Reactancia limitadora $X_a$:</strong> $\sqrt{r^2+(x+x_a)^2} = u_1/i_{cc,\text{obj}}$, luego $X_a = x_a Z_{B1}$ (si va en AT).</li>
+              <li><strong>Vacío ($i_2 = 0$):</strong> usar esquema en L con $\bar{z}_{\text{Fe}} = 1/(g-jb)$; $\bar{i}_{10} = \bar{u}_1 / (\bar{z}_{cc} + \bar{z}_{\text{Fe}})$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Estrategia según datos de carga</h4>
+            <ul>
+              <li>Si dan $U_2$ y $(P_2, \cos\varphi_2)$: halla $\bar{i}_2$ directo y luego $\bar{u}_1 = \bar{u}_2 + \bar{z}_{cc}\bar{i}_2$.</li>
+              <li>Si dan $U_1$ e impedancia $\bar{Z}_2$: divisor de tensión directo.</li>
+              <li>Si dan $U_1$ y $(S_2, \cos\varphi_2)$: ecuación bicuadrada (Teorema del Coseno) para despejar $U_2$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

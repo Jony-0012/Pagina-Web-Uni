@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transformadores I — Fundamentos, Modelo Ideal, Real y Reducción | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · ETSEIB (UPC)</span>
+      <h2>Transformadores I<br/>Modelo Monofásico y Reducción</h2>
+      <p>Tema 5 (5.1 – 5.2.4) · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Introducción y justificación</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1. Por qué elevar la tensión</a></li>
+          <li><a href="#s1-2">1.2. Niveles de tensión en la red</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Transformador monofásico ideal</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1. Hipótesis y ecuaciones</a></li>
+          <li><a href="#s2-2">2.2. Régimen en CC vs. CA</a></li>
+          <li><a href="#s2-3">2.3. Ejemplo resuelto (TR ideal)</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Transformador real y reducción</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1. Imperfecciones físicas</a></li>
+          <li><a href="#s3-2">3.2. Necesidad de reducir (pu)</a></li>
+          <li><a href="#s3-3">3.3. Ejemplo resuelto por reducción</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Simplificaciones del esquema</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1. Esquema exacto y 1.ª–3.ª simplif.</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-5">5. Bases de trabajo</a>
+        <ul class="toc-sub">
+          <li><a href="#s5-1">5.1. Base pu, Primario y Secundario</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Tema 5 (Parte I)</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Transformadores I: Fundamentos, Transformador Monofásico y Reducción</h1>
+        <p class="doc-subtitle">Justificación en redes eléctricas, transformador monofásico ideal y real, método de reducción al mundo por unidad, simplificaciones del circuito equivalente y bases de trabajo.</p>
+      </header>
+
+      <!-- ==================== SECCIÓN 1 ==================== -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Introducción y justificación</h2>
+
+        <h3 id="s1-1">1.1. ¿Por qué son imprescindibles los transformadores?</h3>
+        <p>Un <strong>transformador</strong> (<span class="cat-term">transformador</span>) es una máquina eléctrica estática que permite modificar el nivel de tensión y corriente en corriente alterna manteniendo prácticamente constante la potencia aparente y la frecuencia. Su razón de ser en los sistemas de potencia es la <strong>reducción de las pérdidas por efecto Joule</strong> ($P_{\text{Joule}} = R I^2$) y de la sección de los conductores durante el transporte y la distribución de energía eléctrica.</p>
+
+        <p>Consideremos una carga trifásica equilibrada de potencia aparente $S = 69{,}3\text{ kVA}$ alimentada a una tensión de línea $U = 400\text{ V}$:</p>
+        <ul>
+          <li><strong>Alimentación directa en baja tensión ($400\text{ V}$):</strong> a partir de $\bar{S} = 3\bar{V}_{an}\bar{I}^* \Rightarrow S = \sqrt{3}\,U\,I$, la corriente de línea que circula por la red es:
+            $$I = \frac{S}{\sqrt{3}\,U} = \frac{69\,300}{\sqrt{3}\cdot 400} \approx 100\text{ A}$$
+          </li>
+          <li><strong>Alimentación mediante un transformador reductor de $75\text{ kVA}$ y $6\text{ kV}/400\text{ V}$:</strong> dado que $S_N = 75\text{ kVA} > S = 69{,}3\text{ kVA}$, el transformador trabaja por debajo de su potencia nominal. En el lado primario (media tensión), la tensión de línea es $U_p = \frac{6000}{400}\cdot 400 = 6000\text{ V}$, y la corriente en la línea de alimentación cae drásticamente:
+            $$I_p = \frac{S}{\sqrt{3}\,U_p} = \frac{69\,300}{\sqrt{3}\cdot 6000} \approx 6{,}67\text{ A}$$
+          </li>
+        </ul>
+
+        <div class="eq-card">
+          <span class="eq-label">Principio económico del transporte eléctrico</span>
+          $$U \uparrow \;\Longrightarrow\; I \downarrow \;\Longrightarrow\; P_{\text{Joule}} = 3 R_{\text{línea}} I^2 \downarrow\downarrow$$
+        </div>
+
+        <p>Multiplicar la tensión por $15$ (de $400\text{ V}$ a $6\text{ kV}$) divide la corriente por $15$ y reduce las pérdidas Joule en la línea en un factor $15^2 = 225$ para una misma sección de cable.</p>
+
+        <h3 id="s1-2">1.2. Arquitectura de la red eléctrica por niveles de tensión</h3>
+        <p>El sistema eléctrico enlaza generación y consumo mediante sucesivos escalones de transformación:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Etapa del sistema eléctrico</th>
+              <th>Nivel de tensión habitual</th>
+              <th>Función de los transformadores</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Central generadora</td>
+              <td>$3\text{–}36\text{ kV}$</td>
+              <td>Generación en media tensión</td>
+            </tr>
+            <tr>
+              <td>Estación elevadora $\to$ Red de transporte</td>
+              <td>$110\text{–}400\text{ kV}$</td>
+              <td>Elevar tensión para largas distancias con mínimas pérdidas</td>
+            </tr>
+            <tr>
+              <td>Subestación $\to$ Red de reparto</td>
+              <td>$25\text{–}132\text{ kV}$</td>
+              <td>Reducir tensión hacia zonas metropolitanas e industriales</td>
+            </tr>
+            <tr>
+              <td>Estación transformadora $\to$ Distribución MT</td>
+              <td>$3\text{–}30\text{ kV}$</td>
+              <td>Alimentación a clientes industriales y centros de transformación</td>
+            </tr>
+            <tr>
+              <td>Centro de transformación $\to$ Baja tensión (BT)</td>
+              <td>$400\text{ V}$ (línea) / $230\text{ V}$ (fase)</td>
+              <td>Suministro seguro a clientes residenciales y comerciales</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box box-update">
+          <div class="box-title">Nota normativa actualizada (BT en Europa)</div>
+          <p>En algunos esquemas históricos de diapositivas figura «$125\text{–}220\text{ V}$» en el cliente residencial. Actualmente, la tensión nominal normalizada en España y la Unión Europea (IEC 60038 / REBT) es de <strong>$230\text{ V}$ fase-neutro</strong> y <strong>$400\text{ V}$ entre fases</strong> a $50\text{ Hz}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 2 ==================== -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Transformador monofásico ideal</h2>
+
+        <h3 id="s2-1">2.1. Hipótesis del transformador ideal y ecuaciones fundamentales</h3>
+        <p>Un <strong>transformador monofásico</strong> (<span class="cat-term">transformador monofàsic</span>) consta de dos devanados —primario de $N_1$ espiras y secundario de $N_2$ espiras— arrollados sobre un núcleo ferromagnético común. El modelo de <strong>transformador ideal</strong> (<span class="cat-term">transformador ideal</span>) asume tres hipótesis ideales:</p>
+        <ol>
+          <li><strong>Sin pérdidas en los devanados:</strong> $R_1 = R_2 = 0$ (conductores perfectos, sin pérdidas Joule en el cobre).</li>
+          <li><strong>Sin flujos de dispersión:</strong> $\phi_{d1} = \phi_{d2} = 0$ (todo el flujo magnético $\phi$ creado por un devanado enlaza íntegramente al otro).</li>
+          <li><strong>Núcleo magnéticamente perfecto:</strong> permeabilidad infinita $\mu_{\text{Fe}} = \infty$, lo que implica reluctancia nula ($\mathcal{R}_{\text{Fe}} = 0$), corriente de magnetización nula y sin pérdidas en el hierro.</li>
+        </ol>
+
+        <figure>
+          <svg viewBox="0 0 680 230" width="100%" height="auto" role="img" aria-label="Transformador monofásico ideal: núcleo magnético y símbolos circuitales">
+            <!-- Núcleo magnético -->
+            <rect x="115" y="30" width="190" height="150" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+            <rect x="155" y="65" width="110" height="80" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+            <!-- Flujo magnético -->
+            <line x1="175" y1="48" x2="235" y2="48" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="235,43 247,48 235,53" fill="#dc2626"/>
+            <text x="206" y="42" font-size="13" font-style="italic" fill="#dc2626" text-anchor="middle">φ(t)</text>
+            <!-- Devanado primario -->
+            <line x1="55" y1="75" x2="115" y2="75" stroke="#1e293b" stroke-width="2"/>
+            <line x1="108" y1="88" x2="162" y2="88" stroke="#1e293b" stroke-width="2"/>
+            <line x1="108" y1="102" x2="162" y2="102" stroke="#1e293b" stroke-width="2"/>
+            <line x1="108" y1="116" x2="162" y2="116" stroke="#1e293b" stroke-width="2"/>
+            <line x1="108" y1="130" x2="162" y2="130" stroke="#1e293b" stroke-width="2"/>
+            <line x1="55" y1="142" x2="115" y2="142" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="52" cy="75" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="52" cy="142" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <text x="36" y="79" font-size="14" font-weight="bold" fill="#1e293b">+</text>
+            <text x="37" y="146" font-size="14" font-weight="bold" fill="#1e293b">−</text>
+            <text x="30" y="113" font-size="13" font-style="italic" fill="#1e293b">u₁(t)</text>
+            <polygon points="88,70 98,75 88,80" fill="#0369a1"/>
+            <text x="82" y="65" font-size="12" font-style="italic" fill="#0369a1">i₁(t)</text>
+            <text x="174" y="112" font-size="13" font-weight="bold" fill="#1e3a8a">N₁</text>
+            <!-- Devanado secundario -->
+            <line x1="305" y1="75" x2="365" y2="75" stroke="#1e293b" stroke-width="2"/>
+            <line x1="258" y1="88" x2="312" y2="88" stroke="#1e293b" stroke-width="2"/>
+            <line x1="258" y1="102" x2="312" y2="102" stroke="#1e293b" stroke-width="2"/>
+            <line x1="258" y1="116" x2="312" y2="116" stroke="#1e293b" stroke-width="2"/>
+            <line x1="258" y1="130" x2="312" y2="130" stroke="#1e293b" stroke-width="2"/>
+            <line x1="305" y1="142" x2="365" y2="142" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="368" cy="75" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="368" cy="142" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <text x="378" y="79" font-size="14" font-weight="bold" fill="#1e293b">+</text>
+            <text x="378" y="146" font-size="14" font-weight="bold" fill="#1e293b">−</text>
+            <text x="380" y="113" font-size="13" font-style="italic" fill="#1e293b">u₂(t)</text>
+            <polygon points="335,70 345,75 335,80" fill="#0369a1"/>
+            <text x="328" y="65" font-size="12" font-style="italic" fill="#0369a1">i₂(t)</text>
+            <text x="242" y="112" font-size="13" font-weight="bold" fill="#1e3a8a">N₂</text>
+            <text x="210" y="205" font-size="12" fill="#475569" text-anchor="middle">Núcleo ferromagnético ideal (μ = ∞, φd = 0)</text>
+
+            <!-- Separador -->
+            <line x1="435" y1="25" x2="435" y2="205" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+            <!-- Símbolo bipolar y unifilar -->
+            <text x="558" y="34" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Símbolo circuital (CA)</text>
+            <line x1="470" y1="72" x2="532" y2="72" stroke="#1e293b" stroke-width="2"/>
+            <line x1="470" y1="128" x2="532" y2="128" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="545" cy="100" r="24" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+            <circle cx="571" cy="100" r="24" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+            <line x1="584" y1="72" x2="646" y2="72" stroke="#1e293b" stroke-width="2"/>
+            <line x1="584" y1="128" x2="646" y2="128" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="468" cy="72" r="3.5" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="468" cy="128" r="3.5" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="648" cy="72" r="3.5" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="648" cy="128" r="3.5" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <polygon points="498,67 508,72 498,77" fill="#0369a1"/>
+            <polygon points="612,67 622,72 612,77" fill="#0369a1"/>
+            <text x="498" y="61" font-size="12" fill="#0369a1">Ī₁</text>
+            <text x="612" y="61" font-size="12" fill="#0369a1">Ī₂</text>
+            <text x="454" y="104" font-size="12" fill="#1e293b">Ū₁</text>
+            <text x="655" y="104" font-size="12" fill="#1e293b">Ū₂</text>
+            <text x="558" y="150" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Sₙ · Uₙ₁ / Uₙ₂</text>
+            <text x="558" y="170" font-size="11" fill="#475569" text-anchor="middle">Iₙ₁ = Sₙ/Uₙ₁ · Iₙ₂ = Sₙ/Uₙ₂</text>
+            <text x="558" y="195" font-size="12" fill="#1e3a8a" text-anchor="middle">rₜ = m = Uₙ₁ / Uₙ₂ = N₁ / N₂</text>
+          </svg>
+          <figcaption><strong>Figura 1.</strong> Esquema físico del transformador monofásico ideal (izquierda) y su símbolo circuital en régimen permanente sinusoidal (derecha).</figcaption>
+        </figure>
+
+        <p>Por la ley de inducción de Faraday, el flujo común $\phi(t)$ induce en cada devanado una tensión proporcional a su número de espiras:</p>
+        $$u_1(t) = \frac{d\psi_1}{dt} = N_1 \frac{d\phi}{dt}, \qquad u_2(t) = \frac{d\psi_2}{dt} = N_2 \frac{d\phi}{dt} \;\Longrightarrow\; \frac{u_1(t)}{u_2(t)} = \frac{N_1}{N_2}$$
+        <p>Como el transformador ideal no almacena ni disipa energía, la potencia instantánea de entrada iguala a la de salida: $u_1(t)\,i_1(t) = u_2(t)\,i_2(t)$. De ahí se obtiene la <strong>relación de transformación</strong> (<span class="cat-term">relació de transformació</span>), denotada $r_t$ en las diapositivas del curso (y también $m$ en la bibliografía estándar):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones del transformador ideal en régimen permanente sinusoidal</span>
+          $$\frac{\bar{U}_1}{\bar{U}_2} = \frac{\bar{I}_2}{\bar{I}_1} = r_t = m = \frac{N_1}{N_2} = \frac{U_{N1}}{U_{N2}}, \qquad I_{N1} = \frac{S_N}{U_{N1}}, \qquad I_{N2} = \frac{S_N}{U_{N2}}$$
+        </div>
+
+        <h3 id="s2-2">2.2. Comportamiento en corriente continua frente a corriente alterna</h3>
+        <p>En <strong>alimentación continua en régimen permanente</strong>, la corriente y el flujo magnético son constantes ($\phi = \text{cte}$), de modo que $\frac{d\phi}{dt} = 0$ y, por la ley de Faraday:</p>
+        $$u_1 = \frac{d\psi_1}{dt} = 0\text{ (en ideal)}, \qquad u_2 = \frac{d\psi_2}{dt} = 0\text{ V}$$
+        <p>Un transformador <strong>no funciona en corriente continua</strong>: en estado estacionario no transfiere tensión ni potencia al secundario.</p>
+
+        <div class="box box-exam">
+          <div class="box-title">Pregunta real de examen ETSEIB (1/7/26) — Alimentación en continua con secundario en vacío</div>
+          <p>Si alimentamos el primario de un transformador real con tensión continua constante y dejamos el secundario en vacío:</p>
+          <ul>
+            <li><strong>Verdadero:</strong> La tensión medida en el secundario en estado estacionario es $0\text{ V}$ (porque $d\phi/dt = 0$).</li>
+            <li><strong>Verdadero:</strong> La corriente medida en el primario queda limitada únicamente por la resistencia óhmica del devanado primario ($I_1 = U_{\text{CC}} / R_1$, lo que puede ser destructivo si $U_{\text{CC}}$ es elevada).</li>
+            <li><strong>Verdadero:</strong> El devanado secundario no tiene pérdidas por conducción ($I_2 = 0$).</li>
+            <li><strong>FALSO (trampa de examen):</strong> <em>«Podremos determinar las pérdidas en el hierro a partir de las medidas de tensión y corriente del primario»</em>. Las pérdidas en el hierro (histéresis y corrientes de Foucault) solo existen con flujo variable ($f > 0$); en continua son nulas, y toda la potencia absorbida son pérdidas Joule en $R_1$.</li>
+          </ul>
+        </div>
+
+        <h3 id="s2-3">2.3. Ejemplo resuelto de transformador monofásico ideal</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Transformador monofásico ideal en carga</h3>
+            <span class="problem-points">Ejemplo diapositiva 5</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un transformador monofásico ideal de potencia nominal $S_N = 5\text{ kVA}$ y relación de tensiones nominales $U_{N1}/U_{N2} = 230\text{ V}/120\text{ V}$ se alimenta por el primario con una tensión $\bar{U}_1 = 220\angle 0^\circ\text{ V}$. En su secundario se conecta una impedancia de carga $\bar{Z} = 8 + j6\,\Omega$. Calcula:</p>
+            <ol>
+              <li>La tensión secundaria $\bar{U}_2$ y las corrientes $\bar{I}_2$ e $\bar{I}_1$.</li>
+              <li>Las corrientes nominales $I_{N1}, I_{N2}$ y el índice de carga $ic$.</li>
+              <li>La potencia compleja absorbida $\bar{S}_1$ (y cedida $\bar{S}_2$) y la relación $S_1 / S_N$.</li>
+            </ol>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensión secundaria y corrientes:</strong></p>
+            <p>De la relación de transformación ideal $\bar{U}_1/\bar{U}_2 = U_{N1}/U_{N2}$, despejamos $\bar{U}_2$ usando $\bar{U}_1 = 220\angle 0^\circ\text{ V}$ (dato), $U_{N1} = 230\text{ V}$ y $U_{N2} = 120\text{ V}$ (datos de placa):</p>
+            $$\bar{U}_2 = \bar{U}_1\,\frac{U_{N2}}{U_{N1}} = 220\angle 0^\circ \cdot \frac{120}{230} = 114{,}78\angle 0^\circ\text{ V}$$
+            <p>Por ley de Ohm en el secundario, con $\bar{Z} = 8 + j6 = 10\angle 36{,}87^\circ\,\Omega$ (dato del enunciado) y $\bar{U}_2$ del paso anterior:</p>
+            $$\bar{I}_2 = \frac{\bar{U}_2}{\bar{Z}} = \frac{114{,}78\angle 0^\circ}{10\angle 36{,}87^\circ} = 11{,}48\angle -36{,}87^\circ\text{ A}$$
+            <p>Aplicando la relación de corrientes del transformador ideal $\bar{I}_2/\bar{I}_1 = U_{N1}/U_{N2}$:</p>
+            $$\bar{I}_1 = \bar{I}_2\,\frac{U_{N2}}{U_{N1}} = 11{,}48\angle -36{,}87^\circ \cdot \frac{120}{230} = 5{,}99\angle -36{,}87^\circ\text{ A}$$
+
+            <p><strong>2. Corrientes nominales e índice de carga:</strong></p>
+            <p>Con $S_N = 5000\text{ VA}$, $U_{N1} = 230\text{ V}$ y $U_{N2} = 120\text{ V}$ (datos de placa):</p>
+            $$I_{N1} = \frac{S_N}{U_{N1}} = \frac{5000}{230} = 21{,}74\text{ A}, \qquad I_{N2} = \frac{S_N}{U_{N2}} = \frac{5000}{120} = 41{,}67\text{ A}$$
+            <p>El índice de carga (<span class="cat-term">índex de càrrega</span>) se define como el cociente entre la corriente real y la nominal (en cualquiera de los dos lados):</p>
+            $$ic = \frac{I_1}{I_{N1}} = \frac{5{,}99}{21{,}74} = 0{,}275 \qquad \left(\text{comprobación: } \frac{I_2}{I_{N2}} = \frac{11{,}48}{41{,}67} = 0{,}275\right)$$
+
+            <p><strong>3. Potencia compleja y cociente $S_1 / S_N$:</strong></p>
+            <p>En un transformador ideal no hay pérdidas, por lo que $\bar{S}_1 = \bar{U}_1 \bar{I}_1^* = \bar{U}_2 \bar{I}_2^* = \bar{S}_2$:</p>
+            $$\bar{S}_1 = \bar{S}_2 = 220\angle 0^\circ \cdot 5{,}99\angle 36{,}87^\circ = 1317{,}5\angle 36{,}87^\circ\text{ VA}$$
+            $$\frac{S_1}{S_N} = \frac{S_2}{S_N} = \frac{1317{,}5}{5000} = 0{,}2635 \quad (26{,}35\%)$$
+
+            <div class="final-answer">
+              $\bar{U}_2 = 114{,}78\angle 0^\circ\text{ V}$, $\bar{I}_2 = 11{,}48\angle -36{,}87^\circ\text{ A}$, $\bar{I}_1 = 5{,}99\angle -36{,}87^\circ\text{ A}$, $ic = 27{,}5\%$, $\bar{S}_1 = \bar{S}_2 = 1317{,}5\angle 36{,}87^\circ\text{ VA}$ ($26{,}35\%$ de $S_N$).
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Obsérvese que <strong>el índice de carga ($ic = 27{,}5\%$) no coincide con el cociente de potencias ($S/S_N = 26{,}35\%$)</strong>. Esto se debe a que el transformador no está alimentado a su tensión nominal ($U_1 = 220\text{ V} < U_{N1} = 230\text{ V}$): en efecto, $S_1/S_N = (U_1/U_{N1})\cdot(I_1/I_{N1}) = (220/230)\cdot 0{,}275 = 0{,}263$. En la práctica, el límite térmico de los devanados viene marcado por la corriente ($ic \le 1$), por lo que $ic$ es siempre $I/I_N$ y no $S/S_N$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 3 ==================== -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Transformador monofásico real y método de reducción</h2>
+
+        <h3 id="s3-1">3.1. Imperfecciones del transformador real</h3>
+        <p>En un transformador real dejan de cumplirse las tres hipótesis ideales, lo que introduce seis parámetros circuitales agrupados alrededor de un transformador ideal interno:</p>
+        <ul>
+          <li><strong>Resistencias de los devanados ($R_1, R_2 \neq 0$):</strong> originan las <strong>pérdidas en el cobre</strong> ($P_{\text{Cu}}$) por efecto Joule.</li>
+          <li><strong>Flujos de dispersión ($\phi_{d1}, \phi_{d2} \neq 0$):</strong> líneas de flujo que se cierran por el aire sin enlazar el otro devanado; se modelan mediante las <strong>reactancias de dispersión</strong> ($X_{d1}, X_{d2}$).</li>
+          <li><strong>Permeabilidad finita ($\mu_{\text{Fe}} \neq \infty$):</strong> se requiere una corriente magnetizante para establecer el flujo en el núcleo; se modela con la <strong>reactancia magnetizante</strong> ($X_m$) en paralelo.</li>
+          <li><strong>Pérdidas en el núcleo ferromagnético ($\mathcal{R}_{\text{Fe}} \neq 0$, histéresis y Foucault):</strong> originan las <strong>pérdidas en el hierro</strong> ($P_{\text{Fe}}$), modeladas mediante la resistencia en paralelo $R_{\text{Fe}}$.</li>
+        </ul>
+
+        <div class="box box-physics">
+          <div class="box-title">Relación directa entre los ensayos normalizados y los parámetros del modelo</div>
+          <ul>
+            <li><strong>Ensayo de cortocircuito</strong> (<span class="cat-term">assaig de curtcircuit</span>): proporciona $W_{cc}$ (pérdidas en el cobre a corriente nominal, $P_{\text{Cu}N}$) y $\varepsilon_{cc}$ (tensión porcentual de cortocircuito) $\Longrightarrow$ determinan la rama serie ($R_1, R_2, X_{d1}, X_{d2}$).</li>
+            <li><strong>Ensayo de vacío</strong> (<span class="cat-term">assaig de buit</span>): proporciona $W_0$ (pérdidas en el hierro a tensión nominal, $P_{\text{Fe}N}$) e $i_0$ (corriente porcentual de vacío) $\Longrightarrow$ determinan la rama paralelo ($R_{\text{Fe}}, X_m$).</li>
+          </ul>
+        </div>
+
+        <h3 id="s3-2">3.2. Necesidad de reducir: del Mundo Real al Mundo Reducido</h3>
+        <p>El circuito del transformador real presenta dos niveles de tensión separados por un transformador ideal intermedio, lo que impide aplicar directamente asociaciones serie-paralelo entre elementos del primario y del secundario. Para eliminar el transformador ideal se utiliza la <strong>reducción mediante magnitudes base</strong> (método del <em>Mundo Real $\leftrightarrow$ Mundo Reducido</em>):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Definición de reducción y elección de bases (transformador monofásico)</span>
+          $$X^{\text{reduc}} = \frac{X}{X_B} \;\;\Longleftrightarrow\;\; X = X^{\text{reduc}} \cdot X_B$$
+          $$\text{Bases independientes: } \begin{cases} S_B \\ U_{B1}, \; U_{B2} \text{ tales que } \dfrac{U_{B1}}{U_{B2}} = r_t = \dfrac{U_{N1}}{U_{N2}} \end{cases} \;\Longrightarrow\; I_{Bi} = \frac{S_B}{U_{Bi}}, \quad Z_{Bi} = \frac{U_{Bi}^2}{S_B} \quad (i = 1, 2)$$
+        </div>
+
+        <p>Al imponer la condición $U_{B1}/U_{B2} = r_t$, las ecuaciones del transformador ideal se simplifican drásticamente en el mundo reducido:</p>
+        $$\frac{\bar{U}_1}{U_{B1}} = \frac{\bar{U}_2}{U_{B2}}\,\underbrace{\frac{U_{B2}}{U_{B1}}\,r_t}_{=1} \;\Longrightarrow\; \bar{U}_1^r = \bar{U}_2^r, \qquad \frac{\bar{I}_1}{I_{B1}} = \frac{\bar{I}_2}{I_{B2}}\,\underbrace{\frac{S_B/U_{B2}}{S_B/U_{B1}}\,r_t}_{=1} \;\Longrightarrow\; \bar{I}_1^r = \bar{I}_2^r$$
+        <p>Es decir, <strong>en el mundo reducido el transformador ideal desaparece y pasa a ser un simple par de cables</strong> ($\bar{U}_1^r = \bar{U}_2^r$, $\bar{I}_1^r = \bar{I}_2^r$). De este modo, el primario y el secundario quedan conectados galvánicamente en un único <strong>esquema equivalente</strong> (<span class="cat-term">esquema equivalent</span>).</p>
+
+        <figure>
+          <svg viewBox="0 0 680 280" width="100%" height="auto" role="img" aria-label="Paso del circuito real del transformador al esquema equivalente en el mundo reducido">
+            <!-- BLOQUE SUPERIOR: MUNDO REAL -->
+            <rect x="10" y="8" width="660" height="120" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5,3"/>
+            <text x="22" y="25" font-size="11" font-weight="bold" fill="#1e3a8a">MUNDO REAL (dos niveles de tensión separados por TR ideal)</text>
+            <!-- Primario -->
+            <circle cx="32" cy="56" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="32" cy="112" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="16" y="88" font-size="11" fill="#1e293b">Ū₁</text>
+            <line x1="35" y1="56" x2="62" y2="56" stroke="#1e293b" stroke-width="1.8"/>
+            <rect x="62" y="48" width="32" height="16" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="78" y="43" font-size="11" text-anchor="middle" fill="#1e293b">R₁</text>
+            <line x1="94" y1="56" x2="112" y2="56" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M112,56 Q118,42 124,56 Q130,42 136,56 Q142,42 148,56" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="130" y="43" font-size="11" text-anchor="middle" fill="#1e293b">Xd₁</text>
+            <line x1="148" y1="56" x2="255" y2="56" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="35" y1="112" x2="255" y2="112" stroke="#1e293b" stroke-width="1.8"/>
+            <!-- Rama paralelo -->
+            <line x1="175" y1="56" x2="175" y2="70" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="175" y1="98" x2="175" y2="112" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="169" y="70" width="12" height="28" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="160" y="88" font-size="10" text-anchor="end" fill="#1e293b">RFe</text>
+            <line x1="212" y1="56" x2="212" y2="70" stroke="#1e293b" stroke-width="1.5"/>
+            <path d="M212,70 Q222,75 212,80 Q222,85 212,90 Q222,95 212,98" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="212" y1="98" x2="212" y2="112" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="225" y="88" font-size="10" fill="#1e293b">Xm</text>
+            <!-- TR ideal -->
+            <rect x="255" y="38" width="145" height="82" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="327" y="55" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">TR ideal (rₜ)</text>
+            <circle cx="315" cy="85" r="17" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+            <circle cx="339" cy="85" r="17" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="327" y="114" font-size="10" fill="#1e3a8a" text-anchor="middle">Ū₂ᵢ = Ū₁ᵢ/rₜ · Ī₂ᵢ = rₜĪ₁ᵢ</text>
+            <!-- Secundario -->
+            <line x1="400" y1="56" x2="450" y2="56" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M450,56 Q456,42 462,56 Q468,42 474,56 Q480,42 486,56" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="468" y="43" font-size="11" text-anchor="middle" fill="#1e293b">Xd₂</text>
+            <line x1="486" y1="56" x2="510" y2="56" stroke="#1e293b" stroke-width="1.8"/>
+            <rect x="510" y="48" width="32" height="16" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="526" y="43" font-size="11" text-anchor="middle" fill="#1e293b">R₂</text>
+            <line x1="542" y1="56" x2="635" y2="56" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="400" y1="112" x2="635" y2="112" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="638" cy="56" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="638" cy="112" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="648" y="88" font-size="11" fill="#1e293b">Ū₂</text>
+
+            <!-- FLECHA REDUCCIÓN -->
+            <line x1="340" y1="128" x2="340" y2="152" stroke="#059669" stroke-width="3"/>
+            <polygon points="333,150 340,160 347,150" fill="#059669"/>
+            <text x="355" y="148" font-size="11" font-weight="bold" fill="#059669">Reducción: Xʳ = X / X_B (con U_B1/U_B2 = rₜ)</text>
+
+            <!-- BLOQUE INFERIOR: MUNDO REDUCIDO -->
+            <rect x="10" y="162" width="660" height="110" rx="6" fill="#ecfdf5" stroke="#059669" stroke-dasharray="5,3"/>
+            <text x="22" y="179" font-size="11" font-weight="bold" fill="#047857">MUNDO REDUCIDO — Esquema equivalente exacto en T (sin TR ideal)</text>
+            <circle cx="48" cy="204" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="48" cy="258" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="24" y="235" font-size="11" fill="#1e293b">ū₁</text>
+            <line x1="51" y1="204" x2="105" y2="204" stroke="#1e293b" stroke-width="1.8"/>
+            <rect x="105" y="196" width="36" height="16" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="123" y="191" font-size="11" text-anchor="middle" fill="#1e293b">r₁</text>
+            <line x1="141" y1="204" x2="165" y2="204" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M165,204 Q171,190 177,204 Q183,190 189,204 Q195,190 201,204" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="183" y="191" font-size="11" text-anchor="middle" fill="#1e293b">xd₁</text>
+            <line x1="201" y1="204" x2="430" y2="204" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="51" y1="258" x2="622" y2="258" stroke="#1e293b" stroke-width="1.8"/>
+            <!-- Rama paralelo centrada -->
+            <line x1="305" y1="204" x2="305" y2="218" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="299" y="218" width="12" height="26" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="305" y1="244" x2="305" y2="258" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="292" y="235" font-size="10" text-anchor="end" fill="#1e293b">rFe (gFe)</text>
+            <line x1="350" y1="204" x2="350" y2="218" stroke="#1e293b" stroke-width="1.5"/>
+            <path d="M350,218 Q360,223 350,228 Q360,233 350,238 Q360,242 350,245" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+            <line x1="350" y1="245" x2="350" y2="258" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="364" y="235" font-size="10" fill="#1e293b">xm (bm)</text>
+            <!-- Secundario reducido -->
+            <path d="M430,204 Q436,190 442,204 Q448,190 454,204 Q460,190 466,204" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="448" y="191" font-size="11" text-anchor="middle" fill="#1e293b">xd₂</text>
+            <line x1="466" y1="204" x2="495" y2="204" stroke="#1e293b" stroke-width="1.8"/>
+            <rect x="495" y="196" width="36" height="16" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="513" y="191" font-size="11" text-anchor="middle" fill="#1e293b">r₂</text>
+            <line x1="531" y1="204" x2="622" y2="204" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="625" cy="204" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="625" cy="258" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <text x="636" y="235" font-size="11" fill="#1e293b">ū₂</text>
+          </svg>
+          <figcaption><strong>Figura 2.</strong> Transformación del circuito del transformador monofásico real al esquema equivalente exacto en T en el mundo reducido (en sistema por unidad se suelen emplear minúsculas $\bar{u}, \bar{i}, r, x$).</figcaption>
+        </figure>
+
+        <div class="box box-physics">
+          <div class="box-title">Procedimiento sistemático en 5 pasos (¡siempre igual!)</div>
+          <ol>
+            <li><strong>Elegir base:</strong> fijar $S_B$ y $U_{B1}, U_{B2}$ (con $U_{B1}/U_{B2} = r_t$) y calcular $I_{Bi}, Z_{Bi}$.</li>
+            <li><strong>Reducir datos:</strong> preguntarse siempre <em>1) ¿Qué magnitud es?</em> y <em>2) ¿De qué lado (1 o 2) procede?</em> para dividir por la base adecuada ($X^r = X/X_B$).</li>
+            <li><strong>Viajar al mundo reducido:</strong> dibujar el circuito equivalente sin el transformador ideal.</li>
+            <li><strong>Resolver el circuito:</strong> aplicar leyes de Kirchhoff, Ohm y potencias en el mundo reducido.</li>
+            <li><strong>Volver al mundo real:</strong> deshacer la reducción multiplicando por la base del lado correspondiente ($X = X^r \cdot X_B$).</li>
+          </ol>
+        </div>
+
+        <h3 id="s3-3">3.3. Ejemplo resuelto aplicando el método de reducción (base pu)</h3>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <h3><span class="problem-badge">Ejercicio</span> Transformador monofásico ideal resuelto en base por unidad (pu)</h3>
+            <span class="problem-points">Ejemplo diapositiva 10</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Resuelve nuevamente el transformador ideal de $S_N = 5\text{ kVA}$ y $230\text{ V}/120\text{ V}$, alimentado en primario con $U_1 = 220\text{ V}$ y con carga secundaria $\bar{Z} = 8 + j6\,\Omega$, empleando el método de reducción en <strong>base por unidad (<span class="cat-term">sistema per unitat</span>, pu)</strong>.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Paso 1 — Elegir base (base pu del transformador):</strong></p>
+            <p>Tomamos como base los valores nominales del transformador (datos de placa): $S_B = S_N = 5\text{ kVA}$, $U_{B1} = U_{N1} = 230\text{ V}$ y $U_{B2} = U_{N2} = 120\text{ V}$. Calculamos las bases derivadas con $I_{Bi} = S_B / U_{Bi}$ y $Z_{Bi} = U_{Bi}^2 / S_B$:</p>
+            $$I_{B1} = \frac{5000}{230} = 21{,}74\text{ A}, \qquad I_{B2} = \frac{5000}{120} = 41{,}67\text{ A}$$
+            $$Z_{B1} = \frac{230^2}{5000} = 10{,}58\,\Omega, \qquad Z_{B2} = \frac{120^2}{5000} = 2{,}88\,\Omega$$
+
+            <p><strong>Paso 2 — Reducir los datos al mundo reducido:</strong></p>
+            <p>La tensión $U_1 = 220\text{ V}$ pertenece al lado 1 (se divide por $U_{B1}$) y la impedancia $\bar{Z} = 8+j6\,\Omega$ pertenece al lado 2 (se divide por $Z_{B2}$):</p>
+            $$u_1^r = \frac{U_1}{U_{B1}} = \frac{220}{230} = 0{,}9565\text{ pu}$$
+            $$\bar{z}^r = \frac{\bar{Z}}{Z_{B2}} = \frac{8 + j6}{2{,}88} = 2{,}778 + j2{,}083 = 3{,}472\angle 36{,}87^\circ\text{ pu}$$
+
+            <p><strong>Pasos 3 y 4 — Viajar y resolver en el mundo reducido:</strong></p>
+            <p>Al ser un transformador ideal, en el mundo reducido queda una conexión directa ($\bar{u}_2^r = \bar{u}_1^r$ e $\bar{i}_1^r = \bar{i}_2^r$):</p>
+            $$\bar{u}_2^r = \bar{u}_1^r = 0{,}9565\angle 0^\circ\text{ pu}$$
+            $$\bar{i}_1^r = \bar{i}_2^r = \frac{\bar{u}_2^r}{\bar{z}^r} = \frac{0{,}9565\angle 0^\circ}{3{,}472\angle 36{,}87^\circ} = 0{,}2755\angle -36{,}87^\circ\text{ pu}$$
+            $$\bar{s}_1^r = \bar{s}_2^r = \bar{u}_2^r\,(\bar{i}_2^r)^* = 0{,}9565 \cdot 0{,}2755\angle 36{,}87^\circ = 0{,}2635\angle 36{,}87^\circ\text{ pu}$$
+
+            <p><strong>Paso 5 — Volver al mundo real ($X = X^r \cdot X_B$):</strong></p>
+            $$U_2 = u_2^r \cdot U_{B2} = 0{,}9565 \cdot 120 = 114{,}78\text{ V}$$
+            $$I_1 = i_1^r \cdot I_{B1} = 0{,}2755 \cdot 21{,}74 = 5{,}99\text{ A}, \qquad I_2 = i_2^r \cdot I_{B2} = 0{,}2755 \cdot 41{,}67 = 11{,}48\text{ A}$$
+            $$\bar{S}_1 = \bar{s}_1^r \cdot S_B = 0{,}2635\angle 36{,}87^\circ \cdot 5000 = 1317{,}5\angle 36{,}87^\circ\text{ VA}$$
+
+            <div class="final-answer">
+              $U_2 = 114{,}78\text{ V}$, $I_1 = 5{,}99\text{ A}$, $I_2 = 11{,}48\text{ A}$, $\bar{S}_1 = 1317{,}5\angle 36{,}87^\circ\text{ VA}$ (idénticos al método directo, con $ic = i_1^r = 0{,}2755\text{ pu}$ de lectura inmediata).
+            </div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La gran ventaja de trabajar en <strong>base pu del transformador</strong> ($S_B = S_N$, $U_{Bi} = U_{Ni}$) es que los resultados intermedios tienen significado físico directo: el módulo de la corriente en pu es directamente el índice de carga ($i_1^r = i_2^r = ic = 0{,}2755$), la tensión en pu indica cuánto nos alejamos de la nominal ($0{,}9565 = 95{,}65\%$ de $U_N$) y la potencia en pu es directamente $S/S_N$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 4 ==================== -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Simplificaciones del esquema equivalente</h2>
+
+        <h3 id="s4-1">4.1. De la T exacta a los modelos aproximados (1.ª, 2.ª y 3.ª simplificación)</h3>
+        <p>En la práctica, los ensayos de catálogo no distinguen $R_1$ de $R_2$ ni $X_{d1}$ de $X_{d2}$ por separado, sino la impedancia total de cortocircuito. Como la corriente de vacío es muy pequeña frente a la nominal ($i_0 \approx 1\text{–}5\%$, luego $\bar{i}_1 \approx \bar{i}_2$), se introducen tres niveles sucesivos de simplificación sobre el esquema equivalente reducido:</p>
+
+        <ol>
+          <li><strong>1.ª Simplificación (esquema en L o de Kapp):</strong> se desplaza la rama paralelo ($g_{\text{Fe}}, b_m$) a uno de los extremos y se agrupan las impedancias serie en un único bloque:
+            $$r = r_1 + r_2, \qquad x = x_{d1} + x_{d2}$$
+            Por convenio, la impedancia serie se sitúa en el lado de <strong>Alta Tensión (AT)</strong> y la rama paralelo en el lado de <strong>Baja Tensión (BT)</strong>: en un transformador reductor (AT/BT) la rama paralelo queda a la derecha (secundario); en un elevador (BT/AT), a la izquierda (primario).</li>
+          <li><strong>2.ª Simplificación (despreciar la rama de vacío en carga):</strong> cuando el transformador alimenta una carga ($i_0 \ll i_2$), se elimina la rama paralelo para calcular tensiones y corrientes, quedando únicamente la <strong>impedancia de cortocircuito</strong> $\bar{z}_{cc} = r + jx$.</li>
+          <li><strong>3.ª Simplificación (despreciar la resistencia serie):</strong> en grandes transformadores de potencia ($S_N$ elevada), $x \gg r$, por lo que puede aproximarse $\bar{z}_{cc} \approx jx$.</li>
+        </ol>
+
+        <figure>
+          <svg viewBox="0 0 680 230" width="100%" height="auto" role="img" aria-label="Las tres simplificaciones sucesivas del esquema equivalente del transformador">
+            <!-- 1a Simplificacion AT/BT -->
+            <rect x="8" y="10" width="215" height="208" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="115" y="28" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1.ª Simplificación (en L)</text>
+            <text x="115" y="43" font-size="10" fill="#475569" text-anchor="middle">AT/BT (reductor): paralelo en BT</text>
+            <circle cx="24" cy="74" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="24" cy="134" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="14" y="108" font-size="10" fill="#1e293b">ū₁</text>
+            <line x1="27" y1="74" x2="48" y2="74" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="48" y="67" width="28" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="62" y="62" font-size="10" text-anchor="middle">r</text>
+            <line x1="76" y1="74" x2="88" y2="74" stroke="#1e293b" stroke-width="1.6"/>
+            <path d="M88,74 Q93,62 98,74 Q103,62 108,74 Q113,62 118,74" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="103" y="62" font-size="10" text-anchor="middle">x</text>
+            <line x1="118" y1="74" x2="195" y2="74" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="27" y1="134" x2="195" y2="134" stroke="#1e293b" stroke-width="1.6"/>
+            <!-- Paralelo -->
+            <line x1="145" y1="74" x2="145" y2="88" stroke="#1e293b" stroke-width="1.4"/>
+            <rect x="140" y="88" width="10" height="26" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+            <line x1="145" y1="114" x2="145" y2="134" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="135" y="105" font-size="9.5" text-anchor="end">g</text>
+            <line x1="170" y1="74" x2="170" y2="88" stroke="#1e293b" stroke-width="1.4"/>
+            <path d="M170,88 Q178,93 170,98 Q178,103 170,108 Q178,112 170,115" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+            <line x1="170" y1="115" x2="170" y2="134" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="180" y="105" font-size="9.5">b</text>
+            <circle cx="198" cy="74" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="198" cy="134" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="206" y="108" font-size="10">ū₂</text>
+            <text x="115" y="164" font-size="10" fill="#1e293b" text-anchor="middle">r = r₁ + r₂ , x = xd₁ + xd₂</text>
+            <text x="115" y="182" font-size="9.5" fill="#475569" text-anchor="middle">Obligatoria en ensayo de vacío</text>
+            <text x="115" y="198" font-size="9.5" fill="#475569" text-anchor="middle">y para pérdidas P_Fe = g·u₂²</text>
+
+            <!-- 2a Simplificacion -->
+            <rect x="234" y="10" width="212" height="208" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="340" y="28" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">2.ª Simplificación (en carga)</text>
+            <text x="340" y="43" font-size="10" fill="#475569" text-anchor="middle">Se desprecia rama paralelo (i₀ ≪ i₂)</text>
+            <circle cx="256" cy="84" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="256" cy="134" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="246" y="113" font-size="10">ū₁</text>
+            <line x1="259" y1="84" x2="295" y2="84" stroke="#1e293b" stroke-width="1.6"/>
+            <rect x="295" y="77" width="32" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="311" y="71" font-size="10" text-anchor="middle">r</text>
+            <line x1="327" y1="84" x2="345" y2="84" stroke="#1e293b" stroke-width="1.6"/>
+            <path d="M345,84 Q351,70 357,84 Q363,70 369,84 Q375,70 381,84" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="363" y="71" font-size="10" text-anchor="middle">x</text>
+            <line x1="381" y1="84" x2="420" y2="84" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="259" y1="134" x2="420" y2="134" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="423" cy="84" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="423" cy="134" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="431" y="113" font-size="10">ū₂</text>
+            <text x="340" y="164" font-size="10" fill="#1e293b" text-anchor="middle">z_cc = r + jx · ī₁ ≈ ī₂</text>
+            <text x="340" y="182" font-size="9.5" fill="#047857" font-weight="bold" text-anchor="middle">Modelo habitual en problemas</text>
+            <text x="340" y="198" font-size="9.5" fill="#475569" text-anchor="middle">de carga y cortocircuito</text>
+
+            <!-- 3a Simplificacion -->
+            <rect x="458" y="10" width="214" height="208" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="565" y="28" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">3.ª Simplificación (x ≫ r)</text>
+            <text x="565" y="43" font-size="10" fill="#475569" text-anchor="middle">Grandes transformadores de potencia</text>
+            <circle cx="484" cy="84" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="484" cy="134" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="474" y="113" font-size="10">ū₁</text>
+            <line x1="487" y1="84" x2="540" y2="84" stroke="#1e293b" stroke-width="1.6"/>
+            <path d="M540,84 Q546,70 552,84 Q558,70 564,84 Q570,70 576,84 Q582,70 588,84" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="564" y="71" font-size="10" text-anchor="middle">x</text>
+            <line x1="588" y1="84" x2="644" y2="84" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="487" y1="134" x2="644" y2="134" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="647" cy="84" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="647" cy="134" r="2.8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="655" y="113" font-size="10">ū₂</text>
+            <text x="565" y="164" font-size="10" fill="#1e293b" text-anchor="middle">z_cc ≈ jx (r ≈ 0)</text>
+            <text x="565" y="182" font-size="9.5" fill="#475569" text-anchor="middle">Útil en estudios de redes</text>
+            <text x="565" y="198" font-size="9.5" fill="#475569" text-anchor="middle">y cortocircuitos de AT</text>
+          </svg>
+          <figcaption><strong>Figura 3.</strong> Evolución de las simplificaciones del esquema equivalente en el mundo reducido.</figcaption>
+        </figure>
+
+        <div class="box box-error">
+          <div class="box-title">Error típico al usar la 2.ª simplificación</div>
+          <p>Eliminar la rama paralelo ($g, b$) en la 2.ª simplificación es excelente para hallar $\bar{u}_1, \bar{u}_2, \bar{i}_1, \bar{i}_2$ en carga o cortocircuito, pero <strong>NUNCA</strong> debe hacerse si te piden: (a) la corriente de vacío $I_{10}$, o (b) el rendimiento $\eta$, donde las pérdidas en el hierro $P_{\text{Fe}} = g u_2^2 S_N$ deben sumarse siempre en el denominador.</p>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 5 ==================== -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Bases de trabajo en transformadores monofásicos</h2>
+
+        <h3 id="s5-1">5.1. Comparativa de las tres bases de trabajo</h3>
+        <p>El método general de reducción ($U_{B1}/U_{B2} = r_t$) admite infinitas elecciones de base, pero en Electrotecnia se utilizan tres <strong>bases de trabajo</strong> estándar. Todas ellas producen exactamente los mismos resultados al volver al mundo real:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Base de trabajo</th>
+              <th>$S_B$</th>
+              <th>$U_{B1}$ (Primario)</th>
+              <th>$U_{B2}$ (Secundario)</th>
+              <th>Efecto en las magnitudes reducidas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Base pu (por unidad)</strong></td>
+              <td>$S_N$</td>
+              <td>$U_{N1}$</td>
+              <td>$U_{N2}$</td>
+              <td>Todas las magnitudes quedan adimensionales (en pu). $I_{Bi}=I_{Ni}$, $Z_{Bi}=Z_{Ni}$.</td>
+            </tr>
+            <tr>
+              <td><strong>Reducido al Primario ($P$)</strong></td>
+              <td>$1$</td>
+              <td>$1$</td>
+              <td>$\dfrac{1}{r_t} = \dfrac{U_{N2}}{U_{N1}}$</td>
+              <td>El primario queda en unidades reales ($\text{V}, \text{A}, \Omega$). En el secundario: $U_2^P = r_t U_2$, $I_2^P = I_2/r_t$, $Z_2^P = r_t^2 Z_2$.</td>
+            </tr>
+            <tr>
+              <td><strong>Reducido al Secundario ($S$)</strong></td>
+              <td>$1$</td>
+              <td>$r_t = \dfrac{U_{N1}}{U_{N2}}$</td>
+              <td>$1$</td>
+              <td>El secundario queda en unidades reales ($\text{V}, \text{A}, \Omega$). En el primario: $U_1^S = U_1/r_t$, $I_1^S = r_t I_1$, $Z_1^S = Z_1/r_t^2$.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box box-exam">
+          <div class="box-title">¿Qué base conviene elegir en un examen?</div>
+          <p>En general, la <strong>base pu</strong> es la más rápida y limpia porque los parámetros del transformador ($r, x, g, b$) salen directamente de $W_{cc}, \varepsilon_{cc}, W_0, i_0$ sin convertir a ohmios, y evita errores con $r_t^2$. Solo conviene reducir al primario o al secundario si el enunciado ya entrega los parámetros del transformador en ohmios referidos a ese lado o pide expresamente el circuito referido al primario o secundario.</p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Transformadores I</h4>
+          <details>
+            <summary>1. ¿Por qué al reducir una impedancia del secundario al primario se multiplica por $r_t^2$?</summary>
+            <div class="quiz-ans">Porque en base reducida al primario $S_B = 1$ y $U_{B2} = 1/r_t$, de modo que $Z_{B2} = U_{B2}^2 / S_B = 1/r_t^2$. Al dividir $\bar{Z}_2 / Z_{B2}$, resulta $\bar{Z}_2^P = r_t^2 \bar{Z}_2$.</div>
+          </details>
+          <details>
+            <summary>2. Si conectamos un transformador real de $230/12\text{ V}$ a una batería de $12\text{ V}$ en continua por el primario, ¿qué tensión aparece en el secundario?</summary>
+            <div class="quiz-ans">En régimen permanente aparecen $0\text{ V}$ porque el flujo magnético es constante ($d\phi/dt = 0$). Además, por el primario circulará una corriente $I_1 = 12/R_1$ que puede sobrecalentar el bobinado.</div>
+          </details>
+          <details>
+            <summary>3. ¿Cuándo coincide el índice de carga $ic$ con el cociente $S / S_N$?</summary>
+            <div class="quiz-ans">Únicamente cuando el transformador trabaja exactamente a su tensión nominal ($U = U_N$), ya que $S/S_N = (U/U_N)\cdot(I/I_N) = u \cdot ic$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== FICHA RESUMEN ==================== -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Transformadores I — Repaso rápido de examen
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Transformador monofásico ideal</h4>
+            <ul>
+              <li>Hipótesis: $R_1=R_2=0$, $\phi_{d1}=\phi_{d2}=0$, $\mu_{\text{Fe}}=\infty$.</li>
+              <li>Relación: $\dfrac{\bar{U}_1}{\bar{U}_2} = \dfrac{\bar{I}_2}{\bar{I}_1} = r_t = m = \dfrac{N_1}{N_2} = \dfrac{U_{N1}}{U_{N2}}$.</li>
+              <li>Nominales: $I_{N1} = S_N/U_{N1}$, $I_{N2} = S_N/U_{N2}$.</li>
+              <li>Índice de carga: $ic = I_1/I_{N1} = I_2/I_{N2}$ (¡no $S/S_N$ si $U\neq U_N$!).</li>
+              <li>En CC estacionaria: $d\phi/dt = 0 \Rightarrow U_2 = 0\text{ V}$, $P_{\text{Fe}} = 0$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Transformador real y ensayos</h4>
+            <ul>
+              <li><strong>Rama serie ($R_1, R_2, X_{d1}, X_{d2}$):</strong> pérdidas en el cobre ($P_{\text{Cu}}$) y dispersión. Datos del <strong>ensayo de cortocircuito</strong> ($W_{cc}, \varepsilon_{cc}$).</li>
+              <li><strong>Rama paralelo ($R_{\text{Fe}}, X_m$):</strong> pérdidas en el hierro ($P_{\text{Fe}}$) y magnetización. Datos del <strong>ensayo de vacío</strong> ($W_0, i_0$).</li>
+              <li>En carga ($i_0 \ll i_2$) se usa la <strong>2.ª simplificación</strong> ($\bar{z}_{cc} = r+jx$), pero en vacío y rendimiento $\eta$ se mantiene la rama paralelo.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Método de reducción (5 pasos)</h4>
+            <ul>
+              <li>$X^r = X / X_B \iff X = X^r \cdot X_B$.</li>
+              <li>Condición clave: $U_{B1}/U_{B2} = r_t \Rightarrow$ el TR ideal desaparece ($\bar{u}_1 = \bar{u}_2$, $\bar{i}_1 = \bar{i}_2$).</li>
+              <li>Bases derivadas (monofásico): $I_{Bi} = S_B/U_{Bi}$, $Z_{Bi} = U_{Bi}^2/S_B$.</li>
+              <li>Pasos: 1) Elegir base, 2) Reducir (<em>¿qué? ¿de dónde?</em>), 3) Viajar, 4) Resolver, 5) Volver.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Las 3 bases de trabajo (monofásico)</h4>
+            <ul>
+              <li><strong>Base pu:</strong> $S_B = S_N$, $U_{B1}=U_{N1}$, $U_{B2}=U_{N2}$.</li>
+              <li><strong>Referido al Primario:</strong> $S_B = 1$, $U_{B1}=1$, $U_{B2}=1/r_t$ ($Z_2^P = r_t^2 Z_2$).</li>
+              <li><strong>Referido al Secundario:</strong> $S_B = 1$, $U_{B1}=r_t$, $U_{B2}=1$ ($Z_1^S = Z_1/r_t^2$).</li>
+              <li>Nota: las 3 bases dan los mismos resultados reales; en examen suele ser más rápida la base pu.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
