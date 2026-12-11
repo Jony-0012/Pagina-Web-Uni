@@ -1253,6 +1253,20 @@
       `;
     }
 
+    if (item.videoId && !isVideo) {
+      actionsHtml += `
+        <button
+          type="button"
+          class="btn-resource btn-video"
+          data-open-video="${escapeHtml(item.videoId)}"
+          data-video-title="${escapeHtml(item.title)}"
+          data-video-url="${escapeHtml(item.videoUrl || `https://www.youtube.com/watch?v=${item.videoId}`)}"
+        >
+          ${ACTION_ICONS.video}<span>${escapeHtml(tr.btnPlayVideo)}</span>
+        </button>
+      `;
+    }
+
     const studyBtnHtml = renderStudyStatusButton(item);
     if (studyBtnHtml) {
       actionsHtml = `${studyBtnHtml}${actionsHtml}`;
