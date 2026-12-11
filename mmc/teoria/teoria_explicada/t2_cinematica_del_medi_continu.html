@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 2 — Cinemàtica del Medi Continu | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · ETSEIB (UPC)</span>
+      <h2>Tema 2<br/>Cinemàtica del Medi Continu</h2>
+      <p>Mecànica dels Medis Continus · Teoría</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-0">0. Nomenclatura y convenios</a></li>
+      <li><a href="#sec-1">1. Enfoques Lagrangiano y Euleriano</a></li>
+      <li><a href="#sec-2">2. Desplazamiento y tensores $[M]$, $[F]$</a></li>
+      <li>
+        <a href="#sec-3">3. Deformaciones finitas</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 $[C]$, $[E]$ y descomposición polar</a></li>
+          <li><a href="#s3-2">3.2 Ejemplo: deformación finita</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-4">4. Derivada material, $\mathbf{v}$ y $\mathbf{a}$</a></li>
+      <li>
+        <a href="#sec-5">5. Transformaciones infinitesimales</a>
+        <ul class="toc-sub">
+          <li><a href="#s5-1">5.1 Tensores $[\varepsilon]$ y $[\Omega]$</a></li>
+          <li><a href="#s5-2">5.2 Vector $\mathbf{d}$, $\varepsilon$, $g$ y ángulos</a></li>
+          <li><a href="#s5-3">5.3 Direcciones principales y compatibilidad</a></li>
+          <li><a href="#s5-4">5.4 Ejemplo: cinemática infinitesimal</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Tema 2</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Cinemática del Medio Continuo</h1>
+        <p class="doc-subtitle">Descripciones Lagrangiana y Euleriana, gradientes de deformación y desplazamiento, deformaciones finitas (Cauchy–Green y Green–Lagrange), derivada material y teoría lineal de deformaciones infinitesimales.</p>
+      </header>
+
+      <!-- SECCIÓN 0 -->
+      <section id="sec-0">
+        <h2 class="sec-title"><span class="sec-num">00</span> Nomenclatura y convenios de signos (UPC)</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Significado físico</th>
+                <th>Convenio / Fórmula ETSEIB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$\mathbf{X} = (X_1, X_2, X_3)$</td>
+                <td>Posición inicial (configuración $t_0$)</td>
+                <td>Coordenadas materiales (enfoque Lagrangiano)</td>
+              </tr>
+              <tr>
+                <td>$\mathbf{x} = (x_1, x_2, x_3)$</td>
+                <td>Posición instantánea (configuración $t$)</td>
+                <td>Coordenadas espaciales (enfoque Euleriano)</td>
+              </tr>
+              <tr>
+                <td>$\mathbf{u} = \mathbf{x} - \mathbf{X}$</td>
+                <td>Vector desplazamiento (<span class="cat-term">vector desplaçament</span>)</td>
+                <td>$\mathbf{u}(\mathbf{X}, t)$ (Lagrangiano) o $\mathbf{u}(\mathbf{x}, t)$ (Euleriano)</td>
+              </tr>
+              <tr>
+                <td>$[M],\ [F]$</td>
+                <td>Gradiente de desplazamientos y gradiente de deformación</td>
+                <td>$M_{ij} = \frac{\partial u_i}{\partial X_j}$; $[F] = [I] + [M] = \left[\frac{\partial x_i}{\partial X_j}\right]$; $\mathrm{d}\mathbf{x} = [F]\mathrm{d}\mathbf{X}$</td>
+              </tr>
+              <tr>
+                <td>$J = \det[F]$</td>
+                <td>Jacobiano / ratio de expansión volumétrica</td>
+                <td>$J = \frac{\mathrm{d}V}{\mathrm{d}V_0} > 0$ (condición biunívoca)</td>
+              </tr>
+              <tr>
+                <td>$[C],\ [E],\ \lambda$</td>
+                <td>Tensores de deformación finita (Cauchy–Green y Green–Lagrange)</td>
+                <td>$[C] = [F]^T[F] = [U]^2$; $[E] = \frac{1}{2}([C]-[I])$; $\lambda = \frac{\mathrm{d}l}{\mathrm{d}l_0} = \sqrt{\mathbf{N}^T[C]\mathbf{N}}$</td>
+              </tr>
+              <tr>
+                <td>$\frac{\mathrm{D}G}{\mathrm{D}t},\ \mathbf{v},\ \mathbf{a}$</td>
+                <td>Derivada material, velocidad y aceleración</td>
+                <td>$\frac{\mathrm{D}G}{\mathrm{D}t} = \frac{\partial G}{\partial t} + \mathbf{v}\cdot\nabla G$; $\mathbf{v} = \frac{\mathrm{D}\mathbf{x}}{\mathrm{D}t} = \frac{\mathrm{D}\mathbf{u}}{\mathrm{D}t}$</td>
+              </tr>
+              <tr>
+                <td>$[\varepsilon],\ [\Omega],\ \boldsymbol{\omega}$</td>
+                <td>Tensor deformación infinitesimal y tensor/vector rotación</td>
+                <td>$[M] = [\varepsilon] + [\Omega]$; $[\varepsilon] = \frac{1}{2}([M]+[M]^T)$; $[\Omega] = \frac{1}{2}([M]-[M]^T)$</td>
+              </tr>
+              <tr>
+                <td>$\mathbf{d},\ \varepsilon,\ g$</td>
+                <td>Vector deformación unitaria y componentes intrínsecas</td>
+                <td>$\mathbf{d} = [\varepsilon]\mathbf{N}$; $\varepsilon = \mathbf{N}^T[\varepsilon]\mathbf{N}$ (alarg. $+$); $g = \mathbf{N}^T[\varepsilon]\mathbf{N}_\perp$</td>
+              </tr>
+              <tr>
+                <td>$(I, II, III)$</td>
+                <td>Direcciones principales de deformación</td>
+                <td>Ordenadas siempre como $\varepsilon_I \ge \varepsilon_{II} \ge \varepsilon_{III}$</td>
+              </tr>
+              <tr>
+                <td>$\varepsilon_V,\ [\varepsilon_0],\ [e]$</td>
+                <td>Deformación volumétrica y partes esférica / desviadora</td>
+                <td>$\varepsilon_V = \mathrm{tr}[\varepsilon] = 3\varepsilon_0$; $[\varepsilon] = [\varepsilon_0] + [e]$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Movimientos, hipótesis y enfoques Lagrangiano y Euleriano</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>La cinemática describe el movimiento y la deformación de un medio continuo sin preocuparse aún de las fuerzas que los producen. Un movimiento genérico combina <strong>traslación + giro</strong> (movimiento de sólido rígido) con <strong>deformación</strong>. Existen dos puntos de vista: seguir a cada partícula a lo largo del tiempo (<strong>Lagrangiano</strong>, ideal para sólidos) o observar un punto fijo del espacio y ver qué partículas pasan por él (<strong>Euleriano</strong>, ideal para fluidos).</p>
+        </div>
+
+        <p><strong>Hipótesis de continuidad y biunivocidad:</strong> las funciones de movimiento son continuas, derivables con derivadas parciales continuas y poseen inversa única (la materia ni se fractura creando huecos ni se interpenetra). La condición necesaria y suficiente para la invertibilidad local es que el <strong>Jacobiano</strong> no se anule y sea estrictamente positivo:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Descripciones Lagrangiana, Euleriana y condición del Jacobiano</span>
+          $$\text{Lagrangiano:}\quad \mathbf{x} = \mathbf{x}(\mathbf{X}, t) \qquad\qquad \text{Euleriano:}\quad \mathbf{X} = \mathbf{X}(\mathbf{x}, t) \qquad\qquad J = \det\!\left[\frac{\partial x_i}{\partial X_j}\right] > 0$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> El vector desplazamiento y los tensores $[M]$ y $[F]$</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>Para saber cuánto se estira o gira un entorno infinitesimal alrededor de una partícula $P$, comparamos el segmento inicial $\mathrm{d}\mathbf{X}$ (entre $P$ y un vecino $Q$) con el segmento deformado $\mathrm{d}\mathbf{x}$ en el instante $t$. La matriz $[F]$ (<strong>tensor gradiente de deformación</strong> o matriz Jacobiana) transforma directamente cualquier fibra inicial $\mathrm{d}\mathbf{X}$ en su fibra final $\mathrm{d}\mathbf{x}$.</p>
+        </div>
+
+        <p>El vector desplazamiento es $\mathbf{u}(\mathbf{X}, t) = \mathbf{x}(\mathbf{X}, t) - \mathbf{X}$. Diferenciando alrededor de $P$: $\mathrm{d}\mathbf{x} = \mathrm{d}\mathbf{X} + \mathrm{d}\mathbf{u} = \mathrm{d}\mathbf{X} + [M]\mathrm{d}\mathbf{X} = ([I] + [M])\mathrm{d}\mathbf{X} = [F]\mathrm{d}\mathbf{X}$.</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Gradiente de desplazamientos $[M]$ y gradiente de deformación $[F]$</span>
+          $$[M] = \left[\frac{\partial u_i}{\partial X_j}\right] \qquad\qquad [F] = [I] + [M] = \left[\frac{\partial x_i}{\partial X_j}\right]$$
+          $$\mathrm{d}\mathbf{x} = [F]\,\mathrm{d}\mathbf{X} \qquad\qquad \mathrm{d}\mathbf{u} = [M]\,\mathrm{d}\mathbf{X} \qquad\qquad J = \det[F] = \frac{\mathrm{d}V}{\mathrm{d}V_0}$$
+        </div>
+
+        <p><strong>Interpretación física de las columnas:</strong> la columna $j$ de $[F]$ es el vector en el que se transforma el versor inicial $\mathbf{e}_j$ ($\mathbf{e}_j \to [F]\mathbf{e}_j$), mientras que la columna $j$ de $[M]$ representa su desplazamiento relativo.</p>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Deformaciones finitas ($[C]$, $[E]$ y descomposición polar)</h2>
+
+        <h3 id="s3-1">3.1. Tensor de Cauchy–Green $[C]$ y de Green–Lagrange $[E]$</h3>
+        <div class="box box-physics">
+          <div class="box-title">¿Por qué necesitamos $[C]$ y $[E]$?</div>
+          <p>En grandes deformaciones o grandes rotaciones (plasticidad, elastómeros), $[F]$ mezcla deformación pura con rotación rígida. Por el <strong>Teorema de Descomposición Polar</strong>, siempre podemos factorizar $[F] = [R][U]$ (primero estirar simétricamente con $[U]$ y luego rotar rígidamente con la matriz ortogonal $[R]$). Para eliminar $[R]$ sin calcularla, multiplicamos $[F]^T[F]$: como $[R]^T[R] = [I]$, la rotación desaparece automáticamente y nace el <strong>tensor de Cauchy–Green</strong> $[C]$.</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Descomposición polar y tensores de deformación finita</span>
+          $$[F] = [R][U] \implies [C] = [F]^T[F] = [U]^2 \quad (\text{Cauchy–Green; en sólido rígido } [C] = [I])$$
+          $$[E] = \frac{1}{2}\big([C] - [I]\big) = \frac{1}{2}\big([M] + [M]^T + [M]^T[M]\big) \quad (\text{Tensor de Green–Lagrange})$$
+          $$\text{Alargamientos y ángulos:}\quad \lambda = \frac{\mathrm{d}l}{\mathrm{d}l_0} = \sqrt{\mathbf{N}^T[C]\mathbf{N}}, \qquad \varepsilon = \lambda - 1, \qquad \varepsilon_{\ln} = \ln\lambda, \qquad \cos\varphi = \frac{\mathbf{N}'^T[C]\mathbf{N}}{\lambda\,\lambda'}$$
+        </div>
+
+        <p>En particular, los términos diagonales de $[C]$ son $C_{ii} = \lambda_i^2$ y los extradiagonales $C_{ij} = \lambda_i \lambda_j \cos\varphi_{ij}$ (donde $\varphi_{ij}$ es el ángulo final entre los ejes iniciales $i$ y $j$). Los autovectores de $[C]$ son las <strong>direcciones principales</strong>, las únicas tres direcciones ortogonales que siguen siendo perpendiculares tras la deformación. La deformación longitudinal de Green es $\varepsilon_g = \mathbf{N}^T[E]\mathbf{N} = \frac{\mathrm{d}l^2 - \mathrm{d}l_0^2}{2\,\mathrm{d}l_0^2}$.</p>
+
+        <h3 id="s3-2">3.2. Ejemplo resuelto</h3>
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 2.1 — Cálculo de $[F]$, $[C]$, $J$, $\lambda$ y ángulo final en deformación finita</h3>
+            <span class="problem-points">Deformaciones finitas</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un bloque sufre la transformación finita $x_1 = 2X_1 + X_2$, $x_2 = X_2$, $x_3 = X_3$. Determina el gradiente de deformación $[F]$, el cambio de volumen $J$, el tensor de Cauchy–Green $[C]$, el alargamiento del eje $1$ ($\mathbf{N} = \{1, 0, 0\}^T$) y el ángulo final $\varphi_{12}$ entre los ejes materiales $1$ y $2$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Gradiente de deformación y Jacobiano:</strong> derivando $x_i$ respecto a $X_j$:</p>
+            <p>$$[F] = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} \implies J = \det[F] = 2 \quad (\text{el volumen se duplica: } \varepsilon_V = J - 1 = +100\,\%)$$</p>
+            <p><strong>2. Tensor de Cauchy–Green $[C] = [F]^T[F]$:</strong></p>
+            <p>$$[C] = \begin{bmatrix} 2 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} 2 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} = \begin{bmatrix} 4 & 2 & 0 \\ 2 & 2 & 0 \\ 0 & 0 & 1 \end{bmatrix}$$</p>
+            <p><strong>3. Alargamientos de los ejes $1$ y $2$:</strong> usando $C_{ii} = \lambda_i^2$:</p>
+            <p>$$\lambda_1 = \sqrt{C_{11}} = \sqrt{4} = 2 \quad (\varepsilon_1 = \lambda_1 - 1 = 1 = +100\,\%), \qquad \lambda_2 = \sqrt{C_{22}} = \sqrt{2}$$</p>
+            <p><strong>4. Ángulo final $\varphi_{12}$ entre ejes $1$ y $2$:</strong></p>
+            <div class="final-answer">$$\cos\varphi_{12} = \frac{C_{12}}{\lambda_1\,\lambda_2} = \frac{2}{2\sqrt{2}} = \frac{\sqrt{2}}{2} \implies \varphi_{12} = 45^\circ$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>El bloque se ha estirado al doble en la dirección $1$ y ha sufrido un cizallamiento simple que inclina el eje vertical $2$ hacia el eje $1$ hasta cerrar el ángulo recto original ($90^\circ$) a $45^\circ$. Al tratarse de cambios de longitud del $100\,\%$ y un giro de $45^\circ$, no sería válido usar las fórmulas infinitesimales: es imprescindible utilizar $[C]$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Derivada material, velocidad y aceleración</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>La <strong>derivada material</strong> $\frac{\mathrm{D}G}{\mathrm{D}t}$ (<span class="cat-term">derivada material</span>) mide cómo cambia una propiedad $G$ (temperatura, velocidad, densidad) <em>siguiendo a una misma partícula material</em>. En descripción Lagrangiana basta derivar respecto a $t$ manteniendo $\mathbf{X}$ fijo; en descripción Euleriana hay que sumar la variación local en el punto fijo ($\frac{\partial G}{\partial t}$) más la variación debida a que la partícula se desplaza a otra zona del espacio ($\mathbf{v}\cdot\nabla G$, término convectivo).</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Derivada material, velocidad y aceleración</span>
+          $$\text{Lagrangiana:}\quad \frac{\mathrm{D}G}{\mathrm{D}t} = \left.\frac{\partial G(\mathbf{X}, t)}{\partial t}\right|_{\mathbf{X}} \qquad\qquad \text{Euleriana:}\quad \frac{\mathrm{D}G}{\mathrm{D}t} = \frac{\partial G(\mathbf{x}, t)}{\partial t} + v_1\frac{\partial G}{\partial x_1} + v_2\frac{\partial G}{\partial x_2} + v_3\frac{\partial G}{\partial x_3}$$
+          $$\mathbf{v} = \frac{\mathrm{D}\mathbf{x}}{\mathrm{D}t} = \frac{\mathrm{D}\mathbf{u}}{\mathrm{D}t} \qquad\qquad \mathbf{a} = \frac{\mathrm{D}\mathbf{v}}{\mathrm{D}t}$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5 -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Transformaciones infinitesimales</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Hipótesis de pequeñas deformaciones y pequeños desplazamientos</div>
+          <p>En la gran mayoría de estructuras de ingeniería (acero, hormigón, aluminio), los desplazamientos y sus gradientes son muy pequeños ($\left|\frac{\partial u_i}{\partial X_j}\right| \ll 1$, $u_i \ll X_i$). Bajo esta hipótesis, las configuraciones inicial y final prácticamente coinciden ($\frac{\partial G}{\partial X_i} \approx \frac{\partial G}{\partial x_i}$, $\mathbf{N} \approx \mathbf{n}$), los términos cuadráticos $[M]^T[M]$ de Green–Lagrange son despreciables y toda la cinemática se vuelve <strong>lineal</strong>.</p>
+        </div>
+
+        <h3 id="s5-1">5.1. Descomposición de $[M]$ en tensor deformación $[\varepsilon]$ y tensor rotación $[\Omega]$</h3>
+        <p>Descomponiendo el gradiente de desplazamientos $[M]$ en su parte simétrica y su parte antisimétrica:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Tensores de deformación infinitesimal $[\varepsilon]$ y rotación $[\Omega]$</span>
+          $$\mathrm{d}\mathbf{u} = [M]\,\mathrm{d}\mathbf{X} = [\varepsilon]\,\mathrm{d}\mathbf{X} + [\Omega]\,\mathrm{d}\mathbf{X}, \qquad [\varepsilon] = \frac{1}{2}\big([M] + [M]^T\big), \qquad [\Omega] = \frac{1}{2}\big([M] - [M]^T\big)$$
+          $$\varepsilon_{ij} = \frac{1}{2}\left(\frac{\partial u_i}{\partial X_j} + \frac{\partial u_j}{\partial X_i}\right), \qquad \Omega_{ij} = \frac{1}{2}\left(\frac{\partial u_i}{\partial X_j} - \frac{\partial u_j}{\partial X_i}\right), \qquad [\Omega]\,\mathrm{d}\mathbf{X} = \boldsymbol{\omega} \times \mathrm{d}\mathbf{X}$$
+        </div>
+
+        <p>donde $\boldsymbol{\omega} = \{-\Omega_{23},\ \Omega_{13},\ -\Omega_{12}\}^T = \frac{1}{2}\operatorname{rot}\mathbf{u}$ es el <strong>vector rotación de sólido rígido</strong>.</p>
+        <ul>
+          <li><strong>Diagonal de $[\varepsilon]$ ($\varepsilon_{11}, \varepsilon_{22}, \varepsilon_{33}$):</strong> deformaciones longitudinales unitarias según los ejes $1, 2, 3$ (positiva = alargamiento, negativa = acortamiento).</li>
+          <li><strong>Fuera de la diagonal ($\varepsilon_{12}, \varepsilon_{13}, \varepsilon_{23}$):</strong> <em>mitad</em> de la distorsión angular ($\gamma_{ij} = 2\varepsilon_{ij} = -\mathrm{d}\theta_{ij}$) de los ángulos rectos entre los ejes $1, 2, 3$.</li>
+        </ul>
+
+        <div class="box box-error">
+          <div class="box-title">Error típico de examen: factor $1/2$ en $\varepsilon_{ij}$ vs. $\gamma_{ij}$</div>
+          <p>En la matriz del tensor $[\varepsilon]$ van las deformaciones tensoriales $\varepsilon_{ij} = \frac{1}{2}\gamma_{ij}$, <strong>nunca</strong> las distorsiones de ingeniería $\gamma_{ij}$ directamente. Si un problema te da $\gamma_{12} = 4 \times 10^{-4}\ \text{rad}$, en la matriz $[\varepsilon]$ debes escribir $\varepsilon_{12} = \varepsilon_{21} = 2 \times 10^{-4}$.</p>
+        </div>
+
+        <h3 id="s5-2">5.2. Vector deformación unitaria $\mathbf{d}$, alargamientos y variaciones de ángulos</h3>
+        <p>Para cualquier dirección unitaria $\mathbf{N}$ que parte del punto $P$, el <strong>vector deformación unitaria</strong> (<span class="cat-term">vector deformació unitària</span>) es $\mathbf{d} = [\varepsilon]\mathbf{N}$. Su proyección sobre $\mathbf{N}$ da la deformación intrínseca longitudinal $\varepsilon$, y su proyección perpendicular sobre $\mathbf{N}_\perp$ da la deformación intrínseca transversal $g$:</p>
+
+        <figure>
+          <svg viewBox="0 0 460 190" width="440" height="182" xmlns="http://www.w3.org/2000/svg" aria-label="Descomposición del vector deformación unitaria d en componentes longitudinal y transversal">
+            <defs>
+              <marker id="arr-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+              <marker id="arr-r2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+              <marker id="arr-g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+              <marker id="arr-o2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+            </defs>
+            <!-- Circunferencia unitaria centrada en P -->
+            <circle cx="150" cy="115" r="56" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <circle cx="150" cy="115" r="3.5" fill="#0f172a"/>
+            <text x="136" y="130" font-size="13" font-weight="700" fill="#0f172a">P</text>
+            <!-- Versor N y N_perp -->
+            <line x1="150" y1="115" x2="206" y2="115" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b2)"/>
+            <text x="192" y="106" font-size="13" font-weight="700" fill="#2563eb">N</text>
+            <line x1="150" y1="115" x2="150" y2="59" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b2)"/>
+            <text x="122" y="54" font-size="13" font-weight="700" fill="#2563eb">N⊥</text>
+            <!-- Vector d desde la punta de N -->
+            <line x1="206" y1="115" x2="328" y2="115" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arr-g2)"/>
+            <line x1="328" y1="115" x2="328" y2="58" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-o2)"/>
+            <line x1="206" y1="115" x2="328" y2="58" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-r2)"/>
+            <!-- Etiquetas -->
+            <text x="255" y="72" font-size="13" font-weight="700" fill="#dc2626">d = [ε] N</text>
+            <text x="268" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16a34a">ε = Nᵀ [ε] N</text>
+            <text x="340" y="90" font-size="12.5" font-weight="700" fill="#d97706">g = Nᵀ [ε] N⊥</text>
+          </svg>
+          <figcaption><strong>Figura 2.1.</strong> Descomposición intrínseca del vector deformación unitaria $\mathbf{d} = [\varepsilon]\mathbf{N}$ en alargamiento longitudinal $\varepsilon$ y distorsión transversal $g = \sqrt{d^2 - \varepsilon^2}$.</figcaption>
+        </figure>
+
+        <div class="eq-card">
+          <span class="eq-label">Vector deformación unitaria, alargamientos y variación angular</span>
+          $$\mathbf{d} = [\varepsilon]\mathbf{N}, \qquad \varepsilon = \mathbf{d}\cdot\mathbf{N} = \mathbf{N}^T[\varepsilon]\mathbf{N}, \qquad g = \mathbf{d}\cdot\mathbf{N}_\perp = \mathbf{N}^T[\varepsilon]\mathbf{N}_\perp = \sqrt{d^2 - \varepsilon^2}, \qquad \Delta l = \int_0^{L}\varepsilon\,\mathrm{d}l_0$$
+          $$\text{Variación angular general:}\quad \sin\theta\,\mathrm{d}\theta = (\varepsilon + \varepsilon')\cos\theta - 2\,\mathbf{N}'^T[\varepsilon]\mathbf{N} \;\xrightarrow{\ \theta = 90^\circ\ }\; \gamma = -\mathrm{d}\theta = 2\,\mathbf{N}'^T[\varepsilon]\mathbf{N}$$
+        </div>
+
+        <h3 id="s5-3">5.3. Direcciones principales, dilatación cúbica y compatibilidad</h3>
+        <ul>
+          <li><strong>Deformaciones y direcciones principales:</strong> al ser $[\varepsilon]$ real y simétrico, siempre existen 3 direcciones ortogonales $(I, II, III)$ (autovectores de $[\varepsilon]$) donde $\mathbf{d}^* = [\varepsilon]\mathbf{N}_i^* = \varepsilon_{i^*}\mathbf{N}_i^*$ (es decir, $g = 0$), ordenadas $\varepsilon_I \ge \varepsilon_{II} \ge \varepsilon_{III}$. En cualquier base rotada con matriz $[R] = [\mathbf{N}_{1^*},\ \mathbf{N}_{2^*},\ \mathbf{N}_{3^*}]$, se cumple $[\varepsilon]_{1,2,3} = [R][\varepsilon]_{1^*,2^*,3^*}[R]^T$.</li>
+          <li><strong>Deformación volumétrica (dilatación cúbica) y descomposición esférica–desviadora:</strong></li>
+        </ul>
+
+        <div class="eq-card">
+          <span class="eq-label">Dilatación cúbica y descomposición esférica / desviadora</span>
+          $$\varepsilon_V = \frac{\mathrm{d}V - \mathrm{d}V_0}{\mathrm{d}V_0} = J - 1 \approx \mathrm{tr}[\varepsilon] = \varepsilon_{11} + \varepsilon_{22} + \varepsilon_{33} = 3\varepsilon_0$$
+          $$[\varepsilon] = \underbrace{\varepsilon_0[I]}_{[\varepsilon_0]\ (\text{cambio de volumen})} + \underbrace{\big([\varepsilon] - \varepsilon_0[I]\big)}_{[e]\ (\text{cambio de forma, }\mathrm{tr}[e]=0)}$$
+        </div>
+
+        <ul>
+          <li><strong>Condiciones de compatibilidad / integrabilidad (Saint-Venant):</strong> dado un campo simétrico $[\varepsilon](X_1, X_2, X_3)$ (6 componentes) que debe provenir de un campo continuo de desplazamientos $\mathbf{u}$ (solo 3 componentes), el sistema está sobredeterminado y debe satisfacer 6 ecuaciones diferenciales de segundo orden: 3 del tipo $2\frac{\partial^2 \varepsilon_{ij}}{\partial X_i \partial X_j} = \frac{\partial^2 \varepsilon_{ii}}{\partial X_j^2} + \frac{\partial^2 \varepsilon_{jj}}{\partial X_i^2}$ y 3 cruzadas como $\frac{\partial^2 \varepsilon_{11}}{\partial X_2 \partial X_3} = \frac{\partial}{\partial X_1}\left(-\frac{\partial \varepsilon_{23}}{\partial X_1} + \frac{\partial \varepsilon_{13}}{\partial X_2} + \frac{\partial \varepsilon_{12}}{\partial X_3}\right)$.</li>
+        </ul>
+
+        <h3 id="s5-4">5.4. Ejemplo resuelto</h3>
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 2.2 — Cinemática infinitesimal completa a partir de $[M]$</h3>
+            <span class="problem-points">Pequeñas deformaciones</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>En un punto de un sólido elástico se conoce el gradiente de desplazamientos $[M] = \begin{bmatrix} 4 & 5 & 0 \\ -1 & -2 & 0 \\ 0 & 0 & 0 \end{bmatrix}\times 10^{-4}$. Determina: (a) el tensor deformación $[\varepsilon]$, el tensor rotación $[\Omega]$ y el vector rotación $\boldsymbol{\omega}$; (b) la dilatación cúbica $\varepsilon_V$; (c) el alargamiento unitario $\varepsilon$ de la diagonal $\mathbf{N} = \{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\}^T$; y (d) la distorsión angular $\gamma_{12}$ entre los ejes $1$ y $2$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensor deformación $[\varepsilon]$ y tensor rotación $[\Omega]$:</strong></p>
+            <p>$$[\varepsilon] = \frac{1}{2}\big([M] + [M]^T\big) = \begin{bmatrix} 4 & 2 & 0 \\ 2 & -2 & 0 \\ 0 & 0 & 0 \end{bmatrix}\times 10^{-4}, \qquad [\Omega] = \frac{1}{2}\big([M] - [M]^T\big) = \begin{bmatrix} 0 & 3 & 0 \\ -3 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}\times 10^{-4}$$</p>
+            <p>De $[\Omega]$ obtenemos $\boldsymbol{\omega} = \{-\Omega_{23},\ \Omega_{13},\ -\Omega_{12}\}^T = \{0,\ 0,\ -3\times 10^{-4}\}^T\ \text{rad}$.</p>
+            <p><strong>2. Dilatación cúbica (cambio relativo de volumen):</strong></p>
+            <p>$$\varepsilon_V = \mathrm{tr}[\varepsilon] = (4 - 2 + 0)\times 10^{-4} = +2\times 10^{-4} \quad (+0{,}02\,\%)$$</p>
+            <p><strong>3. Alargamiento unitario de la diagonal $\mathbf{N} = \{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\}^T$:</strong></p>
+            <p>$$\varepsilon = \mathbf{N}^T[\varepsilon]\mathbf{N} = \tfrac{1}{2}\varepsilon_{11} + \tfrac{1}{2}\varepsilon_{22} + \varepsilon_{12} = (2 - 1 + 2)\times 10^{-4} = +3\times 10^{-4}$$</p>
+            <p><strong>4. Distorsión angular entre ejes $1$ y $2$:</strong></p>
+            <div class="final-answer">$$\gamma_{12} = 2\varepsilon_{12} = +4\times 10^{-4}\ \text{rad} \approx 0{,}023^\circ \quad (\text{el ángulo recto se cierra})$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Todos los términos de $[M]$ son del orden de $10^{-4} \ll 1$, lo que valida la teoría lineal. El signo negativo de $\omega_3 = -3\times 10^{-4}\ \text{rad}$ indica una rotación rígida horaria alrededor del eje $3$. El término $\varepsilon_V > 0$ confirma que el elemento aumenta ligeramente de volumen, y $\gamma_{12} = -\mathrm{d}\theta_{12} > 0$ significa que el ángulo recto entre los ejes $1$ y $2$ disminuye en $4\times 10^{-4}\ \text{rad}$.</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 2</h4>
+          <details>
+            <summary>1. Si un sólido gira rígidamente $90^\circ$ sin deformarse, ¿cuánto vale $[C]$? ¿Y cuánto vale $[\varepsilon]$?</summary>
+            <div class="quiz-ans">En una rotación rígida pura, $[F] = [R]$ es ortogonal, por lo que $[C] = [R]^T[R] = [I]$ y $[E] = [0]$ (detecta correctamente deformación nula). En cambio, el tensor infinitesimal $[\varepsilon] = \frac{1}{2}([M]+[M]^T)$ <strong>fallaría</strong> y daría deformaciones ficticias no nulas porque un giro de $90^\circ$ viola la hipótesis de pequeños desplazamientos.</div>
+          </details>
+          <details>
+            <summary>2. ¿Qué significado físico tienen los autovectores del tensor $[\varepsilon]$?</summary>
+            <div class="quiz-ans">Son las tres <strong>direcciones principales de deformación</strong>: fibras inicialmente ortogonales que únicamente se alargan o acortan sin experimentar distorsión angular ($g = 0$), por lo que siguen siendo mutuamente perpendiculares después de la deformación.</div>
+          </details>
+          <details>
+            <summary>3. ¿Cuándo es necesaria la parte convectiva $\mathbf{v}\cdot\nabla G$ en la derivada material?</summary>
+            <div class="quiz-ans">Cuando la magnitud $G$ está expresada en <strong>coordenadas Eulerianas</strong> $G(\mathbf{x}, t)$. En coordenadas Lagrangianas $G(\mathbf{X}, t)$, la partícula ya está identificada por $\mathbf{X}$ fijo y basta la derivada parcial $\partial G/\partial t$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 2 — Cinemàtica del Medi Continu
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Gradientes y deformación finita</h4>
+            <ul>
+              <li>$[M] = [\partial u_i/\partial X_j]$; $[F] = [I] + [M] = [\partial x_i/\partial X_j]$; $J = \det[F] = \mathrm{d}V/\mathrm{d}V_0 > 0$.</li>
+              <li><strong>Cauchy–Green:</strong> $[C] = [F]^T[F] = [U]^2$ (elimina rotación $[R]$).</li>
+              <li><strong>Green–Lagrange:</strong> $[E] = \frac{1}{2}([C]-[I])$.</li>
+              <li>$\lambda = \sqrt{\mathbf{N}^T[C]\mathbf{N}}$; $\cos\varphi = \frac{\mathbf{N}'^T[C]\mathbf{N}}{\lambda\lambda'}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Derivada material</h4>
+            <ul>
+              <li><strong>Lagrangiana:</strong> $\frac{\mathrm{D}G}{\mathrm{D}t} = \left.\frac{\partial G}{\partial t}\right|_{\mathbf{X}}$.</li>
+              <li><strong>Euleriana:</strong> $\frac{\mathrm{D}G}{\mathrm{D}t} = \frac{\partial G}{\partial t} + \mathbf{v}\cdot\nabla G$.</li>
+              <li>$\mathbf{v} = \mathrm{D}\mathbf{x}/\mathrm{D}t = \mathrm{D}\mathbf{u}/\mathrm{D}t$; $\mathbf{a} = \mathrm{D}\mathbf{v}/\mathrm{D}t$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Teoría infinitesimal ($|\partial u_i/\partial X_j| \ll 1$)</h4>
+            <ul>
+              <li>$[M] = [\varepsilon] + [\Omega]$; $\varepsilon_{ij} = \frac{1}{2}(u_{i,j}+u_{j,i})$; $\Omega_{ij} = \frac{1}{2}(u_{i,j}-u_{j,i})$.</li>
+              <li>$\mathbf{d} = [\varepsilon]\mathbf{N}$; $\varepsilon = \mathbf{N}^T[\varepsilon]\mathbf{N}$; $g = \mathbf{N}^T[\varepsilon]\mathbf{N}_\perp = \sqrt{d^2-\varepsilon^2}$.</li>
+              <li>$\gamma_{ij} = -\mathrm{d}\theta_{ij} = 2\varepsilon_{ij}$ (¡ojo con el factor $2$!).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Principales, volumen y compatibilidad</h4>
+            <ul>
+              <li>VAPs/VEPs de $[\varepsilon]$: $\varepsilon_I \ge \varepsilon_{II} \ge \varepsilon_{III}$ con $g = 0$.</li>
+              <li>$\varepsilon_V = \mathrm{tr}[\varepsilon] = 3\varepsilon_0$; $[\varepsilon] = [\varepsilon_0] + [e]$ ($\mathrm{tr}[e] = 0$).</li>
+              <li><strong>Compatibilidad (Saint-Venant):</strong> 6 EDP de 2.º orden para garantizar que $[\varepsilon]$ proviene de un campo continuo $\mathbf{u}$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 3.2 — Equilibrio y Cercles de Mohr | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · ETSEIB (UPC)</span>
+      <h2>Tema 3.2<br/>Cercles de Mohr</h2>
+      <p>Contorno, equilibrio, Mohr 3D y 2D</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-0">0. Nomenclatura y convenios</a></li>
+      <li><a href="#sec-1">1. Condiciones de contorno</a></li>
+      <li><a href="#sec-2">2. Ecuaciones de equilibrio interno</a></li>
+      <li>
+        <a href="#sec-3">3. Círculos de Mohr 3D</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Los tres círculos y $|\tau_{\text{máx}}|$</a></li>
+          <li><a href="#s3-2">3.2 Estados elementales y ejemplos</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Estudio bidimensional (Mohr 2D)</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Convenio de signos y fórmulas</a></li>
+          <li><a href="#s4-2">4.2 Problemas resueltos ETSEIB</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Tema 3.2</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Condiciones de Contorno, Equilibrio y Círculos de Mohr</h1>
+        <p class="doc-subtitle">Equilibrio en la frontera ($\mathbf{f}=[\sigma]\mathbf{n}$), ecuaciones diferenciales de equilibrio interno ($\operatorname{div}[\sigma]+\mathbf{b}=\rho\mathbf{a}$), representación gráfica en 3D y convenio exacto del Círculo de Mohr 2D.</p>
+      </header>
+
+      <!-- SECCIÓN 0 -->
+      <section id="sec-0">
+        <h2 class="sec-title"><span class="sec-num">00</span> Nomenclatura y convenios (UPC)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Significado y convenio ETSEIB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$(I, II, III)$</td>
+                <td>Direcciones principales ordenadas: $\sigma_I \ge \sigma_{II} \ge \sigma_{III}$.</td>
+              </tr>
+              <tr>
+                <td>$R_1, R_2, R_3$</td>
+                <td>Radios de los tres círculos principales: $R_1 = \frac{\sigma_{II}-\sigma_{III}}{2}$, $R_2 = \frac{\sigma_I-\sigma_{III}}{2}$, $R_3 = \frac{\sigma_I-\sigma_{II}}{2}$.</td>
+              </tr>
+              <tr>
+                <td>$\tau_{\text{máx}}$</td>
+                <td>Tensión tangencial máxima absoluta en 3D: $|\tau_{\text{máx}}| = R_2 = \frac{\sigma_I - \sigma_{III}}{2}$ (¡puede ser mayor que el radio del círculo plano!).</td>
+              </tr>
+              <tr>
+                <td><strong>Convenio Mohr 2D</strong></td>
+                <td>Cara $+1$ en $(\sigma_{11}, +\sigma_{12})$; cara $+2$ en $(\sigma_{22}, -\sigma_{12})$. Un giro físico $+\theta_1$ (antihorario) equivale a $-2\theta_1$ (horario) en Mohr.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Condiciones de contorno ($\mathbf{f} = [\sigma]\mathbf{n}$)</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Equilibrio en la piel del sólido</div>
+          <p>Sobre la superficie exterior de un sólido actúan fuerzas externas por unidad de área $\mathbf{f}$ (presión de fluido, contacto, cargas distribuidas). Aislado un tetraedro infinitesimal apoyado en la frontera exterior de normal saliente $\mathbf{n}$, el equilibrio de fuerzas obliga a que el vector tensión interno iguale exactamente la fuerza superficial aplicada $\mathbf{f}$.</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Condiciones de contorno en tensiones (<span class="cat-term">condicions de contorn</span>)</span>
+          $$\mathbf{f} = [\sigma]\mathbf{n} \iff \begin{cases} f_1 = \sigma_{11}n_1 + \sigma_{12}n_2 + \sigma_{13}n_3 \\ f_2 = \sigma_{12}n_1 + \sigma_{22}n_2 + \sigma_{23}n_3 \\ f_3 = \sigma_{13}n_1 + \sigma_{23}n_2 + \sigma_{33}n_3 \end{cases}$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 3.4 — Fuerza superficial en el contorno</h3>
+            <span class="problem-points">Contorno</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>En un punto de la frontera exterior de normal saliente $\mathbf{n} = \{0{,}8,\ 0{,}6,\ 0\}^T$, el tensor tensión vale $[\sigma] = \begin{bmatrix} 50 & 10 & 0 \\ 10 & -20 & 0 \\ 0 & 0 & 30 \end{bmatrix}\ \text{MPa}$. Determina el vector de fuerza superficial $\mathbf{f}$ necesario para mantener el equilibrio.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <div class="final-answer">$$\mathbf{f} = [\sigma]\mathbf{n} = \begin{bmatrix} 50 & 10 & 0 \\ 10 & -20 & 0 \\ 0 & 0 & 30 \end{bmatrix}\begin{Bmatrix} 0{,}8 \\ 0{,}6 \\ 0 \end{Bmatrix} = \begin{Bmatrix} 50(0{,}8)+10(0{,}6) \\ 10(0{,}8)-20(0{,}6) \\ 0 \end{Bmatrix} = \begin{Bmatrix} 46 \\ -4 \\ 0 \end{Bmatrix}\ \text{MPa}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Si una cara de la frontera está <em>libre de cargas</em> ($\mathbf{f}=\mathbf{0}$), entonces $[\sigma]\mathbf{n}=\mathbf{0}$, lo cual impone que la normal $\mathbf{n}$ es automáticamente una dirección principal con tensión principal nula ($\sigma = 0$).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Condiciones de equilibrio interno</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>Si las tensiones fueran constantes en todas las caras opuestas de un cubito diferencial interior, todas las fuerzas superficiales se cancelarían entre sí y el cubito no podría equilibrar su peso propio $\mathbf{b}$ ni acelerar según $\rho\mathbf{a}$. Por tanto, la variación espacial de $[\sigma]$ (su <strong>divergencia</strong>) debe compensar exactamente a $\mathbf{b}$ y $\rho\mathbf{a}$.</p>
+        </div>
+
+        <p>Aplicando el Teorema de la Divergencia de Gauss a $\int_S [\sigma]\mathbf{n}\,\mathrm{d}S + \int_V \mathbf{b}\,\mathrm{d}V = \int_V \rho\mathbf{a}\,\mathrm{d}V$ (o sumando fuerzas en un paralelepípedo $\mathrm{d}x_1\mathrm{d}x_2\mathrm{d}x_3$), se obtienen las <strong>ecuaciones diferenciales de equilibrio</strong> (2.ª ley de Newton local):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones de equilibrio en un punto interior</span>
+          $$\operatorname{div}[\sigma] + \mathbf{b} = \rho\mathbf{a} \qquad\qquad (\text{Equilibrio estático: } \operatorname{div}[\sigma] + \mathbf{b} = \mathbf{0})$$
+          $$\begin{cases} \dfrac{\partial \sigma_{11}}{\partial x_1} + \dfrac{\partial \sigma_{12}}{\partial x_2} + \dfrac{\partial \sigma_{13}}{\partial x_3} + b_1 = \rho a_1 \\[8pt] \dfrac{\partial \sigma_{12}}{\partial x_1} + \dfrac{\partial \sigma_{22}}{\partial x_2} + \dfrac{\partial \sigma_{23}}{\partial x_3} + b_2 = \rho a_2 \\[8pt] \dfrac{\partial \sigma_{13}}{\partial x_1} + \dfrac{\partial \sigma_{23}}{\partial x_2} + \dfrac{\partial \sigma_{33}}{\partial x_3} + b_3 = \rho a_3 \end{cases}$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad 3.6 — Equilibrio + contorno para hallar $\sigma_{12}$ (Test ETSEIB)</h3>
+            <span class="problem-points">Equilibrio estático</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un campo de tensiones independiente de $x_3$ actúa en equilibrio estático sin fuerzas de volumen ($\mathbf{b}=\mathbf{0}$): $[\sigma] = \begin{bmatrix} x_1+x_2 & \sigma_{12} & 0 \\ \sigma_{12} & x_1-x_2 & 0 \\ 0 & 0 & x_2 \end{bmatrix}$. Sabiendo que sobre el plano $x_1 = 0$ (normal $\mathbf{n}=\{1,0,0\}^T$) actúa $\mathbf{t}_{(x_1=0)} = \{x_2,\ 1-x_2,\ 0\}^T$, determina la función $\sigma_{12}(x_1, x_2)$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Ecuaciones de equilibrio ($\mathbf{b}=\mathbf{0}$, $\partial/\partial x_3 = 0$):</strong></p>
+            <p>$$\frac{\partial(x_1+x_2)}{\partial x_1} + \frac{\partial\sigma_{12}}{\partial x_2} = 0 \implies 1 + \frac{\partial\sigma_{12}}{\partial x_2} = 0 \implies \sigma_{12} = -x_2 + g(x_1)$$</p>
+            <p>$$\frac{\partial\sigma_{12}}{\partial x_1} + \frac{\partial(x_1-x_2)}{\partial x_2} = 0 \implies g'(x_1) - 1 = 0 \implies g(x_1) = x_1 + C \implies \sigma_{12} = x_1 - x_2 + C$$</p>
+            <p><strong>2. Condición de contorno en $x_1 = 0$:</strong></p>
+            <p>$$\mathbf{t}_{(x_1=0)} = [\sigma]_{x_1=0}\begin{Bmatrix} 1 \\ 0 \\ 0 \end{Bmatrix} = \begin{Bmatrix} x_2 \\ \sigma_{12}(0,x_2) \\ 0 \end{Bmatrix} = \begin{Bmatrix} x_2 \\ 1-x_2 \\ 0 \end{Bmatrix} \implies -x_2 + C = 1 - x_2 \implies C = 1$$</p>
+            <div class="final-answer">$$\sigma_{12}(x_1, x_2) = x_1 - x_2 + 1$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al integrar derivadas parciales, la constante de integración respecto a $x_2$ es una <em>función</em> $g(x_1)$, no un número. La segunda ecuación diferencial determina $g'(x_1)$ y la condición de contorno fija la constante final $C$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Los Círculos de Mohr 3D (<span class="cat-term">cercles de Mohr</span>)</h2>
+
+        <h3 id="s3-1">3.1. Representación plana $(\sigma, \tau)$ de un estado de tensión 3D</h3>
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>En lugar de dibujar en 3D el Elipsoide de Lamé, Otto Mohr representó las componentes intrínsecas $(\sigma, \tau)$ de cualquier plano que pasa por $p$ en un diagrama plano. Todos los infinitos planos del espacio caen dentro de la región delimitada entre <strong>tres circunferencias</strong> definidas exclusivamente por $\sigma_I \ge \sigma_{II} \ge \sigma_{III}$.</p>
+        </div>
+
+        <p>En la base principal $(I, II, III)$, eliminando sucesivamente dos cosenos directores al cuadrado del sistema $\{t^2 = \sigma^2+\tau^2 = \sum \sigma_k^2 n_k^2,\ \sigma = \sum \sigma_k n_k^2,\ 1 = \sum n_k^2\}$ se obtienen tres circunferencias centradas en el eje $\sigma$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Radios de los 3 círculos de Mohr y tensión tangencial máxima absoluta</span>
+          $$R_1 = \frac{\sigma_{II}-\sigma_{III}}{2}\ (n_1=0), \qquad R_2 = \frac{\sigma_I-\sigma_{III}}{2}\ (n_2=0), \qquad R_3 = \frac{\sigma_I-\sigma_{II}}{2}\ (n_3=0)$$
+          $$|\tau_{\text{máx}}| = R_2 = \frac{\sigma_I - \sigma_{III}}{2} \quad \text{en el plano bisector de } I \text{ y } III\ (\hat{\alpha}=\hat{\gamma}=45^\circ,\ n_2=0), \quad \text{con } \sigma = \frac{\sigma_I + \sigma_{III}}{2}$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 640 230" width="620" height="222" xmlns="http://www.w3.org/2000/svg" aria-label="Círculos de Mohr 3D y casos elementales">
+            <defs>
+              <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+              <marker id="amr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+            </defs>
+            <!-- Mohr 3D izquierda -->
+            <text x="175" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Círculos de Mohr 3D (región de estados)</text>
+            <!-- Círculo mayor sombreado -->
+            <circle cx="195" cy="122" r="88" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>
+            <!-- Dos círculos interiores blancos -->
+            <circle cx="151" cy="122" r="44" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="239" cy="122" r="44" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Ejes -->
+            <line x1="65" y1="122" x2="310" y2="122" stroke="#334155" stroke-width="1.6" marker-end="url(#am)"/>
+            <line x1="132" y1="215" x2="132" y2="30" stroke="#334155" stroke-width="1.6" marker-end="url(#am)"/>
+            <text x="315" y="126" font-size="13" font-weight="700" fill="#0f172a">σ</text>
+            <text x="138" y="34" font-size="13" font-weight="700" fill="#0f172a">τ</text>
+            <!-- Puntos principales -->
+            <circle cx="107" cy="122" r="3.5" fill="#2563eb"/>
+            <circle cx="195" cy="122" r="3.5" fill="#2563eb"/>
+            <circle cx="283" cy="122" r="3.5" fill="#2563eb"/>
+            <text x="95" y="138" font-size="11.5" font-weight="700" fill="#1e3a8a">σIII</text>
+            <text x="188" y="138" font-size="11.5" font-weight="700" fill="#1e3a8a">σII</text>
+            <text x="285" y="138" font-size="11.5" font-weight="700" fill="#1e3a8a">σI</text>
+            <!-- Tau max -->
+            <circle cx="195" cy="34" r="4" fill="#dc2626"/>
+            <line x1="195" y1="122" x2="195" y2="38" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="203" y="42" font-size="11.5" font-weight="700" fill="#dc2626">|τmáx| = (σI−σIII)/2</text>
+
+            <!-- Derecha: 4 casos elementales (mini-diagramas) -->
+            <text x="490" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Cuatro estados elementales</text>
+            <!-- 1. Tracción pura -->
+            <g transform="translate(375,32)">
+              <text x="52" y="10" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Tracción pura</text>
+              <line x1="8" y1="52" x2="100" y2="52" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="34" y1="82" x2="34" y2="20" stroke="#64748b" stroke-width="1.2"/>
+              <circle cx="58" cy="52" r="24" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <circle cx="34" cy="52" r="2.8" fill="#0f172a"/>
+              <circle cx="82" cy="52" r="2.8" fill="#dc2626"/>
+              <text x="84" y="65" font-size="10" fill="#dc2626">σI</text>
+            </g>
+            <!-- 2. Compresión pura -->
+            <g transform="translate(505,32)">
+              <text x="52" y="10" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Compresión pura</text>
+              <line x1="8" y1="52" x2="100" y2="52" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="74" y1="82" x2="74" y2="20" stroke="#64748b" stroke-width="1.2"/>
+              <circle cx="50" cy="52" r="24" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <circle cx="74" cy="52" r="2.8" fill="#0f172a"/>
+              <circle cx="26" cy="52" r="2.8" fill="#dc2626"/>
+              <text x="10" y="65" font-size="10" fill="#dc2626">σIII</text>
+            </g>
+            <!-- 3. Cizallamiento puro -->
+            <g transform="translate(375,130)">
+              <text x="52" y="10" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Cizallamiento puro</text>
+              <line x1="8" y1="52" x2="100" y2="52" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="54" y1="84" x2="54" y2="18" stroke="#64748b" stroke-width="1.2"/>
+              <circle cx="54" cy="52" r="26" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <circle cx="41" cy="52" r="13" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+              <circle cx="67" cy="52" r="13" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="82" y="64" font-size="10" fill="#1e3a8a">+τ</text>
+              <text x="16" y="64" font-size="10" fill="#1e3a8a">−τ</text>
+            </g>
+            <!-- 4. Hidrostático -->
+            <g transform="translate(505,130)">
+              <text x="52" y="10" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Hidrostático (τ=0)</text>
+              <line x1="8" y1="52" x2="100" y2="52" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="74" y1="84" x2="74" y2="18" stroke="#64748b" stroke-width="1.2"/>
+              <circle cx="42" cy="52" r="4.5" fill="#2563eb"/>
+              <text x="42" y="70" text-anchor="middle" font-size="10" fill="#1e3a8a">σI = σII = σIII</text>
+            </g>
+          </svg>
+          <figcaption><strong>Figura 3.2.</strong> Izquierda: región de estados $(\sigma,\tau)$ en Mohr 3D y localización de $|\tau_{\text{máx}}|$. Derecha: círculos de Mohr para tracción pura, compresión pura, cortante pura y compresión hidrostática.</figcaption>
+        </figure>
+
+        <h3 id="s3-2">3.2. Trampa clásica en tensión plana: $\tau_{\text{máx}}$ 3D vs. 2D</h3>
+        <div class="box box-error">
+          <div class="box-title">Error crítico de examen en tensión plana ($\sigma_{3^*} = 0$)</div>
+          <p>En un estado plano de tensión ($\sigma_{3^*} = 0$), si las dos tensiones principales del plano $\sigma_{1^*}$ y $\sigma_{2^*}$ tienen el <strong>mismo signo</strong> (ambas tracción o ambas compresión), el cero es uno de los extremos ($\sigma_{III}=0$ o $\sigma_I=0$). Por tanto, el círculo mayor 3D pasa por el origen y <strong>$|\tau_{\text{máx}}|$ en 3D es estrictamente mayor que el radio del círculo plano 1–2</strong>.</p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad 3.9 — Estado plano de tensión y $\tau_{\text{máx}}$ en 3D</h3>
+            <span class="problem-points">Mohr 3D vs 2D</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Obtén las tensiones principales ordenadas y la tensión tangencial máxima absoluta $|\tau_{\text{máx}}|$ para el estado plano de tensión ($\sigma_{3^*}=0$) dado por $[\sigma]_{1,2} = \begin{bmatrix} 2 & -0{,}5 \\ -0{,}5 & 1 \end{bmatrix}\ \text{MPa}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Centro y radio del círculo plano (1–2):</strong></p>
+            <p>$$C = \frac{2+1}{2} = 1{,}5\ \text{MPa}, \qquad R = \sqrt{\left(\frac{2-1}{2}\right)^2 + (-0{,}5)^2} = \sqrt{0{,}25 + 0{,}25} = \frac{\sqrt{2}}{2} \approx 0{,}707\ \text{MPa}$$</p>
+            <p><strong>2. Tensiones principales ordenadas (incluyendo $\sigma_{3^*}=0$):</strong></p>
+            <p>$$\sigma_I = 1{,}5 + 0{,}707 = 2{,}207\ \text{MPa}, \qquad \sigma_{II} = 1{,}5 - 0{,}707 = 0{,}793\ \text{MPa}, \qquad \sigma_{III} = 0\ \text{MPa}$$</p>
+            <p><strong>3. Tensión tangencial máxima absoluta 3D (círculo mayor $I$–$III$):</strong></p>
+            <div class="final-answer">$$|\tau_{\text{máx}}| = \frac{\sigma_I - \sigma_{III}}{2} = \frac{2{,}207 - 0}{2} \approx 1{,}104\ \text{MPa}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Fíjate en la diferencia: el radio del círculo plano era solo $R = 0{,}707\ \text{MPa}$, pero la máxima cortante real del sólido es $1{,}104\ \text{MPa}$ y actúa sobre los planos a $45^\circ$ entre las direcciones $I$ y $III$ (es decir, planos inclinados $45^\circ$ fuera del plano de la chapa).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Estudio bidimensional de tensiones (Mohr 2D)</h2>
+
+        <h3 id="s4-1">4.1. Convenio de signos y fórmulas inmediatas</h3>
+        <p>Cuando el eje $3$ es dirección principal ($\sigma_{13}=\sigma_{23}=0$, $\sigma_{33}=\sigma_{3^*}$) y cortamos por planos de normal contenida en el plano $1$–$2$ ($n_3=0$), el problema se reduce a una matriz $2\times 2$ y un único círculo de Mohr 2D:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Convenio ETSEIB del Círculo de Mohr 2D y fórmulas analíticas</span>
+          $$\text{Cara }+1 \longrightarrow \text{Punto }1 = (\sigma_{11},\ +\sigma_{12}), \qquad \text{Cara }+2 \longrightarrow \text{Punto }2 = (\sigma_{22},\ -\sigma_{12})$$
+          $$\text{Giro físico } +\theta_1\ (\text{antihorario}) \iff \text{Giro } -2\theta_1\ (\text{horario en Mohr})$$
+          $$\sigma_{1^*,2^*} = \frac{\sigma_{11}+\sigma_{22}}{2} \pm \sqrt{\left(\frac{\sigma_{11}-\sigma_{22}}{2}\right)^2 + \sigma_{12}^2}, \qquad \tan\theta_{1\text{-}1^*} = \frac{\sigma_{12}}{\sigma_{11}-\sigma_{2^*}}$$
+          $$\sigma_{11} = \frac{\sigma_{1^*}+\sigma_{2^*}}{2} + \frac{\sigma_{1^*}-\sigma_{2^*}}{2}\cos 2\theta_1, \qquad \sigma_{22} = \frac{\sigma_{1^*}+\sigma_{2^*}}{2} - \frac{\sigma_{1^*}-\sigma_{2^*}}{2}\cos 2\theta_1, \qquad \sigma_{12} = -\frac{\sigma_{1^*}-\sigma_{2^*}}{2}\sin 2\theta_1$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 620 215" width="600" height="208" xmlns="http://www.w3.org/2000/svg" aria-label="Correspondencia entre el Círculo de Mohr 2D y los ejes principales">
+            <defs>
+              <marker id="am2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+              <marker id="ao2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/></marker>
+            </defs>
+            <!-- Mohr 2D -->
+            <text x="165" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Círculo de Mohr 2D</text>
+            <line x1="40" y1="118" x2="295" y2="118" stroke="#334155" stroke-width="1.6" marker-end="url(#am2)"/>
+            <line x1="72" y1="205" x2="72" y2="30" stroke="#334155" stroke-width="1.6" marker-end="url(#am2)"/>
+            <text x="300" y="122" font-size="13" font-weight="700">σ</text>
+            <text x="78" y="34" font-size="13" font-weight="700">τ</text>
+            <circle cx="172" cy="118" r="76" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <!-- Diámetro 1-2 -->
+            <line x1="138" y1="50" x2="206" y2="186" stroke="#2563eb" stroke-width="2"/>
+            <circle cx="138" cy="50" r="4" fill="#dc2626"/>
+            <circle cx="206" cy="186" r="4" fill="#dc2626"/>
+            <circle cx="248" cy="118" r="4" fill="#ea580c"/>
+            <circle cx="96" cy="118" r="4" fill="#ea580c"/>
+            <text x="122" y="42" font-size="11.5" font-weight="700" fill="#dc2626">1 (σ₁₁, +σ₁₂)</text>
+            <text x="212" y="192" font-size="11.5" font-weight="700" fill="#dc2626">2 (σ₂₂, −σ₁₂)</text>
+            <text x="253" y="112" font-size="12" font-weight="700" fill="#ea580c">σI</text>
+            <text x="77" y="112" font-size="12" font-weight="700" fill="#ea580c">σII</text>
+            <!-- Arco -2theta1 -->
+            <path d="M 157 88 A 34 34 0 0 1 206 118" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#ao2)"/>
+            <text x="200" y="88" font-size="12" font-weight="700" fill="#ea580c">−2θ₁</text>
+
+            <!-- Elemento físico -->
+            <text x="475" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Orientación física (ejes 1,2 → I,II)</text>
+            <line x1="380" y1="125" x2="570" y2="125" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#am2)"/>
+            <line x1="475" y1="195" x2="475" y2="42" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#am2)"/>
+            <text x="576" y="129" font-size="12.5" font-weight="700" fill="#2563eb">1</text>
+            <text x="480" y="44" font-size="12.5" font-weight="700" fill="#2563eb">2</text>
+            <rect x="442" y="92" width="66" height="66" fill="#eff6ff" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Ejes principales rotados +theta1 -->
+            <line x1="420" y1="172" x2="532" y2="75" stroke="#ea580c" stroke-width="2.2" marker-end="url(#ao2)"/>
+            <line x1="522" y1="180" x2="428" y2="72" stroke="#ea580c" stroke-width="2.2" marker-end="url(#ao2)"/>
+            <text x="536" y="72" font-size="12.5" font-weight="700" fill="#ea580c">I</text>
+            <text x="415" y="68" font-size="12.5" font-weight="700" fill="#ea580c">II</text>
+            <path d="M 526 125 A 51 51 0 0 0 513 92" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#ao2)"/>
+            <text x="534" y="108" font-size="12" font-weight="700" fill="#ea580c">+θ₁</text>
+          </svg>
+          <figcaption><strong>Figura 3.3.</strong> Regla de oro de Mohr 2D (convenio ETSEIB): si en Mohr se gira $-2\theta_1$ (en sentido horario) del punto $1$ al eje principal $\sigma_I$, en la pieza física se gira $+\theta_1$ (en sentido antihorario) del eje $1$ al eje $I$.</figcaption>
+        </figure>
+
+        <h3 id="s4-2">4.2. Problema tipo examen resuelto</h3>
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad 3.12 — Chapa hexagonal en estado plano (Examen ETSEIB)</h3>
+            <span class="problem-points">Mohr 2D completo</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una chapa hexagonal regular de acero sufre un estado tensional plano ($\sigma_{3^*}=0$) y constante. Se sabe que: (i) sobre el lado horizontal superior ($\mathbf{n}_2=\{0,1,0\}^T$) la tensión normal es nula y la tangencial vale $100\ \text{N/mm}^2$ hacia la derecha; (ii) sobre el lado inclinado superior derecho ($\mathbf{n}_{\text{sd}}=\{\cos 30^\circ, \sin 30^\circ, 0\}^T$) actúa la tensión tangencial máxima en el plano. Determina el círculo de Mohr, las tensiones y direcciones principales, y el tensor $[\sigma]$ en ejes horizontal–vertical $(1,2,3)$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Construcción del círculo de Mohr:</strong> en la cara superior ($\mathbf{n}_2=\{0,1\}^T$), $\mathbf{t}_2 = \{100,\ 0\}^T \implies \sigma_{22}=0,\ \sigma_{12}=100\ \text{MPa}$. Según el convenio ETSEIB, el punto $2$ se sitúa en $(0,\ -100)$.</p>
+            <p>De $\mathbf{n}_2$ ($90^\circ$) a $\mathbf{n}_{\text{sd}}$ ($30^\circ$) giramos $60^\circ$ en sentido horario en la pieza, luego en Mohr giramos $120^\circ$ en sentido <strong>antihorario</strong> o, con el convenio de signos, el punto de $\tau_{\text{máx}}$ queda a $+90^\circ$ del centro, situando el punto $2$ a $210^\circ$:</p>
+            <p>$$R\sin 210^\circ = -\frac{R}{2} = -100 \implies R = 200\ \text{N/mm}^2, \qquad C + R\cos 210^\circ = C - 100\sqrt{3} = 0 \implies C = 100\sqrt{3} \approx 173{,}21\ \text{N/mm}^2$$</p>
+            <p><strong>2. Tensiones y direcciones principales:</strong></p>
+            <p>$$\sigma_I = 100\sqrt{3}+200 \approx 373{,}21\ \text{MPa}, \qquad \sigma_{II} = 0\ \text{MPa}, \qquad \sigma_{III} = 100\sqrt{3}-200 \approx -26{,}79\ \text{MPa}$$</p>
+            <p>Como el punto $2$ está a $210^\circ$, el punto $1$ está a $30^\circ$; girar $-30^\circ$ horario hasta $\sigma_I$ equivale a un giro físico de $\theta_1 = +15^\circ$ antihorario desde el eje $1$ horizontal: $\mathbf{n}_I = \{\cos 15^\circ, \sin 15^\circ, 0\}^T$.</p>
+            <p><strong>3. Tensor $[\sigma]$ en $(1,2,3)$:</strong> como $\sigma_{11}+\sigma_{22} = 2C = 200\sqrt{3}$ y $\sigma_{22}=0$, resulta $\sigma_{11} = 200\sqrt{3} \approx 346{,}41\ \text{MPa}$:</p>
+            <div class="final-answer">$$[\sigma]_{1,2,3} = \begin{bmatrix} 200\sqrt{3} & 100 & 0 \\ 100 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{MPa}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Observa cómo la geometría del círculo de Mohr resuelve en tres líneas un problema que analíticamente exigiría sistemas trigonométricos largos. Además, como $\sigma_I > 0$ y $\sigma_{III} < 0$ tienen signos opuestos, el cero queda <em>entre</em> ambas ($\sigma_{II}=0$) y en este caso $|\tau_{\text{máx}}|$ en 3D coincide exactamente con el radio plano $R = 200\ \text{MPa}$.</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 3.2</h4>
+          <details>
+            <summary>1. ¿Cuántos planos en un punto $p$ tienen como tensión normal el valor $\sigma_0 = \mathrm{tr}[\sigma]/3$?</summary>
+            <div class="quiz-ans"><strong>Infinitos</strong> (Activitat 3.7 ETSEIB). En el diagrama de Mohr 3D, la recta vertical $\sigma = \sigma_0$ corta la región sombreada de estados posibles en un segmento continuo de infinitos puntos $(\sigma_0, \tau)$; los 8 planos octaédricos son solo un caso particular de máxima simetría.</div>
+          </details>
+          <details>
+            <summary>2. En tensión plana ($\sigma_{3^*}=0$), ¿cuándo coincide $|\tau_{\text{máx}}|$ 3D con el radio $R$ del círculo 1–2?</summary>
+            <div class="quiz-ans">Únicamente cuando las dos tensiones principales del plano tienen <strong>signos opuestos</strong> (o una de ellas es nula), ya que entonces $\sigma_{II} = 0$ queda entre $\sigma_I > 0$ y $\sigma_{III} < 0$.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 3.2 — Equilibrio y Cercles de Mohr
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Contorno y equilibrio</h4>
+            <ul>
+              <li><strong>Contorno:</strong> $\mathbf{f} = [\sigma]\mathbf{n}$ sobre la frontera exterior.</li>
+              <li><strong>Equilibrio interno:</strong> $\operatorname{div}[\sigma] + \mathbf{b} = \rho\mathbf{a}$ ($\mathbf{0}$ en estática).</li>
+              <li>Cara libre ($\mathbf{f}=\mathbf{0}$) $\implies \mathbf{n}$ es dirección principal con $\sigma=0$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Círculos de Mohr 3D</h4>
+            <ul>
+              <li>Ordena siempre $\sigma_I \ge \sigma_{II} \ge \sigma_{III}$.</li>
+              <li>$|\tau_{\text{máx}}| = \frac{\sigma_I - \sigma_{III}}{2}$ (plano a $45^\circ$ entre $I$ y $III$).</li>
+              <li><strong>Analogía deformaciones:</strong> $\mathbf{t}\leftrightarrow\mathbf{d}$, $\sigma\leftrightarrow\varepsilon$, $\tau\leftrightarrow g$, $|g_{\text{máx}}| = \frac{\varepsilon_I - \varepsilon_{III}}{2}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Convenio Mohr 2D (ETSEIB)</h4>
+            <ul>
+              <li>Cara $+1 \to (\sigma_{11}, +\sigma_{12})$; Cara $+2 \to (\sigma_{22}, -\sigma_{12})$.</li>
+              <li>Giro físico $+\theta_1$ (antihorario) $\leftrightarrow$ giro $-2\theta_1$ (horario) en Mohr.</li>
+              <li>$C = \frac{\sigma_{11}+\sigma_{22}}{2}$, $R = \sqrt{(\frac{\sigma_{11}-\sigma_{22}}{2})^2+\sigma_{12}^2}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Alerta tensión plana ($\sigma_{3^*}=0$)</h4>
+            <ul>
+              <li>Si $\sigma_{1^*}\cdot\sigma_{2^*} > 0$ (mismo signo): $|\tau_{\text{máx}}|_{3\text{D}} = \frac{\max(|\sigma_{1^*}|,|\sigma_{2^*}|)}{2} > R$.</li>
+              <li>$\tan\theta_{1\text{-}1^*} = \frac{\sigma_{12}}{\sigma_{11}-\sigma_{2^*}}$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

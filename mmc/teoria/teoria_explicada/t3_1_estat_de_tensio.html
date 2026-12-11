@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 3.1 — L'Estat de Tensió | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · ETSEIB (UPC)</span>
+      <h2>Tema 3.1<br/>L'Estat de Tensió</h2>
+      <p>Vector tensión, tensor $[\sigma]$ y octaédricas</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-0">0. Nomenclatura y convenios</a></li>
+      <li>
+        <a href="#sec-1">1. El vector tensión $\mathbf{t}$</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Definición e hipótesis de Cauchy</a></li>
+          <li><a href="#s1-2">1.2 Acción–reacción y $(\sigma, \tau)$</a></li>
+          <li><a href="#s1-3">1.3 Elipsoide de Lamé</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. El tensor tensión $[\sigma]$</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Tetraedro de Cauchy</a></li>
+          <li><a href="#s2-2">2.2 Reciprocidad ($\sigma_{ij}=\sigma_{ji}$)</a></li>
+          <li><a href="#s2-3">2.3 Principales e invariantes</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Esférica, desviadora y octaédricas</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Descomposición $[\sigma]=[\sigma_0]+[s]$</a></li>
+          <li><a href="#s3-2">3.2 Tensiones octaédricas $(\sigma_0, \tau_0)$</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Tema 3.1</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>El Estado de Tensión en un Punto</h1>
+        <p class="doc-subtitle">Vector tensión y componentes intrínsecas $(\sigma, \tau)$, tetraedro de Cauchy y tensor simétrico $[\sigma]$, tensiones y direcciones principales, invariantes y descomposición esférica–desviadora.</p>
+      </header>
+
+      <!-- SECCIÓN 0 -->
+      <section id="sec-0">
+        <h2 class="sec-title"><span class="sec-num">00</span> Nomenclatura y convenios de signos (UPC)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Significado y convenio en ETSEIB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$(1,2,3)$</td>
+                <td>Ejes cartesianos de referencia (triedro directo ortonormal).</td>
+              </tr>
+              <tr>
+                <td>$(1^*,2^*,3^*)$</td>
+                <td>Base ortogonal de direcciones principales (VEPs de $[\sigma]$) sin ordenación fijada.</td>
+              </tr>
+              <tr>
+                <td>$(I, II, III)$</td>
+                <td>Direcciones principales ordenadas algebraicamente: $\sigma_I \ge \sigma_{II} \ge \sigma_{III}$.</td>
+              </tr>
+              <tr>
+                <td>$\mathbf{t},\ \mathbf{n},\ \mathbf{n}_\perp$</td>
+                <td>Vector tensión ($\mathbf{t}$), versor normal exterior ($\mathbf{n}$) y versor tangencial contenido en el plano ($\mathbf{n}_\perp$).</td>
+              </tr>
+              <tr>
+                <td>$\sigma_{ij}$</td>
+                <td>Componente según el eje $j$ del vector tensión sobre la cara de normal $i$. Por reciprocidad: $\sigma_{ij} = \sigma_{ji}$ ($[\sigma] = [\sigma]^T$).</td>
+              </tr>
+              <tr>
+                <td>$+\sigma\ /\ -\sigma$</td>
+                <td><strong>Tracción positiva</strong> ($\sigma > 0$, en el sentido de $\mathbf{n}$); <strong>compresión negativa</strong> ($\sigma < 0$).</td>
+              </tr>
+              <tr>
+                <td>$I_1, I_2, I_3$</td>
+                <td>Invariantes primero, segundo y tercero del tensor tensión $[\sigma]$.</td>
+              </tr>
+              <tr>
+                <td>$\sigma_0,\ \tau_0$</td>
+                <td>Tensión normal octaédrica (media, $\sigma_0 = \mathrm{tr}[\sigma]/3$) y tensión tangencial octaédrica ($\tau_0$).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> El vector tensión $\mathbf{t}$</h2>
+
+        <h3 id="s1-1">1.1. Definición e hipótesis de Cauchy</h3>
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>Cuando un sólido deformable soporta fuerzas de superficie ($\mathbf{f}$) y de volumen ($\mathbf{b}$), en su interior aparecen fuerzas de cohesión. Si realizamos un corte imaginario por un punto $p$ dividiendo el cuerpo en $A$ y $B$, el <strong>vector tensión</strong> $\mathbf{t}$ (<span class="cat-term">vector tensió</span>) mide la fuerza interna por unidad de área que $B$ ejerce sobre $A$ a través de ese plano concreto de normal exterior $\mathbf{n}$.</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Definición del vector tensión e hipótesis clásica de Cauchy</span>
+          $$\mathbf{t} = \lim_{\Delta S \to 0}\frac{\Delta \mathbf{F}_{B\to A}}{\Delta S} = \frac{\mathrm{d}\mathbf{F}_{B\to A}}{\mathrm{d}S} = \begin{Bmatrix} t_1 \\ t_2 \\ t_3 \end{Bmatrix} \quad [\text{N/mm}^2 = \text{MPa}], \qquad \lim_{\Delta S \to 0}\frac{\Delta \mathbf{M}}{\Delta S} = \mathbf{0}$$
+        </div>
+
+        <h3 id="s1-2">1.2. Principio de acción y reacción y componentes intrínsecas $(\sigma, \tau)$</h3>
+        <p>Si observamos la cara opuesta (parte $B$) en el mismo punto $p$, la normal exterior cambia de signo ($\mathbf{n}' = -\mathbf{n}$) y, por la 3.ª ley de Newton, $\mathbf{t}(-\mathbf{n}) = -\mathbf{t}(\mathbf{n})$. Sin embargo, el carácter de tracción o compresión es idéntico en ambas caras porque $(-\mathbf{t})\cdot(-\mathbf{n}) = \mathbf{t}\cdot\mathbf{n}$.</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Componentes intrínsecas: tensión normal $\sigma$ y tensión tangencial $\tau$</span>
+          $$\text{Tensión normal (perpendicular al plano):}\quad \sigma = \mathbf{t}\cdot\mathbf{n}, \qquad \boldsymbol{\sigma} = (\mathbf{t}\cdot\mathbf{n})\,\mathbf{n}$$
+          $$\text{Tensión tangencial (contenida en el plano):}\quad \tau = \mathbf{t}\cdot\mathbf{n}_\perp = \pm\sqrt{t^2 - \sigma^2}, \qquad \boldsymbol{\tau} = \mathbf{t} - \boldsymbol{\sigma} = \mathbf{n} \times (\mathbf{t} \times \mathbf{n})$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 640 190" width="620" height="184" xmlns="http://www.w3.org/2000/svg" aria-label="Principio de acción y reacción y descomposición en componentes intrínsecas">
+            <defs>
+              <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+              <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+              <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+              <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+            </defs>
+            <!-- Izquierda: Acción y reacción -->
+            <text x="155" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Principio de acción y reacción en p</text>
+            <line x1="155" y1="45" x2="155" y2="165" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="155" cy="105" r="3.5" fill="#0f172a"/>
+            <line x1="155" y1="105" x2="255" y2="105" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+            <line x1="155" y1="105" x2="225" y2="105" stroke="#16a34a" stroke-width="3" marker-end="url(#ag)"/>
+            <line x1="225" y1="105" x2="225" y2="62" stroke="#d97706" stroke-width="2.5" marker-end="url(#ao)"/>
+            <line x1="155" y1="105" x2="225" y2="62" stroke="#dc2626" stroke-width="2.8" marker-end="url(#ar)"/>
+            <text x="260" y="109" font-size="12.5" font-weight="700" fill="#2563eb">n</text>
+            <text x="190" y="122" font-size="12" font-weight="700" fill="#16a34a">+σ</text>
+            <text x="234" y="84" font-size="12" font-weight="700" fill="#d97706">τ</text>
+            <text x="192" y="66" font-size="12.5" font-weight="700" fill="#dc2626">t</text>
+
+            <line x1="155" y1="105" x2="55" y2="105" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+            <line x1="155" y1="105" x2="85" y2="105" stroke="#16a34a" stroke-width="3" marker-end="url(#ag)"/>
+            <line x1="85" y1="105" x2="85" y2="148" stroke="#d97706" stroke-width="2.5" marker-end="url(#ao)"/>
+            <line x1="155" y1="105" x2="85" y2="148" stroke="#dc2626" stroke-width="2.8" marker-end="url(#ar)"/>
+            <text x="22" y="96" font-size="12" font-weight="700" fill="#2563eb">n' = −n</text>
+            <text x="112" y="98" font-size="12" font-weight="700" fill="#16a34a">+σ</text>
+            <text x="68" y="132" font-size="12" font-weight="700" fill="#d97706">τ</text>
+            <text x="108" y="160" font-size="12.5" font-weight="700" fill="#dc2626">t' = −t</text>
+
+            <!-- Derecha: Componentes intrínsecas -->
+            <text x="485" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Componentes intrínsecas (σ, τ)</text>
+            <line x1="415" y1="50" x2="415" y2="160" stroke="#334155" stroke-width="2.5"/>
+            <line x1="415" y1="120" x2="415" y2="55" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#ab)"/>
+            <text x="394" y="60" font-size="12" font-weight="700" fill="#2563eb">n⊥</text>
+            <circle cx="415" cy="120" r="3.5" fill="#0f172a"/>
+            <text x="402" y="124" font-size="12.5" font-weight="700" fill="#0f172a">p</text>
+            <line x1="415" y1="120" x2="555" y2="120" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+            <line x1="415" y1="120" x2="515" y2="120" stroke="#16a34a" stroke-width="3" marker-end="url(#ag)"/>
+            <line x1="515" y1="120" x2="515" y2="68" stroke="#d97706" stroke-width="2.5" marker-end="url(#ao)"/>
+            <line x1="415" y1="120" x2="515" y2="68" stroke="#dc2626" stroke-width="2.8" marker-end="url(#ar)"/>
+            <text x="562" y="124" font-size="12.5" font-weight="700" fill="#2563eb">n</text>
+            <text x="465" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">Tensión Normal (+σ)</text>
+            <text x="524" y="92" font-size="12" font-weight="700" fill="#d97706">Tangencial (τ)</text>
+            <text x="462" y="84" font-size="13" font-weight="700" fill="#dc2626">t</text>
+          </svg>
+          <figcaption><strong>Figura 3.1.</strong> Izquierda: principio de acción y reacción en $p$ ($\mathbf{n}'=-\mathbf{n}$, $\mathbf{t}'=-\mathbf{t}$). Derecha: descomposición intrínseca de $\mathbf{t}$ en tensión normal $\sigma$ y tangencial $\tau$.</figcaption>
+        </figure>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad 3.1 — Cálculo de tensión tangencial (Test ETSEIB)</h3>
+            <span class="problem-points">Componentes intrínsecas</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Dado el vector tensión $\mathbf{t} = \{70,\ 25,\ 0\}^T\ \text{MPa}$ que actúa sobre el plano de normal $\mathbf{n} = \{\frac{\sqrt{2}}{2},\ \frac{\sqrt{2}}{2},\ 0\}^T$, determina el módulo de la tensión tangencial $\tau$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensión normal $\sigma = \mathbf{t}\cdot\mathbf{n}$:</strong></p>
+            <p>$$\sigma = 70\cdot\frac{\sqrt{2}}{2} + 25\cdot\frac{\sqrt{2}}{2} + 0 = 95\cdot\frac{\sqrt{2}}{2} \approx 67{,}175\ \text{MPa}$$</p>
+            <p><strong>2. Módulo al cuadrado del vector tensión total:</strong></p>
+            <p>$$t^2 = 70^2 + 25^2 + 0^2 = 4\,900 + 625 = 5\,525\ \text{MPa}^2$$</p>
+            <p><strong>3. Módulo de la tensión tangencial $\tau = \sqrt{t^2 - \sigma^2}$:</strong></p>
+            <div class="final-answer">$$\sigma^2 = \frac{95^2}{2} = 4\,512{,}5\ \text{MPa}^2 \implies \tau = \sqrt{5\,525 - 4\,512{,}5} = \sqrt{1\,012{,}5} \approx 31{,}82\ \text{MPa}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Como $\boldsymbol{\sigma}$ y $\boldsymbol{\tau}$ son perpendiculares, el teorema de Pitágoras ($\tau = \sqrt{t^2 - \sigma^2}$) permite obtener el módulo de la tensión cortante sin necesidad de construir previamente el versor tangencial $\mathbf{n}_\perp$. Comprueba siempre que $\mathbf{n}$ sea unitario ($\|\mathbf{n}\|=1$) antes de proyectar.</p>
+          </div>
+        </div>
+
+        <h3 id="s1-3">1.3. El estado de tensión en un punto y el Elipsoide de Lamé</h3>
+        <p>Por un mismo punto $p$ pasan infinitos planos posibles, cada uno identificado por su normal $\mathbf{n}$. Al girar $\mathbf{n}$ en todas las direcciones del espacio ($\|\mathbf{n}\|=1$, esfera unitaria), los extremos de los vectores tensión $\mathbf{t}$ trazan una superficie cerrada llamada <strong>Elipsoide de Lamé</strong> ($\mathbb{R}^3 \to \mathbb{R}^3,\ \mathbf{n} \mapsto \mathbf{t}$). Como esta aplicación es lineal, basta conocer $\mathbf{t}$ en <strong>3 direcciones linealmente independientes</strong> (los planos coordenados) para determinar el estado de tensión completo en $p$.</p>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> El tensor tensión $[\sigma]$</h2>
+
+        <h3 id="s2-1">2.1. Tetraedro de Cauchy</h3>
+        <div class="box box-physics">
+          <div class="box-title">Deducción de la relación de Cauchy</div>
+          <p>Aislamos un tetraedro infinitesimal en el origen limitado por los tres planos coordenados (de áreas $n_1\mathrm{d}S, n_2\mathrm{d}S, n_3\mathrm{d}S$ y normales $-\mathbf{e}_1, -\mathbf{e}_2, -\mathbf{e}_3$) y por un plano inclinado de área $\mathrm{d}S$ y normal $\mathbf{n}$. Al aplicar la 2.ª ley de Newton, las fuerzas de volumen e inercia son de orden $\mathrm{d}V \sim L^3$, despreciables frente a las de superficie ($\mathrm{d}S \sim L^2$) cuando $L \to 0$. Queda $\mathbf{t} = \mathbf{t}_1 n_1 + \mathbf{t}_2 n_2 + \mathbf{t}_3 n_3 = [\sigma]^T \mathbf{n}$.</p>
+        </div>
+
+        <h3 id="s2-2">2.2. Reciprocidad de las tensiones tangenciales y cálculo de $\sigma$ y $\tau$</h3>
+        <p>Planteando el equilibrio de momentos respecto a los ejes que pasan por el baricentro $G$ de un cubo elemental diferencial $\mathrm{d}x_1 \mathrm{d}x_2 \mathrm{d}x_3$, se demuestra la <strong>reciprocidad de las tensiones tangenciales</strong> (Teorema de Cauchy): $\sigma_{12} = \sigma_{21}$, $\sigma_{13} = \sigma_{31}$, $\sigma_{23} = \sigma_{32}$. Por tanto, $[\sigma]$ es un <strong>tensor simétrico</strong> con solo <strong>6 componentes independientes</strong> y $[\sigma] = [\sigma]^T$.</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Relación de Cauchy, simetría y componentes intrínsecas</span>
+          $$[\sigma] = \begin{bmatrix} \sigma_{11} & \sigma_{12} & \sigma_{13} \\ \sigma_{12} & \sigma_{22} & \sigma_{23} \\ \sigma_{13} & \sigma_{23} & \sigma_{33} \end{bmatrix} = [\sigma]^T \qquad\qquad \mathbf{t} = [\sigma]\,\mathbf{n}$$
+          $$\sigma = \mathbf{t}\cdot\mathbf{n} = \mathbf{n}^T[\sigma]\mathbf{n} \qquad\qquad \tau = \mathbf{t}\cdot\mathbf{n}_\perp = \mathbf{n}^T[\sigma]\mathbf{n}_\perp = \pm\sqrt{t^2 - \sigma^2}$$
+        </div>
+
+        <p>Además, aplicando el equilibrio de fuerzas en el cubo elemental diferencial (2.ª ley de Newton local) se obtienen las <strong>ecuaciones diferenciales de equilibrio interno</strong> (y las condiciones de contorno sobre la superficie exterior $S$):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuaciones diferenciales de equilibrio interno y contorno</span>
+          $$\operatorname{div}[\sigma] + \mathbf{b} = \rho\mathbf{a} \iff \frac{\partial \sigma_{i1}}{\partial x_1} + \frac{\partial \sigma_{i2}}{\partial x_2} + \frac{\partial \sigma_{i3}}{\partial x_3} + b_i = \rho a_i \quad (i=1,2,3), \qquad \mathbf{f} = [\sigma]\mathbf{n}\ \text{en } S$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 3.1 — Vector tensión y componentes intrínsecas desde $[\sigma]$</h3>
+            <span class="problem-points">Relación de Cauchy</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>En un punto $p$ el tensor tensión es $[\sigma] = \begin{bmatrix} 80 & 20 & 0 \\ 20 & 20 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{MPa}$. Calcula $\mathbf{t}$, $\sigma$ y $\tau$ sobre el plano de normal unitaria $\mathbf{n} = \{0{,}6,\ 0{,}8,\ 0\}^T$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Vector tensión $\mathbf{t} = [\sigma]\mathbf{n}$:</strong></p>
+            <p>$$\mathbf{t} = \begin{bmatrix} 80 & 20 & 0 \\ 20 & 20 & 0 \\ 0 & 0 & 0 \end{bmatrix}\begin{Bmatrix} 0{,}6 \\ 0{,}8 \\ 0 \end{Bmatrix} = \begin{Bmatrix} 80(0{,}6)+20(0{,}8) \\ 20(0{,}6)+20(0{,}8) \\ 0 \end{Bmatrix} = \begin{Bmatrix} 64 \\ 28 \\ 0 \end{Bmatrix}\ \text{MPa}$$</p>
+            <p><strong>2. Tensión normal $\sigma = \mathbf{t}\cdot\mathbf{n}$:</strong></p>
+            <p>$$\sigma = 64(0{,}6) + 28(0{,}8) = 38{,}4 + 22{,}4 = 60{,}8\ \text{MPa}$$</p>
+            <p><strong>3. Tensión tangencial $\tau = \sqrt{t^2 - \sigma^2}$:</strong></p>
+            <div class="final-answer">$$t^2 = 64^2 + 28^2 = 4\,880\ \text{MPa}^2 \implies \tau = \sqrt{4\,880 - 60{,}8^2} = \sqrt{1\,183{,}36} = 34{,}4\ \text{MPa}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Comprobación directa con el versor tangencial $\mathbf{n}_\perp = \{-0{,}8,\ 0{,}6,\ 0\}^T$: $\mathbf{t}\cdot\mathbf{n}_\perp = 64(-0{,}8) + 28(0{,}6) = -34{,}4\ \text{MPa}$, que confirma el valor absoluto $\tau = 34{,}4\ \text{MPa}$ e indica que la componente tangencial apunta en sentido opuesto a $\mathbf{n}_\perp$.</p>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad 3.2 — Tensión normal en la interfaz fibra–matriz (Test ETSEIB)</h3>
+            <span class="problem-points">Material compuesto</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una probeta plana sometida a tracción uniaxial de $200\ \text{N/mm}^2$ según el eje $1$ está constituida por un material compuesto con fibras orientadas a $10^\circ$ respecto a la dirección de tracción. Determina la tensión normal que actúa entre la fibra y la matriz (tendiendo a separarlas).</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensor tensión en ejes $(1,2,3)$:</strong> $[\sigma] = \operatorname{diag}(200,\ 0,\ 0)\ \text{MPa}$.</p>
+            <p><strong>2. Normal a la interfaz fibra–matriz:</strong> si la fibra sigue la dirección $\{\cos 10^\circ,\ -\sin 10^\circ,\ 0\}^T$, el versor <em>perpendicular</em> a la fibra es $\mathbf{n} = \{\sin 10^\circ,\ \cos 10^\circ,\ 0\}^T$.</p>
+            <p><strong>3. Tensión normal sobre la interfaz:</strong></p>
+            <div class="final-answer">$$\sigma = \mathbf{n}^T[\sigma]\mathbf{n} = 200\,\sin^2(10^\circ) \approx 200\times (0{,}17365)^2 \approx 6{,}03\ \text{N/mm}^2$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p><strong>Trampa habitual:</strong> no confundir el vector director de la fibra con la <em>normal</em> al plano de separación. La tensión que despega la matriz de la fibra actúa perpendicularmente a la fibra, de ahí que aparezca $\sin^2(10^\circ)$ y no $\cos^2(10^\circ)$ ($193\ \text{MPa}$, que sería la tensión sobre un plano perpendicular a la fibra).</p>
+          </div>
+        </div>
+
+        <h3 id="s2-3">2.3. Direcciones y tensiones principales. Invariantes y cambio de base</h3>
+        <div class="box box-physics">
+          <div class="box-title">¿Qué son los planos principales?</div>
+          <p>Para cualquier estado de tensión existen siempre al menos <strong>tres direcciones mutuamente ortogonales</strong> donde la tensión tangencial desaparece ($\tau = 0$, luego $\mathbf{t} \parallel \mathbf{n}$). En esos planos el material trabaja exclusivamente a tracción o compresión pura, y la tensión normal alcanza sus valores máximo y mínimo absolutos.</p>
+        </div>
+
+        <p>Buscamos direcciones unitarias $\mathbf{n}\neq \mathbf{0}$ tales que $[\sigma]\mathbf{n} = \sigma\mathbf{n} \implies \big([\sigma]-\sigma[I]\big)\mathbf{n} = \mathbf{0}$. Anulando el determinante obtenemos la <strong>ecuación característica</strong> (cúbica con 3 raíces reales por ser $[\sigma]$ real y simétrica):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuación característica, invariantes, cambio de base y ordenación</span>
+          $$-\sigma^3 + I_1\sigma^2 - I_2\sigma + I_3 = 0$$
+          $$I_1 = \mathrm{tr}[\sigma] = \sigma_{11}+\sigma_{22}+\sigma_{33}, \qquad I_2 = \sigma_{11}\sigma_{22}+\sigma_{22}\sigma_{33}+\sigma_{11}\sigma_{33}-\sigma_{12}^2-\sigma_{23}^2-\sigma_{13}^2, \qquad I_3 = \det[\sigma]$$
+          $$[\sigma]'_{1^*,2^*,3^*} = [R]^T[\sigma]_{1,2,3}[R] = \operatorname{diag}(\sigma_{1^*},\sigma_{2^*},\sigma_{3^*}), \qquad \sigma_I \ge \sigma_{II} \ge \sigma_{III}$$
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">Comprobación rápida en exámenes</div>
+          <p>Antes de continuar un problema tras hallar las tensiones principales, verifica siempre dos invariantes: <strong>suma</strong> ($\sigma_I + \sigma_{II} + \sigma_{III} = \mathrm{tr}[\sigma]$) y <strong>producto</strong> ($\sigma_I \cdot \sigma_{II} \cdot \sigma_{III} = \det[\sigma]$). Detecta el $95\,\%$ de los errores de cálculo al instante.</p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Actividad 3.4 — Cálculo completo de tensiones y direcciones principales</h3>
+            <span class="problem-points">VAPs y VEPs</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Dado el estado tensional $[\sigma] = \begin{bmatrix} -4 & 4 & 0 \\ 4 & 2 & 0 \\ 0 & 0 & 1 \end{bmatrix}\ \text{MPa}$, determina las tensiones principales ordenadas ($\sigma_I \ge \sigma_{II} \ge \sigma_{III}$) y sus direcciones principales unitarias $\mathbf{n}_I, \mathbf{n}_{II}, \mathbf{n}_{III}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Ecuación característica:</strong></p>
+            <p>$$\det\big([\sigma]-\sigma[I]\big) = (1-\sigma)\big[(-4-\sigma)(2-\sigma)-16\big] = (1-\sigma)(\sigma^2+2\sigma-24) = (1-\sigma)(\sigma-4)(\sigma+6) = 0$$</p>
+            <p>Ordenando algebraicamente: $\sigma_I = 4\ \text{MPa}$, $\sigma_{II} = 1\ \text{MPa}$, $\sigma_{III} = -6\ \text{MPa}$.</p>
+            <p><em>Comprobación de invariantes:</em> $I_1 = -4+2+1 = -1 = 4+1-6$; $I_3 = (-8-16)\cdot 1 = -24 = 4\cdot 1\cdot(-6)$.</p>
+            <p><strong>2. Direcciones principales (vectores propios unitarios):</strong></p>
+            <ul>
+              <li>Para $\sigma_I = 4\ \text{MPa}$: $-8n_1+4n_2=0 \Rightarrow n_2=2n_1$ y $n_3=0 \implies \mathbf{n}_I = \frac{1}{\sqrt{5}}\{1,\ 2,\ 0\}^T$.</li>
+              <li>Para $\sigma_{II} = 1\ \text{MPa}$: por estar desacoplado el eje $3$, $\mathbf{n}_{II} = \{0,\ 0,\ 1\}^T$.</li>
+              <li>Para $\sigma_{III} = -6\ \text{MPa}$: $2n_1+4n_2=0 \Rightarrow n_1=-2n_2$ y $n_3=0 \implies \mathbf{n}_{III} = \frac{1}{\sqrt{5}}\{2,\ -1,\ 0\}^T$.</li>
+            </ul>
+            <div class="final-answer">$$\sigma_I = 4,\ \sigma_{II} = 1,\ \sigma_{III} = -6\ \text{MPa}; \quad \mathbf{n}_I = \tfrac{1}{\sqrt{5}}\{1,2,0\}^T,\ \mathbf{n}_{II} = \{0,0,1\}^T,\ \mathbf{n}_{III} = \tfrac{1}{\sqrt{5}}\{2,-1,0\}^T$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Comprueba la ortogonalidad y el sentido directo: $\mathbf{n}_I \cdot \mathbf{n}_{III} = \frac{2-2}{5} = 0$ y $\mathbf{n}_I \times \mathbf{n}_{II} = \mathbf{n}_{III}$. Siempre que una fila/columna del tensor solo tenga el término diagonal no nulo (aquí $\sigma_{33}=1$), ese eje es automáticamente dirección principal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Componentes esférica y desviadora. Tensiones octaédricas</h2>
+
+        <h3 id="s3-1">3.1. Descomposición $[\sigma] = [\sigma_0] + [s]$</h3>
+        <div class="box box-physics">
+          <div class="box-title">Separar cambio de volumen de cambio de forma</div>
+          <p>Un sólido sometido a tensiones puede <strong>cambiar de volumen</strong> (como bajo presión hidrostática) y <strong>cambiar de forma</strong> (distorsionarse sin variar de volumen). Descomponer $[\sigma] = [\sigma_0] + [s]$ separa exactamente ambos fenómenos: $[\sigma_0]$ (parte esférica) controla el volumen y $[s]$ (parte desviadora) controla la distorsión y la plastificación en metales.</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Descomposición esférica y desviadora</span>
+          $$[\sigma] = \underbrace{\begin{bmatrix} \sigma_0 & 0 & 0 \\ 0 & \sigma_0 & 0 \\ 0 & 0 & \sigma_0 \end{bmatrix}}_{[\sigma_0]\ (\text{esférica})} + \underbrace{\begin{bmatrix} \sigma_{11}-\sigma_0 & \sigma_{12} & \sigma_{13} \\ \sigma_{12} & \sigma_{22}-\sigma_0 & \sigma_{23} \\ \sigma_{13} & \sigma_{23} & \sigma_{33}-\sigma_0 \end{bmatrix}}_{[s]\ (\text{desviadora})}, \qquad \sigma_0 = \frac{\mathrm{tr}[\sigma]}{3} = \frac{\sigma_I + \sigma_{II} + \sigma_{III}}{3}$$
+        </div>
+
+        <p><strong>Propiedades clave:</strong> $\mathrm{tr}[\sigma_0] = 3\sigma_0 = \mathrm{tr}[\sigma] = I_1$, mientras que la parte desviadora tiene <strong>siempre traza nula</strong>: $\mathrm{tr}[s] = 0$.</p>
+
+        <h3 id="s3-2">3.2. Tensiones octaédricas $(\sigma_0, \tau_0)$</h3>
+        <p>El <strong>plano octaédrico</strong> es el plano igualmente inclinado respecto a los tres ejes principales ($\mathbf{n}_{\text{oct}} = \frac{1}{\sqrt{3}}\{1,\ 1,\ 1\}^T_{I,II,III}$). Sobre él, la tensión normal coincide con la tensión media $\sigma_0$, y la tensión tangencial $\tau_0$ cuantifica de forma invariante la intensidad de la distorsión (y dará lugar al criterio de von Mises en el Tema 3.3):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Tensiones octaédricas</span>
+          $$\sigma_0 = \frac{\sigma_I + \sigma_{II} + \sigma_{III}}{3}, \qquad\qquad \tau_0 = \frac{1}{3}\sqrt{(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_I - \sigma_{III})^2}$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 3.2 — Descomposición $[\sigma_0]+[s]$ y tensiones octaédricas</h3>
+            <span class="problem-points">Esférica y desviadora</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un estado tensional tiene tensiones principales $\sigma_I = 5\ \text{MPa}$, $\sigma_{II} = 2\ \text{MPa}$ y $\sigma_{III} = -1\ \text{MPa}$. Determina $[\sigma_0]$, $[s]$ en ejes principales y las tensiones octaédricas $\sigma_0$ y $\tau_0$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensión normal octaédrica (media):</strong> $\sigma_0 = \frac{5 + 2 + (-1)}{3} = 2\ \text{MPa}$.</p>
+            <p><strong>2. Matrices $[\sigma_0]$ y $[s]$ en la base $(I,II,III)$:</strong></p>
+            <p>$$[\sigma_0] = \operatorname{diag}(2,\ 2,\ 2)\ \text{MPa}, \qquad [s] = [\sigma] - [\sigma_0] = \operatorname{diag}(3,\ 0,\ -3)\ \text{MPa} \quad (\mathrm{tr}[s] = 0)$$</p>
+            <p><strong>3. Tensión tangencial octaédrica:</strong></p>
+            <div class="final-answer">$$\tau_0 = \frac{1}{3}\sqrt{(5-2)^2 + (2-(-1))^2 + (5-(-1))^2} = \frac{\sqrt{9+9+36}}{3} = \sqrt{6} \approx 2{,}45\ \text{MPa}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La componente esférica $\sigma_0 = +2\ \text{MPa}$ tiende a dilatar el elemento por igual en todas direcciones, mientras que $[s] = \operatorname{diag}(3,0,-3)\ \text{MPa}$ representa un estado de cortante pura superpuesto que distorsiona el cubo sin cambiar su volumen.</p>
+          </div>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 3.1</h4>
+          <details>
+            <summary>1. Si los ejes $1$ y $2$ son principales y sobre la bisectriz a $45^\circ$ del plano $(1,2)$ la tensión tangencial es nula ($\tau = 0$) con $\sigma_n \neq \sigma_3$, ¿qué se deduce?</summary>
+            <div class="quiz-ans">Que $\sigma_1 = \sigma_2 = \sigma_n \neq \sigma_3$, por lo que <strong>todas las direcciones contenidas en el plano $(1,2)$ son direcciones principales</strong> (Activitat 3.3 ETSEIB).</div>
+          </details>
+          <details>
+            <summary>2. ¿Por qué el tensor desviador $[s]$ tiene siempre traza nula?</summary>
+            <div class="quiz-ans">Porque por definición $\sigma_0 = \frac{1}{3}\mathrm{tr}[\sigma]$, de modo que $\mathrm{tr}[s] = \mathrm{tr}[\sigma] - 3\sigma_0 = \mathrm{tr}[\sigma] - \mathrm{tr}[\sigma] = 0$ en cualquier base.</div>
+          </details>
+          <details>
+            <summary>3. ¿Qué hipótesis física garantiza la simetría $\sigma_{ij} = \sigma_{ji}$?</summary>
+            <div class="quiz-ans">El equilibrio de momentos del elemento diferencial combinado con la hipótesis de Cauchy de ausencia de momentos distribuidos por unidad de superficie o volumen.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 3.1 — L'Estat de Tensió
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Vector tensión e intrínsecas</h4>
+            <ul>
+              <li>$\mathbf{t} = [\sigma]\mathbf{n}$ (simétrico: $\sigma_{ij}=\sigma_{ji}$, 6 componentes).</li>
+              <li>$\sigma = \mathbf{t}\cdot\mathbf{n} = \mathbf{n}^T[\sigma]\mathbf{n}$ ($+$ tracción, $-$ compresión).</li>
+              <li>$\tau = \mathbf{t}\cdot\mathbf{n}_\perp = \pm\sqrt{t^2 - \sigma^2}$; $\boldsymbol{\tau} = \mathbf{t} - \sigma\mathbf{n}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Equilibrio local y contorno</h4>
+            <ul>
+              <li><strong>Equilibrio interno:</strong> $\operatorname{div}[\sigma] + \mathbf{b} = \rho\mathbf{a}$.</li>
+              <li><strong>Condición de contorno:</strong> $\mathbf{f} = [\sigma]\mathbf{n}$ sobre la frontera exterior $S$.</li>
+              <li>Acción y reacción: $\mathbf{t}(-\mathbf{n}) = -\mathbf{t}(\mathbf{n})$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Tensiones principales e invariantes</h4>
+            <ul>
+              <li>$([\sigma]-\sigma[I])\mathbf{n}=\mathbf{0} \implies -\sigma^3+I_1\sigma^2-I_2\sigma+I_3=0$.</li>
+              <li><strong>Ordenación UPC:</strong> $\sigma_I \ge \sigma_{II} \ge \sigma_{III}$ ($\tau=0$ en caras principales).</li>
+              <li><strong>Chequeo rápido:</strong> $\sum\sigma_i = \mathrm{tr}[\sigma]$ y $\prod\sigma_i = \det[\sigma]$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Esférica, desviadora y octaédricas</h4>
+            <ul>
+              <li>$[\sigma] = [\sigma_0] + [s]$ con $\mathrm{tr}[s]=0$.</li>
+              <li>$\sigma_0 = \frac{\mathrm{tr}[\sigma]}{3} = \frac{\sigma_I+\sigma_{II}+\sigma_{III}}{3}$ (cambio de volumen).</li>
+              <li>$\tau_0 = \frac{1}{3}\sqrt{(\sigma_I-\sigma_{II})^2+(\sigma_{II}-\sigma_{III})^2+(\sigma_I-\sigma_{III})^2}$ (distorsión).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

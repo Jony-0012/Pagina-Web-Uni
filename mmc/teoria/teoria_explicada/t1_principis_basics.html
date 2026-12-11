@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 1 — Principis Bàsics | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · ETSEIB (UPC)</span>
+      <h2>Tema 1<br/>Principis Bàsics</h2>
+      <p>Mecànica dels Medis Continus · Teoría</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-0">0. Nomenclatura y convenios</a>
+      </li>
+      <li>
+        <a href="#sec-1">1. Estados de la materia y modelos</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Sólido rígido vs. deformable</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Dinámica de un sistema de partículas</a>
+      </li>
+      <li>
+        <a href="#sec-3">3. Hipótesis del medio continuo</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Del resorte a la ley de Hooke</a></li>
+          <li><a href="#s3-2">3.2 Ejemplo: tracción uniaxial</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Propiedades intensivas y fuerzas</a>
+      </li>
+      <li>
+        <a href="#sec-5">5. Tensiones internas (Euler–Cauchy)</a>
+        <ul class="toc-sub">
+          <li><a href="#s5-1">5.1 Equilibrio de un subdominio</a></li>
+          <li><a href="#s5-2">5.2 Ejemplo: columna de hormigón</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-6">6. Homogeneidad e isotropía</a>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Tema 1</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Principios Básicos de la Mecánica de los Medios Continuos</h1>
+        <p class="doc-subtitle">De la mecánica de sistemas de partículas a la hipótesis del medio continuo, fuerzas de volumen y superficie, postulado de Euler–Cauchy y simplificaciones de homogeneidad e isotropía.</p>
+      </header>
+
+      <!-- SECCIÓN 0 -->
+      <section id="sec-0">
+        <h2 class="sec-title"><span class="sec-num">00</span> Nomenclatura y convenios de signos (UPC)</h2>
+        <p>En toda la asignatura trabajaremos con un sistema de referencia cartesiano ortonormal $(1, 2, 3)$ o $(x, y, z)$ de sentido directo. Fijar desde el inicio las unidades del sistema $\text{N}$–$\text{mm}$ evita errores de órdenes de magnitud: $1\ \text{N/mm}^2 = 1\ \text{MPa}$ y $1\ \text{GPa} = 10^3\ \text{MPa}$.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Significado físico</th>
+                <th>Convenio / Unidades ETSEIB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$(1, 2, 3)$</td>
+                <td>Base cartesiana de referencia</td>
+                <td>Triedro directo ortonormal</td>
+              </tr>
+              <tr>
+                <td>$\mathbf{F}_i^e,\ \mathbf{f}_{ji}$</td>
+                <td>Fuerza exterior sobre la partícula $i$ y fuerza interior de $j$ sobre $i$</td>
+                <td>En $\text{N}$; por la 3.ª ley de Newton, $\mathbf{f}_{ji} = -\mathbf{f}_{ij}$</td>
+              </tr>
+              <tr>
+                <td>$M,\ \mathbf{v}_G,\ \mathbf{a}_G$</td>
+                <td>Masa total, velocidad y aceleración del centro de masas</td>
+                <td>$M = \sum m_i$; $\sum \mathbf{F}_i^e = M\mathbf{a}_G$</td>
+              </tr>
+              <tr>
+                <td>$\rho$</td>
+                <td>Densidad (propiedad mecánica intensiva)</td>
+                <td>$\rho = \lim_{\Delta V \to 0}\frac{\Delta m}{\Delta V} = \frac{\mathrm{d}m}{\mathrm{d}V}$ ($\text{kg/m}^3$)</td>
+              </tr>
+              <tr>
+                <td>$\mathbf{f} = \{f_1, f_2, f_3\}^T$</td>
+                <td>Vector de fuerzas de superficie (<span class="cat-term">forces de superfície</span>)</td>
+                <td>$\mathbf{f} = \frac{\mathrm{d}\mathbf{F}}{\mathrm{d}S}$ en $\text{N/mm}^2 \equiv \text{MPa}$</td>
+              </tr>
+              <tr>
+                <td>$\mathbf{b} = \{b_1, b_2, b_3\}^T$</td>
+                <td>Vector de fuerzas de volumen (<span class="cat-term">forces de volum</span>)</td>
+                <td>$\mathbf{b} = \frac{\mathrm{d}\mathbf{F}}{\mathrm{d}V}$ en $\text{N/mm}^3$ (ej. peso propio $\mathbf{b} = \rho\mathbf{g}$)</td>
+              </tr>
+              <tr>
+                <td>$\mathbf{t} = \{t_1, t_2, t_3\}^T$</td>
+                <td>Vector tensión (<span class="cat-term">vector tensió</span>) sobre un corte interior $S_i$</td>
+                <td>$\mathbf{t} = \frac{\mathrm{d}\mathbf{F}}{\mathrm{d}S}$ en $\text{N/mm}^2 \equiv \text{MPa}$; límite físico $|\mathbf{t}| \le t_{\text{límit}}$</td>
+              </tr>
+              <tr>
+                <td>$\sigma,\ \varepsilon,\ E$</td>
+                <td>Tensión uniaxial, deformación uniaxial y módulo elástico</td>
+                <td>Tracción $\sigma > 0$, compresión $\sigma < 0$; $\sigma = E\varepsilon$ ($\sigma, E$ en $\text{MPa}$, $\varepsilon$ adimensional)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Estados de la materia y modelos mecánicos</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>La Mecánica Newtoniana estudia cómo se mueven y deforman los cuerpos bajo fuerzas. En la naturaleza la materia se presenta en tres estados clásicos (gas, líquido y sólido) según la intensidad de las fuerzas de interacción entre sus partículas. En ingeniería estructural nos interesan especialmente los <strong>sólidos deformables</strong>: a diferencia del sólido rígido ideal, en un sólido real las distancias entre partículas cambian al aplicar cargas.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estado</th>
+                <th>Interacción entre partículas</th>
+                <th>Forma propia</th>
+                <th>Volumen propio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gases</strong> (<span class="cat-term">gasos</span>)</td>
+                <td>Muy débil</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Líquidos</strong> (<span class="cat-term">líquids</span>)</td>
+                <td>Débil</td>
+                <td>No</td>
+                <td>Sí</td>
+              </tr>
+              <tr>
+                <td><strong>Sólidos</strong> (<span class="cat-term">sòlids</span>)</td>
+                <td>Fuerte</td>
+                <td>Sí</td>
+                <td>Sí</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s1-1">1.1. Sólido rígido vs. sólido deformable</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Sólido rígido (<span class="cat-term">sòlid rígid</span>)</h4>
+            <p>Modelo límite idealizado: las distancias entre dos puntos cualesquiera del cuerpo <strong>no varían</strong> nunca. Útil para estudiar la cinemática y dinámica global de mecanismos, pero incapaz de predecir si una pieza se rompe o cuánto se deforma.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Sólido deformable (<span class="cat-term">sòlid deformable</span>)</h4>
+            <p>Modelo real de la ingeniería estructural: las distancias entre puntos <strong>varían</strong> bajo la acción de cargas externas, generando deformaciones y <strong>tensiones internas</strong> que determinan la resistencia y rigidez de la pieza.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Dinámica de un sistema de partículas</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>Antes de dar el salto al medio continuo, recordamos cómo se comporta un conjunto discreto de partículas que interaccionan entre sí. Gracias a la <strong>3.ª ley de Newton</strong> (acción y reacción), todas las fuerzas internas entre pares de partículas se cancelan dos a dos al sumar sobre todo el sistema: el movimiento global y el equilibrio dependen únicamente de las <strong>fuerzas exteriores</strong>.</p>
+        </div>
+
+        <p>Sobre cada partícula $i$ de masa constante $m_i$ actúan fuerzas exteriores $\mathbf{F}_i^e$ y fuerzas interiores de interacción $\mathbf{f}_{ji}$ ejercidas por las demás partículas $j$. Aplicando las leyes de Newton y el Teorema del Momento Cinético al sistema completo:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Leyes de Newton y equilibrio para un sistema de partículas</span>
+          $$\text{1.ª Ley:}\quad \sum_{\text{sistema}} \mathbf{F}_i^e = \mathbf{0} \implies M\mathbf{v}_G = \text{cte.}$$
+          $$\text{2.ª Ley:}\quad \sum_{\text{sistema}} \mathbf{F}_i^e = \frac{\mathrm{d}}{\mathrm{d}t}\!\left(\sum_{\text{sistema}} m_i \mathbf{v}_i\right) = M\mathbf{a}_G$$
+          $$\text{3.ª Ley:}\quad \mathbf{f}_{ji} = -\mathbf{f}_{ij} \implies \sum_{\text{sistema}} \mathbf{f}_i = \mathbf{0} \quad \text{y (por ser colineales)} \quad \sum_{\text{sistema}} \overrightarrow{OP_i} \times \mathbf{f}_i = \mathbf{0}$$
+          $$\text{Teorema del Momento Cinético:}\quad \sum_{\text{sistema}} \overrightarrow{OP_i} \times \mathbf{F}_i^e = \frac{\mathrm{d}}{\mathrm{d}t}\!\left(\sum_{\text{sistema}} \overrightarrow{OP_i} \times m_i \mathbf{v}_i\right) = \sum_{\text{sistema}} \mathbf{M}_i^e$$
+          $$\text{Equilibrio estático:}\quad \sum_{\text{sistema}} \mathbf{F}_i^e = \mathbf{0} \qquad \text{y} \qquad \sum_{\text{sistema}} \mathbf{M}_i^e = \mathbf{0}$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Introducción del concepto de medio continuo</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Hipótesis del medio continuo (<span class="cat-term">medi continu</span>)</div>
+          <p>Un sólido real está formado por billones de átomos unidos por enlaces químicos (que actúan como diminutos muelles). Analizar un puente o una pieza mecánica átomo por átomo es computacionalmente inviable e innecesario. La <strong>hipótesis del medio continuo</strong> consiste en ignorar la estructura discreta atómica y sustituirla por una distribución continua de materia que llena todo el volumen sin huecos, donde las magnitudes físicas varían de forma suave y derivable.</p>
+        </div>
+
+        <h3 id="s3-1">3.1. Del símil microscópico del resorte a la Ley de Hooke uniaxial</h3>
+        <p>Si modelizamos la interacción entre dos átomos contiguos separados una distancia $\Delta x$ como un muelle elástico de rigidez $K$, la fuerza necesaria para desplazarlos relativamente es $\Delta F = K(u_{i+1} - u_i) = K\,\Delta x\,\frac{u(x+\Delta x)-u(x)}{\Delta x}$. Pasando al límite continuo ($\Delta x \to \mathrm{d}x$) y dividiendo ambos miembros por el área transversal diferencial $\mathrm{d}S$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Paso al límite continuo — Ley de Hooke uniaxial</span>
+          $$\mathrm{d}F = K\,\mathrm{d}x\,\frac{\mathrm{d}u}{\mathrm{d}x} \implies \underbrace{\frac{\mathrm{d}F}{\mathrm{d}S}}_{\sigma\ (\text{Tensión})} = \underbrace{\frac{K\,\mathrm{d}x}{\mathrm{d}S}}_{E\ (\text{Módulo elástico})} \underbrace{\frac{\mathrm{d}u}{\mathrm{d}x}}_{\varepsilon\ (\text{Deformación})} \implies \sigma = E\,\varepsilon$$
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 680 155" width="660" height="150" xmlns="http://www.w3.org/2000/svg" aria-label="Paso del modelo discreto de resorte al medio continuo">
+            <defs>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+            <!-- Izquierda: modelo discreto -->
+            <text x="140" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Análisis microscópico (resorte)</text>
+            <line x1="35" y1="78" x2="72" y2="78" stroke="#334155" stroke-width="2"/>
+            <polyline points="72,78 82,66 94,90 106,66 118,90 130,66 142,90 154,66 166,90 176,78" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="176" y1="78" x2="245" y2="78" stroke="#334155" stroke-width="2"/>
+            <circle cx="72" cy="78" r="7" fill="#2563eb"/>
+            <circle cx="176" cy="78" r="7" fill="#2563eb"/>
+            <text x="124" y="54" text-anchor="middle" font-size="13" font-style="italic" font-weight="700" fill="#1e293b">K</text>
+            <text x="72" y="108" text-anchor="middle" font-size="12" fill="#475569">u(x)</text>
+            <text x="176" y="108" text-anchor="middle" font-size="12" fill="#475569">u(x + Δx)</text>
+            <text x="140" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">ΔF = K (uᵢ₊₁ − uᵢ)</text>
+
+            <!-- Flecha límite -->
+            <line x1="270" y1="78" x2="355" y2="78" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+            <text x="312" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Límite</text>
+            <text x="312" y="96" text-anchor="middle" font-size="11" fill="#64748b">Δx → dx</text>
+
+            <!-- Derecha: medio continuo -->
+            <text x="520" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Análisis macroscópico (medio continuo)</text>
+            <rect x="445" y="54" width="150" height="48" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="520" y="83" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a8a">Sección dS</text>
+            <line x1="445" y1="78" x2="395" y2="78" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+            <line x1="595" y1="78" x2="645" y2="78" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+            <text x="382" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">dF</text>
+            <text x="658" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">dF</text>
+            <text x="520" y="122" text-anchor="middle" font-size="12" fill="#475569">dx → dx + du</text>
+            <text x="520" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">σ = E · ε</text>
+          </svg>
+          <figcaption><strong>Figura 1.1.</strong> Transición conceptual del modelo discreto de enlaces atómicos (resorte de rigidez $K$) al modelo continuo macroscópico (módulo elástico $E$).</figcaption>
+        </figure>
+
+        <h3 id="s3-2">3.2. Ejemplo resuelto</h3>
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 1.1 — Tracción simple en una barra continua</h3>
+            <span class="problem-points">Hooke uniaxial</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una varilla cilíndrica de acero ($E = 200\,000\ \text{N/mm}^2$) de longitud inicial $L_0 = 500\ \text{mm}$ y sección transversal $S = 100\ \text{mm}^2$ soporta una carga axial de tracción $F = 15\,000\ \text{N}$. Calcula la tensión normal uniforme $\sigma$, la deformación longitudinal unitaria $\varepsilon$ y el alargamiento total $\Delta L$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Tensión normal uniforme:</strong> repartiendo la carga axial sobre el área transversal:</p>
+            <p>$$\sigma = \frac{F}{S} = \frac{15\,000\ \text{N}}{100\ \text{mm}^2} = 150\ \text{N/mm}^2 = 150\ \text{MPa}$$</p>
+            <p><strong>2. Deformación longitudinal unitaria:</strong> aplicando la ley de Hooke uniaxial $\sigma = E\varepsilon$:</p>
+            <p>$$\varepsilon = \frac{\sigma}{E} = \frac{150}{200\,000} = 7{,}5 \times 10^{-4}\ \text{(adimensional)}$$</p>
+            <p><strong>3. Alargamiento total:</strong> al ser la deformación constante a lo largo de la barra:</p>
+            <div class="final-answer">$$\Delta L = \varepsilon \cdot L_0 = 7{,}5 \times 10^{-4} \times 500\ \text{mm} = 0{,}375\ \text{mm}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Observa que trabajando en $\text{N}$ y $\text{mm}$ no hace falta ninguna conversión intermedia: $\text{N}/\text{mm}^2$ coincide directamente con $\text{MPa}$. Además, $\varepsilon = 7{,}5 \times 10^{-4} \ll 1$, lo que confirma que la barra trabaja en régimen de <strong>pequeñas deformaciones</strong> (típico en metales estructurales antes de plastificar). El signo positivo de $\sigma$ y $\Delta L$ refleja que la barra está en <strong>tracción</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Propiedades mecánicas intensivas y fuerzas externas</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>En un medio continuo definimos las magnitudes físicas <strong>por unidad de volumen o de superficie</strong> (propiedades intensivas) tomando el límite cuando el elemento diferencial tiende a un punto. Así distinguimos con claridad entre fuerzas que actúan sobre la <em>piel</em> del sólido (presión del viento, contacto con otro cuerpo) y fuerzas que actúan a distancia sobre cada partícula interior (gravedad, fuerzas de inercia).</p>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Densidad, fuerzas de superficie y fuerzas de volumen</span>
+          $$\text{Densidad (propiedad intensiva):}\quad \rho = \lim_{\Delta V \to 0}\frac{\Delta m}{\Delta V} = \frac{\mathrm{d}m}{\mathrm{d}V} \quad [\text{kg/m}^3]$$
+          $$\text{Fuerzas de superficie }\mathbf{f}\text{ (sobre contorno exterior }S\text{):}\quad \mathbf{f} = \lim_{\Delta S \to 0}\frac{\Delta \mathbf{F}}{\Delta S} = \frac{\mathrm{d}\mathbf{F}}{\mathrm{d}S} = \begin{Bmatrix} f_1 \\ f_2 \\ f_3 \end{Bmatrix} \quad [\text{N/mm}^2 \equiv \text{MPa}]$$
+          $$\text{Fuerzas de volumen }\mathbf{b}\text{ (sobre volumen interior }V\text{):}\quad \mathbf{b} = \lim_{\Delta V \to 0}\frac{\Delta \mathbf{F}}{\Delta V} = \frac{\mathrm{d}\mathbf{F}}{\mathrm{d}V} = \begin{Bmatrix} b_1 \\ b_2 \\ b_3 \end{Bmatrix} \quad [\text{N/mm}^3]$$
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">Clave de examen: unidades de $\mathbf{b}$</div>
+          <p>Un error muy común al introducir el peso propio $\mathbf{b} = \rho\mathbf{g}$ en ecuaciones de equilibrio es mezclar $\text{N/m}^3$ con $\text{N/mm}^3$. Recuerda que $1\ \text{N/m}^3 = 10^{-9}\ \text{N/mm}^3$. Si $\rho = 2\,400\ \text{kg/m}^3$ y $g = 9{,}81\ \text{m/s}^2$, entonces $b = 23\,544\ \text{N/m}^3 = 2{,}354 \times 10^{-5}\ \text{N/mm}^3$.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5 -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Tensiones internas. Postulado de Euler–Cauchy</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>Si cortamos imaginariamente un sólido en equilibrio en dos mitades $A$ y $B$ mediante una superficie interior $S_i$, cada mitad deja de estar en equilibrio a menos que restituyamos las fuerzas internas que la otra mitad ejercía sobre ella. El <strong>Postulado de Euler–Cauchy</strong> afirma que esa interacción interna se puede representar exactamente mediante un campo de <strong>vectores tensión</strong> $\mathbf{t}$ repartidos sobre la superficie de corte $S_i$.</p>
+        </div>
+
+        <p><strong>Enunciado del Postulado de Euler–Cauchy:</strong> <em>«Los vectores tensión, o tensiones internas de un medio continuo, existen a través de cualquier superficie interior; la dinámica de cualquier parte del medio puede expresarse a partir de ellas y de las acciones exteriores.»</em></p>
+
+        <h3 id="s5-1">5.1. Vector tensión y equilibrio de un subdominio</h3>
+        <div class="eq-card">
+          <span class="eq-label">Vector tensión y ecuaciones globales de equilibrio de un subdominio $A$</span>
+          $$\mathbf{t} = \lim_{\Delta S \to 0}\frac{\Delta \mathbf{F}}{\Delta S} = \frac{\mathrm{d}\mathbf{F}}{\mathrm{d}S} = \begin{Bmatrix} t_1 \\ t_2 \\ t_3 \end{Bmatrix} \quad [\text{N/mm}^2 \equiv \text{MPa}]$$
+          $$\sum \mathbf{F} = \mathbf{0} \iff \int_S \mathbf{f}\,\mathrm{d}S + \int_V \mathbf{b}\,\mathrm{d}V + \int_{S_i} \mathbf{t}\,\mathrm{d}S = \mathbf{0}$$
+          $$\sum \mathbf{M} = \mathbf{0} \iff \int_S \mathbf{x} \times \mathbf{f}\,\mathrm{d}S + \int_V \mathbf{x} \times \mathbf{b}\,\mathrm{d}V + \int_{S_i} \mathbf{x} \times \mathbf{t}\,\mathrm{d}S = \mathbf{0}$$
+        </div>
+
+        <p><strong>Condición necesaria y suficiente de equilibrio:</strong> no basta con que el sólido completo esté en equilibrio global; <strong>cualquier volumen diferencial $\mathrm{d}V$</strong> del interior del medio debe cumplir $\sum \mathbf{F} = \mathbf{0}$ y $\sum \mathbf{M} = \mathbf{0}$ bajo la acción de $\mathbf{f}$, $\mathbf{t}$ y $\mathbf{b}$. Además, todo material real resiste únicamente hasta un límite físico de fallo: $|\mathbf{t}| \le t_{\text{límit}}$.</p>
+
+        <h3 id="s5-2">5.2. Ejemplo resuelto</h3>
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 1.2 — Equilibrio de un subdominio mediante Euler–Cauchy</h3>
+            <span class="problem-points">Equilibrio interno</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una columna vertical de hormigón ($\rho = 2\,400\ \text{kg/m}^3$, $g = 9{,}81\ \text{m/s}^2$) de sección cuadrada $A = 0{,}20 \times 0{,}20 = 0{,}04\ \text{m}^2$ soporta una carga superior centrada de compresión $F = 80\ \text{kN}$. Determina la tensión normal media $t_z$ en un corte horizontal situado a $h = 3\ \text{m}$ por debajo de la cabeza de la columna.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Aislamiento del subdominio superior $A$ ($0 \le z \le 3\ \text{m}$):</strong> sobre este tramo actúan la fuerza exterior de superficie en cabeza ($F = 80\,000\ \text{N}$ hacia abajo), la fuerza de volumen (peso propio $W$ hacia abajo) y la fuerza interna en el corte horizontal $S_i$ (de área $A = 40\,000\ \text{mm}^2$).</p>
+            <p><strong>2. Cálculo del peso propio (fuerza de volumen integrada):</strong></p>
+            <p>$$W = \int_V \rho g\,\mathrm{d}V = \rho g (A \cdot h) = 2\,400 \times 9{,}81 \times 0{,}04 \times 3 = 2\,825{,}3\ \text{N} \approx 2{,}825\ \text{kN}$$</p>
+            <p><strong>3. Equilibrio vertical ($\int_S \mathbf{f}\,\mathrm{d}S + \int_V \mathbf{b}\,\mathrm{d}V + \int_{S_i} \mathbf{t}\,\mathrm{d}S = \mathbf{0}$):</strong> tomando el eje vertical positivo hacia arriba:</p>
+            <p>$$-80\,000 - 2\,825{,}3 + t_z \cdot (40\,000\ \text{mm}^2) = 0 \implies t_z = \frac{82\,825{,}3}{40\,000} = 2{,}07\ \text{N/mm}^2$$</p>
+            <div class="final-answer">$$t_z = 2{,}07\ \text{MPa}\ \text{(hacia arriba sobre el tramo superior, es decir, compresión } \sigma = -2{,}07\ \text{MPa)}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al cortar la columna a $3\ \text{m}$, el tramo inferior empuja hacia arriba al tramo superior para sostener tanto la carga de $80\ \text{kN}$ como el peso propio del hormigón situado encima ($2{,}825\ \text{kN}$). En el convenio de tensiones normales de MMC, como el vector tensión $\mathbf{t}$ apunta en sentido contrario a la normal exterior de la cara de corte (que apunta hacia abajo), se trata de una <strong>compresión</strong> ($\sigma = -2{,}07\ \text{MPa}$).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6 -->
+      <section id="sec-6">
+        <h2 class="sec-title"><span class="sec-num">06</span> Homogeneidad e isotropía</h2>
+
+        <div class="box box-physics">
+          <div class="box-title">Intuición física</div>
+          <p>Los materiales reales presentan microestructuras complejas: el hormigón tiene áridos y pasta de cemento (es <strong>heterogéneo</strong>, sus propiedades cambian de un punto a otro) y la madera tiene vetas (es <strong>anisótropa</strong>, resiste mucho más a lo largo de las fibras que perpendicularmente). Para formular ecuaciones manejables, en la mayor parte del curso adoptamos la hipótesis simplificativa de <strong>medio homogéneo e isótropo</strong>.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Propiedad</th>
+                <th>Realidad física</th>
+                <th>Hipótesis simplificativa (MMC)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Homogeneidad</strong> (<span class="cat-term">homogeneïtat</span>)</td>
+                <td>Medios <strong>heterogéneos</strong> (ej. hormigón, suelos estratificados): propiedades distintas según el <strong>punto</strong> donde se miden.</td>
+                <td><strong>Medio homogéneo:</strong> propiedades intrínsecas ($E, \nu, \rho$) <strong>independientes del punto</strong> $\mathbf{x}$.</td>
+              </tr>
+              <tr>
+                <td><strong>Isotropía</strong> (<span class="cat-term">isotropia</span>)</td>
+                <td>Medios <strong>anisótropos</strong> (ej. madera, composites de fibra de carbono): propiedades distintas según la <strong>dirección</strong>.</td>
+                <td><strong>Medio isótropo:</strong> propiedades intrínsecas <strong>independientes de la dirección</strong> del espacio.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 1</h4>
+          <details>
+            <summary>1. ¿Por qué las fuerzas interiores desaparecen en las ecuaciones de equilibrio global del sólido completo, pero aparecen al aplicar Euler–Cauchy?</summary>
+            <div class="quiz-ans">En el sólido completo, por la 3.ª ley de Newton, cada fuerza interior $\mathbf{f}_{ji}$ se cancela con su par $-\mathbf{f}_{ij}$. Al aislar un subdominio $A$ mediante un corte imaginario $S_i$, las fuerzas que el resto del sólido ($B$) ejerce sobre $A$ dejan de tener su pareja dentro de $A$ y pasan a actuar como tracciones externas sobre la superficie de corte, representadas por el vector tensión $\mathbf{t}$.</div>
+          </details>
+          <details>
+            <summary>2. ¿Un material homogéneo es necesariamente isótropo?</summary>
+            <div class="quiz-ans"><strong>No.</strong> Son propiedades independientes. Por ejemplo, una lámina unidireccional de fibra de carbono con distribución uniforme de fibras es <em>homogénea</em> (las propiedades son iguales en todos los puntos) pero fuertemente <em>anisótropa</em> (mucho más rígida en la dirección de las fibras que en la perpendicular).</div>
+          </details>
+          <details>
+            <summary>3. ¿Cuál es la diferencia de unidades entre $\mathbf{f}$ y $\mathbf{b}$?</summary>
+            <div class="quiz-ans">$\mathbf{f}$ es una fuerza por unidad de <strong>superficie</strong> ($\text{N/mm}^2 = \text{MPa}$), igual que el vector tensión $\mathbf{t}$, mientras que $\mathbf{b}$ es una fuerza por unidad de <strong>volumen</strong> ($\text{N/mm}^3$ o $\text{N/m}^3$).</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN 1 PÁGINA A4 -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Tema 1 — Principis Bàsics
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Modelos y medio continuo</h4>
+            <ul>
+              <li><strong>Sólido rígido:</strong> distancias invariantes. <strong>Sólido deformable:</strong> distancias variables, aparecen tensiones internas.</li>
+              <li><strong>Hipótesis del medio continuo:</strong> materia distribuida sin huecos; campos suaves y derivables.</li>
+              <li><strong>Unidades ETSEIB:</strong> $1\ \text{N/mm}^2 = 1\ \text{MPa}$; $1\ \text{GPa} = 10^3\ \text{MPa}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Fuerzas externas e intensivas</h4>
+            <ul>
+              <li><strong>Densidad:</strong> $\rho = \mathrm{d}m/\mathrm{d}V$ [$\text{kg/m}^3$].</li>
+              <li><strong>Fuerzas de superficie:</strong> $\mathbf{f} = \mathrm{d}\mathbf{F}/\mathrm{d}S$ [$\text{MPa}$] sobre el contorno $S$.</li>
+              <li><strong>Fuerzas de volumen:</strong> $\mathbf{b} = \mathrm{d}\mathbf{F}/\mathrm{d}V$ [$\text{N/mm}^3$] en el interior $V$ (ej. $\mathbf{b} = \rho\mathbf{g}$).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Postulado de Euler–Cauchy</h4>
+            <ul>
+              <li><strong>Vector tensión:</strong> $\mathbf{t} = \mathrm{d}\mathbf{F}/\mathrm{d}S$ [$\text{MPa}$] sobre cualquier corte interior $S_i$.</li>
+              <li><strong>Equilibrio de subdominio:</strong> $\int_S \mathbf{f}\,\mathrm{d}S + \int_V \mathbf{b}\,\mathrm{d}V + \int_{S_i} \mathbf{t}\,\mathrm{d}S = \mathbf{0}$ (y momento nulo).</li>
+              <li><strong>Límite físico:</strong> $|\mathbf{t}| \le t_{\text{límit}}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Hooke uniaxial e hipótesis</h4>
+            <ul>
+              <li><strong>Ley de Hooke 1D:</strong> $\sigma = E\varepsilon$, con $\sigma = F/S$ y $\varepsilon = \mathrm{d}u/\mathrm{d}x = \Delta L/L_0$.</li>
+              <li><strong>Homogéneo:</strong> propiedades independientes del <em>punto</em>.</li>
+              <li><strong>Isótropo:</strong> propiedades independientes de la <em>dirección</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
