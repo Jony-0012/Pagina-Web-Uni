@@ -116,6 +116,47 @@
         });
         topBar.appendChild(themeBtn);
       }
+
+      if (!topBar.querySelector(".toc-collapse-btn")) {
+        var collapseBtn = document.createElement("button");
+        collapseBtn.type = "button";
+        collapseBtn.className = "toc-collapse-btn";
+        collapseBtn.setAttribute("aria-label", isCat ? "Ocultar índex" : "Ocultar índice");
+        collapseBtn.title = isCat ? "Ocultar índex" : "Ocultar índice";
+        collapseBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+        topBar.appendChild(collapseBtn);
+
+        var showTocBtn = document.createElement("button");
+        showTocBtn.type = "button";
+        showTocBtn.className = "desktop-toc-show-btn";
+        showTocBtn.setAttribute("aria-label", isCat ? "Mostrar índex" : "Mostrar índice");
+        showTocBtn.title = isCat ? "Mostrar índex" : "Mostrar índice";
+        showTocBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>' +
+          '<span>' + (isCat ? "Índex" : "Índice") + '</span>';
+        document.body.appendChild(showTocBtn);
+
+        function setTocCollapsed(collapsed) {
+          document.body.classList.toggle("toc-collapsed", collapsed);
+          try {
+            localStorage.setItem("apuntes_toc_collapsed", collapsed ? "1" : "0");
+          } catch (_) {}
+        }
+
+        try {
+          if (localStorage.getItem("apuntes_toc_collapsed") === "1") {
+            document.body.classList.add("toc-collapsed");
+          }
+        } catch (_) {}
+
+        collapseBtn.addEventListener("click", function () {
+          setTocCollapsed(true);
+        });
+        showTocBtn.addEventListener("click", function () {
+          setTocCollapsed(false);
+        });
+      }
     }
 
     // 1b. Cronómetro opcional de práctica si el documento es un examen (.exam-info-bar)

@@ -311,6 +311,93 @@ body {
   flex: 1;
   padding: 32px 44px 70px;
   max-width: calc(980px + var(--sidebar-w));
+  transition: margin-left 0.22s ease, max-width 0.22s ease;
+}
+
+/* ---------- Ocultar / Mostrar índice en escritorio ---------- */
+.toc-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.toc-collapse-btn:hover {
+  background: #1e293b;
+  border-color: var(--accent-mid);
+  color: #ffffff;
+}
+
+.toc-collapse-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.desktop-toc-show-btn {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 120;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.desktop-toc-show-btn:hover {
+  background: #1e293b;
+  border-color: var(--accent-mid);
+}
+
+.desktop-toc-show-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+body.toc-collapsed .sidebar {
+  transform: translateX(-100%);
+}
+
+body.toc-collapsed .main {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1020px;
+}
+
+body.toc-collapsed .desktop-toc-show-btn {
+  display: inline-flex;
+}
+
+@media (max-width: 960px) {
+  .toc-collapse-btn,
+  body.toc-collapsed .desktop-toc-show-btn {
+    display: none;
+  }
+}
+
+@media print {
+  .desktop-toc-show-btn,
+  .toc-collapse-btn {
+    display: none !important;
+  }
 }
 
 .paper {
