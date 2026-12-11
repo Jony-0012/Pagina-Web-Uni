@@ -854,6 +854,7 @@ def build_unified_theory_block(
                 "title": title,
                 "filePath": encode_rel_url(rec["other_file"] or rec["pdf_file"] or rec["html_file"]),
                 "ext": rec["other_ext"] or "mp3",
+                "_stem": raw_stem.lower(),
                 "_sort": (natural_sort_key(context_label or ""), natural_sort_key(raw_stem)),
             }
             if context_label:
@@ -866,6 +867,7 @@ def build_unified_theory_block(
         item = {
             "title": title,
             "lang": lang,
+            "_stem": raw_stem.lower(),
             "_sort": (natural_sort_key(context_label or ""), natural_sort_key(raw_stem)),
         }
         if context_label:
@@ -883,6 +885,25 @@ def build_unified_theory_block(
         stats["temas"] += 1
         stats["teoria"] += 1
         stats["total"] += 1
+
+    # Emparejar audios con el mismo nombre base que un apunte de Teoria Gemini
+    expl_by_stem: dict[str, dict] = {}
+    for _, ex_item in buckets["explicada"]:
+        st = ex_item.pop("_stem", None)
+        if st:
+            expl_by_stem[st] = ex_item
+    for _, pr_item in buckets["professorat"]:
+        pr_item.pop("_stem", None)
+
+    remaining_audios: list[dict] = []
+    for aud in audios_items:
+        st = aud.pop("_stem", None)
+        if st and st in expl_by_stem:
+            expl_by_stem[st]["audioPath"] = aud["filePath"]
+            expl_by_stem[st]["audioExt"] = aud["ext"]
+        else:
+            remaining_audios.append(aud)
+    audios_items = remaining_audios
 
     for vid in videos_list:
         videos_items.append(

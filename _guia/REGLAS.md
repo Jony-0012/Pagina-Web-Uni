@@ -1,0 +1,32 @@
+# Reglas Base de Generación de Apuntes — ETSEIB (UPC)
+
+Lee este archivo + la plantilla correspondiente (`_guia/plantillas/`) + la ficha de matices de la asignatura (`_guia/matices/<asignatura>.md`) antes de crear cualquier documento HTML nuevo.
+
+## 1. Arquitectura obligatoria (ahorro de tokens y homogeneidad)
+- **PROHIBIDO escribir `<style>` extensos ni cargar scripts de KaTeX manualmente** dentro de cada apunte.
+- Todos los HTML nuevos deben enlazar únicamente los recursos compartidos de la raíz:
+  - CSS: `<link rel="stylesheet" href="<PREFIJO>assets/apuntes.css" />`
+  - JS: `<script defer src="<PREFIJO>assets/apuntes.js"></script>`
+- Calcula `<PREFIJO>` según la profundidad del archivo respecto a la raíz del repositorio:
+  - 2 carpetas (`termodinamica/examens_resolts/archivo.html`) → `../../`
+  - 3 carpetas (`tmais/teoria_explicada/tema_3/archivo.html`) → `../../../`
+- Define siempre `<body data-asignatura="...">` con uno de estos valores exactos:
+  `termodinamica`, `mmc`, `electrotecnia`, `tsm`, `tmais`, `teq`.
+
+## 2. Convenciones de archivos y rutas
+- Nombres de archivo en **minúsculas, sin tildes, sin espacios** y con guiones bajos: `tema_2_diagramas_fases.html`, `examen_junio_2025_resuelto.html`.
+- Si el documento incluye gráficos complejos o figuras generadas en Python/SVG externo, guárdalos en una subcarpeta `img/` **dentro de la misma carpeta** del `.html` y enlázalos como `img/fig1_nombre.svg`. Para diagramas sencillos, usa `<svg>` inline dentro de `<figure>`.
+- Idioma: respeta el idioma solicitado o el del material fuente (`lang="es"` o `lang="ca"` en `<html>`). Si los apuntes son en castellano y hay terminología oficial catalana relevante de la ETSEIB, indícala la primera vez con `<span class="cat-term">terme</span>`.
+
+## 3. Fórmulas, rigor técnico y estilo visual
+- Usa **KaTeX**: `$...$` en línea y `$$...$$` dentro de `<div class="eq-card">` para ecuaciones clave. Escribe unidades en texto recto (`\text{kJ/kg}`, `\text{MPa}`, `\mu\text{g/m}^3`).
+- Usa las cajas semánticas de `apuntes.css` con criterio:
+  - `.box-physics`: intuición física, hipótesis o criterios de diseño.
+  - `.box-exam`: trampas habituales de examen y claves conceptuales.
+  - `.box-industry`: contexto industrial o aplicación real.
+  - `.box-update`: datos/normativa actualizados si las diapositivas están anticuadas.
+  - `.box-error`: errores típicos que invalidan un problema.
+- **Formato listo para exportar a PDF A4:** no rompas tablas ni figuras entre páginas; en apuntes de teoría incluye siempre la sección final `.summary-sheet` condensada en 1 página A4.
+
+## 4. No tocar archivos antiguos sin orden explícita
+- No modifiques apuntes antiguos de otras asignaturas ni el portal (`index.html`, `app.js`, `styles.css`) cuando solo se pida generar un tema, ejercicio o examen nuevo.

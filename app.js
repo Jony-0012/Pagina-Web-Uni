@@ -868,6 +868,12 @@
       `;
     }
 
+    if (item.audioPath && !isAudio) {
+      actionsHtml += `
+        <audio class="topic-audio-player" controls preload="none" src="${escapeHtml(item.audioPath)}"></audio>
+      `;
+    }
+
     const contextText =
       extraContext && extraContext.breadcrumb
         ? extraContext.breadcrumb
