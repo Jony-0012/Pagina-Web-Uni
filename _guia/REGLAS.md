@@ -39,5 +39,8 @@ Siempre que se incluya un ejercicio o ejemplo resuelto (en apuntes de teoría, c
    - Destaca el resultado final en `<div class="final-answer">`, cuidando que no sobresalga por los laterales.
 4. **Explicación (`.explanation-box`):** encabezado por `<div class="block-label">Explicación e interpretación</div>`. Bloque separado al final del ejercicio que explica el razonamiento, el significado físico del resultado y errores frecuentes a evitar.
 
-## 4. No tocar archivos antiguos sin orden explícita
+## 4. Integración en el portal y reglas de edición
+- Todos los HTML generados con `assets/apuntes.css` y `assets/apuntes.js` se muestran **automáticamente integrados dentro del portal principal (`index.html`)** con navegación directa **Tema anterior / Tema siguiente** y selector de tema (no necesitan enlaces manuales entre temas ni estilos propios de ancho).
+- `assets/apuntes.css` aprovecha todo el ancho disponible en pantalla y mantiene el formato A4 estricto dentro de `@media print` para que la exportación a PDF no se vea afectada.
+- Tras crear un apunte nuevo, regenera `catalog.json` con `python3 scripts/build_catalog.py` (o `publicar.bat`) para que aparezca integrado en el portal.
 - No modifiques apuntes antiguos de otras asignaturas ni el portal (`index.html`, `app.js`, `styles.css`) cuando solo se pida generar un tema, ejercicio o examen nuevo.

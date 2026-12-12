@@ -309,9 +309,11 @@ body {
 .main {
   margin-left: var(--sidebar-w);
   flex: 1;
-  padding: 32px 44px 70px;
-  max-width: calc(980px + var(--sidebar-w));
-  transition: margin-left 0.22s ease, max-width 0.22s ease;
+  min-width: 0;
+  width: 100%;
+  padding: 26px 32px 64px;
+  max-width: none;
+  transition: margin-left 0.22s ease, padding 0.22s ease;
 }
 
 /* ---------- Ocultar / Mostrar índice en escritorio ---------- */
@@ -376,10 +378,14 @@ body.toc-collapsed .sidebar {
   transform: translateX(-100%);
 }
 
-body.toc-collapsed .main {
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 1020px;
+@media screen and (min-width: 961px) {
+  body.toc-collapsed .main {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: none;
+    padding-left: 112px;
+    padding-right: 32px;
+  }
 }
 
 body.toc-collapsed .desktop-toc-show-btn {
@@ -964,6 +970,61 @@ details.solution-toggle .solution-body {
   flex: 1;
 }
 
+.toc-embedded-label {
+  display: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+body.is-embedded .toc-back-btn,
+body.is-embedded .toc-theme-btn {
+  display: none !important;
+}
+
+body.is-embedded .toc-embedded-label {
+  display: inline-block;
+  margin-right: auto;
+}
+
+.toc-sibling-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.toc-sibling-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.toc-sibling-btn:hover {
+  background: #1e293b;
+  border-color: var(--accent-mid);
+  color: #ffffff;
+}
+
+.toc-sibling-btn.is-disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
 .toc-theme-btn {
   width: 34px;
   height: 34px;
@@ -1296,14 +1357,16 @@ html[data-theme="dark"] h3 {
     color: var(--accent) !important;
   }
 
-  .sidebar, .toc-print-btn, .toc-secondary-btn, .toc-back-btn, .toc-theme-btn, .exam-timer-widget, .mobile-toc-btn {
+  .sidebar, .toc-print-btn, .toc-secondary-btn, .toc-back-btn, .toc-theme-btn, .toc-sibling-nav, .exam-timer-widget, .mobile-toc-btn {
     display: none !important;
   }
 
   .layout { display: block; }
 
-  .main {
+  .main,
+  body.toc-collapsed .main {
     margin-left: 0 !important;
+    margin-right: 0 !important;
     padding: 0 !important;
     max-width: 100% !important;
     width: 100% !important;

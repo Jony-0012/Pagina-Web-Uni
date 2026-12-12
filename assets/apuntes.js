@@ -80,6 +80,15 @@
     var sidebar = document.querySelector(".sidebar");
     var asignatura = document.body.getAttribute("data-asignatura") || "";
     var isCat = (document.documentElement.lang || "").toLowerCase().startsWith("ca");
+    var isEmbedded = false;
+    try {
+      isEmbedded = window.self !== window.top;
+    } catch (_) {
+      isEmbedded = true;
+    }
+    if (isEmbedded) {
+      document.body.classList.add("is-embedded");
+    }
 
     // 1. Inyectar barra superior en sidebar: botón "Volver al portal" + botón Modo Oscuro
     if (sidebar) {
@@ -99,6 +108,13 @@
           topBar.appendChild(backLink);
           sidebar.insertBefore(topBar, sidebar.firstChild);
         }
+      }
+
+      if (!topBar.querySelector(".toc-embedded-label")) {
+        var embLabel = document.createElement("span");
+        embLabel.className = "toc-embedded-label";
+        embLabel.textContent = isCat ? "Índex del tema" : "Índice del tema";
+        topBar.insertBefore(embLabel, topBar.firstChild);
       }
 
       if (!topBar.querySelector(".toc-theme-btn")) {
@@ -336,6 +352,90 @@
       );
       sections.forEach(function (sec) { observer.observe(sec); });
     }
+
+    // 5. Navegación Anterior / Siguiente cuando se abre el HTML de forma independiente
+    if (sidebar && !isEmbedded && window.location.protocol !== "file:" && typeof fetch === "function") {
+      injectStandaloneSiblingNav(sidebar, asignatura, isCat);
+    }
+  }
+
+  function injectStandaloneSiblingNav(sidebar, asignatura, isCat) {
+    fetch(rootPrefix + "catalog.json", { cache: "no-cache" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (catalog) {
+        if (!catalog || !Array.isArray(catalog.subjects)) return;
+        var currentPathname = decodeURIComponent(window.location.pathname || "");
+        var matchedBlockNotes = null;
+        var currentIdx = -1;
+
+        for (var i = 0; i < catalog.subjects.length; i++) {
+          var subj = catalog.subjects[i];
+          if (asignatura && subj.id !== asignatura) continue;
+          var blocks = subj.blocks || {};
+          var blockIds = Object.keys(blocks);
+          for (var b = 0; b < blockIds.length; b++) {
+            var notes = [];
+            var subgroups = blocks[blockIds[b]] || [];
+            for (var s = 0; s < subgroups.length; s++) {
+              var sg = subgroups[s];
+              (sg.items || []).forEach(function (it) { if (it.htmlPath) notes.push(it); });
+              (sg.children || []).forEach(function (ch) {
+                (ch.items || []).forEach(function (it) { if (it.htmlPath) notes.push(it); });
+              });
+            }
+            for (var n = 0; n < notes.length; n++) {
+              var relClean = decodeURIComponent(notes[n].htmlPath.replace(/^\.\//, ""));
+              if (currentPathname.endsWith("/" + relClean) || currentPathname === relClean) {
+                matchedBlockNotes = notes;
+                currentIdx = n;
+                break;
+              }
+            }
+            if (matchedBlockNotes) break;
+          }
+          if (matchedBlockNotes) break;
+        }
+
+        if (!matchedBlockNotes || matchedBlockNotes.length <= 1 || currentIdx === -1) return;
+        if (sidebar.querySelector(".toc-sibling-nav")) return;
+
+        var prevItem = currentIdx > 0 ? matchedBlockNotes[currentIdx - 1] : null;
+        var nextItem = currentIdx < matchedBlockNotes.length - 1 ? matchedBlockNotes[currentIdx + 1] : null;
+
+        var nav = document.createElement("div");
+        nav.className = "toc-sibling-nav";
+
+        var prevLink = document.createElement("a");
+        prevLink.className = "toc-sibling-btn" + (prevItem ? "" : " is-disabled");
+        prevLink.textContent = isCat ? "← Anterior" : "← Anterior";
+        if (prevItem) {
+          prevLink.href = rootPrefix + prevItem.htmlPath.replace(/^\.\//, "");
+          prevLink.title = prevItem.title;
+        } else {
+          prevLink.setAttribute("aria-disabled", "true");
+        }
+
+        var nextLink = document.createElement("a");
+        nextLink.className = "toc-sibling-btn" + (nextItem ? "" : " is-disabled");
+        nextLink.textContent = isCat ? "Següent →" : "Siguiente →";
+        if (nextItem) {
+          nextLink.href = rootPrefix + nextItem.htmlPath.replace(/^\.\//, "");
+          nextLink.title = nextItem.title;
+        } else {
+          nextLink.setAttribute("aria-disabled", "true");
+        }
+
+        nav.appendChild(prevLink);
+        nav.appendChild(nextLink);
+
+        var actionsBox = sidebar.querySelector(".toc-actions");
+        if (actionsBox) {
+          actionsBox.parentNode.insertBefore(nav, actionsBox.nextSibling);
+        } else {
+          sidebar.appendChild(nav);
+        }
+      })
+      .catch(function () {});
   }
 
   loadKaTeX();

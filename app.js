@@ -102,6 +102,13 @@
         "Prova amb altres paraules clau, sigles (MMC, TEQ, TMAiS, TRs) o nom de bloc.",
       clearSearchBtnText: "Tornar",
       generalGroup: "General",
+      readerPrevTopic: "Tema anterior",
+      readerNextTopic: "Tema següent",
+      readerSelectTopicAria: "Seleccionar tema o document",
+      readerPrintPdf: "Imprimir / PDF",
+      readerOpenNewTab: "Obrir en pestanya nova",
+      readerNotFoundTitle: "Document no trobat",
+      readerNotFoundDesc: "No s'ha pogut localitzar aquest apunt al catàleg.",
       footerLeft: "ETSEIB · Universitat Politècnica de Catalunya (UPC)",
       footerRight: "Portal d'apunts generat automàticament",
     },
@@ -192,6 +199,13 @@
         "Prueba con otros términos, siglas (MMC, TEQ, TMAiS, TRs) o nombre de bloque.",
       clearSearchBtnText: "Volver",
       generalGroup: "General",
+      readerPrevTopic: "Tema anterior",
+      readerNextTopic: "Tema siguiente",
+      readerSelectTopicAria: "Seleccionar tema o documento",
+      readerPrintPdf: "Imprimir / PDF",
+      readerOpenNewTab: "Abrir en pestaña nueva",
+      readerNotFoundTitle: "Documento no encontrado",
+      readerNotFoundDesc: "No se pudo localizar este apunte en el catálogo.",
       footerLeft: "ETSEIB · Universitat Politècnica de Catalunya (UPC)",
       footerRight: "Portal de apuntes generado automáticamente",
     },
@@ -236,6 +250,10 @@
     formula: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/></svg>`,
     play: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
     pause: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`,
+    arrowLeft: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>`,
+    arrowRight: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`,
+    print: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+    external: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
   };
 
   const state = {
@@ -246,6 +264,7 @@
     progressMap: loadStudyProgress(),
     activeSubjectId: null,
     activeBlockId: null,
+    activeNotePath: null,
     activeTagFilter: "all",
     searchQuery: "",
     // Mapa de subgrupos plegados: key `${subjectId}::${blockId}::${sgId}` -> boolean (true = collapsed)
@@ -302,6 +321,20 @@
       // Ignorar
     }
     updateThemeButtonAria();
+    syncReaderIframeTheme();
+  }
+
+  function syncReaderIframeTheme() {
+    const frame = document.getElementById("noteReaderFrame");
+    if (!frame) return;
+    try {
+      const doc = frame.contentDocument || frame.contentWindow?.document;
+      if (doc && doc.documentElement) {
+        doc.documentElement.setAttribute("data-theme", state.theme);
+      }
+    } catch (_) {
+      // Ignorar si no es accesible
+    }
   }
 
   function updateThemeButtonAria() {
@@ -401,15 +434,31 @@
   }
 
   function getSubjectFormulaSheets(subj) {
-    const items = collectSubjectItems(subj);
     const out = [];
     const seen = new Set();
-    for (const item of items) {
-      if (!item.isFormulaSheet) continue;
-      const href = item.htmlPath || item.pdfPath || item.filePath || "";
-      if (!href || seen.has(href)) continue;
-      seen.add(href);
-      out.push({ title: item.title, href });
+    if (!subj || !subj.blocks) return out;
+    for (const blockId of Object.keys(subj.blocks)) {
+      const subgroups = subj.blocks[blockId] || [];
+      for (const sg of subgroups) {
+        const allLists = [sg.items || []];
+        for (const ch of sg.children || []) {
+          allLists.push(ch.items || []);
+        }
+        for (const list of allLists) {
+          for (const item of list) {
+            if (!item.isFormulaSheet) continue;
+            const rawHref = item.htmlPath || item.pdfPath || item.filePath || "";
+            if (!rawHref || seen.has(rawHref)) continue;
+            seen.add(rawHref);
+            out.push({
+              title: item.title,
+              rawHref,
+              href: item.htmlPath ? buildNoteRouteHash(subj.id, blockId, item.htmlPath) : rawHref,
+              isHtml: Boolean(item.htmlPath),
+            });
+          }
+        }
+      }
     }
     return out;
   }
@@ -669,6 +718,20 @@
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
     updateThemeButtonAria();
+    syncReaderIframeTheme();
+  }
+
+  function syncReaderIframeTheme() {
+    const frame = document.getElementById("noteReaderFrame");
+    if (!frame) return;
+    try {
+      const doc = frame.contentDocument || frame.contentWindow?.document;
+      if (doc && doc.documentElement) {
+        doc.documentElement.setAttribute("data-theme", state.theme);
+      }
+    } catch (_) {
+      // Ignorar si no es accesible
+    }
   }
 
   function buildSearchIndex(catalog) {
@@ -749,16 +812,106 @@
     return safe.replace(re, "<mark>$1</mark>");
   }
 
+  function normalizeNotePath(path) {
+    const clean = String(path || "").trim().replace(/^\.\//, "");
+    try {
+      return decodeURIComponent(clean);
+    } catch (_) {
+      return clean;
+    }
+  }
+
+  function buildNoteRouteHash(subjectId, blockId, htmlPath) {
+    const sId = encodeURIComponent(subjectId || "");
+    const bId = encodeURIComponent(blockId || "teoria");
+    const rel = String(htmlPath || "").trim().replace(/^\.\//, "");
+    return `#${sId}/${bId}/read/${rel}`;
+  }
+
+  function getBlockHtmlNotes(subj, blockId) {
+    const out = [];
+    if (!subj || !subj.blocks) return out;
+    const subgroups = subj.blocks[blockId] || [];
+    const seen = new Set();
+
+    const pushItems = (items, groupLabel) => {
+      for (const item of items || []) {
+        if (!item.htmlPath || seen.has(item.htmlPath)) continue;
+        seen.add(item.htmlPath);
+        out.push({
+          item,
+          blockId,
+          groupLabel: groupLabel || "",
+          routeHash: buildNoteRouteHash(subj.id, blockId, item.htmlPath),
+        });
+      }
+    };
+
+    for (const sg of subgroups) {
+      const sgTitle = sg.title ? getSubgroupDisplayTitle(sg) : "";
+      if (sg.items && sg.items.length) {
+        pushItems(sg.items, sgTitle);
+      }
+      if (sg.children && sg.children.length) {
+        for (const ch of sg.children) {
+          const chTitle = ch.title ? getSubgroupDisplayTitle(ch) : "";
+          const label = sgTitle && chTitle ? `${sgTitle} · ${chTitle}` : chTitle || sgTitle;
+          pushItems(ch.items || [], label);
+        }
+      }
+    }
+    return out;
+  }
+
+  function findNoteContext(subj, preferredBlockId, notePath) {
+    if (!subj || !notePath || !state.catalog) return null;
+    const targetNorm = normalizeNotePath(notePath);
+    const orderedBlockIds = [
+      ...(preferredBlockId ? [preferredBlockId] : []),
+      ...state.catalog.blocksMeta
+        .map((b) => b.id)
+        .filter((id) => id !== preferredBlockId),
+    ];
+
+    for (const bId of orderedBlockIds) {
+      const notes = getBlockHtmlNotes(subj, bId);
+      const idx = notes.findIndex(
+        (n) =>
+          n.item.htmlPath === notePath ||
+          normalizeNotePath(n.item.htmlPath) === targetNorm
+      );
+      if (idx !== -1) {
+        return {
+          blockId: bId,
+          notes,
+          currentIndex: idx,
+          entry: notes[idx],
+        };
+      }
+    }
+    return null;
+  }
+
+  function setReaderModeActive(active) {
+    document.body.classList.toggle("is-reader-active", Boolean(active));
+    if (els.appRoot) {
+      els.appRoot.classList.toggle("is-reader-mode", Boolean(active));
+    }
+  }
+
   function parseRouteFromHash() {
     const raw = window.location.hash.replace(/^#\/?/, "").trim();
     if (!raw || !state.catalog) {
       state.activeSubjectId = null;
       state.activeBlockId = null;
+      state.activeNotePath = null;
       state.activeTagFilter = "all";
       return;
     }
 
-    const [subjPart, blockPart] = raw.split("/");
+    const parts = raw.split("/");
+    const subjPart = parts[0];
+    const blockPart = parts[1];
     const normSubj = stripAccents(subjPart);
     const matchedSubject = state.catalog.subjects.find(
       (s) => stripAccents(s.id) === normSubj || stripAccents(s.code) === normSubj
@@ -767,6 +920,7 @@
     if (!matchedSubject) {
       state.activeSubjectId = null;
       state.activeBlockId = null;
+      state.activeNotePath = null;
       state.activeTagFilter = "all";
       return;
     }
@@ -784,16 +938,25 @@
       state.activeBlockId = firstNonEmpty ? firstNonEmpty.id : state.catalog.blocksMeta[0].id;
     }
 
+    if (parts[2] === "read" && parts.length > 3) {
+      state.activeNotePath = `./${parts.slice(3).join("/")}`;
+    } else {
+      state.activeNotePath = null;
+    }
+
     if (prevSubjectId !== matchedSubject.id) {
       state.activeTagFilter = "all";
     }
   }
 
-  function renderSubfileActions(subItem, isExplicada) {
+  function renderSubfileActions(subItem, isExplicada, routeCtx = null) {
     const tr = t();
+    const subjId = routeCtx?.subjectId || state.activeSubjectId;
+    const blockId = routeCtx?.blockId || state.activeBlockId || "teoria";
     if (subItem.htmlPath && subItem.pdfPath) {
+      const readHref = buildNoteRouteHash(subjId, blockId, subItem.htmlPath);
       return `
-        <a class="btn-resource btn-primary-web" href="${escapeHtml(subItem.htmlPath)}" target="_blank" rel="noopener">
+        <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
           ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
         </a>
         <a class="btn-resource btn-secondary" href="${escapeHtml(subItem.pdfPath)}" download>
@@ -802,8 +965,9 @@
       `;
     }
     if (subItem.htmlPath) {
+      const readHref = buildNoteRouteHash(subjId, blockId, subItem.htmlPath);
       return `
-        <a class="btn-resource btn-primary-web" href="${escapeHtml(subItem.htmlPath)}" target="_blank" rel="noopener">
+        <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
           ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
         </a>
       `;
@@ -951,13 +1115,17 @@
         ? state.openDrawerKey.slice(rowKeyBase.length + 2)
         : null;
 
+    const rowSubjId = extraContext?.subjectId || state.activeSubjectId;
+    const rowBlockId = extraContext?.blockId || state.activeBlockId || "teoria";
+
     // Columna 1: Explicada (solo aparece si existe)
     let explHtml = "";
     if (expl.length === 1) {
       const x = expl[0];
       if (x.htmlPath && x.pdfPath) {
+        const readHref = buildNoteRouteHash(rowSubjId, rowBlockId, x.htmlPath);
         explHtml = `
-          <a class="btn-resource btn-primary-web" href="${escapeHtml(x.htmlPath)}" target="_blank" rel="noopener">
+          <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
             ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
           </a>
           <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(x.pdfPath)}" download title="${escapeHtml(tr.btnDownloadPdf)}" aria-label="${escapeHtml(tr.btnDownloadPdf)}">
@@ -965,8 +1133,9 @@
           </a>
         `;
       } else if (x.htmlPath) {
+        const readHref = buildNoteRouteHash(rowSubjId, rowBlockId, x.htmlPath);
         explHtml = `
-          <a class="btn-resource btn-primary-web" href="${escapeHtml(x.htmlPath)}" target="_blank" rel="noopener">
+          <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
             ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
           </a>
         `;
@@ -1206,8 +1375,11 @@
         </a>
       `;
     } else if (hasHtml && hasPdf) {
+      const rowSubjId = extraContext?.subjectId || state.activeSubjectId;
+      const rowBlockId = extraContext?.blockId || state.activeBlockId || "teoria";
+      const readHref = buildNoteRouteHash(rowSubjId, rowBlockId, item.htmlPath);
       actionsHtml = `
-        <a class="btn-resource btn-primary-web" href="${escapeHtml(item.htmlPath)}" target="_blank" rel="noopener">
+        <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
           ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
         </a>
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.pdfPath)}" download>
@@ -1215,8 +1387,11 @@
         </a>
       `;
     } else if (hasHtml) {
+      const rowSubjId = extraContext?.subjectId || state.activeSubjectId;
+      const rowBlockId = extraContext?.blockId || state.activeBlockId || "teoria";
+      const readHref = buildNoteRouteHash(rowSubjId, rowBlockId, item.htmlPath);
       actionsHtml = `
-        <a class="btn-resource btn-primary-web" href="${escapeHtml(item.htmlPath)}" target="_blank" rel="noopener">
+        <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
           ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
         </a>
       `;
@@ -1782,22 +1957,25 @@
     const formulaSheets = subj.available ? getSubjectFormulaSheets(subj) : [];
     let formulaBtnHtml = "";
     if (formulaSheets.length === 1) {
+      const f = formulaSheets[0];
+      const targetAttr = f.isHtml ? "" : ' target="_blank" rel="noopener"';
       formulaBtnHtml = `
         <div class="formula-quick-wrap">
-          <a class="formula-quick-btn" href="${escapeHtml(formulaSheets[0].href)}" target="_blank" rel="noopener" title="${escapeHtml(formulaSheets[0].title)}">
+          <a class="formula-quick-btn" href="${escapeHtml(f.href)}"${targetAttr} title="${escapeHtml(f.title)}">
             ${ACTION_ICONS.formula}<span>${escapeHtml(tr.btnOpenFormula)}</span>
           </a>
         </div>
       `;
     } else if (formulaSheets.length > 1) {
       const menuItems = formulaSheets
-        .map(
-          (f) => `
-            <a class="formula-dropdown-item" href="${escapeHtml(f.href)}" target="_blank" rel="noopener">
-              <span>${escapeHtml(f.title)}</span><span>↗</span>
+        .map((f) => {
+          const targetAttr = f.isHtml ? "" : ' target="_blank" rel="noopener"';
+          return `
+            <a class="formula-dropdown-item" href="${escapeHtml(f.href)}"${targetAttr}>
+              <span>${escapeHtml(f.title)}</span><span>${f.isHtml ? "→" : "↗"}</span>
             </a>
-          `
-        )
+          `;
+        })
         .join("");
       formulaBtnHtml = `
         <div class="formula-quick-wrap">
@@ -1924,7 +2102,9 @@
         const isKeywordMatch = matchedKeywords.length > 0 && !titleMatchedAll;
 
         return renderResourceRow(entry.item, entry.subject.accent, {
+          subjectId: entry.subject.id,
           subjectCode: entry.subject.code,
+          blockId: entry.blockId,
           breadcrumb: `${entry.subject.name[state.lang] || entry.subject.name.ca} — ${bName}${sgPart}`,
           matchedKeywords,
           isKeywordMatch,
@@ -1994,6 +2174,197 @@
     document.body.appendChild(modal);
   }
 
+  function renderReaderView() {
+    const tr = t();
+    const subj = state.catalog.subjects.find((s) => s.id === state.activeSubjectId);
+    if (!subj) {
+      setReaderModeActive(false);
+      renderHomeView();
+      return;
+    }
+
+    const noteCtx = findNoteContext(subj, state.activeBlockId, state.activeNotePath);
+    if (!noteCtx) {
+      setReaderModeActive(false);
+      els.appRoot.innerHTML = `
+        <div class="empty-box">
+          <h3>${escapeHtml(tr.readerNotFoundTitle)}</h3>
+          <p>${escapeHtml(tr.readerNotFoundDesc)}</p>
+          <p style="margin-top: 1rem;">
+            <a class="btn-resource btn-primary-web" href="#${escapeHtml(subj.id)}/${escapeHtml(state.activeBlockId || "teoria")}">
+              ${ACTION_ICONS.arrowLeft}<span>${escapeHtml(splitSubjectName(subj.name[state.lang] || subj.name.ca).primary)}</span>
+            </a>
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    setReaderModeActive(true);
+    state.activeBlockId = noteCtx.blockId;
+
+    const { notes, currentIndex, entry } = noteCtx;
+    const item = entry.item;
+    const prevEntry = currentIndex > 0 ? notes[currentIndex - 1] : null;
+    const nextEntry = currentIndex < notes.length - 1 ? notes[currentIndex + 1] : null;
+
+    const fullName = subj.name[state.lang] || subj.name.ca;
+    const { primary } = splitSubjectName(fullName);
+    const backHref = `#${encodeURIComponent(subj.id)}/${encodeURIComponent(noteCtx.blockId)}`;
+
+    const distinctGroups = new Set(notes.map((n) => n.groupLabel).filter(Boolean));
+    let optionsHtml = "";
+    if (distinctGroups.size > 1) {
+      const grouped = [];
+      const groupMap = new Map();
+      for (const n of notes) {
+        const lbl = n.groupLabel || tr.generalGroup;
+        if (!groupMap.has(lbl)) {
+          const arr = [];
+          groupMap.set(lbl, arr);
+          grouped.push({ lbl, arr });
+        }
+        groupMap.get(lbl).push(n);
+      }
+      optionsHtml = grouped
+        .map(
+          (g) => `
+          <optgroup label="${escapeHtml(g.lbl)}">
+            ${g.arr
+              .map(
+                (n) =>
+                  `<option value="${escapeHtml(n.routeHash)}" ${
+                    n === entry ? "selected" : ""
+                  }>${escapeHtml(n.item.title)}</option>`
+              )
+              .join("")}
+          </optgroup>
+        `
+        )
+        .join("");
+    } else {
+      optionsHtml = notes
+        .map(
+          (n) =>
+            `<option value="${escapeHtml(n.routeHash)}" ${
+              n === entry ? "selected" : ""
+            }>${escapeHtml(n.item.title)}</option>`
+        )
+        .join("");
+    }
+
+    const studyBtnHtml = renderStudyStatusButton(item);
+    const audioBtnHtml = item.audioPath
+      ? `
+        <button
+          type="button"
+          class="btn-resource btn-audio"
+          data-play-audio="${escapeHtml(item.audioPath)}"
+          data-audio-title="${escapeHtml(item.title)}"
+          data-audio-accent="${escapeHtml(subj.accent)}"
+        >
+          ${ACTION_ICONS.audio}<span>${escapeHtml(tr.btnListenAudio)}</span>
+        </button>
+      `
+      : "";
+    const videoBtnHtml = item.videoId
+      ? `
+        <button
+          type="button"
+          class="btn-resource btn-video"
+          data-open-video="${escapeHtml(item.videoId)}"
+          data-video-title="${escapeHtml(item.title)}"
+          data-video-url="${escapeHtml(item.videoUrl || `https://www.youtube.com/watch?v=${item.videoId}`)}"
+        >
+          ${ACTION_ICONS.video}<span>${escapeHtml(tr.btnPlayVideo)}</span>
+        </button>
+      `
+      : "";
+    const pdfBtnHtml = item.pdfPath
+      ? `
+        <a class="btn-resource btn-secondary" href="${escapeHtml(item.pdfPath)}" download title="${escapeHtml(tr.btnDownloadPdf)}">
+          ${ACTION_ICONS.download}<span>${escapeHtml(tr.btnDownloadPdf)}</span>
+        </a>
+      `
+      : "";
+
+    els.appRoot.innerHTML = `
+      <section class="reader-shell" style="--subject-accent: ${escapeHtml(subj.accent)}">
+        <div class="reader-toolbar">
+          <div class="reader-toolbar-left">
+            <a class="btn-resource btn-secondary reader-back-btn" href="${escapeHtml(backHref)}">
+              ${ACTION_ICONS.arrowLeft}<span>${escapeHtml(primary)}</span>
+            </a>
+            <span class="reader-subj-pill">${escapeHtml(subj.code)}</span>
+            <span class="reader-counter">${currentIndex + 1} / ${notes.length}</span>
+          </div>
+
+          <div class="reader-topic-nav" role="navigation" aria-label="${escapeHtml(tr.readerSelectTopicAria)}">
+            <button
+              type="button"
+              class="btn-resource btn-secondary reader-nav-btn"
+              ${prevEntry ? `data-reader-nav="${escapeHtml(prevEntry.routeHash)}" title="${escapeHtml(prevEntry.item.title)}"` : "disabled"}
+            >
+              ${ACTION_ICONS.arrowLeft}<span class="reader-nav-label">${escapeHtml(tr.readerPrevTopic)}</span>
+            </button>
+
+            <select
+              id="readerTopicSelect"
+              class="reader-topic-select"
+              aria-label="${escapeHtml(tr.readerSelectTopicAria)}"
+            >
+              ${optionsHtml}
+            </select>
+
+            <button
+              type="button"
+              class="btn-resource btn-primary-web reader-nav-btn"
+              ${nextEntry ? `data-reader-nav="${escapeHtml(nextEntry.routeHash)}" title="${escapeHtml(nextEntry.item.title)}"` : "disabled"}
+            >
+              <span class="reader-nav-label">${escapeHtml(tr.readerNextTopic)}</span>${ACTION_ICONS.arrowRight}
+            </button>
+          </div>
+
+          <div class="reader-toolbar-right">
+            ${studyBtnHtml}
+            ${audioBtnHtml}
+            ${videoBtnHtml}
+            ${pdfBtnHtml}
+            <button type="button" class="btn-resource btn-secondary" data-reader-print="true" title="${escapeHtml(tr.readerPrintPdf)}">
+              ${ACTION_ICONS.print}<span class="reader-action-label">${escapeHtml(tr.readerPrintPdf)}</span>
+            </button>
+            <a
+              class="btn-resource btn-secondary btn-icon-only"
+              href="${escapeHtml(item.htmlPath)}"
+              target="_blank"
+              rel="noopener"
+              title="${escapeHtml(tr.readerOpenNewTab)}"
+              aria-label="${escapeHtml(tr.readerOpenNewTab)}"
+            >
+              ${ACTION_ICONS.external}
+            </a>
+          </div>
+        </div>
+
+        <div class="reader-frame-wrap">
+          <iframe
+            id="noteReaderFrame"
+            class="reader-iframe"
+            src="${escapeHtml(item.htmlPath)}"
+            title="${escapeHtml(item.title)}"
+          ></iframe>
+        </div>
+      </section>
+    `;
+
+    const frame = document.getElementById("noteReaderFrame");
+    if (frame) {
+      frame.addEventListener("load", () => {
+        syncReaderIframeTheme();
+      });
+    }
+  }
+
   function renderApp() {
     updateStaticChrome();
     if (!state.catalog) return;
@@ -2003,14 +2374,19 @@
     els.searchKbdHint.hidden = q.length > 0;
 
     if (q.length > 0) {
+      setReaderModeActive(false);
       renderSearchResultsView(q);
       renderVideoModal();
       return;
     }
 
-    if (state.activeSubjectId) {
+    if (state.activeSubjectId && state.activeNotePath) {
+      renderReaderView();
+    } else if (state.activeSubjectId) {
+      setReaderModeActive(false);
       renderSubjectView();
     } else {
+      setReaderModeActive(false);
       renderHomeView();
     }
     renderVideoModal();
@@ -2062,6 +2438,41 @@
     });
 
     els.appRoot.addEventListener("click", (e) => {
+      const hashLink = e.target.closest('a[href^="#"]');
+      if (hashLink && !hashLink.hasAttribute("data-scroll-target") && state.searchQuery) {
+        const href = hashLink.getAttribute("href");
+        state.searchQuery = "";
+        els.searchInput.value = "";
+        if (href === window.location.hash) {
+          e.preventDefault();
+          parseRouteFromHash();
+          renderApp();
+        }
+        return;
+      }
+
+      const readerNavBtn = e.target.closest("[data-reader-nav]");
+      if (readerNavBtn) {
+        const nextHash = readerNavBtn.dataset.readerNav;
+        if (nextHash) {
+          window.location.hash = nextHash;
+        }
+        return;
+      }
+
+      if (e.target.closest("[data-reader-print]")) {
+        const frame = document.getElementById("noteReaderFrame");
+        if (frame && frame.contentWindow) {
+          try {
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+          } catch (_) {
+            // Ignorar
+          }
+        }
+        return;
+      }
+
       const blockBtn = e.target.closest("[data-block-id]");
       if (blockBtn) {
         const nextBlock = blockBtn.dataset.blockId;
@@ -2198,6 +2609,15 @@
 
       if (e.target.closest("#resetSearchInlineBtn")) {
         clearSearchAndRestore();
+      }
+    });
+
+    els.appRoot.addEventListener("change", (e) => {
+      if (e.target && e.target.id === "readerTopicSelect") {
+        const nextHash = e.target.value;
+        if (nextHash) {
+          window.location.hash = nextHash;
+        }
       }
     });
 
