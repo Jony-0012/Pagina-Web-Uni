@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Final 2021-2022 Q1 (19.01.22) — MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EXAMEN FINAL</span>
+      <h2>Examen Final<br/>2021-2022 Q1</h2>
+      <p>19.01.2022 · Enunciado original + Solución detallada</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#prob-1">Problema 1 — Vela de vaixell (galgues)</a></li>
+      <li><a href="#prob-1-sol">↳ Solución Problema 1</a></li>
+      <li><a href="#prob-2">Problema 2 — Placa triangular d’acer</a></li>
+      <li><a href="#prob-2-sol">↳ Solución Problema 2</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Examen Final Resuelto</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Examen Final — 2021-2022 Q1 (19.01.22)</h1>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatoria</strong>19 de enero de 2022 (Q1)</div>
+          <div class="exam-info-item"><strong>Permutación</strong>Permutació 1</div>
+          <div class="exam-info-item"><strong>Duración</strong>90 min por problema</div>
+          <div class="exam-info-item"><strong>Estructura</strong>2 Problemas</div>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           PROBLEMA 1
+           ============================================================ -->
+      <section id="prob-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Problema 1 — Disseny de la vela d’un vaixell (roseta de galgues)</h3>
+          <span class="problem-points">19.01.22 · Temps 90 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — Problema 1 — 19.01.22 · Temps 90 min</strong></p>
+
+          <p>En el disseny de la vela d’un vaixell es volen orientar les costures en la direcció de màxima tracció, de manera que la tensió perpendicular a la costura sigui la menor, minimitzant així el risc de <strong>ruptura</strong> per esquinçament del cosit (perpendicularment a la costura).</p>
+          <p>Tractant-se d’una superfície amb molt petit gruix i una gran esveltesa, la rigidesa de la vela a compressió i flexió és negligible; així, la vela es posiciona de forma natural quan actua el vent de manera que només es generen estats de tracció biaxial continguts a la pròpia superfície de la vela.</p>
+          <p>En una zona crítica de la vela, on s’acostumen a produir esquinçaments prematurs, es mesuren les deformacions de dues direccions perpendiculars entre sí ($a$ i $b$) i de la seva bisectriu ($c$), que correspon a la direcció de la costura.</p>
+          <p>L’objectiu és comprovar si la costura està efectivament orientada en la direcció de màxima tracció. S’han obtingut les lectures indicades ($\varepsilon_a, \varepsilon_b, \varepsilon_c$).</p>
+          <p>Mòdul d’elasticitat: $E\text{ MPa}$<br/>Coeficient de Poisson: $0,02$</p>
+
+          <figure>
+            <svg viewBox="0 0 520 220" width="100%" style="max-width:480px;display:block;margin:0 auto;" aria-label="Figura original del Problema 1: vela y roseta de galgas a, b, c">
+              <!-- Vela estilizada -->
+              <path d="M 85,20 C 145,55 180,125 185,195 C 145,205 100,205 65,190 C 60,130 68,65 85,20 Z" fill="#d1d5db" stroke="#6b7280" stroke-width="1.5"/>
+              <!-- Costuras de la vela -->
+              <path d="M 75,75 Q 115,65 140,78" fill="none" stroke="#9ca3af" stroke-width="1"/>
+              <path d="M 70,115 Q 120,105 162,120" fill="none" stroke="#9ca3af" stroke-width="1"/>
+              <path d="M 67,155 Q 125,148 178,162" fill="none" stroke="#9ca3af" stroke-width="1"/>
+              <!-- Zona crítica marcada -->
+              <circle cx="160" cy="145" r="14" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="173" y1="140" x2="255" y2="115" stroke="#111827" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+              <!-- Zoom de la roseta -->
+              <circle cx="320" cy="110" r="56" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+              <!-- Costura (dirección c, bisectriz) -->
+              <line x1="292" y1="70" x2="348" y2="150" stroke="#111827" stroke-width="2.2"/>
+              <text x="350" y="148" font-size="13" font-style="italic" font-weight="bold" fill="#111827">c</text>
+              <!-- Dirección a (a -45° de c) -->
+              <line x1="320" y1="110" x2="295" y2="145" stroke="#374151" stroke-width="1.6"/>
+              <text x="284" y="152" font-size="13" font-style="italic" fill="#111827">a</text>
+              <!-- Dirección b (a +45° de c, perpendicular a a) -->
+              <line x1="320" y1="110" x2="355" y2="85" stroke="#374151" stroke-width="1.6"/>
+              <text x="358" y="88" font-size="13" font-style="italic" fill="#111827">b</text>
+              <!-- Ángulo recto a-b -->
+              <rect x="320" y="102" width="8" height="8" fill="none" stroke="#6b7280" stroke-width="1" transform="rotate(-35 320 110)"/>
+
+              <!-- Etiquetas de lecturas -->
+              <text x="415" y="75" font-size="13" font-weight="bold" fill="#111827">Lectures:</text>
+              <text x="415" y="98" font-size="13" font-style="italic" fill="#111827">ε_a</text>
+              <text x="415" y="118" font-size="13" font-style="italic" fill="#111827">ε_b</text>
+              <text x="415" y="138" font-size="13" font-style="italic" fill="#111827">ε_c</text>
+            </svg>
+            <figcaption>Figura reproducida del enunciado original del Problema 1 (roseta rectangular $a, b, c$ sobre la costura).</figcaption>
+          </figure>
+
+          <p>Es demana:</p>
+          <ol>
+            <li>Es pot afirmar si la costura està ben orientada o no, sense necessitat de fer cap càlcul? Per què?</li>
+            <li>Si n’hi ha, determinar l’error d’orientació i il·lustrar-ho gràficament.</li>
+            <li>Determinar el canvi percentual de gruix del material de la vela en aquest punt.</li>
+            <li>Determinar la resistència a l’esquinçament que hauria de tenir la costura en aquesta orientació per tenir un marge de seguretat del $50\%$.</li>
+          </ol>
+        </div>
+
+        <div id="prob-1-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Problema 1</div>
+
+          <div class="box box-exam">
+            <div class="box-title">Nota sobre los parámetros de permutación</div>
+            <p>El PDF original corresponde a la plantilla paramétrica del examen, donde $\varepsilon_a, \varepsilon_b, \varepsilon_c$ y $E$ se asignaban individualmente a cada permutación. Se desarrolla a continuación la <strong>resolución simbólica completa</strong> válida para cualquier juego de lecturas y se indican los valores numéricos de la solución oficial de la Permutació 1 ($5^\circ$, $0,0112\%$ y $2\text{ MPa}$).</p>
+          </div>
+
+          <h4>Hipótesis y sistema de referencia</h4>
+          <p>La vela es una membrana de espesor muy pequeño sometida a tracción biaxial en su superficie $\implies$ <strong>tensión plana</strong> ($\sigma_{33} = \tau_{13} = \tau_{23} = 0$). Adoptamos un sistema cartesiano $(1, 2, 3)$ en el punto crítico tal que el eje $1$ coincide con la galga $a$, el eje $2$ con la galga $b$ (perpendicular a $a$) y el eje $3$ es normal a la superficie de la vela. La costura $c$ es la bisectriz entre $1$ y $2$ (a $+45^\circ$ del eje $1$).</p>
+
+          <h4>Apartado 1. ¿Está bien orientada la costura sin hacer ningún cálculo?</h4>
+          <p><strong>Sí, se puede afirmar sin ningún cálculo que la costura NO está orientada en una dirección principal</strong> siempre que $\varepsilon_a \neq \varepsilon_b$.</p>
+          <p><strong>Justificación:</strong> en un material isótropo, las direcciones principales de tensión coinciden con las de deformación. Si la dirección de la costura ($c$) fuera una dirección principal, entonces $c$ sería un <strong>eje de simetría</strong> de la distribución angular de deformaciones longitudinales $\varepsilon(\theta)$. Como las direcciones $a$ y $b$ son simétricas respecto a su bisectriz $c$ (forman $\pm 45^\circ$ con $c$), sus deformaciones deberían ser idénticas ($\varepsilon_a = \varepsilon_b$). Al observar $\varepsilon_a \neq \varepsilon_b$, se concluye de inmediato que $c$ no es dirección principal y existe un error de orientación.</p>
+
+          <h4>Apartado 2. Error de orientación $\theta$ e ilustración gráfica</h4>
+          <p>En la base $(1, 2)$ definida por las galgas $a$ y $b$, conocemos directamente $\varepsilon_{11} = \varepsilon_a$ y $\varepsilon_{22} = \varepsilon_b$. La deformación longitudinal en la dirección bisectriz $c$ ($\varphi_c = 45^\circ$) viene dada por la transformación de deformaciones:</p>
+          <div class="eq-card">
+            $$\varepsilon_c = \varepsilon_{11}\cos^2 45^\circ + \varepsilon_{22}\sin^2 45^\circ + 2\varepsilon_{12}\sin 45^\circ\cos 45^\circ = \frac{\varepsilon_a + \varepsilon_b}{2} + \varepsilon_{12}$$
+          </div>
+          <p>Despejando la deformación angular $\varepsilon_{12}$:</p>
+          <div class="eq-card">
+            $$\varepsilon_{12} = \varepsilon_c - \frac{\varepsilon_a + \varepsilon_b}{2}$$
+          </div>
+          <p>En el círculo de Mohr de deformaciones, el ángulo $2\varphi$ entre el eje $1$ (galga $a$) y la dirección principal I (máxima tracción) cumple:</p>
+          <div class="eq-card">
+            $$\tan(2\varphi) = \frac{2\varepsilon_{12}}{\varepsilon_{11} - \varepsilon_{22}} = \frac{2\varepsilon_c - (\varepsilon_a + \varepsilon_b)}{\varepsilon_a - \varepsilon_b}$$
+          </div>
+          <p>Como la costura $c$ se encuentra a $45^\circ$ del eje $a$, el <strong>error de orientación</strong> $\theta$ entre la costura $c$ y la dirección principal I es:</p>
+          <div class="eq-card">
+            $$\theta = |\varphi - 45^\circ| \iff \tan(2\theta) = \frac{|\varepsilon_a - \varepsilon_b|}{2\varepsilon_c - (\varepsilon_a + \varepsilon_b)}$$
+          </div>
+          <p>En la permutación de la solución oficial, este cálculo arroja $\theta = 5^\circ$.</p>
+
+          <figure>
+            <svg viewBox="0 0 560 210" width="100%" style="max-width:520px;display:block;margin:0 auto;" aria-label="Círculo de Mohr de deformaciones e ilustración del error de orientación">
+              <!-- Izquierda: Círculo de Mohr de deformaciones -->
+              <text x="145" y="18" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Círculo de Mohr de deformaciones</text>
+              <line x1="20" y1="115" x2="270" y2="115" stroke="#374151" stroke-width="1.3"/>
+              <polygon points="267,111 267,119 275,115" fill="#374151"/>
+              <text x="266" y="106" font-size="12" font-style="italic" fill="#111827">ε</text>
+              <line x1="45" y1="195" x2="45" y2="30" stroke="#374151" stroke-width="1.3"/>
+              <polygon points="41,33 49,33 45,25" fill="#374151"/>
+              <text x="52" y="34" font-size="11" font-style="italic" fill="#111827">γ/2</text>
+
+              <!-- Círculo centro (155, 115), R=65 -->
+              <circle cx="155" cy="115" r="65" fill="#eff6ff" fill-opacity="0.5" stroke="#2563eb" stroke-width="1.8"/>
+              <!-- Puntos a y b (diámetro casi vertical) -->
+              <line x1="144" y1="51" x2="166" y2="179" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
+              <circle cx="144" cy="51" r="3.5" fill="#111827"/>
+              <text x="132" y="45" font-size="11" fill="#111827">a</text>
+              <circle cx="166" cy="179" r="3.5" fill="#111827"/>
+              <text x="172" y="188" font-size="11" fill="#111827">b</text>
+              <!-- Punto c (a 90° de a en Mohr -> casi en ε_I, desviado 2θ) -->
+              <line x1="155" y1="115" x2="219" y2="104" stroke="#dc2626" stroke-width="1.8"/>
+              <circle cx="219" cy="104" r="3.5" fill="#dc2626"/>
+              <text x="224" y="102" font-size="11" font-weight="bold" fill="#dc2626">c</text>
+              <circle cx="220" cy="115" r="3" fill="#2563eb"/>
+              <text x="225" y="128" font-size="11" font-weight="bold" fill="#2563eb">ε_I</text>
+              <text x="180" y="108" font-size="10" fill="#dc2626">2θ</text>
+
+              <!-- Derecha: Espacio físico -->
+              <text x="425" y="18" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Orientación en la vela (espacio físico)</text>
+              <line x1="350" y1="160" x2="495" y2="160" stroke="#9ca3af" stroke-width="1.2"/>
+              <line x1="350" y1="160" x2="350" y2="45" stroke="#9ca3af" stroke-width="1.2"/>
+              <text x="500" y="164" font-size="11" fill="#4b5563">a (1)</text>
+              <text x="342" y="40" font-size="11" fill="#4b5563">b (2)</text>
+
+              <!-- Costura c a 45° -->
+              <line x1="350" y1="160" x2="450" y2="60" stroke="#dc2626" stroke-width="2"/>
+              <text x="454" y="58" font-size="11" font-weight="bold" fill="#dc2626">Costura (c, 45°)</text>
+              <!-- Dirección principal I a 45° + θ -->
+              <line x1="350" y1="160" x2="432" y2="45" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+              <text x="415" y="38" font-size="11" font-weight="bold" fill="#2563eb">Dir. principal I</text>
+              <text x="412" y="80" font-size="11" font-weight="bold" fill="#111827">θ = 5°</text>
+            </svg>
+            <figcaption>Relación entre el ángulo $2\theta$ en el círculo de Mohr de deformaciones y el error físico de orientación $\theta$ entre la costura $c$ y la dirección principal I.</figcaption>
+          </figure>
+
+          <h4>Apartado 3. Cambio porcentual de espesor de la vela</h4>
+          <p>En estado de <strong>tensión plana</strong> ($\sigma_{33} = 0$), la Ley de Hooke permite expresar la deformación normal al plano $\varepsilon_{33}$ en función de la suma de deformaciones en el plano (que es un invariante, $\varepsilon_{11} + \varepsilon_{22} = \varepsilon_a + \varepsilon_b$):</p>
+          <div class="eq-card">
+            $$\varepsilon_{33} = -\frac{\nu}{1 - \nu}(\varepsilon_{11} + \varepsilon_{22}) = -\frac{\nu}{1 - \nu}(\varepsilon_a + \varepsilon_b)$$
+          </div>
+          <p>Sustituyendo $\nu = 0,02$ (dato del enunciado):</p>
+          <div class="eq-card">
+            $$\frac{\Delta e}{e} = \varepsilon_{33} = -\frac{0,02}{1 - 0,02}(\varepsilon_a + \varepsilon_b) = -0,02041\,(\varepsilon_a + \varepsilon_b)$$
+          </div>
+          <p>El signo negativo indica un <strong>adelgazamiento</strong> (reducción de espesor por efecto Poisson). Multiplicando por $100$ se obtiene el cambio porcentual ($0,0112\%$ en la solución oficial).</p>
+
+          <h4>Apartado 4. Resistencia al desgarro necesaria para un margen de seguridad del $50\%$</h4>
+          <p>El desgarro de la costura está gobernado por la <strong>tensión normal perpendicular a la costura</strong>, $\sigma_{c_\perp}$. Por invariancia de la traza en el plano, la deformación perpendicular a la costura es:</p>
+          <div class="eq-card">
+            $$\varepsilon_{c_\perp} = \varepsilon_a + \varepsilon_b - \varepsilon_c$$
+          </div>
+          <p>Aplicando la Ley de Hooke en tensión plana en los ejes ortogonales $(c, c_\perp)$:</p>
+          <div class="eq-card">
+            $$\sigma_{c_\perp} = \frac{E}{1 - \nu^2}\left(\varepsilon_{c_\perp} + \nu\,\varepsilon_c\right) = \frac{E}{1 - 0,02^2}\left[(\varepsilon_a + \varepsilon_b - \varepsilon_c) + 0,02\,\varepsilon_c\right]$$
+          </div>
+          <p>Para garantizar un <strong>margen de seguridad del $50\%$</strong> (coeficiente de seguridad $\gamma_s = 1 + 0,50 = 1,5$), la resistencia al desgarro requerida es:</p>
+          <div class="eq-card">
+            $$\sigma_{\text{desg}} = \gamma_s\,\sigma_{c_\perp} = 1,5\,\sigma_{c_\perp}$$
+          </div>
+          <p>En la permutación de la solución oficial, el resultado es $\sigma_{\text{desg}} = 2\text{ MPa}$.</p>
+
+          <div class="final-answer">
+            <strong>Resultados finales — Problema 1 (expresión simbólica y valores de la solución oficial):</strong><br/>
+            1) <strong>Sí</strong>: si $c$ fuese dirección principal, por simetría $\varepsilon_a = \varepsilon_b$; al ser distintas, no está bien orientada.<br/>
+            2) $\theta = \frac{1}{2}\arctan\!\left(\frac{|\varepsilon_a - \varepsilon_b|}{2\varepsilon_c - (\varepsilon_a + \varepsilon_b)}\right)$ $\longrightarrow$ solución oficial: $\theta = 5^\circ$.<br/>
+            3) $\frac{\Delta e}{e} = -\frac{\nu}{1-\nu}(\varepsilon_a + \varepsilon_b)$ $\longrightarrow$ solución oficial: $0,0112\%$ (reducción de espesor).<br/>
+            4) $\sigma_{\text{desg}} = 1,5\,\frac{E}{1-\nu^2}[(\varepsilon_a+\varepsilon_b-\varepsilon_c)+\nu\varepsilon_c]$ $\longrightarrow$ solución oficial: $2\text{ MPa}$.
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Las rosetas rectangulares a $45^\circ$ ($a, c, b$) son un clásico en extensometría experimental: permiten reconstruir el tensor de deformaciones plano completo sin conocer de antemano las direcciones principales. Además, al usar la invariancia de la traza ($\varepsilon_a + \varepsilon_b = \varepsilon_c + \varepsilon_{c_\perp}$) se obtiene $\varepsilon_{c_\perp}$ de forma inmediata sin rotar el tensor.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 2
+           ============================================================ -->
+      <section id="prob-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Problema 2 — Placa d’acer triangular en tensió plana uniforme</h3>
+          <span class="problem-points">19.01.2022 · Temps 90 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — Problema 2 — 19.01.2022 · Permutació 1 · Temps 90 min</strong></p>
+
+          <p>La placa d’acer amb forma de triangle rectangle es troba sotmesa a un estat de tensió pla i uniforme. Sobre la cara <strong>a</strong> actua <em>exclusivament</em> la força de superfície representada de valor $2\text{ N/mm}^2$. Sobre la cara <strong>b</strong>, actua una força de superfície de la qual coneixem només la component vertical de valor $3\text{ N/mm}^2$. Es desconeix el valor de la component horitzontal. A la cara <strong>c</strong> es desconeixen ambdues forces de superfície.</p>
+
+          <figure>
+            <svg viewBox="0 0 540 220" width="100%" style="max-width:500px;display:block;margin:0 auto;" aria-label="Figura original del Problema 2: placa triangular de acero">
+              <!-- Triángulo rectángulo isósceles: base b horizontal, catetos a y c a 45° -->
+              <polygon points="100,155 290,155 195,60" fill="#f8fafc" stroke="#1e40af" stroke-width="2.2"/>
+              <!-- Símbolo ángulo recto en vértice superior (195,60) -->
+              <polyline points="187,68 195,76 203,68" fill="none" stroke="#1e40af" stroke-width="1.4"/>
+              <!-- Ángulo 45° -->
+              <path d="M 122,155 A 22,22 0 0 0 116,139" fill="none" stroke="#111827" stroke-width="1.2"/>
+              <text x="128" y="149" font-size="11" fill="#111827">45°</text>
+
+              <!-- Etiquetas caras -->
+              <text x="160" y="114" font-size="13" font-weight="bold" fill="#111827">a</text>
+              <text x="192" y="146" font-size="13" font-weight="bold" fill="#111827">b</text>
+              <text x="225" y="114" font-size="13" font-weight="bold" fill="#111827">c</text>
+
+              <!-- Flechas sobre cara a (perpendicular hacia afuera, 2 N/mm2) -->
+              <line x1="115" y1="140" x2="93" y2="118" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="90,122 97,115 88,113" fill="#111827"/>
+              <line x1="140" y1="115" x2="118" y2="93" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="115,97 122,90 113,88" fill="#111827"/>
+              <line x1="165" y1="90" x2="143" y2="68" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="140,72 147,65 138,63" fill="#111827"/>
+              <line x1="185" y1="70" x2="163" y2="48" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="160,52 167,45 158,43" fill="#111827"/>
+              <text x="72" y="75" font-size="11" fill="#374151">2 N/mm²</text>
+
+              <!-- Flechas verticales sobre cara b (hacia abajo, 3 N/mm2) -->
+              <line x1="115" y1="160" x2="115" y2="192" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="111,188 119,188 115,196" fill="#111827"/>
+              <line x1="155" y1="160" x2="155" y2="192" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="151,188 159,188 155,196" fill="#111827"/>
+              <line x1="195" y1="160" x2="195" y2="192" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="191,188 199,188 195,196" fill="#111827"/>
+              <line x1="235" y1="160" x2="235" y2="192" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="231,188 239,188 235,196" fill="#111827"/>
+              <line x1="275" y1="160" x2="275" y2="192" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="271,188 279,188 275,196" fill="#111827"/>
+              <text x="172" y="212" font-size="11" fill="#374151">3 N/mm²</text>
+
+              <!-- Flecha horizontal desconocida en b -->
+              <line x1="100" y1="164" x2="290" y2="164" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <text x="296" y="168" font-size="12" font-weight="bold" fill="#2563eb">?</text>
+              <!-- Incógnita en cara c -->
+              <text x="255" y="100" font-size="13" font-style="italic" fill="#111827">¿?</text>
+
+              <!-- Ejes 1-2 y dato sigma_e -->
+              <line x1="395" y1="145" x2="455" y2="145" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="452,141 452,149 460,145" fill="#111827"/>
+              <text x="464" y="149" font-size="13" font-weight="bold" fill="#111827">1</text>
+
+              <line x1="395" y1="145" x2="395" y2="85" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="391,88 399,88 395,80" fill="#111827"/>
+              <text x="402" y="88" font-size="13" font-weight="bold" fill="#111827">2</text>
+
+              <text x="380" y="182" font-size="12" fill="#111827">(σ_e = 150 N/mm²)</text>
+            </svg>
+            <figcaption>Figura reproducida del enunciado original del Problema 2.</figcaption>
+          </figure>
+
+          <p>Es demana:</p>
+          <ol type="a">
+            <li>Determineu el valor de les distintes forces de superfície incògnites (component horitzontal en la cara <strong>b</strong> i les dues components en la cara <strong>c</strong>) per a garantir l’equilibri de la peça. Indiqueu en el dibuix la seva direcció, i sentit.</li>
+            <li>Calculeu el valor de la tensió tallant màxima.</li>
+            <li>Suposant que s’aplica una pressió uniforme en direcció 3; quins valors podria prendre aquesta perquè no es variés el valor de la tensió tallant màxima que actua sobre la placa calculada a l’apartat anterior?</li>
+            <li>Determinar el límit elàstic mínim necessari si es vol un coeficient de seguretat de $1,5$. Il·lustrar-ho a l’espai de tensions principals o de Haigh-Westergaard.</li>
+          </ol>
+        </div>
+
+        <div id="prob-2-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Problema 2</div>
+
+          <h4>Apartado a) Fuerzas de superficie incógnitas (Fórmula de Cauchy)</h4>
+          <p>Dado que el estado tensional es <strong>plano y uniforme</strong> ($\sigma_{33} = \sigma_{13} = \sigma_{23} = 0$, y $\sigma_{11}, \sigma_{22}, \sigma_{12}$ son constantes en toda la placa), el tensor de tensiones está completamente determinado por los vectores tensión en las caras mediante la <strong>fórmula de Cauchy</strong> $\mathbf{t} = [\sigma]\mathbf{n}$.</p>
+          <p>Definimos las normales exteriores unitarias de cada cara en el sistema $(1, 2)$:</p>
+          <ul>
+            <li><strong>Cara b</strong> (horizontal inferior): $\mathbf{n}_b = (0,\; -1)$, con $\mathbf{t}_b = (f_{b1},\; -3)\text{ MPa}$.</li>
+            <li><strong>Cara a</strong> (inclinada $45^\circ$ a la izquierda): $\mathbf{n}_a = \left(-\frac{\sqrt{2}}{2},\; \frac{\sqrt{2}}{2}\right)$, con tracción normal exclusiva de $2\text{ MPa}$:
+              $$\mathbf{t}_a = 2\,\mathbf{n}_a = \left(-\sqrt{2},\; +\sqrt{2}\right)\text{ MPa}$$
+            </li>
+            <li><strong>Cara c</strong> (perpendicular a $a$, inclinada $45^\circ$ a la derecha): $\mathbf{n}_c = \left(\frac{\sqrt{2}}{2},\; \frac{\sqrt{2}}{2}\right)$, con $\mathbf{t}_c = (f_{c1},\; f_{c2})$.</li>
+          </ul>
+          <p>Aplicando Cauchy en la <strong>cara b</strong>:</p>
+          <div class="eq-card">
+            $$\begin{bmatrix} \sigma_{11} & \sigma_{12} \\ \sigma_{12} & \sigma_{22} \end{bmatrix}\begin{bmatrix} 0 \\ -1 \end{bmatrix} = \begin{bmatrix} -\sigma_{12} \\ -\sigma_{22} \end{bmatrix} = \begin{bmatrix} f_{b1} \\ -3 \end{bmatrix} \implies \sigma_{22} = +3\text{ MPa}, \quad f_{b1} = -\sigma_{12}$$
+          </div>
+          <p>Aplicando Cauchy en la <strong>cara a</strong> (sustituyendo $\sigma_{22} = 3\text{ MPa}$):</p>
+          <div class="eq-card">
+            $$\begin{bmatrix} \sigma_{11} & \sigma_{12} \\ \sigma_{12} & 3 \end{bmatrix}\begin{bmatrix} -\frac{\sqrt{2}}{2} \\ \frac{\sqrt{2}}{2} \end{bmatrix} = \begin{bmatrix} -\sqrt{2} \\ +\sqrt{2} \end{bmatrix} \implies \begin{cases} -\sigma_{11} + \sigma_{12} = -2 \\ -\sigma_{12} + 3 = +2 \end{cases}$$
+          </div>
+          <p>Resolviendo el sistema: $\sigma_{12} = +1\text{ MPa}$ y $\sigma_{11} = +3\text{ MPa}$. Por tanto, el tensor de tensiones uniforme es:</p>
+          <div class="eq-card">
+            $$[\sigma] = \begin{bmatrix} 3 & 1 & 0 \\ 1 & 3 & 0 \\ 0 & 0 & 0 \end{bmatrix}\text{ MPa}$$
+          </div>
+          <p>Obtenemos ahora las fuerzas de superficie incógnitas:</p>
+          <ul>
+            <li><strong>Cara b (componente horizontal):</strong> $f_{b1} = -\sigma_{12} = -1\text{ MPa}$ (dirigida hacia la <strong>izquierda</strong>, sentido $-1$).</li>
+            <li><strong>Cara c:</strong> aplicando Cauchy con $\mathbf{n}_c = \left(\frac{\sqrt{2}}{2},\; \frac{\sqrt{2}}{2}\right)$:
+              $$\mathbf{t}_c = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}\begin{bmatrix} \frac{\sqrt{2}}{2} \\ \frac{\sqrt{2}}{2} \end{bmatrix} = \begin{bmatrix} 4\cos 45^\circ \\ 4\cos 45^\circ \end{bmatrix} = \begin{bmatrix} 2\sqrt{2} \\ 2\sqrt{2} \end{bmatrix} \approx \begin{bmatrix} +2,83 \\ +2,83 \end{bmatrix}\text{ MPa}$$
+              Es decir, $f_{c1} = f_{c2} = 4\cos 45^\circ \approx 2,83\text{ MPa}$ (tracción puramente normal a la cara $c$ de módulo $4\text{ MPa}$).
+            </li>
+          </ul>
+
+          <h4>Apartado b) Tensión tangencial máxima</h4>
+          <p>Calculamos las tensiones principales en el plano $1\text{-}2$:</p>
+          <div class="eq-card">
+            $$\sigma_{1,2}^* = \frac{\sigma_{11} + \sigma_{22}}{2} \pm \sqrt{\left(\frac{\sigma_{11} - \sigma_{22}}{2}\right)^2 + \sigma_{12}^2} = \frac{3+3}{2} \pm \sqrt{0^2 + 1^2} = 3 \pm 1$$
+          </div>
+          <p>Ordenando las tres tensiones principales en 3D ($\sigma_{33} = 0$):</p>
+          <div class="eq-card">
+            $$\sigma_I = 4\text{ MPa}, \qquad \sigma_{II} = 2\text{ MPa}, \qquad \sigma_{III} = 0\text{ MPa}$$
+          </div>
+          <p>La tensión tangencial máxima absoluta corresponde al círculo de Mohr mayor (plano I-III):</p>
+          <div class="eq-card">
+            $$\tau_{\text{máx}} = \frac{\sigma_I - \sigma_{III}}{2} = \frac{4 - 0}{2} = 2\text{ MPa}$$
+          </div>
+
+          <h4>Apartado c) Tensión uniforme en dirección 3 que mantiene invariante $\tau_{\text{máx}}$</h4>
+          <p>Al aplicar una tensión normal uniforme $\sigma_3^*$ en dirección $3$, las tres tensiones principales pasan a ser $\{4,\; 2,\; \sigma_3^*\}\text{ MPa}$. Para que $\tau_{\text{máx}}$ siga valiendo exactamente $2\text{ MPa}$, la diferencia entre la mayor y la menor tensión principal debe seguir siendo $2\tau_{\text{máx}} = 4\text{ MPa}$:</p>
+          <ul>
+            <li>Si $\sigma_3^* = 0$ (sin carga): $\tau_{\text{máx}} = (4 - 0)/2 = 2\text{ MPa}$.</li>
+            <li>Si $\sigma_3^* < 0$ (compresión): $\tau_{\text{máx}} = (4 - \sigma_3^*)/2 > 2\text{ MPa}$ (aumentaría).</li>
+            <li>Si $0 < \sigma_3^* < 6\text{ MPa}$: $\tau_{\text{máx}} < 2\text{ MPa}$ (disminuiría).</li>
+            <li>Si $\sigma_3^* > 4\text{ MPa}$, entonces $\sigma_3^*$ es la tensión principal máxima y $\sigma_{III} = 2\text{ MPa}$:
+              $$\frac{\sigma_3^* - 2}{2} = 2 \implies \sigma_3^* = 6\text{ MPa}$$
+            </li>
+          </ul>
+          <p>Por tanto, el único valor no nulo que mantiene $\tau_{\text{máx}} = 2\text{ MPa}$ es $\sigma_3^* = \sigma_I = +6\text{ MPa}$ (tracción uniforme en dirección $3$).</p>
+
+          <h4>Apartado d) Límite elástico mínimo necesario para $\gamma_s = 1,5$ y diagrama de Haigh-Westergaard</h4>
+          <p>Para un material dúctil como el acero, aplicamos el criterio de <strong>Tresca</strong> (más conservador) y comparamos con <strong>Von Mises</strong> sobre el estado original ($\sigma_I = 4$, $\sigma_{II} = 2$, $\sigma_{III} = 0\text{ MPa}$):</p>
+          <div class="eq-card">
+            $$\text{Tresca: } \sigma_{\text{eq,T}} = \sigma_I - \sigma_{III} = 4 - 0 = 4\text{ MPa} \implies \sigma_{e,\text{mín}} = \gamma_s\,\sigma_{\text{eq,T}} = 1,5 \times 4 = 6\text{ MPa}$$
+            $$\text{Von Mises: } \sigma_{\text{eq,VM}} = \sqrt{\frac{1}{2}\left[(4-2)^2 + (2-0)^2 + (0-4)^2\right]} = \sqrt{12} \approx 3,46\text{ MPa} \implies \sigma_{e,\text{mín}} = 1,5 \times 3,46 = 5,20\text{ MPa}$$
+          </div>
+          <p>El límite elástico mínimo necesario garantizando seguridad con el criterio más conservador (Tresca) es $\sigma_e = 6\text{ MPa}$.</p>
+
+          <figure>
+            <svg viewBox="0 0 460 260" width="100%" style="max-width:430px;display:block;margin:0 auto;" aria-label="Espacio de Haigh-Westergaard en tensión plana (Tresca y Von Mises)">
+              <!-- Origen en (210, 145). Escala: 1 MPa = 15 px -> sigma_e = 6 MPa = 90 px -->
+              <!-- Ejes -->
+              <line x1="65" y1="145" x2="365" y2="145" stroke="#374151" stroke-width="1.3"/>
+              <polygon points="362,141 362,149 370,145" fill="#374151"/>
+              <text x="373" y="149" font-size="12" font-style="italic" fill="#111827">σ₁*</text>
+
+              <line x1="210" y1="245" x2="210" y2="25" stroke="#374151" stroke-width="1.3"/>
+              <polygon points="206,28 214,28 210,20" fill="#374151"/>
+              <text x="216" y="28" font-size="12" font-style="italic" fill="#111827">σ₂*</text>
+
+              <!-- Hexágono de Tresca (sigma_e = 6 MPa -> 90 px) -->
+              <polygon points="300,145 300,55 210,55 120,145 120,235 210,235" fill="#eff6ff" fill-opacity="0.55" stroke="#2563eb" stroke-width="2"/>
+              <text x="305" y="159" font-size="10" fill="#2563eb">σ_e = 6</text>
+              <text x="215" y="50" font-size="10" fill="#2563eb">σ_e = 6</text>
+
+              <!-- Elipse de Von Mises (sigma_e = 6 MPa) -->
+              <g transform="translate(210,145) rotate(-45)">
+                <ellipse cx="0" cy="0" rx="127.3" ry="73.5" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5,3"/>
+              </g>
+
+              <!-- Punto de trabajo P (4, 2) -> (210+60, 145-30) = (270, 115) -->
+              <!-- Recta de carga hasta fallo Tresca F (6, 3) -> (300, 100) -->
+              <line x1="210" y1="145" x2="300" y2="100" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <circle cx="270" cy="115" r="4" fill="#dc2626"/>
+              <text x="242" y="110" font-size="11" font-weight="bold" fill="#dc2626">P (4, 2)</text>
+              <circle cx="300" cy="100" r="3.5" fill="#111827"/>
+              <text x="306" y="98" font-size="11" font-weight="bold" fill="#111827">F (6, 3)</text>
+
+              <!-- Leyenda -->
+              <text x="25" y="45" font-size="10" font-weight="bold" fill="#2563eb">— Tresca (σ_e = 6 MPa)</text>
+              <text x="25" y="62" font-size="10" font-weight="bold" fill="#16a34a">-- Von Mises</text>
+              <text x="25" y="79" font-size="10" fill="#dc2626">γ_s = OF / OP = 1,5</text>
+            </svg>
+            <figcaption>Sección $\sigma_3^* = 0$ del espacio de Haigh-Westergaard: hexágono de Tresca ($\sigma_e = 6\text{ MPa}$), elipse de Von Mises y rayo de carga $\overline{OP}$ con factor $\gamma_s = \overline{OF}/\overline{OP} = 1,5$.</figcaption>
+          </figure>
+
+          <div class="final-answer">
+            <strong>Resultados finales — Problema 2:</strong><br/>
+            a) Cara <strong>b</strong>: $f_{b1} = -1\text{ MPa}$ (hacia la izquierda). Cara <strong>c</strong>: $f_{c1} = f_{c2} = 4\cos 45^\circ \approx 2,83\text{ MPa}$ (tracción normal de $4\text{ MPa}$).<br/>
+            b) Tensión tangencial máxima: $\tau_{\text{máx}} = 2\text{ MPa}$.<br/>
+            c) Tensión en dirección 3 que mantiene $\tau_{\text{máx}} = 2\text{ MPa}$: $\sigma_3^* = \sigma_I = 6\text{ MPa}$ (además de $\sigma_3^* = 0$).<br/>
+            d) Límite elástico mínimo necesario para $\gamma_s = 1,5$: $\sigma_e = 6\text{ MPa}$ (Tresca; $5,20\text{ MPa}$ por Von Mises).
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al ser la carga sobre la cara $a$ puramente normal, la dirección normal a $a$ es una dirección principal ($\sigma_{II} = 2\text{ MPa}$) y su perpendicular —la normal a la cara $c$— es automáticamente la otra dirección principal en el plano ($\sigma_I = 4\text{ MPa}$). Por ello, la fuerza de superficie resultante en $c$ es también puramente normal, de módulo $4\text{ MPa}$.</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

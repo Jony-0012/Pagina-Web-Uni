@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Final 2023-2024 Q1 (10.01.24) — MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EXAMEN FINAL</span>
+      <h2>Examen Final<br/>2023-2024 Q1</h2>
+      <p>10.01.2024 · Enunciado original + Solución detallada</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#prob-1">Problema 1 — Cilindre penjat</a></li>
+      <li><a href="#prob-1-sol">↳ Solución Problema 1</a></li>
+      <li><a href="#prob-2">Problema 2 — Sòl i vehicle</a></li>
+      <li><a href="#prob-2-sol">↳ Solución Problema 2</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Examen Final Resuelto</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Examen Final — 2023-2024 Q1 (10.01.24)</h1>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatoria</strong>10 de enero de 2024 (Q1)</div>
+          <div class="exam-info-item"><strong>Permutación</strong>Permutació 1</div>
+          <div class="exam-info-item"><strong>Duración</strong>90 min por problema</div>
+          <div class="exam-info-item"><strong>Estructura</strong>2 Problemas</div>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           PROBLEMA 1
+           ============================================================ -->
+      <section id="prob-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Problema 1 — Cilindre penjat sota l’acció gravitatòria</h3>
+          <span class="problem-points">10.01.24 · Temps 90 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — Problema 1 — 10.01.24 · Permutació 1 · Temps 90 min</strong></p>
+          <p><em>NOTA IMPORTANT: Els dubtes en la interpretació i resolució d’aquest enunciat formen part de l’examen i, per tant, els ha de resoldre l’estudiant. Es recomana escriure els dubtes al full de resolució així com la decisió presa per resoldre’ls.</em></p>
+
+          <p>S’emmagatzemen mostres de cert material, de comportament dúctil, penjant-les tal com s’il·lustra a la figura (geometria sense deformar). En absència de càrregues exteriors, les mostres serien cilíndriques amb una longitud $L_0 = 5\ \text{m}$.</p>
+          <p>Es vol estudiar el canvi geomètric que pateix el material a causa de l’acció gravitatòria.</p>
+
+          <figure>
+            <svg viewBox="0 0 540 210" width="100%" style="max-width:500px;display:block;margin:0 auto;" aria-label="Figura original del Problema 1">
+              <!-- Gancho superior -->
+              <path d="M 335 15 L 335 35 C 335 45 348 45 348 52" fill="none" stroke="#374151" stroke-width="3"/>
+              <!-- Cilindro -->
+              <rect x="315" y="52" width="46" height="140" fill="#e5e7eb" stroke="#374151" stroke-width="1.5"/>
+              <ellipse cx="338" cy="52" rx="23" ry="6" fill="#d1d5db" stroke="#374151" stroke-width="1.5"/>
+              <ellipse cx="338" cy="192" rx="23" ry="6" fill="#e5e7eb" stroke="#374151" stroke-width="1.5"/>
+              <!-- Etiqueta A -->
+              <text x="275" y="56" font-size="13" font-style="italic" fill="#111827">A</text>
+              <line x1="290" y1="52" x2="314" y2="52" stroke="#374151" stroke-width="1"/>
+              <!-- Flecha g -->
+              <line x1="395" y1="95" x2="395" y2="128" stroke="#111827" stroke-width="2"/>
+              <polygon points="390,124 400,124 395,134" fill="#111827"/>
+              <text x="404" y="114" font-size="14" font-weight="bold" fill="#111827">g</text>
+
+              <!-- Caja de material -->
+              <rect x="75" y="60" width="175" height="105" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
+              <text x="88" y="82" font-size="12" font-weight="bold" fill="#111827">Material:</text>
+              <text x="88" y="102" font-size="12" fill="#111827">E = 100 MPa</text>
+              <text x="88" y="120" font-size="12" fill="#111827">ν = 0,333</text>
+              <text x="88" y="138" font-size="12" fill="#111827">ρ = 2000 Kg/m³</text>
+              <text x="88" y="156" font-size="12" fill="#111827">σₑ = 10 MPa</text>
+              <line x1="250" y1="115" x2="315" y2="128" stroke="#374151" stroke-width="1"/>
+            </svg>
+            <figcaption>Figura reproducida del enunciado original del Problema 1.</figcaption>
+          </figure>
+
+          <p>Es demana:</p>
+          <ol>
+            <li>Establir les hipòtesis que calguin per resoldre el problema.</li>
+            <li>Deduir raonadament l’estat de tensió i deformació que pateix el material en un punt genèric.</li>
+            <li>Deduir raonadament quin és el punt crític de la peça segons el criteri de la tensió tangencial màxima, calcular el coeficient de seguretat i identificar sobre la figura quin seria el pla de fallada, si es produís.</li>
+            <li>Determinar, mitjançant els cercles de Mohr de deformacions, si existeixen direccions amb deformació longitudinal nul·la i identificar-les sobre la peça en els punts que corresponguin.</li>
+            <li>Determinar l’allargament del cilindre i les variacions percentuals de secció transversal $A$ als extrems del cilindre. Dibuixar el cilindre deformat de manera qualitativa.</li>
+            <li>Il·lustrar el model d’elements finits més senzill possible que permeti determinar la longitud final del cilindre. Indicar: tipus d’element finit i funció d’interpolació, malla, condicions d’enllaç i accions exteriors.</li>
+          </ol>
+        </div>
+
+        <div id="prob-1-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Problema 1</div>
+
+          <h4>Apartado 1. Hipótesis de cálculo</h4>
+          <ul>
+            <li>Medio continuo, homogéneo e isótropo, con comportamiento elástico lineal (Ley de Hooke).</li>
+            <li>Pequeñas deformaciones y pequeños desplazamientos (elasticidad lineal), régimen estático e isotermo.</li>
+            <li><strong>Principio de Saint-Venant:</strong> la fuerza de suspensión en el extremo superior se considera <strong>uniformemente distribuida</strong> sobre toda la sección transversal $A$ (despreciando la concentración local de tensiones alrededor del gancho).</li>
+            <li>Superficie lateral y base inferior libres de cargas ($\mathbf{t} = \mathbf{0}$).</li>
+          </ul>
+
+          <h4>Apartado 2. Estado de tensión y deformación en un punto genérico</h4>
+          <p>Definimos un sistema cartesiano $(x_1, x_2, x_3)$ con origen en la <strong>cara inferior</strong> ($x_3 = 0$) y eje $x_3$ vertical hacia arriba (extremo superior en $x_3 = L_0 = 5\ \text{m}$). La fuerza de volumen por peso propio es $\mathbf{b} = (0,\; 0,\; -\rho g)$.</p>
+          <p>Postulando un estado de <strong>tensión uniaxial</strong> ($\sigma_{11} = \sigma_{22} = \sigma_{12} = \sigma_{13} = \sigma_{23} = 0$, $\sigma_{33} = \sigma_{33}(x_3)$), la ecuación de equilibrio interno en dirección 3 es:</p>
+          <div class="eq-card">
+            $$\frac{d\sigma_{33}}{dx_3} + b_3 = 0 \implies \frac{d\sigma_{33}}{dx_3} - \rho g = 0 \implies \sigma_{33}(x_3) = \rho g x_3 + C$$
+          </div>
+          <p>Imponiendo la condición de contorno en la cara inferior libre ($x_3 = 0 \implies \sigma_{33}(0) = 0$), obtenemos $C = 0$. Por tanto, con $\rho = 2000\ \text{kg/m}^3$ y $g = 10\ \text{m/s}^2$:</p>
+          <div class="eq-card">
+            $$[\sigma](x_3) = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & \rho g x_3 \end{bmatrix}, \qquad \sigma_{33}(x_3) = 20\,000\,x_3\ \text{Pa} = 0{,}02\,x_3\ \text{MPa}$$
+          </div>
+          <p>Aplicando la <strong>Ley de Hooke generalizada</strong> ($\varepsilon_{33} = \sigma_{33}/E$, $\varepsilon_{11} = \varepsilon_{22} = -\nu\sigma_{33}/E$):</p>
+          <div class="eq-card">
+            $$[\varepsilon](x_3) = \frac{\rho g x_3}{E}\begin{bmatrix} -\nu & 0 & 0 \\ 0 & -\nu & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
+          </div>
+
+          <h4>Apartado 3. Punto crítico, coeficiente de seguridad y plano de fallo (Tresca)</h4>
+          <p>El estado tensional es tracción uniaxial, con $\sigma_I = \sigma_{33}(x_3) = \rho g x_3$ y $\sigma_{II} = \sigma_{III} = 0$. El valor máximo se alcanza en la <strong>cara superior</strong> ($x_3 = L_0 = 5\ \text{m}$), que es por tanto el <strong>punto crítico</strong>:</p>
+          <div class="eq-card">
+            $$\sigma_{I,\text{máx}} = \rho g L_0 = 2000 \times 10 \times 5 = 100\,000\ \text{Pa} = 0{,}1\ \text{MPa}$$
+          </div>
+          <p>Según el criterio de la tensión tangencial máxima (<strong>Tresca</strong>), $\sigma_{\text{eq}} = \sigma_I - \sigma_{III} = 0{,}1\ \text{MPa}$. Con $\sigma_e = 10\ \text{MPa}$ (dato del enunciado), el coeficiente de seguridad es:</p>
+          <div class="eq-card">
+            $$\gamma_s = \frac{\sigma_e}{\sigma_{\text{eq}}} = \frac{10\ \text{MPa}}{0{,}1\ \text{MPa}} = 100$$
+          </div>
+          <p>La tensión tangencial máxima ($\tau_{\text{máx}} = \sigma_I / 2 = 0{,}05\ \text{MPa}$) actúa sobre los planos inclinados a <strong>$45^\circ$ respecto a la vertical</strong> (dirección principal I), formando un cono de fallo a $45^\circ$ en la sección superior.</p>
+
+          <h4>Apartado 4. Direcciones con deformación longitudinal nula (círculo de Mohr)</h4>
+          <p>En cualquier punto con $x_3 > 0$, sea $\varepsilon_0 = \frac{\rho g x_3}{E} > 0$. Las deformaciones principales son $\varepsilon_I = \varepsilon_0$ (eje 3) y $\varepsilon_{II} = \varepsilon_{III} = -\nu\varepsilon_0 = -\frac{1}{3}\varepsilon_0$ (plano horizontal). El centro $C$ y radio $R$ del círculo de Mohr de deformaciones son:</p>
+          <div class="eq-card">
+            $$C = \frac{\varepsilon_I + \varepsilon_{III}}{2} = \frac{1-\nu}{2}\varepsilon_0 = \frac{1}{3}\varepsilon_0, \qquad R = \frac{\varepsilon_I - \varepsilon_{III}}{2} = \frac{1+\nu}{2}\varepsilon_0 = \frac{2}{3}\varepsilon_0$$
+          </div>
+          <p>Buscamos el ángulo $\theta$ respecto a la dirección principal I (vertical) tal que $\varepsilon(\theta) = 0$:</p>
+          <div class="eq-card">
+            $$\varepsilon(\theta) = C + R\cos(2\theta) = 0 \implies \cos(2\theta) = -\frac{C}{R} = -\frac{1-\nu}{1+\nu} = -\frac{1/3}{2/3} = -\frac{1}{2}$$
+          </div>
+          <div class="eq-card">
+            $$2\theta = 120^\circ \implies \theta = 60^\circ \text{ respecto a la vertical}$$
+          </div>
+          <p>En todo punto del cilindro ($x_3 > 0$), las direcciones sin deformación longitudinal forman un <strong>cono de semiángulo $60^\circ$ respecto al eje vertical</strong> (en $x_3 = 0$ la deformación es nula en todas las direcciones).</p>
+
+          <figure>
+            <svg viewBox="0 0 460 190" width="100%" style="max-width:440px;display:block;margin:0 auto;" aria-label="Círculo de Mohr de deformaciones">
+              <!-- Ejes: origen en (150, 95), escala eps_0 = 120 px -> C = 40 px (x=190), R = 80 px -->
+              <line x1="60" y1="95" x2="310" y2="95" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="306,91 314,95 306,99" fill="#111827"/>
+              <text x="315" y="99" font-size="12" font-style="italic" fill="#111827">ε</text>
+              <line x1="150" y1="180" x2="150" y2="12" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="146,16 154,16 150,8" fill="#111827"/>
+              <text x="158" y="20" font-size="12" font-style="italic" fill="#111827">γ/2</text>
+
+              <!-- Círculo de Mohr -->
+              <circle cx="190" cy="95" r="80" fill="#dbeafe" fill-opacity="0.3" stroke="#2563eb" stroke-width="2"/>
+              <circle cx="190" cy="95" r="3" fill="#111827"/>
+              <circle cx="270" cy="95" r="3.5" fill="#2563eb"/>
+              <text x="274" y="110" font-size="11" fill="#2563eb">ε_I = ε₀</text>
+              <circle cx="110" cy="95" r="3.5" fill="#2563eb"/>
+              <text x="70" y="110" font-size="11" fill="#2563eb">−ε₀/3</text>
+
+              <!-- Intersección con eje vertical (eps = 0) -> y = 95 +- sqrt(80^2 - 40^2) = 95 +- 69.3 -->
+              <circle cx="150" cy="25.7" r="4" fill="#dc2626"/>
+              <circle cx="150" cy="164.3" r="4" fill="#dc2626"/>
+              <line x1="190" y1="95" x2="150" y2="25.7" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <text x="198" y="72" font-size="11" font-weight="bold" fill="#dc2626">2θ = 120°</text>
+              <text x="160" y="32" font-size="11" font-weight="bold" fill="#dc2626">ε = 0 (θ = 60°)</text>
+            </svg>
+            <figcaption>Círculo de Mohr de deformaciones: las intersecciones con el eje vertical ($\varepsilon = 0$) definen $2\theta = 120^\circ \implies \theta = 60^\circ$.</figcaption>
+          </figure>
+
+          <h4>Apartado 5. Alargamiento y variaciones porcentuales de sección transversal</h4>
+          <p><strong>a) Alargamiento total $\Delta L$:</strong></p>
+          <div class="eq-card">
+            $$\Delta L = \int_0^{L_0} \varepsilon_{33}(x_3)\,dx_3 = \int_0^{L_0} \frac{\rho g x_3}{E}\,dx_3 = \frac{\rho g L_0^2}{2E} = \frac{2000 \times 10 \times 5^2}{2 \times 10^8} = 2{,}5\times 10^{-3}\ \text{m} = 2{,}5\ \text{mm}$$
+          </div>
+          <p><strong>b) Variación porcentual de sección transversal $A$:</strong></p>
+          <p>En pequeñas deformaciones, $\frac{\Delta A}{A} \approx \varepsilon_{11} + \varepsilon_{22} = -2\nu\varepsilon_{33}$:</p>
+          <ul>
+            <li><strong>Sección superior ($x_3 = 5\ \text{m}$):</strong> $\varepsilon_{33} = \frac{0{,}1}{100} = 10^{-3} \implies \frac{\Delta A}{A} = -2(0{,}333)(10^{-3}) = -6{,}66\times 10^{-4} = \mathbf{-0{,}067\%}$.</li>
+            <li><strong>Sección inferior ($x_3 = 0$):</strong> $\varepsilon_{33} = 0 \implies \frac{\Delta A}{A} = \mathbf{0\%}$.</li>
+          </ul>
+          <p>Cualitativamente, el cilindro se alarga y se estrecha progresivamente hacia arriba, adoptando una forma ligeramente <strong>troncocónica más estrecha en el extremo superior</strong>.</p>
+
+          <h4>Apartado 6. Modelo de elementos finitos (MEF) más sencillo</h4>
+          <p>Dado que la deformación $\varepsilon_{33}(x_3)$ es <strong>lineal</strong> en $x_3$, el campo de desplazamientos axiales $u_3(x_3) = \int \varepsilon_{33}\,dx_3$ es <strong>parabólico (cuadrático)</strong>. Por tanto, el modelo más sencillo que proporciona la solución exacta consta de:</p>
+          <ul>
+            <li><strong>Tipo de elemento y función de interpolación:</strong> <strong>1 único elemento finito 1D</strong> (barra) con función de interpolación <strong>parabólica (cuadrática)</strong>, es decir, <strong>3 nodos</strong> (extremo superior, punto medio y extremo inferior).</li>
+            <li><strong>Condición de enlace:</strong> nodo superior ($x_3 = L_0$) fijo ($u_3 = 0$).</li>
+            <li><strong>Acciones exteriores:</strong> carga axial distribuida de volumen $b_3 = -\rho g$ (o fuerza por unidad de longitud $q = -\rho g A$) dirigida hacia abajo.</li>
+          </ul>
+
+          <div class="final-answer">
+            Resumen Problema 1: 2) $\sigma_{33} = \rho g x_3$ | 3) Crítico en cara superior, $\gamma_s = 100$, fallo a $45^\circ$ | 4) $\varepsilon = 0$ a $60^\circ$ de la vertical | 5) $\Delta L = 2{,}5\ \text{mm}$, $\Delta A/A_{\text{sup}} = -0{,}067\%$, $\Delta A/A_{\text{inf}} = 0\%$ | 6) 1 elemento 1D parabólico (3 nodos), nodo superior fijo, $b_3 = -\rho g$.
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Un elemento 1D lineal (2 nodos) solo tiene deformación constante y aproximaría mal una carga de peso propio con un solo elemento; en cambio, un único elemento cuadrático (3 nodos) contiene exactamente el polinomio de grado 2 de $u_3(x_3)$ y reproduce la solución analítica exacta.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 2
+           ============================================================ -->
+      <section id="prob-2" class="problem-card" style="page-break-before: always; break-before: page;">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Problema 2 — Fallada elàstica de la superfície d’un sòl pel pas d’un vehicle</h3>
+          <span class="problem-points">10.01.24 · Temps 90 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — Problema 2 — 10.01.24 · Permutació 1 · Temps 90 min</strong></p>
+          <p><em>NOTA IMPORTANT: Els dubtes en la interpretació i resolució d’aquest enunciat formen part de l’examen i, per tant, els ha de resoldre l’estudiant. Es recomana escriure els dubtes al full de resolució així com la decisió presa per resoldre’ls.</em></p>
+
+          <p>Es vol analitzar simplificadament la fallada elàstica de la superfície d’un sòl pel pas d’un vehicle.</p>
+          <p>S’assumeix que el pneumàtic produeix una <strong>acció homogènia</strong> sobre la superfície de contacte S, un rectangle de $150 \times 2$ mil·límetres. L’acció es deu al pes propi del vehicle $G$ i a la tracció motriu $T$. Se suposa que el sòl és un sòlid de dimensions infinites homogeni i isòtrop amb comportament elàstic i lineal.</p>
+          <p>Propietats elàstiques del terreny: $E = 327\ \text{MPa}$; $\nu = 0{,}091$.</p>
+
+          <figure>
+            <svg viewBox="0 0 600 185" width="100%" style="max-width:560px;display:block;margin:0 auto;" aria-label="Figura original del Problema 2">
+              <!-- Rueda y suelo -->
+              <circle cx="140" cy="82" r="46" fill="#9ca3af" stroke="#374151" stroke-width="1.8"/>
+              <circle cx="140" cy="82" r="30" fill="#e5e7eb" stroke="#374151" stroke-width="1.5"/>
+              <rect x="40" y="128" width="200" height="40" fill="#d1d5db" stroke="#374151" stroke-width="1.5"/>
+              <text x="140" y="24" font-size="13" font-weight="bold" fill="#111827" text-anchor="middle">Vehicle</text>
+              <text x="140" y="153" font-size="13" font-weight="bold" fill="#111827" text-anchor="middle">Sòl</text>
+              <!-- Ejes 1 y 2 -->
+              <line x1="45" y1="35" x2="78" y2="35" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="75,31 83,35 75,39" fill="#111827"/>
+              <text x="86" y="39" font-size="12" font-weight="bold" fill="#111827">1</text>
+              <line x1="45" y1="35" x2="45" y2="68" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="41,65 49,65 45,73" fill="#111827"/>
+              <text x="41" y="86" font-size="12" font-weight="bold" fill="#111827">2</text>
+
+              <!-- Esquema 3D contacto S -->
+              <rect x="305" y="18" width="115" height="42" fill="#f9fafb" stroke="#374151" stroke-width="1"/>
+              <text x="315" y="36" font-size="12" fill="#111827">a = 2 mm</text>
+              <text x="315" y="52" font-size="12" fill="#111827">b = 150 mm</text>
+
+              <polygon points="410,105 495,70 535,88 450,123" fill="#9ca3af" stroke="#111827" stroke-width="1.5"/>
+              <text x="462" y="102" font-size="12" font-weight="bold" fill="#111827">S</text>
+              <text x="422" y="128" font-size="11" font-weight="bold" fill="#111827">a</text>
+              <text x="515" y="114" font-size="11" font-weight="bold" fill="#111827">b</text>
+              <!-- Flecha G -->
+              <line x1="472" y1="55" x2="472" y2="88" stroke="#dc2626" stroke-width="2"/>
+              <polygon points="468,85 476,85 472,93" fill="#dc2626"/>
+              <text x="478" y="65" font-size="12" font-weight="bold" font-style="italic" fill="#dc2626">G</text>
+              <!-- Flecha T -->
+              <line x1="472" y1="93" x2="505" y2="108" stroke="#2563eb" stroke-width="2"/>
+              <polygon points="501,102 509,110 499,110" fill="#2563eb"/>
+              <text x="508" y="100" font-size="12" font-weight="bold" font-style="italic" fill="#2563eb">T</text>
+            </svg>
+            <figcaption>Figura reproducida del enunciado original del Problema 2.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Considerant només l’acció vertical gravitatòria $G = 3\ \text{kN}$ i suposant que el sòl només pot deformar-se en direcció vertical, determinar el tensor tensió i el tensor deformació en la base 1-2-3.</li>
+            <li>En situació d’arrencada, es considera que la superfície S rep també l’acció horitzontal $T$ (de valor desconegut) del pneumàtic, generant-se tensions tangencials. Il·lustrar els valors de la matriu $\sigma_{11}, \sigma_{22}$ i $\sigma_{12}$ en els plans diferencials coordenats, tenint en compte les accions $G$ i $T$; il·lustra clarament la orientació dels eixos. Escriu la matriu del tensor tensió d’un punt de la superfície en la base 1-2-3.</li>
+            <li>Dibuixar els cercles de Mohr del pla 1-2 corresponents a $T = 0\ \text{N}$, i $T = 1200\ \text{N}$, indicant-hi clarament els valors de les tensions principals. Com canvia el centre del cercle de Mohr al variar la acció $T$? Per al segon cas, il·lustrar els vectors tensió associats als versors $(1,0,0)$ i $(0,1,0)$. Utilitzar la quadrícula i indicar-hi l’escala utilitzada.</li>
+            <li>Tot seguit es mostra la corba intrínseca de fallada del terreny (dues rectes horitzontals a $\tau = \pm 8\ \text{MPa}$). Indicar a quin criteri de fallada elàstica correspon. Dibuixar el cercle de Mohr corresponent a la fallada elàstica que obtindríem amb l’acció conjunta de $G$ i $T$ (per a un valor crític de $T$). Indicar el límit elàstic a tracció i a compressió. Seria aquest criteri el més adient si es tractés d’un sòl arenós, sense cohesió? Per què? En cas negatiu, quin criteri seria més adient?</li>
+          </ol>
+        </div>
+
+        <div id="prob-2-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Problema 2</div>
+
+          <h4>Apartado 1. Tensor tensión y tensor deformación solo con $G = 3\ \text{kN}$</h4>
+          <p>El área de contacto es $S = a\cdot b = 2\ \text{mm} \times 150\ \text{mm} = 300\ \text{mm}^2$. La tensión vertical de compresión debida a $G = 3000\ \text{N}$ es:</p>
+          <div class="eq-card">
+            $$\sigma_{22} = -\frac{G}{S} = -\frac{3000\ \text{N}}{300\ \text{mm}^2} = -10\ \text{MPa}$$
+          </div>
+          <p>El enunciado indica que el suelo solo puede deformarse en dirección vertical (eje 2), por lo que $\varepsilon_{11} = \varepsilon_{33} = 0$ y $\varepsilon_{12} = \varepsilon_{13} = \varepsilon_{23} = 0$. Aplicando la Ley de Hooke ($\varepsilon_{11} = \varepsilon_{33} = 0$ y por simetría $\sigma_{11} = \sigma_{33}$):</p>
+          <div class="eq-card">
+            $$\varepsilon_{11} = \frac{1}{E}\left[\sigma_{11} - \nu(\sigma_{22} + \sigma_{33})\right] = 0 \implies (1-\nu)\sigma_{11} = \nu\sigma_{22} \implies \sigma_{11} = \sigma_{33} = \frac{\nu}{1-\nu}\sigma_{22}$$
+          </div>
+          <p>Sustituyendo $\nu = 0{,}091$ (dato del enunciado) y $\sigma_{22} = -10\ \text{MPa}$:</p>
+          <div class="eq-card">
+            $$\sigma_{11} = \sigma_{33} = \frac{0{,}091}{1 - 0{,}091}(-10) = -1{,}00\ \text{MPa}$$
+          </div>
+          <p>Calculamos ahora $\varepsilon_{22}$ con $E = 327\ \text{MPa}$:</p>
+          <div class="eq-card">
+            $$\varepsilon_{22} = \frac{1}{E}\left[\sigma_{22} - \nu(\sigma_{11} + \sigma_{33})\right] = \frac{-10 - 0{,}091(-1 - 1)}{327} = \frac{-9{,}818}{327} = -0{,}030$$
+          </div>
+          <div class="eq-card">
+            $$[\sigma] = \begin{bmatrix} -1 & 0 & 0 \\ 0 & -10 & 0 \\ 0 & 0 & -1 \end{bmatrix}\ \text{MPa}, \qquad [\varepsilon] = \begin{bmatrix} 0 & 0 & 0 \\ 0 & -0{,}03 & 0 \\ 0 & 0 & 0 \end{bmatrix}$$
+          </div>
+
+          <h4>Apartado 2. Tensor de tensiones con acción horizontal $T$</h4>
+          <p>La fuerza de tracción horizontal $T$ uniformemente distribuida sobre $S = a\cdot b$ genera una tensión tangencial $\tau = \frac{T}{a\cdot b}$ en el plano horizontal (cara normal al eje 2) dirigida en sentido del eje 1, es decir, $\sigma_{21} = \sigma_{12} = \tau$. El tensor de tensiones completo resulta:</p>
+          <div class="eq-card">
+            $$[\sigma] = \begin{bmatrix} -1 & \tau & 0 \\ \tau & -10 & 0 \\ 0 & 0 & -1 \end{bmatrix}\ \text{MPa}, \qquad \tau = \frac{T}{a\cdot b}$$
+          </div>
+
+          <h4>Apartado 3. Círculos de Mohr del plano 1-2 para $T = 0\ \text{N}$ y $T = 1200\ \text{N}$</h4>
+          <ul>
+            <li><strong>Caso $T = 0\ \text{N}$ ($\tau = 0$):</strong>
+              Centro $C = \frac{-1 + (-10)}{2} = -5{,}5\ \text{MPa}$, radio $R_0 = \frac{-1 - (-10)}{2} = 4{,}5\ \text{MPa}$. Tensiones principales: $\sigma_I = -1\ \text{MPa}$ y $\sigma_{III} = -10\ \text{MPa}$.
+            </li>
+            <li><strong>Caso $T = 1200\ \text{N}$:</strong>
+              $$\tau = \frac{1200\ \text{N}}{300\ \text{mm}^2} = 4\ \text{MPa}$$
+              Centro $C = -5{,}5\ \text{MPa}$ (<strong>el centro NO cambia</strong> al variar $T$, pues solo depende de $\sigma_{11}$ y $\sigma_{22}$). Radio:
+              $$R_1 = \sqrt{4{,}5^2 + 4^2} = \sqrt{36{,}25} = 6{,}02\ \text{MPa}$$
+              Tensiones principales en el plano 1-2:
+              $$\sigma_I = -5{,}5 + 6{,}02 = +0{,}52\ \text{MPa}, \qquad \sigma_{III} = -5{,}5 - 6{,}02 = -11{,}52\ \text{MPa}$$
+              Los puntos representativos de los planos asociados a $(1,0,0)$ y $(0,1,0)$ en el círculo de Mohr son $\mathbf{t}_1 = (-1,\; +4)\ \text{MPa}$ y $\mathbf{t}_2 = (-10,\; -4)\ \text{MPa}$.
+            </li>
+          </ul>
+
+          <figure>
+            <svg viewBox="0 0 460 240" width="100%" style="max-width:440px;display:block;margin:0 auto;" aria-label="Círculos de Mohr para T=0, T=1200 N y fallo de Tresca">
+              <!-- Origen en (310, 120), escala: 1 MPa = 14 px -->
+              <line x1="50" y1="120" x2="430" y2="120" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="426,116 434,120 426,124" fill="#111827"/>
+              <text x="415" y="110" font-size="11" font-weight="bold" fill="#111827">σ [MPa]</text>
+              <line x1="310" y1="230" x2="310" y2="10" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="306,14 314,14 310,6" fill="#111827"/>
+              <text x="318" y="18" font-size="11" font-weight="bold" fill="#111827">τ [MPa]</text>
+
+              <!-- Curva intrínseca Tresca: tau = +-8 MPa (y = 120 +- 112) -->
+              <line x1="50" y1="8" x2="420" y2="8" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <line x1="50" y1="232" x2="420" y2="232" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <text x="320" y="22" font-size="10" font-weight="bold" fill="#16a34a">τ = +8 MPa (Tresca)</text>
+
+              <!-- Centro C = -5.5 MPa -> x = 310 - 77 = 233 -->
+              <!-- Círculo T = 0: R = 4.5 -> 63 px -->
+              <circle cx="233" cy="120" r="63" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <!-- Círculo T = 1200 N: R = 6.02 -> 84.3 px -->
+              <circle cx="233" cy="120" r="84.3" fill="none" stroke="#dc2626" stroke-width="2"/>
+              <!-- Círculo fallo Tresca: R = 8 -> 112 px -->
+              <circle cx="233" cy="120" r="112" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+              <!-- Puntos t1 (-1, +4) -> (296, 64) y t2 (-10, -4) -> (170, 176) -->
+              <line x1="296" y1="64" x2="170" y2="176" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+              <circle cx="296" cy="64" r="3.5" fill="#dc2626"/>
+              <text x="302" y="60" font-size="10" fill="#dc2626">t₁ (−1, +4)</text>
+              <circle cx="170" cy="176" r="3.5" fill="#dc2626"/>
+              <text x="115" y="186" font-size="10" fill="#dc2626">t₂ (−10, −4)</text>
+
+              <!-- Centro -->
+              <circle cx="233" cy="120" r="3" fill="#111827"/>
+              <text x="236" y="135" font-size="10" fill="#111827">C = −5,5</text>
+
+              <!-- Leyenda -->
+              <text x="58" y="34" font-size="10" font-weight="bold" fill="#2563eb">Azul: T = 0 N (R = 4,5)</text>
+              <text x="58" y="48" font-size="10" font-weight="bold" fill="#dc2626">Rojo: T = 1200 N (R = 6,02)</text>
+              <text x="58" y="62" font-size="10" font-weight="bold" fill="#16a34a">Verde: Fallo Tresca (R = 8)</text>
+            </svg>
+            <figcaption>Círculos de Mohr en el plano 1-2 para $T = 0\ \text{N}$, $T = 1200\ \text{N}$ y fallo elástico según Tresca ($\tau_{\text{máx}} = 8\ \text{MPa}$).</figcaption>
+          </figure>
+
+          <h4>Apartado 4. Curva intrínseca de fallo, límites elásticos y adecuación a un suelo arenoso</h4>
+          <ul>
+            <li><strong>Criterio de fallo:</strong> al ser dos rectas horizontales paralelas al eje $\sigma$ en $\tau = \pm 8\ \text{MPa}$ (independientes de la tensión media), corresponde al <strong>criterio de Tresca</strong> (tensión tangencial máxima).</li>
+            <li><strong>Círculo de Mohr en fallo:</strong> mantiene el centro en $C = -5{,}5\ \text{MPa}$ y crece hasta hacerse tangente a $\tau = \pm 8\ \text{MPa}$ (radio $R_{\text{crít}} = 8\ \text{MPa}$, correspondiente a $\tau_{\text{crít}} = \sqrt{8^2 - 4{,}5^2} = 6{,}61\ \text{MPa}$, $T_{\text{crít}} = 1\,984\ \text{N}$).</li>
+            <li><strong>Límites elásticos a tracción y compresión:</strong> en Tresca, $\sigma_e^+ = |\sigma_e^-| = 2\tau_{\text{máx}} = 2 \times 8 = \mathbf{16\ \text{MPa}}$.</li>
+            <li><strong>¿Es adecuado para un suelo arenoso sin cohesión?</strong> <strong>No</strong>, porque un suelo arenoso sin cohesión <strong>no tiene resistencia a tracción</strong> ($\sigma_e^+ = 0$) y su resistencia al corte aumenta con la compresión normal (rozamiento interno entre granos). El criterio adecuado es el <strong>criterio de Mohr-Coulomb</strong> (dos rectas inclinadas que pasan por el origen en un suelo sin cohesión, $|\tau| = -\sigma\tan\phi$).</li>
+          </ul>
+
+          <div class="final-answer">
+            Resumen Problema 2: 1) $[\sigma]=\text{diag}(-1,-10,-1)\ \text{MPa}$, $\varepsilon_{22}=-0{,}03$ | 2) $\sigma_{12}=\tau=T/(a\cdot b)$ | 3) $C=-5{,}5\ \text{MPa}$ (constante); $T=1200\ \text{N} \implies \sigma_I=0{,}52$, $\sigma_{III}=-11{,}52\ \text{MPa}$ | 4) Tresca, $\sigma_e^+=|\sigma_e^-|=16\ \text{MPa}$; no válido para arena sin cohesión (usar Mohr-Coulomb).
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al aumentar la tracción horizontal $T$ del neumático, el centro del círculo de Mohr permanece fijo en $-5{,}5\ \text{MPa}$ pero su radio crece hasta que aparecen tensiones principales de tracción ($\sigma_I = +0{,}52\ \text{MPa}$ para $T = 1200\ \text{N}$). En un terreno arenoso sin cohesión, la mera aparición de tracción ya provocaría el deslizamiento o disgregación del suelo, por lo que el criterio de Tresca sobreestima enormemente su resistencia.</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

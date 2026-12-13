@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Final 2021-2022 Q2 (03.06.22) — MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EXAMEN FINAL</span>
+      <h2>Examen Final<br/>2021-2022 Q2</h2>
+      <p>03.06.2022 · Enunciado original + Solución detallada</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#prob-1">Part I — Mur de formigó</a></li>
+      <li><a href="#prob-1-sol">↳ Solución Part I</a></li>
+      <li><a href="#prob-2">Part II — Palanca plana (MEF)</a></li>
+      <li><a href="#prob-2-sol">↳ Solución Part II</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Examen Final Resuelto</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Examen Final — 2021-2022 Q2 (03.06.22)</h1>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatoria</strong>3 de junio de 2022 (Q2)</div>
+          <div class="exam-info-item"><strong>Permutación</strong>Permutació 1</div>
+          <div class="exam-info-item"><strong>Duración</strong>60 min por parte</div>
+          <div class="exam-info-item"><strong>Estructura</strong>2 Partes (Part I y Part II)</div>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           PART I (PROBLEMA 1)
+           ============================================================ -->
+      <section id="prob-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Part I — Mur de formigó en deformació plana</h3>
+          <span class="problem-points">03.06.22 · Temps: 60 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — PART I — 03.06.22 · Permutació 1 · Temps: 60 min</strong></p>
+          <p><em>La comprensió d’aquest enunciat forma part de l’examen. Escriviu al full d’examen els vostres dubtes i la decisió presa per resoldre’ls.</em></p>
+
+          <p>Un mur de formigó de llargada considerable i gruix constant de $60\text{ cm}$ es troba sotmès a una compressió uniforme de $15\times 10^3\text{ kN/m}^2$ sobre la seva cara superior.</p>
+          <p>Considerar que la gran llargada del mur impedeix la variació de longitud (en direcció 2).</p>
+          <p>El pes específic del formigó és de $25\text{ kN/m}^3$ i les seves resistències a compressió i tracció són de $30$ i $3\text{ MPa}$, respectivament.</p>
+          <p>El mòdul elàstic i el coeficient de Poisson són:</p>
+          <p>$E = 30\text{ GPa}$<br/>$\nu = 0,2$</p>
+
+          <figure>
+            <svg viewBox="0 0 560 250" width="100%" style="max-width:520px;display:block;margin:0 auto;" aria-label="Figura original de la Part I">
+              <!-- Ejes 1-2-3 -->
+              <line x1="80" y1="80" x2="80" y2="30" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="76,34 84,34 80,24" fill="#111827"/>
+              <text x="66" y="34" font-size="13" font-weight="bold" fill="#111827">3</text>
+
+              <line x1="80" y1="80" x2="115" y2="55" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="110,54 116,60 120,51" fill="#111827"/>
+              <text x="122" y="56" font-size="13" font-weight="bold" fill="#111827">2</text>
+
+              <line x1="80" y1="80" x2="115" y2="95" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="111,98 115,91 121,98" fill="#111827"/>
+              <text x="122" y="102" font-size="13" font-weight="bold" fill="#111827">1</text>
+
+              <!-- Muro en perspectiva -->
+              <!-- Cara superior -->
+              <polygon points="190,115 390,30 435,50 235,135" fill="#e5e7eb" stroke="#111827" stroke-width="1.6"/>
+              <!-- Cara frontal (corte) -->
+              <polygon points="190,115 235,135 235,230 190,210" fill="#f3f4f6" stroke="#111827" stroke-width="1.6"/>
+              <!-- Cara lateral derecha -->
+              <polygon points="235,135 435,50 435,145 235,230" fill="#d1d5db" stroke="#111827" stroke-width="1.6"/>
+              <!-- Línea de corte inferior -->
+              <path d="M 190,210 Q 212,228 235,230 Q 335,190 435,145" fill="none" stroke="#111827" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+              <!-- Flechas de compresión uniforme sobre la cara superior -->
+              <line x1="215" y1="75" x2="215" y2="118" stroke="#111827" stroke-width="1.6"/>
+              <polygon points="211,114 219,114 215,122" fill="#111827"/>
+
+              <line x1="265" y1="54" x2="265" y2="97" stroke="#111827" stroke-width="1.6"/>
+              <polygon points="261,93 269,93 265,101" fill="#111827"/>
+
+              <line x1="315" y1="33" x2="315" y2="76" stroke="#111827" stroke-width="1.6"/>
+              <polygon points="311,72 319,72 315,80" fill="#111827"/>
+
+              <line x1="365" y1="12" x2="365" y2="55" stroke="#111827" stroke-width="1.6"/>
+              <polygon points="361,51 369,51 365,59" fill="#111827"/>
+
+              <line x1="410" y1="22" x2="410" y2="42" stroke="#111827" stroke-width="1.6"/>
+              <polygon points="406,38 414,38 410,46" fill="#111827"/>
+
+              <!-- Línea superior uniendo flechas -->
+              <line x1="215" y1="75" x2="365" y2="12" stroke="#111827" stroke-width="1.4"/>
+              <text x="445" y="105" font-size="12" fill="#374151">q = 15 MPa</text>
+              <text x="155" y="165" font-size="12" fill="#374151">e = 60 cm</text>
+            </svg>
+            <figcaption>Figura reproducida del enunciado original de la Part I.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Determineu el tensor tensió i el tensor deformació en dos punts: un de la cara superior i un altre $4\text{ m}$ per sota.</li>
+            <li>En un punt de la cara superior del mur, obtenir els vectors tensió amb components tangencials màximes. Dibuixar aquests vectors al pla de components intrínseques (2D) i a l’espai físic (3D) en els plans on actuen.</li>
+            <li>Utilitzant el criteri de Rankine, calculeu el coeficient de seguretat als dos punts esmentats a la pregunta 1. D’altra banda, quina alçada màxima pot tenir el mur si es vol un coeficient de seguretat de $1,5$?</li>
+            <li>Si s’augmenta la càrrega fins la fallada, obtingueu la variació del gruix del mur al punt crític.</li>
+          </ol>
+        </div>
+
+        <div id="prob-1-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Part I</div>
+
+          <h4>Hipótesis y conversión de unidades</h4>
+          <p>Trabajamos en el sistema de referencia $(1, 2, 3)$ de la figura: el eje $1$ sigue el espesor del muro ($e = 60\text{ cm} = 600\text{ mm}$), el eje $2$ sigue su gran longitud y el eje $3$ es vertical hacia arriba. Convertimos todos los datos del enunciado a unidades coherentes ($\text{MPa} = \text{N/mm}^2$ y $\text{m}$):</p>
+          <ul>
+            <li>Compresión uniforme en la cara superior: $q = 15\times 10^3\text{ kN/m}^2 = 15\text{ MPa}$.</li>
+            <li>Peso específico del hormigón: $\gamma = \rho g = 25\text{ kN/m}^3 = 0,025\text{ MPa/m}$.</li>
+            <li>Módulo de Young: $E = 30\text{ GPa} = 30\,000\text{ MPa}$; coeficiente de Poisson: $\nu = 0,2$.</li>
+            <li>Resistencias del hormigón: $\sigma_{ec} = 30\text{ MPa}$ (compresión), $\sigma_{et} = 3\text{ MPa}$ (tracción).</li>
+          </ul>
+          <p><strong>Hipótesis de cálculo:</strong> material elástico lineal, homogéneo e isótropo en pequeñas deformaciones. Al ser el muro muy largo en dirección $2$, se encuentra en estado de <strong>deformación plana</strong> en el plano $1\text{-}3$ ($\varepsilon_{22} = \varepsilon_{12} = \varepsilon_{23} = 0$). Las caras laterales del muro (normales al eje $1$) están libres de carga, por lo que $\sigma_{11} = \sigma_{12} = \sigma_{13} = 0$. Por simetría y carga puramente normal, las direcciones $(1, 2, 3)$ son principales.</p>
+
+          <h4>Apartado 1. Tensor de tensiones y tensor de deformaciones en la cara superior y a $4\text{ m}$ de profundidad</h4>
+          <p><strong>a) Ecuación de equilibrio vertical y tensiones:</strong></p>
+          <p>Aplicamos la ecuación de equilibrio de Cauchy en la dirección vertical $3$ con fuerza de volumen $b_3 = -\gamma$:</p>
+          <div class="eq-card">
+            $$\frac{\partial \sigma_{33}}{\partial x_3} + b_3 = 0 \implies \frac{d\sigma_{33}}{dx_3} = \gamma$$
+          </div>
+          <p>Si medimos la profundidad $h \ge 0$ hacia abajo desde la cara superior ($h = -x_3$), integrando con la condición de contorno en la cara superior $\sigma_{33}(h=0) = -q$:</p>
+          <div class="eq-card">
+            $$\sigma_{33}(h) = -q - \gamma h$$
+          </div>
+          <p>Al ser $\varepsilon_{22} = 0$ (deformación plana) y $\sigma_{11} = 0$ (caras laterales libres), la Ley de Hooke en dirección $2$ proporciona $\sigma_{22}$:</p>
+          <div class="eq-card">
+            $$\varepsilon_{22} = \frac{1}{E}\left[\sigma_{22} - \nu(\sigma_{11} + \sigma_{33})\right] = 0 \implies \sigma_{22}(h) = \nu\,\sigma_{33}(h)$$
+          </div>
+          <p>Sustituyendo los valores para ambos puntos ($q = 15\text{ MPa}$, $\gamma = 0,025\text{ MPa/m}$, $\nu = 0,2$):</p>
+          <ul>
+            <li><strong>Punto superior ($h = 0\text{ m}$):</strong>
+              $$\sigma_{11} = 0, \qquad \sigma_{33} = -15\text{ MPa}, \qquad \sigma_{22} = 0,2\cdot(-15) = -3\text{ MPa}$$
+            </li>
+            <li><strong>Punto inferior ($h = 4\text{ m}$):</strong>
+              $$\sigma_{11} = 0, \qquad \sigma_{33} = -15 - 0,025\cdot 4 = -15,1\text{ MPa}, \qquad \sigma_{22} = 0,2\cdot(-15,1) = -3,02\text{ MPa}$$
+            </li>
+          </ul>
+          <div class="eq-card">
+            $$[\sigma]_{\text{sup}} = \begin{bmatrix} 0 & 0 & 0 \\ 0 & -3 & 0 \\ 0 & 0 & -15 \end{bmatrix}\text{ MPa}, \qquad
+            [\sigma]_{\text{inf}} = \begin{bmatrix} 0 & 0 & 0 \\ 0 & -3,02 & 0 \\ 0 & 0 & -15,1 \end{bmatrix}\text{ MPa}$$
+          </div>
+
+          <p><strong>b) Tensor de deformaciones (Ley de Hooke generalizada):</strong></p>
+          <p>Con $\sigma_{11} = 0$ y $\sigma_{22} = \nu\sigma_{33}$, las deformaciones normales se expresan simbólicamente como:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \varepsilon_{11} &= \frac{1}{E}\left[\sigma_{11} - \nu(\sigma_{22} + \sigma_{33})\right] = -\frac{\nu(1+\nu)}{E}\,\sigma_{33} \\
+            \varepsilon_{22} &= 0 \\
+            \varepsilon_{33} &= \frac{1}{E}\left[\sigma_{33} - \nu(\sigma_{11} + \sigma_{22})\right] = \frac{1-\nu^2}{E}\,\sigma_{33}
+            \end{aligned}$$
+          </div>
+          <p>Sustituyendo $E = 30\,000\text{ MPa}$ y $\nu = 0,2$ ($\nu(1+\nu) = 0,24$, $1-\nu^2 = 0,96$):</p>
+          <ul>
+            <li><strong>Punto superior ($\sigma_{33} = -15\text{ MPa}$):</strong>
+              $$\varepsilon_{11} = -\frac{0,24}{30\,000}(-15) = +120\times 10^{-6}, \qquad \varepsilon_{33} = \frac{0,96}{30\,000}(-15) = -480\times 10^{-6}$$
+            </li>
+            <li><strong>Punto inferior ($\sigma_{33} = -15,1\text{ MPa}$):</strong>
+              $$\varepsilon_{11} = -\frac{0,24}{30\,000}(-15,1) = +120,8\times 10^{-6}, \qquad \varepsilon_{33} = \frac{0,96}{30\,000}(-15,1) = -483,2\times 10^{-6}$$
+            </li>
+          </ul>
+          <div class="eq-card">
+            $$[\varepsilon]_{\text{sup}} = \begin{bmatrix} 120 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -480 \end{bmatrix}\times 10^{-6}, \qquad
+            [\varepsilon]_{\text{inf}} = \begin{bmatrix} 120,8 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -483,2 \end{bmatrix}\times 10^{-6}$$
+          </div>
+
+          <h4>Apartado 2. Vectores tensión con componente tangencial máxima en la cara superior</h4>
+          <p>En la cara superior, las tensiones principales ordenadas son $\sigma_I = \sigma_{11} = 0$, $\sigma_{II} = \sigma_{22} = -3\text{ MPa}$ y $\sigma_{III} = \sigma_{33} = -15\text{ MPa}$. La tensión tangencial máxima absoluta se alcanza en el <strong>círculo de Mohr mayor</strong> (plano principal I-III, es decir, plano $1\text{-}3$):</p>
+          <div class="eq-card">
+            $$\tau_{\text{máx}} = \frac{\sigma_I - \sigma_{III}}{2} = \frac{0 - (-15)}{2} = 7,5\text{ MPa}, \qquad \sigma_n = \frac{\sigma_I + \sigma_{III}}{2} = \frac{0 + (-15)}{2} = -7,5\text{ MPa}$$
+          </div>
+          <p>En el plano de componentes intrínsecas $(\sigma, \tau)$, los dos vectores tensión de cortante máximo son:</p>
+          <div class="eq-card">
+            $$\mathbf{t}_A^{\text{int}} = (-7,5,\; +7,5)\text{ MPa}, \qquad \mathbf{t}_B^{\text{int}} = (-7,5,\; -7,5)\text{ MPa}$$
+          </div>
+          <p>En el espacio físico 3D, estos vectores actúan sobre los dos planos que contienen al eje $2$ (dirección II) y cuyas normales bisectan los ejes $1$ y $3$ ($\pm 45^\circ$):</p>
+          <div class="eq-card">
+            $$\mathbf{n}_A = \left(\frac{\sqrt{2}}{2},\; 0,\; \frac{\sqrt{2}}{2}\right) \implies \mathbf{t}_A = [\sigma]\mathbf{n}_A = \left(0,\; 0,\; -7,5\sqrt{2}\right) \approx (0,\; 0,\; -10,61)\text{ MPa}$$
+            $$\mathbf{n}_B = \left(\frac{\sqrt{2}}{2},\; 0,\; -\frac{\sqrt{2}}{2}\right) \implies \mathbf{t}_B = [\sigma]\mathbf{n}_B = \left(0,\; 0,\; +7,5\sqrt{2}\right) \approx (0,\; 0,\; +10,61)\text{ MPa}$$
+          </div>
+
+          <figure>
+            <svg viewBox="0 0 620 250" width="100%" style="max-width:580px;display:block;margin:0 auto;" aria-label="Círculos de Mohr y planos de cortante máxima en 3D">
+              <!-- Izquierda: Círculos de Mohr 2D -->
+              <text x="155" y="18" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Plano intrínseco (σ, τ) — Mohr 3D</text>
+              <!-- Ejes -->
+              <line x1="25" y1="125" x2="285" y2="125" stroke="#374151" stroke-width="1.3"/>
+              <polygon points="282,121 282,129 290,125" fill="#374151"/>
+              <text x="278" y="116" font-size="12" font-style="italic" fill="#111827">σ</text>
+
+              <line x1="255" y1="225" x2="255" y2="30" stroke="#374151" stroke-width="1.3"/>
+              <polygon points="251,33 259,33 255,25" fill="#374151"/>
+              <text x="262" y="36" font-size="12" font-style="italic" fill="#111827">τ</text>
+
+              <!-- Escala: 1 MPa = 12 px, origen en x=255 -->
+              <!-- Círculo mayor: centro x=255-90=165, R=90 -->
+              <circle cx="165" cy="125" r="90" fill="#eff6ff" fill-opacity="0.5" stroke="#2563eb" stroke-width="2"/>
+              <!-- Círculo II-III: -3 a -15 -> centro -9 (x=147), R=6 (72px) -->
+              <circle cx="147" cy="125" r="72" fill="#ffffff" fill-opacity="0.6" stroke="#64748b" stroke-width="1.4"/>
+              <!-- Círculo I-II: 0 a -3 -> centro -1.5 (x=237), R=1.5 (18px) -->
+              <circle cx="237" cy="125" r="18" fill="#ffffff" fill-opacity="0.6" stroke="#64748b" stroke-width="1.4"/>
+
+              <!-- Puntos principales -->
+              <circle cx="255" cy="125" r="3" fill="#111827"/>
+              <text x="258" y="140" font-size="10" fill="#111827">σ_I=0</text>
+              <circle cx="219" cy="125" r="3" fill="#111827"/>
+              <text x="210" y="140" font-size="10" fill="#111827">−3</text>
+              <circle cx="75" cy="125" r="3" fill="#111827"/>
+              <text x="56" y="140" font-size="10" fill="#111827">−15</text>
+
+              <!-- Vectores t_A y t_B -->
+              <line x1="255" y1="125" x2="168" y2="38" stroke="#dc2626" stroke-width="2"/>
+              <polygon points="165,42 173,37 165,35" fill="#dc2626"/>
+              <circle cx="165" cy="35" r="3.5" fill="#dc2626"/>
+              <text x="115" y="34" font-size="11" font-weight="bold" fill="#dc2626">t_A (−7,5; +7,5)</text>
+
+              <line x1="255" y1="125" x2="168" y2="212" stroke="#16a34a" stroke-width="2"/>
+              <polygon points="165,208 173,213 165,215" fill="#16a34a"/>
+              <circle cx="165" cy="215" r="3.5" fill="#16a34a"/>
+              <text x="115" y="232" font-size="11" font-weight="bold" fill="#16a34a">t_B (−7,5; −7,5)</text>
+
+              <!-- Derecha: Espacio físico (plano 1-3) -->
+              <text x="465" y="18" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Espacio físico (vista plano 1–3)</text>
+              <!-- Ejes 1 y 3 -->
+              <line x1="360" y1="190" x2="420" y2="190" stroke="#374151" stroke-width="1.3"/>
+              <polygon points="417,186 417,194 425,190" fill="#374151"/>
+              <text x="428" y="194" font-size="11" font-weight="bold" fill="#111827">1 (I)</text>
+              <line x1="360" y1="190" x2="360" y2="130" stroke="#374151" stroke-width="1.3"/>
+              <polygon points="356,133 364,133 360,125" fill="#374151"/>
+              <text x="348" y="122" font-size="11" font-weight="bold" fill="#111827">3 (III)</text>
+              <circle cx="360" cy="190" r="3" fill="#ffffff" stroke="#374151" stroke-width="1.2"/>
+              <text x="342" y="205" font-size="10" fill="#374151">2 (II)</text>
+
+              <!-- Plano A (normal a +45°) -->
+              <line x1="450" y1="165" x2="530" y2="85" stroke="#111827" stroke-width="2.5"/>
+              <!-- Normal n_A -->
+              <line x1="490" y1="125" x2="525" y2="90" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="3,2"/>
+              <line x1="490" y1="125" x2="520" y2="155" stroke="#374151" stroke-width="1.4"/>
+              <polygon points="516,156 522,150 524,159" fill="#374151"/>
+              <text x="526" y="160" font-size="11" fill="#374151">n_A (45°)</text>
+              <!-- Vector t_A vertical hacia abajo -->
+              <line x1="490" y1="125" x2="490" y2="180" stroke="#dc2626" stroke-width="2.2"/>
+              <polygon points="486,176 494,176 490,185" fill="#dc2626"/>
+              <text x="455" y="195" font-size="11" font-weight="bold" fill="#dc2626">t_A (vertical ↓)</text>
+              <text x="498" y="80" font-size="10" fill="#4b5563">Plano a 45°</text>
+            </svg>
+            <figcaption>Izquierda: círculos de Mohr 3D y vectores de cortante máxima. Derecha: plano de normal $\mathbf{n}_A$ a $45^\circ$ y vector tensión resultante $\mathbf{t}_A$ (puramente vertical).</figcaption>
+          </figure>
+
+          <h4>Apartado 3. Coeficiente de seguridad (Rankine) y altura máxima del muro</h4>
+          <p>El criterio de <strong>Rankine</strong> (máxima tensión normal, adecuado para un material frágil como el hormigón) establece que no hay fallo mientras $\sigma_I \le \sigma_{et}$ y $|\sigma_{III}| \le \sigma_{ec}$. Dado que en todo el muro $\sigma_I = 0$ (no hay tracciones), el fallo solo puede producirse por compresión:</p>
+          <div class="eq-card">
+            $$\gamma_s = \frac{\sigma_{ec}}{|\sigma_{III}|}$$
+          </div>
+          <p>Sustituyendo $\sigma_{ec} = 30\text{ MPa}$ (dato del enunciado) y los valores de $\sigma_{III}$ del Apartado 1:</p>
+          <ul>
+            <li><strong>Punto superior ($h = 0\text{ m}$):</strong> $\gamma_{s,\text{sup}} = \dfrac{30}{15} = 2,00$.</li>
+            <li><strong>Punto inferior ($h = 4\text{ m}$):</strong> $\gamma_{s,\text{inf}} = \dfrac{30}{15,1} = 1,987 \approx 1,99$.</li>
+          </ul>
+          <p><strong>Altura máxima del muro para $\gamma_s = 1,5$:</strong> la sección crítica es la base ($h = H_{\text{máx}}$), donde la compresión es máxima:</p>
+          <div class="eq-card">
+            $$|\sigma_{III}(H_{\text{máx}})| = q + \gamma H_{\text{máx}} = \frac{\sigma_{ec}}{\gamma_s} \implies H_{\text{máx}} = \frac{\dfrac{\sigma_{ec}}{\gamma_s} - q}{\gamma}$$
+          </div>
+          <p>Sustituyendo $\sigma_{ec} = 30\text{ MPa}$, $\gamma_s = 1,5$, $q = 15\text{ MPa}$ y $\gamma = 0,025\text{ MPa/m}$:</p>
+          <div class="eq-card">
+            $$H_{\text{máx}} = \frac{\dfrac{30}{1,5} - 15}{0,025} = \frac{20 - 15}{0,025} = 200\text{ m}$$
+          </div>
+
+          <h4>Apartado 4. Variación del espesor del muro en el punto crítico al alcanzar el fallo</h4>
+          <p>Cuando se aumenta la carga hasta el fallo según Rankine, en el punto crítico (la base) se alcanza $\sigma_{33,\text{fallo}} = -\sigma_{ec} = -30\text{ MPa}$. Usando la expresión de $\varepsilon_{11}$ deducida en el Apartado 1:</p>
+          <div class="eq-card">
+            $$\varepsilon_{11,\text{fallo}} = -\frac{\nu(1+\nu)}{E}\,\sigma_{33,\text{fallo}} = -\frac{0,2(1+0,2)}{30\,000}(-30) = +240\times 10^{-6}$$
+          </div>
+          <p>Como el espesor inicial del muro es $e = 60\text{ cm} = 600\text{ mm}$ (dato del enunciado), la variación de espesor es:</p>
+          <div class="eq-card">
+            $$\Delta e = \varepsilon_{11,\text{fallo}}\cdot e = 240\times 10^{-6} \times 600\text{ mm} = +0,144\text{ mm} \approx +0,14\text{ mm}$$
+          </div>
+
+          <div class="final-answer">
+            <strong>Resultados finales — Part I:</strong><br/>
+            1) Superior: $\sigma^* = (0,\; -3,\; -15)\text{ MPa}$, $\varepsilon^* = (120,\; 0,\; -480)\times 10^{-6}$. Inferior ($4\text{ m}$): $\sigma^* = (0,\; -3,02,\; -15,1)\text{ MPa}$, $\varepsilon^* = (120,8,\; 0,\; -483,2)\times 10^{-6}$.<br/>
+            2) Vectores de cortante máxima (cara superior): $(\sigma, \tau) = (-7,5,\; \pm 7,5)\text{ MPa}$, en planos a $\pm 45^\circ$ de los ejes $1$ y $3$.<br/>
+            3) Rankine: $\gamma_{s,\text{sup}} = 2,00$; $\gamma_{s,\text{inf}} = 1,99$; altura máxima para $\gamma_s = 1,5$: $H_{\text{máx}} = 200\text{ m}$.<br/>
+            4) Variación de espesor en el fallo: $\Delta e = +0,14\text{ mm}$ (expansión lateral).
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La hipótesis de <strong>deformación plana</strong> ($\varepsilon_{22} = 0$) genera automáticamente una tensión de confinamiento $\sigma_{22} = \nu\sigma_{33} < 0$ que impide la expansión longitudinal del muro. Como resultado, el muro es más rígido verticalmente que en compresión uniaxial ($\varepsilon_{33} = \frac{1-\nu^2}{E}\sigma_{33}$) y sufre una mayor expansión lateral en su espesor ($\varepsilon_{11} = -\frac{\nu(1+\nu)}{E}\sigma_{33}$). Obsérvese también que el peso propio añade apenas $0,1\text{ MPa}$ cada $4\text{ m}$, lo que permite alcanzar hasta $200\text{ m}$ antes de reducir el coeficiente de seguridad de $2$ a $1,5$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PART II (PROBLEMA 2)
+           ============================================================ -->
+      <section id="prob-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Part II — Palanca plana (MEF, cercles de Mohr i el·lipsoide de Lamé)</h3>
+          <span class="problem-points">03.06.22 · Temps: 60 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — Part II — 03.06.22 · Permutació 1 · Temps 60 min</strong></p>
+          <p><em>La comprensió d’aquest enunciat forma part de l’examen. Escriviu al full d’examen els vostres dubtes i la decisió presa per resoldre’ls.</em></p>
+
+          <p>La figura mostra l’esquema el model d’elements finits bidimensional d’una palanca plana i de petit gruix.</p>
+          <p>S’ha restringit el desplaçament vertical del punts R1 i R2 i s’ha impedit el desplaçament horitzontal d’un d’ells.</p>
+          <p>S’aplica una pressió uniforme $\vec{f}$ perpendicular a la superfície de l’extrem del braç.</p>
+
+          <figure>
+            <svg viewBox="0 0 600 210" width="100%" style="max-width:560px;display:block;margin:0 auto;" aria-label="Figura original de la palanca plana (Part II)">
+              <!-- Palanca -->
+              <polygon points="80,120 480,35 495,70 250,122 200,155 80,155" fill="#f3f4f6" stroke="#111827" stroke-width="1.8"/>
+              <!-- Apoyo R1 -->
+              <polygon points="80,155 72,168 88,168" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <text x="92" y="172" font-size="12" fill="#111827">R1</text>
+              <!-- Apoyo R2 -->
+              <polygon points="200,155 192,168 208,168" fill="none" stroke="#111827" stroke-width="1.5"/>
+              <text x="172" y="172" font-size="12" fill="#111827">R2</text>
+
+              <!-- Normal n y ángulo alpha -->
+              <line x1="210" y1="92" x2="210" y2="35" stroke="#374151" stroke-width="1.2" stroke-dasharray="3,2"/>
+              <line x1="210" y1="92" x2="195" y2="38" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="192,42 199,40 193,32" fill="#111827"/>
+              <text x="178" y="42" font-size="13" font-style="italic" fill="#111827">n⃗</text>
+              <text x="214" y="55" font-size="12" font-style="italic" fill="#111827">α</text>
+
+              <!-- Puntos A y B -->
+              <circle cx="345" cy="64" r="3.5" fill="#111827"/>
+              <text x="305" y="60" font-size="13" font-weight="bold" fill="#111827">A</text>
+              <circle cx="252" cy="122" r="3.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+              <text x="285" y="142" font-size="13" font-weight="bold" fill="#111827">B</text>
+
+              <!-- Presión uniforme f -->
+              <line x1="335" y1="30" x2="475" y2="0" stroke="#111827" stroke-width="1.2"/>
+              <line x1="345" y1="28" x2="353" y2="60" stroke="#111827" stroke-width="1.4"/>
+              <polygon points="349,57 356,55 354,63" fill="#111827"/>
+              <line x1="380" y1="20" x2="388" y2="52" stroke="#111827" stroke-width="1.4"/>
+              <polygon points="384,49 391,47 389,55" fill="#111827"/>
+              <line x1="415" y1="13" x2="423" y2="45" stroke="#111827" stroke-width="1.4"/>
+              <polygon points="419,42 426,40 424,48" fill="#111827"/>
+              <line x1="450" y1="5" x2="458" y2="37" stroke="#111827" stroke-width="1.4"/>
+              <polygon points="454,34 461,32 459,40" fill="#111827"/>
+              <text x="398" y="14" font-size="13" font-style="italic" fill="#111827">f⃗</text>
+
+              <!-- Ejes 1-2 -->
+              <line x1="440" y1="155" x2="480" y2="155" stroke="#111827" stroke-width="1.4"/>
+              <polygon points="477,151 477,159 485,155" fill="#111827"/>
+              <text x="488" y="159" font-size="12" fill="#111827">1</text>
+              <line x1="440" y1="155" x2="440" y2="115" stroke="#111827" stroke-width="1.4"/>
+              <polygon points="436,118 444,118 440,110" fill="#111827"/>
+              <text x="444" y="116" font-size="12" fill="#111827">2</text>
+
+              <text x="290" y="180" font-size="10" fill="#4b5563">Aquest esquema és qualitatiu. No està a escala.</text>
+            </svg>
+            <figcaption>Esquema reproducido del enunciado original de la Part II.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Comenta breument si les condicions de contorn són suficients, i per què. El resultat de l’anàlisi serà el mateix si s’impedís el desplaçament horitzontal de qualsevol altre punt?</li>
+            <li>Es coneixen els cercles de Mohr del <strong>punt A</strong> i els vectors tensió que actuen en els plans coordinats. Identifica raonadament $\vec{t}_1, \vec{t}_2, \vec{t}_3$ i escriu el tensor tensió en les bases 1-2-3 i I-II-III. Identifica les direccions principals sobre la geometria (a la figura de dalt). Determinar el valor de $f$ i la inclinació $\alpha$ del mànec.
+              <figure>
+                <svg viewBox="0 0 360 320" width="100%" style="max-width:340px;display:block;margin:0.8rem auto;" aria-label="Círculos de Mohr del punt A en cuadrícula de 0,1 MPa">
+                  <!-- Cuadrícula: 1 cuadrito = 18px, origen en (234, 162) -->
+                  <g stroke="#d1d5db" stroke-width="0.8">
+                    <!-- Líneas verticales: -10 a +5 -->
+                    <line x1="54" y1="36" x2="54" y2="288"/><line x1="72" y1="36" x2="72" y2="288"/>
+                    <line x1="90" y1="36" x2="90" y2="288"/><line x1="108" y1="36" x2="108" y2="288"/>
+                    <line x1="126" y1="36" x2="126" y2="288"/><line x1="144" y1="36" x2="144" y2="288"/>
+                    <line x1="162" y1="36" x2="162" y2="288"/><line x1="180" y1="36" x2="180" y2="288"/>
+                    <line x1="198" y1="36" x2="198" y2="288"/><line x1="216" y1="36" x2="216" y2="288"/>
+                    <line x1="234" y1="36" x2="234" y2="288"/><line x1="252" y1="36" x2="252" y2="288"/>
+                    <line x1="270" y1="36" x2="270" y2="288"/><line x1="288" y1="36" x2="288" y2="288"/>
+                    <line x1="306" y1="36" x2="306" y2="288"/><line x1="324" y1="36" x2="324" y2="288"/>
+                    <!-- Líneas horizontales: -7 a +7 -->
+                    <line x1="54" y1="36" x2="324" y2="36"/><line x1="54" y1="54" x2="324" y2="54"/>
+                    <line x1="54" y1="72" x2="324" y2="72"/><line x1="54" y1="90" x2="324" y2="90"/>
+                    <line x1="54" y1="108" x2="324" y2="108"/><line x1="54" y1="126" x2="324" y2="126"/>
+                    <line x1="54" y1="144" x2="324" y2="144"/><line x1="54" y1="162" x2="324" y2="162"/>
+                    <line x1="54" y1="180" x2="324" y2="180"/><line x1="54" y1="198" x2="324" y2="198"/>
+                    <line x1="54" y1="216" x2="324" y2="216"/><line x1="54" y1="234" x2="324" y2="234"/>
+                    <line x1="54" y1="252" x2="324" y2="252"/><line x1="54" y1="270" x2="324" y2="270"/>
+                    <line x1="54" y1="288" x2="324" y2="288"/>
+                  </g>
+                  <!-- Ejes -->
+                  <line x1="54" y1="162" x2="338" y2="162" stroke="#111827" stroke-width="1.6"/>
+                  <polygon points="334,158 334,166 342,162" fill="#111827"/>
+                  <text x="334" y="152" font-size="13" font-style="italic" fill="#111827">σ</text>
+
+                  <line x1="234" y1="288" x2="234" y2="22" stroke="#111827" stroke-width="1.6"/>
+                  <polygon points="230,26 238,26 234,18" fill="#111827"/>
+                  <text x="242" y="28" font-size="13" font-style="italic" fill="#111827">τ</text>
+
+                  <!-- Círculos de Mohr: sigma_I = +0.3403 (x=295.25), sigma_II = 0 (x=234), sigma_III = -0.9403 (x=64.75) -->
+                  <!-- Mayor: centro -0.3 (x=180), R=0.6403 (115.25px) -->
+                  <circle cx="180" cy="162" r="115.25" fill="none" stroke="#111827" stroke-width="1.6"/>
+                  <!-- II-III: centro -0.47015 (x=149.37), R=0.47015 (84.63px) -->
+                  <circle cx="149.37" cy="162" r="84.63" fill="none" stroke="#111827" stroke-width="1.2"/>
+                  <!-- I-II: centro +0.17015 (x=264.63), R=0.17015 (30.63px) -->
+                  <circle cx="264.63" cy="162" r="30.63" fill="none" stroke="#111827" stroke-width="1.2"/>
+
+                  <!-- Vector (+0.1, +0.5) -> (252, 72) -->
+                  <line x1="234" y1="162" x2="251" y2="76" stroke="#111827" stroke-width="2"/>
+                  <polygon points="247,78 255,80 252,72" fill="#111827"/>
+                  <!-- Vector (-0.7, -0.5) -> (108, 252) -->
+                  <line x1="234" y1="162" x2="112" y2="249" stroke="#111827" stroke-width="2"/>
+                  <polygon points="116,251 111,245 108,252" fill="#111827"/>
+
+                  <!-- Escala 0,1 MPa -->
+                  <line x1="306" y1="296" x2="324" y2="296" stroke="#111827" stroke-width="2"/>
+                  <text x="315" y="311" font-size="11" fill="#111827" text-anchor="middle">0,1 MPa</text>
+                </svg>
+                <figcaption>Círculos de Mohr del punto A reproducidos del enunciado (cada división = $0,1\text{ MPa}$).</figcaption>
+              </figure>
+            </li>
+            <li>Dibuixa qualitativament l’el·lipsoide de tensions o de Lamé. Dibuixa-hi els eixos 1-2-3 i representa aproximadament els vectors tensió $\vec{t}_1, \vec{t}_2, \vec{t}_3$.</li>
+            <li>El punt crític de la peça és el <strong>punt B</strong>, que es troba comprimit. Per què el coeficient de seguretat en aquest punt és el mateix pels criteris de fallada de Rankine, Tresca i Von Mises? Raona quines tensions són les responsables de la fallada elàstica per cadascun dels criteris i dibuixa-les als plans on actuen (sense valors numèrics).</li>
+          </ol>
+        </div>
+
+        <div id="prob-2-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Part II</div>
+
+          <h4>Apartado 1. Suficiencia de las condiciones de contorno y efecto de cambiar la restricción horizontal</h4>
+          <p><strong>a) ¿Son suficientes las condiciones de contorno?</strong></p>
+          <p><strong>Sí, son suficientes y estrictamente isostáticas.</strong> Un sólido rígido en un modelo bidimensional (2D) posee $3$ grados de libertad: traslación horizontal ($u_1$), traslación vertical ($u_2$) y rotación en el plano ($\theta_3$). Impedir el desplazamiento vertical en dos puntos distintos $R_1$ y $R_2$ (separados horizontalmente) elimina la traslación vertical y la rotación; impedir el desplazamiento horizontal en uno de ellos elimina la traslación horizontal. Así se bloquean todos los movimientos de sólido rígido y la matriz de rigidez del MEF es invertible.</p>
+          <p><strong>b) ¿Sería igual el resultado si se impidiera el desplazamiento horizontal de cualquier otro punto?</strong></p>
+          <p><strong>No.</strong> Como la presión uniforme $\vec{f}$ actúa perpendicularmente a una superficie inclinada un ángulo $\alpha \neq 0$, la fuerza resultante exterior tiene una <strong>componente horizontal no nula</strong> ($F_1 \neq 0$). En consecuencia, en el punto donde se restrinja el desplazamiento horizontal aparecerá una <strong>reacción horizontal no nula</strong> para equilibrar $F_1$. Cambiar el punto de aplicación de esa reacción modifica el camino de transmisión de cargas internas y, por tanto, <strong>altera el campo de tensiones y deformaciones</strong> en la pieza (solo sería indiferente si la carga externa no tuviera componente horizontal).</p>
+
+          <h4>Apartado 2. Identificación de $\vec{t}_1, \vec{t}_2, \vec{t}_3$, tensores de tensión, direcciones principales, $f$ y $\alpha$</h4>
+          <p><strong>a) Lectura de los vectores en los círculos de Mohr:</strong></p>
+          <p>Cada división de la cuadrícula equivale a $0,1\text{ MPa}$. Observamos que uno de los círculos pasa por el origen $(\sigma = 0, \tau = 0)$, lo cual confirma el estado de <strong>tensión plana</strong> ($\sigma_{33} = 0$, pieza de pequeño espesor). Las coordenadas $(\sigma, \tau)$ de los extremos de los vectores dibujados son:</p>
+          <ul>
+            <li>Vector superior derecho: $(+0,1,\; +0,5)\text{ MPa}$.</li>
+            <li>Vector inferior izquierdo: $(-0,7,\; -0,5)\text{ MPa}$.</li>
+            <li>Vector en el origen: $(0,\; 0)\text{ MPa} \implies \vec{t}_3 = (0,\; 0,\; 0)$.</li>
+          </ul>
+          <p>Calculamos el centro $C$ y el radio $R$ del círculo mayor (plano $1\text{-}2$):</p>
+          <div class="eq-card">
+            $$C = \frac{0,1 + (-0,7)}{2} = -0,30\text{ MPa}, \qquad R = \sqrt{(0,1 - (-0,30))^2 + 0,5^2} = \sqrt{0,40^2 + 0,50^2} = \sqrt{0,41} \approx 0,6403\text{ MPa}$$
+          </div>
+          <p>Por tanto, las tensiones principales ordenadas ($\sigma_I \ge \sigma_{II} \ge \sigma_{III}$) son:</p>
+          <div class="eq-card">
+            $$\sigma_I = C + R = -0,30 + 0,6403 = +0,34\text{ MPa}, \qquad \sigma_{II} = \sigma_{33} = 0, \qquad \sigma_{III} = C - R = -0,30 - 0,6403 = -0,94\text{ MPa}$$
+          </div>
+
+          <p><strong>b) Identificación de las direcciones principales, $f$, $\alpha$ y asignación de $\vec{t}_1, \vec{t}_2$:</strong></p>
+          <p>En el punto $A$ (situado en la superficie superior), la carga exterior es una <strong>presión puramente normal</strong> $\vec{f}$ (sin componente tangencial, $\tau = 0$). Esto implica que la normal exterior $\vec{n}$ a la superficie en $A$ es una <strong>dirección principal</strong>, y al tratarse de una compresión, corresponde a la dirección principal mínima <strong>III</strong>:</p>
+          <div class="eq-card">
+            $$f = \sigma_{III} = -0,94\text{ MPa} \quad (\text{compresión de magnitud } 0,94\text{ MPa})$$
+          </div>
+          <p>La dirección tangente a la superficie en $A$ es la dirección principal máxima <strong>I</strong> ($\sigma_I = +0,34\text{ MPa}$), y la dirección perpendicular al plano de la palanca (eje $3$) es la dirección principal <strong>II</strong> ($\sigma_{II} = 0$).</p>
+          <p>En la geometría de la palanca, el ángulo $\alpha$ entre la normal $\vec{n}$ (dirección III) y el eje vertical $2$ es agudo ($\alpha < 45^\circ$). Por tanto, el eje $2$ está más próximo a la dirección III ($\sigma_{III} = -0,94\text{ MPa}$) que a la dirección I ($\sigma_I = +0,34\text{ MPa}$), lo que obliga a que $\sigma_{22} < \sigma_{11}$:</p>
+          <ul>
+            <li>$\vec{t}_1$ corresponde al vector $(+0,1,\; +0,5)\text{ MPa} \implies \sigma_{11} = +0,1\text{ MPa}$.</li>
+            <li>$\vec{t}_2$ corresponde al vector $(-0,7,\; -0,5)\text{ MPa} \implies \sigma_{22} = -0,7\text{ MPa}$.</li>
+            <li>$\vec{t}_3 = (0,\; 0,\; 0)$.</li>
+          </ul>
+          <p>El ángulo $2\alpha$ en el círculo de Mohr entre el punto representativo de $\vec{t}_2$ (o $\vec{t}_1$) y el eje principal III (o I) es:</p>
+          <div class="eq-card">
+            $$\tan(2\alpha) = \frac{|\tau_{12}|}{|\sigma_{11} - C|} = \frac{0,50}{0,40} = 1,25 \implies 2\alpha = \arctan(1,25) = 51,34^\circ \implies \alpha = 25,67^\circ$$
+          </div>
+          <p>Comprobando el signo del cortante en la base $1\text{-}2\text{-}3$ ($\vec{e}_I = (\cos\alpha, \sin\alpha)$, $\vec{e}_{III} = (-\sin\alpha, \cos\alpha)$): $\sigma_{12} = (\sigma_I - \sigma_{III})\cos\alpha\sin\alpha = 1,2806\cdot\cos(25,67^\circ)\sin(25,67^\circ) = +0,50\text{ MPa}$. Los tensores de tensiones son:</p>
+          <div class="eq-card">
+            $$[\sigma]_{123} = \begin{bmatrix} 0,1 & 0,5 & 0 \\ 0,5 & -0,7 & 0 \\ 0 & 0 & 0 \end{bmatrix}\text{ MPa}, \qquad
+            [\sigma]_{\text{I-II-III}} = \begin{bmatrix} 0,34 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -0,94 \end{bmatrix}\text{ MPa}$$
+          </div>
+
+          <h4>Apartado 3. Elipsoide de tensiones de Lamé</h4>
+          <p>La ecuación del elipsoide de Lamé en ejes principales es $\dfrac{t_I^2}{\sigma_I^2} + \dfrac{t_{II}^2}{\sigma_{II}^2} + \dfrac{t_{III}^2}{\sigma_{III}^2} = 1$. Al ser $\sigma_{II} = 0$ (tensión plana), el elipsoide degenera en una <strong>elipse</strong> contenida en el plano $1\text{-}2$ (plano I-III), con semieje menor $|\sigma_I| = 0,34\text{ MPa}$ a $25,67^\circ$ del eje $1$ y semieje mayor $|\sigma_{III}| = 0,94\text{ MPa}$ a $25,67^\circ$ del eje $2$. Los extremos de $\vec{t}_1 = (0,1;\; 0,5)$ y $\vec{t}_2 = (0,5;\; -0,7)$ descansan sobre la elipse, mientras que $\vec{t}_3 = \mathbf{0}$ se sitúa en el origen.</p>
+
+          <figure>
+            <svg viewBox="0 0 460 250" width="100%" style="max-width:430px;display:block;margin:0 auto;" aria-label="Elipse de tensiones de Lamé en el plano 1-2">
+              <!-- Origen en (230, 125). Escala: 1 MPa = 100 px -->
+              <!-- Ejes 1-2 -->
+              <line x1="70" y1="125" x2="390" y2="125" stroke="#9ca3af" stroke-width="1.2"/>
+              <polygon points="387,121 387,129 395,125" fill="#9ca3af"/>
+              <text x="398" y="129" font-size="12" fill="#4b5563">1</text>
+              <line x1="230" y1="235" x2="230" y2="15" stroke="#9ca3af" stroke-width="1.2"/>
+              <polygon points="226,18 234,18 230,10" fill="#9ca3af"/>
+              <text x="236" y="20" font-size="12" fill="#4b5563">2</text>
+
+              <!-- Ejes principales I y III rotados 25.67° antihorario (en SVG y va abajo, así que rotamos -25.67°) -->
+              <g transform="translate(230,125) rotate(-25.67)">
+                <line x1="-80" y1="0" x2="80" y2="0" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <line x1="0" y1="-110" x2="0" y2="110" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <!-- Elipse: rx = 34 (sigma_I), ry = 94 (sigma_III) -->
+                <ellipse cx="0" cy="0" rx="34" ry="94" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="2"/>
+                <text x="42" y="-5" font-size="11" font-weight="bold" fill="#2563eb">I (0,34)</text>
+                <text x="6" y="-98" font-size="11" font-weight="bold" fill="#2563eb">III (−0,94)</text>
+              </g>
+
+              <!-- Vector t_1 = (0.1, 0.5) -> (+10, -50) -->
+              <line x1="230" y1="125" x2="240" y2="75" stroke="#dc2626" stroke-width="2.2"/>
+              <polygon points="236,78 244,79 240,71" fill="#dc2626"/>
+              <text x="246" y="72" font-size="11" font-weight="bold" fill="#dc2626">t⃗₁ (0,1; 0,5)</text>
+
+              <!-- Vector t_2 = (0.5, -0.7) -> (+50, +70) -->
+              <line x1="230" y1="125" x2="280" y2="195" stroke="#16a34a" stroke-width="2.2"/>
+              <polygon points="274,194 281,189 283,198" fill="#16a34a"/>
+              <text x="288" y="202" font-size="11" font-weight="bold" fill="#16a34a">t⃗₂ (0,5; −0,7)</text>
+
+              <!-- Vector t_3 = 0 -->
+              <circle cx="230" cy="125" r="4" fill="#111827"/>
+              <text x="155" y="142" font-size="11" font-weight="bold" fill="#111827">t⃗₃ = 0 (eje 3 = II)</text>
+            </svg>
+            <figcaption>Elipse de tensiones de Lamé (degeneración del elipsoide por ser $\sigma_{II} = 0$) con los ejes $1\text{-}2$, ejes principales I-III y vectores $\vec{t}_1, \vec{t}_2, \vec{t}_3$.</figcaption>
+          </figure>
+
+          <h4>Apartado 4. Coincidencia de Rankine, Tresca y Von Mises en el punto crítico B</h4>
+          <p>El punto $B$ se encuentra en un <strong>contorno libre de cargas</strong> de una pieza en tensión plana ($\sigma_3 = 0$). Al ser el contorno libre, el vector tensión sobre la cara del borde es nulo ($\sigma_n = 0, \tau = 0$), por lo que la normal al contorno es una dirección principal con tensión nula. En consecuencia, en el punto $B$ el estado tensional es de <strong>compresión uniaxial</strong> paralela al contorno:</p>
+          <div class="eq-card">
+            $$\sigma_I = 0, \qquad \sigma_{II} = 0, \qquad \sigma_{III} = -\sigma \quad (\sigma > 0)$$
+          </div>
+          <p>Evaluando la tensión equivalente $\sigma_{\text{eq}}$ para los tres criterios (suponiendo material con igual límite elástico $\sigma_e$ a tracción y compresión):</p>
+          <ul>
+            <li><strong>Rankine:</strong> $\sigma_{\text{eq,R}} = \max(|\sigma_I|, |\sigma_{III}|) = \sigma \implies \gamma_s = \dfrac{\sigma_e}{\sigma}$. La tensión responsable es la <strong>tensión normal de compresión $\sigma_{III}$</strong>, que actúa sobre el plano perpendicular al contorno en $B$.</li>
+            <li><strong>Tresca:</strong> $\sigma_{\text{eq,T}} = \sigma_I - \sigma_{III} = 0 - (-\sigma) = \sigma \implies \gamma_s = \dfrac{\sigma_e}{\sigma}$. La tensión responsable es la <strong>tensión tangencial máxima $\tau_{\text{máx}} = \sigma/2$</strong>, que actúa sobre los planos inclinados a $\pm 45^\circ$ respecto al contorno.</li>
+            <li><strong>Von Mises:</strong> $\sigma_{\text{eq,VM}} = \sqrt{\frac{1}{2}[(0-0)^2 + (0+\sigma)^2 + (-\sigma-0)^2]} = \sigma \implies \gamma_s = \dfrac{\sigma_e}{\sigma}$. La tensión responsable es la <strong>tensión tangencial octaédrica $\tau_{\text{oct}} = \frac{\sqrt{2}}{3}\sigma$</strong> (energía de distorsión), que actúa sobre los planos octaédricos (normales a $\pm 54,74^\circ$ respecto a los ejes principales).</li>
+          </ul>
+          <p>Los tres criterios coinciden exactamente porque todos ellos están calibrados con el ensayo de tracción/compresión uniaxial.</p>
+
+          <div class="final-answer">
+            <strong>Resultados finales — Part II:</strong><br/>
+            1) Condiciones de contorno suficientes (isostáticas en 2D). Cambiar la restricción horizontal a otro punto <strong>sí</strong> cambia el resultado porque $\vec{f}$ tiene componente horizontal.<br/>
+            2) $\vec{t}_1 = (0,1;\; 0,5)\text{ MPa}$, $\vec{t}_2 = (-0,7;\; -0,5)\text{ MPa}$ (en Mohr), $\vec{t}_3 = \mathbf{0}$; $\sigma_I = +0,34\text{ MPa}$, $\sigma_{II} = 0$, $\sigma_{III} = -0,94\text{ MPa}$; $f = -0,94\text{ MPa}$; $\alpha = 25,67^\circ$.<br/>
+            3) Elipsoide de Lamé degenerado en una elipse en el plano $1\text{-}2$ con semiejes $0,34$ y $0,94\text{ MPa}$.<br/>
+            4) En $B$ (borde libre en tensión plana) el estado es de compresión uniaxial ($\sigma_I = \sigma_{II} = 0, \sigma_{III} = -\sigma$), donde Rankine, Tresca y Von Mises dan idéntico $\gamma_s = \sigma_e/\sigma$.
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Este problema conecta el análisis gráfico del círculo de Mohr con las condiciones de contorno físicas: saber que una carga puramente normal en un contorno define automáticamente una dirección principal permite deducir tanto la magnitud de la carga ($f = \sigma_{III}$) como la inclinación geométrica del mango ($\alpha = 25,67^\circ$) directamente desde la cuadrícula de Mohr.</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

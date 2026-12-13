@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Final 2023-2024 Q2 (20.06.24) — MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EXAMEN FINAL</span>
+      <h2>Examen Final<br/>2023-2024 Q2</h2>
+      <p>20.06.2024 · Enunciado original + Solución detallada</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#prob-1">Part 1 — Presa triangular</a></li>
+      <li><a href="#prob-1-sol">↳ Solución Part 1</a></li>
+      <li><a href="#prob-2">Part 2 — Pivot cilíndric</a></li>
+      <li><a href="#prob-2-sol">↳ Solución Part 2</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Examen Final Resuelto</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Examen Final — 2023-2024 Q2 (20.06.24)</h1>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatoria</strong>20 de junio de 2024 (Q2)</div>
+          <div class="exam-info-item"><strong>Permutación</strong>Permutació 1</div>
+          <div class="exam-info-item"><strong>Duración</strong>90 min por parte</div>
+          <div class="exam-info-item"><strong>Estructura</strong>2 Partes</div>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           PART 1
+           ============================================================ -->
+      <section id="prob-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Part 1 — Presa triangular sometida a presión hidrostática y peso propio</h3>
+          <span class="problem-points">20.06.24 · Temps 90 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — Part 1 — 20.06.24 · Permutació 1 · Temps 90 min</strong></p>
+          <p><em>NOTA IMPORTANT: Els dubtes en la interpretació i resolució d’aquest enunciat formen part de l’examen i, per tant, els ha de resoldre l’estudiant. Es recomana escriure els dubtes al full de resolució així com la decisió presa per resoldre’ls.</em></p>
+
+          <p>Es vol estudiar el comportament elàstic bidimensional d’una presa destinada a l’acumulació d’aigües de rebuig de la mineria. La dimensió longitudinal de la presa (en direcció 3) pot considerar-se <strong>infinita</strong>, per ser molt superior a les dimensions de la seva secció transversal triangular mostrada a la figura.</p>
+          <p>La presa està sotmesa a la pressió hidrostàtica lateral $p(x_2)$, exercida pel reservori d’aigües fangoses que acumula, i al pes propi de la presa, construïda amb un material de densitat $\rho_p$.</p>
+
+          <figure>
+            <svg viewBox="0 0 640 270" width="100%" style="max-width:600px;display:block;margin:0 auto;" aria-label="Figura original de la Part 1">
+              <!-- Nivel de agua -->
+              <line x1="35" y1="35" x2="155" y2="35" stroke="#374151" stroke-width="1.2"/>
+              <polygon points="60,35 54,27 66,27" fill="none" stroke="#374151" stroke-width="1.2"/>
+              <text x="95" y="29" font-size="12" font-style="italic" fill="#111827">x₂ = 0</text>
+              <!-- Triángulo presión hidrostática -->
+              <polygon points="155,35 100,215 155,215" fill="#e5e7eb" fill-opacity="0.6" stroke="#6b7280" stroke-width="1"/>
+              <!-- Flechas presión -->
+              <line x1="145" y1="70" x2="154" y2="70" stroke="#6b7280" stroke-width="1"/>
+              <line x1="135" y1="100" x2="154" y2="100" stroke="#6b7280" stroke-width="1"/>
+              <line x1="125" y1="130" x2="154" y2="130" stroke="#6b7280" stroke-width="1"/>
+              <line x1="115" y1="160" x2="154" y2="160" stroke="#6b7280" stroke-width="1"/>
+              <line x1="105" y1="190" x2="154" y2="190" stroke="#6b7280" stroke-width="1"/>
+              <text x="48" y="88" font-size="11" font-style="italic" fill="#6b7280">p(x₂) = ρₐ g x₂</text>
+
+              <!-- Presa triangular -->
+              <polygon points="155,35 335,215 155,215" fill="#d1d5db" stroke="#111827" stroke-width="1.8"/>
+              <!-- Suelo empotrado -->
+              <line x1="40" y1="215" x2="350" y2="215" stroke="#111827" stroke-width="1.8"/>
+              <line x1="45" y1="224" x2="55" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="65" y1="224" x2="75" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="85" y1="224" x2="95" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="105" y1="224" x2="115" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="125" y1="224" x2="135" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="145" y1="224" x2="155" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="165" y1="224" x2="175" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="185" y1="224" x2="195" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="205" y1="224" x2="215" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="225" y1="224" x2="235" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="245" y1="224" x2="255" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="265" y1="224" x2="275" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="285" y1="224" x2="295" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="305" y1="224" x2="315" y2="215" stroke="#374151" stroke-width="1"/>
+              <line x1="325" y1="224" x2="335" y2="215" stroke="#374151" stroke-width="1"/>
+
+              <!-- Ejes 1 y 2 en O -->
+              <line x1="155" y1="35" x2="195" y2="35" stroke="#111827" stroke-width="2"/>
+              <polygon points="192,31 200,35 192,39" fill="#111827"/>
+              <text x="198" y="47" font-size="13" font-weight="bold" fill="#111827">1</text>
+              <line x1="155" y1="35" x2="155" y2="75" stroke="#111827" stroke-width="2"/>
+              <polygon points="151,72 159,72 155,80" fill="#111827"/>
+              <text x="161" y="80" font-size="13" font-weight="bold" fill="#111827">2</text>
+
+              <!-- Puntos O, A, B, C, D -->
+              <circle cx="155" cy="35" r="3" fill="#111827"/>
+              <text x="148" y="27" font-size="13" font-weight="bold" fill="#111827">O</text>
+              <text x="159" y="209" font-size="13" font-weight="bold" fill="#111827">A</text>
+              <text x="339" y="212" font-size="13" font-weight="bold" fill="#111827">B</text>
+              <circle cx="155" cy="125" r="3.5" fill="#111827"/>
+              <text x="160" y="121" font-size="13" font-weight="bold" fill="#111827">C</text>
+              <circle cx="245" cy="125" r="3.5" fill="#111827"/>
+              <text x="250" y="121" font-size="13" font-weight="bold" fill="#111827">D</text>
+              <line x1="75" y1="125" x2="245" y2="125" stroke="#374151" stroke-width="0.9" stroke-dasharray="3,2"/>
+
+              <!-- Cotas H, H/2, L=H -->
+              <line x1="45" y1="35" x2="45" y2="215" stroke="#374151" stroke-width="1"/>
+              <text x="30" y="128" font-size="12" font-style="italic" fill="#111827">H</text>
+              <line x1="80" y1="125" x2="80" y2="215" stroke="#374151" stroke-width="1"/>
+              <text x="64" y="175" font-size="11" font-style="italic" fill="#111827">H/2</text>
+              <line x1="155" y1="242" x2="335" y2="242" stroke="#374151" stroke-width="1"/>
+              <text x="230" y="238" font-size="12" font-style="italic" fill="#111827">L = H</text>
+
+              <!-- Texto interior y gravedad -->
+              <text x="215" y="168" font-size="14" font-weight="bold" font-style="italic" fill="#111827">ρₚ</text>
+              <text x="255" y="55" font-size="12" font-style="italic" fill="#111827">H = L = 10 m</text>
+              <line x1="270" y1="70" x2="270" y2="92" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="266,89 274,89 270,97" fill="#111827"/>
+              <text x="278" y="86" font-size="12" font-style="italic" fill="#111827">g (≈ 10 m/s²)</text>
+
+              <!-- Panel de datos -->
+              <text x="380" y="40" font-size="12" fill="#111827">Mitjançant un mètode analític invers, es proposa</text>
+              <text x="380" y="56" font-size="12" fill="#111827">la següent solució bidimensional de tensió:</text>
+              <text x="380" y="80" font-size="12" font-style="italic" fill="#111827">σ₁₁ = −ρₐ g x₂</text>
+              <text x="380" y="100" font-size="12" font-style="italic" fill="#111827">σ₂₂ = (ρₚ − 2ρₐ) g x₁ + (ρₐ − ρₚ) g x₂</text>
+              <text x="380" y="120" font-size="12" font-style="italic" fill="#111827">σ₁₂ = −ρₐ g x₁</text>
+              <text x="380" y="148" font-size="12" fill="#111827">on: ρₐ = 1005 kg/m³</text>
+              <text x="380" y="166" font-size="12" fill="#111827">ρₚ = 10ρₐ / 4</text>
+              <text x="380" y="196" font-size="12" font-weight="bold" fill="#111827">Propietats del material de la presa:</text>
+              <text x="380" y="214" font-size="12" fill="#111827">E = 25 N/mm² · ν = 0,1</text>
+            </svg>
+            <figcaption>Figura reproducida del enunciado original de la Part 1.</figcaption>
+          </figure>
+
+          <p>Assumint que la transformació geomètrica es pot considerar infinitesimal, es demana:</p>
+          <ol>
+            <li>Deduir <strong>raonadament</strong> les components $\sigma_{13}$, $\sigma_{23}$, $\sigma_{33}$ de la matriu del tensor tensió.</li>
+            <li>Verificar que la solució proposada compleix les condicions de contorn a les cares OA i OB, així com l’equació d’equilibri. Trobar i dibuixar la distribució de reaccions al llarg de l’aresta AB.</li>
+            <li>Calcular les tensions normals extremes i les seves direccions al punt C i D. Dibuixar-les sobre la presa.</li>
+            <li>Determinar la variació d’alçada total de la presa OA.</li>
+          </ol>
+        </div>
+
+        <div id="prob-1-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Part 1</div>
+
+          <p><strong>Datos y constantes previas:</strong> del enunciado tenemos $H = L = 10\ \text{m}$, $g \approx 10\ \text{m/s}^2$, $\rho_a = 1005\ \text{kg/m}^3$, $\rho_p = \frac{10}{4}\rho_a = 2512{,}5\ \text{kg/m}^3$, $E = 25\ \text{N/mm}^2 = 25\times 10^6\ \text{N/m}^2$ y $\nu = 0{,}1$. Evaluando los coeficientes de las tensiones propuestas (en $\text{N/m}^2$, con $x_1, x_2$ en metros):</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \sigma_{11} &= -\rho_a g x_2 = -10\,050\,x_2\ \text{N/m}^2 \\
+            \sigma_{22} &= (\rho_p - 2\rho_a)g x_1 + (\rho_a - \rho_p)g x_2 = 5\,025\,x_1 - 15\,075\,x_2\ \text{N/m}^2 \\
+            \sigma_{12} &= -\rho_a g x_1 = -10\,050\,x_1\ \text{N/m}^2
+            \end{aligned}$$
+          </div>
+
+          <h4>Apartado 1. Deducción razonada de $\sigma_{13}$, $\sigma_{23}$ y $\sigma_{33}$</h4>
+          <p>El enunciado indica que la dimensión longitudinal de la presa (dirección 3) puede considerarse <strong>infinita</strong> frente a su sección transversal, y las cargas (presión hidrostática y peso propio) actúan únicamente en el plano $(1, 2)$ y no varían con $x_3$. Por tanto, cualquier sección transversal permanece plana e idéntica, lo que define una hipótesis de <strong>deformación plana</strong> (<span class="cat-term">deformació plana</span>):</p>
+          <div class="eq-card">
+            $$\varepsilon_{33} = 0, \qquad \varepsilon_{13} = 0, \qquad \varepsilon_{23} = 0$$
+          </div>
+          <p>Aplicando la <strong>Ley de Hooke generalizada</strong> para material elástico lineal e isótropo:</p>
+          <ul>
+            <li>Para las componentes tangenciales fuera del plano ($\sigma_{13} = 2G\varepsilon_{13}$, $\sigma_{23} = 2G\varepsilon_{23}$):
+              $$\sigma_{13} = 0, \qquad \sigma_{23} = 0$$
+            </li>
+            <li>Para la componente normal $\sigma_{33}$, imponemos $\varepsilon_{33} = 0$:
+              $$\varepsilon_{33} = \frac{1}{E}\left[\sigma_{33} - \nu(\sigma_{11} + \sigma_{22})\right] = 0 \implies \sigma_{33} = \nu(\sigma_{11} + \sigma_{22})$$
+            </li>
+          </ul>
+          <p>Sustituyendo $\nu = 0{,}1$ (dato del enunciado) y las expresiones de $\sigma_{11}$ y $\sigma_{22}$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \sigma_{33} &= 0{,}1\left(-10\,050\,x_2 + 5\,025\,x_1 - 15\,075\,x_2\right) \\
+            &= 0{,}1\left(5\,025\,x_1 - 25\,125\,x_2\right) = 502{,}5\,x_1 - 2\,512{,}5\,x_2\ \text{N/m}^2
+            \end{aligned}$$
+          </div>
+
+          <h4>Apartado 2. Ecuaciones de equilibrio, condiciones de contorno (OA y OB) y reacciones en AB</h4>
+          <p><strong>a) Ecuaciones de equilibrio interno:</strong></p>
+          <p>En ausencia de aceleraciones, las ecuaciones de Cauchy son $\frac{\partial \sigma_{ij}}{\partial x_j} + b_i = 0$. Como el eje 2 apunta verticalmente hacia abajo (mismo sentido que $\mathbf{g}$), el vector de fuerzas de volumen por peso propio es $\mathbf{b} = (0,\; \rho_p g,\; 0)$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \text{Eje 1:}\quad & \frac{\partial \sigma_{11}}{\partial x_1} + \frac{\partial \sigma_{12}}{\partial x_2} + b_1 = 0 + 0 + 0 = 0 \quad \checkmark \\
+            \text{Eje 2:}\quad & \frac{\partial \sigma_{12}}{\partial x_1} + \frac{\partial \sigma_{22}}{\partial x_2} + b_2 = -\rho_a g + (\rho_a - \rho_p)g + \rho_p g = 0 \quad \checkmark \\
+            \text{Eje 3:}\quad & \frac{\partial \sigma_{33}}{\partial x_3} + b_3 = 0 + 0 = 0 \quad \checkmark
+            \end{aligned}$$
+          </div>
+
+          <p><strong>b) Condiciones de contorno en las caras OA y OB:</strong></p>
+          <p>Aplicamos la fórmula de Cauchy $\mathbf{t} = [\sigma]\cdot\mathbf{n}$:</p>
+          <ul>
+            <li><strong>Cara OA</strong> ($x_1 = 0$, $0 \le x_2 \le H$, normal exterior $\mathbf{n}_{OA} = (-1,\; 0,\; 0)^T$):
+              $$\mathbf{t}_{OA} = \begin{bmatrix} -\rho_a g x_2 & 0 & 0 \\ 0 & (\rho_a - \rho_p)g x_2 & 0 \\ 0 & 0 & \sigma_{33} \end{bmatrix} \begin{bmatrix} -1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} +\rho_a g x_2 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 10\,050\,x_2 \\ 0 \\ 0 \end{bmatrix}\ \text{N/m}^2$$
+              Coincide exactamente con la presión hidrostática $p(x_2) = \rho_a g x_2$ actuando en sentido $+x_1$. $\checkmark$
+            </li>
+            <li><strong>Cara OB</strong> (recta $x_1 = x_2$ al ser $H = L$, normal exterior $\mathbf{n}_{OB} = (\frac{1}{\sqrt{2}},\; -\frac{1}{\sqrt{2}},\; 0)^T$):
+              $$\begin{aligned}
+              t_1 &= \frac{1}{\sqrt{2}}(\sigma_{11} - \sigma_{12}) = \frac{1}{\sqrt{2}}(-\rho_a g x_2 + \rho_a g x_1) = 0 \\
+              t_2 &= \frac{1}{\sqrt{2}}(\sigma_{12} - \sigma_{22}) = \frac{1}{\sqrt{2}}\left[-\rho_a g x_1 - (\rho_p - 2\rho_a)g x_1 - (\rho_a - \rho_p)g x_1\right] = 0 \\
+              t_3 &= 0 \implies \mathbf{t}_{OB} = (0,\; 0,\; 0)^T\ \text{N/m}^2
+              \end{aligned}$$
+              Coincide con la condición de superficie libre de cargas en OB. $\checkmark$
+            </li>
+          </ul>
+
+          <p><strong>c) Distribución de reacciones a lo largo de la arista AB:</strong></p>
+          <p>En la base AB se tiene $x_2 = H = 10\ \text{m}$ ($0 \le x_1 \le 10\ \text{m}$) y normal exterior $\mathbf{n}_{AB} = (0,\; 1,\; 0)^T$. El vector tensión (reacción del terreno sobre la presa por unidad de área) es:</p>
+          <div class="eq-card">
+            $$\mathbf{t}_{AB} = [\sigma](x_1, 10)\cdot\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} = \begin{bmatrix} \sigma_{12}(x_1, 10) \\ \sigma_{22}(x_1, 10) \\ 0 \end{bmatrix} = \begin{bmatrix} -10\,050\,x_1 \\ 5\,025\,x_1 - 150\,750 \\ 0 \end{bmatrix}\ \text{N/m}^2$$
+          </div>
+          <p>Evaluando en los extremos A ($x_1 = 0$) y B ($x_1 = 10\ \text{m}$):</p>
+          <ul>
+            <li>Componente tangencial $t_1(x_1) = -10\,050\,x_1$ (hacia la izquierda, oponiéndose al empuje del agua): $t_1(A) = 0$ y $t_1(B) = -100\,500\ \text{N/m}^2$ (distribución triangular).</li>
+            <li>Componente normal $t_2(x_1) = 5\,025\,x_1 - 150\,750$ (hacia arriba, compresión): $t_2(A) = -150\,750\ \text{N/m}^2$ y $t_2(B) = -100\,500\ \text{N/m}^2$ (distribución trapezoidal).</li>
+          </ul>
+
+          <figure>
+            <svg viewBox="0 0 580 185" width="100%" style="max-width:540px;display:block;margin:0 auto;" aria-label="Distribución de reacciones en la base AB">
+              <!-- Reacción normal t2 -->
+              <text x="140" y="18" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Reacción normal t₂(x₁) [kN/m²]</text>
+              <line x1="50" y1="50" x2="230" y2="50" stroke="#111827" stroke-width="2"/>
+              <text x="42" y="45" font-size="11" font-weight="bold" fill="#111827">A</text>
+              <text x="234" y="45" font-size="11" font-weight="bold" fill="#111827">B</text>
+              <polygon points="50,50 230,50 230,117 50,150" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1.5"/>
+              <line x1="50" y1="150" x2="50" y2="56" stroke="#2563eb" stroke-width="1.5"/>
+              <polygon points="46,59 54,59 50,51" fill="#2563eb"/>
+              <line x1="140" y1="133" x2="140" y2="56" stroke="#2563eb" stroke-width="1.5"/>
+              <polygon points="136,59 144,59 140,51" fill="#2563eb"/>
+              <line x1="230" y1="117" x2="230" y2="56" stroke="#2563eb" stroke-width="1.5"/>
+              <polygon points="226,59 234,59 230,51" fill="#2563eb"/>
+              <text x="50" y="168" font-size="11" fill="#1e40af" text-anchor="middle">−150,75</text>
+              <text x="230" y="135" font-size="11" fill="#1e40af" text-anchor="middle">−100,50</text>
+
+              <!-- Reacción tangencial t1 -->
+              <text x="430" y="18" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Reacción tangencial t₁(x₁) [kN/m²]</text>
+              <line x1="340" y1="50" x2="520" y2="50" stroke="#111827" stroke-width="2"/>
+              <text x="332" y="45" font-size="11" font-weight="bold" fill="#111827">A</text>
+              <text x="524" y="45" font-size="11" font-weight="bold" fill="#111827">B</text>
+              <polygon points="340,50 520,50 520,120" fill="#fecaca" fill-opacity="0.65" stroke="#dc2626" stroke-width="1.5"/>
+              <!-- Flechas hacia la izquierda -->
+              <line x1="430" y1="68" x2="405" y2="68" stroke="#dc2626" stroke-width="1.5"/>
+              <polygon points="408,64 408,72 400,68" fill="#dc2626"/>
+              <line x1="518" y1="95" x2="480" y2="95" stroke="#dc2626" stroke-width="1.5"/>
+              <polygon points="483,91 483,99 475,95" fill="#dc2626"/>
+              <text x="340" y="68" font-size="11" fill="#dc2626" text-anchor="middle">0</text>
+              <text x="520" y="138" font-size="11" fill="#dc2626" text-anchor="middle">−100,50</text>
+            </svg>
+            <figcaption>Distribución lineal de reacciones normal ($t_2$) y tangencial ($t_1$) ejercidas por el terreno sobre la base AB.</figcaption>
+          </figure>
+
+          <h4>Apartado 3. Tensiones normales extremas y direcciones principales en C y D</h4>
+          <p><strong>a) Punto C</strong> — coordenadas $(x_1, x_2) = (0,\; H/2) = (0,\; 5\ \text{m})$:</p>
+          <p>Sustituyendo en las expresiones del campo de tensiones:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \sigma_{11}(C) &= -10\,050(5) = -50\,250\ \text{N/m}^2 \\
+            \sigma_{22}(C) &= 5\,025(0) - 15\,075(5) = -75\,375\ \text{N/m}^2 \\
+            \sigma_{12}(C) &= -10\,050(0) = 0 \\
+            \sigma_{33}(C) &= 0{,}1(-50\,250 - 75\,375) = -12\,562{,}5\ \text{N/m}^2
+            \end{aligned}$$
+          </div>
+          <p>Como $\sigma_{12}(C) = 0$, la matriz $[\sigma]_C$ ya es diagonal: los ejes $(1, 2, 3)$ son directamente las direcciones principales en C:</p>
+          <div class="eq-card">
+            $$[\sigma]_C = \begin{bmatrix} -50\,250 & 0 & 0 \\ 0 & -75\,375 & 0 \\ 0 & 0 & -12\,562{,}5 \end{bmatrix}\ \text{N/m}^2$$
+          </div>
+          <p>Ordenadas de mayor a menor: $\sigma_I = -12\,562{,}5\ \text{N/m}^2$ (dirección 3), $\sigma_{II} = -50\,250\ \text{N/m}^2$ (dirección 1) y $\sigma_{III} = -75\,375\ \text{N/m}^2$ (dirección 2).</p>
+
+          <p><strong>b) Punto D</strong> — situado en OB a altura $H/2$, coordenadas $(x_1, x_2) = (5,\; 5\ \text{m})$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \sigma_{11}(D) &= -10\,050(5) = -50\,250\ \text{N/m}^2 \\
+            \sigma_{22}(D) &= 5\,025(5) - 15\,075(5) = -50\,250\ \text{N/m}^2 \\
+            \sigma_{12}(D) &= -10\,050(5) = -50\,250\ \text{N/m}^2 \\
+            \sigma_{33}(D) &= 0{,}1(-50\,250 - 50\,250) = -10\,050\ \text{N/m}^2
+            \end{aligned}$$
+          </div>
+          <p>En el plano $(1, 2)$, las tensiones principales se obtienen mediante la fórmula del círculo de Mohr:</p>
+          <div class="eq-card">
+            $$\sigma_{a,b} = \frac{\sigma_{11}+\sigma_{22}}{2} \pm \sqrt{\left(\frac{\sigma_{11}-\sigma_{22}}{2}\right)^2 + \sigma_{12}^2} = -50\,250 \pm \sqrt{0 + (-50\,250)^2} = \begin{cases} 0\ \text{N/m}^2 \\ -100\,500\ \text{N/m}^2 \end{cases}$$
+          </div>
+          <p>En cuanto a las direcciones principales en D, dado que la cara OB es una superficie libre ($\mathbf{t}_{OB} = \mathbf{0}$), la normal a OB es necesariamente dirección principal con tensión nula ($\sigma_I = 0$, a $45^\circ$ de los ejes 1 y 2), y la dirección tangente a la cara OB es la otra dirección principal del plano con $\sigma_{III} = -100\,500\ \text{N/m}^2$ (compresión paralela a la cara). En base principal:</p>
+          <div class="eq-card">
+            $$[\sigma]_D^* = \begin{bmatrix} -100\,500 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -10\,050 \end{bmatrix}\ \text{N/m}^2$$
+          </div>
+
+          <figure>
+            <svg viewBox="0 0 460 220" width="100%" style="max-width:440px;display:block;margin:0 auto;" aria-label="Direcciones principales en los puntos C y D sobre la presa">
+              <polygon points="80,25 260,205 80,205" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+              <text x="72" y="20" font-size="12" font-weight="bold" fill="#111827">O</text>
+              <text x="68" y="210" font-size="12" font-weight="bold" fill="#111827">A</text>
+              <text x="266" y="210" font-size="12" font-weight="bold" fill="#111827">B</text>
+              <!-- Punto C -->
+              <circle cx="80" cy="115" r="3.5" fill="#2563eb"/>
+              <text x="62" y="112" font-size="12" font-weight="bold" fill="#2563eb">C</text>
+              <!-- Flechas compresión en C (horizontal y vertical) -->
+              <line x1="80" y1="88" x2="80" y2="142" stroke="#dc2626" stroke-width="2"/>
+              <line x1="56" y1="115" x2="104" y2="115" stroke="#2563eb" stroke-width="2"/>
+              <text x="108" y="119" font-size="10" fill="#2563eb">−50,25 kPa</text>
+              <text x="86" y="84" font-size="10" fill="#dc2626">−75,38 kPa</text>
+
+              <!-- Punto D -->
+              <circle cx="170" cy="115" r="3.5" fill="#16a34a"/>
+              <text x="186" y="102" font-size="12" font-weight="bold" fill="#16a34a">D</text>
+              <!-- Dirección paralela a OB (compresión -100,5 kPa) -->
+              <line x1="148" y1="93" x2="192" y2="137" stroke="#dc2626" stroke-width="2.5"/>
+              <!-- Dirección perpendicular a OB (0 kPa) -->
+              <line x1="152" y1="133" x2="188" y2="97" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text x="196" y="140" font-size="10" fill="#dc2626">−100,5 kPa (paralela a OB)</text>
+              <text x="196" y="92" font-size="10" fill="#4b5563">0 kPa (normal a OB)</text>
+
+              <!-- Leyenda dirección 3 -->
+              <text x="310" y="60" font-size="11" font-weight="bold" fill="#1e3a8a">Dirección 3 (⊥ al plano):</text>
+              <text x="310" y="78" font-size="11" fill="#374151">C: σ₃₃ = −12,56 kPa</text>
+              <text x="310" y="96" font-size="11" fill="#374151">D: σ₃₃ = −10,05 kPa</text>
+            </svg>
+            <figcaption>Orientación de las tensiones principales en el plano $(1, 2)$ sobre los puntos C y D de la presa.</figcaption>
+          </figure>
+
+          <h4>Apartado 4. Variación de altura total de la presa OA</h4>
+          <p>A lo largo del segmento vertical OA ($x_1 = 0$, $0 \le x_2 \le H$), las tensiones valen $\sigma_{11} = -10\,050\,x_2$, $\sigma_{22} = -15\,075\,x_2$ y $\sigma_{33} = -2\,512{,}5\,x_2\ \text{N/m}^2$. Aplicamos la Ley de Hooke para $\varepsilon_{22}$ en deformación plana:</p>
+          <div class="eq-card">
+            $$\varepsilon_{22} = \frac{1}{E}\left[\sigma_{22} - \nu(\sigma_{11} + \sigma_{33})\right] = \frac{1}{E}\left[(1-\nu^2)\sigma_{22} - \nu(1+\nu)\sigma_{11}\right]$$
+          </div>
+          <p>Sustituyendo $\nu = 0{,}1$ ($1-\nu^2 = 0{,}99$, $\nu(1+\nu) = 0{,}11$) y $E = 25\times 10^6\ \text{N/m}^2$:</p>
+          <div class="eq-card">
+            $$\varepsilon_{22}(0, x_2) = \frac{0{,}99(-15\,075) - 0{,}11(-10\,050)}{25\times 10^6}\,x_2 = \frac{-13\,818{,}75}{25\times 10^6}\,x_2 = -5{,}5275\times 10^{-4}\,x_2$$
+          </div>
+          <p>Integrando a lo largo de toda la altura $H = 10\ \text{m}$:</p>
+          <div class="eq-card">
+            $$\Delta h = \int_0^H \varepsilon_{22}(0, x_2)\,dx_2 = -5{,}5275\times 10^{-4}\left[\frac{x_2^2}{2}\right]_0^{10} = -5{,}5275\times 10^{-4}\cdot 50 = -0{,}02764\ \text{m} = -27{,}6\ \text{mm}$$
+          </div>
+          <p>La arista OA experimenta un <strong>acortamiento de $27{,}6\ \text{mm}$</strong> (con $g = 10\ \text{m/s}^2$; con $g = 9{,}81\ \text{m/s}^2$ sería $-27{,}1\ \text{mm}$).</p>
+
+          <div class="final-answer">
+            Resumen Part 1: 1) $\sigma_{13}=\sigma_{23}=0$, $\sigma_{33} = 502{,}5\,x_1 - 2\,512{,}5\,x_2\ \text{N/m}^2$ | 2) Equilibrio y CC verificados; $\mathbf{t}_{AB} = (-10\,050\,x_1,\; 5\,025\,x_1 - 150\,750,\; 0)^T\ \text{N/m}^2$ | 3) C: $(-50\,250, -75\,375, -12\,562{,}5)\ \text{N/m}^2$; D: $(-100\,500, 0, -10\,050)\ \text{N/m}^2$ | 4) $\Delta h = -27{,}6\ \text{mm}$ (acortamiento).
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Una presa de gran longitud longitudinal es el ejemplo clásico de <strong>deformación plana</strong>: la restricción en dirección 3 genera una tensión de compresión $\sigma_{33} = \nu(\sigma_{11}+\sigma_{22})$ necesaria para impedir la expansión lateral por efecto Poisson. En el punto D, al pertenecer a una cara inclinada libre de carga, la dirección normal a OB tiene tensión principal nula, mientras que la compresión máxima actúa paralela a la propia cara inclinada.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PART 2
+           ============================================================ -->
+      <section id="prob-2" class="problem-card" style="page-break-before: always; break-before: page;">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Part 2 — Pivot cilíndric: substitució de fosa grisa per acer</h3>
+          <span class="problem-points">20.06.24 · Temps 90 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — Part 2 — 20.06.24 · Permutació 1 · Temps 90 min</strong></p>
+          <p><em>NOTA IMPORTANT: Els dubtes en la interpretació i resolució d’aquest enunciat formen part de l’examen i, per tant, els ha de resoldre l’estudiant. Es recomana escriure els dubtes al full de resolució així com la decisió presa per resoldre’ls.</em></p>
+
+          <p>En el bastidor d’un remolc es té un pivot cilíndric que està sotmès a càrregues estàtiques. Actualment es fabrica de <strong>fosa grisa</strong>, però es tem per la seva fragilitat i s’estudia la possibilitat de substituir-lo per acer —mantenint la geometria, càrrega i enllaços— amb la condició de <u>no reduir la seguretat del pivot</u>.</p>
+          <p>En els dos possibles punts crítics A i B de la superfície lliure del pivot original, fabricat amb <strong>fosa grisa</strong>, s'han determinat mitjançant dues rosetes de galgues extensomètriques, les components de tensió (punt A) i de deformació (punt B) en el pla, utilitzant en cada punt la base ortonormal definida per la roseta.</p>
+
+          <figure>
+            <svg viewBox="0 0 620 215" width="100%" style="max-width:580px;display:block;margin:0 auto;" aria-label="Figura original de la Part 2">
+              <!-- Pivot cilíndric -->
+              <circle cx="135" cy="52" r="32" fill="#9ca3af" stroke="#374151" stroke-width="1.5"/>
+              <rect x="115" y="80" width="40" height="90" fill="#d1d5db" stroke="#374151" stroke-width="1.5"/>
+              <ellipse cx="135" cy="170" rx="20" ry="6" fill="#d1d5db" stroke="#374151" stroke-width="1.5"/>
+              <!-- Flechas carga -->
+              <line x1="70" y1="36" x2="104" y2="44" stroke="#6b7280" stroke-width="1.2"/>
+              <line x1="68" y1="48" x2="102" y2="52" stroke="#6b7280" stroke-width="1.2"/>
+              <line x1="70" y1="60" x2="104" y2="60" stroke="#6b7280" stroke-width="1.2"/>
+              <line x1="74" y1="72" x2="107" y2="68" stroke="#6b7280" stroke-width="1.2"/>
+              <!-- Puntos A y B en cilindro -->
+              <rect x="115" y="156" width="5" height="9" fill="#111827"/>
+              <text x="100" y="176" font-size="14" font-weight="bold" fill="#111827">A</text>
+              <rect x="135" y="162" width="5" height="9" fill="#6b7280"/>
+              <text x="135" y="190" font-size="14" font-weight="bold" fill="#111827">B</text>
+
+              <!-- Sección transversal -->
+              <circle cx="55" cy="140" r="28" fill="#e5e7eb" stroke="#374151" stroke-width="1.5"/>
+              <line x1="35" y1="120" x2="75" y2="160" stroke="#9ca3af" stroke-width="0.8"/>
+              <line x1="42" y1="114" x2="80" y2="152" stroke="#9ca3af" stroke-width="0.8"/>
+              <line x1="30" y1="128" x2="68" y2="166" stroke="#9ca3af" stroke-width="0.8"/>
+              <text x="20" y="170" font-size="13" font-weight="bold" fill="#111827">A</text>
+              <text x="64" y="178" font-size="13" font-weight="bold" fill="#111827">B</text>
+
+              <!-- Datos -->
+              <text x="215" y="25" font-size="12" font-weight="bold" fill="#111827">Punt A: [σ] = [150, 50; 50, 0] MPa</text>
+              <text x="430" y="25" font-size="12" font-weight="bold" fill="#111827">Punt B: [ε] = [0, −1154; −1154, 0] · 10⁻⁶</text>
+
+              <text x="215" y="65" font-size="12" font-weight="bold" fill="#1e3a8a">Fosa grisa:</text>
+              <text x="320" y="65" font-size="12" fill="#111827">E = 130 000 MPa · ν = 0,25</text>
+              <text x="320" y="85" font-size="12" fill="#111827">σₑᵗ = 220 MPa · σₑᶜ = 880 MPa</text>
+
+              <text x="215" y="125" font-size="12" font-weight="bold" fill="#1e3a8a">Acer de substitució:</text>
+              <text x="350" y="125" font-size="12" fill="#111827">E = 206 000 MPa · ν = 0,3</text>
+            </svg>
+            <figcaption>Figura reproducida del enunciado original de la Part 2.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Determinar, per tots dos punts A i B, els tensors complets tridimensionals $[\sigma]$ i $[\varepsilon]$.</li>
+            <li>Argumentar per què es pot considerar que l’estat de <strong>tensions</strong> de la peça es mantindrà aproximadament constant en realitzar el canvi de material.</li>
+            <li>Assumint que els estats de <strong>tensió</strong> es mantenen, calcular el límit elàstic mínim necessari del material de substitució per tal de no reduir la seguretat del pivot. Il·lustra-ho a l’espai de tensions principals.</li>
+          </ol>
+        </div>
+
+        <div id="prob-2-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Part 2</div>
+
+          <h4>Apartado 1. Tensors completos tridimensionales $[\sigma]$ y $[\varepsilon]$ en A y B</h4>
+          <p>Ambos puntos A y B pertenecen a la <strong>superficie libre</strong> del pivot, por lo que no existen tensiones en la dirección normal a la superficie (eje 3). Se trata de un estado de <strong>tensión plana</strong> (<span class="cat-term">tensió plana</span>): $\sigma_{33} = \sigma_{13} = \sigma_{23} = 0$, y por isotropía $\varepsilon_{13} = \varepsilon_{23} = 0$. Usamos las constantes de la fosa grisa ($E = 130\,000\ \text{MPa}$, $\nu = 0{,}25$, datos del enunciado).</p>
+
+          <p><strong>a) Punto A:</strong></p>
+          <p>Completando el tensor de tensiones con la tercera fila y columna nulas:</p>
+          <div class="eq-card">
+            $$[\sigma]_A = \begin{bmatrix} 150 & 50 & 0 \\ 50 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{MPa}$$
+          </div>
+          <p>Aplicamos la <strong>Ley de Hooke generalizada</strong> ($\varepsilon_{ii} = \frac{1}{E}[\sigma_{ii} - \nu(\sigma_{jj}+\sigma_{kk})]$ y $\varepsilon_{12} = \frac{1+\nu}{E}\sigma_{12}$):</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \varepsilon_{11} &= \frac{150 - 0{,}25(0+0)}{130\,000} = 1\,153{,}8\times 10^{-6} \\
+            \varepsilon_{22} &= \varepsilon_{33} = \frac{0 - 0{,}25(150+0)}{130\,000} = -288{,}5\times 10^{-6} \\
+            \varepsilon_{12} &= \frac{1 + 0{,}25}{130\,000}\cdot 50 = 480{,}8\times 10^{-6}
+            \end{aligned}$$
+          </div>
+          <div class="eq-card">
+            $$[\varepsilon]_A = \begin{bmatrix} 1\,153{,}8 & 480{,}8 & 0 \\ 480{,}8 & -288{,}5 & 0 \\ 0 & 0 & -288{,}5 \end{bmatrix}\ \mu\varepsilon$$
+          </div>
+
+          <p><strong>b) Punto B:</strong></p>
+          <p>En tensión plana, $\varepsilon_{33} = -\frac{\nu}{1-\nu}(\varepsilon_{11}+\varepsilon_{22})$. Como $\varepsilon_{11} = \varepsilon_{22} = 0$ (dato del enunciado), resulta $\varepsilon_{33} = 0$:</p>
+          <div class="eq-card">
+            $$[\varepsilon]_B = \begin{bmatrix} 0 & -1\,154 & 0 \\ -1\,154 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \mu\varepsilon$$
+          </div>
+          <p>Invirtiendo la Ley de Hooke (cortante puro): $\sigma_{11} = \sigma_{22} = \sigma_{33} = 0$ y $\sigma_{12} = \frac{E}{1+\nu}\varepsilon_{12}$:</p>
+          <div class="eq-card">
+            $$\sigma_{12} = \frac{130\,000}{1 + 0{,}25}\left(-1\,154\times 10^{-6}\right) = -120{,}0\ \text{MPa} \implies [\sigma]_B = \begin{bmatrix} 0 & -120 & 0 \\ -120 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{MPa}$$
+          </div>
+
+          <h4>Apartado 2. Permanencia aproximada del estado de tensiones al cambiar de material</h4>
+          <p>Al sustituir la fosa grisa por acero manteniendo intactos la <strong>geometría</strong>, las <strong>cargas</strong> y los <strong>enlaces</strong>:</p>
+          <ul>
+            <li>Las ecuaciones de equilibrio interno ($\nabla\cdot\boldsymbol{\sigma} + \mathbf{b} = \mathbf{0}$) y las condiciones de contorno en fuerzas ($\boldsymbol{\sigma}\cdot\mathbf{n} = \mathbf{t}$) son <strong>completamente independientes del material</strong>.</li>
+            <li>Las ecuaciones de compatibilidad expresadas en tensiones (ecuaciones de Beltrami-Michell) <strong>no dependen del módulo de Young $E$</strong>, sino únicamente del coeficiente de Poisson $\nu$.</li>
+            <li>Como el coeficiente de Poisson varía muy ligeramente entre la fosa grisa ($\nu = 0{,}25$) y el acero ($\nu = 0{,}30$), la distribución de tensiones se mantiene prácticamente constante (en un pivot isostático de resistencia de materiales es incluso independiente de $\nu$). Lo que sí cambia sustancialmente son las deformaciones, que disminuyen en proporción a $E_{\text{fosa}}/E_{\text{acer}}$.</li>
+          </ul>
+
+          <h4>Apartado 3. Límite elástico mínimo del acero e ilustración en el espacio de tensiones principales</h4>
+          <p><strong>a) Tensiones principales en A y B:</strong></p>
+          <ul>
+            <li><strong>Punto A:</strong>
+              $$\sigma_{a,b} = \frac{150+0}{2} \pm \sqrt{\left(\frac{150-0}{2}\right)^2 + 50^2} = 75 \pm \sqrt{8\,125} = 75 \pm 90{,}14 = \begin{cases} 165{,}14\ \text{MPa} \\ -15{,}14\ \text{MPa} \end{cases}$$
+              Con $\sigma_{33} = 0$, tenemos $(\sigma_1^*, \sigma_2^*)_A = (165{,}14,\; -15{,}14)\ \text{MPa}$.
+            </li>
+            <li><strong>Punto B (cortante puro):</strong>
+              $$\sigma_{a,b} = 0 \pm \sqrt{0 + (-120)^2} = \pm 120\ \text{MPa}$$
+              Tenemos $(\sigma_1^*, \sigma_2^*)_B = (120,\; -120)\ \text{MPa}$.
+            </li>
+          </ul>
+
+          <p><strong>b) Coeficiente de seguridad original (fosa grisa — material frágil):</strong></p>
+          <p>Para un material frágil como la fosa grisa ($\sigma_e^t = 220\ \text{MPa} \ll \sigma_e^c = 880\ \text{MPa}$), aplicamos el <strong>criterio de Rankine</strong> (tensión normal máxima, $\sigma_{\text{eq}} = \sigma_I \le \sigma_e^t$):</p>
+          <div class="eq-card">
+            $$\gamma_{s,A} = \frac{\sigma_e^t}{\sigma_{I,A}} = \frac{220}{165{,}14} = 1{,}332, \qquad \gamma_{s,B} = \frac{\sigma_e^t}{\sigma_{I,B}} = \frac{220}{120} = 1{,}833$$
+          </div>
+          <p>En la fosa grisa el punto crítico es el <strong>punto A</strong>, y el coeficiente de seguridad del pivot es $\gamma_s = 1{,}332$.</p>
+
+          <p><strong>c) Límite elástico mínimo del acero (material dúctil):</strong></p>
+          <p>Para un material dúctil como el acero, aplicamos el <strong>criterio de Tresca</strong> (tensión tangencial máxima, $\sigma_{\text{eq}} = \sigma_I - \sigma_{III}$):</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \sigma_{\text{eq},A}^{\text{Tresca}} &= 165{,}14 - (-15{,}14) = 180{,}28\ \text{MPa} \\
+            \sigma_{\text{eq},B}^{\text{Tresca}} &= 120 - (-120) = 240\ \text{MPa} \quad (\text{nuevo punto crítico!})
+            \end{aligned}$$
+          </div>
+          <p>Imponiendo que el coeficiente de seguridad no se reduzca ($\gamma_s \ge 1{,}332$):</p>
+          <div class="eq-card">
+            $$\sigma_e^{\text{mín}} = \gamma_s \cdot \sigma_{\text{eq},B}^{\text{Tresca}} = \frac{220}{165{,}14}\cdot 240 = 319{,}7 \approx 319\ \text{MPa}$$
+          </div>
+          <p><em>Nota:</em> si se aplicara el criterio de Von Mises ($\sigma_{\text{eq},B}^{\text{VM}} = \sqrt{3}\cdot 120 = 207{,}85\ \text{MPa}$), el límite requerido sería ligeramente menor ($277\ \text{MPa}$); Tresca es más conservador y garantiza la seguridad en todo caso.</p>
+
+          <figure>
+            <svg viewBox="0 0 420 300" width="100%" style="max-width:400px;display:block;margin:0 auto;" aria-label="Espacio de tensiones principales Rankine y Tresca">
+              <!-- Ejes: origen en (100, 90), escala: 100 MPa = 65 px -->
+              <line x1="40" y1="90" x2="380" y2="90" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="376,86 384,90 376,94" fill="#111827"/>
+              <text x="368" y="80" font-size="12" font-weight="bold" fill="#111827">σ₁* [MPa]</text>
+              <line x1="100" y1="280" x2="100" y2="20" stroke="#111827" stroke-width="1.5"/>
+              <polygon points="96,24 104,24 100,16" fill="#111827"/>
+              <text x="108" y="28" font-size="12" font-weight="bold" fill="#111827">σ₂* [MPa]</text>
+
+              <!-- Rankine: sigma1 <= 220 (x = 100 + 2.2*65 = 243) -->
+              <line x1="243" y1="25" x2="243" y2="275" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <text x="247" y="83" font-size="11" font-weight="bold" fill="#dc2626">220 (Rankine)</text>
+
+              <!-- Tresca: sigma1 - sigma2 = 319 -> pasa por (319, 0) [x=307, y=90] y (0, -319) [x=100, y=297] -->
+              <line x1="307" y1="90" x2="100" y2="297" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="307" y="82" font-size="11" font-weight="bold" fill="#2563eb">319 (Tresca)</text>
+
+              <!-- Punto A (165.1, -15.1) -> x=207, y=100 -->
+              <circle cx="207" cy="100" r="4.5" fill="#dc2626"/>
+              <text x="195" y="118" font-size="11" font-weight="bold" fill="#dc2626">A (165, −15)</text>
+
+              <!-- Punto B (120, -120) -> x=178, y=168 -->
+              <circle cx="178" cy="168" r="4.5" fill="#2563eb"/>
+              <text x="184" y="176" font-size="11" font-weight="bold" fill="#2563eb">B (120, −120)</text>
+
+              <!-- Rayos desde el origen -->
+              <line x1="100" y1="90" x2="243" y2="103" stroke="#dc2626" stroke-width="1" stroke-dasharray="2,2"/>
+              <line x1="100" y1="90" x2="204" y2="194" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2"/>
+            </svg>
+            <figcaption>Cuarto cuadrante del espacio de tensiones principales $(\sigma_1^*, \sigma_2^*)$: límite de Rankine ($220\ \text{MPa}$, punto crítico A) y de Tresca ($319\ \text{MPa}$, punto crítico B).</figcaption>
+          </figure>
+
+          <div class="final-answer">
+            Resumen Part 2: 1) $[\sigma]_A = \text{diag/sim}(150,0,0; \tau=50)\ \text{MPa}$, $[\varepsilon]_A = (1153{,}8;\,-288{,}5;\,-288{,}5;\,\varepsilon_{12}=480{,}8)\ \mu\varepsilon$; $[\sigma]_B = (\tau=-120)\ \text{MPa}$, $[\varepsilon]_B = (\varepsilon_{12}=-1154)\ \mu\varepsilon$ | 2) Independiente de $E$ y apenas sensible a $\nu$ | 3) $\sigma_e^{\text{mín}} = 319\ \text{MPa}$ (criterio de Tresca, punto crítico B).
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Un resultado muy ilustrativo de este examen es el <strong>cambio de punto crítico</strong> al pasar de un material frágil a uno dúctil: la fosa grisa falla por tracción máxima (punto A, $\sigma_I = 165{,}1\ \text{MPa}$), mientras que el acero falla por cortante máximo (punto B, cortante puro con $\tau_{\text{máx}} = 120\ \text{MPa} > \tau_{\text{máx},A} = 90{,}1\ \text{MPa}$). Por eso el límite elástico requerido del acero viene dictado por el punto B.</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Final 2020-2021 Q2 (25.06.21) — MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EXAMEN FINAL</span>
+      <h2>Examen Final<br/>2020-2021 Q2</h2>
+      <p>25.06.2021 · Enunciado original + Solución detallada</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#part-1">Part I — Paralelepípedo en cavidad rígida</a></li>
+      <li><a href="#part-1-sol">↳ Solución Part I</a></li>
+      <li><a href="#part-2">Part II — Pieza plana asimétrica (Rankine y M-C)</a></li>
+      <li><a href="#part-2-sol">↳ Solución Part II</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Examen Final Resuelto</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Examen Final — 2020-2021 Q2 (25.06.21)</h1>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatoria</strong>25 de junio de 2021 (Q2)</div>
+          <div class="exam-info-item"><strong>Permutación</strong>Permutació 1 (Part II)</div>
+          <div class="exam-info-item"><strong>Duración</strong>75 min por parte</div>
+          <div class="exam-info-item"><strong>Estructura</strong>Part I + Part II</div>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           PART I
+           ============================================================ -->
+      <section id="part-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Part I — Paralelepípedo comprimido en cavidad rígida lubricada</h3>
+          <span class="problem-points">25.06.21 · Temps: 75 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — PART I — 25.06.21 · Temps: 75 min</strong></p>
+
+          <p>Un paral·lelepípede fet de determinat material amb característiques elàstiques conegudes $E$ i $\nu$, s’ubica en una cavitat rígida i lubricada (sense fricció), oberta per la cara superior i de dimensions lleugerament majors que les del paral·lelepípede, segons s’il·lustra a la figura.</p>
+
+          <p>El paral·lelepípede es comprimeix per la cara superior amb una pressió $f$ de valor creixent. Cal estudiar com, a partir de determinat nivell de pressió, es vencen els marges i es produeixen contactes laterals amb la cavitat rígida.</p>
+
+          <figure>
+            <svg viewBox="0 0 640 245" width="100%" style="max-width:600px;display:block;margin:0 auto;" aria-label="Figura original de la Part I">
+              <!-- Cavidad rígida exterior -->
+              <polygon points="85,78 145,42 355,42 355,195 295,230 85,230" fill="#d1d5db" stroke="#9ca3af" stroke-width="1.2"/>
+              <polygon points="85,78 295,78 295,230 85,230" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+              <!-- Hueco interior -->
+              <polygon points="118,78 168,48 322,48 272,78" fill="#cbd5e1" stroke="#6b7280" stroke-width="1"/>
+              <rect x="118" y="78" width="154" height="120" fill="#cbd5e1" stroke="#6b7280" stroke-width="1" stroke-dasharray="3,2"/>
+              <!-- Paralelepípedo interior -->
+              <polygon points="128,74 168,52 296,52 256,74" fill="#9ca3af" stroke="#111827" stroke-width="1.4"/>
+              <rect x="128" y="74" width="128" height="12" fill="#6b7280" stroke="#111827" stroke-width="1.4"/>
+              <polygon points="256,74 296,52 296,64 256,86" fill="#4b5563" stroke="#111827" stroke-width="1.4"/>
+              <!-- Flechas presión f -->
+              <line x1="168" y1="36" x2="296" y2="36" stroke="#111827" stroke-width="1.2"/>
+              <line x1="128" y1="58" x2="256" y2="58" stroke="#111827" stroke-width="1.2"/>
+              <line x1="168" y1="36" x2="128" y2="58" stroke="#111827" stroke-width="1.2"/>
+              <line x1="296" y1="36" x2="256" y2="58" stroke="#111827" stroke-width="1.2"/>
+              <!-- Flechas verticales -->
+              <g stroke="#111827" stroke-width="1.1">
+                <line x1="148" y1="58" x2="148" y2="73"/><polygon points="145,70 151,70 148,75" fill="#111827"/>
+                <line x1="176" y1="58" x2="176" y2="73"/><polygon points="173,70 179,70 176,75" fill="#111827"/>
+                <line x1="204" y1="58" x2="204" y2="73"/><polygon points="201,70 207,70 204,75" fill="#111827"/>
+                <line x1="232" y1="58" x2="232" y2="73"/><polygon points="229,70 235,70 232,75" fill="#111827"/>
+                <line x1="188" y1="36" x2="188" y2="51"/><polygon points="185,48 191,48 188,53" fill="#111827"/>
+                <line x1="224" y1="36" x2="224" y2="51"/><polygon points="221,48 227,48 224,53" fill="#111827"/>
+                <line x1="260" y1="36" x2="260" y2="51"/><polygon points="257,48 263,48 260,53" fill="#111827"/>
+              </g>
+              <text x="210" y="69" font-size="16" font-weight="bold" font-style="italic" fill="#111827">f</text>
+              <!-- Cotas a, a', b, b', c -->
+              <!-- a -->
+              <line x1="168" y1="18" x2="296" y2="18" stroke="#374151" stroke-width="1"/>
+              <line x1="168" y1="14" x2="168" y2="52" stroke="#9ca3af" stroke-width="0.8"/>
+              <line x1="296" y1="14" x2="296" y2="52" stroke="#9ca3af" stroke-width="0.8"/>
+              <text x="232" y="13" font-size="13" font-style="italic" text-anchor="middle" fill="#111827">a</text>
+              <!-- a' -->
+              <line x1="296" y1="18" x2="322" y2="18" stroke="#374151" stroke-width="1"/>
+              <line x1="322" y1="14" x2="322" y2="48" stroke="#9ca3af" stroke-width="0.8"/>
+              <text x="334" y="15" font-size="13" font-style="italic" fill="#111827">a'</text>
+              <!-- b y b' -->
+              <text x="142" y="34" font-size="13" font-style="italic" fill="#111827">b</text>
+              <text x="108" y="60" font-size="13" font-style="italic" fill="#111827">b'</text>
+              <!-- c -->
+              <line x1="70" y1="78" x2="70" y2="198" stroke="#374151" stroke-width="1"/>
+              <line x1="66" y1="78" x2="118" y2="78" stroke="#9ca3af" stroke-width="0.8"/>
+              <line x1="66" y1="198" x2="118" y2="198" stroke="#9ca3af" stroke-width="0.8"/>
+              <text x="56" y="142" font-size="13" font-style="italic" fill="#111827">c</text>
+
+              <!-- Tabla de datos -->
+              <g transform="translate(425, 62)">
+                <rect x="0" y="0" width="150" height="145" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+                <text x="14" y="18" font-size="13" font-style="italic" fill="#111827">a</text>
+                <text x="72" y="18" font-size="13" text-anchor="end" fill="#111827">15</text>
+                <text x="90" y="18" font-size="13" fill="#111827">mm</text>
+
+                <text x="14" y="38" font-size="13" font-style="italic" fill="#111827">a'</text>
+                <text x="72" y="38" font-size="13" text-anchor="end" fill="#111827">1,5</text>
+                <text x="90" y="38" font-size="13" fill="#111827">mm</text>
+
+                <text x="14" y="58" font-size="13" font-style="italic" fill="#111827">b</text>
+                <text x="72" y="58" font-size="13" text-anchor="end" fill="#111827">5</text>
+                <text x="90" y="58" font-size="13" fill="#111827">mm</text>
+
+                <text x="14" y="78" font-size="13" font-style="italic" fill="#111827">b'</text>
+                <text x="72" y="78" font-size="13" text-anchor="end" fill="#111827">0,5</text>
+                <text x="90" y="78" font-size="13" fill="#111827">mm</text>
+
+                <text x="14" y="98" font-size="13" font-style="italic" fill="#111827">c</text>
+                <text x="72" y="98" font-size="13" text-anchor="end" fill="#111827">10</text>
+                <text x="90" y="98" font-size="13" fill="#111827">mm</text>
+
+                <text x="14" y="118" font-size="13" font-style="italic" fill="#111827">E</text>
+                <text x="72" y="118" font-size="13" text-anchor="end" fill="#111827">1000</text>
+                <text x="90" y="118" font-size="13" fill="#111827">MPa</text>
+
+                <text x="14" y="138" font-size="13" font-style="italic" fill="#111827">ν</text>
+                <text x="72" y="138" font-size="13" text-anchor="end" fill="#111827">0,4</text>
+              </g>
+            </svg>
+            <figcaption>Figura y tabla de datos reproducidas del enunciado original de la Part I.</figcaption>
+          </figure>
+
+          <p>Considerant negligible l’efecte de l’acció gravitatòria, es demana:</p>
+          <ol>
+            <li>Determinar la relació entre la pressió $f$ i la variació d’alçada $\Delta c$ mentre no es produeix contacte lateral. Calcular els valors $f_{\text{lím}}$ i $\Delta c_{\text{lím}}$ en què es produeixen els contactes laterals.</li>
+            <li>Determinar la relació entre la pressió $f$ i la variació d’alçada $\Delta c$ quan $f$ supera $f_{\text{lím}}$.</li>
+            <li>Traçar el gràfic $f$ en front de $|\Delta c|$, indicant-hi els valors $f_{\text{lím}}$ i $|\Delta c_{\text{lím}}|$ i els pendents obtinguts (rigideses).</li>
+            <li>Descriure què succeiria en els casos extrems $\nu = 0$ i $\nu = 0{,}5$. Dibuixar els gràfics $f - |\Delta c|$ corresponents.</li>
+          </ol>
+        </div>
+
+        <div id="part-1-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Part I</div>
+
+          <p>Adoptamos un sistema de ejes cartesianos $(x, y, z)$ alineado con las aristas del paralelepípedo: $x$ según la dimensión $a = 15\ \text{mm}$, $y$ según $b = 5\ \text{mm}$ y $z$ vertical según la altura $c = 10\ \text{mm}$. Al ser despreciable el peso propio y las paredes perfectamente lubricadas (sin fricción), el estado de tensiones y deformaciones es <strong>homogéneo</strong> en todo el bloque y los ejes $(x, y, z)$ son direcciones principales ($\tau_{ij} = 0$).</p>
+
+          <h4>Apartado 1. Relación $f$–$\Delta c$ sin contacto lateral, y valores límite $f_{\text{lím}}$ y $\Delta c_{\text{lím}}$</h4>
+          <p>Mientras el paralelepípedo no toca las paredes laterales, sus caras laterales están libres de carga ($\sigma_{xx} = \sigma_{yy} = 0$) y la cara superior soporta la presión de compresión $f$ ($\sigma_{zz} = -f$). Estamos ante un estado de <strong>compresión uniaxial</strong>.</p>
+          <p>Aplicando la <strong>Ley de Hooke generalizada</strong> para material elástico lineal isótropo (con $E = 1000\ \text{MPa}$ y $\nu = 0{,}4$, datos del enunciado):</p>
+          <div class="eq-card">
+            $$\varepsilon_{zz} = \frac{\sigma_{zz}}{E} = -\frac{f}{E}, \qquad \varepsilon_{xx} = \varepsilon_{yy} = -\nu\,\varepsilon_{zz} = \frac{\nu\,f}{E}$$
+          </div>
+          <p>Relacionando la deformación vertical $\varepsilon_{zz}$ con la variación de altura $\Delta c = \varepsilon_{zz}\,c$ (con $c = 10\ \text{mm}$, dato del enunciado, y $\Delta c < 0$ al tratarse de un acortamiento):</p>
+          <div class="eq-card">
+            $$\frac{\Delta c}{c} = -\frac{f}{E} \implies f = \frac{E}{c}(-\Delta c) = \frac{1000}{10}(-\Delta c) = 100\,(-\Delta c) \quad [\text{MPa, con } \Delta c \text{ en mm}]$$
+          </div>
+          <p>La rigidez inicial (pendiente de la recta $f$ frente a $|\Delta c|$) es $K_1 = E/c = 100\ \text{MPa/mm}$.</p>
+          <p>Para hallar cuándo se produce el contacto lateral, calculamos la deformación lateral necesaria para cerrar las holguras $a' = 1{,}5\ \text{mm}$ y $b' = 0{,}5\ \text{mm}$ (datos de la tabla):</p>
+          <div class="eq-card">
+            $$\varepsilon_{xx,\text{lím}} = \frac{a'}{a} = \frac{1{,}5}{15} = 0{,}1, \qquad \varepsilon_{yy,\text{lím}} = \frac{b'}{b} = \frac{0{,}5}{5} = 0{,}1$$
+          </div>
+          <p>Como ambas deformaciones límite son idénticas ($\varepsilon_{\text{lím}} = 0{,}1$), <strong>el contacto se produce simultáneamente en ambas direcciones laterales $x$ e $y$</strong>. Sustituyendo en $\varepsilon_{xx} = \nu f / E$:</p>
+          <div class="eq-card">
+            $$f_{\text{lím}} = \frac{E}{\nu}\,\varepsilon_{\text{lím}} = \frac{1000}{0{,}4} \cdot 0{,}1 = 250\ \text{MPa}$$
+          </div>
+          <p>Y la variación de altura correspondiente en el instante del contacto es:</p>
+          <div class="eq-card">
+            $$\Delta c_{\text{lím}} = -\frac{f_{\text{lím}}\,c}{E} = -\frac{250 \cdot 10}{1000} = -2{,}5\ \text{mm} \implies -\Delta c_{\text{lím}} = |\Delta c_{\text{lím}}| = 2{,}5\ \text{mm}$$
+          </div>
+
+          <h4>Apartado 2. Relación $f$–$\Delta c$ cuando $f > f_{\text{lím}}$</h4>
+          <p>Una vez que $f$ supera $f_{\text{lím}} = 250\ \text{MPa}$, las paredes rígidas impiden cualquier expansión lateral adicional, de modo que las deformaciones laterales permanecen fijas en $\varepsilon_{xx} = \varepsilon_{yy} = \varepsilon_{\text{lím}} = 0{,}1$. Al no existir fricción, $\tau_{ij} = 0$ y por simetría las tensiones laterales de reacción son iguales: $\sigma_{xx} = \sigma_{yy} = \sigma_{\text{lat}}$.</p>
+          <p>Planteamos la Ley de Hooke para $\varepsilon_{xx}$ (con $\sigma_{zz} = -f$):</p>
+          <div class="eq-card">
+            $$\varepsilon_{xx} = \frac{1}{E}\left[\sigma_{\text{lat}} - \nu(\sigma_{\text{lat}} + \sigma_{zz})\right] = \varepsilon_{\text{lím}} \implies (1-\nu)\sigma_{\text{lat}} + \nu f = E\,\varepsilon_{\text{lím}} = \nu f_{\text{lím}}$$
+          </div>
+          <p>Despejando la tensión lateral de confinamiento $\sigma_{\text{lat}}$:</p>
+          <div class="eq-card">
+            $$\sigma_{\text{lat}} = -\frac{\nu}{1-\nu}(f - f_{\text{lím}})$$
+          </div>
+          <p>Sustituimos $\sigma_{zz} = -f$ y $\sigma_{xx} = \sigma_{yy} = \sigma_{\text{lat}}$ en la expresión de la deformación vertical $\varepsilon_{zz}$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \varepsilon_{zz} &= \frac{1}{E}\left[\sigma_{zz} - 2\nu\,\sigma_{\text{lat}}\right] = \frac{1}{E}\left[-f + \frac{2\nu^2}{1-\nu}(f - f_{\text{lím}})\right] \\
+            &= -\frac{f_{\text{lím}}}{E} - \frac{f - f_{\text{lím}}}{E}\left(1 - \frac{2\nu^2}{1-\nu}\right) = \varepsilon_{zz,\text{lím}} - \frac{f - f_{\text{lím}}}{E}\,\frac{(1+\nu)(1-2\nu)}{1-\nu}
+            \end{aligned}$$
+          </div>
+          <p>Multiplicando por $c$ (para obtener $\Delta c = c\,\varepsilon_{zz}$) y despejando $f$:</p>
+          <div class="eq-card">
+            $$f = f_{\text{lím}} + \underbrace{\frac{E}{c}\,\frac{1-\nu}{(1+\nu)(1-2\nu)}}_{K_2}\Big[(-\Delta c) - (-\Delta c_{\text{lím}})\Big]$$
+          </div>
+          <p>Sustituimos los datos ($E = 1000\ \text{MPa}$, $c = 10\ \text{mm}$, $\nu = 0{,}4$, $f_{\text{lím}} = 250\ \text{MPa}$, $-\Delta c_{\text{lím}} = 2{,}5\ \text{mm}$):</p>
+          <div class="eq-card">
+            $$K_2 = \frac{1000}{10}\,\frac{1 - 0{,}4}{(1 + 0{,}4)(1 - 0{,}8)} = 100 \cdot \frac{0{,}6}{1{,}4 \cdot 0{,}2} = \frac{1500}{7} \approx 214{,}3\ \text{MPa/mm}$$
+          </div>
+          <div class="eq-card">
+            $$f = 250 + 214{,}3\big[(-\Delta c) - 2{,}5\big] = 214{,}3\,(-\Delta c) - 285{,}7 \quad [\text{MPa}]$$
+          </div>
+
+          <h4>Apartado 3. Gráfico $f$ frente a $|\Delta c|$</h4>
+          <p>La respuesta del sistema es bilineal: una primera recta de pendiente $K_1 = 100\ \text{MPa/mm}$ desde el origen hasta el punto de contacto $(2{,}5\ \text{mm},\ 250\ \text{MPa})$, seguida de una segunda recta más rígida de pendiente $K_2 = 214{,}3\ \text{MPa/mm}$ debido al efecto de confinamiento lateral.</p>
+
+          <figure>
+            <svg viewBox="0 0 600 250" width="100%" style="max-width:560px;display:block;margin:0 auto;" aria-label="Gráfico f frente a |Δc| y casos extremos">
+              <!-- Gráfico Apartado 3 -->
+              <g transform="translate(15, 10)">
+                <text x="135" y="14" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Apartado 3: Respuesta bilineal (ν = 0,4)</text>
+                <!-- Ejes -->
+                <line x1="45" y1="205" x2="265" y2="205" stroke="#111827" stroke-width="1.4"/>
+                <polygon points="262,201 262,209 270,205" fill="#111827"/>
+                <line x1="45" y1="205" x2="45" y2="30" stroke="#111827" stroke-width="1.4"/>
+                <polygon points="41,33 49,33 45,25" fill="#111827"/>
+                <text x="255" y="223" font-size="12" font-style="italic" fill="#111827">|Δc| (mm)</text>
+                <text x="12" y="38" font-size="12" font-style="italic" fill="#111827">f (MPa)</text>
+                <!-- Punto límite (2.5, 250) -> x=45+2.5*36=135, y=205-250*0.32=125 -->
+                <line x1="45" y1="125" x2="135" y2="125" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4,3"/>
+                <line x1="135" y1="205" x2="135" y2="125" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4,3"/>
+                <!-- Tramo 1 -->
+                <line x1="45" y1="205" x2="135" y2="125" stroke="#2563eb" stroke-width="2.5"/>
+                <!-- Tramo 2: en x=189 (|Δc|=4), f=214.3*4-285.7=571.5 -> y=205-571.5*0.32=22 -->
+                <line x1="135" y1="125" x2="184" y2="32" stroke="#dc2626" stroke-width="2.5"/>
+                <circle cx="135" cy="125" r="4" fill="#111827"/>
+                <!-- Etiquetas -->
+                <text x="40" y="129" font-size="11" text-anchor="end" fill="#111827">250</text>
+                <text x="135" y="220" font-size="11" text-anchor="middle" fill="#111827">2,5</text>
+                <text x="95" y="182" font-size="11" font-weight="bold" fill="#2563eb">K₁ = 100</text>
+                <text x="172" y="92" font-size="11" font-weight="bold" fill="#dc2626">K₂ = 214,3</text>
+              </g>
+
+              <!-- Gráfico Apartado 4 -->
+              <g transform="translate(315, 10)">
+                <text x="135" y="14" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Apartado 4: Casos extremos (ν = 0 y ν = 0,5)</text>
+                <line x1="45" y1="205" x2="265" y2="205" stroke="#111827" stroke-width="1.4"/>
+                <polygon points="262,201 262,209 270,205" fill="#111827"/>
+                <line x1="45" y1="205" x2="45" y2="30" stroke="#111827" stroke-width="1.4"/>
+                <polygon points="41,33 49,33 45,25" fill="#111827"/>
+                <text x="255" y="223" font-size="12" font-style="italic" fill="#111827">|Δc| (mm)</text>
+                <text x="12" y="38" font-size="12" font-style="italic" fill="#111827">f (MPa)</text>
+                <!-- ν = 0: recta indefinida K1=100 -->
+                <line x1="45" y1="205" x2="235" y2="36" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6,3"/>
+                <text x="200" y="92" font-size="11" font-weight="bold" fill="#16a34a">ν = 0 (K₁ = 100)</text>
+                <!-- ν = 0,5: hasta (2.0, 200) -> x=45+2*36=117, y=205-200*0.32=141; luego vertical -->
+                <line x1="45" y1="205" x2="117" y2="141" stroke="#7c3aed" stroke-width="2.5"/>
+                <line x1="117" y1="141" x2="117" y2="35" stroke="#7c3aed" stroke-width="2.5"/>
+                <circle cx="117" cy="141" r="4" fill="#7c3aed"/>
+                <line x1="45" y1="141" x2="117" y2="141" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3"/>
+                <line x1="117" y1="205" x2="117" y2="141" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3"/>
+                <text x="40" y="145" font-size="11" text-anchor="end" fill="#7c3aed">200</text>
+                <text x="117" y="220" font-size="11" text-anchor="middle" fill="#7c3aed">2,0</text>
+                <text x="123" y="55" font-size="11" font-weight="bold" fill="#7c3aed">ν = 0,5 (K₂ → ∞)</text>
+              </g>
+            </svg>
+            <figcaption>Izquierda: curva $f$–$|\Delta c|$ para $\nu = 0{,}4$. Derecha: comparación de los casos extremos $\nu = 0$ y $\nu = 0{,}5$.</figcaption>
+          </figure>
+
+          <h4>Apartado 4. Casos extremos $\nu = 0$ y $\nu = 0{,}5$</h4>
+          <ul>
+            <li><strong>Caso $\nu = 0$:</strong> No se produce expansión lateral ($\varepsilon_{xx} = \varepsilon_{yy} = 0$), por lo que el paralelepípedo <strong>no entra nunca en contacto</strong> con las paredes de la cavidad ($f_{\text{lím}} \to \infty$). La gráfica es una única recta indefinida de pendiente $K_1 = E/c = 100\ \text{MPa/mm}$.</li>
+            <li><strong>Caso $\nu = 0{,}5$:</strong> El material es <strong>incompresible</strong> ($\varepsilon_v = \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz} = 0$). El primer tramo tiene la misma rigidez $K_1 = 100\ \text{MPa/mm}$, pero el contacto lateral ocurre antes ($f_{\text{lím}} = \frac{1000}{0{,}5}\cdot 0{,}1 = 200\ \text{MPa}$, $|\Delta c_{\text{lím}}| = 2{,}0\ \text{mm}$). Una vez en contacto, al no poder expandirse lateralmente ni reducir su volumen, no puede acortarse más: el segundo tramo es una recta vertical de <strong>rigidez infinita</strong> ($K_2 \to \infty$).</li>
+          </ul>
+
+          <div class="final-answer">
+            Resumen Part I: 1) $f = 100(-\Delta c)$, $f_{\text{lím}} = 250\ \text{MPa}$, $-\Delta c_{\text{lím}} = 2{,}5\ \text{mm}$ | 2) $f = 214{,}3(-\Delta c) - 285{,}7\ \text{MPa}$ | 3) Bilineal con $K_1 = 100$ y $K_2 = 214{,}3\ \text{MPa/mm}$ | 4) $\nu = 0$: sin contacto ($K_1$ siempre); $\nu = 0{,}5$: incompresible ($K_2 \to \infty$ tras $|\Delta c| = 2{,}0\ \text{mm}$).
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>El confinamiento lateral impide el efecto Poisson y genera tensiones laterales de compresión que «rigidizan» el material en dirección vertical por un factor $\frac{1-\nu}{(1+\nu)(1-2\nu)}$ (el cociente entre el módulo edométrico y el módulo de Young). Cuando $\nu \to 0{,}5$, ese factor tiende a infinito porque un sólido incompresible confinado en todas las direcciones laterales no puede deformarse axialmente sin cambiar de volumen.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PART II
+           ============================================================ -->
+      <section id="part-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Part II — Pieza plana de material asimétrico (Rankine y Mohr-Coulomb)</h3>
+          <span class="problem-points">25.06.21 · Permutació 1 · Temps: 75 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — PART II — 25.06.21 · Permutació 1 · Temps: 75 min</strong></p>
+
+          <p>Es disposa d’una peça plana de gruix petit, $10\ \text{mm}$, en relació a les dimensions transversals i amb forces de superfície aplicades perpendicularment al seu contorn i contingudes al pla de la peça. Està fabricada amb un material asimètric, és a dir, amb resistències uniaxials diferents a tracció $\sigma_e^t$ i a compressió $\sigma_e^c$.</p>
+
+          <div class="eq-card">
+            $$\sigma_e^t = 30\ \text{MPa}, \qquad \sigma_e^c = 60\ \text{MPa}, \qquad \nu = 0{,}3, \qquad E = 1.000\ \text{MPa}$$
+          </div>
+
+          <p>Sabent que la peça fallaria a tracció en determinat punt crític i donats els coeficients de seguretat segons els criteris de Rankine i Mohr-Coulomb en aquest punt:</p>
+
+          <table>
+            <thead>
+              <tr><th>Criteri</th><th>$\gamma_s$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Rankine</td><td>$1{,}5$</td></tr>
+              <tr><td>Mohr-Coulomb</td><td>$1{,}2$</td></tr>
+            </tbody>
+          </table>
+
+          <ol>
+            <li><u>Deduir raonadament</u> l’estat de tensió a què està sotmès el punt crític de la peça.</li>
+            <li>Calcular el canvi de gruix que experimentaria la peça en el punt crític.</li>
+            <li>Il·lustrar qualitativament <u>la resolució gràfica</u> de la pregunta 1 al pla de tensions principals (Haigh-Westergaard).</li>
+            <li>Il·lustrar qualitativament <u>la resolució gràfica</u> de la pregunta 1 al pla de components intrínseques de tensió (Mohr).</li>
+          </ol>
+        </div>
+
+        <div id="part-2-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Part II</div>
+
+          <h4>Apartado 1. Deducción del estado de tensión en el punto crítico</h4>
+          <p>Al tratarse de una pieza plana de espesor pequeño ($t = 10\ \text{mm}$) sometida únicamente a cargas contenidas en su plano, estamos ante un <strong>estado de tensión plana</strong>: la tensión normal perpendicular al plano de la pieza es nula ($\sigma_{33} = 0$) y es una de las tres tensiones principales.</p>
+          <p>Sabemos que la pieza fallaría a tracción según el criterio de <strong>Rankine</strong> (tensión normal máxima) con un coeficiente de seguridad $\gamma_{s,\text{R}} = 1{,}5$ (dato de la tabla) y $\sigma_e^t = 30\ \text{MPa}$ (dato del enunciado). Por tanto, la tensión principal máxima $\sigma_I > 0$ es:</p>
+          <div class="eq-card">
+            $$\gamma_{s,\text{R}} = \frac{\sigma_e^t}{\sigma_I} \implies \sigma_I = \frac{\sigma_e^t}{\gamma_{s,\text{R}}} = \frac{30}{1{,}5} = 20\ \text{MPa}$$
+          </div>
+          <p>A continuación aplicamos el criterio de <strong>Mohr-Coulomb</strong> para materiales asimétricos ($\sigma_e^t = 30\ \text{MPa}$, $\sigma_e^c = 60\ \text{MPa}$ y $\gamma_{s,\text{MC}} = 1{,}2$, datos del enunciado):</p>
+          <div class="eq-card">
+            $$\frac{\sigma_I}{\sigma_e^t} - \frac{\sigma_{III}}{\sigma_e^c} = \frac{1}{\gamma_{s,\text{MC}}}$$
+          </div>
+          <p>Nótese que si la otra tensión en el plano fuera también de tracción ($\ge 0$), tendríamos $\sigma_{III} = \sigma_{33} = 0$ y Mohr-Coulomb daría el mismo coeficiente de seguridad que Rankine ($1{,}5$). Como $\gamma_{s,\text{MC}} = 1{,}2 < 1{,}5$, necesariamente $\sigma_{III} < 0$ (compresión en el plano), quedando $\sigma_{II} = \sigma_{33} = 0$. Sustituyendo los valores conocidos:</p>
+          <div class="eq-card">
+            $$\frac{20}{30} - \frac{\sigma_{III}}{60} = \frac{1}{1{,}2} \implies \frac{2}{3} - \frac{\sigma_{III}}{60} = \frac{5}{6} \implies -\frac{\sigma_{III}}{60} = \frac{1}{6} \implies \sigma_{III} = -10\ \text{MPa}$$
+          </div>
+          <p>En conclusión, las tensiones principales en el punto crítico son $\sigma_I = 20\ \text{MPa}$, $\sigma_{II} = 0\ \text{MPa}$ y $\sigma_{III} = -10\ \text{MPa}$.</p>
+
+          <h4>Apartado 2. Cambio de espesor ($\Delta t$) en el punto crítico</h4>
+          <p>Aplicando la Ley de Hooke generalizada en la dirección perpendicular al plano (donde $\sigma_{33} = \sigma_{II} = 0$, con $\nu = 0{,}3$ y $E = 1000\ \text{MPa}$, datos del enunciado):</p>
+          <div class="eq-card">
+            $$\varepsilon_{33} = \frac{1}{E}\left[\sigma_{33} - \nu(\sigma_I + \sigma_{III})\right] = -\frac{\nu}{E}(\sigma_I + \sigma_{III}) = -\frac{0{,}3}{1000}\,(20 - 10) = -3 \times 10^{-3}$$
+          </div>
+          <p>Multiplicando por el espesor inicial $t = 10\ \text{mm}$ (dato del enunciado):</p>
+          <div class="eq-card">
+            $$\Delta t = \varepsilon_{33}\,t = (-3 \times 10^{-3}) \cdot 10\ \text{mm} = -0{,}03\ \text{mm}$$
+          </div>
+          <p>La pieza experimenta un adelgazamiento de $0{,}03\ \text{mm}$ en el punto crítico.</p>
+
+          <h4>Apartados 3 y 4. Resolución gráfica en Haigh-Westergaard y en el plano de Mohr</h4>
+          <p>En el plano de tensiones principales $(\sigma_1^*, \sigma_2^*)$ (tensión plana), el dominio de <strong>Rankine</strong> es el rectángulo $[-60, 30] \times [-60, 30]\ \text{MPa}$, mientras que el de <strong>Mohr-Coulomb</strong> recorta el 2.º y 4.º cuadrantes con rectas que unen $(30, 0)$ con $(0, -60)$ y $(0, 30)$ con $(-60, 0)$. El estado tensional $P(20, -10)$ se obtiene como la intersección de la frontera de Rankine reducida por $\gamma_{s,\text{R}} = 1{,}5$ ($\sigma_1^* = 20\ \text{MPa}$) con la frontera de Mohr-Coulomb reducida por $\gamma_{s,\text{MC}} = 1{,}2$.</p>
+          <p>En el plano de <strong>Mohr</strong> $(\sigma, \tau)$, el círculo mayor del estado tensional $[-10, 20]\ \text{MPa}$ es simultáneamente tangente a la recta vertical de Rankine reducida ($\sigma = 20\ \text{MPa}$) y a la envolvente de Mohr-Coulomb reducida por el factor $1/1{,}2$.</p>
+
+          <figure>
+            <svg viewBox="0 0 620 260" width="100%" style="max-width:580px;display:block;margin:0 auto;" aria-label="Resolución gráfica en Haigh-Westergaard y plano de Mohr">
+              <!-- Apartado 3: Haigh-Westergaard -->
+              <g transform="translate(10, 10)">
+                <text x="145" y="14" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Apartado 3: Plano (σ₁*, σ₂*)</text>
+                <!-- Origen en (165, 115), escala: 10 MPa = 16 px -->
+                <!-- Ejes -->
+                <line x1="35" y1="115" x2="265" y2="115" stroke="#374151" stroke-width="1.2"/>
+                <line x1="165" y1="230" x2="165" y2="30" stroke="#374151" stroke-width="1.2"/>
+                <text x="258" y="109" font-size="11" font-style="italic" fill="#111827">σ₁*</text>
+                <text x="170" y="38" font-size="11" font-style="italic" fill="#111827">σ₂*</text>
+                <!-- Rankine límite: x in [165-96=69, 165+48=213], y in [115-48=67, 115+96=211] -->
+                <rect x="69" y="67" width="144" height="144" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3"/>
+                <!-- Mohr-Coulomb límite -->
+                <polygon points="213,67 213,115 165,211 69,211 69,115 165,67" fill="#fef2f2" fill-opacity="0.45" stroke="#dc2626" stroke-width="1.8"/>
+                <!-- Rankine reducido (σ1*=20 -> x=197) -->
+                <line x1="197" y1="67" x2="197" y2="180" stroke="#2563eb" stroke-width="1.5"/>
+                <!-- Mohr-Coulomb reducido (1/1.2): (25,0)->(205,115) a (0,-50)->(165,195) -->
+                <line x1="205" y1="115" x2="165" y2="195" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <!-- Punto P(20, -10) -> x=165+32=197, y=115+16=131 -->
+                <circle cx="197" cy="131" r="4.5" fill="#111827"/>
+                <text x="204" y="138" font-size="11" font-weight="bold" fill="#111827">P(20, −10)</text>
+                <!-- Etiquetas -->
+                <text x="216" y="109" font-size="10" fill="#2563eb">30</text>
+                <text x="169" y="63" font-size="10" fill="#2563eb">30</text>
+                <text x="53" y="109" font-size="10" fill="#dc2626">−60</text>
+                <text x="170" y="218" font-size="10" fill="#dc2626">−60</text>
+              </g>
+
+              <!-- Apartado 4: Plano de Mohr -->
+              <g transform="translate(310, 10)">
+                <text x="150" y="14" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Apartado 4: Plano de Mohr (σ, τ)</text>
+                <!-- Origen en (185, 145), escala: 10 MPa = 22 px -->
+                <line x1="20" y1="145" x2="290" y2="145" stroke="#374151" stroke-width="1.2"/>
+                <line x1="185" y1="225" x2="185" y2="35" stroke="#374151" stroke-width="1.2"/>
+                <text x="280" y="139" font-size="11" font-style="italic" fill="#111827">σ</text>
+                <text x="190" y="42" font-size="11" font-style="italic" fill="#111827">τ</text>
+                <!-- Círculos límite: tracción [0,30] cx=218 r=33; compresión [-60,0] cx=119 r=66 -->
+                <circle cx="218" cy="145" r="33" fill="none" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <circle cx="119" cy="145" r="66" fill="none" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="3,2"/>
+                <!-- Envolvente Mohr-Coulomb límite -->
+                <line x1="45" y1="53" x2="275" y2="135" stroke="#dc2626" stroke-width="1.6"/>
+                <line x1="45" y1="237" x2="275" y2="155" stroke="#dc2626" stroke-width="1.6"/>
+                <!-- Rankine límite (σ=30 -> x=251) y reducido (σ=20 -> x=229) -->
+                <line x1="251" y1="45" x2="251" y2="220" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,3"/>
+                <line x1="229" y1="55" x2="229" y2="215" stroke="#2563eb" stroke-width="1.6"/>
+                <!-- Envolvente Mohr-Coulomb reducida (1/1.2) -->
+                <line x1="65" y1="73" x2="256" y2="141" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,2"/>
+                <!-- Círculo solución [-10, 20]: centro=5 -> x=196, radio=15 -> r=33 -->
+                <circle cx="196" cy="145" r="33" fill="#dbeafe" fill-opacity="0.55" stroke="#111827" stroke-width="2"/>
+                <text x="232" y="160" font-size="10" font-weight="bold" fill="#111827">20</text>
+                <text x="148" y="160" font-size="10" font-weight="bold" fill="#111827">−10</text>
+                <text x="254" y="60" font-size="10" fill="#2563eb">σₑᵗ=30</text>
+                <text x="53" y="160" font-size="10" fill="#6b7280">−60</text>
+              </g>
+            </svg>
+            <figcaption>Izquierda: intersección de los criterios reducidos en Haigh-Westergaard. Derecha: círculo de Mohr $[-10, 20]\ \text{MPa}$ tangente a Rankine reducido y Mohr-Coulomb reducido.</figcaption>
+          </figure>
+
+          <div class="final-answer">
+            Resumen Part II: 1) $\sigma_I = 20\ \text{MPa}$, $\sigma_{II} = 0\ \text{MPa}$, $\sigma_{III} = -10\ \text{MPa}$ | 2) $\Delta t = -0{,}03\ \text{mm}$ | 3–4) Intersección en el 4.º cuadrante de Haigh-Westergaard y círculo $[-10, 20]\ \text{MPa}$ en Mohr.
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La clave conceptual del problema reside en comparar ambos coeficientes de seguridad: en el primer cuadrante (tracción biaxial), Rankine y Mohr-Coulomb coinciden y darían el mismo $\gamma_s$. Al ser $\gamma_{s,\text{MC}} = 1{,}2 < \gamma_{s,\text{R}} = 1{,}5$, la presencia de una compresión perpendicular ($\sigma_{III} = -10\ \text{MPa}$) penaliza el criterio de Mohr-Coulomb (aumenta el diámetro del círculo de Mohr) sin afectar a Rankine, permitiendo determinar de forma única todo el estado tensional.</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

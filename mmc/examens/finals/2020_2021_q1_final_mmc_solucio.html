@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Final 2020-2021 Q1 (13.01.21) — MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EXAMEN FINAL</span>
+      <h2>Examen Final<br/>2020-2021 Q1</h2>
+      <p>13.01.2021 · Enunciado original + Solución detallada</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#part-1">Part I — Estado de tensión uniaxial y Tresca</a></li>
+      <li><a href="#part-1-sol">↳ Solución Part I</a></li>
+      <li><a href="#part-2">Part II — Cubo en tubo neumático</a></li>
+      <li><a href="#part-2-sol">↳ Solución Part II</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Examen Final Resuelto</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Examen Final — 2020-2021 Q1 (13.01.21)</h1>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatoria</strong>13 de enero de 2021 (Q1)</div>
+          <div class="exam-info-item"><strong>Datos</strong>Parametrizados por DNI</div>
+          <div class="exam-info-item"><strong>Duración</strong>70 min por parte</div>
+          <div class="exam-info-item"><strong>Estructura</strong>Part I + Part II</div>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           PART I
+           ============================================================ -->
+      <section id="part-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Part I — Análisis de tensiones en el punto P y criterio de Tresca</h3>
+          <span class="problem-points">13.01.21 · Temps: 70 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — Part I — 13.01.21 · Temps: 70 min</strong></p>
+
+          <p>De l’estat de tensió del punt P, se’n sap el següent:</p>
+          <ul>
+            <li>Existeixen dos plans perpendiculars entre sí amb tensió nul·la ($\vec{t} = \vec{0}$)</li>
+            <li>Existeixen dos plans també perpendiculars entre sí (amb normals $\vec{n}$ i $\vec{n}'$) amb tensions tangencials no nul·les i tensions normals tal que una és el doble que l’altra ($\sigma' = \sigma/2$)</li>
+            <li>És un material <strong>dúctil</strong>.</li>
+          </ul>
+
+          <p>Dades en funció del DNI: $\text{ab.cde.fgh-X}$ (o NIE, $\text{Yb.cde.fgh-X}$): $\sigma = \text{cde}\ \text{N/mm}^2$.</p>
+
+          <p>Es demana:</p>
+          <ol>
+            <li>Determinar, en valor absolut:
+              <ul>
+                <li>La tensió principal màxima $\sigma_I$</li>
+                <li>La tensió tangencial màxima $\tau_{\text{màx}}$</li>
+                <li>La tensió tangencial $\tau$ que actua en els plans de normal $\vec{n}$ i $\vec{n}'$.</li>
+              </ul>
+            </li>
+            <li>Dibuixar els plans de normal $\vec{n}$ i $\vec{n}'$, amb els seus vectors tensió, prenent com a referència la direcció principal $I$.</li>
+            <li>Si la tensió de límit elàstic del material fos igual a $\text{cde}\ \text{MPa}$ (segons xifres DNI), determinar el coeficient de seguretat (Tresca). Il·lustrar la resposta al pla de components intrínseques (Mohr).</li>
+            <li>Quant s’haurien d’incrementar les tensions principals II i/o III per estar just al límit del comportament elàstic (Tresca)? Il·lustrar la resposta al pla de components intrínseques (Mohr).</li>
+          </ol>
+        </div>
+
+        <div id="part-1-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Part I</div>
+
+          <p>Dado que el parámetro $\sigma = \text{cde}\ \text{N/mm}^2$ depende del DNI del estudiante, resolvemos el problema de forma simbólica exacta en función de $\sigma$ (tal como figura en las soluciones oficiales).</p>
+
+          <h4>Apartado 1. Tensiones $\sigma_I$, $\tau_{\text{máx}}$ y $\tau$ en los planos $\vec{n}$ y $\vec{n}'$</h4>
+          <p>Que existan dos planos perpendiculares entre sí con vector tensión nulo ($\vec{t} = \vec{0}$) implica que sus normales son <strong>direcciones principales con tensión principal nula</strong>. Por tanto, el punto $P$ se encuentra en un estado de <strong>tensión uniaxial</strong> (dos tensiones principales nulas: $\sigma_{II} = \sigma_{III} = 0$, tomando $\sigma_I > 0$ al pedir el valor absoluto).</p>
+          <p>En el plano de Mohr, el único círculo no degenerado tiene extremos en $0$ y $\sigma_I$. Como los planos de normales $\vec{n}$ y $\vec{n}'$ son perpendiculares entre sí y presentan tensiones tangenciales no nulas, sus imágenes en el círculo de Mohr son puntos diametralmente opuestos, por lo que la suma de sus tensiones normales equivale al diámetro $\sigma_I$ (invariante de la traza en el plano):</p>
+          <div class="eq-card">
+            $$\sigma_I = \sigma + \sigma' = \sigma + \frac{\sigma}{2} = 1{,}5\,\sigma$$
+          </div>
+          <p>La tensión tangencial máxima corresponde al radio del círculo de Mohr mayor:</p>
+          <div class="eq-card">
+            $$\tau_{\text{máx}} = \frac{\sigma_I - \sigma_{III}}{2} = \frac{1{,}5\,\sigma - 0}{2} = 0{,}75\,\sigma$$
+          </div>
+          <p>Para hallar la tensión tangencial $\tau$ en los planos de normales $\vec{n}$ y $\vec{n}'$, aplicamos la ecuación del círculo de Mohr de centro $C = 0{,}75\sigma$ y radio $R = 0{,}75\sigma$ para el punto de abscisa $\sigma_n = \sigma$:</p>
+          <div class="eq-card">
+            $$(\sigma_n - C)^2 + \tau^2 = R^2 \implies (\sigma - 0{,}75\sigma)^2 + \tau^2 = (0{,}75\sigma)^2$$
+          </div>
+          <div class="eq-card">
+            $$\tau^2 = (0{,}5625 - 0{,}0625)\,\sigma^2 = 0{,}5\,\sigma^2 \implies \tau = \frac{\sigma}{\sqrt{2}} \approx 0{,}707\,\sigma$$
+          </div>
+
+          <h4>Apartado 2. Orientación de los planos $\vec{n}$ y $\vec{n}'$ y sus vectores tensión</h4>
+          <p>En un estado de tensión uniaxial, la tensión normal sobre un plano cuya normal forma un ángulo $\alpha$ con la dirección principal $I$ es $\sigma_n = \sigma_I \cos^2\alpha$. Sustituyendo $\sigma_n = \sigma$ y $\sigma_I = 1{,}5\sigma$ (del Apartado 1):</p>
+          <div class="eq-card">
+            $$\cos^2\alpha = \frac{\sigma}{1{,}5\sigma} = \frac{2}{3} \implies \alpha = \arccos\sqrt{\frac{2}{3}} \approx 35{,}3^\circ$$
+          </div>
+          <p>Por tanto, la normal $\vec{n}$ está inclinada $35{,}3^\circ$ respecto a la dirección principal $I$, y la normal perpendicular $\vec{n}'$ forma $90^\circ - 35{,}3^\circ = 54{,}7^\circ$ con $I$ (es decir, $35{,}3^\circ$ respecto a la dirección principal perpendicular a $I$). Además, como $[\sigma] = \text{diag}(\sigma_I, 0, 0)$, el vector tensión $\vec{t} = [\sigma]\vec{n} = (\sigma_I n_I, 0, 0)$ es siempre <strong>paralelo a la dirección principal $I$</strong>.</p>
+
+          <figure>
+            <svg viewBox="0 0 600 225" width="100%" style="max-width:560px;display:block;margin:0 auto;" aria-label="Orientación de los planos n y n' y círculo de Mohr">
+              <!-- Esquema físico (Apartado 2) -->
+              <g transform="translate(15, 10)">
+                <text x="125" y="14" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Apartado 2: Planos n y n' respecto a I</text>
+                <!-- Eje I -->
+                <line x1="20" y1="115" x2="235" y2="115" stroke="#374151" stroke-width="1.3" stroke-dasharray="5,3"/>
+                <text x="12" y="119" font-size="12" font-style="italic" fill="#111827">I</text>
+                <text x="240" y="119" font-size="12" font-style="italic" fill="#111827">I</text>
+                <!-- Punto P -->
+                <circle cx="125" cy="115" r="3.5" fill="#111827"/>
+                <text x="112" y="132" font-size="11" fill="#111827">P</text>
+                <!-- Normal n a 35.3° arriba-derecha: cos=0.816, sin=0.577 -->
+                <line x1="125" y1="115" x2="195" y2="66" stroke="#2563eb" stroke-width="1.8"/>
+                <polygon points="190,65 198,64 194,71" fill="#2563eb"/>
+                <text x="198" y="64" font-size="12" font-weight="bold" fill="#2563eb">n</text>
+                <!-- Plano de normal n (perpendicular a n) -->
+                <line x1="95" y1="72" x2="155" y2="158" stroke="#2563eb" stroke-width="2"/>
+                <!-- Normal n' a -54.7° (abajo-derecha): cos=0.577, sin=-0.816 -->
+                <line x1="125" y1="115" x2="170" y2="179" stroke="#16a34a" stroke-width="1.8"/>
+                <polygon points="165,178 173,182 171,173" fill="#16a34a"/>
+                <text x="176" y="186" font-size="12" font-weight="bold" fill="#16a34a">n'</text>
+                <!-- Vector tensión t paralelo a I -->
+                <line x1="125" y1="115" x2="215" y2="115" stroke="#dc2626" stroke-width="2.2"/>
+                <polygon points="210,111 210,119 220,115" fill="#dc2626"/>
+                <text x="195" y="106" font-size="11" font-weight="bold" fill="#dc2626">t (∥ I)</text>
+                <!-- Ángulo 35.3° -->
+                <path d="M 162,115 A 37,37 0 0,0 155,94" fill="none" stroke="#374151" stroke-width="1.2"/>
+                <text x="166" y="99" font-size="10" fill="#111827">35,3°</text>
+              </g>
+
+              <!-- Círculos de Mohr (Apartados 3 y 4) -->
+              <g transform="translate(300, 10)">
+                <text x="140" y="14" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Apartados 3 y 4: Plano de Mohr (Tresca)</text>
+                <!-- Origen en (45, 120), escala: 0.5σ = 60 px (1.5σ = 180 px) -->
+                <line x1="20" y1="120" x2="270" y2="120" stroke="#374151" stroke-width="1.2"/>
+                <line x1="45" y1="205" x2="45" y2="30" stroke="#374151" stroke-width="1.2"/>
+                <text x="262" y="114" font-size="11" font-style="italic" fill="#111827">σ</text>
+                <text x="50" y="38" font-size="11" font-style="italic" fill="#111827">τ</text>
+                <!-- Límites de Tresca τ = ±0.5σ (±60 px) -->
+                <line x1="20" y1="60" x2="260" y2="60" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <line x1="20" y1="180" x2="260" y2="180" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <text x="200" y="54" font-size="10" fill="#dc2626">τ_lím = 0,5σ</text>
+                <!-- Círculo original [0, 1.5σ]: centro=135, r=90 -->
+                <circle cx="135" cy="120" r="90" fill="#fee2e2" fill-opacity="0.35" stroke="#dc2626" stroke-width="1.8"/>
+                <!-- Círculo corregido [0.5σ, 1.5σ]: centro=165, r=60 -->
+                <circle cx="165" cy="120" r="60" fill="#dcfce7" fill-opacity="0.55" stroke="#16a34a" stroke-width="2"/>
+                <!-- Etiquetas -->
+                <text x="36" y="135" font-size="10" fill="#111827">0</text>
+                <text x="100" y="135" font-size="10" font-weight="bold" fill="#16a34a">0,5σ</text>
+                <text x="226" y="135" font-size="10" font-weight="bold" fill="#111827">1,5σ</text>
+                <text x="135" y="198" font-size="10" fill="#dc2626" text-anchor="middle">Original (falla: τ_máx = 0,75σ)</text>
+              </g>
+            </svg>
+            <figcaption>Izquierda: orientación de los planos $\vec{n}$ y $\vec{n}'$ respecto a la dirección principal $I$. Derecha: círculo de Mohr original (rojo, excede Tresca) y círculo ajustado al límite elástico (verde).</figcaption>
+          </figure>
+
+          <h4>Apartado 3. Coeficiente de seguridad según Tresca ($\sigma_e = \sigma$)</h4>
+          <p>Con un límite elástico $\sigma_e = \text{cde}\ \text{MPa} = \sigma$ (dato del enunciado), el criterio de <strong>Tresca</strong> establece:</p>
+          <div class="eq-card">
+            $$\gamma_s = \frac{\sigma_e}{\sigma_I - \sigma_{III}} = \frac{\sigma}{1{,}5\sigma - 0} = \frac{2}{3} \approx 0{,}67$$
+          </div>
+          <p>Como $\gamma_s = 0{,}67 < 1$ (el radio del círculo de Mohr $\tau_{\text{máx}} = 0{,}75\sigma$ supera la tensión tangencial admisible $\sigma_e/2 = 0{,}5\sigma$), <strong>se produce el fallo elástico (plastificación)</strong>.</p>
+
+          <h4>Apartado 4. Incremento necesario en $\sigma_{II}$ y/o $\sigma_{III}$ para alcanzar el límite elástico</h4>
+          <p>Para situar el estado tensional justo en el límite elástico según Tresca ($\gamma_s = 1$), el diámetro del círculo de Mohr mayor debe reducirse hasta igualar $\sigma_e = \sigma$:</p>
+          <div class="eq-card">
+            $$\sigma_I - \sigma_{III} = \sigma_e \implies 1{,}5\sigma - \sigma_{III} = \sigma \implies \sigma_{III} = 0{,}5\sigma$$
+          </div>
+          <p>Dado que las tensiones principales cumplen $\sigma_{III} \le \sigma_{II} \le \sigma_I$, es necesario incrementar $\sigma_{III}$ en $+0{,}5\sigma$ (pasando de $0$ a $0{,}5\sigma$) y asegurar que $\sigma_{II}$ quede en el intervalo:</p>
+          <div class="eq-card">
+            $$\sigma_{III} = 0{,}5\sigma, \qquad 0{,}5\sigma \le \sigma_{II} \le 1{,}5\sigma$$
+          </div>
+
+          <div class="final-answer">
+            Resumen Part I: 1) $\sigma_I = 1{,}5\sigma$, $\tau_{\text{máx}} = 0{,}75\sigma$, $\tau = \sigma/\sqrt{2}$ | 2) Normales $\vec{n}$ y $\vec{n}'$ a $35{,}3^\circ$ de las direcciones principales, $\vec{t} \parallel I$ | 3) $\gamma_s = 0{,}67 < 1$ (fallo elástico) | 4) $\sigma_{III} = 0{,}5\sigma$ y $0{,}5\sigma \le \sigma_{II} \le 1{,}5\sigma$.
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Un aspecto muy característico de los materiales dúctiles (Tresca) es que añadir tracción en las direcciones transversales ($\sigma_{II}, \sigma_{III}$) <em>aumenta</em> la seguridad del material, ya que reduce la diferencia $\sigma_I - \sigma_{III}$ (el radio del círculo de Mohr) acercando el estado tensional a una tracción hidrostática pura, que no produce plastificación.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PART II
+           ============================================================ -->
+      <section id="part-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Part II — Cubo acelerado dentro de un tubo neumático rígido</h3>
+          <span class="problem-points">13.01.21 · Temps: 70 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original (literal)</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS — Part II — 13.01.21 · Temps: 70 min</strong></p>
+
+          <p>Determinades peces cúbiques, de $100\ \text{mm}$ de costat i densitat homogènia, viatgen dins un tub pneumàtic, de parets molt més rígides que la peça i amb la mateixa secció transversal, gràcies a una diferència de pressió entre les seves cares lliures, tal com s’indica a la figura.</p>
+
+          <figure>
+            <svg viewBox="0 0 620 215" width="100%" style="max-width:580px;display:block;margin:0 auto;" aria-label="Figura original de la Part II">
+              <!-- Tubo neumático -->
+              <polygon points="40,55 240,18 295,48 95,85" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+              <polygon points="40,55 40,155 95,185 95,85" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+              <polygon points="95,85 295,48 295,148 95,185" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+              <!-- Cubo interior -->
+              <polygon points="108,42 178,29 225,55 155,68" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.4"/>
+              <polygon points="108,42 108,132 155,158 155,68" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4"/>
+              <polygon points="155,68 225,55 225,145 155,158" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="1.4"/>
+              <!-- Diagonales en cara superior -->
+              <line x1="108" y1="42" x2="225" y2="55" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="178" y1="29" x2="155" y2="68" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <!-- Ejes 1, 2, 3 -->
+              <line x1="155" y1="158" x2="155" y2="105" stroke="#111827" stroke-width="1.4"/>
+              <polygon points="151,108 159,108 155,100" fill="#111827"/>
+              <text x="142" y="112" font-size="12" font-weight="bold" fill="#111827">2</text>
+
+              <line x1="155" y1="158" x2="115" y2="136" stroke="#111827" stroke-width="1.4"/>
+              <text x="115" y="132" font-size="12" font-weight="bold" fill="#111827">1</text>
+
+              <line x1="155" y1="158" x2="210" y2="148" stroke="#111827" stroke-width="1.4"/>
+              <text x="200" y="144" font-size="12" font-weight="bold" fill="#111827">3</text>
+
+              <text x="172" y="108" font-size="13" font-style="italic" fill="#111827">E, ν, ρ</text>
+
+              <!-- Flechas presión f en cara derecha -->
+              <g stroke="#dc2626" stroke-width="1.4">
+                <line x1="255" y1="55" x2="229" y2="60"/><polygon points="232,57 233,63 225,61" fill="#dc2626"/>
+                <line x1="255" y1="77" x2="229" y2="82"/><polygon points="232,79 233,85 225,83" fill="#dc2626"/>
+                <line x1="255" y1="99" x2="229" y2="104"/><polygon points="232,101 233,107 225,105" fill="#dc2626"/>
+                <line x1="255" y1="121" x2="229" y2="126"/><polygon points="232,123 233,129 225,127" fill="#dc2626"/>
+              </g>
+              <text x="242" y="42" font-size="14" font-weight="bold" font-style="italic" fill="#dc2626">f</text>
+
+              <!-- Cuadro de datos DNI -->
+              <g transform="translate(345, 35)">
+                <text x="0" y="14" font-size="12" fill="#111827">Dades en funció del DNI: ab.cde.fgh-Y</text>
+                <rect x="0" y="28" width="235" height="105" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+                <text x="14" y="50" font-size="12" fill="#111827">f = bcd MPa</text>
+                <text x="14" y="72" font-size="12" fill="#111827">E = defgh MPa</text>
+                <text x="14" y="94" font-size="12" fill="#111827">ρ = bcde kg/m³</text>
+                <text x="14" y="116" font-size="12" fill="#111827">ν = 0,4</text>
+              </g>
+            </svg>
+            <figcaption>Figura reproducida del enunciado original de la Part II.</figcaption>
+          </figure>
+
+          <p>Suposant negligibles les forces exteriors de volum i la fricció a les parets, es demana:</p>
+          <ol>
+            <li>Deduir raonadament l’acceleració que pateixen les partícules de la peça en funció de la pressió lateral $f$. Exposar les hipòtesis considerades.</li>
+            <li>Determinar l’expressió del tensor tensió i del tensor deformació a l’interior del cub.</li>
+            <li>Determinar la variació de longitud que pateix el cub.</li>
+            <li>Les diagonals indicades al dibuix, es mantenen rectes? Per què? Dibuixar qualitativament com es deformen.</li>
+          </ol>
+        </div>
+
+        <div id="part-2-sol" class="solution-body" style="page-break-before: always; break-before: page;">
+          <div class="block-label">Resolución paso a paso — Part II</div>
+
+          <p>Definimos el origen de coordenadas en la cara libre delantera ($x_3 = 0$) y el eje $x_3$ dirigido hacia la cara posterior donde actúa la presión $f$ ($x_3 = L$, con $L = 100\ \text{mm}$).</p>
+
+          <h4>Apartado 1. Aceleración de las partículas e hipótesis consideradas</h4>
+          <p><strong>Hipótesis consideradas:</strong></p>
+          <ul>
+            <li>Medio continuo, homogéneo (densidad $\rho$ constante), isótropo y elástico lineal.</li>
+            <li>Pequeñas deformaciones: la aceleración de todas las partículas es aproximadamente uniforme e igual a la del sólido rígido $a_3$ (despreciando la aceleración relativa debida a la deformación elástica).</li>
+            <li>Paredes del tubo completamente rígidas (impiden expansión lateral: $\varepsilon_{11} = \varepsilon_{22} = 0$) y sin fricción ($\tau_{ij} = 0$).</li>
+            <li>Fuerzas exteriores de volumen (gravedad) despreciables.</li>
+          </ul>
+          <p>Aplicando la segunda ley de Newton al cubo completo (área transversal $A = L^2$, volumen $V = L^3$, masa $m = \rho L^3$), la única fuerza neta en la dirección $3$ es la presión $f$ aplicada en sentido $-x_3$:</p>
+          <div class="eq-card">
+            $$\sum F_3 = m\,a_3 \implies -f\,L^2 = (\rho\,L^3)\,a_3 \implies a_3 = -\frac{f}{\rho\,L}$$
+          </div>
+
+          <h4>Apartado 2. Tensor de tensiones y tensor de deformaciones</h4>
+          <p>Por el <strong>principio de d'Alembert</strong>, el problema dinámico equivale a un problema estático con una fuerza de volumen inercial uniforme $b_3 = -\rho a_3 = +\frac{f}{L}$. Al no haber fricción en las paredes, $\tau_{12} = \tau_{13} = \tau_{23} = 0$. Planteamos la ecuación de equilibrio interno en dirección $3$:</p>
+          <div class="eq-card">
+            $$\frac{\partial \sigma_{33}}{\partial x_3} + b_3 = 0 \implies \frac{d\sigma_{33}}{dx_3} = -\frac{f}{L} \implies \sigma_{33}(x_3) = -\frac{f}{L}\,x_3 + C$$
+          </div>
+          <p>Imponiendo la condición de contorno en la cara delantera libre ($x_3 = 0 \implies \sigma_{33}(0) = 0$), obtenemos $C = 0$. (Se verifica en $x_3 = L$: $\sigma_{33}(L) = -f$, correcto). Por tanto:</p>
+          <div class="eq-card">
+            $$\sigma_{33}(x_3) = -\frac{f\,x_3}{L}$$
+          </div>
+          <p>Debido a la rigidez del tubo, estamos ante un estado de <strong>deformación uniaxial</strong> en dirección $3$: $\varepsilon_{11} = \varepsilon_{22} = 0$. Por simetría, $\sigma_{11} = \sigma_{22}$. Aplicando la Ley de Hooke:</p>
+          <div class="eq-card">
+            $$\varepsilon_{11} = \frac{1}{E}\left[\sigma_{11} - \nu(\sigma_{22} + \sigma_{33})\right] = 0 \implies (1-\nu)\sigma_{11} = \nu\,\sigma_{33} \implies \sigma_{11} = \sigma_{22} = -\frac{\nu}{1-\nu}\,\frac{f\,x_3}{L}$$
+          </div>
+          <p>Sustituyendo $\sigma_{11}$ y $\sigma_{22}$ en la deformación longitudinal $\varepsilon_{33}$:</p>
+          <div class="eq-card">
+            $$\varepsilon_{33}(x_3) = \frac{1}{E}\left[\sigma_{33} - \nu(\sigma_{11} + \sigma_{22})\right] = -\frac{f\,x_3}{E\,L}\left(1 - \frac{2\nu^2}{1-\nu}\right)$$
+          </div>
+          <p>En forma matricial, los tensores de tensiones y deformaciones son:</p>
+          <div class="eq-card">
+            $$[\sigma](x_3) = -\frac{f\,x_3}{L}\begin{bmatrix} \frac{\nu}{1-\nu} & 0 & 0 \\ 0 & \frac{\nu}{1-\nu} & 0 \\ 0 & 0 & 1 \end{bmatrix}, \qquad [\varepsilon](x_3) = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -\frac{f\,x_3}{E\,L}\left(1 - \frac{2\nu^2}{1-\nu}\right) \end{bmatrix}$$
+          </div>
+
+          <h4>Apartado 3. Variación de longitud del cubo ($\Delta L$)</h4>
+          <p>Integramos la deformación longitudinal $\varepsilon_{33}(x_3)$ (del Apartado 2) a lo largo de toda la longitud $L$ del cubo:</p>
+          <div class="eq-card">
+            $$\Delta L = \int_0^L \varepsilon_{33}(x_3)\,dx_3 = -\frac{f}{E\,L}\left(1 - \frac{2\nu^2}{1-\nu}\right)\left[\frac{x_3^2}{2}\right]_0^L = -\frac{f\,L}{2E}\left(1 - \frac{2\nu^2}{1-\nu}\right)$$
+          </div>
+
+          <h4>Apartado 4. Deformación de las diagonals de la cara superior</h4>
+          <p><strong>No, las diagonals no se mantienen rectas.</strong> Como $\varepsilon_{33}(x_3) = \frac{\partial u_3}{\partial x_3}$ varía <em>linealmente</em> con $x_3$, el campo de desplazamientos longitudinales $u_3(x_3)$ es una función <strong>cuadrática (parabólica)</strong> de $x_3$:</p>
+          <div class="eq-card">
+            $$u_3(x_3) = -\frac{f}{2EL}\left(1 - \frac{2\nu^2}{1-\nu}\right)x_3^2 + u_3(0), \qquad u_1 = u_2 = 0$$
+          </div>
+          <p>Dado que $x_1$ permanece inalterado ($u_1 = 0$) mientras que $x_3$ se acorta proporcionalmente a $x_3^2$ (más intensamente cerca de la cara cargada $x_3 = L$), las diagonals rectas originales se transforman en <strong>arcos de parábola</strong>.</p>
+
+          <figure>
+            <svg viewBox="0 0 540 165" width="100%" style="max-width:500px;display:block;margin:0 auto;" aria-label="Deformación parabólica de las diagonals">
+              <!-- Cara original (punteada) -->
+              <rect x="70" y="30" width="150" height="100" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <line x1="70" y1="30" x2="220" y2="130" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <line x1="70" y1="130" x2="220" y2="30" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <text x="145" y="18" font-size="11" fill="#4b5563" text-anchor="middle">Sin deformar (rectas)</text>
+
+              <!-- Flecha transición -->
+              <line x1="245" y1="80" x2="285" y2="80" stroke="#374151" stroke-width="1.8"/>
+              <polygon points="281,76 281,84 290,80" fill="#374151"/>
+
+              <!-- Cara deformada (acortada en x3=L) -->
+              <rect x="315" y="30" width="150" height="100" fill="none" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3"/>
+              <rect x="315" y="30" width="115" height="100" fill="#dbeafe" fill-opacity="0.5" stroke="#2563eb" stroke-width="1.8"/>
+              <!-- Diagonales curvadas parabólicamente hacia -x3 -->
+              <path d="M 315,30 Q 385,80 430,130" fill="none" stroke="#dc2626" stroke-width="2"/>
+              <path d="M 315,130 Q 385,80 430,30" fill="none" stroke="#dc2626" stroke-width="2"/>
+              <text x="380" y="18" font-size="11" font-weight="bold" fill="#dc2626" text-anchor="middle">Deformada (parábolas)</text>
+              <text x="315" y="148" font-size="10" fill="#374151" text-anchor="middle">x₃ = 0</text>
+              <text x="430" y="148" font-size="10" fill="#2563eb" text-anchor="middle">L + ΔL</text>
+              <text x="465" y="148" font-size="10" fill="#9ca3af" text-anchor="middle">L</text>
+            </svg>
+            <figcaption>Deformación cualitativa de las diagonals de la cara superior: al ser $u_3(x_3)$ cuadrático, las rectas originales se curvan en forma de parábola.</figcaption>
+          </figure>
+
+          <div class="final-answer">
+            Resumen Part II: 1) $a_3 = -\frac{f}{\rho L}$ | 2) $\sigma_{33} = -\frac{f x_3}{L}$, $\sigma_{11} = \sigma_{22} = -\frac{\nu}{1-\nu}\frac{f x_3}{L}$, $\varepsilon_{33} = -\frac{f x_3}{E L}\left(1 - \frac{2\nu^2}{1-\nu}\right)$ | 3) $\Delta L = -\frac{f L}{2E}\left(1 - \frac{2\nu^2}{1-\nu}\right)$ | 4) No se mantienen rectas; se curvan formando parábolas ($u_3 \propto x_3^2$).
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>El principio de d'Alembert convierte la inercia de un cuerpo acelerado en una fuerza de volumen equivalente a un «peso propio horizontal»: la compresión es nula en la cara libre delantera ($x_3 = 0$) y crece linealmente hasta alcanzar $-f$ en la cara empujada ($x_3 = L$). El gradiente lineal de deformaciones hace que la parte trasera se comprima mucho más que la delantera, curvando cualquier línea oblicua en el plano $(x_1, x_3)$.</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
