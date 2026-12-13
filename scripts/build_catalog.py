@@ -1293,7 +1293,7 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
 
             folder_bucket = grouped_files.setdefault((block_id, top_block_dir, inner_dirs), {})
 
-            if block_id == "examenes" and ext == ".pdf":
+            if block_id == "examenes" and ext in (".pdf", ".html", ".htm"):
                 exam_key, is_sol, cleaned_stem = parse_exam_key(raw_stem)
                 entry = folder_bucket.get(exam_key)
                 if entry is None:
