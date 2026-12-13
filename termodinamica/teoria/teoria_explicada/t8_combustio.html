@@ -44,23 +44,55 @@
       <section id="sec-1">
         <h2 class="sec-title"><span class="sec-num">01</span> Estequiometría, exceso de aire, PCS y PCI</h2>
 
-        <p>Modelamos el aire seco como $21\,\%\ \text{O}_2 + 79\,\%\ \text{N}_2$ ($3{,}76\ \text{mol N}_2$ por cada $\text{mol O}_2$). Para un hidrocarburo $\text{C}_a\text{H}_b$ con exceso de aire $e$ (en tanto por uno):</p>
+        <p>En combustión modelamos el aire seco como $21\,\%\ \text{O}_2 + 79\,\%\ \text{N}_2$ en base molar, es decir, $3{,}76\ \text{mol N}_2$ por cada $\text{mol O}_2$ ($4{,}76\ \text{mol}$ de aire por mol de $\text{O}_2$, con $M_{\text{aire}} = 28{,}97\ \text{g/mol}$). Para un hidrocarburo $\text{C}_a\text{H}_b$ con exceso de aire $e$ (en tanto por uno; p. ej. $120\,\%$ de aire teórico equivale a $20\,\%$ de exceso, $e = 0{,}20$):</p>
 
         <div class="eq-card">
-          <span class="eq-label">Reacción general, entalpía de combustión, PCS y PCI</span>
+          <span class="eq-label">Reacción general, RAC, entalpía de combustión, PCS y PCI</span>
           $$\text{C}_a\text{H}_b + \left(a+\frac{b}{4}\right)(1+e)(\text{O}_2 + 3{,}76\,\text{N}_2) \longrightarrow a\,\text{CO}_2 + \frac{b}{2}\,\text{H}_2\text{O} + e\left(a+\frac{b}{4}\right)\text{O}_2 + 3{,}76(1+e)\left(a+\frac{b}{4}\right)\text{N}_2$$
+          $$\text{RAC} = \frac{m_{\text{aire}}}{m_{\text{comb}}} = \frac{n_{\text{aire}}\,M_{\text{aire}}}{n_{\text{comb}}\,M_{\text{comb}}}, \qquad \text{PCS} = \text{PCI} + \frac{m_{\text{H}_2\text{O}}}{m_{\text{comb}}}\,h_{lv}(25^\circ\text{C})$$
           $$\Delta h_c^\circ = \sum_P n_P \Delta h_{f,P}^\circ - \sum_R n_R \Delta h_{f,R}^\circ, \qquad \Delta h_c^\circ(\text{H}_2\text{O gas}) = -\text{PCI}\cdot\frac{M_{\text{comb}}}{1\,000}\ [\text{kJ/mol}]$$
         </div>
+
+        <p><strong>Temperatura de rocío de los humos ($T_r$):</strong> si los gases de escape a presión total $P$ se enfrían, el vapor de agua comenzará a condensar cuando su temperatura alcance $T_r = T_{\text{sat}}(P_v)$, donde $P_v = y_{\text{H}_2\text{O}}\,P = \frac{n_{\text{H}_2\text{O}}}{n_{\text{total,humos}}}\,P$. Evitar la condensación en chimeneas industriales es vital si el combustible contiene azufre (formación de $\text{H}_2\text{SO}_4$ corrosivo).</p>
 
         <div class="box box-error">
           <div class="box-title">Error crítico: $\text{H}_2\text{O}$ gas vs. líquido en la Tabla E6</div>
           <p>La columna $\Delta h_c^\circ$ de la Tabla E6 está tabulada para <strong>agua líquida</strong> ($\text{PCS}$). Si los humos salen a alta temperatura ($T_P > 100^\circ\text{C}$), el agua es <strong>vapor</strong>: usa siempre $\Delta h_c^\circ(\text{H}_2\text{O gas}) = -\text{PCI}\cdot M/1\,000$ o calcúlalo con $\Delta h_f^\circ(\text{H}_2\text{O}, g) = -241{,}826\ \text{kJ/mol}$.</p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo resuelto — Estequiometría, RAC y punto de rocío del propano ($\text{C}_3\text{H}_8$)</h3>
+            <span class="problem-points">Estequiometría + $T_r$</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Se quema propano ($\text{C}_3\text{H}_8$, $M = 44{,}1\ \text{g/mol}$) de forma completa con un $20\,\%$ de exceso de aire ($e = 0{,}20$) a $P = 101{,}3\ \text{kPa}$. Determina la reacción ajustada, la relación aire-combustible másica ($\text{RAC}$) y la temperatura de rocío de los humos $T_r$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Reacción ajustada ($a=3,\ b=8 \implies a + b/4 = 5\ \text{mol O}_2$ estequiométricos):</strong> con $1+e = 1{,}20$, entran $5 \cdot 1{,}20 = 6\ \text{mol O}_2$ y $6 \cdot 3{,}76 = 22{,}56\ \text{mol N}_2$:</p>
+            <p>$$\text{C}_3\text{H}_8 + 6\,(\text{O}_2 + 3{,}76\,\text{N}_2) \longrightarrow 3\,\text{CO}_2 + 4\,\text{H}_2\text{O} + 1\,\text{O}_2 + 22{,}56\,\text{N}_2$$</p>
+            <p><strong>2. Relación aire-combustible ($\text{RAC}$):</strong> $n_{\text{aire}} = 6 \cdot 4{,}76 = 28{,}56\ \text{mol}$ por mol de propano:</p>
+            <p>$$\text{RAC} = \frac{28{,}56 \cdot 28{,}97}{1 \cdot 44{,}1} = 18{,}76\ \frac{\text{kg aire}}{\text{kg C}_3\text{H}_8}$$</p>
+            <p><strong>3. Temperatura de rocío de los humos:</strong> moles totales de humos $n_P = 3 + 4 + 1 + 22{,}56 = 30{,}56\ \text{mol}$:</p>
+            <p>$$P_v = y_{\text{H}_2\text{O}}\,P = \frac{4}{30{,}56} \cdot 101{,}3 = 13{,}26\ \text{kPa}$$</p>
+            <p>Interpolando en las tablas de saturación del agua para $P_{\text{sat}} = 13{,}26\ \text{kPa}$ (entre $50^\circ\text{C}$ a $12{,}35\ \text{kPa}$ y $55^\circ\text{C}$ a $15{,}76\ \text{kPa}$):</p>
+            <div class="final-answer">$$\text{RAC} = 18{,}76\ \text{kg aire/kg comb.}, \qquad T_r = T_{\text{sat}}(13{,}26\ \text{kPa}) \approx 51{,}3^\circ\text{C}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Si los humos se enfrían por debajo de $51{,}3^\circ\text{C}$ en el intercambiador o la chimenea, el vapor de agua empezará a condensar, liberando calor latente (principio de las calderas de condensación).</p>
+          </div>
         </div>
       </section>
 
       <!-- SECCIÓN 2 -->
       <section id="sec-2">
         <h2 class="sec-title"><span class="sec-num">02</span> Balances de energía y temperatura adiabática de llama</h2>
+
+        <p>Como en una reacción química cambia la composición de la mezcla, no basta con usar entalpías sensibles: todas las sustancias deben referirse a un mismo origen químico ($T^\circ = 25^\circ\text{C} = 298{,}15\ \text{K}$, $P^\circ = 1\ \text{atm}$) mediante su <strong>entalpía estándar de formación</strong> $\bar{h}_f^\circ$ (nula para los elementos estables $\text{O}_2, \text{N}_2, \text{H}_2, \text{C}(\text{s})$). Así, la entalpía total molar de cualquier especie a temperatura $T$ es $\bar{h}(T) = \bar{h}_f^\circ + (\bar{h}(T) - \bar{h}^\circ)$.</p>
 
         <div class="eq-card">
           <span class="eq-label">Sistema abierto (FEE), temperatura adiabática ($T_{\text{adi}}$) y sistema cerrado rígido</span>
@@ -106,6 +138,14 @@ e &= 4{,}354 \implies e = 435{,}4\,\%
           <details>
             <summary>2. ¿Por qué una caldera de condensación doméstica anuncia rendimientos $> 100\,\%$?</summary>
             <div class="quiz-ans">Porque por convención el rendimiento se refiere al $\text{PCI}$, pero al condensar el agua de los humos recupera parte del calor latente acercándose al $\text{PCS}$ ($\text{PCS} > \text{PCI}$).</div>
+          </details>
+          <details>
+            <summary>3. ¿Cómo afecta aumentar el exceso de aire $e$ a la temperatura adiabática de llama $T_{\text{adi}}$?</summary>
+            <div class="quiz-ans">La <strong>reduce</strong>, porque el mismo calor de combustión $-\Delta h_c^\circ$ debe calentar una mayor masa de $\text{O}_2$ y $\text{N}_2$ sobrante en los productos.</div>
+          </details>
+          <details>
+            <summary>4. ¿Es mayor $T_{\text{adi}}$ a volumen constante (sistema cerrado) o a presión constante (FEE)?</summary>
+            <div class="quiz-ans">Es <strong>mayor a volumen constante</strong>, porque no se realiza trabajo de expansión $P\Delta V$ y toda la energía química liberada se invierte en elevar la energía interna ($c_v < c_p$).</div>
           </details>
         </div>
       </section>

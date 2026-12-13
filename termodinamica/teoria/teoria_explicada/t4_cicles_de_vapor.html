@@ -97,24 +97,55 @@
         <div class="eq-card">
           <span class="eq-label">Balances del ciclo Rankine simple (criterio ETSEIB: $w_T < 0$, $w_B > 0$, $q_H > 0$, $q_L < 0$)</span>
           $$w_{B,s} = v_{l,1}(P_2 - P_1)\ [P\text{ en kPa}], \qquad q_H = h_3 - h_2, \qquad w_T = h_4 - h_3 < 0, \qquad q_L = h_1 - h_4 < 0$$
-          $$\eta_t = \frac{|w_{\text{neto}}|}{q_H} = \frac{|w_T| - w_B}{q_H} = 1 - \frac{|q_L|}{q_H} = 1 - \frac{\bar{T}_L}{\bar{T}_H}$$
+          $$\eta_t = \frac{|w_{\text{neto}}|}{q_H} = \frac{|w_T| - w_B}{q_H} = 1 - \frac{|q_L|}{q_H} = 1 - \frac{\bar{T}_L}{\bar{T}_H}, \qquad \bar{T}_H = \frac{q_H}{s_3 - s_2}, \qquad r_w = \frac{w_B}{|w_T|} \approx 0{,}5\text{--}2\,\%$$
         </div>
 
+        <p>El concepto de <strong>temperatura media termodinámica</strong> ($\bar{T}_H$ de absorción y $\bar{T}_L$ de cesión) permite predecir cualquier mejora del ciclo: todo lo que suba $\bar{T}_H$ o baje $\bar{T}_L$ aumenta $\eta_t$. Además, la <strong>relación de trabajo de retroceso</strong> $r_w = w_B/|w_T|$ es minúscula ($\sim 1\,\%$) gracias a que la bomba comprime líquido incompresible.</p>
+
         <ul>
-          <li><strong>Bajar $P_{\text{cond}}$:</strong> $\eta_t \uparrow$, pero $x_4 \downarrow$ (más humedad).</li>
-          <li><strong>Subir $T_3$ (sobrecalentamiento):</strong> $\eta_t \uparrow$ y $x_4 \uparrow$ (limitado por metalurgia a $\sim 600^\circ\text{C}$).</li>
-          <li><strong>Subir $P_{\text{cald}}$ (a $T_3$ fija):</strong> $\eta_t \uparrow$, pero $x_4 \downarrow$ (exige recalentamiento por encima de $10\ \text{MPa}$).</li>
+          <li><strong>Bajar $P_{\text{cond}}$:</strong> reduce $\bar{T}_L \implies \eta_t \uparrow$, pero desplaza el punto 4 hacia la izquierda ($x_4 \downarrow$, más humedad) y está limitado por la temperatura del agua/aire de refrigeración ($\sim 25\text{--}45^\circ\text{C}$, $P_{\text{cond}} \approx 4\text{--}10\ \text{kPa}$) y el riesgo de infiltración de aire al vacío.</li>
+          <li><strong>Subir $T_3$ (sobrecalentamiento):</strong> eleva $\bar{T}_H \implies \eta_t \uparrow$ y además desplaza la expansión a la derecha ($x_4 \uparrow$, menos erosión en álabes). Limitado por la resistencia metalúrgica de los tubos de caldera ($\sim 600\text{--}620^\circ\text{C}$).</li>
+          <li><strong>Subir $P_{\text{cald}}$ (a $T_3$ fija):</strong> eleva la temperatura de ebullición y $\bar{T}_H \implies \eta_t \uparrow$, pero desplaza el estado 3 a la izquierda ($x_4 \downarrow$), por lo que por encima de $10\ \text{MPa}$ resulta imprescindible el recalentamiento intermedio.</li>
         </ul>
       </section>
 
       <!-- SECCIÓN 2 -->
       <section id="sec-2">
         <h2 class="sec-title"><span class="sec-num">02</span> Ciclo Rankine real y análisis exergético</h2>
-        <p>En un ciclo real, la fricción en turbina ($\eta_{S,T} < 1$) y bomba ($\eta_{S,B} < 1$) genera entropía ($s_4 > s_3$, $s_2 > s_1$). Las potencias perdidas por Gouy-Stodola y el rendimiento exergético global son:</p>
+        <p>En un ciclo real, la fricción en turbina ($\eta_{S,T} < 1$) y bomba ($\eta_{S,B} < 1$) genera entropía ($s_4 > s_3$, $s_2 > s_1$), reduciendo el trabajo neto y aumentando el calor necesario. También existen pérdidas de carga en caldera/tuberías y pérdidas de calor al ambiente. Las potencias perdidas por Gouy-Stodola y el rendimiento exergético global son:</p>
         <div class="eq-card">
           <span class="eq-label">Rendimientos isentrópicos y exergía del ciclo Rankine</span>
           $$h_4 = h_3 - \eta_{S,T}(h_3 - h_{4s}), \qquad h_2 = h_1 + \frac{v_{l,1}(P_2 - P_1)}{\eta_{S,B}}, \qquad \eta_{\text{ex}} = \frac{|\dot{W}_{\text{neta}}|}{\dot{Q}_H(1 - T_0/T_H)} = \frac{\eta_t}{\eta_C}$$
           $$\dot{W}_{p,T} = \dot{m}T_0(s_4-s_3), \qquad \dot{W}_{p,H} = T_0\!\left[\dot{m}(s_3-s_2)-\frac{\dot{Q}_H}{T_H}\right], \qquad \dot{W}_{p,L} = |\dot{Q}_L| - \dot{m}T_0(s_4-s_1)$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo resuelto — Ciclo Rankine simple real con bomba y turbina irreversibles</h3>
+            <span class="problem-points">Rankine real</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un ciclo Rankine simple opera entre $P_{\text{cond}} = 10\ \text{kPa}$ (líquido saturado a la salida del condensador, estado 1) y $P_{\text{cald}} = 8\ \text{MPa}$, con temperatura a la entrada de la turbina $T_3 = 500^\circ\text{C}$. Los rendimientos isentrópicos son $\eta_{S,T} = 0{,}85$ y $\eta_{S,B} = 0{,}80$. Calcula el trabajo de bomba $w_B$, el trabajo de turbina $w_T$, el título real $x_4$ y el rendimiento térmico $\eta_t$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Estados 1 y 2 (bomba, $P_1 = 10\ \text{kPa} \to P_2 = 8\,000\ \text{kPa}$):</strong> de tablas de agua saturada a $10\ \text{kPa}$: $h_1 = 191{,}8\ \text{kJ/kg}$, $v_{l,1} = 0{,}001010\ \text{m}^3/\text{kg}$.</p>
+            <p>$$w_{B,s} = v_{l,1}(P_2 - P_1) = 0{,}001010\,(8\,000 - 10) = 8{,}07\ \text{kJ/kg} \implies w_B = \frac{w_{B,s}}{\eta_{S,B}} = \frac{8{,}07}{0{,}80} = 10{,}09\ \text{kJ/kg}$$</p>
+            <p>$$h_2 = h_1 + w_B = 191{,}8 + 10{,}09 = 201{,}9\ \text{kJ/kg}$$</p>
+            <p><strong>2. Estados 3, 4s y 4 (turbina, $8\ \text{MPa}, 500^\circ\text{C} \to 10\ \text{kPa}$):</strong> de tablas de vapor sobrecalentado: $h_3 = 3\,398{,}3\ \text{kJ/kg}$, $s_3 = 6{,}7240\ \text{kJ/(kg}\cdot\text{K)}$. A $10\ \text{kPa}$: $s_l = 0{,}6493$, $s_v = 8{,}1502$, $h_l = 191{,}8$, $h_v = 2\,584{,}7$.</p>
+            <p>$$x_{4s} = \frac{s_3 - s_l}{s_v - s_l} = \frac{6{,}7240 - 0{,}6493}{8{,}1502 - 0{,}6493} = 0{,}8099 \implies h_{4s} = 191{,}8 + 0{,}8099\,(2\,584{,}7 - 191{,}8) = 2\,129{,}8\ \text{kJ/kg}$$</p>
+            <p>$$h_4 = h_3 - \eta_{S,T}(h_3 - h_{4s}) = 3\,398{,}3 - 0{,}85\,(3\,398{,}3 - 2\,129{,}8) = 2\,320{,}1\ \text{kJ/kg}$$</p>
+            <p>$$x_4 = \frac{h_4 - h_l}{h_v - h_l} = \frac{2\,320{,}1 - 191{,}8}{2\,584{,}7 - 191{,}8} = 0{,}8894$$</p>
+            <p><strong>3. Balances y rendimiento térmico:</strong></p>
+            <p>$$w_T = h_4 - h_3 = 2\,320{,}1 - 3\,398{,}3 = -1\,078{,}2\ \text{kJ/kg}, \qquad q_H = h_3 - h_2 = 3\,398{,}3 - 201{,}9 = 3\,196{,}4\ \text{kJ/kg}$$</p>
+            <div class="final-answer">$$w_B = 10{,}09\ \text{kJ/kg}, \quad w_T = -1\,078{,}2\ \text{kJ/kg}, \quad x_4 = 0{,}889, \quad \eta_t = \frac{1\,078{,}2 - 10{,}09}{3\,196{,}4} = 33{,}4\,\%$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Fíjate en que la irreversibilidad de la turbina ($\eta_{S,T}=0{,}85$) reduce $\eta_t$ desde el $39{,}3\,\%$ ideal al $33{,}4\,\%$, pero como efecto colateral <strong>aumenta el título de salida</strong> ($x_4 = 0{,}889 > x_{4s} = 0{,}810$) porque la fricción recalienta el vapor.</p>
+          </div>
         </div>
       </section>
 
@@ -133,7 +164,11 @@
         <h2 class="sec-title"><span class="sec-num">04</span> Ciclo Rankine regenerativo</h2>
 
         <h3 id="s4-1">4.1. Calentadores de agua de alimentación (CAA): abierto vs. cerrado</h3>
-        <p>La regeneración extrae una fracción $y$ de vapor parcialmente expandido en la turbina para precalentar el agua de alimentación antes de la caldera, elevando $\bar{T}_H$ y $\eta_t$:</p>
+        <p>La regeneración extrae una fracción $y$ de vapor parcialmente expandido en la turbina para precalentar el agua de alimentación antes de la caldera, elevando $\bar{T}_H$ y $\eta_t$. Existen dos tecnologías:</p>
+        <ul>
+          <li><strong>CAA abierto (de mezcla):</strong> el vapor extraído y el agua de alimentación se mezclan directamente a la misma presión $P_{\text{ext}}$ y salen como líquido saturado. Exige una bomba adicional aguas abajo, pero actúa además como <strong>desaireador</strong>.</li>
+          <li><strong>CAA cerrado (de superficie):</strong> es un intercambiador de carcasa y tubos donde las dos corrientes no se mezclan y operan a presiones distintas. El condensado del vapor extraído ($h_{\text{dren}}$, líquido saturado a $P_{\text{ext}}$) puede <em>bombearse hacia delante</em> hacia la línea principal o <em>drenarse en cascada hacia atrás</em> mediante una válvula de estrangulamiento ($h_{\text{sal,válv}} = h_{\text{dren}}$) hacia un CAA de menor presión o el condensador.</li>
+        </ul>
         <div class="eq-card">
           <span class="eq-label">Balances de masa y energía en calentadores (base $\dot{m}_{\text{cald}} = 1\ \text{kg/s}$)</span>
           $$\text{CAA abierto (mezcla):}\quad y\,h_{\text{vap}} + (1-y)h_{\text{agua,ent}} = h_{\text{liq.sat}} \implies y = \frac{h_{\text{liq.sat}} - h_{\text{agua,ent}}}{h_{\text{vap}} - h_{\text{agua,ent}}}$$
@@ -190,7 +225,8 @@ y &= 0{,}286 \\
       <!-- SECCIÓN 5 -->
       <section id="sec-5">
         <h2 class="sec-title"><span class="sec-num">05</span> Cogeneración, ciclos binarios y ORC</h2>
-        <p>En <strong>cogeneración</strong> se produce simultáneamente electricidad ($\dot{W}_{\text{neta}}$) y calor de proceso ($\dot{Q}_{\text{proc}}$), logrando factores de utilización del $70\text{--}85\,\%$. En <strong>ciclos binarios</strong> se acoplan dos fluidos (p. ej. Agua–R-717 o Mercurio–Agua), y en <strong>ORC</strong> se usa un fluido orgánico seco para aprovechar calor residual o geotermia ($80\text{--}300^\circ\text{C}$).</p>
+        <p>En <strong>cogeneración</strong> se produce simultáneamente electricidad ($\dot{W}_{\text{neta}}$) y calor de proceso ($\dot{Q}_{\text{proc}}$), logrando factores de utilización del $70\text{--}85\,\%$. Se emplean dos configuraciones: <em>turbina de contrapresión</em> (todo el vapor sale a la presión del proceso industrial, sin condensador) o <em>turbina de extracción-condensación</em> (permite variar independientemente la demanda eléctrica y térmica).</p>
+        <p>En <strong>ciclos binarios</strong> se acoplan dos fluidos (p. ej. Agua–R-717 o Mercurio–Agua), y en <strong>ORC (Organic Rankine Cycle)</strong> se usa un fluido orgánico «seco» (curva de vapor saturado con pendiente positiva $\mathrm{d}T/\mathrm{d}s > 0$ en el diagrama $T$-$s$) para aprovechar calor residual, biomasa o geotermia ($80\text{--}300^\circ\text{C}$) sin necesidad de sobrecalentamiento ni riesgo de condensación en turbina.</p>
 
         <div class="eq-card">
           <span class="eq-label">Rendimiento eléctrico vs. factor de utilización en cogeneración</span>
@@ -206,6 +242,14 @@ y &= 0{,}286 \\
           <details>
             <summary>2. ¿Por qué las grandes centrales combinan varios CAA cerrados con un único CAA abierto?</summary>
             <div class="quiz-ans">Porque cada CAA abierto exige una bomba adicional, pero tener un único CAA abierto permite que actúe como <strong>desaireador</strong> (elimina oxígeno disuelto que corroería la caldera).</div>
+          </details>
+          <details>
+            <summary>3. ¿Aumenta siempre el recalentamiento intermedio el rendimiento térmico $\eta_t$?</summary>
+            <div class="quiz-ans">No necesariamente: si la presión de recalentamiento es demasiado baja, la temperatura media de absorción en el recalentador puede ser inferior a $\bar{T}_H$ y reducir ligeramente $\eta_t$. Su función principal es <strong>aumentar el título de salida $x_6$</strong>; el óptimo suele situarse en $P_{\text{recal}} \approx 0{,}20\text{--}0{,}25\,P_{\text{cald}}$.</div>
+          </details>
+          <details>
+            <summary>4. ¿Por qué un fluido «seco» en un ciclo ORC no necesita sobrecalentamiento?</summary>
+            <div class="quiz-ans">Porque su curva de vapor saturado tiene pendiente positiva en $T$-$s$: al expandirse desde vapor saturado ($x=1$), el fluido entra automáticamente en la zona de vapor recalentado, evitando la formación de gotas en los álabes.</div>
           </details>
         </div>
       </section>

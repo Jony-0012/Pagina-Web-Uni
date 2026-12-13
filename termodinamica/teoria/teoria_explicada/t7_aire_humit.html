@@ -49,15 +49,16 @@
           <p>En cualquier equipo de climatización o torre de refrigeración el agua entra, condensa o se evapora, pero el flujo másico de <strong>aire seco</strong> ($\dot{m}_a$) permanece rigurosamente constante. Referir $\omega$, $h$ y $v$ a $1\ \text{kg}$ de aire seco simplifica todos los balances a restas directas.</p>
         </div>
 
+        <p>El aire húmedo se modela como una <strong>mezcla de dos gases ideales</strong> (aire seco de masa molar $M_a = 28{,}97\ \text{kg/kmol}$ y vapor de agua $M_v = 18{,}015\ \text{kg/kmol}$) que cumple la <strong>ley de Dalton</strong> ($P = P_a + P_v$). Como $n_v/n_a = P_v/P_a$, la razón másica de humedad absoluta resulta directamente:</p>
         <div class="eq-card">
           <span class="eq-label">Ecuaciones fundamentales del aire húmedo ($P = P_a + P_v$)</span>
-          $$\omega = \frac{m_v}{m_a} = 0{,}622\frac{P_v}{P - P_v}\ \left[\frac{\text{kg vapor}}{\text{kg a.s.}}\right], \qquad \phi = \frac{P_v}{P_{\text{sat}}(T)}, \qquad v = \frac{R_a T[\text{K}]}{P_a}\ (R_a = 0{,}287)$$
+          $$\omega = \frac{m_v}{m_a} = \frac{M_v}{M_a}\frac{P_v}{P_a} = 0{,}622\frac{P_v}{P - P_v}\ \left[\frac{\text{kg vapor}}{\text{kg a.s.}}\right], \qquad \phi = \frac{P_v}{P_{\text{sat}}(T)}, \qquad v = \frac{R_a T[\text{K}]}{P_a}\ (R_a = 0{,}287)$$
           $$h = h_a + \omega h_v \approx 1{,}005\,T[^\circ\text{C}] + \omega(2500{,}9 + 1{,}82\,T[^\circ\text{C}])\ \left[\frac{\text{kJ}}{\text{kg a.s.}}\right]$$
         </div>
 
         <ul>
           <li><strong>Temperatura de rocío ($T_r$):</strong> $T_{\text{sat}}(P_v)$ a $\omega = \text{cte}$ (inicio de condensación).</li>
-          <li><strong>Temperatura de bulbo húmedo ($T_{bh}$):</strong> coincide prácticamente con la saturación adiabática ($\omega_1 = \frac{c_{pa}(T_2-T_1)+\omega_2\Delta h_{lv2}}{h_{v1}-h_{l2}}$). Siempre se cumple $T_r \le T_{bh} \le T_{\text{seca}}$ (iguales solo si $\phi = 100\,\%$).</li>
+          <li><strong>Temperatura de bulbo húmedo ($T_{bh}$):</strong> coincide prácticamente con la saturación adiabática ($\omega_1 = \frac{c_{pa}(T_2-T_1)+\omega_2\Delta h_{lv2}}{h_{v1}-h_{l2}}$). Como el término $(\omega_2 - \omega_1)h_{l2}$ es muy pequeño, en la saturación adiabática se cumple $h_2 \approx h_1$, por lo que las líneas de $T_{bh} = \text{cte}$ son casi paralelas a las isoentálpicas. Siempre se cumple $T_r \le T_{bh} \le T_{\text{seca}}$ (iguales solo si $\phi = 100\,\%$).</li>
         </ul>
       </section>
 
@@ -103,6 +104,11 @@
           $$\text{Torre de refrigeración (reposición en balsa):}\quad \dot{m}_{l5} = \dot{m}_a(\omega_4 - \omega_3), \qquad \dot{m}_{l5}h_{l5} + \dot{m}_l(h_{l1}-h_{l2}) + \dot{m}_a(h_3-h_4) = 0$$
         </div>
 
+        <div class="box box-industry">
+          <div class="box-title">Límite físico de una torre de refrigeración: Rango y Acercamiento</div>
+          <p>En una torre de refrigeración evaporativa, el agua caliente se enfría principalmente por <strong>evaporación parcial</strong> (del orden del $1\text{--}2\,\%$ del caudal de agua). La temperatura mínima teórica que puede alcanzar el agua es la <strong>temperatura de bulbo húmedo del aire ambiente ($T_{bh}$)</strong>, no la temperatura seca. Se definen el <em>rango</em> ($T_{\text{agua,ent}} - T_{\text{agua,sal}}$) y el <em>acercamiento</em> o <em>approach</em> ($T_{\text{agua,sal}} - T_{bh,\text{ent}}$, típicamente $3\text{--}6^\circ\text{C}$).</p>
+        </div>
+
         <div class="problem-card">
           <div class="problem-header">
             <span class="problem-badge">Ejercicio</span>
@@ -140,6 +146,33 @@
           </div>
         </div>
 
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo adicional — Mezcla adiabática de dos corrientes de aire húmedo</h3>
+            <span class="problem-points">Mezcla adiabática</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>En una unidad de tratamiento de aire se mezclan adiabáticamente a $101{,}3\ \text{kPa}$ una corriente de aire exterior ($\dot{m}_{a1} = 2\ \text{kg a.s./s}$, $T_1 = 35^\circ\text{C}$, $\omega_1 = 0{,}020\ \text{kg/kg a.s.}$) con aire recirculado ($\dot{m}_{a2} = 6\ \text{kg a.s./s}$, $T_2 = 22^\circ\text{C}$, $\omega_2 = 0{,}008\ \text{kg/kg a.s.}$). Calcula $\omega_3$, $h_3$ y $T_3$ de la mezcla.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Entalpías de las corrientes 1 y 2 ($h = 1{,}005\,T + \omega(2\,500{,}9 + 1{,}82\,T)$):</strong></p>
+            <p>$$h_1 = 1{,}005(35) + 0{,}020\,(2\,500{,}9 + 1{,}82 \cdot 35) = 35{,}18 + 51{,}29 = 86{,}47\ \text{kJ/kg a.s.}$$</p>
+            <p>$$h_2 = 1{,}005(22) + 0{,}008\,(2\,500{,}9 + 1{,}82 \cdot 22) = 22{,}11 + 20{,}33 = 42{,}44\ \text{kJ/kg a.s.}$$</p>
+            <p><strong>2. Balances de masa de aire seco, agua y energía ($\dot{m}_{a3} = 2 + 6 = 8\ \text{kg a.s./s}$):</strong></p>
+            <p>$$\omega_3 = \frac{\dot{m}_{a1}\omega_1 + \dot{m}_{a2}\omega_2}{\dot{m}_{a3}} = \frac{2\,(0{,}020) + 6\,(0{,}008)}{8} = 0{,}0110\ \text{kg/kg a.s.}$$</p>
+            <p>$$h_3 = \frac{\dot{m}_{a1}h_1 + \dot{m}_{a2}h_2}{\dot{m}_{a3}} = \frac{2\,(86{,}47) + 6\,(42{,}44)}{8} = 53{,}45\ \text{kJ/kg a.s.}$$</p>
+            <p><strong>3. Temperatura seca de la mezcla ($T_3$):</strong> despejando $T_3$ de $h_3 = 1{,}005\,T_3 + \omega_3(2\,500{,}9 + 1{,}82\,T_3)$:</p>
+            <div class="final-answer">$$\omega_3 = 0{,}0110\ \text{kg/kg a.s.}, \qquad h_3 = 53{,}45\ \text{kJ/kg a.s.}, \qquad T_3 = \frac{53{,}45 - 0{,}0110 \cdot 2\,500{,}9}{1{,}005 + 0{,}0110 \cdot 1{,}82} = 25{,}3^\circ\text{C}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>En el diagrama psicrométrico, el estado 3 se sitúa exactamente sobre el segmento recto que une 1 y 2, dividiéndolo en la proporción $1/4$ desde 2 hacia 1 (porque $\dot{m}_{a1}/\dot{m}_{a3} = 2/8 = 0{,}25$).</p>
+          </div>
+        </div>
+
         <div class="quiz-block">
           <h4>Autoevaluación rápida — Tema 7</h4>
           <details>
@@ -149,6 +182,14 @@
           <details>
             <summary>2. En una mezcla adiabática de dos corrientes, ¿se pueden sumar directamente los caudales volumétricos $\dot{V}_1 + \dot{V}_2$?</summary>
             <div class="quiz-ans"><strong>No.</strong> Primero hay que convertir a caudales másicos de aire seco ($\dot{m}_a = \dot{V}/v$), sumar $\dot{m}_{a3} = \dot{m}_{a1} + \dot{m}_{a2}$, y al final calcular $\dot{V}_3 = \dot{m}_{a3} v_3$.</div>
+          </details>
+          <details>
+            <summary>3. ¿Por qué una torre de refrigeración puede enfriar agua por debajo de la temperatura seca del aire ambiente?</summary>
+            <div class="quiz-ans">Porque el enfriamiento se produce por <strong>evaporación</strong> de una pequeña fracción del agua; el límite físico inferior es la <strong>temperatura de bulbo húmedo ($T_{bh}$)</strong> del aire, que en climas secos es mucho menor que $T_{\text{seca}}$.</div>
+          </details>
+          <details>
+            <summary>4. ¿Qué ocurre cuando se enfría aire húmedo por debajo de su temperatura de rocío $T_r$?</summary>
+            <div class="quiz-ans">El aire alcanza la saturación ($\phi = 100\,\%$) en $T_r$ y a partir de ahí comienza a <strong>condensar agua líquida</strong>, descendiendo a lo largo de la curva de saturación ($\omega$ disminuye).</div>
           </details>
         </div>
       </section>

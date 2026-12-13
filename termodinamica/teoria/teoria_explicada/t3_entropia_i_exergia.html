@@ -18,14 +18,24 @@
     </div>
 
     <ul class="toc-list">
-      <li><a href="#sec-1">1. Balance de entropía en VC</a></li>
-      <li><a href="#sec-2">2. Rendimientos isentrópicos ($\eta$)</a></li>
+      <li>
+        <a href="#sec-1">1. Balance de entropía en VC</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Ecuaciones $T\mathrm{d}s$ y gases ideales</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Rendimientos isentrópicos ($\eta$)</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Ejemplo: compresor adiabático de aire</a></li>
+        </ul>
+      </li>
       <li>
         <a href="#sec-3">3. Exergía, Gouy-Stodola y $\eta_{\text{ex}}$</a>
         <ul class="toc-sub">
-          <li><a href="#s3-1">3.1 Exergía de flujo y balance</a></li>
+          <li><a href="#s3-1">3.1 Exergía de flujo, cerrada y deducción</a></li>
           <li><a href="#s3-2">3.2 Rendimiento exergético por equipo</a></li>
-          <li><a href="#s3-3">3.3 Ejemplos resueltos (P24 y P26)</a></li>
+          <li><a href="#s3-3">3.3 Ejemplos resueltos (turbina e intercambiador)</a></li>
         </ul>
       </li>
       <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
@@ -62,6 +72,20 @@
           $$\text{General tasas:}\quad \Delta\dot{S}_{\text{uni}} = \frac{\mathrm{d}S_{vc}}{\mathrm{d}t} + \sum\dot{m}_s s_s - \sum\dot{m}_e s_e - \sum\frac{\dot{Q}_j}{T_{\text{ent},j}} \ge 0$$
           $$\text{FEE (1 ent., 1 sal.):}\quad \Delta\dot{S}_{\text{uni}} = \dot{m}(s_2 - s_1) - \frac{\dot{Q}}{T_{\text{ent}}} \ge 0 \qquad (\text{adiab. rev.: } s_2 = s_1;\ \text{real: } s_2 > s_1)$$
           $$\text{Transitorio finito:}\quad \Delta S_{\text{uni}} = (m_f s_f - m_i s_i) + m_s s_s - m_e s_e - \frac{Q}{T_{\text{ent}}} \ge 0$$
+        </div>
+
+        <h3 id="s1-1">1.1. Ecuaciones de Gibbs ($T\mathrm{d}s$), gases ideales y líquidos incompresibles</h3>
+        <p>Para evaluar $s_2 - s_1$ cuando no disponemos de tablas de vapor, partimos de las dos relaciones diferenciales de Gibbs (válidas para cualquier sustancia pura en equilibrio): $T\mathrm{d}s = \mathrm{d}u + P\mathrm{d}v = \mathrm{d}h - v\mathrm{d}P$. Integrándolas obtenemos:</p>
+        <div class="eq-card">
+          <span class="eq-label">Variación de entropía en gases ideales ($c_p, c_v$ constantes) y sustancias incompresibles</span>
+          $$\text{Gas ideal:}\quad s_2 - s_1 = c_p\ln\frac{T_2}{T_1} - R\ln\frac{P_2}{P_1} = c_v\ln\frac{T_2}{T_1} + R\ln\frac{v_2}{v_1}$$
+          $$\text{Gas ideal isentrópico }(s_2=s_1)\text{:}\quad \frac{T_{2s}}{T_1} = \left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}{\gamma}} = \left(\frac{v_1}{v_2}\right)^{\gamma-1}$$
+          $$\text{Líquido o sólido incompresible }(v=\text{cte},\ \mathrm{d}u=c\,\mathrm{d}T)\text{:}\quad s_2 - s_1 = c\ln\frac{T_2}{T_1}$$
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">Fuentes principales de irreversibilidad ($\Delta\dot{S}_{\text{uni}} > 0$)</div>
+          <p>En problemas de examen las irreversibilidades provienen de: (1) <strong>fricción mecánica o viscosa</strong> en turbinas, compresores y conductos; (2) <strong>transferencia de calor con salto térmico finito $\Delta T$</strong> (calderas, intercambiadores); (3) <strong>estrangulamiento en válvulas</strong> ($h_2=h_1$, $P_2<P_1 \implies s_2 > s_1$); y (4) <strong>mezclado</strong> de corrientes a distinta $T$, $P$ o composición.</p>
         </div>
       </section>
 
@@ -116,6 +140,35 @@
         <div class="eq-card">
           <span class="eq-label">Rendimientos isentrópicos (exclusivos de equipos adiabáticos, siempre $0 < \eta < 1$)</span>
           $$\eta_T = \frac{h_2 - h_1}{h_{2s} - h_1} = \frac{h_1 - h_2}{h_1 - h_{2s}}, \qquad \eta_C = \frac{h_{2s} - h_1}{h_2 - h_1}, \qquad \eta_B = \frac{v(P_2 - P_1)}{h_2 - h_1}, \qquad \eta_{\text{tobera}} = \frac{h_2 - h_1}{h_{2s} - h_1} \approx \frac{v_2^2}{v_{2s}^2}$$
+          $$\text{En gases ideales con } c_p \text{ constante:}\quad \eta_T = \frac{T_1 - T_2}{T_1 - T_{2s}}, \qquad \eta_C = \frac{T_{2s} - T_1}{T_2 - T_1}$$
+        </div>
+
+        <h3 id="s2-1">2.1. Ejemplo resuelto: compresor adiabático de aire</h3>
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Compresor adiabático de aire: $T_2$, $\dot{W}_C$, $\Delta\dot{S}_{\text{uni}}$ y $\dot{W}_{\text{perd}}$</h3>
+            <span class="problem-points">Gas ideal + $\eta_C$</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un compresor adiabático comprime $\dot{m} = 2\ \text{kg/s}$ de aire (gas ideal, $c_p = 1{,}005\ \text{kJ/(kg}\cdot\text{K)}$, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$, $\gamma = 1{,}4$) desde $P_1 = 100\ \text{kPa}$ y $T_1 = 300\ \text{K}$ hasta $P_2 = 600\ \text{kPa}$. Si su rendimiento isentrópico es $\eta_C = 0{,}82$ y el ambiente está a $T_0 = 300\ \text{K}$, calcula $T_2$, la potencia consumida $\dot{W}_C$, la generación de entropía $\Delta\dot{S}_{\text{uni}}$ y el trabajo perdido $\dot{W}_{\text{perd}}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Temperatura isentrópica $T_{2s}$:</strong> con $T_1 = 300\ \text{K}$, $P_2/P_1 = 6$ y $\gamma = 1{,}4$:</p>
+            <p>$$T_{2s} = T_1\left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}{\gamma}} = 300 \cdot 6^{\frac{0{,}4}{1{,}4}} = 300 \cdot 1{,}6685 = 500{,}6\ \text{K}$$</p>
+            <p><strong>2. Temperatura real $T_2$ y potencia consumida (criterio ETSEIB $\dot{W}_C > 0$):</strong> de $\eta_C = (T_{2s}-T_1)/(T_2-T_1)$:</p>
+            <p>$$T_2 = T_1 + \frac{T_{2s} - T_1}{\eta_C} = 300 + \frac{500{,}6 - 300}{0{,}82} = 544{,}6\ \text{K}\ (271{,}5^\circ\text{C})$$</p>
+            <p>$$\dot{W}_C = \dot{m}\,c_p\,(T_2 - T_1) = 2 \cdot 1{,}005 \cdot (544{,}6 - 300) = +491{,}6\ \text{kW}$$</p>
+            <p><strong>3. Generación de entropía y trabajo perdido (adiabático, $\dot{Q}=0$):</strong></p>
+            <p>$$\Delta\dot{S}_{\text{uni}} = \dot{m}\left(c_p\ln\frac{T_2}{T_1} - R\ln\frac{P_2}{P_1}\right) = 2\left(1{,}005\ln\frac{544{,}6}{300} - 0{,}287\ln 6\right) = 2\,(0{,}5992 - 0{,}5142) = 0{,}170\ \text{kW/K} > 0$$</p>
+            <div class="final-answer">$$T_2 = 544{,}6\ \text{K}, \qquad \dot{W}_C = +491{,}6\ \text{kW}, \qquad \dot{W}_{\text{perd}} = T_0\,\Delta\dot{S}_{\text{uni}} = 300 \cdot 0{,}170 = 51{,}0\ \text{kW}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Las irreversibilidades obligan a consumir $491{,}6 - 403{,}2 = 88{,}4\ \text{kW}$ extra respecto al compresor isentrópico, pero el trabajo perdido por Gouy-Stodola es $51{,}0\ \text{kW}$ (menor que $88{,}4\ \text{kW}$) porque el aire sale más caliente ($544{,}6\ \text{K}$ vs. $500{,}6\ \text{K}$) y conserva parte de esa energía como exergía térmica.</p>
+          </div>
         </div>
       </section>
 
@@ -123,13 +176,14 @@
       <section id="sec-3">
         <h2 class="sec-title"><span class="sec-num">03</span> Exergía, Gouy-Stodola y rendimiento exergético</h2>
 
-        <h3 id="s3-1">3.1. Exergía de flujo, trabajo maximal y Teorema de Gouy-Stodola</h3>
-        <p>La <strong>exergía</strong> mide la <em>calidad</em> de la energía: el máximo trabajo útil obtenible al llevar un sistema reversiblemente hasta el <strong>estado muerto</strong> $(T_0, P_0)$.</p>
+        <h3 id="s3-1">3.1. Exergía de flujo, exergía cerrada y deducción de Gouy-Stodola</h3>
+        <p>La <strong>exergía</strong> mide la <em>calidad</em> de la energía: el máximo trabajo útil obtenible al llevar un sistema reversiblemente hasta el <strong>estado muerto</strong> $(T_0, P_0)$ en equilibrio térmico y mecánico con el entorno. Combinando el Primer Principio en FEE con el Segundo Principio multiplicado por $T_0$ ($\dot{Q}_0 = T_0[\sum\dot{m}_s s_s - \sum\dot{m}_e s_e - \sum\dot{Q}_j/T_j - \Delta\dot{S}_{\text{uni}}]$) se obtiene directamente el balance de exergía y el <strong>Teorema de Gouy-Stodola</strong> ($\dot{W}_{\text{perd}} = T_0\,\Delta\dot{S}_{\text{uni}}$).</p>
 
         <div class="eq-card">
-          <span class="eq-label">Exergía de trabajo, calor, flujo y Teorema de Gouy-Stodola (FEE)</span>
+          <span class="eq-label">Exergía de trabajo, calor, flujo, sistema cerrado y Teorema de Gouy-Stodola</span>
           $$E_x(W) = |W|, \qquad E_x(Q) = |Q|\left(1 - \frac{T_0}{T}\right), \qquad E_x(Q_0) = 0$$
-          $$e_{x,i} = (h_i - h_0) - T_0(s_i - s_0) + \frac{c_i^2}{2} + gz_i, \qquad W_{\text{maximal},1\to 2} = m(e_{x,2} - e_{x,1})$$
+          $$\text{Flujo (abierto):}\quad e_{x,i} = (h_i - h_0) - T_0(s_i - s_0) + \frac{c_i^2}{2} + gz_i, \qquad W_{\text{maximal},1\to 2} = m(e_{x,2} - e_{x,1})$$
+          $$\text{Sistema cerrado:}\quad e_{x,\text{cerr}} = (u - u_0) + P_0(v - v_0) - T_0(s - s_0) + \frac{c^2}{2} + gz$$
           $$\sum |E_{x,\text{entradas}}| - \sum |E_{x,\text{salidas}}| = \Delta E_{x,\text{perd}} = W_{\text{perd}} = T_0\,\Delta S_{\text{uni}} \ge 0$$
         </div>
 
@@ -215,6 +269,34 @@
           </div>
         </div>
 
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo adicional — Intercambiador adiabático: $\Delta\dot{S}_{\text{uni}}$, $\dot{W}_{\text{perd}}$ y $\eta_{\text{ex}}$</h3>
+            <span class="problem-points">Intercambiador + Exergía</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>En un intercambiador adiabático a presión constante, una corriente caliente de aceite ($\dot{m}_c = 2\ \text{kg/s}$, $c_c = 2{,}1\ \text{kJ/(kg}\cdot\text{K)}$) entra a $T_{1c} = 450\ \text{K}$ y sale a $T_{2c} = 350\ \text{K}$, calentando agua líquida ($c_f = 4{,}18\ \text{kJ/(kg}\cdot\text{K)}$) que entra a $T_{1f} = 300\ \text{K}$ y sale a $T_{2f} = 340\ \text{K}$. Con $T_0 = 300\ \text{K}$, calcula $\dot{m}_f$, $\dot{W}_{\text{perd}}$ y $\eta_{\text{ex,int}}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Flujo másico de agua (1.er Principio en intercambiador adiabático):</strong></p>
+            <p>$$\dot{m}_c c_c (T_{1c} - T_{2c}) = \dot{m}_f c_f (T_{2f} - T_{1f}) \implies \dot{m}_f = \frac{2 \cdot 2{,}1 \cdot (450 - 350)}{4{,}18 \cdot (340 - 300)} = \frac{420}{167{,}2} = 2{,}512\ \text{kg/s}$$</p>
+            <p><strong>2. Generación de entropía y trabajo perdido (líquidos incompresibles $\Delta s = c\ln(T_2/T_1)$):</strong></p>
+            <p>$$\Delta\dot{S}_{\text{uni}} = \dot{m}_c c_c \ln\frac{T_{2c}}{T_{1c}} + \dot{m}_f c_f \ln\frac{T_{2f}}{T_{1f}} = 4{,}2\ln\frac{350}{450} + 10{,}50\ln\frac{340}{300} = -1{,}0555 + 1{,}3141 = 0{,}2586\ \text{kW/K}$$</p>
+            <p>$$\dot{W}_{\text{perd}} = T_0\,\Delta\dot{S}_{\text{uni}} = 300 \cdot 0{,}2586 = 77{,}58\ \text{kW}$$</p>
+            <p><strong>3. Variación de exergía de cada corriente y rendimiento exergético:</strong></p>
+            <p>$$\Delta\dot{E}_{x,c} = \dot{m}_c c_c \left[(T_{1c}-T_{2c}) - T_0\ln\frac{T_{1c}}{T_{2c}}\right] = 420 - 300\,(1{,}0555) = 103{,}35\ \text{kW}\ (\text{cedida})$$</p>
+            <p>$$\Delta\dot{E}_{x,f} = \dot{m}_f c_f \left[(T_{2f}-T_{1f}) - T_0\ln\frac{T_{2f}}{T_{1f}}\right] = 420 - 300\,(1{,}3141) = 25{,}77\ \text{kW}\ (\text{ganada})$$</p>
+            <div class="final-answer">$$\dot{m}_f = 2{,}512\ \text{kg/s}, \qquad \dot{W}_{\text{perd}} = 77{,}58\ \text{kW}, \qquad \eta_{\text{ex,int}} = \frac{\Delta\dot{E}_{x,f}}{\Delta\dot{E}_{x,c}} = \frac{25{,}77}{103{,}35} = 0{,}249\ (24{,}9\,\%)$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Comprobación exacta: $\Delta\dot{E}_{x,c} - \Delta\dot{E}_{x,f} = 103{,}35 - 25{,}77 = 77{,}58\ \text{kW} = \dot{W}_{\text{perd}}$. Aunque el rendimiento energético del intercambiador adiabático es del $100\,\%$, su rendimiento exergético es solo del $24{,}9\,\%$ debido al gran salto de temperatura entre el aceite ($450\to 350\ \text{K}$) y el agua ($300\to 340\ \text{K}$).</p>
+          </div>
+        </div>
+
         <div class="quiz-block">
           <h4>Autoevaluación rápida — Tema 3</h4>
           <details>
@@ -224,6 +306,14 @@
           <details>
             <summary>2. ¿Cuál es la diferencia entre $\dot{W}_{\text{iso}}$ y $\dot{W}_{\text{maximal}}$?</summary>
             <div class="quiz-ans">$\dot{W}_{\text{iso}}$ es el trabajo adiabático reversible entre $1$ y $2s$ ($s_{2s}=s_1$); $\dot{W}_{\text{maximal}}$ es el trabajo reversible entre $1$ y el estado real $2$ intercambiando calor con el ambiente $T_0$.</div>
+          </details>
+          <details>
+            <summary>3. ¿Puede ser negativa la exergía de una corriente de fluido $e_x$?</summary>
+            <div class="quiz-ans">No para una sustancia pura en equilibrio con el estado muerto: $e_x \ge 0$ siempre (incluso si $T < T_0$ o $P < P_0$, porque cualquier desequilibrio respecto al ambiente permite extraer trabajo con una máquina térmica o una turbina de vacío).</div>
+          </details>
+          <details>
+            <summary>4. ¿Por qué un intercambiador adiabático tiene $\eta_{\text{energético}} = 100\,\%$ pero $\eta_{\text{ex}} < 100\,\%$?</summary>
+            <div class="quiz-ans">Porque la energía se conserva (1.er Principio), pero la transferencia de calor a través de un salto finito $\Delta T > 0$ genera entropía y degrada la calidad de la energía (destruye exergía según el 2.º Principio).</div>
           </details>
         </div>
       </section>

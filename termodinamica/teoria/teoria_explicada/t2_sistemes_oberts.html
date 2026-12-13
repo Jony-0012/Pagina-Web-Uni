@@ -18,18 +18,25 @@
     </div>
 
     <ul class="toc-list">
-      <li><a href="#sec-1">1. Volumen de control y entalpía</a></li>
+      <li>
+        <a href="#sec-1">1. Volumen de control y entalpía</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Trabajo de flujo y criterio de signos</a></li>
+        </ul>
+      </li>
       <li>
         <a href="#sec-2">2. Régimen permanente (FEE) y equipos</a>
         <ul class="toc-sub">
-          <li><a href="#s2-1">2.1 Los 6 equipos estacionarios</a></li>
-          <li><a href="#s2-2">2.2 Ejemplos resueltos FEE</a></li>
+          <li><a href="#s2-0">2.1 Trabajo reversible $\int v\,\mathrm{d}P$ y Joule-Thomson</a></li>
+          <li><a href="#s2-1">2.2 Los 6 equipos estacionarios</a></li>
+          <li><a href="#s2-2">2.3 Ejemplos resueltos FEE</a></li>
         </ul>
       </li>
       <li>
         <a href="#sec-3">3. Flujo transitorio (llenado/vaciado)</a>
         <ul class="toc-sub">
-          <li><a href="#s3-1">3.1 Ejemplos resueltos transitorios</a></li>
+          <li><a href="#s3-0">3.1 Llenado con $m_i \neq 0$ y vaciado adiabático</a></li>
+          <li><a href="#s3-1">3.2 Ejemplos resueltos transitorios</a></li>
         </ul>
       </li>
       <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
@@ -56,15 +63,27 @@
       <section id="sec-1">
         <h2 class="sec-title"><span class="sec-num">01</span> Volumen de control, masa y Primer Principio</h2>
 
+        <h3 id="s1-1">1.1. Deducción del trabajo de flujo, entalpía y criterio de signos</h3>
+        <p>En un sistema cerrado (masa de control), la frontera es impermeable y solo la cruzan calor y trabajo. En un <strong>sistema abierto</strong> o <strong>volumen de control (VC)</strong>, además existe flujo de materia a través de las secciones de entrada y salida. Para empujar una porción de fluido de masa $\delta m$ y volumen $\delta V = v\,\delta m$ a través de una sección de área $A$ contra una presión $P$, el fluido aguas arriba debe ejercer una fuerza $F = P A$ a lo largo de una distancia $\Delta x = \delta V / A$, realizando un <strong>trabajo de flujo</strong>:</p>
+        <div class="eq-card">
+          <span class="eq-label">Origen de la entalpía en sistemas abiertos</span>
+          $$\delta W_{\text{flujo}} = F\,\Delta x = (PA)\left(\frac{v\,\delta m}{A}\right) = (Pv)\,\delta m \implies e_{\text{total, flujo}} = u + Pv + \frac{\vec{v}^2}{2} + gz = h + \frac{\vec{v}^2}{2} + gz$$
+        </div>
+
         <div class="box box-physics">
           <div class="box-title">Regla de oro: energía interna $u$ vs. entalpía $h = u + Pv$</div>
-          <p>Para introducir una porción de fluido dentro de un <strong>volumen de control (VC)</strong> hace falta empujarlo con un trabajo de flujo $e_{\text{flujo}} = Pv$. Por eso, toda corriente que <strong>cruza la frontera</strong> transporta <strong>entalpía</strong> $h = u + Pv$ (más energía cinética $\vec{v}^2/2$ y potencial $gz$), mientras que la masa <strong>almacenada dentro</strong> del VC lleva <strong>energía interna</strong> $u$.</p>
+          <p>Toda corriente que <strong>cruza la frontera</strong> del volumen de control transporta <strong>entalpía</strong> $h = u + Pv$ (más energía cinética $\vec{v}^2/2$ y potencial $gz$), mientras que la masa <strong>almacenada dentro</strong> del VC lleva únicamente <strong>energía interna</strong> $u$ (no requiere trabajo de flujo para estar allí).</p>
         </div>
 
         <div class="eq-card">
           <span class="eq-label">Balances de masa y energía en un Volumen de Control (criterio ETSEIB: $\dot{Q}>0$ entra, $\dot{W}>0$ entra)</span>
           $$\sum_e \dot{m}_e - \sum_s \dot{m}_s = \frac{\mathrm{d}m_{vc}}{\mathrm{d}t}, \qquad \dot{m} = \rho A\vec{v} = \frac{A\vec{v}}{v} = \frac{\dot{V}}{v}$$
           $$\sum_s \dot{m}_s\left(h_s + \frac{\vec{v}_s^2}{2} + gz_s\right) - \sum_e \dot{m}_e\left(h_e + \frac{\vec{v}_e^2}{2} + gz_e\right) = \dot{Q} + \dot{W} - \frac{\mathrm{d}E_{vc}}{\mathrm{d}t}$$
+        </div>
+
+        <div class="box box-error">
+          <div class="box-title">Cuidado con el criterio de signos (ETSEIB vs. Shapiro/Moran)</div>
+          <p>En la ETSEIB se adopta el criterio egoísta (IUPAC): todo lo que <strong>entra</strong> al sistema es positivo ($\dot{Q}>0$, $\dot{W}>0$) y todo lo que <strong>sale</strong> es negativo ($\dot{Q}<0$, $\dot{W}<0$), por lo que el balance es $\dot{Q} + \dot{W}$. En libros como Moran &amp; Shapiro se usa el criterio de máquinas térmicas ($\dot{W}>0$ cuando sale), donde el balance es $\dot{Q} - \dot{W}$. <strong>Indica siempre tu criterio</strong> al empezar un problema.</p>
         </div>
 
         <div class="box box-exam">
@@ -77,9 +96,21 @@
       <section id="sec-2">
         <h2 class="sec-title"><span class="sec-num">02</span> Régimen permanente (FEE) y equipos estacionarios</h2>
 
-        <p>En <strong>Flujo y Estado Estacionario (FEE)</strong> ($\frac{\mathrm{d}m_{vc}}{\mathrm{d}t}=0$, $\frac{\mathrm{d}E_{vc}}{\mathrm{d}t}=0$), para 1 entrada y 1 salida con $\Delta e_c \approx \Delta e_p \approx 0$ queda $\dot{m}(h_s - h_e) = \dot{Q} + \dot{W}$. Para un dispositivo <strong>reversible</strong> (bomba, compresor o turbina) con $\Delta e_c = \Delta e_p = 0$, $w_{\text{rev}} = \int_1^2 v\,\mathrm{d}P$, que para un líquido incompresible se reduce a $w_{\text{rev}} = v(P_2 - P_1)$.</p>
+        <h3 id="s2-0">2.1. Trabajo reversible de flujo estacionario ($\int v\,\mathrm{d}P$) y efecto Joule-Thomson</h3>
+        <p>En <strong>Flujo y Estado Estacionario (FEE)</strong> ($\frac{\mathrm{d}m_{vc}}{\mathrm{d}t}=0$, $\frac{\mathrm{d}E_{vc}}{\mathrm{d}t}=0$), para 1 entrada y 1 salida en forma diferencial tenemos $\delta q + \delta w = \mathrm{d}h + \mathrm{d}e_c + \mathrm{d}e_p$. Si el proceso es <strong>internamente reversible</strong>, la segunda ecuación de Gibbs establece $\delta q_{\text{rev}} = T\mathrm{d}s = \mathrm{d}h - v\mathrm{d}P$. Sustituyendo en el Primer Principio, el término $\mathrm{d}h$ se cancela:</p>
+        <div class="eq-card">
+          <span class="eq-label">Trabajo reversible en flujo estacionario (1 entrada, 1 salida, criterio ETSEIB)</span>
+          $$w_{\text{rev}} = \int_1^2 v\,\mathrm{d}P + \Delta e_c + \Delta e_p \qquad \xrightarrow[\text{incompresible } (v = \text{cte})]{\Delta e_c = \Delta e_p = 0} \qquad w_{\text{rev, bomba}} = v\,(P_2 - P_1)$$
+        </div>
 
-        <h3 id="s2-1">2.1. Los 6 equipos estacionarios clave</h3>
+        <div class="box box-industry">
+          <div class="box-title">¿Por qué comprimir un líquido cuesta ~100 veces menos que comprimir un gas?</div>
+          <p>Como $w_{\text{rev}} = \int v\,\mathrm{d}P$, el trabajo es proporcional al volumen específico $v$. Para elevar agua líquida ($v \approx 0{,}001\ \text{m}^3/\text{kg}$) en $\Delta P = 10\ \text{MPa}$ bastan $\approx 10\ \text{kJ/kg}$; para elevar vapor ($v \sim 0{,}1\ \text{m}^3/\text{kg}$) la misma $\Delta P$ requiere del orden de $1\,000\ \text{kJ/kg}$. Por eso en las centrales térmicas se condensa el vapor antes de bombearlo.</p>
+        </div>
+
+        <p>En una <strong>válvula de estrangulamiento</strong> ($h_2 = h_1$, caída de presión $\Delta P < 0$), el cambio de temperatura viene gobernado por el <strong>coeficiente de Joule-Thomson</strong> $\mu_{JT} = \left(\frac{\partial T}{\partial P}\right)_h$. En un <strong>gas ideal</strong>, $h = h(T) \implies \mu_{JT} = 0$ y la temperatura no varía ($T_2 = T_1$). En un <strong>gas real o mezcla bifásica</strong>, si $\mu_{JT} > 0$ el fluido se enfría al expandirse (refrigeración); si $\mu_{JT} < 0$ (por encima de la temperatura de inversión, como ocurre con el $\text{H}_2$ o el $\text{He}$ a temperatura ambiente), el gas se <em>calienta</em> al estrangularse.</p>
+
+        <h3 id="s2-1">2.2. Los 6 equipos estacionarios clave</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -129,7 +160,7 @@
           </table>
         </div>
 
-        <h3 id="s2-2">2.2. Ejemplos resueltos FEE</h3>
+        <h3 id="s2-2">2.3. Ejemplos resueltos FEE</h3>
         <div class="problem-card">
           <div class="problem-header">
             <span class="problem-badge">Ejercicio</span>
@@ -183,6 +214,32 @@ x_2 &= \frac{h_2 - h_l}{h_v - h_l} = \frac{243{,}65 - 170{,}65}{385{,}12 - 170{,
             <p>La expansión isentálpica en válvula evapora instantáneamente un $34\,\%$ del refrigerante (<em>flash gas</em>) para enfriar el resto hasta $-22{,}3^\circ\text{C}$ sin necesidad de trabajo mecánico: es el corazón de cualquier frigorífico.</p>
           </div>
         </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo adicional — Tobera convergente adiabática de aire</h3>
+            <span class="problem-points">Tobera + Continuidad</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Aire (gas ideal, $c_p = 1{,}005\ \text{kJ/(kg}\cdot\text{K)}$, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$) entra en una tobera adiabática a $P_1 = 300\ \text{kPa}$, $T_1 = 200^\circ\text{C}$ y $\vec{v}_1 = 30\ \text{m/s}$ con un flujo másico $\dot{m} = 1{,}5\ \text{kg/s}$, y sale a $P_2 = 100\ \text{kPa}$ y $T_2 = 110^\circ\text{C}$. Calcula la velocidad de salida $\vec{v}_2$ y el área de la sección de salida $A_2$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Balance de energía en tobera adiabática ($\dot{Q}=0$, $\dot{W}=0$, $\Delta e_p \approx 0$):</strong></p>
+            <p>$$(h_2 - h_1) + \frac{\vec{v}_2^2 - \vec{v}_1^2}{2} = 0 \implies \vec{v}_2 = \sqrt{2\,c_p\,(T_1 - T_2) + \vec{v}_1^2}$$</p>
+            <p>Atención a las unidades: $c_p = 1\,005\ \text{J/(kg}\cdot\text{K)}$ para que coincida con $\text{m}^2/\text{s}^2$. Con $T_1 = 200^\circ\text{C}$, $T_2 = 110^\circ\text{C}$ ($\Delta T = 90\ \text{K}$) y $\vec{v}_1 = 30\ \text{m/s}$:</p>
+            <p>$$\vec{v}_2 = \sqrt{2 \cdot 1\,005 \cdot (200 - 110) + 30^2} = \sqrt{180\,900 + 900} = 426{,}4\ \text{m/s}$$</p>
+            <p><strong>2. Volumen específico y área de salida (ecuación de continuidad $\dot{m} = A_2 \vec{v}_2 / v_2$):</strong> con $T_2 = 110 + 273{,}15 = 383{,}15\ \text{K}$ y $P_2 = 100\ \text{kPa}$:</p>
+            <p>$$v_2 = \frac{R\,T_2}{P_2} = \frac{0{,}287 \cdot 383{,}15}{100} = 1{,}0996\ \text{m}^3/\text{kg}$$</p>
+            <div class="final-answer">$$\vec{v}_2 = 426{,}4\ \text{m/s}, \qquad A_2 = \frac{\dot{m}\,v_2}{\vec{v}_2} = \frac{1{,}5 \cdot 1{,}0996}{426{,}4} = 3{,}87 \times 10^{-3}\ \text{m}^2 = 38{,}7\ \text{cm}^2$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La tobera convierte entalpía (energía térmica y de presión) en energía cinética. El error más común de examen es olvidar multiplicar $c_p$ por $1\,000$ al pasar de $\text{kJ/kg}$ a $\text{J/kg} = \text{m}^2/\text{s}^2$, lo que daría una velocidad $\sqrt{1000}\approx 31{,}6$ veces menor.</p>
+          </div>
+        </div>
       </section>
 
       <!-- SECCIÓN 3 -->
@@ -197,7 +254,13 @@ x_2 &= \frac{h_2 - h_l}{h_v - h_l} = \frac{243{,}65 - 170{,}65}{385{,}12 - 170{,
           $$\text{Llenado rígido adiabático vacío }(m_i=0, Q=0, W=0)\text{:}\quad u_f = h_e \quad (\text{en gas ideal: } T_f = \gamma T_e)$$
         </div>
 
-        <h3 id="s3-1">3.1. Ejemplo resuelto de llenado transitorio</h3>
+        <h3 id="s3-0">3.1. Llenado con masa inicial ($m_i \neq 0$) y vaciado adiabático</h3>
+        <ul>
+          <li><strong>Llenado rígido adiabático con masa inicial ($m_i > 0$, $m_s = 0$, $Q = W = 0$):</strong> como $m_e = m_f - m_i$, el balance de energía queda $m_f u_f - m_i u_i = (m_f - m_i)h_e$. Si además el fluido es un gas ideal con calores específicos constantes, $m_f T_f - m_i T_i = \gamma(m_f - m_i)T_e$.</li>
+          <li><strong>Vaciado adiabático reversible de un depósito rígido ($m_e = 0$, $Q = W = 0$):</strong> la masa que permanece dentro del depósito se expande adiabática y reversiblemente (isoentrópicamente) al empujar hacia fuera a la masa que sale. Por tanto, el estado del gas remanente cumple $s_f = s_i$; para un gas ideal, $T_f = T_i\,(P_f/P_i)^{(\gamma-1)/\gamma}$, es decir, el gas dentro del depósito se <strong>enfría</strong>.</li>
+        </ul>
+
+        <h3 id="s3-1">3.2. Ejemplos resueltos de flujo transitorio</h3>
         <div class="problem-card">
           <div class="problem-header">
             <span class="problem-badge">Ejercicio</span>
@@ -223,6 +286,31 @@ x_2 &= \frac{h_2 - h_l}{h_v - h_l} = \frac{243{,}65 - 170{,}65}{385{,}12 - 170{,
           </div>
         </div>
 
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo adicional — Vaciado adiabático reversible de un depósito de aire</h3>
+            <span class="problem-points">Vaciado transitorio</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un depósito rígido y aislado de $V = 0{,}5\ \text{m}^3$ contiene aire (gas ideal, $\gamma = 1{,}4$, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$) a $P_i = 1\,000\ \text{kPa}$ y $T_i = 300\ \text{K}$. Se abre una válvula hasta que la presión desciende a $P_f = 200\ \text{kPa}$. Suponiendo expansión isoentrópica del aire remanente, calcula $T_f$ y la masa de aire escapada $m_s$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Temperatura final (expansión isoentrópica del gas que permanece en el depósito):</strong></p>
+            <p>$$T_f = T_i\left(\frac{P_f}{P_i}\right)^{\frac{\gamma-1}{\gamma}} = 300\left(\frac{200}{1\,000}\right)^{\frac{0{,}4}{1{,}4}} = 300 \cdot (0{,}2)^{0{,}2857} = 189{,}4\ \text{K}\ (-83{,}7^\circ\text{C})$$</p>
+            <p><strong>2. Masas inicial y final (ley de gases ideales $m = PV/(RT)$):</strong></p>
+            <p>$$m_i = \frac{P_i V}{R T_i} = \frac{1\,000 \cdot 0{,}5}{0{,}287 \cdot 300} = 5{,}807\ \text{kg}, \qquad m_f = \frac{P_f V}{R T_f} = \frac{200 \cdot 0{,}5}{0{,}287 \cdot 189{,}4} = 1{,}840\ \text{kg}$$</p>
+            <p><strong>3. Masa escapada (balance de masa $m_s = m_i - m_f$):</strong></p>
+            <div class="final-answer">$$T_f = 189{,}4\ \text{K}\ (-83{,}7^\circ\text{C}), \qquad m_s = m_i - m_f = 5{,}807 - 1{,}840 = 3{,}967\ \text{kg}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Al vaciar un depósito presurizado, el gas que queda dentro realiza trabajo de expansión para expulsar al que sale, por lo que su temperatura cae drásticamente (es el motivo por el que una bombona de aire comprimido o un spray se enfrían en la mano al descargarlos).</p>
+          </div>
+        </div>
+
         <div class="quiz-block">
           <h4>Autoevaluación rápida — Tema 2</h4>
           <details>
@@ -232,6 +320,14 @@ x_2 &= \frac{h_2 - h_l}{h_v - h_l} = \frac{243{,}65 - 170{,}65}{385{,}12 - 170{,
           <details>
             <summary>2. En un cilindro-pistón que se expande a presión constante $P_{\text{ext}}$, ¿qué signo tiene el trabajo $W$ en el criterio ETSEIB?</summary>
             <div class="quiz-ans">$W = -P_{\text{ext}}(V_f - V_i) < 0$, porque al expandirse el sistema realiza trabajo sobre el entorno (sale trabajo).</div>
+          </details>
+          <details>
+            <summary>3. ¿Por qué en un gas ideal una válvula de estrangulamiento no cambia la temperatura?</summary>
+            <div class="quiz-ans">Porque el proceso es isentálpico ($h_2 = h_1$) y en un gas ideal la entalpía depende exclusivamente de la temperatura ($h = h(T)$), luego $T_2 = T_1$ ($\mu_{JT} = 0$).</div>
+          </details>
+          <details>
+            <summary>4. ¿Qué ocurre con la temperatura del gas en un llenado adiabático frente a un vaciado adiabático?</summary>
+            <div class="quiz-ans">En el llenado se <strong>calienta</strong> (el trabajo de flujo $P_e v_e$ entra y se transforma en energía interna); en el vaciado se <strong>enfría</strong> (el gas remanente realiza trabajo de expansión para expulsar al que sale).</div>
           </details>
         </div>
       </section>

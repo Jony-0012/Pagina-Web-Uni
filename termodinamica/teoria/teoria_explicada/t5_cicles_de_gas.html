@@ -47,17 +47,53 @@
       <section id="sec-1">
         <h2 class="sec-title"><span class="sec-num">01</span> Motores alternativos: Otto, Diesel, Dual y Stirling</h2>
 
-        <p>Bajo las <strong>hipótesis de aire estándar frío</strong> ($k=1{,}4$, $c_p \approx 1{,}005$, $c_v \approx 0{,}718$, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$), con relación de compresión $r = V_1/V_2$ y relación de combustión $r_c = V_3/V_2$:</p>
+        <p>En los motores de combustión interna alternativos, la complejidad de la combustión se modela mediante las <strong>hipótesis de aire estándar frío</strong>: (1) el fluido es aire tratado como gas ideal con $k=1{,}4$, $c_p = 1{,}005\ \text{kJ/(kg}\cdot\text{K)}$, $c_v = 0{,}718\ \text{kJ/(kg}\cdot\text{K)}$, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$ constantes; (2) todos los procesos son internamente reversibles; y (3) la combustión y el escape se sustituyen por aportes/cesiones de calor en ciclo cerrado.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ciclo</th><th>$1\to 2$ (Compresión)</th><th>$2\to 3$ (Aporte $q_H$)</th><th>$3\to 4$ (Expansión)</th><th>$4\to 1$ (Cesión $q_L$)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Otto</strong> (encendido chispa)</td><td>Isentrópica ($r = V_1/V_2$)</td><td>Isócora ($q_H = c_v(T_3-T_2)$)</td><td>Isentrópica</td><td>Isócora ($q_L = c_v(T_1-T_4)$)</td></tr>
+              <tr><td><strong>Diesel</strong> (autoencendido)</td><td>Isentrópica ($r = V_1/V_2$)</td><td>Isobara ($q_H = c_p(T_3-T_2)$, $r_c=T_3/T_2$)</td><td>Isentrópica</td><td>Isócora ($q_L = c_v(T_1-T_4)$)</td></tr>
+              <tr><td><strong>Stirling</strong> (regenerador ideal)</td><td>Isoterma ($T_L$)</td><td>Isócora (regeneración)</td><td>Isoterma ($T_H$)</td><td>Isócora (regeneración)</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <div class="eq-card">
-          <span class="eq-label">Rendimientos térmicos de Otto, Diesel, Dual y Stirling</span>
+          <span class="eq-label">Rendimientos térmicos y Presión Media Efectiva (PME)</span>
           $$\eta_{\text{Otto}} = 1 - \frac{1}{r^{k-1}}, \qquad \eta_{\text{Diesel}} = 1 - \frac{1}{r^{k-1}}\left[\frac{r_c^k - 1}{k(r_c - 1)}\right], \qquad \eta_{\text{Stirling}} = 1 - \frac{T_L}{T_H}$$
-          $$\eta_{\text{Dual}} = 1 - \frac{1}{r^{k-1}}\left[\frac{r_p r_c^k - 1}{(r_p - 1) + k\,r_p(r_c - 1)}\right]$$
+          $$\eta_{\text{Dual}} = 1 - \frac{1}{r^{k-1}}\left[\frac{r_p r_c^k - 1}{(r_p - 1) + k\,r_p(r_c - 1)}\right], \qquad \text{PME} = \frac{|w_{\text{neto}}|}{v_1 - v_2}$$
         </div>
 
         <div class="box box-exam">
           <div class="box-title">Comparación clave Otto vs. Diesel</div>
           <p>A <strong>igual relación de compresión $r$</strong>, $\eta_{\text{Otto}} > \eta_{\text{Diesel}}$ porque el corchete del Diesel es $> 1$. Sin embargo, en la práctica el Diesel comprime solo aire (sin riesgo de detonación) y opera con $r = 14\text{--}22$ frente a $r = 8\text{--}10$ en gasolina, logrando un rendimiento real superior.</p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo resuelto — Ciclo de Otto estándar de aire frío</h3>
+            <span class="problem-points">Otto + PME</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un ciclo de Otto ideal tiene una relación de compresión $r = 9$. Al inicio de la compresión (estado 1), $P_1 = 100\ \text{kPa}$ y $T_1 = 300\ \text{K}$. Durante la combustión isócora se aportan $q_H = 800\ \text{kJ/kg}$. Calcula la temperatura máxima $T_3$, el rendimiento $\eta_{\text{Otto}}$, el trabajo neto $|w_{\text{neto}}|$ y la presión media efectiva ($\text{PME}$).</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Estados 2 y 3 (compresión isentrópica y aporte isócoro):</strong> con $r=9$, $k=1{,}4$, $c_v = 0{,}718\ \text{kJ/(kg}\cdot\text{K)}$:</p>
+            <p>$$T_2 = T_1\,r^{k-1} = 300 \cdot 9^{0{,}4} = 722{,}5\ \text{K}, \qquad T_3 = T_2 + \frac{q_H}{c_v} = 722{,}5 + \frac{800}{0{,}718} = 1\,836{,}7\ \text{K}$$</p>
+            <p><strong>2. Rendimiento y trabajo neto:</strong></p>
+            <p>$$\eta_{\text{Otto}} = 1 - \frac{1}{r^{k-1}} = 1 - \frac{1}{9^{0{,}4}} = 0{,}5848\ (58{,}5\,\%), \qquad |w_{\text{neto}}| = \eta_{\text{Otto}}\,q_H = 0{,}5848 \cdot 800 = 467{,}8\ \text{kJ/kg}$$</p>
+            <p><strong>3. Presión media efectiva ($\text{PME}$):</strong> con $v_1 = RT_1/P_1 = (0{,}287 \cdot 300)/100 = 0{,}861\ \text{m}^3/\text{kg}$ y $v_2 = v_1/r = 0{,}0957\ \text{m}^3/\text{kg}$:</p>
+            <div class="final-answer">$$T_3 = 1\,836{,}7\ \text{K}, \qquad \eta_{\text{Otto}} = 58{,}5\,\%, \qquad \text{PME} = \frac{467{,}8}{0{,}861 - 0{,}0957} = 611{,}3\ \text{kPa}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La $\text{PME}$ representa la presión constante ficticia que, actuando sobre el pistón durante toda la carrera de expansión, produciría el mismo trabajo neto que el ciclo real. Permite comparar motores de distinta cilindrada.</p>
+          </div>
         </div>
       </section>
 
@@ -119,10 +155,37 @@
       <!-- SECCIÓN 3 -->
       <section id="sec-3">
         <h2 class="sec-title"><span class="sec-num">03</span> Turborreactor (propulsión aérea)</h2>
-        <p>En un turborreactor la turbina produce exactamente el trabajo del compresor ($w_T = w_C \implies T_3 - T_4 = T_2 - T_1$) y el resto de la energía se expande en la tobera hasta $P_5 = P_a$ para generar empuje $F = \dot{m}(v_5 - v_a)$:</p>
+        <p>En un turborreactor la turbina produce exactamente el trabajo necesario para accionar el compresor ($w_T = w_C \implies T_3 - T_4 = T_2 - T_1$) y los gases salen de la turbina a una presión $P_4 > P_a$ todavía elevada. Esa presión residual se expande en una tobera hasta $P_5 = P_a$ para acelerar los gases a $v_5 \gg v_a$ y generar empuje $F = \dot{m}(v_5 - v_a)$:</p>
         <div class="eq-card">
           <span class="eq-label">Ecuaciones del turborreactor (¡$c_p$ en $\text{J/(kg}\cdot\text{K)}$ con $v$ en $\text{m/s}$!)</span>
           $$\text{Difusor }(a\to 1)\text{:}\quad T_1 = T_a + \frac{v_a^2}{2c_p}, \qquad \text{Eje:}\quad T_3 - T_4 = T_2 - T_1, \qquad \text{Tobera }(4\to 5)\text{:}\quad v_5 = \sqrt{2c_p(T_4 - T_5)}$$
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo resuelto — Turborreactor ideal en crucero</h3>
+            <span class="problem-points">Propulsión aérea</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un turborreactor ideal vuela a $v_a = 250\ \text{m/s}$ en aire a $T_a = 240\ \text{K}$ y $P_a = 40\ \text{kPa}$. La relación de presiones del compresor es $r_p = P_2/P_1 = 10$ y la temperatura a la entrada de la turbina es $T_3 = 1\,400\ \text{K}$. Calcula la velocidad de escape $v_5$ y el empuje específico $F/\dot{m}$ ($k=1{,}4$, $c_p = 1\,005\ \text{J/(kg}\cdot\text{K)}$).</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Difusor isentrópico ($a\to 1$):</strong></p>
+            <p>$$T_1 = T_a + \frac{v_a^2}{2c_p} = 240 + \frac{250^2}{2 \cdot 1\,005} = 271{,}1\ \text{K}, \qquad P_1 = P_a\left(\frac{T_1}{T_a}\right)^{\frac{k}{k-1}} = 40\left(\frac{271{,}1}{240}\right)^{3{,}5} = 61{,}2\ \text{kPa}$$</p>
+            <p><strong>2. Compresor ($1\to 2$) y turbina ($3\to 4$):</strong> $P_2 = r_p P_1 = 612\ \text{kPa}$.</p>
+            <p>$$T_2 = T_1\,r_p^{\frac{k-1}{k}} = 271{,}1 \cdot 10^{0{,}2857} = 523{,}4\ \text{K} \implies T_4 = T_3 - (T_2 - T_1) = 1\,400 - (523{,}4 - 271{,}1) = 1\,147{,}7\ \text{K}$$</p>
+            <p>$$P_4 = P_3\left(\frac{T_4}{T_3}\right)^{\frac{k}{k-1}} = 612\left(\frac{1\,147{,}7}{1\,400}\right)^{3{,}5} = 305{,}4\ \text{kPa}$$</p>
+            <p><strong>3. Tobera isentrópica ($4\to 5$ hasta $P_5 = P_a = 40\ \text{kPa}$):</strong></p>
+            <p>$$T_5 = T_4\left(\frac{P_5}{P_4}\right)^{\frac{k-1}{k}} = 1\,147{,}7\left(\frac{40}{305{,}4}\right)^{0{,}2857} = 642{,}2\ \text{K}$$</p>
+            <div class="final-answer">$$v_5 = \sqrt{2c_p(T_4 - T_5)} = \sqrt{2 \cdot 1\,005 \cdot (1\,147{,}7 - 642{,}2)} = 1\,008\ \text{m/s}, \qquad \frac{F}{\dot{m}} = v_5 - v_a = 758\ \text{N/(kg/s)}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Observa que $P_4 = 305{,}4\ \text{kPa} \gg P_a = 40\ \text{kPa}$: la turbina solo consume la mitad de la presión disponible, dejando un enorme salto de presión para acelerar el chorro en la tobera hasta más de $1\,000\ \text{m/s}$.</p>
+          </div>
         </div>
       </section>
 
@@ -140,9 +203,33 @@
       <section id="sec-5">
         <h2 class="sec-title"><span class="sec-num">05</span> Brayton avanzado: regeneración, interenfriamiento y recalentamiento</h2>
         <ul>
-          <li><strong>Regeneración ($T_4 > T_2$):</strong> precalienta el aire con gases de escape ($\eta_{\text{reg}} = \frac{T_x - T_2}{T_4 - T_2}$). Con regenerador ideal ($\eta_{\text{reg}}=1$): $\eta_{t,\text{reg,ideal}} = 1 - \frac{T_1}{T_3}r_p^{(k-1)/k}$ (¡al subir $r_p$, $\eta_t$ <em>disminuye</em>!).</li>
-          <li><strong>Interenfriamiento / Recalentamiento:</strong> presión intermedia óptima $P_i = \sqrt{P_{\text{baja}}\cdot P_{\text{alta}}}$. Por sí solos aumentan $w_{\text{neto}}$ pero suelen <em>empeorar</em> $\eta_t$; combinados con un regenerador disparan el rendimiento.</li>
+          <li><strong>Regeneración ($T_4 > T_2$):</strong> precalienta el aire con gases de escape ($\eta_{\text{reg}} = \frac{T_x - T_2}{T_4 - T_2}$, donde $T_x$ es la temperatura a la salida del regenerador hacia la cámara de combustión). Reduce $q_H = c_p(T_3 - T_x)$ sin alterar $w_{\text{neto}}$. Con regenerador ideal ($\eta_{\text{reg}}=1$): $\eta_{t,\text{reg,ideal}} = 1 - \frac{T_1}{T_3}r_p^{(k-1)/k}$ (¡al subir $r_p$, $\eta_t$ <em>disminuye</em>!).</li>
+          <li><strong>Interenfriamiento / Recalentamiento:</strong> dividir la compresión en dos etapas con interenfriamiento hasta $T_1$ reduce $w_C$; dividir la expansión con recalentamiento hasta $T_3$ aumenta $|w_T|$. La presión intermedia óptima es la media geométrica $P_i = \sqrt{P_{\text{baja}}\cdot P_{\text{alta}}}$. Por sí solos aumentan $w_{\text{neto}}$ pero suelen <em>empeorar</em> $\eta_t$; combinados con un regenerador disparan el rendimiento (en el límite de infinitas etapas, el ciclo tiende al ciclo de Ericsson con $\eta = 1 - T_1/T_3$).</li>
         </ul>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo resuelto — Efecto de añadir un regenerador al Brayton real (P5)</h3>
+            <span class="problem-points">Regeneración</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Al ciclo Brayton real de la Actividad P5 ($T_1 = 300\ \text{K}$, $T_{2r} = 649{,}0\ \text{K}$, $T_3 = 1\,400\ \text{K}$, $T_{4r} = 860{,}1\ \text{K}$) se le añade un regenerador con efectividad $\eta_{\text{reg}} = 0{,}80$. Comprueba si es viable y calcula el nuevo rendimiento térmico $\eta_{t,\text{reg}}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Viabilidad:</strong> como $T_{4r} = 860{,}1\ \text{K} > T_{2r} = 649{,}0\ \text{K}$, los gases de escape están más calientes que el aire del compresor y la regeneración es viable.</p>
+            <p><strong>2. Temperatura a la salida del regenerador ($T_x$):</strong> de $\eta_{\text{reg}} = (T_x - T_{2r})/(T_{4r} - T_{2r})$:</p>
+            <p>$$T_x = T_{2r} + \eta_{\text{reg}}(T_{4r} - T_{2r}) = 649{,}0 + 0{,}80\,(860{,}1 - 649{,}0) = 817{,}9\ \text{K}$$</p>
+            <p><strong>3. Nuevo rendimiento térmico ($w_{\text{neto}}$ no cambia, $q_H$ disminuye):</strong></p>
+            <div class="final-answer">$$\eta_{t,\text{reg}} = \frac{(T_3 - T_{4r}) - (T_{2r} - T_1)}{T_3 - T_x} = \frac{539{,}9 - 349{,}0}{1\,400 - 817{,}9} = \frac{190{,}9}{582{,}1} = 32{,}8\,\%\quad (\text{antes } 25{,}4\,\%)$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>El regenerador ahorra un $22{,}5\,\%$ de combustible para la misma potencia neta, elevando $\eta_t$ en $+7{,}4$ puntos porcentuales.</p>
+          </div>
+        </div>
 
         <div class="quiz-block">
           <h4>Autoevaluación rápida — Tema 5</h4>
@@ -153,6 +240,14 @@
           <details>
             <summary>2. ¿Por qué interenfriamiento y recalentamiento sin regenerador suelen bajar $\eta_t$?</summary>
             <div class="quiz-ans">Porque el aire sale más frío del compresor (exige más calor a baja temperatura) y los gases salen más calientes de la turbina (se desperdicia más calor al escape), rebajando la temperatura media de aporte.</div>
+          </details>
+          <details>
+            <summary>3. ¿Por qué un ciclo combinado Gas–Vapor supera el $60\,\%$ de rendimiento?</summary>
+            <div class="quiz-ans">Porque combina la alta temperatura de absorción de la turbina de gas ($T_3 \sim 1\,400\text{--}1\,600^\circ\text{C}$) con la baja temperatura de cesión del condensador de vapor ($T_{\text{cond}} \sim 30^\circ\text{C}$), aprovechando los gases de escape en la HRSG.</div>
+          </details>
+          <details>
+            <summary>4. ¿Qué relación de presiones maximiza el trabajo neto en un ciclo Brayton ideal?</summary>
+            <div class="quiz-ans">$r_{p,w_{\text{máx}}} = (T_3/T_1)^{\frac{k}{2(k-1)}}$, que corresponde a la condición $T_2 = T_4 = \sqrt{T_1 T_3}$.</div>
           </details>
         </div>
       </section>

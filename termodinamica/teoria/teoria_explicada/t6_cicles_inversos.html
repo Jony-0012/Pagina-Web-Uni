@@ -45,18 +45,24 @@
       <!-- SECCIÓN 1 -->
       <section id="sec-1">
         <h2 class="sec-title"><span class="sec-num">01</span> Fundamentos y Ciclo de Carnot Inverso</h2>
-        <p>Un ciclo inverso consume trabajo $|\dot{W}_{\text{neto}}|$ para extraer calor $\dot{Q}_L$ de un foco frío ($T_L$) y ceder $|\dot{Q}_H| = \dot{Q}_L + |\dot{W}_{\text{neto}}|$ a un foco caliente ($T_H$). La eficiencia se mide en valor absoluto mediante el <strong>COP</strong>:</p>
+        <p>Un ciclo inverso consume trabajo $|\dot{W}_{\text{neto}}|$ para extraer calor $\dot{Q}_L$ de un foco frío ($T_L$) y ceder $|\dot{Q}_H| = \dot{Q}_L + |\dot{W}_{\text{neto}}|$ a un foco caliente ($T_H$). La eficiencia se mide en valor absoluto mediante el <strong>COP</strong> (<em>Coefficient of Performance</em>). En refrigeración industrial también es habitual expresar la capacidad frigorífica en <strong>toneladas de refrigeración</strong> ($1\ \text{TR} = 3{,}517\ \text{kW}$).</p>
         <div class="eq-card">
           <span class="eq-label">COP general y límite de Carnot ($T_L, T_H$ en Kelvin)</span>
           $$\text{COP}_R = \frac{\dot{Q}_L}{|\dot{W}_{\text{neto}}|}, \qquad \text{COP}_{BC} = \frac{|\dot{Q}_H|}{|\dot{W}_{\text{neto}}|} = \text{COP}_R + 1 > 1$$
           $$\text{COP}_{R,\text{Carnot}} = \frac{T_L}{T_H - T_L}, \qquad \text{COP}_{BC,\text{Carnot}} = \frac{T_H}{T_H - T_L}$$
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">Selección de refrigerantes y normativa F-Gas</div>
+          <p>Un buen refrigerante debe tener $P_{\text{evap}} > P_{\text{atm}}$ (para evitar entradas de aire), $P_{\text{cond}}$ moderada, alto calor latente $h_{lv}$, no ser tóxico ni inflamable (cuando es posible) y tener bajo impacto ambiental: <strong>ODP = 0</strong> (sin daño al ozono) y bajo <strong>GWP</strong> (potencial de calentamiento global). Los HFC clásicos como el R-134a ($\text{GWP}=1430$) se están sustituyendo por HFO (R-1234yf), hidrocarburos (R-290 propano), amoníaco (R-717, industrial) y $\text{CO}_2$ (R-744, ciclos transcríticos).</p>
         </div>
       </section>
 
       <!-- SECCIÓN 2 -->
       <section id="sec-2">
         <h2 class="sec-title"><span class="sec-num">02</span> Ciclo por compresión de vapor (ideal y real)</h2>
-        <p>Sustituye la compresión bifásica de Carnot por <strong>compresión seca</strong> ($x_1 = 1$, $1\to 2$) y la turbina por una <strong>válvula isentálpica</strong> ($3\to 4$, $h_4 = h_3$). En el diagrama $P\text{-}h$, la condensación y evaporación son horizontales, la válvula es vertical y las anchuras son directamente $q_L$, $|q_H|$ y $w_C$.</p>
+        <p>Sustituye la compresión bifásica de Carnot por <strong>compresión seca</strong> ($x_1 = 1$, $1\to 2$, evitando golpes de líquido en el compresor) y la turbina por una <strong>válvula isentálpica</strong> ($3\to 4$, $h_4 = h_3$, mucho más barata y fiable aunque introduce irreversibilidad). En el diagrama $P\text{-}h$, la condensación y evaporación son horizontales, la válvula es vertical y las anchuras son directamente $q_L = h_1 - h_4$, $|q_H| = h_2 - h_3$ y $w_C = h_2 - h_1$.</p>
+        <p>En la práctica se introducen dos modificaciones habituales: (1) <strong>subenfriamiento</strong> a la salida del condensador ($3 \to 3'$), que reduce el título tras la válvula $x_4$ y <em>siempre aumenta el COP</em>; y (2) ligero <strong>recalentamiento</strong> a la salida del evaporador ($1 \to 1'$), que protege al compresor frente a gotas líquidas (aunque aumenta ligeramente $v_1$ y $w_C$).</p>
 
         <figure>
           <svg viewBox="0 0 460 190" width="440" height="184" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama P-h del ciclo de refrigeración por compresión de vapor">
@@ -130,6 +136,11 @@
       <!-- SECCIÓN 3 -->
       <section id="sec-3">
         <h2 class="sec-title"><span class="sec-num">03</span> Sistemas avanzados: multietapa, 2 evaporadores y cascada</h2>
+        <p>Cuando el salto de temperaturas $T_H - T_L$ es muy grande (congelación industrial, $-40^\circ\text{C}$ a $-80^\circ\text{C}$), un ciclo simple sufre una relación de presiones $P_{\text{cond}}/P_{\text{evap}}$ excesiva (bajo rendimiento volumétrico y sobrecalentamiento del compresor). Se resuelven con dos arquitecturas:</p>
+        <ul>
+          <li><strong>Compresión multietapa con cámara flash:</strong> el refrigerante se expande primero hasta una presión intermedia $P_i \approx \sqrt{P_{\text{evap}}P_{\text{cond}}}$ en una cámara separadora (<em>flash</em>). El vapor flash ($x_6\dot{m}_{\text{cond}}$) se desvía directamente a la aspiración del compresor de alta (enfriando la descarga del compresor de baja), mientras que solo el líquido saturado ($(1-x_6)\dot{m}_{\text{cond}}$) pasa a la segunda válvula y al evaporador.</li>
+          <li><strong>Ciclo en cascada:</strong> acopla dos ciclos independientes con <em>distintos refrigerantes</em> mediante un intercambiador intermedio (condensador del ciclo inferior B = evaporador del ciclo superior A), permitiendo elegir un fluido óptimo para cada rango de temperaturas.</li>
+        </ul>
         <div class="eq-card">
           <span class="eq-label">Balances clave en ciclos avanzados de refrigeración</span>
           $$\text{Multietapa (cámara flash a }P_i=\sqrt{P_{\text{evap}}P_{\text{cond}}}\text{):}\quad \dot{m}_{\text{flash}} = x_6\dot{m}_{\text{cond}}, \qquad \dot{m}_{\text{evap}} = (1-x_6)\dot{m}_{\text{cond}}, \qquad h_3 = (1-x_6)h_2 + x_6 h_7$$
@@ -147,6 +158,33 @@
           $$w_{\text{aux}} = w_C - w_T = c_p\big[(T_2-T_1) - (T_3-T_4)\big], \qquad \text{COP}_R = \frac{T_1-T_4}{(T_2-T_1)-(T_3-T_4)}, \qquad \text{COP}_{BC} = \frac{T_2-T_3}{(T_2-T_1)-(T_3-T_4)}$$
         </div>
 
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo resuelto — Ciclo de Brayton inverso real para refrigeración de aire</h3>
+            <span class="problem-points">Brayton inverso</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un ciclo de refrigeración de Brayton inverso con aire ($k=1{,}4$, $c_p = 1{,}005\ \text{kJ/(kg}\cdot\text{K)}$) opera con relación de presiones $r_p = 4$. El aire entra al compresor a $T_1 = 270\ \text{K}$ y entra a la turbina a $T_3 = 310\ \text{K}$. Si $\eta_C = 0{,}80$ y $\eta_T = 0{,}85$, calcula $T_2$, $T_4$, el efecto frigorífico $q_L$, el trabajo neto $w_{\text{aux}}$ y el $\text{COP}_R$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Compresor ($1\to 2$):</strong> con $r_p^{(k-1)/k} = 4^{0{,}2857} = 1{,}4860$:</p>
+            <p>$$T_{2s} = T_1\,r_p^{\frac{k-1}{k}} = 270 \cdot 1{,}4860 = 401{,}2\ \text{K} \implies T_2 = T_1 + \frac{T_{2s} - T_1}{\eta_C} = 270 + \frac{401{,}2 - 270}{0{,}80} = 434{,}0\ \text{K}$$</p>
+            <p><strong>2. Turbina ($3\to 4$):</strong></p>
+            <p>$$T_{4s} = \frac{T_3}{r_p^{(k-1)/k}} = \frac{310}{1{,}4860} = 208{,}6\ \text{K} \implies T_4 = T_3 - \eta_T(T_3 - T_{4s}) = 310 - 0{,}85\,(310 - 208{,}6) = 223{,}8\ \text{K}$$</p>
+            <p><strong>3. Balances y $\text{COP}_R$:</strong></p>
+            <p>$$q_L = c_p(T_1 - T_4) = 1{,}005\,(270 - 223{,}8) = 46{,}4\ \text{kJ/kg}$$</p>
+            <p>$$w_{\text{aux}} = c_p\big[(T_2 - T_1) - (T_3 - T_4)\big] = 1{,}005\big[(434{,}0 - 270) - (310 - 223{,}8)\big] = 1{,}005\,(164{,}0 - 86{,}2) = 78{,}2\ \text{kJ/kg}$$</p>
+            <div class="final-answer">$$T_2 = 434{,}0\ \text{K}, \qquad T_4 = 223{,}8\ \text{K}\ (-49{,}4^\circ\text{C}), \qquad \text{COP}_R = \frac{46{,}4}{78{,}2} = 0{,}593$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>El $\text{COP}_R$ de un Brayton inverso suele ser menor que $1$ (muy inferior al de compresión de vapor), pero en aviación se prefiere por su <strong>ligereza, compacidad</strong> y porque utiliza el propio aire de sangrado del motor sin refrigerantes tóxicos ni inflamables.</p>
+          </div>
+        </div>
+
         <div class="quiz-block">
           <h4>Autoevaluación rápida — Tema 6</h4>
           <details>
@@ -156,6 +194,14 @@
           <details>
             <summary>2. ¿Qué dos ventajas aporta el subenfriamiento a la salida del condensador?</summary>
             <div class="quiz-ans">Aumenta el efecto frigorífico $q_L$ sin aumentar $w_C$ (mejorando siempre el COP) y evita la formación de burbujas de vapor antes de la válvula de expansión.</div>
+          </details>
+          <details>
+            <summary>3. ¿Por qué una bomba de calor siempre consume menos electricidad que una estufa de resistencia?</summary>
+            <div class="quiz-ans">Porque una resistencia convierte $1\ \text{kW}$ eléctrico en $1\ \text{kW}$ térmico ($\text{COP}=1$), mientras que una bomba de calor además bombea calor $\dot{Q}_L$ del exterior, cumpliendo $\text{COP}_{BC} = \text{COP}_R + 1 > 1$ (típicamente $3\text{--}5$).</div>
+          </details>
+          <details>
+            <summary>4. ¿Qué ocurre con el $\text{COP}_R$ si baja la temperatura del evaporador $T_L$?</summary>
+            <div class="quiz-ans">Disminuye significativamente, porque aumenta el salto térmico $T_H - T_L$ y la relación de presiones $P_{\text{cond}}/P_{\text{evap}}$, exigiendo más trabajo específico de compresión.</div>
           </details>
         </div>
       </section>
