@@ -63,14 +63,9 @@
       colProfessor: "Professorat",
       colAudio: "Àudio",
       colAudios: "Àudios",
-      colVideo: "Vídeo",
-      colVideos: "Vídeos",
       sgGemini: "Teoria Gemini",
       sgProfessor: "Teoria professorat",
       sgAudios: "Àudios",
-      sgVideos: "Vídeos",
-      btnPlayVideo: "Reproduir",
-      btnOpenYoutube: "YouTube",
       btnListenAudio: "Escoltar àudio",
       closeModal: "Tancar",
       themeToggleToDark: "Activar mode fosc",
@@ -160,14 +155,9 @@
       colProfessor: "Profesorado",
       colAudio: "Audio",
       colAudios: "Audios",
-      colVideo: "Vídeo",
-      colVideos: "Vídeos",
       sgGemini: "Teoría Gemini",
       sgProfessor: "Teoría profesorado",
       sgAudios: "Audios",
-      sgVideos: "Vídeos",
-      btnPlayVideo: "Reproducir",
-      btnOpenYoutube: "YouTube",
       btnListenAudio: "Escuchar audio",
       closeModal: "Cerrar",
       themeToggleToDark: "Activar modo oscuro",
@@ -686,7 +676,6 @@
     if (sg.id === "teoria_explicada") return tr.sgGemini;
     if (sg.id === "teoria_professorat") return tr.sgProfessor;
     if (sg.id === "audios") return tr.sgAudios;
-    if (sg.id === "videos") return tr.sgVideos;
     if (sg.title === "General") return tr.generalGroup;
     return sg.title;
   }
@@ -1620,14 +1609,13 @@
 
     const sidebarBlocksHtml = blocksMeta
       .map((b) => {
-        const hasPlaylist = b.id === "multimedia" && Boolean(subj.multimedia?.youtubePlaylistId);
-        const count = (subj.stats[b.id] || 0) + (hasPlaylist ? 1 : 0);
+        const count = subj.stats[b.id] || 0;
         const isActive = b.id === activeBlockMeta.id;
         const label = b.label[state.lang] || b.label.ca;
         return `
           <button
             type="button"
-            class="block-nav-btn ${isActive ? "active" : ""} ${count === 0 && b.id !== "multimedia" ? "is-empty" : ""}"
+            class="block-nav-btn ${isActive ? "active" : ""} ${count === 0 ? "is-empty" : ""}"
             data-block-id="${escapeHtml(b.id)}"
           >
             <span class="block-nav-main">
@@ -1642,8 +1630,7 @@
 
     const mobileTabsHtml = blocksMeta
       .map((b) => {
-        const hasPlaylist = b.id === "multimedia" && Boolean(subj.multimedia?.youtubePlaylistId);
-        const count = (subj.stats[b.id] || 0) + (hasPlaylist ? 1 : 0);
+        const count = subj.stats[b.id] || 0;
         const isActive = b.id === activeBlockMeta.id;
         const label = b.label[state.lang] || b.label.ca;
         return `
@@ -1782,63 +1769,16 @@
 
       const blockHeadingIcon = getBlockIcon(activeBlockMeta.id, "block-heading-icon");
 
-      let playlistSectionHtml = "";
-      if (activeBlockMeta.id === "multimedia") {
-        const mm = subj.multimedia || {};
-        const plUrl = mm.youtubePlaylistUrl || "";
-        let plId = mm.youtubePlaylistId || "";
-        if (!plId && plUrl) {
-          const m = plUrl.match(/[?&]list=([A-Za-z0-9_-]+)/);
-          if (m) plId = m[1];
-        }
-        if (plId) {
-          playlistSectionHtml = `
-            <section class="playlist-card">
-              <div class="playlist-card-header">
-                <h4 class="playlist-card-title">${ACTION_ICONS.video}<span>${escapeHtml(
-            tr.playlistHeading
-          )}</span></h4>
-                <a class="btn-resource btn-secondary" href="${escapeHtml(
-                  plUrl || `https://www.youtube.com/playlist?list=${plId}`
-                )}" target="_blank" rel="noopener">
-                  <span>${escapeHtml(tr.playlistOpenYoutube)} ↗</span>
-                </a>
-              </div>
-              <div class="playlist-embed-wrap">
-                <iframe
-                  src="https://www.youtube.com/embed/videoseries?list=${escapeHtml(plId)}"
-                  title="${escapeHtml(tr.playlistHeading)}"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            </section>
-          `;
-        } else if (!filteredSubgroups.some((sg) => sg.id === "videos")) {
-          playlistSectionHtml = `
-            <div class="playlist-empty-notice">
-              <h4>${escapeHtml(tr.playlistEmptyTitle)}</h4>
-              <p>${escapeHtml(tr.playlistEmptyDesc)}</p>
-            </div>
-          `;
-        }
-      }
-
       if (filteredSubgroups.length === 0) {
         mainBlockContentHtml = `
           <div class="block-toolbar">
             <h3 class="block-heading">${blockHeadingIcon}<span>${escapeHtml(activeBlockLabel)}</span></h3>
             <div class="block-toolbar-right">${tagFilterHtml}</div>
           </div>
-          ${
-            activeBlockMeta.id === "multimedia"
-              ? playlistSectionHtml
-              : `<div class="empty-box">
-                  <h3>${escapeHtml(tr.emptyBlockTitle)}</h3>
-                  <p>${escapeHtml(tr.emptyBlockDesc)}</p>
-                </div>`
-          }
+          <div class="empty-box">
+            <h3>${escapeHtml(tr.emptyBlockTitle)}</h3>
+            <p>${escapeHtml(tr.emptyBlockDesc)}</p>
+          </div>
         `;
       } else {
         let namedIdx = 0;
@@ -2133,45 +2073,6 @@
   function renderVideoModal() {
     const existing = document.getElementById("videoModalBackdrop");
     if (existing) existing.remove();
-
-    if (!state.activeVideo) return;
-    const tr = t();
-    const { videoId, title, url } = state.activeVideo;
-
-    const modal = document.createElement("div");
-    modal.id = "videoModalBackdrop";
-    modal.className = "video-modal-backdrop";
-    modal.setAttribute("role", "dialog");
-    modal.setAttribute("aria-modal", "true");
-    modal.innerHTML = `
-      <div class="video-modal-card">
-        <div class="video-modal-header">
-          <h3 class="video-modal-title">${escapeHtml(title || tr.colVideo)}</h3>
-          <div class="video-modal-header-actions">
-            <a class="btn-resource btn-secondary" href="${escapeHtml(url)}" target="_blank" rel="noopener">
-              <span>${escapeHtml(tr.btnOpenYoutube)} ↗</span>
-            </a>
-            <button type="button" class="btn-resource btn-secondary" data-close-video-modal="true" aria-label="${escapeHtml(tr.closeModal)}">✕</button>
-          </div>
-        </div>
-        <div class="video-modal-frame-wrap">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}?autoplay=1&rel=0"
-            title="${escapeHtml(title || tr.colVideo)}"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </div>
-    `;
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal || e.target.closest("[data-close-video-modal]")) {
-        state.activeVideo = null;
-        renderVideoModal();
-      }
-    });
-    document.body.appendChild(modal);
   }
 
   function renderReaderView() {

@@ -101,10 +101,6 @@ BLOCKS_META = [
         "id": "material_extra",
         "label": {"ca": "Material extra", "es": "Material extra"},
     },
-    {
-        "id": "multimedia",
-        "label": {"ca": "Vídeos i Àudios", "es": "Vídeos y Audios"},
-    },
 ]
 
 IGNORED_DIRS = {
@@ -263,8 +259,8 @@ def encode_rel_url(path: Path) -> str:
 def map_block(folder_name: str) -> str:
     norm = normalize_token(folder_name)
 
-    if any(k in norm for k in ("multimedia", "audio", "video")):
-        return "multimedia"
+    if "audio" in norm:
+        return "teoria"
     if any(k in norm for k in ("teoria", "explicad", "propia", "apunt", "prof", "prfo", "docent", "diapositiv", "slide")):
         return "teoria"
     if any(k in norm for k in ("exam", "exma", "parcial", "final", "reava")):
@@ -858,20 +854,19 @@ def detect_theory_subblock(inner_dirs: tuple[str, ...]) -> tuple[str, dict] | No
 
 def build_unified_theory_block(
     theory_entries: list[tuple[str, tuple[str, ...], Path]],
-    videos_list: list[dict],
     stats: dict,
     subject_id: str = "",
-) -> tuple[list[dict], list[dict], list[dict]]:
+) -> tuple[list[dict], list[dict]]:
     """
     Organiza el bloque Teoría en bloques generales:
       1. Teoria Gemini (teoria_explicada)
       2. Teoria professorat (teoria_professorat)
-    Los audios sueltos y vídeos se devuelven aparte para el bloque Multimedia,
+    Los audios sueltos se devuelven aparte para añadirlos al bloque Teoría junto con Teoria Gemini,
     mientras que los audios que coinciden por nombre base con un apunte se fusionan
     directamente en la tarjeta del recurso mediante 'audioPath'.
     """
-    if not theory_entries and not videos_list:
-        return [], [], []
+    if not theory_entries:
+        return [], []
 
     paired_records: dict[tuple[str, tuple[str, ...], str], dict] = {}
     for sub_kind, inner_dirs, fpath in theory_entries:
@@ -1010,17 +1005,6 @@ def build_unified_theory_block(
             remaining_audios.append(aud)
     audios_items = remaining_audios
 
-    for vid in videos_list:
-        videos_items.append(
-            {
-                "kind": "video",
-                "title": vid["title"],
-                "url": vid["url"],
-                "videoId": vid["videoId"],
-                "_sort": natural_sort_key(vid["title"]),
-            }
-        )
-
     def build_parent_block(
         base_id: str,
         base_title: dict,
@@ -1148,10 +1132,8 @@ def build_unified_theory_block(
 
     if audios_items:
         audios_items.sort(key=lambda it: it.pop("_sort"))
-    if videos_items:
-        videos_items.sort(key=lambda it: it.pop("_sort"))
 
-    return ordered_subgroups, audios_items, videos_items
+    return ordered_subgroups, audios_items
 
 
 # ---------------------------------------------------------------------------
@@ -1346,9 +1328,8 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
                 entry["other_ext"] = ext.lstrip(".")
 
     # Construir bloque unificado de Teoría
-    theory_videos = load_theory_videos(theory_dirs)
-    blocks_out["teoria"], theory_loose_audios, theory_video_items = build_unified_theory_block(
-        theory_entries, theory_videos, stats, subject_id=subject_cfg["id"]
+    blocks_out["teoria"], theory_loose_audios = build_unified_theory_block(
+        theory_entries, stats, subject_id=subject_cfg["id"]
     )
     loose_multimedia_audios.extend(theory_loose_audios)
 
@@ -1528,52 +1509,34 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
 
         blocks_out[b_id] = ordered_subgroups
 
-    # Construir bloque Multimedia (audios sueltos + vídeos de multimedia.json / videos.txt)
-    multimedia_subgroups: list[dict] = []
-    all_videos: list[dict] = []
-    seen_vid_ids: set[str] = set()
-    for v in (*subj_multimedia["videos"], *theory_video_items):
-        vid_id = v.get("videoId")
-        if vid_id and vid_id not in seen_vid_ids:
-            seen_vid_ids.add(vid_id)
-            all_videos.append(v)
-
-    if all_videos:
-        multimedia_subgroups.append(
-            {
-                "id": "videos",
-                "title": {"ca": "Vídeos", "es": "Vídeos"},
-                "items": all_videos,
-            }
-        )
-        stats["multimedia"] += len(all_videos)
-        stats["total"] += len(all_videos)
-
+    # Añadir audios sueltos dentro del bloque Teoría (junto con Teoria Gemini)
     if loose_multimedia_audios:
         for aud in loose_multimedia_audios:
             if "_sort" not in aud:
                 aud["_sort"] = (natural_sort_key(aud.get("context", "")), natural_sort_key(aud["title"]))
         loose_multimedia_audios.sort(key=lambda it: it.pop("_sort"))
-        multimedia_subgroups.append(
-            {
-                "id": "audios",
-                "title": {"ca": "Àudios", "es": "Audios"},
-                "items": loose_multimedia_audios,
-            }
-        )
-        stats["multimedia"] += len(loose_multimedia_audios)
+        audios_sg = {
+            "id": "audios",
+            "title": {"ca": "Àudios", "es": "Audios"},
+            "items": loose_multimedia_audios,
+        }
+        teoria_sgs = blocks_out.get("teoria", [])
+        expl_idx = next((i for i, sg in enumerate(teoria_sgs) if sg.get("id") == "teoria_explicada"), -1)
+        if expl_idx >= 0:
+            teoria_sgs.insert(expl_idx + 1, audios_sg)
+        else:
+            teoria_sgs.insert(0, audios_sg)
+        blocks_out["teoria"] = teoria_sgs
+        stats["teoria"] += len(loose_multimedia_audios)
         stats["total"] += len(loose_multimedia_audios)
-
-    blocks_out["multimedia"] = multimedia_subgroups
 
     return {
         "id": subject_cfg["id"],
         "code": subject_cfg["code"],
         "accent": subject_cfg["accent"],
         "folder": subj_dir.name,
-        "available": stats["total"] > 0 or bool(subj_multimedia["youtubePlaylistId"]),
+        "available": stats["total"] > 0,
         "name": subject_cfg["name"],
-        "multimedia": subj_multimedia,
         "stats": stats,
         "blocks": blocks_out,
     }
