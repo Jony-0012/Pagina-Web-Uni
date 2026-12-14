@@ -701,3 +701,1533 @@
           <p>En un elemento lineal pasivo, cada armónico de la tensión genera una corriente de la <strong>misma frecuencia</strong> que dicho armónico, atenuada por su reactancia $X_L(\omega_k) = \omega_k L$. Como la tensión tiene dos frecuencias distintas ($50\text{ Hz}$ y $100\text{ Hz}$), la corriente estacionaria debe contener obligatoriamente ambas frecuencias; además, se puede descartar a), b) y c) de inmediato sin siquiera calcular numéricamente las amplitudes.</p>
         </div>
       </section>
+
+      <!-- ==================== EJERCICIO 7 ==================== -->
+      <section id="ej-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 7</span>
+          <h3>Relación tensión-corriente en un condensador según el criterio de signos</h3>
+          <span class="problem-points">Final 12/01/2024 · Preg. 9 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>9.</strong> Quina és la relació en règim sinusoïdal estacionari entre la tensió $\underline{U}$ i el corrent $\underline{I}$ del condensador de la Figura 1g?</p>
+          <p>a) $\underline{U} = -jX_C\underline{I}$ &nbsp;&nbsp;&nbsp; b) $\underline{U} = jX_C\underline{I}$ &nbsp;&nbsp;&nbsp; c) $\underline{I} = -jX_C\underline{U}$ &nbsp;&nbsp;&nbsp; d) $\underline{I} = -jX_C\underline{U}$</p>
+
+          <figure>
+            <svg viewBox="0 0 280 120" width="260" role="img" aria-label="Figura 1g: Condensador XC con polaridad menos a la izquierda, mas a la derecha y corriente I hacia la izquierda">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <circle cx="55" cy="55" r="3" />
+                <line x1="58" y1="55" x2="132" y2="55" />
+                <!-- Condensador -->
+                <line x1="132" y1="35" x2="132" y2="75" />
+                <line x1="146" y1="35" x2="146" y2="75" />
+                <line x1="146" y1="55" x2="222" y2="55" />
+                <circle cx="225" cy="55" r="3" />
+                <!-- Flecha I hacia la izquierda (saliendo del +) -->
+                <line x1="200" y1="55" x2="176" y2="55" stroke="#1d4ed8" />
+                <polyline points="184,50 175,55 184,60" stroke="#1d4ed8" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="128" y="25">X<tspan dy="3" font-size="10">C</tspan></text>
+                <text x="184" y="42" fill="#1d4ed8"><tspan text-decoration="underline">I</tspan></text>
+                <text x="72" y="85">−</text>
+                <text x="200" y="85">+</text>
+                <text x="134" y="88" fill="#1d4ed8"><tspan text-decoration="underline">U</tspan></text>
+                <text x="108" y="112" font-size="12" fill="#475569">Figura 1g</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Relación tensión-corriente fasorial de un condensador ideal y convenio de signos (pasivo frente a activo). Contrastado con el solucionario oficial del Final 12/01/2024 (<code>9-b</code>).</p>
+
+            <p><strong>1. Relación estándar en criterio pasivo (consumidor):</strong> Cuando la corriente $\underline{I}_{\text{pas}}$ <em>entra</em> por el terminal positivo ($+$) de la tensión $\underline{U}$, la ley de Ohm fasorial en un condensador de reactancia $X_C = \dfrac{1}{\omega C} \gt 0$ es:</p>
+            $$\underline{U} = \underline{Z}_C\,\underline{I}_{\text{pas}} = -jX_C\,\underline{I}_{\text{pas}}$$
+
+            <p><strong>2. Adaptación al criterio de signos de la Figura 1g:</strong> En la Figura 1g, el terminal $+$ de $\underline{U}$ está situado a la derecha y la flecha de corriente $\underline{I}$ apunta hacia la izquierda saliendo del terminal positivo (criterio activo o generador). Por tanto, la corriente en sentido pasivo es $\underline{I}_{\text{pas}} = -\underline{I}$, y al sustituir resulta:</p>
+            $$\underline{U} = -jX_C(-\underline{I}) = +jX_C\underline{I}$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b) $\underline{U} = jX_C\underline{I}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En cualquier elemento pasivo de impedancia $\underline{Z}$, el signo de la ley de Ohm fasorial depende del convenio adoptado: $\underline{U} = +\underline{Z}\underline{I}$ en criterio pasivo (la corriente entra por $+$) y $\underline{U} = -\underline{Z}\underline{I}$ en criterio activo (la corriente sale por $+$). En el condensador ($\underline{Z}_C = -jX_C$), invertir el sentido de la corriente cambia $-jX_C$ a $+jX_C$. Las opciones c) y d) son además dimensionalmente incorrectas (multiplican $\Omega \cdot \text{V}$ en lugar de dividir $\text{V}/\Omega$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 8 ==================== -->
+      <section id="ej-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 8</span>
+          <h3>Tensión de una fuente controlada en fasores (forma binómica y polar)</h3>
+          <span class="problem-points">Final 12/01/2024 · Preg. 18 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>18.</strong> Donat el circuit de la Figura 1f amb els paràmetres $\underline{I}_s = 2\angle 0^\circ\text{ A}$, $\underline{Z} = 3 + j2\ \Omega$ i $\underline{U}_{cs} = 3\underline{U}_Z$, quina és la tensió subministrada per font controlada $\underline{U}_{cs}$?</p>
+          <p>a) $21,63\angle 33,69^\circ\text{ V}$ &nbsp;&nbsp;&nbsp; b) $24,16\angle 12,45^\circ\text{ V}$ &nbsp;&nbsp;&nbsp; c) $22,29\angle 17,86^\circ\text{ V}$ &nbsp;&nbsp;&nbsp; d) $23,86\angle 23,12^\circ\text{ V}$</p>
+
+          <figure>
+            <svg viewBox="0 0 340 165" width="320" role="img" aria-label="Figura 1f: Fuente de corriente Is, impedancia Z y fuente de tension controlada Ucs">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <polyline points="80,135 80,98" />
+                <circle cx="80" cy="80" r="18" />
+                <line x1="80" y1="91" x2="80" y2="69" />
+                <polyline points="75,75 80,68 85,75" />
+                <polyline points="80,62 80,35 135,35" />
+                <rect x="135" y="27" width="60" height="16" />
+                <polyline points="195,35 260,35 260,60" />
+                <polygon points="260,60 278,80 260,100 242,80" />
+                <polyline points="260,100 260,135 80,135" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="35" y="85" fill="#1d4ed8"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">s</tspan></text>
+                <text x="160" y="20"><tspan text-decoration="underline">Z</tspan></text>
+                <text x="130" y="58">+</text>
+                <text x="190" y="58">−</text>
+                <text x="155" y="68" fill="#1d4ed8"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">Z</tspan></text>
+                <text x="255" y="75">+</text>
+                <text x="256" y="95">−</text>
+                <text x="284" y="85" fill="#1d4ed8"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">cs</tspan></text>
+                <text x="130" y="156" font-size="12" fill="#475569">Figura 1f</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Ley de Ohm fasorial y conversión binómica-polar. Contrastado con el solucionario oficial del Final 12/01/2024 (<code>18-a</code>).</p>
+
+            <p><strong>1. Tensión en la impedancia $\underline{U}_Z$:</strong> Al ser una única malla, toda la corriente de la fuente $\underline{I}_s = 2\angle 0^\circ = 2\text{ A}$ (dato del enunciado) circula por $\underline{Z} = 3 + j2\ \Omega$ entrando por el terminal $+$ de $\underline{U}_Z$:</p>
+            $$\underline{U}_Z = \underline{Z}\,\underline{I}_s = (3 + j2)\cdot 2 = 6 + j4\text{ V}$$
+
+            <p><strong>2. Tensión de la fuente controlada $\underline{U}_{cs}$:</strong> Aplicamos la relación $\underline{U}_{cs} = 3\underline{U}_Z$ (dato del enunciado):</p>
+            $$\underline{U}_{cs} = 3(6 + j4) = 18 + j12\text{ V}$$
+
+            <p><strong>3. Conversión de forma binómica a forma polar:</strong></p>
+            $$|\underline{U}_{cs}| = \sqrt{18^2 + 12^2} = \sqrt{324 + 144} = \sqrt{468} = 21,633\text{ V} \approx 21,63\text{ V}$$
+            $$\arg(\underline{U}_{cs}) = \arctan\!\left(\frac{12}{18}\right) = \arctan\!\left(\frac{2}{3}\right) = 33,69^\circ$$
+            $$\underline{U}_{cs} = 21,63\angle 33,69^\circ\text{ V}$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: a) $21,63\angle 33,69^\circ\text{ V}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>El argumento de $\underline{U}_{cs}$ coincide exactamente con el argumento de la impedancia $\underline{Z} = 3 + j2\ \Omega$ ($\arctan(2/3) = 33,69^\circ$), porque $\underline{I}_s$ tiene fase $0^\circ$ y la ganancia de la fuente controlada ($3$) es un escalar real positivo que solo multiplica el módulo sin alterar la fase.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 9 ==================== -->
+      <section id="ej-9" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 9</span>
+          <h3>Identificación de fasores en el diagrama fasorial de un circuito RLC serie</h3>
+          <span class="problem-points">Parcial 09/04/2024 · Preg. 5 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>5.</strong> Considera el circuit de la Figura 1 en règim estacionari. Si $u(t) = U\sqrt{2}\cos(\omega t)$ i l'interruptor $S$ obert, indicar quina afirmació és certa respecte al diagrama fasorial de la Figura 2.</p>
+          <p>a) $\underline{A} = \underline{I}$, $\underline{B} = \underline{U}_L$ i $\underline{C} = \underline{U}$.<br/>
+          b) $\underline{A} = \underline{I}$, $\underline{B} = \underline{U}$ i $\underline{C} = \underline{U}_L$.<br/>
+          c) $\underline{A} = \underline{U}_L$, $\underline{B} = \underline{U}$ i $\underline{C} = \underline{I}$.<br/>
+          d) El diagrama fasorial no és correcte perquè en cap cas la tensió $U_C$ no pot ser més gran que la tensió $U$.</p>
+
+          <figure>
+            <svg viewBox="0 0 560 175" width="540" role="img" aria-label="Figura 1 (circuito RLC serie con S abierto) y Figura 2 (diagrama fasorial con A, B, C y UC)">
+              <!-- Figura 1: Circuito -->
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="55" y1="135" x2="55" y2="96" />
+                <circle cx="55" cy="78" r="18" />
+                <line x1="55" y1="60" x2="55" y2="30" />
+                <line x1="55" y1="30" x2="80" y2="30" />
+                <!-- R -->
+                <polyline points="80,30 85,22 92,38 99,22 106,38 113,22 119,30" />
+                <line x1="119" y1="30" x2="138" y2="30" />
+                <polyline points="124,26 131,30 124,34" stroke="#1d4ed8" />
+                <!-- Bobina L1 -->
+                <path d="M 138,30 Q 143,18 148,30 Q 153,18 158,30 Q 163,18 168,30 Q 173,18 178,30" />
+                <circle cx="176" cy="20" r="2" fill="#1e293b" />
+                <line x1="178" y1="30" x2="245" y2="30" />
+                <!-- Rama interruptor S + L2 (abierta) -->
+                <line x1="195" y1="30" x2="195" y2="52" />
+                <line x1="195" y1="52" x2="205" y2="70" />
+                <line x1="195" y1="74" x2="195" y2="90" />
+                <path d="M 195,90 Q 207,95 195,100 Q 207,105 195,110 Q 207,115 195,120" />
+                <line x1="195" y1="120" x2="195" y2="135" />
+                <!-- Condensador C -->
+                <line x1="245" y1="30" x2="245" y2="75" />
+                <line x1="231" y1="75" x2="259" y2="75" />
+                <line x1="231" y1="86" x2="259" y2="86" />
+                <line x1="245" y1="86" x2="245" y2="135" />
+                <line x1="55" y1="135" x2="245" y2="135" />
+              </g>
+              <g font-family="sans-serif" font-size="12" fill="#0f172a">
+                <text x="51" y="74">+</text>
+                <text x="51" y="92">−</text>
+                <text x="10" y="82">u(t)</text>
+                <text x="95" y="18">R</text>
+                <text x="118" y="18" fill="#1d4ed8">i(t)</text>
+                <text x="150" y="18">L₁</text>
+                <text x="135" y="48" fill="#1d4ed8">+ u<tspan dy="3" font-size="9">L</tspan><tspan dy="-3">(t) −</tspan></text>
+                <text x="206" y="66">S</text>
+                <text x="172" y="110">L₂</text>
+                <text x="220" y="85">C</text>
+                <text x="255" y="62" fill="#1d4ed8">+</text>
+                <text x="262" y="85" fill="#1d4ed8">u<tspan dy="3" font-size="9">C</tspan><tspan dy="-3">(t)</tspan></text>
+                <text x="255" y="110" fill="#1d4ed8">−</text>
+                <text x="95" y="162" fill="#475569">Figura 1 (S abierto)</text>
+              </g>
+
+              <!-- Figura 2: Diagrama fasorial -->
+              <g stroke="#0369a1" stroke-width="2" fill="none">
+                <!-- Origen (385, 115) -->
+                <!-- UC: horizontal derecha (largo) -->
+                <line x1="385" y1="115" x2="530" y2="115" />
+                <polyline points="522,110 531,115 522,120" />
+                <!-- A: vertical arriba -->
+                <line x1="385" y1="115" x2="385" y2="42" />
+                <polyline points="380,50 385,41 390,50" />
+                <!-- B: horizontal izquierda (corto) -->
+                <line x1="385" y1="115" x2="345" y2="115" />
+                <polyline points="353,110 344,115 353,120" />
+                <!-- C: primer cuadrante (angulo pequeño) -->
+                <line x1="385" y1="115" x2="500" y2="95" />
+                <polyline points="491,92 501,95 493,101" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="366" y="54"><tspan text-decoration="underline">A</tspan></text>
+                <text x="332" y="120"><tspan text-decoration="underline">B</tspan></text>
+                <text x="488" y="84"><tspan text-decoration="underline">C</tspan></text>
+                <text x="448" y="135"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">C</tspan></text>
+                <text x="378" y="162" font-size="12" fill="#475569">Figura 2: Diagrama fasorial</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Relaciones de fase fasoriales en circuito $RLC$ serie y composición vectorial por LKT. Verificado con la hoja oficial de soluciones del parcial (<code>5-a</code>).</p>
+
+            <p><strong>1. Topología con $S$ abierto:</strong> Al estar abierto el interruptor $S$, la bobina $L_2$ queda desconectada ($i_{L2} = 0$, luego no induce tensión en $L_1$). El circuito se reduce a una única malla serie formada por $R$, $L_1$ y $C$ alimentada por $\underline{U}$:</p>
+            $$\underline{U} = \underline{U}_R + \underline{U}_L + \underline{U}_C$$
+
+            <p><strong>2. Identificación paso a paso a partir de la referencia $\underline{U}_C$ (eje horizontal positivo, $0^\circ$):</strong></p>
+            <ul>
+              <li><strong>Corriente $\underline{I}$:</strong> En un condensador ideal, la corriente <strong>adelanta $90^\circ$</strong> respecto a la tensión en sus bornes ($\underline{I} = j\omega C\,\underline{U}_C$). Como $\underline{U}_C$ apunta a $0^\circ$, $\underline{I}$ debe apuntar a $+90^\circ$ (vertical hacia arriba). Por tanto, <strong>$\underline{A} = \underline{I}$</strong>.</li>
+              <li><strong>Tensión en la bobina $\underline{U}_L$:</strong> En una bobina ideal, la tensión <strong>adelanta $90^\circ$</strong> respecto a la corriente ($\underline{U}_L = j\omega L_1\,\underline{I}$). Como $\underline{I}$ está a $+90^\circ$, $\underline{U}_L$ se sitúa a $+180^\circ$ (horizontal hacia la izquierda, en oposición de fase con $\underline{U}_C$). Por tanto, <strong>$\underline{B} = \underline{U}_L$</strong>.</li>
+              <li><strong>Tensión de la fuente $\underline{U}$:</strong> La tensión en la resistencia $\underline{U}_R = R\underline{I}$ está en fase con $\underline{I}$ ($+90^\circ$, vertical hacia arriba). Al sumar vectorialmente $\underline{U} = \underline{U}_R + (\underline{U}_L + \underline{U}_C)$, la componente horizontal vale $U_C - U_L \gt 0$ (hacia la derecha, porque $|\underline{U}_C| \gt |\underline{U}_L|$) y la componente vertical vale $+U_R \gt 0$ (hacia arriba). El fasor resultante cae en el primer cuadrante, coincidiendo exactamente con <strong>$\underline{C} = \underline{U}$</strong>.</li>
+            </ul>
+
+            <p><strong>3. Descarte de la opción d):</strong> En un circuito $RLC$ serie es perfectamente posible que $U_C \gt U$ (sobretensión capacitiva cerca de la resonancia serie, ya que $\underline{U}_L$ y $\underline{U}_C$ se restan entre sí).</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: a) $\underline{A} = \underline{I}$, $\underline{B} = \underline{U}_L$ i $\underline{C} = \underline{U}$.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>El truco clave en cualquier diagrama fasorial de un circuito serie es buscar los pares en cuadratura ($90^\circ$) y en oposición ($180^\circ$): $\underline{U}_C$ y $\underline{U}_L$ siempre están opuestos ($180^\circ$), con $\underline{I}$ (y $\underline{U}_R$) exactamente a $90^\circ$ entre ambos ($\underline{I}$ adelanta $90^\circ$ a $\underline{U}_C$ y atrasa $90^\circ$ a $\underline{U}_L$). Además, la opción d) es una trampa conceptual clásica: en CA las tensiones se suman vectorialmente, no escalarmente, por lo que $U_C$ puede superar ampliamente a $U$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 10 ==================== -->
+      <section id="ej-10" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 10</span>
+          <h3>Identificación del carácter de una carga pasiva a partir del diagrama fasorial</h3>
+          <span class="problem-points">Parcial 09/04/2024 · Preg. 12 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>12.</strong> El diagrama fasorial de la Figura 6 representa la tensió i corrent d'una càrrega passiva. Marqueu l'opció correcta:</p>
+          <p>a) La càrrega és predominantment capacitiva perquè el voltatge està avançat del corrent.<br/>
+          b) La càrrega és predominantment inductiva perquè el voltatge està retrasat del corrent.<br/>
+          c) La càrrega és predominantment capacitiva perquè el corrent està avançat del voltatge.<br/>
+          d) La càrrega és predominantment inductiva perquè el corrent està avançat del voltatge.</p>
+
+          <figure>
+            <svg viewBox="0 0 280 140" width="260" role="img" aria-label="Figura 6: Diagrama fasorial con corriente I horizontal y tension U atrasada en el cuarto cuadrante">
+              <g stroke="#0369a1" stroke-width="2" fill="none">
+                <!-- I: horizontal derecha -->
+                <line x1="70" y1="35" x2="215" y2="35" />
+                <polyline points="207,30 216,35 207,40" />
+                <!-- U: cuarto cuadrante (~ -70 grados) -->
+                <line x1="70" y1="35" x2="100" y2="112" />
+                <polyline points="92,107 100,113 103,103" />
+                <!-- Arco de desfase -->
+                <path d="M 105,35 A 35,35 0 0,1 83,67" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="198" y="54"><tspan text-decoration="underline">I</tspan></text>
+                <text x="72" y="108"><tspan text-decoration="underline">U</tspan></text>
+                <text x="108" y="64" font-size="11" fill="#475569">φ &lt; 0</text>
+                <text x="86" y="132" font-size="12" fill="#475569">Figura 6: Diagrama fasorial</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Interpretación del ángulo de desfase $\varphi = \arg(\underline{U}) - \arg(\underline{I})$ en el plano complejo (giro antihorario positivo). Verificado con la hoja oficial de soluciones del parcial (<code>12-c</code>).</p>
+
+            <p><strong>1. Lectura de fases en la Figura 6:</strong> En el plano fasorial, el sentido de giro positivo (adelanto) es el <strong>antihorario</strong>. En la Figura 6, el fasor $\underline{I}$ se sitúa en $0^\circ$ y el fasor $\underline{U}$ en el cuarto cuadrante (aproximadamente $-70^\circ$).</p>
+
+            <p><strong>2. Cálculo del ángulo de la impedancia:</strong></p>
+            $$\varphi = \arg(\underline{Z}) = \arg(\underline{U}) - \arg(\underline{I}) \approx -70^\circ - 0^\circ = -70^\circ \lt 0$$
+            <p>Dado que $\arg(\underline{I}) \gt \arg(\underline{U})$ (en sentido antihorario, $\underline{I}$ está por delante de $\underline{U}$), <strong>la corriente está adelantada respecto a la tensión</strong>.</p>
+
+            <p><strong>3. Naturaleza de la carga pasiva:</strong> Con $-90^\circ \lt \varphi \lt 0^\circ$, la impedancia tiene parte real positiva ($R \gt 0$) y parte imaginaria negativa ($X \lt 0$), es decir, la carga es <strong>predominantemente capacitiva</strong>.</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: c) La càrrega és predominantment capacitiva perquè el corrent està avançat del voltatge.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Regla mnemotécnica rápida: en sentido antihorario, si el fasor $\underline{I}$ va <em>delante</em> de $\underline{U}$, la carga es <strong>capacitiva</strong> (en un condensador, la corriente adelanta a la tensión). Si $\underline{I}$ va <em>detrás</em> de $\underline{U}$, la carga es <strong>inductiva</strong> (en una bobina, la corriente se retrasa respecto a la tensión).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 11 ==================== -->
+      <section id="ej-11" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 11</span>
+          <h3>Forma de onda de la tensión en un circuito R en serie con L ∥ C</h3>
+          <span class="problem-points">Reavaluació 05/07/2024 · Preg. 1 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>1.</strong> El circuit de la Figura 1d té com a paràmetres $R = 2\ \Omega$, $L = 30\text{ mH}$ i $C = 500\ \mu\text{F}$. Quina és la forma d'ona de $U$ que implica $I = 20\text{ A}$?</p>
+          <p>a) $u(t) = 557,72\cos(2\pi 50 t)\text{ V}$<br/>
+          b) $u(t) = 20\text{ V}$<br/>
+          c) $u(t) = 40\sqrt{2}\cos(2\pi 50 t)\text{ V}$<br/>
+          d) $u(t) = 394,37\cos(2\pi 50 t)\text{ V}$</p>
+
+          <figure>
+            <svg viewBox="0 0 360 165" width="340" role="img" aria-label="Figura 1d: Fuente U en serie con R y paralelo L y C">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="65" y1="130" x2="65" y2="96" />
+                <circle cx="65" cy="78" r="18" />
+                <path d="M 56,78 Q 60.5,70 65,78 T 74,78" />
+                <line x1="65" y1="60" x2="65" y2="30" />
+                <line x1="65" y1="30" x2="105" y2="30" />
+                <!-- R -->
+                <polyline points="105,30 110,22 117,38 124,22 131,38 138,22 145,38 150,30" />
+                <line x1="150" y1="30" x2="270" y2="30" />
+                <polyline points="168,26 175,30 168,34" stroke="#1d4ed8" />
+                <!-- L -->
+                <line x1="200" y1="30" x2="200" y2="55" />
+                <path d="M 200,55 Q 212,61 200,67 Q 212,73 200,79 Q 212,85 200,91 Q 212,97 200,103" />
+                <line x1="200" y1="103" x2="200" y2="130" />
+                <!-- C -->
+                <line x1="270" y1="30" x2="270" y2="73" />
+                <line x1="256" y1="73" x2="284" y2="73" />
+                <line x1="256" y1="84" x2="284" y2="84" />
+                <line x1="270" y1="84" x2="270" y2="130" />
+                <line x1="65" y1="130" x2="270" y2="130" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="45" y="60">+</text>
+                <text x="30" y="83">U</text>
+                <text x="122" y="18">R</text>
+                <text x="167" y="18" fill="#1d4ed8"><tspan text-decoration="underline">I</tspan></text>
+                <text x="180" y="84">L</text>
+                <text x="242" y="84">C</text>
+                <text x="292" y="55" fill="#1d4ed8">+</text>
+                <text x="292" y="84" fill="#1d4ed8"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">2</tspan></text>
+                <text x="292" y="114" fill="#1d4ed8">−</text>
+                <text x="140" y="156" font-size="12" fill="#475569">Figura 1d</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Impedancia equivalente en RPS a $f = 50\text{ Hz}$ y relación entre valor eficaz $U$ y amplitud de pico $U_{\text{máx}} = \sqrt{2}\,U$. Contrastado con el solucionario oficial de la Reavaluació 05/07/2024 (<code>1-a</code>).</p>
+
+            <p><strong>1. Reactancias a $f = 50\text{ Hz}$ ($\omega = 2\pi f = 100\pi\text{ rad/s}$):</strong> Con los datos $L = 30\text{ mH} = 0,03\text{ H}$ y $C = 500\ \mu\text{F} = 5\cdot 10^{-4}\text{ F}$:</p>
+            $$X_L = \omega L = 100\pi \cdot 0,03 = 9,4248\ \Omega$$
+            $$X_C = \frac{1}{\omega C} = \frac{1}{100\pi \cdot 5\cdot 10^{-4}} = 6,3662\ \Omega$$
+
+            <p><strong>2. Impedancia equivalente del paralelo $L \parallel C$ y total:</strong></p>
+            $$\underline{Z}_{LC} = \frac{(jX_L)(-jX_C)}{jX_L - jX_C} = \frac{X_L X_C}{j(X_L - X_C)} = -j\frac{9,4248 \cdot 6,3662}{9,4248 - 6,3662} = -j19,6169\ \Omega$$
+            $$\underline{Z}_{\text{eq}} = R + \underline{Z}_{LC} = 2 - j19,6169\ \Omega$$
+            <p>Pasando a forma polar para obtener el módulo:</p>
+            $$|\underline{Z}_{\text{eq}}| = \sqrt{2^2 + (-19,6169)^2} = \sqrt{4 + 384,823} = 19,7186\ \Omega$$
+
+            <p><strong>3. Valor eficaz y amplitud de la tensión:</strong> Con el valor eficaz de corriente $I = 20\text{ A}$ (dato del enunciado):</p>
+            $$U = |\underline{Z}_{\text{eq}}|\cdot I = 19,7186 \cdot 20 = 394,37\text{ V}$$
+            $$U_{\text{máx}} = \sqrt{2}\,U = \sqrt{2} \cdot 394,37 = 557,73\text{ V} \approx 557,72\text{ V}$$
+            <p>Por tanto, la forma de onda sinusoidal es $u(t) = 557,72\cos(2\pi 50 t)\text{ V}$.</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: a) $u(t) = 557,72\cos(2\pi 50 t)\text{ V}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>El distractor más peligroso es <strong>d)</strong> ($394,37\cos(2\pi 50t)$), que coloca directamente el valor eficaz $U$ como amplitud de pico del coseno, olvidando multiplicar por $\sqrt{2}$. Por su parte, <strong>b)</strong> asume corriente continua ($u = 20\text{ V}$ daría $I = 20/2 = 10\text{ A}$, ni siquiera $20\text{ A}$) y <strong>c)</strong> ignora las ramas $L$ y $C$ ($40\text{ V}$ eficaces).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 12 ==================== -->
+      <section id="ej-12" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 12</span>
+          <h3>Dependencia de la corriente en una resistencia en paralelo con una fuente de tensión ideal</h3>
+          <span class="problem-points">Parcial 30/10/2024 · Preg. 14 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>14.</strong> Donat el circuit de la Figura 3, el corrent de la resistència, $\underline{I}_R$, depèn... (indica l'afirmació certa)</p>
+          <p>a) només de $R$ i $\underline{I}_s$.<br/>
+          b) només de $R$ i $\underline{U}_s$.<br/>
+          c) només de $\underline{I}_s$ i $\underline{U}_s$.<br/>
+          d) de $R$, $\underline{I}_s$ i $\underline{U}_s$.</p>
+
+          <figure>
+            <svg viewBox="0 0 320 155" width="300" role="img" aria-label="Figura 3: Fuente ideal de tension Us en paralelo con resistencia R y fuente de corriente Is">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="70" y1="125" x2="70" y2="96" />
+                <circle cx="70" cy="78" r="18" />
+                <path d="M 61,78 Q 65.5,70 70,78 T 79,78" />
+                <line x1="70" y1="60" x2="70" y2="30" />
+                <line x1="70" y1="30" x2="250" y2="30" />
+                <line x1="70" y1="125" x2="250" y2="125" />
+                <!-- R -->
+                <line x1="160" y1="30" x2="160" y2="52" />
+                <polyline points="160,52 152,58 168,66 152,74 168,82 152,90 168,98 160,104" />
+                <line x1="160" y1="104" x2="160" y2="125" />
+                <polyline points="156,112 160,119 164,112" stroke="#1d4ed8" />
+                <!-- Is -->
+                <line x1="250" y1="30" x2="250" y2="60" />
+                <circle cx="250" cy="78" r="18" />
+                <line x1="250" y1="88" x2="250" y2="68" />
+                <polyline points="245,73 250,66 255,73" />
+                <line x1="250" y1="96" x2="250" y2="125" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="50" y="60">+</text>
+                <text x="26" y="83"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">s</tspan></text>
+                <text x="135" y="82">R</text>
+                <text x="172" y="117" fill="#1d4ed8"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">R</tspan></text>
+                <text x="274" y="83"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">s</tspan></text>
+                <text x="132" y="148" font-size="12" fill="#475569">Figura 3</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Ley de Ohm en rama en paralelo con fuente ideal de tensión. Verificado con la hoja oficial de soluciones del parcial (<code>14-b</code>).</p>
+
+            <p><strong>1. Tensión en bornes de $R$:</strong> Los tres elementos ($\underline{U}_s$, $R$ e $\underline{I}_s$) comparten exactamente el mismo par de nudos (conexión en paralelo). Al ser $\underline{U}_s$ una fuente de tensión ideal, impone la diferencia de potencial entre el nudo superior y el inferior:</p>
+            $$\underline{U}_R = \underline{U}_s$$
+
+            <p><strong>2. Corriente $\underline{I}_R$:</strong> Aplicando la ley de Ohm directamente sobre la resistencia $R$:</p>
+            $$\underline{I}_R = \frac{\underline{U}_R}{R} = \frac{\underline{U}_s}{R}$$
+            <p>Esta expresión muestra que $\underline{I}_R$ depende <strong>únicamente de $R$ y $\underline{U}_s$</strong>, y es totalmente independiente de $\underline{I}_s$ (el exceso o defecto de corriente de $\underline{I}_s$ lo absorbe o suministra la fuente ideal $\underline{U}_s$).</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b) només de $R$ i $\underline{U}_s$.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Por superposición se ve igual de claro: al pasivar $\underline{U}_s$ (cortocircuito), la resistencia $R$ queda cortocircuitada y toda la corriente $\underline{I}_s$ se desvía por el cortocircuito sin pasar por $R$ ($\underline{I}_{R,2} = 0$). La fuente $\underline{I}_s$ solo afecta a la corriente que circula por la propia fuente $\underline{U}_s$ ($\underline{I}_{Us} = \underline{I}_R - \underline{I}_s$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 13 ==================== -->
+      <section id="ej-13" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 13</span>
+          <h3>Divisor de tensión resistivo en el dominio del tiempo</h3>
+          <span class="problem-points">Final 17/01/2025 · Preg. 11 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>11.</strong> Donat el circuit de la Figura 1c, quina és la tensió de la resistència $R_2$?</p>
+          <p>a) $\dfrac{R_2}{R_1+R_2} u_s(t)$ &nbsp;&nbsp;&nbsp; b) $\dfrac{R_1}{R_1+R_2} u_s(t)$ &nbsp;&nbsp;&nbsp; c) $\dfrac{R_1+R_2}{R_1} u_s(t)$ &nbsp;&nbsp;&nbsp; d) $\dfrac{R_1+R_2}{R_2} u_s(t)$</p>
+
+          <figure>
+            <svg viewBox="0 0 300 155" width="280" role="img" aria-label="Figura 1c: Divisor resistivo con us(t), R1 y R2">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="75" y1="125" x2="75" y2="96" />
+                <circle cx="75" cy="78" r="18" />
+                <line x1="75" y1="60" x2="75" y2="30" />
+                <line x1="75" y1="30" x2="115" y2="30" />
+                <!-- R1 -->
+                <polyline points="115,30 120,22 127,38 134,22 141,38 148,22 155,38 160,30" />
+                <line x1="160" y1="30" x2="215" y2="30" />
+                <polyline points="178,26 185,30 178,34" stroke="#1d4ed8" />
+                <!-- R2 -->
+                <line x1="215" y1="30" x2="215" y2="52" />
+                <polyline points="215,52 207,58 223,66 207,74 223,82 207,90 223,98 215,104" />
+                <line x1="215" y1="104" x2="215" y2="125" />
+                <line x1="75" y1="125" x2="215" y2="125" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="71" y="75">+</text>
+                <text x="71" y="92">−</text>
+                <text x="20" y="82">u<tspan dy="3" font-size="10">s</tspan><tspan dy="-3">(t)</tspan></text>
+                <text x="130" y="18">R₁</text>
+                <text x="172" y="18" fill="#1d4ed8">i(t)</text>
+                <text x="228" y="82">R₂</text>
+                <text x="193" y="55" fill="#1d4ed8">+</text>
+                <text x="160" y="82" fill="#1d4ed8">u₂(t)</text>
+                <text x="193" y="114" fill="#1d4ed8">−</text>
+                <text x="118" y="148" font-size="12" fill="#475569">Figura 1c</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Fórmula del divisor de tensión a partir de la LKT y la ley de Ohm. Contrastado con el solucionario oficial del Final 17/01/2025 (<code>11-a</code>).</p>
+
+            <p><strong>1. Corriente de la malla serie:</strong> Las resistencias $R_1$ y $R_2$ están en serie, por lo que comparten la misma corriente $i(t)$:</p>
+            $$u_s(t) = R_1\,i(t) + R_2\,i(t) = (R_1 + R_2)\,i(t) \implies i(t) = \frac{u_s(t)}{R_1 + R_2}$$
+
+            <p><strong>2. Tensión en bornes de $R_2$:</strong> Aplicando la ley de Ohm sobre $R_2$:</p>
+            $$u_2(t) = R_2\,i(t) = \frac{R_2}{R_1 + R_2}\,u_s(t)$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: a) $\dfrac{R_2}{R_1 + R_2}\,u_s(t)$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En un divisor de tensión, la tensión en un elemento es proporcional a su propia resistencia (en el numerador) dividida por la resistencia total serie (en el denominador). Se comprueba fácilmente por casos límite: si $R_2 \to 0$ (cortocircuito), $u_2 \to 0$; si $R_1 \to 0$, $u_2 \to u_s(t)$. Las opciones c) y d) darían $u_2 \gt u_s$, lo cual es físicamente imposible en un divisor resistivo pasivo.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 14 ==================== -->
+      <section id="ej-14" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 14</span>
+          <h3>Independencia de la corriente en una rama en paralelo con una fuente de tensión ideal</h3>
+          <span class="problem-points">Final 17/01/2025 · Preg. 13 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>13.</strong> En el circuit de la Figura 1e, el corrent de la resistència, $\underline{I}_R$,...</p>
+          <p>a) depèn de $\underline{J}$.<br/>
+          b) no depèn de $X_L$.<br/>
+          c) no depèn de $X_C$.<br/>
+          d) depèn de tots els paràmetres del circuit.</p>
+
+          <figure>
+            <svg viewBox="0 0 380 155" width="360" role="img" aria-label="Figura 1e: Fuente de corriente J, condensador XC, fuente de tension E y rama serie XL y R">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="65" y1="30" x2="255" y2="30" />
+                <line x1="65" y1="125" x2="315" y2="125" />
+                <!-- J -->
+                <line x1="65" y1="125" x2="65" y2="96" />
+                <circle cx="65" cy="78" r="18" />
+                <line x1="65" y1="88" x2="65" y2="68" />
+                <polyline points="60,73 65,66 70,73" />
+                <line x1="65" y1="60" x2="65" y2="30" />
+                <!-- XC -->
+                <line x1="145" y1="30" x2="145" y2="73" />
+                <line x1="131" y1="73" x2="159" y2="73" />
+                <line x1="131" y1="84" x2="159" y2="84" />
+                <line x1="145" y1="84" x2="145" y2="125" />
+                <!-- E -->
+                <line x1="225" y1="125" x2="225" y2="96" />
+                <circle cx="225" cy="78" r="18" />
+                <path d="M 216,78 Q 220.5,70 225,78 T 234,78" />
+                <line x1="225" y1="60" x2="225" y2="30" />
+                <!-- XL horizontal -->
+                <path d="M 255,30 Q 261,18 267,30 Q 273,18 279,30 Q 285,18 291,30 Q 297,18 303,30" />
+                <line x1="303" y1="30" x2="315" y2="30" />
+                <!-- R vertical -->
+                <line x1="315" y1="30" x2="315" y2="52" />
+                <polyline points="315,52 307,58 323,66 307,74 323,82 307,90 323,98 315,104" />
+                <line x1="315" y1="104" x2="315" y2="125" />
+                <polyline points="311,111 315,118 319,111" stroke="#1d4ed8" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="30" y="83"><tspan text-decoration="underline">J</tspan></text>
+                <text x="163" y="83">X<tspan dy="3" font-size="10">C</tspan></text>
+                <text x="205" y="60">+</text>
+                <text x="247" y="83"><tspan text-decoration="underline">E</tspan></text>
+                <text x="272" y="18">X<tspan dy="3" font-size="10">L</tspan></text>
+                <text x="328" y="82">R</text>
+                <text x="328" y="118" fill="#1d4ed8"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">R</tspan></text>
+                <text x="155" y="148" font-size="12" fill="#475569">Figura 1e</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Desacoplo de subcircuitos por fuente ideal de tensión y ley de Ohm fasorial. Contrastado con el solucionario oficial del Final 17/01/2025 (<code>13-c</code>).</p>
+
+            <p><strong>1. Tensión impuesta sobre la rama derecha:</strong> La fuente ideal de tensión $\underline{E}$ fija directamente la diferencia de potencial entre el nudo superior y el inferior. La rama formada por $X_L$ y $R$ en serie está conectada en paralelo directo con $\underline{E}$.</p>
+
+            <p><strong>2. Expresión de $\underline{I}_R$:</strong> Aplicando la ley de Ohm a la rama serie $R + jX_L$:</p>
+            $$\underline{I}_R = \frac{\underline{E}}{R + jX_L}$$
+
+            <p><strong>3. Análisis de las opciones:</strong> La corriente $\underline{I}_R$ depende exclusivamente de $\underline{E}$, $R$ y $X_L$. Es completamente independiente de $\underline{J}$ y de $X_C$. Por tanto:</p>
+            <ul>
+              <li>a) Falsa ($\underline{I}_R$ no depende de $\underline{J}$).</li>
+              <li>b) Falsa (sí depende de $X_L$).</li>
+              <li><strong>c) Cierta ($\underline{I}_R$ no depende de $X_C$).</strong></li>
+              <li>d) Falsa (no depende de $\underline{J}$ ni de $X_C$).</li>
+            </ul>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: c) no depèn de $X_C$.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En cualquier circuito lineal, una fuente de tensión ideal actúa como un «muro de potencial» que desacopla las ramas situadas a su izquierda ($\underline{J}$ y $X_C$) de las situadas a su derecha ($X_L$ y $R$) en lo que respecta a tensiones y corrientes internas de cada lado (solo la corriente por la propia fuente $\underline{E}$ depende de ambos lados).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 15 ==================== -->
+      <section id="ej-15" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 15</span>
+          <h3>Corriente por una bobina en circuito con fuentes de tensión y corriente</h3>
+          <span class="problem-points">Parcial 09/04/2025 · Preg. 11 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>11.</strong> El circuit de la Figura 3 té per paràmetres $\underline{U}_s = 50\angle 0^\circ\text{ V}$, $\underline{I}_s = 8 + j15\text{ A}$, $R = 3\ \Omega$ i $X_L = 4\ \Omega$. Quin és el valor eficaç del corrent que circula per la bobina?</p>
+          <p>a) $8,8\text{ A}$ &nbsp;&nbsp;&nbsp; b) $10,0\text{ A}$ &nbsp;&nbsp;&nbsp; c) $10,2\text{ A}$ &nbsp;&nbsp;&nbsp; d) $10,4\text{ A}$</p>
+
+          <figure>
+            <svg viewBox="0 0 340 155" width="320" role="img" aria-label="Figura 3: Fuente Us en serie con bobina XL, seguida del paralelo de resistencia R y fuente de corriente Is">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="65" y1="125" x2="65" y2="96" />
+                <circle cx="65" cy="78" r="18" />
+                <path d="M 56,78 Q 60.5,70 65,78 T 74,78" />
+                <line x1="65" y1="60" x2="65" y2="30" />
+                <line x1="65" y1="30" x2="95" y2="30" />
+                <!-- Bobina XL -->
+                <path d="M 95,30 Q 101,18 107,30 Q 113,18 119,30 Q 125,18 131,30 Q 137,18 143,30" />
+                <line x1="143" y1="30" x2="260" y2="30" />
+                <polyline points="154,26 161,30 154,34" stroke="#1d4ed8" />
+                <!-- R -->
+                <line x1="185" y1="30" x2="185" y2="52" />
+                <polyline points="185,52 177,58 193,66 177,74 193,82 177,90 193,98 185,104" />
+                <line x1="185" y1="104" x2="185" y2="125" />
+                <!-- Is -->
+                <line x1="260" y1="30" x2="260" y2="60" />
+                <circle cx="260" cy="78" r="18" />
+                <line x1="260" y1="88" x2="260" y2="68" />
+                <polyline points="255,73 260,66 265,73" />
+                <line x1="260" y1="96" x2="260" y2="125" />
+                <line x1="65" y1="125" x2="260" y2="125" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="45" y="60">+</text>
+                <text x="22" y="83"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">s</tspan></text>
+                <text x="110" y="18">X<tspan dy="3" font-size="10">L</tspan></text>
+                <text x="150" y="18" fill="#1d4ed8"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">L</tspan></text>
+                <text x="160" y="82">R</text>
+                <text x="284" y="83"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">s</tspan></text>
+                <text x="132" y="148" font-size="12" fill="#475569">Figura 3</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Principio de superposición en fasores (con comprobación directa por el método de los nudos). Verificado con la hoja oficial de soluciones del parcial (<code>11-d</code>).</p>
+
+            <p><strong>1. Contribución de $\underline{U}_s$ (pasivando $\underline{I}_s = 0$, circuito abierto):</strong> La fuente $\underline{U}_s = 50\angle 0^\circ\text{ V}$ queda en serie con $jX_L = j4\ \Omega$ y $R = 3\ \Omega$ (datos del enunciado):</p>
+            $$\underline{I}_{L,1} = \frac{\underline{U}_s}{R + jX_L} = \frac{50}{3 + j4} = \frac{50(3 - j4)}{3^2 + 4^2} = \frac{50(3 - j4)}{25} = 6 - j8\text{ A}$$
+
+            <p><strong>2. Contribución de $\underline{I}_s$ (pasivando $\underline{U}_s = 0$, cortocircuito):</strong> Al cortocircuitar $\underline{U}_s$, la bobina $jX_L$ y la resistencia $R$ quedan en paralelo alimentadas por $\underline{I}_s = 8 + j15\text{ A}$. Como $\underline{I}_s$ entra por el nudo superior y $\underline{I}_L$ apunta hacia la derecha (hacia dicho nudo), la corriente que se deriva por $jX_L$ circula hacia la izquierda (signo negativo respecto a $\underline{I}_L$). Aplicando el divisor de corriente:</p>
+            $$\underline{I}_{L,2} = -\underline{I}_s\,\frac{R}{R + jX_L} = -(8 + j15)\,\frac{3}{3 + j4}$$
+            <p>Multiplicando numerador y denominador por el conjugado $(3 - j4)$:</p>
+            $$\underline{I}_{L,2} = -\frac{(24 + j45)(3 - j4)}{25} = -\frac{72 - j96 + j135 + 180}{25} = -\frac{252 + j39}{25} = -10,08 - j1,56\text{ A}$$
+
+            <p><strong>3. Corriente total por superposición y paso a forma polar:</strong></p>
+            $$\underline{I}_L = \underline{I}_{L,1} + \underline{I}_{L,2} = (6 - j8) + (-10,08 - j1,56) = -4,08 - j9,56\text{ A}$$
+            $$I_L = |\underline{I}_L| = \sqrt{(-4,08)^2 + (-9,56)^2} = \sqrt{16,6464 + 91,3936} = \sqrt{108,04} = 10,394\text{ A} \approx 10,4\text{ A}$$
+            <p>(Ángulo: $\arg(\underline{I}_L) = -180^\circ + \arctan(9,56/4,08) = -113,11^\circ$, luego $\underline{I}_L = 10,39\angle -113,11^\circ\text{ A}$).</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: d) $10,4\text{ A}$</strong> ($I_L = 10,394\text{ A}$)
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En la superposición, el error más común es olvidar el signo negativo en $\underline{I}_{L,2}$ (si se sumara $+10,08 + j1,56$, daría $16,08 - j6,44\text{ A}$, muy distinto). Alternativamente, planteando LCK en el nudo superior ($\underline{V}$ sobre $R$): $\frac{\underline{V} - 50}{j4} + \frac{\underline{V}}{3} = 8 + j15 \implies \underline{V} = 11,76 + j16,32\text{ V}$, de donde $\underline{I}_L = \frac{50 - \underline{V}}{j4} = -4,08 - j9,56\text{ A}$, idéntico resultado.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 16 ==================== -->
+      <section id="ej-16" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 16</span>
+          <h3>Corriente suministrada por una fuente a un circuito serie-paralelo RL</h3>
+          <span class="problem-points">Final 05/06/2025 · Preg. 7 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>7.</strong> Considera el circuit de la Figura 7 amb l'interruptor $s$ tancat. Si la font de tensió és altern sinusoïdal de $10\text{ V}$ i $100\text{ Hz}$, la resistència és de $1\ \Omega$ i les bobines de valor de $L_1 = L_2 = 1\text{ mH}$ no estan acoblades, quin és el valor del corrent subministrat per la font?</p>
+          <p>a) $4,42\text{ A}$ &nbsp;&nbsp;&nbsp; b) $8,96\text{ A}$ &nbsp;&nbsp;&nbsp; c) $16,48\text{ A}$ &nbsp;&nbsp;&nbsp; d) $50,19\text{ A}$</p>
+
+          <figure>
+            <svg viewBox="0 0 360 155" width="340" role="img" aria-label="Figura 7: Fuente U en serie con L1, seguida del paralelo de R y L2 con interruptor s cerrado">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="65" y1="125" x2="65" y2="96" />
+                <circle cx="65" cy="78" r="18" />
+                <path d="M 56,78 Q 60.5,70 65,78 T 74,78" />
+                <line x1="65" y1="60" x2="65" y2="30" />
+                <line x1="65" y1="30" x2="100" y2="30" />
+                <!-- L1 -->
+                <path d="M 100,30 Q 106,18 112,30 Q 118,18 124,30 Q 130,18 136,30 Q 142,18 148,30" />
+                <line x1="148" y1="30" x2="215" y2="30" />
+                <!-- Interruptor s -->
+                <line x1="215" y1="30" x2="245" y2="30" stroke-dasharray="3,2" />
+                <line x1="215" y1="30" x2="242" y2="20" />
+                <line x1="245" y1="30" x2="285" y2="30" />
+                <!-- R -->
+                <line x1="185" y1="30" x2="185" y2="52" />
+                <polyline points="185,52 177,58 193,66 177,74 193,82 177,90 193,98 185,104" />
+                <line x1="185" y1="104" x2="185" y2="125" />
+                <!-- L2 -->
+                <line x1="285" y1="30" x2="285" y2="54" />
+                <path d="M 285,54 Q 297,60 285,66 Q 297,72 285,78 Q 297,84 285,90 Q 297,96 285,102" />
+                <line x1="285" y1="102" x2="285" y2="125" />
+                <line x1="65" y1="125" x2="285" y2="125" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="45" y="60">+</text>
+                <text x="30" y="83"><tspan text-decoration="underline">U</tspan></text>
+                <text x="115" y="18">L₁</text>
+                <text x="226" y="16">s</text>
+                <text x="160" y="82">R</text>
+                <text x="300" y="82">L₂</text>
+                <text x="135" y="148" font-size="12" fill="#475569">Figura 7 (M = 0, s cerrado)</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Asociación serie-paralelo de impedancias en RPS y ley de Ohm. Contrastado con el solucionario oficial del Final 05/06/2025 (<code>7-b</code>).</p>
+
+            <p><strong>1. Reactancias inductivas a $f = 100\text{ Hz}$:</strong> Con $L_1 = L_2 = 1\text{ mH} = 10^{-3}\text{ H}$ y $f = 100\text{ Hz}$ (datos del enunciado, atención a que no son $50\text{ Hz}$):</p>
+            $$X_{L1} = X_{L2} = 2\pi f L = 2\pi \cdot 100 \cdot 10^{-3} = 0,6283\ \Omega$$
+
+            <p><strong>2. Impedancia equivalente del paralelo $R \parallel jX_{L2}$:</strong> Al estar $s$ cerrado y no existir acoplamiento ($M = 0$), $R = 1\ \Omega$ queda en paralelo con $jX_{L2} = j0,6283\ \Omega$:</p>
+            $$\underline{Z}_{\parallel} = \frac{R\,(jX_{L2})}{R + jX_{L2}} = \frac{1 \cdot j0,6283}{1 + j0,6283} = \frac{j0,6283(1 - j0,6283)}{1^2 + 0,6283^2} = \frac{0,3948 + j0,6283}{1,3948} = 0,2830 + j0,4505\ \Omega$$
+
+            <p><strong>3. Impedancia total y módulo de la corriente:</strong> Sumando en serie $\underline{Z}_{L1} = j0,6283\ \Omega$:</p>
+            $$\underline{Z}_{\text{eq}} = jX_{L1} + \underline{Z}_{\parallel} = j0,6283 + (0,2830 + j0,4505) = 0,2830 + j1,0788\ \Omega$$
+            <p>Pasando a forma polar:</p>
+            $$|\underline{Z}_{\text{eq}}| = \sqrt{0,2830^2 + 1,0788^2} = \sqrt{0,0801 + 1,1638} = 1,1153\ \Omega$$
+            <p>Con $U = 10\text{ V}$ (dato del enunciado), la corriente suministrada por la fuente es:</p>
+            $$I = \frac{U}{|\underline{Z}_{\text{eq}}|} = \frac{10}{1,1153} = 8,966\text{ A} \approx 8,96\text{ A}$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b) $8,96\text{ A}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Fíjate en dos detalles del enunciado: la frecuencia es $100\text{ Hz}$ (no $50\text{ Hz}$), y las bobinas no están acopladas ($M = 0$), por lo que pueden tratarse como impedancias independientes mediante reglas elementales serie-paralelo. Como $X_L = 0,628\ \Omega$ es comparable a $R = 1\ \Omega$, la corriente total resulta inferior a $U/R = 10\text{ A}$ debido a la caída en $L_1$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 17 ==================== -->
+      <section id="ej-17" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 17</span>
+          <h3>Comparación de cargas equilibradas en estrella y en triángulo</h3>
+          <span class="problem-points">Reavaluació 30/06/2025 · Preg. 1 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>1.</strong> Indica quina de les següents afirmacions és <strong>falsa</strong>. Dues càrregues trifàsiques equilibrades, una connectada en estrella i l'altre en triangle, alimentades al mateix sistema de tensions simètric i equilibrat,...</p>
+          <p>a) seran equivalents si les impedàncies de la càrrega en triangle són el triple que les impedàncies de les impedàncies connectades en estrella.<br/>
+          b) consumiran corrents simètriques i equilibrades.<br/>
+          c) el factor de potència serà el mateix si les impedàncies de cada càrrega són iguals.<br/>
+          d) consumiran la mateixa potència aparent si les seves impedàncies són iguals.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Relaciones de equivalencia Kennelly ($\Delta \leftrightarrow \text{Y}$) y expresión de la potencia aparente en función de la tensión de línea $U$. Contrastado con el solucionario oficial de la Reavaluació 30/06/2025 (<code>1-d</code>).</p>
+
+            <p><strong>1. Potencia aparente en estrella y en triángulo con igual impedancia por fase ($\underline{Z}_Y = \underline{Z}_\Delta = \underline{Z}$):</strong> Sea $U$ la tensión de línea del sistema simétrico.</p>
+            <ul>
+              <li>En <strong>estrella (Y)</strong>, cada impedancia soporta la tensión de fase $U_f = U/\sqrt{3}$:
+              $$S_Y = 3\frac{U_f^2}{|\underline{Z}|} = 3\frac{(U/\sqrt{3})^2}{|\underline{Z}|} = \frac{U^2}{|\underline{Z}|}$$</li>
+              <li>En <strong>triángulo ($\Delta$)</strong>, cada impedancia soporta directamente la tensión de línea $U$:
+              $$S_\Delta = 3\frac{U^2}{|\underline{Z}|} = 3\,S_Y$$</li>
+            </ul>
+
+            <p><strong>2. Verificación de las cuatro afirmaciones:</strong></p>
+            <ul>
+              <li><strong>a) Verdadera:</strong> La transformación Kennelly para cargas equilibradas establece $\underline{Z}_\Delta = 3\underline{Z}_Y$.</li>
+              <li><strong>b) Verdadera:</strong> Un sistema de tensiones simétrico alimentando cargas equilibradas siempre produce corrientes de línea simétricas y equilibradas.</li>
+              <li><strong>c) Verdadera:</strong> El factor de potencia de una carga equilibrada es $\cos\varphi = \cos(\arg\underline{Z})$, que depende solo del ángulo de la impedancia, no de la conexión Y o $\Delta$.</li>
+              <li><strong>d) Falsa:</strong> Si $\underline{Z}_\Delta = \underline{Z}_Y$, la carga en triángulo consume el <strong>triple</strong> de potencia aparente ($S_\Delta = 3S_Y$), no la misma.</li>
+            </ul>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta (afirmación falsa): d) consumiran la mateixa potència aparent si les seves impedàncies són iguals.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Este principio explica el arranque estrella-triángulo de motores trifásicos: conectar los mismos devanados ($\underline{Z}$) en estrella reduce la tensión por fase en un factor $\sqrt{3}$ y reduce la corriente de línea y la potencia aparente absorbida a exactamente <strong>un tercio</strong> respecto a la conexión en triángulo.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 18 ==================== -->
+      <section id="ej-18" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 18</span>
+          <h3>Potencia de cortocircuito de una red a partir de su impedancia de cortocircuito</h3>
+          <span class="problem-points">Reavaluació 30/06/2025 · Preg. 12 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>12.</strong> Una xarxa trifàsica de $6\text{ kV}$ té una impedància de curtcircuit per fase igual a $0,1 + j1\ \Omega$. Determinar la potència de curtcircuit de la xarxa.</p>
+          <p>a) $35,64\text{ MVA}$ &nbsp;&nbsp;&nbsp; b) $35,82\text{ MVA}$ &nbsp;&nbsp;&nbsp; c) $36,00\text{ MVA}$ &nbsp;&nbsp;&nbsp; d) $39,00\text{ MVA}$</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Definición de potencia de cortocircuito $S_{cc} = \dfrac{U_n^2}{|\underline{Z}_{cc}|}$. Contrastado con el solucionario oficial de la Reavaluació 30/06/2025 (<code>12-b</code>).</p>
+
+            <p><strong>1. Módulo de la impedancia de cortocircuito:</strong> Del enunciado, $\underline{Z}_{cc} = 0,1 + j1\ \Omega$:</p>
+            $$|\underline{Z}_{cc}| = \sqrt{R_{cc}^2 + X_{cc}^2} = \sqrt{0,1^2 + 1^2} = \sqrt{1,01} = 1,00499\ \Omega$$
+
+            <p><strong>2. Cálculo de la potencia de cortocircuito:</strong> En un sistema trifásico de tensión nominal de línea $U_n = 6\text{ kV} = 6000\text{ V}$ (dato del enunciado), la corriente de cortocircuito es $I_{cc} = \dfrac{U_n/\sqrt{3}}{|\underline{Z}_{cc}|}$ y la potencia de cortocircuito resulta:</p>
+            $$S_{cc} = \sqrt{3}\,U_n\,I_{cc} = \frac{U_n^2}{|\underline{Z}_{cc}|} = \frac{(6000\text{ V})^2}{1,00499\ \Omega} = \frac{36\cdot 10^6}{1,00499} = 35,821\cdot 10^6\text{ VA} = 35,82\text{ MVA}$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b) $35,82\text{ MVA}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>La fórmula $S_{cc} = U_n^2 / |\underline{Z}_{cc}|$ es idéntica en forma tanto en monofásica (con $U_n$ de fase) como en trifásica (con $U_n$ de línea y $\underline{Z}_{cc}$ por fase). El distractor c) ($36,00\text{ MVA}$) surge de despreciar la resistencia $R_{cc} = 0,1\ \Omega$ tomando $|\underline{Z}_{cc}| \approx 1\ \Omega$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 19 ==================== -->
+      <section id="ej-19" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 19</span>
+          <h3>Cálculo de la impedancia interna inductiva de una fuente monofásica</h3>
+          <span class="problem-points">Reavaluació 30/06/2025 · Preg. 16 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>16.</strong> Una font d'alimentació monofàsica de $400\text{ V}$ en buit i impedància interna purament inductiva alimenta un consum de $2\text{ kW}$, $\cos\varphi = 1$ amb una tensió de $395\text{ V}$. Calcular el valor de l'impedància de la font.</p>
+          <p>a) $8,55\ \Omega$ &nbsp;&nbsp;&nbsp; b) $10,05\ \Omega$ &nbsp;&nbsp;&nbsp; c) $12,45\ \Omega$ &nbsp;&nbsp;&nbsp; d) $15,25\ \Omega$</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Relación fasorial de caída de tensión en una fuente real puramente inductiva ($\underline{E} = \underline{U} + jX_g\underline{I}$). Contrastado con el solucionario oficial de la Reavaluació 30/06/2025 (<code>16-c</code>).</p>
+
+            <p><strong>1. Corriente absorbida por la carga:</strong> Datos del enunciado: $E = 400\text{ V}$, $U = 395\text{ V}$, $P = 2\text{ kW} = 2000\text{ W}$, $\cos\varphi = 1$ (carga resistiva pura). Tomando la tensión en bornes de la carga como referencia de fase ($\underline{U} = 395\angle 0^\circ\text{ V}$), la corriente está en fase con $\underline{U}$ ($\varphi = 0^\circ$):</p>
+            $$I = \frac{P}{U\cos\varphi} = \frac{2000}{395 \cdot 1} = 5,0633\text{ A} \implies \underline{I} = 5,0633\angle 0^\circ\text{ A}$$
+
+            <p><strong>2. Ecuación fasorial de la malla (LKT):</strong> Siendo $\underline{Z}_g = jX_g$ puramente inductiva:</p>
+            $$\underline{E} = \underline{U} + jX_g\,\underline{I} = U + j(X_g I)$$
+            <p>Como $U$ es real y $j(X_g I)$ es imaginario puro (ortogonales entre sí), aplicamos el teorema de Pitágoras a los módulos:</p>
+            $$E^2 = U^2 + (X_g I)^2 \implies X_g = \frac{\sqrt{E^2 - U^2}}{I}$$
+
+            <p><strong>3. Sustitución numérica:</strong></p>
+            $$X_g = \frac{\sqrt{400^2 - 395^2}}{5,0633} = \frac{\sqrt{160\,000 - 156\,025}}{5,0633} = \frac{\sqrt{3975}}{5,0633} = \frac{63,0476}{5,0633} = 12,452\ \Omega \approx 12,45\ \Omega$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: c) $12,45\ \Omega$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Este ejercicio ilustra por qué en redes inductivas con carga puramente resistiva ($\cos\varphi = 1$) <strong>no puede usarse</strong> la fórmula aproximada de caída de tensión $\Delta U \approx R I\cos\varphi + X I\sin\varphi$, ya que daría $\Delta U \approx 0$! La caída $jX_g I$ es perpendicular a $\underline{U}$ (de $63,05\text{ V}$), y sin embargo solo reduce el módulo de $400\text{ V}$ a $395\text{ V}$ (apenas $5\text{ V}$) por efecto geométrico de Pitágoras.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 20 ==================== -->
+      <section id="ej-20" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 20</span>
+          <h3>Corriente total de una resistencia y una bobina conectadas en paralelo</h3>
+          <span class="problem-points">Parcial 31/10/2025 · Preg. 1 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>1.</strong> Els corrents consumits per una resistència i una bobina connectats en paral·lel i alimentats per una font alterna de $60\text{ Hz}$ són $I_R = 5\text{ A}$ i $I_L = 5\text{ A}$, respectivament. Determina el corrent total consumit pel conjunt bobina i resistència.</p>
+          <p>a) $5\text{ A}$ &nbsp;&nbsp;&nbsp; b) $7,071\text{ A}$ &nbsp;&nbsp;&nbsp; c) $10\text{ A}$ &nbsp;&nbsp;&nbsp; d) $15\text{ A}$</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Primera ley de Kirchhoff (LCK) en fasores con corrientes en cuadratura ($90^\circ$). Verificado con la hoja oficial de soluciones del parcial (<code>1-b</code>).</p>
+
+            <p><strong>1. Fasores de corriente de cada rama:</strong> Al estar $R$ y $L$ en paralelo, comparten la misma tensión $\underline{U} = U\angle 0^\circ$ (referencia de fase):</p>
+            <ul>
+              <li>En la resistencia, la corriente está en fase con $\underline{U}$ ($0^\circ$): $\underline{I}_R = I_R\angle 0^\circ = 5\text{ A}$.</li>
+              <li>En la bobina ideal, la corriente atrasa $90^\circ$ respecto a $\underline{U}$: $\underline{I}_L = I_L\angle -90^\circ = -j5\text{ A}$.</li>
+            </ul>
+
+            <p><strong>2. Corriente total por LCK y conversión a polar:</strong></p>
+            $$\underline{I}_T = \underline{I}_R + \underline{I}_L = 5 - j5\text{ A}$$
+            $$I_T = |\underline{I}_T| = \sqrt{I_R^2 + I_L^2} = \sqrt{5^2 + (-5)^2} = \sqrt{50} = 5\sqrt{2} = 7,071\text{ A}$$
+            <p>(En forma polar: $\underline{I}_T = 7,071\angle -45^\circ\text{ A}$).</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b) $7,071\text{ A}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En corriente alterna, las corrientes se suman <strong>fasorialmente</strong>, nunca escalarmente (el distractor c, $10\text{ A} = 5 + 5$, ignora el desfase de $90^\circ$ entre $\underline{I}_R$ e $\underline{I}_L$). La frecuencia de $60\text{ Hz}$ no afecta al resultado porque ya se conocen directamente los valores eficaces $I_R$ e $I_L$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 21 ==================== -->
+      <section id="ej-21" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 21</span>
+          <h3>Paralelo L ∥ C al duplicar simultáneamente tensión y frecuencia</h3>
+          <span class="problem-points">Parcial 31/10/2025 · Preg. 7 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>7.</strong> Es tenen una bobina i un condensador que alimentats (independentment) amb una font de tensió sinusoïdal de valor eficaç $U$ i freqüència $f$ consumeixen el mateix corrent eficaç $I$. Si es connecten en paral·lel i s'alimenten amb una tensió amb el doble de valor eficaç ($U' = 2U$) i freqüència el doble de l'original ($f' = 2f$), indica el valor eficaç del corrent que consumeixen en total, $I_T$.</p>
+          <p>a) $I_T = 0$ &nbsp;&nbsp;&nbsp; b) $I_T = I$ &nbsp;&nbsp;&nbsp; c) $I_T = 2I$ &nbsp;&nbsp;&nbsp; d) $I_T = 3I$</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Dependencia frecuencial de las reactancias ($X_L \propto f$, $X_C \propto 1/f$) y suma fasorial por LCK en paralelo. Verificado con la hoja oficial de soluciones del parcial (<code>7-d</code>).</p>
+
+            <p><strong>1. Condición inicial a tensión $U$ y frecuencia $f$:</strong> Como ambos elementos consumen el mismo valor eficaz $I$:</p>
+            $$I = \frac{U}{X_L} = \frac{U}{2\pi f L}, \qquad I = \frac{U}{X_C} = 2\pi f C\,U$$
+
+            <p><strong>2. Nuevas corrientes a $U' = 2U$ y $f' = 2f$:</strong> Tomando la tensión $\underline{U}' = U'\angle 0^\circ$ como referencia de fase:</p>
+            <ul>
+              <li><strong>Bobina ($X_L' = 2\pi f' L = 2 X_L$):</strong> Al duplicarse tanto la tensión como la reactancia, el módulo de la corriente inductiva permanece invariable, atrasada $90^\circ$:
+              $$I_L' = \frac{U'}{X_L'} = \frac{2U}{2X_L} = \frac{U}{X_L} = I \implies \underline{I}_L' = -jI$$</li>
+              <li><strong>Condensador ($X_C' = \dfrac{1}{2\pi f' C} = \dfrac{X_C}{2}$):</strong> Al duplicarse la tensión y reducirse a la mitad la reactancia, la corriente capacitiva se <strong>cuadruplica</strong>, adelantada $90^\circ$:
+              $$I_C' = \frac{U'}{X_C'} = \frac{2U}{X_C / 2} = 4\frac{U}{X_C} = 4I \implies \underline{I}_C' = +j4I$$</li>
+            </ul>
+
+            <p><strong>3. Corriente total por LCK:</strong> Como $\underline{I}_C'$ e $\underline{I}_L'$ están en oposición de fase ($180^\circ$):</p>
+            $$\underline{I}_T = \underline{I}_C' + \underline{I}_L' = j4I - jI = j3I \implies I_T = |\underline{I}_T| = 3I$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: d) $I_T = 3I$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>A la frecuencia original $f$, la bobina y el condensador estaban en <strong>resonancia paralelo</strong> ($I_L = I_C = I \implies I_T = 0$). Al duplicar la frecuencia a $2f$, la resonancia se rompe: la bobina «frena» más ($X_L$ se duplica, compensando el doble de tensión), mientras que el condensador «deja pasar» el doble de fácil ($X_C$ se divide por $2$, y con $2U$ da $4I$). La resta vectorial da $4I - I = 3I$ de carácter capacitivo.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 22 ==================== -->
+      <section id="ej-22" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 22</span>
+          <h3>Corriente total de un condensador y una bobina en paralelo</h3>
+          <span class="problem-points">Final 19/01/2026 · Preg. 2 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>2.</strong> El corrent consumit per un condensador i una bobina connectats en paral·lel i alimentats per una font de tensió de $60\text{ Hz}$ són $I_C = 10\text{ A}$ i $I_L = 5\text{ A}$, respectivament. Determina el corrent total consumit pel conjunt.</p>
+          <p>a) $5\text{ A}$ &nbsp;&nbsp;&nbsp; b) $11,18\text{ A}$ &nbsp;&nbsp;&nbsp; c) $15\text{ A}$ &nbsp;&nbsp;&nbsp; d) No es pot calcular amb aquestes dades.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Primera ley de Kirchhoff (LCK) fasorial para ramas reactivas en oposición de fase ($180^\circ$). Contrastado con el solucionario oficial del Final 19/01/2026 (<code>2-a</code>).</p>
+
+            <p><strong>1. Representación fasorial de ambas corrientes:</strong> Al estar conectados en paralelo, ambos elementos soportan la misma tensión $\underline{U} = U\angle 0^\circ$ (tomada como referencia). Con los datos $I_C = 10\text{ A}$ e $I_L = 5\text{ A}$:</p>
+            <ul>
+              <li>Corriente en el condensador ideal (adelanta $90^\circ$ a $\underline{U}$): $\underline{I}_C = 10\angle 90^\circ = +j10\text{ A}$.</li>
+              <li>Corriente en la bobina ideal (atrasa $90^\circ$ a $\underline{U}$): $\underline{I}_L = 5\angle -90^\circ = -j5\text{ A}$.</li>
+            </ul>
+
+            <p><strong>2. Corriente total por LCK:</strong></p>
+            $$\underline{I}_T = \underline{I}_C + \underline{I}_L = j10 - j5 = j5\text{ A} = 5\angle 90^\circ\text{ A}$$
+            $$I_T = |\underline{I}_T| = |I_C - I_L| = |10 - 5| = 5\text{ A}$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: a) $5\text{ A}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>A diferencia del paralelo $R \parallel L$ del Ejercicio 20 (donde las corrientes estaban a $90^\circ$ y se sumaban por Pitágoras), en el paralelo $C \parallel L$ las corrientes están en <strong>oposición de fase ($180^\circ$)</strong>, por lo que sus módulos se <strong>restan</strong>: $I_T = |I_C - I_L| = 5\text{ A}$. El distractor b) ($11,18\text{ A} = \sqrt{10^2 + 5^2}$) aplica erróneamente Pitágoras, y el distractor c) ($15\text{ A}$) suma escalarmente.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 23 ==================== -->
+      <section id="ej-23" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 23</span>
+          <h3>Dependencia de la corriente en una rama entre dos fuentes ideales de tensión</h3>
+          <span class="problem-points">Final 19/01/2026 · Preg. 4 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>4.</strong> Donat el circuit de la Figura 5, quina de les següents afirmacions és <strong>correcta</strong>?</p>
+          <p>a) El corrent $\underline{I}_{s2}$ no depèn de $R$.<br/>
+          b) El corrent $\underline{I}_{s2}$ no depèn de $C$.<br/>
+          c) El corrent $\underline{I}_{s2}$ només depèn de $\underline{U}_{s2}$.<br/>
+          d) Cap de les anteriors.</p>
+
+          <figure>
+            <svg viewBox="0 0 380 155" width="360" role="img" aria-label="Figura 5: Resistencia R, bobina XL, fuente Us1, condensador XC y fuente Us2 con corriente Is2">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="65" y1="30" x2="105" y2="30" />
+                <!-- R vertical -->
+                <line x1="65" y1="30" x2="65" y2="52" />
+                <polyline points="65,52 57,58 73,66 57,74 73,82 57,90 73,98 65,104" />
+                <line x1="65" y1="104" x2="65" y2="125" />
+                <!-- XL horizontal -->
+                <path d="M 105,30 Q 111,18 117,30 Q 123,18 129,30 Q 135,18 141,30 Q 147,18 153,30" />
+                <line x1="153" y1="30" x2="232" y2="30" />
+                <!-- Us1 vertical -->
+                <line x1="185" y1="30" x2="185" y2="60" />
+                <circle cx="185" cy="78" r="18" />
+                <path d="M 176,78 Q 180.5,70 185,78 T 194,78" />
+                <line x1="185" y1="96" x2="185" y2="125" />
+                <!-- XC horizontal -->
+                <line x1="232" y1="16" x2="232" y2="44" />
+                <line x1="244" y1="16" x2="244" y2="44" />
+                <line x1="244" y1="30" x2="305" y2="30" />
+                <!-- Us2 vertical -->
+                <line x1="305" y1="30" x2="305" y2="60" />
+                <polyline points="301,43 305,50 309,43" stroke="#1d4ed8" />
+                <circle cx="305" cy="78" r="18" />
+                <path d="M 296,78 Q 300.5,70 305,78 T 314,78" />
+                <line x1="305" y1="96" x2="305" y2="125" />
+                <!-- Barra inferior -->
+                <line x1="65" y1="125" x2="305" y2="125" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="38" y="82">R</text>
+                <text x="122" y="16">X<tspan dy="3" font-size="10">L</tspan></text>
+                <text x="165" y="60">+</text>
+                <text x="206" y="83"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">s1</tspan></text>
+                <text x="230" y="13">X<tspan dy="3" font-size="10">C</tspan></text>
+                <text x="285" y="60">+</text>
+                <text x="313" y="50" fill="#1d4ed8"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">s2</tspan></text>
+                <text x="328" y="83"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">s2</tspan></text>
+                <text x="160" y="148" font-size="12" fill="#475569">Figura 5</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Potenciales nodales fijados por fuentes ideales de tensión y ley de Ohm en rama capacitiva. Contrastado con el solucionario oficial del Final 19/01/2026 (<code>4-a</code>).</p>
+
+            <p><strong>1. Potenciales de los nudos superior izquierdo y superior derecho:</strong> Tomando la barra inferior como referencia ($0\text{ V}$), la fuente ideal $\underline{U}_{s1}$ fija el potencial del nudo central en $\underline{V}_1 = \underline{U}_{s1}$, mientras que la fuente ideal $\underline{U}_{s2}$ fija el potencial del nudo derecho en $\underline{V}_2 = \underline{U}_{s2}$.</p>
+
+            <p><strong>2. Corriente $\underline{I}_{s2}$ por la rama del condensador:</strong> Como $\underline{I}_{s2}$ circula por el condensador $X_C$ desde el nudo 1 hacia el nudo 2 y entra directamente por $\underline{U}_{s2}$:</p>
+            $$\underline{I}_{s2} = \frac{\underline{V}_1 - \underline{V}_2}{-jX_C} = \frac{\underline{U}_{s1} - \underline{U}_{s2}}{-jX_C} = j\omega C\,(\underline{U}_{s1} - \underline{U}_{s2})$$
+
+            <p><strong>3. Comprobación de opciones:</strong> $\underline{I}_{s2}$ depende de $\underline{U}_{s1}$, $\underline{U}_{s2}$ y $C$ (a través de $X_C$), pero <strong>no depende de $R$</strong> (ni de $X_L$). Por tanto, la afirmación correcta es <strong>a)</strong>.</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: a) El corrent $\underline{I}_{s2}$ no depèn de $R$.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>De nuevo, la fuente ideal $\underline{U}_{s1}$ aísla completamente la subred izquierda ($R$ y $X_L$) de la subred derecha ($X_C$ y $\underline{U}_{s2}$). Por mucho que cambie $R$ o $X_L$, el potencial $\underline{V}_1 = \underline{U}_{s1}$ no se mueve, de modo que la tensión sobre $X_C$ y la corriente $\underline{I}_{s2}$ permanecen idénticas.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 24 ==================== -->
+      <section id="ej-24" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 24</span>
+          <h3>Contenido frecuencial de la corriente por superposición (CC + CA)</h3>
+          <span class="problem-points">Final 19/01/2026 · Preg. 7 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>7.</strong> Considera el circuit de la Figura 4, on $R = 10\ \Omega$, $L = 100\text{ mH}$, $C = 100\ \mu\text{F}$, $u_s(t) = 5\text{ V}$ i $i_s = 3\cos 50t\text{ A}$. En estat estacionari, el corrent $i(t)$ té (senyala la resposta correcte):</p>
+          <p>a) només component contínua.<br/>
+          b) només component de $50\text{ rad/s}$.<br/>
+          c) component contínua i de $50\text{ rad/s}$.<br/>
+          d) No es pot calcular.</p>
+
+          <figure>
+            <svg viewBox="0 0 380 155" width="360" role="img" aria-label="Figura 4: Rama R-L con corriente i(t), fuente de corriente alterna is(t), condensador C y fuente de tension continua us(t)">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="65" y1="30" x2="95" y2="30" />
+                <polyline points="75,26 82,30 75,34" stroke="#1d4ed8" />
+                <!-- R vertical -->
+                <line x1="65" y1="30" x2="65" y2="52" />
+                <polyline points="65,52 57,58 73,66 57,74 73,82 57,90 73,98 65,104" />
+                <line x1="65" y1="104" x2="65" y2="125" />
+                <!-- L horizontal -->
+                <path d="M 95,30 Q 101,18 107,30 Q 113,18 119,30 Q 125,18 131,30 Q 137,18 143,30" />
+                <line x1="143" y1="30" x2="232" y2="30" />
+                <!-- is(t) vertical -->
+                <line x1="185" y1="30" x2="185" y2="60" />
+                <circle cx="185" cy="78" r="18" />
+                <line x1="185" y1="88" x2="185" y2="68" />
+                <polyline points="180,73 185,66 190,73" />
+                <line x1="185" y1="96" x2="185" y2="125" />
+                <!-- C horizontal -->
+                <line x1="232" y1="16" x2="232" y2="44" />
+                <line x1="244" y1="16" x2="244" y2="44" />
+                <line x1="244" y1="30" x2="305" y2="30" />
+                <!-- us(t) vertical -->
+                <line x1="305" y1="30" x2="305" y2="60" />
+                <circle cx="305" cy="78" r="18" />
+                <line x1="305" y1="96" x2="305" y2="125" />
+                <line x1="65" y1="125" x2="305" y2="125" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="38" y="82">R</text>
+                <text x="72" y="16" fill="#1d4ed8">i(t)</text>
+                <text x="112" y="16">L</text>
+                <text x="208" y="83">i<tspan dy="3" font-size="10">s</tspan><tspan dy="-3">(t)</tspan></text>
+                <text x="234" y="13">C</text>
+                <text x="301" y="75">+</text>
+                <text x="301" y="92">−</text>
+                <text x="328" y="83">u<tspan dy="3" font-size="10">s</tspan><tspan dy="-3">(t)</tspan></text>
+                <text x="160" y="148" font-size="12" fill="#475569">Figura 4</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Principio de superposición separando régimen permanente de CC ($\omega = 0$) y de CA ($\omega = 50\text{ rad/s}$). Contrastado con el solucionario oficial del Final 19/01/2026 (<code>7-b</code>).</p>
+
+            <p><strong>1. Respuesta a la fuente de continua $u_s(t) = 5\text{ V}$ ($\omega = 0$, pasivando $i_s(t) = 0$ en circuito abierto):</strong> En estado estacionario de corriente continua:</p>
+            <ul>
+              <li>El condensador $C$ tiene reactancia $X_C = \dfrac{1}{\omega C} \to \infty$, comportándose como un <strong>circuito abierto</strong>.</li>
+              <li>La bobina $L$ tiene reactancia $X_L = \omega L = 0$, comportándose como un <strong>cortocircuito</strong>.</li>
+            </ul>
+            <p>Al abrirse tanto el condensador $C$ como la rama de $i_s(t)$, la fuente $u_s(t) = 5\text{ V}$ queda completamente desconectada de la rama $R$–$L$. Por tanto, la componente continua de la corriente es exactamente nula: $i_{\text{CC}}(t) = 0\text{ A}$.</p>
+
+            <p><strong>2. Respuesta a la fuente de alterna $i_s(t) = 3\cos(50t)\text{ A}$ ($\omega = 50\text{ rad/s}$, pasivando $u_s(t) = 0$ en cortocircuito):</strong> A $\omega = 50\text{ rad/s}$, las impedancias de ambas ramas son finitas:</p>
+            $$\underline{Z}_{RL} = R + j\omega L = 10 + j(50 \cdot 0,1) = 10 + j5\ \Omega, \qquad \underline{Z}_C = \frac{1}{j\omega C} = \frac{1}{j50 \cdot 10^{-4}} = -j200\ \Omega$$
+            <p>Por divisor de corriente, una fracción no nula de $i_s(t)$ circula por la rama $R$–$L$ con la misma pulsación $\omega = 50\text{ rad/s}$, luego $i_{\text{CA}}(t) \neq 0$.</p>
+
+            <p><strong>3. Conclusión:</strong> $i(t) = i_{\text{CC}}(t) + i_{\text{CA}}(t) = i_{\text{CA}}(t)$, que contiene <strong>únicamente componente de $50\text{ rad/s}$</strong>.</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b) només component de $50\text{ rad/s}$.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En ingeniería electrónica y de potencia, un condensador en serie como $C$ recibe el nombre de <em>condensador de desacoplo o de bloqueo de CC</em>: impide que la tensión continua de una etapa pase a la otra, mientras permite circular las señales de corriente alterna.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 25 ==================== -->
+      <section id="ej-25" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 25</span>
+          <h3>Valor eficaz de tensión mediante divisor de corriente fasorial</h3>
+          <span class="problem-points">Final 19/01/2026 · Preg. 8 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>8.</strong> Donat el circuit de la Figura 3, on $R_1 = 2\ \Omega$, $R_2 = 1\ \Omega$, $X_L = 3\ \Omega$, $X_C = 3\ \Omega$ i $\underline{I}_s = 4\angle -45^\circ\text{ A}$. Quina és el valor eficaç la tensió $\underline{U}_{R2}$?</p>
+          <p>a) $0,94\text{ V}$ &nbsp;&nbsp;&nbsp; b) $1,89\text{ V}$ &nbsp;&nbsp;&nbsp; c) $2,45\text{ V}$ &nbsp;&nbsp;&nbsp; d) $3,77\text{ V}$</p>
+
+          <figure>
+            <svg viewBox="0 0 380 155" width="360" role="img" aria-label="Figura 3: Fuente de corriente Is en serie con XL, alimentando el paralelo de R1 y la rama serie XC-R2">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="65" y1="125" x2="65" y2="96" />
+                <circle cx="65" cy="78" r="18" />
+                <line x1="65" y1="88" x2="65" y2="68" />
+                <polyline points="60,73 65,66 70,73" />
+                <line x1="65" y1="60" x2="65" y2="30" />
+                <line x1="65" y1="30" x2="100" y2="30" />
+                <!-- XL -->
+                <path d="M 100,30 Q 106,18 112,30 Q 118,18 124,30 Q 130,18 136,30 Q 142,18 148,30" />
+                <line x1="148" y1="30" x2="232" y2="30" />
+                <!-- R1 -->
+                <line x1="185" y1="30" x2="185" y2="52" />
+                <polyline points="185,52 177,58 193,66 177,74 193,82 177,90 193,98 185,104" />
+                <line x1="185" y1="104" x2="185" y2="125" />
+                <!-- XC -->
+                <line x1="232" y1="16" x2="232" y2="44" />
+                <line x1="244" y1="16" x2="244" y2="44" />
+                <line x1="244" y1="30" x2="305" y2="30" />
+                <!-- R2 -->
+                <line x1="305" y1="30" x2="305" y2="52" />
+                <polyline points="305,52 297,58 313,66 297,74 313,82 297,90 313,98 305,104" />
+                <line x1="305" y1="104" x2="305" y2="125" />
+                <line x1="65" y1="125" x2="305" y2="125" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="32" y="83"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">s</tspan></text>
+                <text x="115" y="16">X<tspan dy="3" font-size="10">L</tspan></text>
+                <text x="155" y="82">R₁</text>
+                <text x="230" y="13">X<tspan dy="3" font-size="10">C</tspan></text>
+                <text x="320" y="82">R₂</text>
+                <text x="282" y="52" fill="#1d4ed8">+</text>
+                <text x="255" y="82" fill="#1d4ed8"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">R2</tspan></text>
+                <text x="282" y="114" fill="#1d4ed8">−</text>
+                <text x="160" y="148" font-size="12" fill="#475569">Figura 3</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Divisor de corriente fasorial (aprovechando que $X_L$ está en serie con una fuente ideal de corriente). Contrastado con el solucionario oficial del Final 19/01/2026 (<code>8-b</code>).</p>
+
+            <p><strong>1. Papel de la bobina $X_L$:</strong> Como $X_L$ está conectada en <strong>serie</strong> con la fuente ideal de corriente $\underline{I}_s$, toda la corriente $\underline{I}_s = 4\angle -45^\circ\text{ A}$ llega íntegra al nudo superior situado entre $R_1$ y la rama $X_C$–$R_2$, independientemente del valor de $X_L$.</p>
+
+            <p><strong>2. Divisor de corriente entre la rama $R_1$ y la rama $\underline{Z}_2 = R_2 - jX_C$:</strong> Con los datos $R_1 = 2\ \Omega$, $R_2 = 1\ \Omega$ y $X_C = 3\ \Omega$:</p>
+            $$\underline{I}_{R2} = \underline{I}_s\,\frac{R_1}{R_1 + (R_2 - jX_C)} = 4\angle -45^\circ \cdot \frac{2}{2 + 1 - j3} = 4\angle -45^\circ \cdot \frac{2}{3 - j3}$$
+            <p>Expresamos el denominador en forma polar para dividir con claridad:</p>
+            $$3 - j3 = \sqrt{3^2 + (-3)^2}\angle\arctan\!\left(\frac{-3}{3}\right) = 3\sqrt{2}\angle -45^\circ\ \Omega$$
+            $$\underline{I}_{R2} = \frac{8\angle -45^\circ}{3\sqrt{2}\angle -45^\circ} = \frac{8}{3\sqrt{2}}\angle 0^\circ = 1,8856\angle 0^\circ\text{ A}$$
+
+            <p><strong>3. Valor eficaz de la tensión $\underline{U}_{R2}$:</strong> Aplicando la ley de Ohm sobre $R_2 = 1\ \Omega$:</p>
+            $$\underline{U}_{R2} = R_2\,\underline{I}_{R2} = 1 \cdot 1,8856\angle 0^\circ = 1,8856\angle 0^\circ\text{ V} \implies U_{R2} = 1,89\text{ V}$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b) $1,89\text{ V}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>El dato $X_L = 3\ \Omega$ es un distractor clásico puesto a propósito para tentar al alumno a cancelarlo con $X_C = 3\ \Omega$ como si estuvieran en serie. Sin embargo, $X_L$ está en serie con una fuente ideal de corriente (no forma parte del divisor), por lo que no influye en absoluto en $\underline{I}_{R2}$ ni en $\underline{U}_{R2}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 26 ==================== -->
+      <section id="ej-26" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 26</span>
+          <h3>Cálculo del fasor de corriente en un circuito RL serie</h3>
+          <span class="problem-points">Parcial 09/04/2026 · Preg. 5 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>5.</strong> Considera un circuit RL sèrie alimentat per una font de tensió de valor $\underline{U} = 200\angle 25^\circ\text{ V}$. Si la resistència té un valor de $12\ \Omega$ i la reactància inductiva és de $16\ \Omega$, calcula el valor del fasor de corrent que circula pel circuit.</p>
+          <p>a) $7,14\angle -53,13^\circ\text{ A}$ &nbsp;&nbsp;&nbsp; b) $10\angle -53,13^\circ\text{ A}$ &nbsp;&nbsp;&nbsp; c) $10\angle 78,13^\circ\text{ A}$ &nbsp;&nbsp;&nbsp; d) $10\angle -28,13^\circ\text{ A}$</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Impedancia serie en forma polar y ley de Ohm fasorial. Verificado con la hoja oficial de soluciones del parcial (<code>5-d</code>).</p>
+
+            <p><strong>1. Impedancia equivalente en forma binómica y polar:</strong> Con $R = 12\ \Omega$ y $X_L = 16\ \Omega$ (datos del enunciado):</p>
+            $$\underline{Z} = R + jX_L = 12 + j16\ \Omega$$
+            $$|\underline{Z}| = \sqrt{12^2 + 16^2} = \sqrt{144 + 256} = \sqrt{400} = 20\ \Omega$$
+            $$\varphi_Z = \arctan\!\left(\frac{16}{12}\right) = \arctan\!\left(\frac{4}{3}\right) = 53,13^\circ \implies \underline{Z} = 20\angle 53,13^\circ\ \Omega$$
+
+            <p><strong>2. Cálculo del fasor de corriente $\underline{I}$:</strong> Aplicamos la ley de Ohm fasorial con $\underline{U} = 200\angle 25^\circ\text{ V}$ (en polar, se dividen módulos y se restan argumentos):</p>
+            $$\underline{I} = \frac{\underline{U}}{\underline{Z}} = \frac{200\angle 25^\circ}{20\angle 53,13^\circ} = \frac{200}{20}\angle(25^\circ - 53,13^\circ) = 10\angle -28,13^\circ\text{ A}$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: d) $10\angle -28,13^\circ\text{ A}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En una carga inductiva ($RL$), la corriente siempre va <strong>retrasada</strong> respecto a la tensión un ángulo $\varphi_Z = 53,13^\circ$, por lo que su fase es $25^\circ - 53,13^\circ = -28,13^\circ$. Los distractores corresponden a errores típicos: a) suma escalarmente $12 + 16 = 28\ \Omega$ ($200/28 = 7,14\text{ A}$); b) olvida la fase inicial de $+25^\circ$ de $\underline{U}$; c) suma el ángulo en vez de restarlo ($25^\circ + 53,13^\circ = 78,13^\circ$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 27 ==================== -->
+      <section id="ej-27" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 27</span>
+          <h3>Cálculo de tensión por LKT fasorial con fuente de tensión y corriente</h3>
+          <span class="problem-points">Reavaluació 01/07/2026 · Preg. 3 (0,4 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>3.</strong> Calcula el valor de la tensió $|u|$ del circuit de la Figura 1, si els paràmetres del circuit són: $E = 24\text{ V}$, $\underline{Z} = 0,6 + j0,8\ \Omega$, i $\underline{I} = 24\angle 126,86^\circ\text{ A}$.</p>
+          <p>a) $48\text{ V}$ &nbsp;&nbsp;&nbsp; b) $24\text{ V}$ &nbsp;&nbsp;&nbsp; c) $12\text{ V}$ &nbsp;&nbsp;&nbsp; d) $0\text{ V}$</p>
+
+          <figure>
+            <svg viewBox="0 0 340 155" width="320" role="img" aria-label="Figura 1: Fuente E en serie con impedancia Z y fuente de corriente I con tension u(t) en bornes de I">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="75" y1="125" x2="75" y2="96" />
+                <circle cx="75" cy="78" r="18" />
+                <path d="M 66,78 Q 70.5,70 75,78 T 84,78" />
+                <line x1="75" y1="60" x2="75" y2="30" />
+                <line x1="75" y1="30" x2="135" y2="30" />
+                <!-- Impedancia Z -->
+                <rect x="135" y="22" width="60" height="16" />
+                <line x1="195" y1="30" x2="255" y2="30" />
+                <!-- Fuente de corriente I -->
+                <line x1="255" y1="30" x2="255" y2="60" />
+                <circle cx="255" cy="78" r="18" />
+                <line x1="255" y1="88" x2="255" y2="68" />
+                <polyline points="250,73 255,66 260,73" />
+                <line x1="255" y1="96" x2="255" y2="125" />
+                <line x1="75" y1="125" x2="255" y2="125" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="55" y="60">+</text>
+                <text x="38" y="83"><tspan text-decoration="underline">E</tspan></text>
+                <text x="160" y="16"><tspan text-decoration="underline">Z</tspan></text>
+                <text x="205" y="55" fill="#1d4ed8">+</text>
+                <text x="195" y="83" fill="#1d4ed8">u(t)</text>
+                <text x="205" y="114" fill="#1d4ed8">−</text>
+                <text x="280" y="83"><tspan text-decoration="underline">I</tspan></text>
+                <text x="140" y="148" font-size="12" fill="#475569">Figura 1</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Segunda ley de Kirchhoff (LKT) fasorial y aritmética compleja en forma polar. Contrastado con el solucionario oficial de la Reavaluació 01/07/2026 (<code>3-d</code>).</p>
+
+            <p><strong>1. Impedancia $\underline{Z}$ en forma polar:</strong> Del enunciado, $\underline{E} = 24\angle 0^\circ\text{ V}$ (referencia de fase), $\underline{I} = 24\angle 126,86^\circ\text{ A}$ y $\underline{Z} = 0,6 + j0,8\ \Omega$:</p>
+            $$|\underline{Z}| = \sqrt{0,6^2 + 0,8^2} = \sqrt{0,36 + 0,64} = 1\ \Omega, \qquad \arg(\underline{Z}) = \arctan\!\left(\frac{0,8}{0,6}\right) = 53,13^\circ$$
+            $$\underline{Z} = 1\angle 53,13^\circ\ \Omega$$
+
+            <p><strong>2. Ecuación de la malla (LKT):</strong> En la Figura 1, la corriente $\underline{I}$ sale hacia arriba desde la fuente de corriente y atraviesa $\underline{Z}$ de derecha a izquierda hacia la fuente $\underline{E}$. Por tanto, el potencial en el terminal derecho de $\underline{Z}$ (que coincide con el borne $+$ de $\underline{U}$) es superior a $\underline{E}$ en la caída $\underline{Z}\underline{I}$:</p>
+            $$\underline{U} = \underline{E} + \underline{Z}\,\underline{I}$$
+
+            <p><strong>3. Cálculo del producto $\underline{Z}\underline{I}$ y de $\underline{U}$:</strong></p>
+            $$\underline{Z}\,\underline{I} = (1\angle 53,13^\circ)(24\angle 126,86^\circ) = 24\angle(53,13^\circ + 126,86^\circ) = 24\angle 179,99^\circ \approx -24\text{ V}$$
+            $$\underline{U} = 24 + (-24) = 0\text{ V} \implies |u| = 0\text{ V}$$
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: d) $0\text{ V}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Fíjate en el signo de la LKT: como la flecha de $\underline{I}$ apunta <strong>hacia arriba</strong>, la corriente atraviesa $\underline{Z}$ desde el nudo de $u(t)$ hacia el nudo de $\underline{E}$, por lo que $\underline{U} = \underline{E} + \underline{Z}\underline{I}$ (y no $\underline{E} - \underline{Z}\underline{I}$, que daría el distractor a, $48\text{ V}$). Físicamente, la caída en $\underline{Z}$ compensa exactamente a $\underline{E}$, de modo que la fuente de corriente trabaja en cortocircuito virtual ($0\text{ V}$ en sus bornes).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 28 ==================== -->
+      <section id="ej-28" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 28</span>
+          <h3>Dimensionado de un divisor capacitivo de alta tensión</h3>
+          <span class="problem-points">Reavaluació 01/07/2026 · Preg. 7 (0,4 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>7.</strong> La Figura 2 mostra un divisor capacitiu, que permet determinar el valor de tensió $U_1$ (normalment alta tensió) a partir de la mesura $V_2$ (en baixa tensió) en els bornes del condensador $C_2$. Si $U_1 = 33\text{ kV}$, quina combinació de condensadors farà que la mesura a $V_2$ sigui de $5\text{ V}$?</p>
+          <p>a) $C_1 = 6\ \mu\text{F}$, $C_2 = 39,6\text{ mF}$<br/>
+          b) $C_1 = 39,6\text{ mF}$, $C_2 = 6\ \mu\text{F}$<br/>
+          c) $C_1 = 9\ \mu\text{F}$, $C_2 = 39,6\text{ mF}$<br/>
+          d) $C_1 = 39,6\text{ mF}$, $C_2 = 9\ \mu\text{F}$</p>
+
+          <figure>
+            <svg viewBox="0 0 280 175" width="260" role="img" aria-label="Figura 2: Divisor capacitivo C1 en serie con C2 y voltimetro V2 en bornes de C2">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <!-- Terminal superior -->
+                <circle cx="85" cy="25" r="3" />
+                <line x1="88" y1="25" x2="145" y2="25" />
+                <line x1="145" y1="25" x2="145" y2="52" />
+                <!-- C1 -->
+                <line x1="130" y1="52" x2="160" y2="52" />
+                <line x1="130" y1="62" x2="160" y2="62" />
+                <line x1="145" y1="62" x2="145" y2="105" />
+                <!-- C2 -->
+                <line x1="130" y1="105" x2="160" y2="105" />
+                <line x1="130" y1="115" x2="160" y2="115" />
+                <line x1="145" y1="115" x2="145" y2="145" />
+                <!-- Terminal inferior -->
+                <line x1="88" y1="145" x2="205" y2="145" />
+                <circle cx="85" cy="145" r="3" />
+                <!-- Rama voltimetro V2 en paralelo con C2 -->
+                <line x1="145" y1="84" x2="205" y2="84" />
+                <line x1="205" y1="84" x2="205" y2="100" />
+                <circle cx="205" cy="114" r="14" stroke="#0369a1" />
+                <line x1="205" y1="128" x2="205" y2="145" />
+              </g>
+              <g font-family="sans-serif" font-size="13" fill="#0f172a">
+                <text x="80" y="45">+</text>
+                <text x="72" y="90" fill="#1d4ed8"><tspan text-decoration="underline">U</tspan><tspan dy="3" font-size="10">1</tspan></text>
+                <text x="80" y="135">−</text>
+                <text x="166" y="62">C₁</text>
+                <text x="166" y="116">C₂</text>
+                <text x="197" y="119" font-size="12" fill="#0369a1">V₂</text>
+                <text x="115" y="168" font-size="12" fill="#475569">Figura 2</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Divisor de tensión fasorial aplicado a impedancias capacitivas ($\underline{Z}_C = \dfrac{1}{j\omega C}$). Contrastado con el solucionario oficial de la Reavaluació 01/07/2026 (<code>7-a</code>).</p>
+
+            <p><strong>1. Fórmula del divisor capacitivo:</strong> Considerando el voltímetro ideal ($I_V = 0$), los condensadores $C_1$ y $C_2$ están en serie. Aplicando el divisor de tensión con $\underline{Z}_1 = \dfrac{1}{j\omega C_1}$ y $\underline{Z}_2 = \dfrac{1}{j\omega C_2}$:</p>
+            $$\underline{V}_2 = \underline{U}_1\,\frac{\underline{Z}_2}{\underline{Z}_1 + \underline{Z}_2} = \underline{U}_1\,\frac{\dfrac{1}{j\omega C_2}}{\dfrac{1}{j\omega C_1} + \dfrac{1}{j\omega C_2}} = \underline{U}_1\,\frac{C_1}{C_1 + C_2}$$
+            <p>Obsérvese que la frecuencia $\omega$ se cancela (el divisor capacitivo es independiente de la frecuencia) y que en el numerador aparece <strong>$C_1$</strong> (inversamente proporcional a la capacidad, al revés que en un divisor resistivo).</p>
+
+            <p><strong>2. Relación requerida entre $C_2$ y $C_1$:</strong> Despejando $C_2$ de la relación de módulos $V_2 = U_1\,\dfrac{C_1}{C_1 + C_2}$ con los datos $U_1 = 33\text{ kV} = 33\,000\text{ V}$ y $V_2 = 5\text{ V}$:</p>
+            $$\frac{C_1 + C_2}{C_1} = \frac{U_1}{V_2} \implies C_2 = C_1\!\left(\frac{U_1}{V_2} - 1\right) = C_1\!\left(\frac{33\,000}{5} - 1\right) = 6599\,C_1$$
+
+            <p><strong>3. Comprobación con las opciones:</strong></p>
+            <ul>
+              <li>Para $C_1 = 6\ \mu\text{F} = 6\cdot 10^{-6}\text{ F}$:
+              $$C_2 = 6\cdot 10^{-6} \cdot 6599 = 39,594\cdot 10^{-3}\text{ F} = 39,594\text{ mF} \approx 39,6\text{ mF}$$
+              Coincide exactamente con la opción <strong>a)</strong>.</li>
+              <li>Para $C_1 = 9\ \mu\text{F}$ (opción c), se requeriría $C_2 = 9\cdot 10^{-6} \cdot 6599 = 59,39\text{ mF} \neq 39,6\text{ mF}$.</li>
+            </ul>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: a) $C_1 = 6\ \mu\text{F}$, $C_2 = 39,6\text{ mF}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En un divisor capacitivo de alta tensión (base de los transformadores de tensión capacitivos en subestaciones), el condensador de baja tensión $C_2$ debe ser <strong>mucho mayor</strong> que $C_1$ ($C_2 \gg C_1$) para que su impedancia $X_{C2} = 1/(\omega C_2)$ sea muy pequeña y soporte solo una diminuta fracción de la tensión ($5\text{ V}$ frente a $33\text{ kV}$). Las opciones b) y d) invierten $C_1$ y $C_2$, lo que haría caer casi los $33\text{ kV}$ íntegros sobre el voltímetro $V_2$.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
