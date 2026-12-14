@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Generador automático de catalog.json para el portal de apuntes ETSEIB (UPC).
-Usa únicamente la librería estándar de Python (os, pathlib, json, re, urllib.parse, urllib.request, xml.etree.ElementTree).
+Usa únicamente la librería estándar de Python (os, pathlib, json, re, urllib.parse).
 Soporta:
-- Bloque unificado de Teoría (teoria_explicada + teoria_professorat + audios + videos de YouTube)
+- Bloque unificado de Teoría (teoria_explicada + teoria_professorat + audios)
   agrupado en una fila por tema.
 - Fusión HTML+PDF y emparejamiento automático de Exámenes (Enunciado + Solución).
 """
@@ -14,12 +14,9 @@ import os
 from pathlib import Path
 import re
 import urllib.parse
-import urllib.request
-import xml.etree.ElementTree as ET
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = REPO_ROOT / "catalog.json"
-MULTIMEDIA_FILE = REPO_ROOT / "multimedia.json"
 
 SUBJECTS_CONFIG = [
     {
@@ -120,7 +117,6 @@ ROOT_IGNORED_FILES = {
     "styles.css",
     "app.js",
     "catalog.json",
-    "multimedia.json",
     "readme.md",
     "license",
     "license.md",
@@ -337,17 +333,6 @@ def extract_html_keywords(html_path: Path | None) -> list[str]:
     except Exception:
         return []
     return parser.headings
-
-
-def load_multimedia_config() -> dict:
-    if not MULTIMEDIA_FILE.is_file():
-        return {}
-    try:
-        data = json.loads(MULTIMEDIA_FILE.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
-    except Exception as exc:
-        print(f"[AVISO] No se pudo leer multimedia.json: {exc}")
-        return {}
 
 
 def parse_exam_key(raw_stem: str) -> tuple[str, bool, str]:
@@ -607,234 +592,6 @@ def clean_topic_display_title(raw_stem: str, fallback_folder: str | None = None)
     return title
 
 
-def extract_youtube_video_id(url: str) -> str | None:
-    url = url.strip()
-    patterns = [
-        r"(?:youtu\.be/)([A-Za-z0-9_-]{11})",
-        r"(?:youtube\.com/watch\?.*?[&?]v=|youtube\.com/watch\?v=)([A-Za-z0-9_-]{11})",
-        r"(?:youtube\.com/embed/)([A-Za-z0-9_-]{11})",
-        r"(?:youtube\.com/shorts/)([A-Za-z0-9_-]{11})",
-    ]
-    for pat in patterns:
-        m = re.search(pat, url)
-        if m:
-            return m.group(1)
-    return None
-
-
-def extract_youtube_playlist_id(url: str) -> str | None:
-    m = re.search(r"[?&]list=([A-Za-z0-9_-]+)", url.strip())
-    return m.group(1) if m else None
-
-
-def _extract_videos_from_playlist_html(playlist_id: str) -> list[dict]:
-    """
-    Fallback para playlists con vídeos 'Ocultos / No listados' (que no salen en el feed XML).
-    Extrae videoId y título desde ytInitialData en la página de la playlist.
-    """
-    page_url = f"https://www.youtube.com/playlist?list={urllib.parse.quote(playlist_id)}"
-    req = urllib.request.Request(
-        page_url,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-            ),
-            "Accept-Language": "es-ES,es;q=0.9,ca;q=0.8,en;q=0.7",
-            "Cookie": "CONSENT=PENDING+987; SOCS=CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmVzIAEaBgiA_LyaBg",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        html = resp.read().decode("utf-8", errors="ignore")
-
-    m_data = re.search(r"(?:var\s+ytInitialData|window\[[\"']ytInitialData[\"']\])\s*=\s*(\{)", html)
-    if not m_data:
-        return []
-
-    data, _ = json.JSONDecoder().raw_decode(html, m_data.start(1))
-    out: list[dict] = []
-    seen: set[str] = set()
-
-    def walk(node: object) -> None:
-        if isinstance(node, dict):
-            renderer = node.get("playlistVideoRenderer")
-            if isinstance(renderer, dict):
-                vid = renderer.get("videoId")
-                title_obj = renderer.get("title") or {}
-                runs = title_obj.get("runs") or []
-                title = (
-                    "".join(r.get("text", "") for r in runs).strip()
-                    or title_obj.get("simpleText", "").strip()
-                    or f"Vídeo {vid}"
-                )
-                if vid and vid not in seen:
-                    seen.add(vid)
-                    out.append(
-                        {
-                            "title": title,
-                            "url": f"https://www.youtube.com/watch?v={vid}",
-                            "videoId": vid,
-                        }
-                    )
-                return
-
-            lockup = node.get("lockupViewModel")
-            if isinstance(lockup, dict):
-                vid = lockup.get("contentId")
-                if not vid:
-                    vid = (
-                        lockup.get("rendererContext", {})
-                        .get("commandContext", {})
-                        .get("onTap", {})
-                        .get("innertubeCommand", {})
-                        .get("watchEndpoint", {})
-                        .get("videoId")
-                    )
-                meta = lockup.get("metadata", {}).get("lockupMetadataViewModel", {})
-                title = (meta.get("title") or {}).get("content", "").strip() or f"Vídeo {vid}"
-                if vid and len(vid) == 11 and vid not in seen:
-                    seen.add(vid)
-                    out.append(
-                        {
-                            "title": title,
-                            "url": f"https://www.youtube.com/watch?v={vid}",
-                            "videoId": vid,
-                        }
-                    )
-                return
-
-            for val in node.values():
-                walk(val)
-        elif isinstance(node, list):
-            for item in node:
-                walk(item)
-
-    walk(data)
-    return out
-
-
-def fetch_playlist_videos(playlist_id: str) -> list[dict]:
-    """
-    Lee los vídeos de una playlist pública u oculta de YouTube sin necesidad de API key.
-    Prueba primero el feed XML y, si viene vacío (p. ej. vídeos ocultos), parsea la página HTML.
-    """
-    feed_url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={urllib.parse.quote(playlist_id)}"
-    try:
-        req = urllib.request.Request(
-            feed_url,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; ETSEIB-Portal/1.0)"},
-        )
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            xml_bytes = resp.read()
-        root = ET.fromstring(xml_bytes)
-        ns = {
-            "atom": "http://www.w3.org/2005/Atom",
-            "yt": "http://www.youtube.com/xml/schemas/2015",
-        }
-        out = []
-        for entry in root.findall("atom:entry", ns):
-            title_el = entry.find("atom:title", ns)
-            vid_el = entry.find("yt:videoId", ns)
-            if vid_el is not None and vid_el.text:
-                vid = vid_el.text.strip()
-                title = title_el.text.strip() if (title_el is not None and title_el.text) else f"Vídeo {vid}"
-                out.append(
-                    {
-                        "title": title,
-                        "url": f"https://www.youtube.com/watch?v={vid}",
-                        "videoId": vid,
-                    }
-                )
-        if out:
-            return out
-    except Exception as exc:
-        print(f"[AVISO] No se pudo leer el feed XML de la playlist {playlist_id}: {exc}")
-
-    try:
-        return _extract_videos_from_playlist_html(playlist_id)
-    except Exception as exc:
-        print(f"[AVISO] No se pudo leer la playlist de YouTube {playlist_id}: {exc}")
-        return []
-
-
-def load_theory_videos(teoria_dirs: list[Path]) -> list[dict]:
-    """
-    Lee archivos videos.txt dentro de teoria/ (o asignaturas).
-    Soporta:
-      - playlist: https://www.youtube.com/playlist?list=...
-      - Tema 1 | https://youtu.be/...
-      - Tema 1 | Título del vídeo | https://youtu.be/...
-      - https://youtu.be/...
-    """
-    videos: list[dict] = []
-    seen_ids: set[str] = set()
-
-    for tdir in teoria_dirs:
-        vfile = tdir / "videos.txt"
-        if not vfile.is_file():
-            continue
-        try:
-            lines = vfile.read_text(encoding="utf-8").splitlines()
-        except OSError:
-            continue
-
-        for raw_line in lines:
-            line = raw_line.strip()
-            if not line or line.startswith("#"):
-                continue
-
-            if line.lower().startswith("playlist:") or "youtube.com/playlist" in line:
-                pl_id = extract_youtube_playlist_id(line)
-                if pl_id:
-                    for v in fetch_playlist_videos(pl_id):
-                        if v["videoId"] not in seen_ids:
-                            seen_ids.add(v["videoId"])
-                            videos.append({"hint": v["title"], **v})
-                continue
-
-            parts = [p.strip() for p in line.split("|") if p.strip()]
-            if len(parts) == 1:
-                url = parts[0]
-                vid = extract_youtube_video_id(url)
-                if vid and vid not in seen_ids:
-                    seen_ids.add(vid)
-                    videos.append(
-                        {
-                            "hint": f"video_{vid}",
-                            "title": "Vídeo",
-                            "url": url,
-                            "videoId": vid,
-                        }
-                    )
-            elif len(parts) == 2:
-                hint, url = parts
-                vid = extract_youtube_video_id(url)
-                if vid and vid not in seen_ids:
-                    seen_ids.add(vid)
-                    videos.append(
-                        {
-                            "hint": hint,
-                            "title": hint,
-                            "url": url,
-                            "videoId": vid,
-                        }
-                    )
-            else:
-                hint, title, url = parts[0], parts[1], parts[-1]
-                vid = extract_youtube_video_id(url)
-                if vid and vid not in seen_ids:
-                    seen_ids.add(vid)
-                    videos.append(
-                        {
-                            "hint": hint,
-                            "title": title,
-                            "url": url,
-                            "videoId": vid,
-                        }
-                    )
-    return videos
-
-
 def detect_theory_subblock(inner_dirs: tuple[str, ...]) -> tuple[str, dict] | None:
     """
     Detecta sub-bloques temáticos paralelos (como en Electrotècnia:
@@ -912,7 +669,6 @@ def build_unified_theory_block(
         "professorat": [],
     }
     audios_items: list[dict] = []
-    videos_items: list[dict] = []
 
     for rec in paired_records.values():
         sub_kind = rec["sub_kind"]
@@ -1140,46 +896,8 @@ def build_unified_theory_block(
 # Escaneo principal de asignatura
 # ---------------------------------------------------------------------------
 
-def normalize_subject_multimedia(raw_cfg: dict | None) -> dict:
-    cfg = raw_cfg if isinstance(raw_cfg, dict) else {}
-    playlist_url = str(cfg.get("youtubePlaylistUrl") or "").strip()
-    playlist_id = extract_youtube_playlist_id(playlist_url) if playlist_url else None
-
-    videos_out: list[dict] = []
-    seen_ids: set[str] = set()
-    raw_videos = cfg.get("videos")
-    if isinstance(raw_videos, list):
-        for entry in raw_videos:
-            if isinstance(entry, str):
-                url = entry.strip()
-                title = ""
-            elif isinstance(entry, dict):
-                url = str(entry.get("url") or "").strip()
-                title = str(entry.get("title") or "").strip()
-            else:
-                continue
-            vid = extract_youtube_video_id(url)
-            if vid and vid not in seen_ids:
-                seen_ids.add(vid)
-                videos_out.append(
-                    {
-                        "kind": "video",
-                        "title": title or f"Vídeo {vid}",
-                        "url": url,
-                        "videoId": vid,
-                    }
-                )
-
-    return {
-        "youtubePlaylistUrl": playlist_url,
-        "youtubePlaylistId": playlist_id,
-        "videos": videos_out,
-    }
-
-
-def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
+def scan_subject(subject_cfg: dict) -> dict:
     subj_dir = find_subject_dir(subject_cfg["aliases"])
-    subj_multimedia = normalize_subject_multimedia(multimedia_cfg)
 
     blocks_out: dict[str, list[dict]] = {b["id"]: [] for b in BLOCKS_META}
     stats = {
@@ -1189,7 +907,6 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
         "ejercicios": 0,
         "examenes": 0,
         "material_extra": 0,
-        "multimedia": 0,
         "html": 0,
     }
 
@@ -1201,7 +918,6 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
             "folder": None,
             "available": False,
             "name": subject_cfg["name"],
-            "multimedia": subj_multimedia,
             "stats": stats,
             "blocks": blocks_out,
         }
@@ -1210,8 +926,7 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
     block_top_dirs: dict[str, set[str]] = {b["id"]: set() for b in BLOCKS_META}
 
     theory_entries: list[tuple[str, tuple[str, ...], Path]] = []
-    theory_dirs: list[Path] = []
-    loose_multimedia_audios: list[dict] = []
+    loose_theory_audios: list[dict] = []
 
     for root, dirs, files in os.walk(subj_dir):
         dirs[:] = sorted(
@@ -1232,7 +947,7 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
             inner_dirs = tuple(rel_parts[1:])
 
         if block_id == "teoria" and len(rel_parts) == 1:
-            theory_dirs.append(root_path)
+            pass
 
         for fname in sorted(files, key=natural_sort_key):
             if should_ignore_name(fname, is_root=False):
@@ -1248,25 +963,6 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
                 else:
                     sub_kind, sub_inner = classify_theory_source((top_block_dir, *inner_dirs))
                 theory_entries.append((sub_kind, sub_inner, fpath))
-                continue
-
-            if block_id == "multimedia":
-                if ext in AUDIO_EXTENSIONS:
-                    context_label = (
-                        " · ".join(humanize_group_segment(seg) for seg in inner_dirs)
-                        if inner_dirs
-                        else None
-                    )
-                    aud_item: dict = {
-                        "kind": "audio",
-                        "title": humanize_title(fpath.stem.strip()),
-                        "filePath": encode_rel_url(fpath),
-                        "ext": ext.lstrip("."),
-                        "_sort": (natural_sort_key(context_label or ""), natural_sort_key(fpath.stem.strip())),
-                    }
-                    if context_label:
-                        aud_item["context"] = context_label
-                    loose_multimedia_audios.append(aud_item)
                 continue
 
             raw_stem = fpath.stem.strip()
@@ -1331,12 +1027,12 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
     blocks_out["teoria"], theory_loose_audios = build_unified_theory_block(
         theory_entries, stats, subject_id=subject_cfg["id"]
     )
-    loose_multimedia_audios.extend(theory_loose_audios)
+    loose_theory_audios.extend(theory_loose_audios)
 
     # Construir el resto de bloques estándar
     for block_meta in BLOCKS_META:
         b_id = block_meta["id"]
-        if b_id in ("teoria", "multimedia"):
+        if b_id == "teoria":
             continue
 
         multiple_top_dirs = len(block_top_dirs[b_id]) > 1
@@ -1419,7 +1115,7 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
                 solution_file: Path | None = rec["solution_file"]
                 other_file: Path | None = rec["other_file"]
 
-                # Si es un audio suelto sin HTML/PDF homónimo, enviarlo al bloque Multimedia
+                # Si es un audio suelto sin HTML/PDF homónimo, enviarlo al bloque Teoría
                 if (
                     audio_file is not None
                     and html_file is None
@@ -1442,7 +1138,7 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
                     }
                     if context_label:
                         aud_item["context"] = context_label
-                    loose_multimedia_audios.append(aud_item)
+                    loose_theory_audios.append(aud_item)
                     continue
 
                 item: dict = {
@@ -1510,15 +1206,15 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
         blocks_out[b_id] = ordered_subgroups
 
     # Añadir audios sueltos dentro del bloque Teoría (junto con Teoria Gemini)
-    if loose_multimedia_audios:
-        for aud in loose_multimedia_audios:
+    if loose_theory_audios:
+        for aud in loose_theory_audios:
             if "_sort" not in aud:
                 aud["_sort"] = (natural_sort_key(aud.get("context", "")), natural_sort_key(aud["title"]))
-        loose_multimedia_audios.sort(key=lambda it: it.pop("_sort"))
+        loose_theory_audios.sort(key=lambda it: it.pop("_sort"))
         audios_sg = {
             "id": "audios",
             "title": {"ca": "Àudios", "es": "Audios"},
-            "items": loose_multimedia_audios,
+            "items": loose_theory_audios,
         }
         teoria_sgs = blocks_out.get("teoria", [])
         expl_idx = next((i for i, sg in enumerate(teoria_sgs) if sg.get("id") == "teoria_explicada"), -1)
@@ -1527,8 +1223,8 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
         else:
             teoria_sgs.insert(0, audios_sg)
         blocks_out["teoria"] = teoria_sgs
-        stats["teoria"] += len(loose_multimedia_audios)
-        stats["total"] += len(loose_multimedia_audios)
+        stats["teoria"] += len(loose_theory_audios)
+        stats["total"] += len(loose_theory_audios)
 
     return {
         "id": subject_cfg["id"],
@@ -1543,11 +1239,7 @@ def scan_subject(subject_cfg: dict, multimedia_cfg: dict | None = None) -> dict:
 
 
 def build_catalog() -> dict:
-    multimedia_map = load_multimedia_config()
-    subjects_data = [
-        scan_subject(cfg, multimedia_map.get(cfg["id"]))
-        for cfg in SUBJECTS_CONFIG
-    ]
+    subjects_data = [scan_subject(cfg) for cfg in SUBJECTS_CONFIG]
 
     totals = {
         "subjects": len(subjects_data),

@@ -78,11 +78,6 @@
       progressMastered: (done, total) => `${done} / ${total} dominats`,
       btnOpenFormula: "Obrir Formulari / Taules",
       subtitleMatchLabel: "Subtítol:",
-      playlistHeading: "Llista de reproducció de YouTube",
-      playlistOpenYoutube: "Obrir llista a YouTube",
-      playlistEmptyTitle: "Encara no hi ha vídeos enllaçats",
-      playlistEmptyDesc:
-        "Afegeix l'enllaç de la llista de YouTube a multimedia.json per veure els vídeos d'aquesta assignatura aquí.",
       audioPlayAria: "Reproduir o pausar",
       audioCloseAria: "Tancar reproductor",
       emptyBlockTitle: "Sense recursos en aquest bloc",
@@ -170,11 +165,6 @@
       progressMastered: (done, total) => `${done} / ${total} dominados`,
       btnOpenFormula: "Abrir Formulario / Tablas",
       subtitleMatchLabel: "Subtítulo:",
-      playlistHeading: "Lista de reproducción de YouTube",
-      playlistOpenYoutube: "Abrir lista en YouTube",
-      playlistEmptyTitle: "Aún no hay vídeos enlazados",
-      playlistEmptyDesc:
-        "Añade el enlace de la lista de YouTube en multimedia.json para ver los vídeos de esta asignatura aquí.",
       audioPlayAria: "Reproducir o pausar",
       audioCloseAria: "Cerrar reproductor",
       emptyBlockTitle: "Sin recursos en este bloque",
@@ -217,7 +207,6 @@
     ejercicios: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
     examenes: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
     material_extra: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
-    multimedia: `<svg class="block-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`,
   };
 
   const TYPE_ICONS = {
@@ -233,7 +222,6 @@
     check: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
     download: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
     audio: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
-    video: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
     prof: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>`,
     chevronDown: `<svg class="btn-icon btn-chevron-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
     chevron: `<svg class="subgroup-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
@@ -261,8 +249,6 @@
     collapsedMap: {},
     // Drawer abierto en una fila de tema: `${rowId}::${col}` o null
     openDrawerKey: null,
-    // Vídeo activo en el modal o null
-    activeVideo: null,
     // Estado del reproductor flotante de audio
     audioState: {
       src: "",
@@ -1030,37 +1016,6 @@
       return `<div class="topic-drawer">${rows}</div>`;
     }
 
-    if (openCol === "videos") {
-      const list = item.videos || [];
-      if (!list.length) return "";
-      const rows = list
-        .map(
-          (vid) => `
-          <div class="topic-drawer-item">
-            <div class="topic-drawer-item-info">
-              <span class="topic-drawer-item-title">${escapeHtml(vid.title)}</span>
-            </div>
-            <div class="topic-drawer-item-actions">
-              <button
-                type="button"
-                class="btn-resource btn-video"
-                data-open-video="${escapeHtml(vid.videoId)}"
-                data-video-title="${escapeHtml(vid.title)}"
-                data-video-url="${escapeHtml(vid.url)}"
-              >
-                ${ACTION_ICONS.video}<span>${escapeHtml(tr.btnPlayVideo)}</span>
-              </button>
-              <a class="btn-resource btn-secondary" href="${escapeHtml(vid.url)}" target="_blank" rel="noopener">
-                <span>${escapeHtml(tr.btnOpenYoutube)} ↗</span>
-              </a>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-      return `<div class="topic-drawer">${rows}</div>`;
-    }
-
     return "";
   }
 
@@ -1069,7 +1024,6 @@
     const expl = item.explicada || [];
     const prof = item.professorat || [];
     const auds = item.audios || [];
-    const vids = item.videos || [];
 
     const hasHtml = expl.some((x) => Boolean(x.htmlPath));
     const hasExpl = expl.length > 0;
@@ -1194,30 +1148,6 @@
       `;
     }
 
-    // Columna 4: Vídeos (solo aparece si existe)
-    let videoHtml = "";
-    if (vids.length === 1) {
-      const v = vids[0];
-      videoHtml = `
-        <button
-          type="button"
-          class="btn-resource btn-video"
-          data-open-video="${escapeHtml(v.videoId)}"
-          data-video-title="${escapeHtml(v.title)}"
-          data-video-url="${escapeHtml(v.url)}"
-        >
-          ${ACTION_ICONS.video}<span>${escapeHtml(tr.colVideo)}</span>
-        </button>
-      `;
-    } else if (vids.length > 1) {
-      const isOpen = openCol === "videos";
-      videoHtml = `
-        <button type="button" class="btn-resource btn-video ${isOpen ? "is-open" : ""}" data-topic-drawer="${escapeHtml(rowKeyBase)}::videos" aria-expanded="${isOpen}">
-          ${ACTION_ICONS.video}<span>${escapeHtml(tr.colVideos)} (${vids.length})</span>${ACTION_ICONS.chevronDown}
-        </button>
-      `;
-    }
-
     const contextText =
       extraContext && extraContext.breadcrumb
         ? extraContext.breadcrumb
@@ -1245,7 +1175,6 @@
             ${explHtml ? `<div class="topic-col">${explHtml}</div>` : ""}
             ${profHtml ? `<div class="topic-col">${profHtml}</div>` : ""}
             ${audioHtml ? `<div class="topic-col">${audioHtml}</div>` : ""}
-            ${videoHtml ? `<div class="topic-col">${videoHtml}</div>` : ""}
           </div>
         </article>
         ${drawerHtml}
@@ -1256,7 +1185,6 @@
   function renderResourceRow(item, accentColor, extraContext = null) {
     const tr = t();
     const isAudio = item.kind === "audio";
-    const isVideo = item.kind === "video";
     const hasHtml = Boolean(item.htmlPath);
     const hasPdf = Boolean(item.pdfPath);
     const hasStatement = Boolean(item.statementPath);
@@ -1268,9 +1196,6 @@
     if (isAudio) {
       typeClass = "type-audio";
       typeIcon = ACTION_ICONS.audio.replace('class="btn-icon"', "");
-    } else if (isVideo) {
-      typeClass = "type-video";
-      typeIcon = ACTION_ICONS.video.replace('class="btn-icon"', "");
     } else if (hasHtml) {
       typeClass = "type-web";
       typeIcon = TYPE_ICONS.web;
@@ -1285,8 +1210,6 @@
     const badges = [];
     if (isAudio && item.ext) {
       badges.push(`<span class="badge badge-format-audio">${escapeHtml(item.ext.toUpperCase())}</span>`);
-    } else if (isVideo) {
-      badges.push(`<span class="badge badge-format-video">YouTube</span>`);
     } else if (hasHtml && hasPdf) {
       badges.push(`<span class="badge badge-format-dual">Web + PDF</span>`);
     } else if (hasHtml) {
@@ -1327,21 +1250,6 @@
         </button>
         <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.filePath || "")}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
           ${ACTION_ICONS.download}
-        </a>
-      `;
-    } else if (isVideo) {
-      actionsHtml = `
-        <button
-          type="button"
-          class="btn-resource btn-video"
-          data-open-video="${escapeHtml(item.videoId)}"
-          data-video-title="${escapeHtml(item.title)}"
-          data-video-url="${escapeHtml(item.url)}"
-        >
-          ${ACTION_ICONS.video}<span>${escapeHtml(tr.btnPlayVideo)}</span>
-        </button>
-        <a class="btn-resource btn-secondary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
-          <span>${escapeHtml(tr.btnOpenYoutube)} ↗</span>
         </a>
       `;
     } else if (hasStatement && hasSolution) {
@@ -1413,20 +1321,6 @@
           data-audio-accent="${escapeHtml(accentColor)}"
         >
           ${ACTION_ICONS.audio}<span>${escapeHtml(tr.btnListenAudio)}</span>
-        </button>
-      `;
-    }
-
-    if (item.videoId && !isVideo) {
-      actionsHtml += `
-        <button
-          type="button"
-          class="btn-resource btn-video"
-          data-open-video="${escapeHtml(item.videoId)}"
-          data-video-title="${escapeHtml(item.title)}"
-          data-video-url="${escapeHtml(item.videoUrl || `https://www.youtube.com/watch?v=${item.videoId}`)}"
-        >
-          ${ACTION_ICONS.video}<span>${escapeHtml(tr.btnPlayVideo)}</span>
         </button>
       `;
     }
@@ -1886,7 +1780,6 @@
               ${toggleAllBtnHtml}
             </div>
           </div>
-          ${playlistSectionHtml}
           ${jumpChipsHtml}
           ${subgroupsHtml}
         `;
@@ -2070,11 +1963,6 @@
     `;
   }
 
-  function renderVideoModal() {
-    const existing = document.getElementById("videoModalBackdrop");
-    if (existing) existing.remove();
-  }
-
   function renderReaderView() {
     const tr = t();
     const subj = state.catalog.subjects.find((s) => s.id === state.activeSubjectId);
@@ -2168,19 +2056,6 @@
         </button>
       `
       : "";
-    const videoBtnHtml = item.videoId
-      ? `
-        <button
-          type="button"
-          class="btn-resource btn-video"
-          data-open-video="${escapeHtml(item.videoId)}"
-          data-video-title="${escapeHtml(item.title)}"
-          data-video-url="${escapeHtml(item.videoUrl || `https://www.youtube.com/watch?v=${item.videoId}`)}"
-        >
-          ${ACTION_ICONS.video}<span>${escapeHtml(tr.btnPlayVideo)}</span>
-        </button>
-      `
-      : "";
     const pdfBtnHtml = item.pdfPath
       ? `
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.pdfPath)}" download title="${escapeHtml(tr.btnDownloadPdf)}">
@@ -2229,7 +2104,6 @@
           <div class="reader-toolbar-right">
             ${studyBtnHtml}
             ${audioBtnHtml}
-            ${videoBtnHtml}
             ${pdfBtnHtml}
             <button type="button" class="btn-resource btn-secondary" data-reader-print="true" title="${escapeHtml(tr.readerPrintPdf)}">
               ${ACTION_ICONS.print}<span class="reader-action-label">${escapeHtml(tr.readerPrintPdf)}</span>
@@ -2277,7 +2151,6 @@
     if (q.length > 0) {
       setReaderModeActive(false);
       renderSearchResultsView(q);
-      renderVideoModal();
       return;
     }
 
@@ -2290,7 +2163,6 @@
       setReaderModeActive(false);
       renderHomeView();
     }
-    renderVideoModal();
   }
 
   function clearSearchAndRestore() {
@@ -2330,9 +2202,6 @@
           e.preventDefault();
           els.searchInput.focus();
         }
-      } else if (e.key === "Escape" && state.activeVideo) {
-        state.activeVideo = null;
-        renderVideoModal();
       } else if (e.key === "Escape" && state.searchQuery) {
         clearSearchAndRestore();
       }
@@ -2448,17 +2317,6 @@
         const key = drawerBtn.dataset.topicDrawer;
         state.openDrawerKey = state.openDrawerKey === key ? null : key;
         renderApp();
-        return;
-      }
-
-      const videoBtn = e.target.closest("[data-open-video]");
-      if (videoBtn) {
-        state.activeVideo = {
-          videoId: videoBtn.dataset.openVideo,
-          title: videoBtn.dataset.videoTitle || "",
-          url: videoBtn.dataset.videoUrl || "",
-        };
-        renderVideoModal();
         return;
       }
 
