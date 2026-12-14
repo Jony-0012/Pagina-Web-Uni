@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercicis Tema 3 — Contaminació atmosfèrica | TMAiS · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../assets/apuntes.css" />
+  <script defer src="../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="tmais">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TMAiS · EXERCICIS RESOLTS</span>
+      <h2>Tema 3<br/>Contaminació atmosfèrica</h2>
+      <p>Enunciats + Resolució pas a pas</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#prob-3-3">Problema 3.3 — Cicló tipus Zenz</a></li>
+      <li><a href="#prob-3-6">Problema 3.6 — Absorció de HCl (via humida)</a></li>
+      <li><a href="#prob-3-8-9">Problema 3.8 + 3.9 — Dispersió gaussiana completa</a></li>
+      <li><a href="#prob-3-12">Problema 3.12 — Auditoria de tres fàbriques</a></li>
+      <li><a href="#prob-3-13">Problema 3.13 — Font lineal (autopista)</a></li>
+      <li><a href="#prob-3-14">Problema 3.14 — Capa d'inversió tèrmica</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TMAiS · Problemes Resolts</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Exercicis del Tema 3 — Contaminació atmosfèrica</h1>
+        <p class="doc-subtitle">Problemes resolts a classe pas a pas: ciclons (Zenz), absorció de gasos per via humida, model gaussià de dispersió (Davidson-Bryant, Pasquill-Gifford, superposició, font lineal i capa d'inversió tèrmica).</p>
+      </header>
+
+      <!-- ============================================================
+           PROBLEMA 3.3
+           ============================================================ -->
+      <section id="prob-3-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Exercici</span>
+          <h3>Problema 3.3 — Cicló tipus Zenz: eficàcia global i caiguda de pressió</h3>
+          <span class="problem-points">Depuració de partícules · Cicló · Examen</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Cal recuperar les partícules sòlides de catalitzador arrossegades per un corrent de gas. Es disposa d'un cicló (tipus Zenz) de $D = 0{,}9\ \text{m}$ de diàmetre. S'ha de calcular l'eficàcia que s'obtindrà, així com la caiguda de pressió.</p>
+          <p><strong>Dades:</strong> Cabal del gas $Q = 2{,}25\ \text{m}^3/\text{s}$; densitat del sòlid $\rho_p = 1600\ \text{kg/m}^3$; densitat del fluid $\rho_g = 1\ \text{kg/m}^3$; viscositat del fluid $\mu = 360 \cdot 10^{-7}\ \text{Pa}\cdot\text{s} = 3{,}6 \cdot 10^{-5}\ \text{Pa}\cdot\text{s}$; concentració a l'entrada $c = 72\ \text{g/m}^3$; distribució granulomètrica de les partícules en les tres primeres columnes de la taula inferior.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Veure resolució pas a pas</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p><strong>Pas 1. Proporcions del cicló Zenz (taula del formulari) i velocitat d'entrada ($u_c$):</strong></p>
+            <p>Per a un cicló convencional tipus Zenz: $a/D = 0{,}5$, $b/D = 0{,}25$ i $N_H = 8{,}0$. La velocitat a la boca d'entrada és:</p>
+            <div class="eq-card">
+              $$u_c = \frac{Q}{a \cdot b} = \frac{Q}{(a/D)\cdot(b/D)\cdot D^2} = \frac{2{,}25}{0{,}5 \cdot 0{,}25 \cdot 0{,}9^2} = 22{,}22\ \text{m/s}$$
+            </div>
+            <p>Entrant al gràfic del paràmetre $n$ (nombre de voltes) per al cicló de Zenz amb $u_c = 22{,}22\ \text{m/s}$ (dins la zona de treball $15\text{–}30\ \text{m/s}$), llegim $n = 4$.</p>
+
+            <p><strong>Pas 2. Diàmetre de tall ($d_{50}$):</strong></p>
+            <div class="eq-card">
+              $$d_{50} = \sqrt{\frac{9 \cdot b \cdot \mu}{(\rho_p - \rho_g)\cdot \pi \cdot n \cdot u_c}}$$
+            </div>
+            <p>Substituïm $b = 0{,}25 \cdot 0{,}9\ \text{m}$, $\mu = 3{,}6 \cdot 10^{-5}\ \text{Pa}\cdot\text{s}$, $\rho_p = 1600$, $\rho_g = 1$, $n = 4$ i $u_c = 22{,}22\ \text{m/s}$:</p>
+            <div class="eq-card">
+              $$d_{50} = \sqrt{\frac{9 \cdot (0{,}25 \cdot 0{,}9) \cdot 3{,}6 \cdot 10^{-5}}{(1600 - 1)\cdot \pi \cdot 4 \cdot 22{,}22}} = 12{,}8 \cdot 10^{-6}\ \text{m} = 12{,}8\ \mu\text{m}$$
+            </div>
+
+            <p><strong>Pas 3. Eficàcia per fraccions ($\eta_i$ llegida de la corba de Lapple $d_i/d_{50}$):</strong></p>
+            <table>
+              <thead>
+                <tr>
+                  <th>$d_i\ (\mu\text{m})$</th>
+                  <th>$\%$ massa acum.</th>
+                  <th>Fracció $w_i\ (\%)$</th>
+                  <th>$d_i / d_{50}$</th>
+                  <th>$\eta_i\ (\%)$</th>
+                  <th>$\%$ recuperat ($w_i\cdot\eta_i$)</th>
+                  <th>$\%$ perdut</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>20</td><td>3,0</td><td>3,0</td><td>1,56</td><td>65</td><td>1,95</td><td>1,05</td></tr>
+                <tr><td>35</td><td>12,5</td><td>9,5</td><td>2,73</td><td>80</td><td>7,60</td><td>1,90</td></tr>
+                <tr><td>50</td><td>30,0</td><td>17,5</td><td>3,91</td><td>87</td><td>15,23</td><td>2,27</td></tr>
+                <tr><td>65</td><td>49,0</td><td>19,0</td><td>5,08</td><td>92</td><td>17,48</td><td>1,52</td></tr>
+                <tr><td>80</td><td>66,0</td><td>17,0</td><td>6,25</td><td>96</td><td>16,32</td><td>0,68</td></tr>
+                <tr><td>95</td><td>76,4</td><td>10,4</td><td>7,42</td><td>98</td><td>10,19</td><td>0,21</td></tr>
+                <tr><td>110</td><td>86,0</td><td>9,6</td><td>8,59</td><td>99</td><td>9,50</td><td>0,10</td></tr>
+                <tr><td>125</td><td>93,3</td><td>7,3</td><td>9,77</td><td>100</td><td>7,30</td><td>0</td></tr>
+                <tr><td>140</td><td>97,0</td><td>3,7</td><td>10,94</td><td>100</td><td>3,70</td><td>0</td></tr>
+                <tr><td>155</td><td>98,9</td><td>1,9</td><td>12,11</td><td>100</td><td>1,90</td><td>0</td></tr>
+                <tr><td>170</td><td>100</td><td>1,1</td><td>13,28</td><td>100</td><td>1,10</td><td>0</td></tr>
+                <tr><td colspan="5"><strong>Total ($\eta$ sense corregir):</strong></td><td><strong>92,27 %</strong></td><td><strong>7,73 %</strong></td></tr>
+              </tbody>
+            </table>
+
+            <p><strong>Pas 4. Correcció de l'eficàcia per concentració de partícules ($\eta_c$):</strong></p>
+            <p>Entrant al gràfic de correcció per càrrega de pols del formulari amb $c = 72\ \text{g/m}^3$ i $\eta = 92{,}27\%$, llegim una eficàcia corregida de $\eta_c \approx 98\%$.</p>
+
+            <p><strong>Pas 5. Caiguda de pressió ($\Delta P$):</strong></p>
+            <div class="eq-card">
+              $$\Delta P = \frac{1}{2}\,N_H \cdot \rho_g \cdot u_c^2 = 0{,}5 \cdot 8 \cdot 1 \cdot 22{,}22^2 = 1975\ \text{Pa}$$
+            </div>
+
+            <div class="final-answer">
+              Resultat final: $\eta_{\text{sense corregir}} = 92{,}27\% \implies \eta_c = 98\%$ &nbsp;|&nbsp; $\Delta P = 1975\ \text{Pa}$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicació i interpretació</div>
+          <p>L'alta concentració de catalitzador ($72\ \text{g/m}^3$) afavoreix l'aglomeració i l'arrossegament cap a les parets del cicló, elevant l'eficàcia real del $92{,}27\%$ al $98\%$. La pèrdua de càrrega de $1975\ \text{Pa}$ ($\approx 200\ \text{mm c.a.}$) està dins el rang habitual de ciclons convencionals ($500\text{–}2500\ \text{Pa}$).</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 3.6
+           ============================================================ -->
+      <section id="prob-3-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Exercici</span>
+          <h3>Problema 3.6 — Eliminació de $\text{HCl}$ per via humida (columna d'absorció)</h3>
+          <span class="problem-points">Absorció gasos · Balanç molar · Mitjà</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Un corrent gasós que surt d'un forn d'incineració conté $2000\ \text{mL/m}^3$ ($\text{ppmv}$) de $\text{HCl}$ (la resta del gas pot considerar-se com si fos aire). Aquest corrent és tractat en una columna d'absorció, en la qual s'elimina el $98\%$ de $\text{HCl}$. El corrent entra a la columna a una temperatura de $47^\circ\text{C}$ i $99{,}06\ \text{kPa}$ de pressió, i surt a $27^\circ\text{C}$ i $98{,}39\ \text{kPa}$. Calculeu:</p>
+          <ol type="a">
+            <li>El volum de gas que surt per a cada $100\ \text{m}^3$ de gas que entra a la columna d'absorció;</li>
+            <li>La composició en $\text{HCl}$ del corrent gasós de sortida.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Veure resolució pas a pas</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p>Com que canvien $P$ i $T$, treballem en <strong>mols</strong> prenent com a base de càlcul $V_1 = 100\ \text{m}^3$ de gas entrant ($T_1 = 47 + 273 = 320\ \text{K}$, $P_1 = 99{,}06 \cdot 10^3\ \text{Pa}$; sortida: $T_2 = 27 + 273 = 300\ \text{K}$, $P_2 = 98{,}39 \cdot 10^3\ \text{Pa}$; $R = 8{,}31\ \text{J/(mol}\cdot\text{K)}$).</p>
+
+            <p><strong>Pas 1. Mols totals, de $\text{HCl}$ i d'aire a l'entrada (per cada $100\ \text{m}^3$):</strong></p>
+            <p>En gasos ideals, la fracció volumètrica coincideix amb la fracció molar: $y_{\text{HCl},1} = 2000 \cdot 10^{-6} = 2 \cdot 10^{-3}\ \text{mol HCl/mol total}$.</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              n_{\text{tot},1} &= \frac{P_1 \cdot V_1}{R \cdot T_1} = \frac{99{,}06 \cdot 10^3 \cdot 100}{8{,}31 \cdot 320} = 3725{,}2\ \text{mol} \\
+              n_{\text{HCl},1} &= n_{\text{tot},1} \cdot y_{\text{HCl},1} = 3725{,}2 \cdot 2 \cdot 10^{-3} = 7{,}45\ \text{mol HCl} \\
+              n_{\text{aire},1} &= n_{\text{tot},1} - n_{\text{HCl},1} = 3725{,}2 - 7{,}45 = 3717{,}75\ \text{mol aire}
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Pas 2. Mols a la sortida (aplicant $\eta = 0{,}98$ i conservació de l'aire):</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \eta = \frac{n_{\text{HCl},1} - n_{\text{HCl},2}}{n_{\text{HCl},1}} &\implies 0{,}98 = \frac{7{,}45 - n_{\text{HCl},2}}{7{,}45} \implies n_{\text{HCl},2} = 0{,}149\ \text{mol HCl} \\
+              n_{\text{aire},2} &= n_{\text{aire},1} = 3717{,}75\ \text{mol aire} \\
+              n_{\text{tot},2} &= 3717{,}75 + 0{,}149 = 3717{,}9\ \text{mol totals}
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Pas 3. Volum de sortida ($V_2$) i concentració de sortida ($y_{\text{HCl},2}$):</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              a)\quad V_2 &= \frac{n_{\text{tot},2} \cdot R \cdot T_2}{P_2} = \frac{3717{,}9 \cdot 8{,}31 \cdot 300}{98{,}39 \cdot 10^3} = 94{,}2\ \text{m}^3\text{ / }100\ \text{m}^3\text{ entrants} \\
+              b)\quad y_{\text{HCl},2} &= \frac{n_{\text{HCl},2}}{n_{\text{tot},2}} = \frac{0{,}149}{3717{,}9} = 4{,}0 \cdot 10^{-5}\ \text{mol/mol} = 40\ \text{ppmv}\ (\text{mL/m}^3)
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              Resultat final: a) $V_2 = 94{,}2\ \text{m}^3$ per cada $100\ \text{m}^3$ entrants &nbsp;|&nbsp; b) $C_{\text{HCl},2} = 40\ \text{ppmv}\ (\text{mL/m}^3)$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicació i interpretació</div>
+          <p>En una columna d'absorció el gas es refreda ($47 \to 27^\circ\text{C}$), cosa que redueix el seu volum en un $\sim 6\%$ ($100 \to 94{,}2\ \text{m}^3$). Com que el $\text{HCl}$ representa només el $0{,}2\%$ del gas, eliminar-ne el $98\%$ fa passar la fracció molar gairebé directament de $2000\ \text{ppmv}$ a $0{,}02 \cdot 2000 = 40\ \text{ppmv}$.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 3.8 + 3.9
+           ============================================================ -->
+      <section id="prob-3-8-9" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Exercici</span>
+          <h3>Problema 3.8 + 3.9 — Dispersió gaussiana completa (xemeneia + capa d'inversió)</h3>
+          <span class="problem-points">Model gaussià · Tots els casos · Examen</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Una xemeneia de $H = 55\ \text{m}$ d'altura i $d = 1\ \text{m}$ de diàmetre emet $Q = 80\ \text{g/s}$ de $\text{SO}_2$. Els fums surten a una velocitat $u_f = 15{,}7\ \text{m/s}$ i a $T_f = 150^\circ\text{C}$. Les condicions atmosfèriques són: velocitat del vent $u = 6\ \text{m/s}$, temperatura ambient $T_a = 25^\circ\text{C}$, temperatura a $200\ \text{m}$ d'altura $= 22{,}5^\circ\text{C}$, nuvolositat $70\%$. Determineu:</p>
+          <ol type="a">
+            <li>L'altura efectiva de la xemeneia ($H_e$).</li>
+            <li>La classe d'estabilitat atmosfèrica.</li>
+            <li>La concentració de contaminant a $500\ \text{m}$ de distància, arran de terra ($z = 0$) i a sotavent ($y = 0$).</li>
+            <li>La concentració a $500\ \text{m}$ de distància, arran de terra ($z = 0$) i a $y = 50\ \text{m}$ transversal.</li>
+            <li>La situació ($x_{C_{\max}}$) i el valor ($C_{\max}$) de la concentració màxima a nivell del sòl.</li>
+            <li>Si hi ha una capa d'inversió a $L = 200\ \text{m}$ d'altura, la concentració a $800\ \text{m}$ i a $4500\ \text{m}$ (arran de terra i a sotavent).</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Veure resolució pas a pas</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+
+            <h4>Apartat a) Altura efectiva ($H_e = H + \Delta H$)</h4>
+            <p>Apliquem l'equació de Davidson i Bryant amb $T_f = 150 + 273 = 423\ \text{K}$ i $T_a = 25 + 273 = 298\ \text{K}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \Delta H &= d \cdot \left(\frac{u_f}{u}\right)^{1{,}4} \cdot \left(1 + \frac{T_f - T_a}{T_f}\right) = 1 \cdot \left(\frac{15{,}7}{6}\right)^{1{,}4} \cdot \left(1 + \frac{423 - 298}{423}\right) = 5\ \text{m} \\
+              H_e &= H + \Delta H = 55 + 5 = 60\ \text{m}
+              \end{aligned}$$
+            </div>
+
+            <h4>Apartat b) Classe d'estabilitat atmosfèrica</h4>
+            <p>Calculem el gradient tèrmic vertical:</p>
+            <div class="eq-card">
+              $$\frac{\Delta T}{\Delta z} = \frac{22{,}5 - 25}{200 - 0} = -0{,}0125^\circ\text{C/m} = -1{,}25^\circ\text{C}/100\ \text{m}$$
+            </div>
+            <p>A la taula de gradients tèrmics del formulari, l'interval $[-1{,}5,\ -0{,}5]^\circ\text{C}/100\ \text{m}$ correspon a <strong>estabilitat D (neutra)</strong>. (Comprovació per taula de Pasquill-Gifford: $u = 6\ \text{m/s}$ i nuvolositat $70\%$ $\implies$ radiació moderada-baixa $\implies$ C-D / D).</p>
+            <p>Paràmetres de correlació per a estabilitat D (formulari): $\sigma_y = 0{,}128 \cdot x^{0{,}905}$ i $\sigma_z = 0{,}20 \cdot x^{0{,}76}$.</p>
+
+            <h4>Apartat c) Concentració a $(x=500,\ y=0,\ z=0)$</h4>
+            <p>Coeficients a $x = 500\ \text{m}$: $\sigma_y = 0{,}128 \cdot 500^{0{,}905} = 35{,}5\ \text{m}$;&nbsp; $\sigma_z = 0{,}20 \cdot 500^{0{,}76} = 22{,}5\ \text{m}$. Equació gaussiana simplificada ($y=0$, $z=0$):</p>
+            <div class="eq-card">
+              $$C(x,0,0,H_e) = \frac{Q}{\pi \cdot u \cdot \sigma_y \cdot \sigma_z}\,\exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$
+            </div>
+            <div class="eq-card">
+              $$C(500,0,0,60) = \frac{80}{\pi \cdot 6 \cdot 35{,}5 \cdot 22{,}5}\,\exp\!\left[-\frac{1}{2}\left(\frac{60}{22{,}5}\right)^2\right] = 1{,}52 \cdot 10^{-4}\ \text{g/m}^3$$
+            </div>
+
+            <h4>Apartat d) Concentració a $(x=500,\ y=50,\ z=0)$</h4>
+            <p>Afegim el factor transversal $\exp\!\bigl[-\frac{1}{2}(y/\sigma_y)^2\bigr]$ (amb els mateixos $\sigma_y = 35{,}5\ \text{m}$, $\sigma_z = 22{,}5\ \text{m}$ perquè $x$ no canvia):</p>
+            <div class="eq-card">
+              $$C(500,50,0,60) = C(500,0,0,60) \cdot \exp\!\left[-\frac{1}{2}\left(\frac{50}{35{,}5}\right)^2\right] = 1{,}52 \cdot 10^{-4} \cdot 0{,}371 = 5{,}63 \cdot 10^{-5}\ \text{g/m}^3$$
+            </div>
+
+            <h4>Apartat e) Posició i valor de la concentració màxima ($x_{C_{\max}}$, $C_{\max}$)</h4>
+            <p>Al punt de màxima immissió arran de terra es compleix $\sigma_z(x_{C_{\max}}) = H_e/\sqrt{2}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \sigma_z(x_{C_{\max}}) &= \frac{60}{\sqrt{2}} = 42{,}4\ \text{m} \\
+              x_{C_{\max}} &= \left(\frac{\sigma_z}{c}\right)^{1/d} = \left(\frac{42{,}4}{0{,}20}\right)^{1/0{,}76} = 1152\ \text{m} \\
+              \sigma_y(1152) &= 0{,}128 \cdot 1152^{0{,}905} = 75{,}5\ \text{m} \\
+              C_{\max} &= \frac{Q}{\pi \cdot u \cdot e \cdot \sigma_y \cdot \sigma_z} = \frac{80}{\pi \cdot 6 \cdot e \cdot 75{,}5 \cdot 42{,}4} = 4{,}9 \cdot 10^{-4}\ \text{g/m}^3
+              \end{aligned}$$
+            </div>
+
+            <h4>Apartat f) Capa d'inversió a $L = 200\ \text{m}$: concentracions a $x = 800\ \text{m}$ i $x = 4500\ \text{m}$</h4>
+            <p><strong>1. Calculem $x_L$ i $2x_L$</strong> per saber en quina zona cau cada distància (a $x_L$, $\sigma_z = 0{,}47\cdot(L - H_e)$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \sigma_z(x_L) &= 0{,}47 \cdot (200 - 60) = 65{,}8\ \text{m} \\
+              x_L &= \left(\frac{65{,}8}{0{,}20}\right)^{1/0{,}76} = 2052\ \text{m} \implies 2x_L = 4104\ \text{m}
+              \end{aligned}$$
+            </div>
+            <p><strong>2. Per a $x = 800\ \text{m} \le x_L$ (zona 1):</strong> la capa d'inversió encara no afecta; usem el model gaussià normal ($\sigma_y = 0{,}128\cdot 800^{0{,}905} = 54{,}3\ \text{m}$, $\sigma_z = 0{,}20\cdot 800^{0{,}76} = 32{,}2\ \text{m}$):</p>
+            <div class="eq-card">
+              $$C(800,0,0,60) = \frac{80}{\pi \cdot 6 \cdot 54{,}3 \cdot 32{,}2}\,\exp\!\left[-\frac{1}{2}\left(\frac{60}{32{,}2}\right)^2\right] = 4{,}3 \cdot 10^{-4}\ \text{g/m}^3$$
+            </div>
+            <p><strong>3. Per a $x = 4500\ \text{m} \ge 2x_L$ (zona 3):</strong> barreja vertical uniforme sota la capa $L$ ($\sigma_y = 0{,}128 \cdot 4500^{0{,}905} = 259\ \text{m}$):</p>
+            <div class="eq-card">
+              $$C(4500,0,L) = \frac{Q}{\sqrt{2\pi} \cdot u \cdot \sigma_y \cdot L} = \frac{80}{\sqrt{2\pi} \cdot 6 \cdot 259 \cdot 200} = 1{,}03 \cdot 10^{-4}\ \text{g/m}^3$$
+            </div>
+
+            <div class="final-answer">
+              Resultat final: a) $H_e = 60\ \text{m}$ &nbsp;|&nbsp; b) Classe D &nbsp;|&nbsp; c) $1{,}52\cdot 10^{-4}\ \text{g/m}^3$ &nbsp;|&nbsp; d) $5{,}63\cdot 10^{-5}\ \text{g/m}^3$ &nbsp;|&nbsp; e) $x_{\max}=1152\ \text{m}$, $C_{\max}=4{,}9\cdot 10^{-4}\ \text{g/m}^3$ &nbsp;|&nbsp; f) $4{,}3\cdot 10^{-4}$ i $1{,}03\cdot 10^{-4}\ \text{g/m}^3$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicació i interpretació</div>
+          <p>Aquest exercici resumeix <em>totes</em> les eines de dispersió de xemeneies. Errors típics a evitar: posar $T_f$ i $T_a$ en $^\circ\text{C}$ dins Davidson-Bryant (sempre en Kelvin!), i oblidar comprovar $x \le x_L$ vs. $x \ge 2x_L$ abans d'aplicar la fórmula de capa d'inversió.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 3.12
+           ============================================================ -->
+      <section id="prob-3-12" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Exercici</span>
+          <h3>Problema 3.12 — Auditoria ambiental de tres fàbriques (superposició)</h3>
+          <span class="problem-points">Principi de superposició · Examen</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Com a enginyer municipal esteu duent a terme una auditoria ambiental. Al costat del poble hi ha tres fàbriques (A, B i C). Les fàbriques A i B us autoritzen a prendre mesures en les seves instal·lacions, mentre que la fàbrica C us prohibeix l'entrada argumentant que no contamina. Mesureu simultàniament l'emissió de $\text{SO}_2$ a A i B, així com la immissió total al punt M ($C_M = 9 \cdot 10^{-5}\ \text{g/m}^3$). Determineu:</p>
+          <ol type="a">
+            <li>Emet $\text{SO}_2$ la fàbrica C?</li>
+            <li>En cas afirmatiu, quin cabal ($Q_C$) emet?</li>
+          </ol>
+          <p><strong>Dades:</strong> $Q_A = 80\ \text{g/s}$, $H_{eA} = 60\ \text{m}$, posició relativa a M: $(x_A = 500\ \text{m},\ y_A = 50\ \text{m})$; $Q_B = 70\ \text{g/s}$, $H_{eB} = 72\ \text{m}$, posició relativa a M: $(x_B = 300\ \text{m},\ y_B = 50\ \text{m})$; Fàbrica C: $H_C = 53\ \text{m}$, $u_f = 9\ \text{m/s}$, $d = 0{,}8\ \text{m}$, $T_f = 300^\circ\text{C}$, posició relativa a M: $(x_C = 700\ \text{m},\ y_C = 50 + 80 = 130\ \text{m})$. Meteorologia: cel totalment cobert (estabilitat D), $u = 6\ \text{m/s}$, $T_a = 20^\circ\text{C}$.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Veure resolució pas a pas</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p><strong>Pas 1. Coeficients de dispersió per a estabilitat D ($\sigma_y = 0{,}128\,x^{0{,}905}$, $\sigma_z = 0{,}20\,x^{0{,}76}$):</strong></p>
+            <ul>
+              <li>Fàbrica A ($x_A = 500\ \text{m}$): $\sigma_{yA} = 35{,}5\ \text{m}$, $\sigma_{zA} = 22{,}5\ \text{m}$.</li>
+              <li>Fàbrica B ($x_B = 300\ \text{m}$): $\sigma_{yB} = 22{,}3\ \text{m}$, $\sigma_{zB} = 15{,}3\ \text{m}$.</li>
+              <li>Fàbrica C ($x_C = 700\ \text{m}$): $\sigma_{yC} = 48{,}1\ \text{m}$, $\sigma_{zC} = 29{,}1\ \text{m}$.</li>
+            </ul>
+
+            <h4>Apartat a) Contribució de A, B i C al punt M ($C_M = C_A + C_B + C_C$)</h4>
+            <p>Apliquem el model gaussià a nivell del terra ($z = 0$):</p>
+            <div class="eq-card">
+              $$C(x,y,0,H_e) = \frac{Q}{\pi \cdot u \cdot \sigma_y \cdot \sigma_z}\,\exp\!\left[-\frac{1}{2}\left(\frac{y}{\sigma_y}\right)^2\right]\exp\!\left[-\frac{1}{2}\left(\frac{H_e}{\sigma_z}\right)^2\right]$$
+            </div>
+            <div class="eq-card">
+              $$\begin{aligned}
+              C_A &= \frac{80}{\pi \cdot 6 \cdot 35{,}5 \cdot 22{,}5}\,\exp\!\left[-\frac{1}{2}\left(\frac{50}{35{,}5}\right)^2\right]\exp\!\left[-\frac{1}{2}\left(\frac{60}{22{,}5}\right)^2\right] = 5{,}63 \cdot 10^{-5}\ \text{g/m}^3 \\
+              C_B &= \frac{70}{\pi \cdot 6 \cdot 22{,}3 \cdot 15{,}3}\,\exp\!\left[-\frac{1}{2}\left(\frac{50}{22{,}3}\right)^2\right]\exp\!\left[-\frac{1}{2}\left(\frac{72}{15{,}3}\right)^2\right] = 1{,}37 \cdot 10^{-8}\ \text{g/m}^3
+              \end{aligned}$$
+            </div>
+            <p>Per superposició:</p>
+            <div class="eq-card">
+              $$C_C = C_M - (C_A + C_B) = 9 \cdot 10^{-5} - (5{,}63 \cdot 10^{-5} + 1{,}37 \cdot 10^{-8}) = 3{,}37 \cdot 10^{-5}\ \text{g/m}^3 > 0$$
+            </div>
+            <p>Per tant, <strong>sí, la fàbrica C emet $\text{SO}_2$</strong>.</p>
+
+            <h4>Apartat b) Cabal d'emissió de la fàbrica C ($Q_C$)</h4>
+            <p>Calculem primer $H_{eC}$ amb Davidson-Bryant ($T_f = 300+273 = 573\ \text{K}$, $T_a = 20+273 = 293\ \text{K}$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \Delta H_C &= 0{,}8 \cdot \left(\frac{9}{6}\right)^{1{,}4} \cdot \left(1 + \frac{573 - 293}{573}\right) = 2{,}1 \approx 2\ \text{m} \\
+              H_{eC} &= 53 + 2 = 55\ \text{m}
+              \end{aligned}$$
+            </div>
+            <p>Substituïm $C_C = 3{,}37 \cdot 10^{-5}\ \text{g/m}^3$, $y_C = 130\ \text{m}$, $\sigma_{yC} = 48{,}1\ \text{m}$, $\sigma_{zC} = 29{,}1\ \text{m}$ i $H_{eC} = 55\ \text{m}$ i aïllem $Q_C$:</p>
+            <div class="eq-card">
+              $$3{,}37 \cdot 10^{-5} = \frac{Q_C}{\pi \cdot 6 \cdot 48{,}1 \cdot 29{,}1}\,\exp\!\left[-\frac{1}{2}\left(\frac{130}{48{,}1}\right)^2\right]\exp\!\left[-\frac{1}{2}\left(\frac{55}{29{,}1}\right)^2\right] \implies Q_C = 205\ \text{g/s}$$
+            </div>
+
+            <div class="final-answer">
+              Resultat final: a) Sí, $C_C = 3{,}37 \cdot 10^{-5}\ \text{g/m}^3$ &nbsp;|&nbsp; b) $Q_C = 205\ \text{g/s}$ de $\text{SO}_2$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicació i interpretació</div>
+          <p>Observeu com la fàbrica C, tot i estar més lluny i molt desviada lateralment ($y_C = 130\ \text{m}$), aporta un $37\%$ de la contaminació a M perquè el seu cabal real ($205\ \text{g/s}$) és més del doble que el d'A i B. Error típic: oblidar sumar $50 + 80 = 130\ \text{m}$ per a la distància transversal $y_C$.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 3.13
+           ============================================================ -->
+      <section id="prob-3-13" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Exercici</span>
+          <h3>Problema 3.13 — Dispersió des d'una font lineal (autopista)</h3>
+          <span class="problem-points">Font lineal · Bàsic</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Volem determinar la concentració d'hidrocarburs a nivell de terra a $300\ \text{m}$ a sotavent d'una autopista. El cel està totalment ennuvolat i la velocitat del vent és de $4\ \text{m/s}$. L'autopista va de N a S i el vent ve de l'Est. El flux de trànsit és de $8000\ \text{vehicles/h}$ i la velocitat mitjana és de $65\ \text{km/h}$. A aquesta velocitat, un vehicle mitjà emet $2 \cdot 10^{-2}\ \text{g/s}$ d'hidrocarburs.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Veure resolució pas a pas</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p><strong>Pas 1. Estabilitat, angle del vent i cabal lineal d'emissió ($q$):</strong></p>
+            <ul>
+              <li>Cel totalment ennuvolat $\implies$ <strong>estabilitat D</strong> ($\sigma_z = 0{,}20 \cdot x^{0{,}76}$).</li>
+              <li>Autopista N–S i vent de l'Est $\implies$ angle d'incidència $\phi = 90^\circ$ ($\sin 90^\circ = 1$).</li>
+              <li>Emissió a nivell de terra $\implies H_e = 0\ \text{m}$.</li>
+            </ul>
+            <p>Cabal d'emissió per metre d'autopista ($q$, en $\text{g/(s}\cdot\text{m)}$):</p>
+            <div class="eq-card">
+              $$q = \frac{8000\ \text{veh}}{\text{h}} \cdot \frac{1\ \text{h}}{65\ \text{km}} \cdot \frac{1\ \text{km}}{1000\ \text{m}} \cdot \frac{2 \cdot 10^{-2}\ \text{g}}{\text{s}\cdot\text{veh}} = 2{,}46 \cdot 10^{-3} \approx 2{,}5 \cdot 10^{-3}\ \text{g/(s}\cdot\text{m)}$$
+            </div>
+
+            <p><strong>Pas 2. Coeficient $\sigma_z$ a $x = 300\ \text{m}$ i equació de font lineal (formulari):</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \sigma_z(300) &= 0{,}20 \cdot 300^{0{,}76} = 15{,}3\ \text{m} \\
+              C(x, z=0, H_e=0) &= \frac{2\,q}{\sin\phi \cdot \sqrt{2\pi} \cdot \sigma_z \cdot u} = \frac{2 \cdot 2{,}5 \cdot 10^{-3}}{\sin 90^\circ \cdot \sqrt{2\pi} \cdot 15{,}3 \cdot 4} = 3{,}2 \cdot 10^{-5}\ \text{g/m}^3
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              Resultat final: $C(300,0,0) = 3{,}2 \cdot 10^{-5}\ \text{g/m}^3\ (32\ \mu\text{g/m}^3)$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicació i interpretació</div>
+          <p>En una font lineal infinita desapareix $\sigma_y$ perquè la dispersió lateral d'un tram es compensa amb la dels trams veïns. Clau: comprovar sempre les unitats de $q$ ($\text{g/(s}\cdot\text{m)}$), que s'obté dividint el flux de vehicles per la velocitat mitjana (densitat de vehicles per metre) i multiplicant per l'emissió per vehicle.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 3.14
+           ============================================================ -->
+      <section id="prob-3-14" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Exercici</span>
+          <h3>Problema 3.14 — Dispersió amb capa d'inversió tèrmica</h3>
+          <span class="problem-points">Capa d'inversió · Mitjà</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Una xemeneia que aboca $Q = 150\ \text{g/s}$ d'un contaminant té una altura efectiva $H_e = 140\ \text{m}$. A una altura de $L = 250\ \text{m}$ hi ha una capa d'inversió tèrmica. La velocitat del vent és de $u = 7\ \text{m/s}$. El cel està descobert, és de dia i fa sol. Calculeu la concentració de contaminant a $6\ \text{km}$ a sotavent de la xemeneia i arran de terra.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Veure resolució pas a pas</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p><strong>Pas 1. Estabilitat atmosfèrica (taula de Pasquill-Gifford):</strong></p>
+            <p>Dia amb radiació solar elevada (cel descobert, fa sol) i $u = 7\ \text{m/s} > 6\ \text{m/s}$ $\implies$ <strong>estabilitat C</strong> (lleugerament inestable): $\sigma_y = 0{,}209\,x^{0{,}897}$, $\sigma_z = 0{,}22\,x^{0{,}80}$.</p>
+
+            <p><strong>Pas 2. Distància límit $x_L$ i $2x_L$:</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              x_L &= \left(\frac{0{,}47 \cdot (L - H_e)}{c}\right)^{1/d} = \left(\frac{0{,}47 \cdot (250 - 140)}{0{,}22}\right)^{1/0{,}80} = 920\ \text{m} \\
+              2x_L &= 2 \cdot 920 = 1840\ \text{m}
+              \end{aligned}$$
+            </div>
+            <p>Com que $x = 6000\ \text{m} \ge 2x_L = 1840\ \text{m}$, estem a la zona de barreja vertical completa ($\sigma_z = L = 250\ \text{m}$).</p>
+
+            <p><strong>Pas 3. Coeficient $\sigma_y(6000)$ i concentració amb inversió tèrmica ($y = 0$):</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \sigma_y(6000) &= 0{,}209 \cdot 6000^{0{,}897} = 511{,}8\ \text{m} \\
+              C(6000,0,0) &= \frac{Q}{\sqrt{2\pi} \cdot u \cdot \sigma_y \cdot L} = \frac{150}{\sqrt{2\pi} \cdot 7 \cdot 511{,}8 \cdot 250} = 6{,}68 \cdot 10^{-5}\ \text{g/m}^3
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              Resultat final: $C(6000,0,0) = 6{,}68 \cdot 10^{-5}\ \text{g/m}^3\ (66{,}8\ \mu\text{g/m}^3)$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicació i interpretació</div>
+          <p>A partir de $2x_L = 1840\ \text{m}$, les múltiples reflexions entre el sòl i el sostre d'inversió ($L = 250\ \text{m}$) homogeneïtzen verticalment el contaminant; per això $H_e$ i $\sigma_z$ desapareixen de la fórmula final i només queden $L$ i $\sigma_y$.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
