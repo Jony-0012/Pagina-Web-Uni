@@ -29,7 +29,7 @@
         <a href="#sec-2">2. Método de los Nudos Típico</a>
         <ul class="toc-sub">
           <li><a href="#s2-1">2.1 Algoritmo de 4 pasos</a></li>
-          <li><a href="#s2-2">2.2 Reglas de inspección de $[Y_N]$ y $[\bar{I}_N]$</a></li>
+          <li><a href="#s2-2">2.2 Reglas de inspección de $[Y_N]$ y $[\underline{I}_N]$</a></li>
           <li><a href="#s2-3">2.3 Equivalente de Thévenin desde $[Y_N]^{-1}$</a></li>
         </ul>
       </li>
@@ -59,7 +59,7 @@
           <span class="badge badge-slate">ETSEIB — UPC</span>
         </div>
         <h1>Método de los Nudos: Introducción y Formulación Típica</h1>
-        <p class="doc-subtitle">Topología de redes, matriz de incidencia, planteamiento sistemático $[Y_N][\bar{V}_N] = [\bar{I}_N]$ en régimen permanente sinusoidal y extracción directa del equivalente de Thévenin.</p>
+        <p class="doc-subtitle">Topología de redes, matriz de incidencia, planteamiento sistemático $[Y_N][\underline{V}_N] = [\underline{I}_N]$ en régimen permanente sinusoidal y extracción directa del equivalente de Thévenin.</p>
       </header>
 
       <!-- SECCIÓN 1 -->
@@ -71,8 +71,8 @@
           En el análisis de circuitos monofásicos en régimen permanente sinusoidal (RPS), la estrategia de resolución depende de los elementos presentes:
         </p>
         <ul>
-          <li><strong>Circuitos solo con impedancias</strong> ($\bar{V} = \bar{Z}\bar{I}$): pueden resolverse mediante simplificación directa (circuitos simples), impedancias equivalentes, teorema de superposición o de forma completamente sistemática mediante el <strong>Método de los Nudos (MN)</strong> (<span class="cat-term">mètode dels nusos</span>).</li>
-          <li><strong>Circuitos con impedancias y consumos de potencia</strong> ($\bar{S} = \bar{V}\bar{I}^*$): si hay un único consumo, se resuelve directamente cuando se conoce su tensión en bornes o mediante el equivalente de Thévenin; si hay varios consumos, se requiere el método de los nudos formulado como problema de flujo de cargas.</li>
+          <li><strong>Circuitos solo con impedancias</strong> ($\underline{V} = \underline{Z}\underline{I}$): pueden resolverse mediante simplificación directa (circuitos simples), impedancias equivalentes, teorema de superposición o de forma completamente sistemática mediante el <strong>Método de los Nudos (MN)</strong> (<span class="cat-term">mètode dels nusos</span>).</li>
+          <li><strong>Circuitos con impedancias y consumos de potencia</strong> ($\underline{S} = \underline{V}\underline{I}^*$): si hay un único consumo, se resuelve directamente cuando se conoce su tensión en bornes o mediante el equivalente de Thévenin; si hay varios consumos, se requiere el método de los nudos formulado como problema de flujo de cargas.</li>
         </ul>
         <p>
           El método de los nudos es el estándar industrial en simuladores de circuitos (SPICE) y en análisis de redes eléctricas de potencia, porque reduce cualquier circuito a un sistema lineal de ecuaciones matriciales fácilmente programable. Se divide en dos variantes:
@@ -198,7 +198,7 @@
         <div class="box box-physics">
           <div class="box-title">¿Por qué se elimina una fila de $\mathbf{A}$? (Nudo de referencia)</div>
           <p>
-            Como cada rama sale de un nudo ($+1$) y entra en otro ($-1$), la suma de todas las filas de $\mathbf{A}$ es el vector nulo: sus filas son linealmente dependientes. Físicamente, el potencial eléctrico solo está definido salvo una constante aditiva; por ello fijamos un <strong>nudo de referencia</strong> ($0$, tierra) con potencial $\bar{V}_0 = 0\text{ V}$, y trabajamos con los $n$ nudos independientes restantes.
+            Como cada rama sale de un nudo ($+1$) y entra en otro ($-1$), la suma de todas las filas de $\mathbf{A}$ es el vector nulo: sus filas son linealmente dependientes. Físicamente, el potencial eléctrico solo está definido salvo una constante aditiva; por ello fijamos un <strong>nudo de referencia</strong> ($0$, tierra) con potencial $\underline{V}_0 = 0\text{ V}$, y trabajamos con los $n$ nudos independientes restantes.
           </p>
         </div>
       </section>
@@ -209,35 +209,35 @@
 
         <h3 id="s2-1">2.1. Algoritmo sistemático de 4 pasos</h3>
         <p>
-          El método de los nudos típico toma como incógnitas las <strong>tensiones de nudo</strong> respecto a referencia, $[\bar{V}_N] = [\bar{V}_1, \bar{V}_2, \dots, \bar{V}_n]^T$ (también denotadas $[U]$), y aplica la primera ley de Kirchhoff (KCL) en cada nudo independiente en forma matricial:
+          El método de los nudos típico toma como incógnitas las <strong>tensiones de nudo</strong> respecto a referencia, $[\underline{V}_N] = [\underline{V}_1, \underline{V}_2, \dots, \underline{V}_n]^T$ (también denotadas $[U]$), y aplica la primera ley de Kirchhoff (KCL) en cada nudo independiente en forma matricial:
         </p>
         <ol>
-          <li><strong>Convertir todas las fuentes de tensión reales (FTR) a fuentes de corriente reales (FC):</strong> toda rama formada por una fuente $\bar{E}$ en serie con una impedancia $\bar{Z}$ se sustituye por su equivalente Norton: una fuente de corriente $\bar{J} = \bar{E}/\bar{Z}$ en paralelo con la misma impedancia $\bar{Z}$ (admitancia $\bar{Y} = 1/\bar{Z}$), apuntando hacia el terminal positivo ($+$) de $\bar{E}$.</li>
+          <li><strong>Convertir todas las fuentes de tensión reales (FTR) a fuentes de corriente reales (FC):</strong> toda rama formada por una fuente $\underline{E}$ en serie con una impedancia $\underline{Z}$ se sustituye por su equivalente Norton: una fuente de corriente $\underline{J} = \underline{E}/\underline{Z}$ en paralelo con la misma impedancia $\underline{Z}$ (admitancia $\underline{Y} = 1/\underline{Z}$), apuntando hacia el terminal positivo ($+$) de $\underline{E}$.</li>
           <li><strong>Numerar los nudos:</strong> elegir el nudo de referencia $0$ (preferiblemente el que concentre más ramas o un terminal de salida B si se busca Thévenin) y numerar los demás nudos $1, 2, \dots, n$.</li>
-          <li><strong>Plantear el sistema matricial $[Y_N][\bar{V}_N] = [\bar{I}_N]$</strong> (o $[Y][U] = [J]$) directamente por inspección.</li>
-          <li><strong>Resolver el sistema:</strong> $[\bar{V}_N] = [Y_N]^{-1}[\bar{I}_N] = [Z_N][\bar{I}_N]$, y a partir de los potenciales calcular cualquier corriente de rama $\bar{I}_{ij} = (\bar{V}_i - \bar{V}_j)/\bar{Z}_{ij}$ o potencia.</li>
+          <li><strong>Plantear el sistema matricial $[Y_N][\underline{V}_N] = [\underline{I}_N]$</strong> (o $[Y][U] = [J]$) directamente por inspección.</li>
+          <li><strong>Resolver el sistema:</strong> $[\underline{V}_N] = [Y_N]^{-1}[\underline{I}_N] = [Z_N][\underline{I}_N]$, y a partir de los potenciales calcular cualquier corriente de rama $\underline{I}_{ij} = (\underline{V}_i - \underline{V}_j)/\underline{Z}_{ij}$ o potencia.</li>
         </ol>
 
-        <h3 id="s2-2">2.2. Reglas de inspección de $[Y_N]$ y $[\bar{I}_N]$</h3>
+        <h3 id="s2-2">2.2. Reglas de inspección de $[Y_N]$ y $[\underline{I}_N]$</h3>
 
         <div class="eq-card">
           <span class="eq-label">Sistema matricial del Método de los Nudos Típico</span>
-          $$\begin{bmatrix} \bar{Y}_{11} & \bar{Y}_{12} & \cdots & \bar{Y}_{1n} \\ \bar{Y}_{21} & \bar{Y}_{22} & \cdots & \bar{Y}_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ \bar{Y}_{n1} & \bar{Y}_{n2} & \cdots & \bar{Y}_{nn} \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \vdots \\ \bar{V}_n \end{bmatrix} = \begin{bmatrix} \bar{I}_{N1} \\ \bar{I}_{N2} \\ \vdots \\ \bar{I}_{Nn} \end{bmatrix}$$
+          $$\begin{bmatrix} \underline{Y}_{11} & \underline{Y}_{12} & \cdots & \underline{Y}_{1n} \\ \underline{Y}_{21} & \underline{Y}_{22} & \cdots & \underline{Y}_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ \underline{Y}_{n1} & \underline{Y}_{n2} & \cdots & \underline{Y}_{nn} \end{bmatrix} \begin{bmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \vdots \\ \underline{V}_n \end{bmatrix} = \begin{bmatrix} \underline{I}_{N1} \\ \underline{I}_{N2} \\ \vdots \\ \underline{I}_{Nn} \end{bmatrix}$$
         </div>
 
         <ul>
-          <li><strong>Elementos diagonales ($\bar{Y}_{ii}$, admitancia propia del nudo $i$):</strong> suma de todas las admitancias ($\bar{Y} = 1/\bar{Z}$) conectadas directamente al nudo $i$, incluidas las que conectan con el nudo de referencia $0$.</li>
-          <li><strong>Elementos fuera de la diagonal ($\bar{Y}_{ij}$ con $i \neq j$, admitancia mutua entre $i$ y $j$):</strong> suma <strong>cambiada de signo</strong> ($-\sum \bar{Y}_{ij,\text{rama}}$) de todas las admitancias conectadas directamente entre el nudo $i$ y el nudo $j$. Si no hay conexión directa, $\bar{Y}_{ij} = 0$.</li>
-          <li><strong>Simetría:</strong> en circuitos lineales pasivos sin fuentes controladas, $[Y_N]$ es siempre <strong>simétrica</strong> ($\bar{Y}_{ij} = \bar{Y}_{ji}$).</li>
-          <li><strong>Vector de intensidades de nudo ($\bar{I}_{Ni}$ o $\bar{J}_i$):</strong> suma algebraica de las fuentes de corriente conectadas al nudo $i$, con signo <strong>positivo ($+$) si entran</strong> al nudo y <strong>negativo ($-$) si salen</strong> del nudo.</li>
+          <li><strong>Elementos diagonales ($\underline{Y}_{ii}$, admitancia propia del nudo $i$):</strong> suma de todas las admitancias ($\underline{Y} = 1/\underline{Z}$) conectadas directamente al nudo $i$, incluidas las que conectan con el nudo de referencia $0$.</li>
+          <li><strong>Elementos fuera de la diagonal ($\underline{Y}_{ij}$ con $i \neq j$, admitancia mutua entre $i$ y $j$):</strong> suma <strong>cambiada de signo</strong> ($-\sum \underline{Y}_{ij,\text{rama}}$) de todas las admitancias conectadas directamente entre el nudo $i$ y el nudo $j$. Si no hay conexión directa, $\underline{Y}_{ij} = 0$.</li>
+          <li><strong>Simetría:</strong> en circuitos lineales pasivos sin fuentes controladas, $[Y_N]$ es siempre <strong>simétrica</strong> ($\underline{Y}_{ij} = \underline{Y}_{ji}$).</li>
+          <li><strong>Vector de intensidades de nudo ($\underline{I}_{Ni}$ o $\underline{J}_i$):</strong> suma algebraica de las fuentes de corriente conectadas al nudo $i$, con signo <strong>positivo ($+$) si entran</strong> al nudo y <strong>negativo ($-$) si salen</strong> del nudo.</li>
         </ul>
 
         <div class="box box-error">
           <div class="box-title">Errores típicos en la matriz $[Y_N]$</div>
           <p>
-            <strong>1. Signo de la reactancia capacitiva:</strong> una impedancia capacitiva es $\bar{Z}_C = -jX_C$, por lo que su admitancia es $\bar{Y}_C = \frac{1}{-jX_C} = +j\frac{1}{X_C}$. Una bobina tiene $\bar{Z}_L = +jX_L \Rightarrow \bar{Y}_L = \frac{1}{jX_L} = -j\frac{1}{X_L}$.<br/>
+            <strong>1. Signo de la reactancia capacitiva:</strong> una impedancia capacitiva es $\underline{Z}_C = -jX_C$, por lo que su admitancia es $\underline{Y}_C = \frac{1}{-jX_C} = +j\frac{1}{X_C}$. Una bobina tiene $\underline{Z}_L = +jX_L \Rightarrow \underline{Y}_L = \frac{1}{jX_L} = -j\frac{1}{X_L}$.<br/>
             <strong>2. Impedancia en serie con una fuente de corriente ideal:</strong> una impedancia conectada en serie con una fuente de corriente ideal <strong>NO</strong> forma parte de $[Y_N]$ (su admitancia equivalente vista desde los nudos es nula porque la fuente impone la corriente de la rama).<br/>
-            <strong>3. Signo de la FTR convertida a FC:</strong> si el terminal $+$ de la fuente de tensión apunta hacia tierra ($0$), la fuente de corriente equivalente <em>sale</em> del nudo $i$ (signo negativo en $\bar{I}_{Ni}$).
+            <strong>3. Signo de la FTR convertida a FC:</strong> si el terminal $+$ de la fuente de tensión apunta hacia tierra ($0$), la fuente de corriente equivalente <em>sale</em> del nudo $i$ (signo negativo en $\underline{I}_{Ni}$).
           </p>
         </div>
 
@@ -248,13 +248,13 @@
 
         <div class="eq-card">
           <span class="eq-label">Equivalente de Thévenin a partir de $[Z_N] = [Y_N]^{-1}$</span>
-          $$\text{Si } A = k,\; B = 0: \quad \begin{cases} \bar{E}_{\text{Th}} = \bar{V}_k \\ \bar{Z}_{\text{Th}} = z_{kk} \end{cases} \qquad\qquad \text{Si } A = i,\; B = j: \quad \begin{cases} \bar{E}_{\text{Th}} = \bar{V}_i - \bar{V}_j \\ \bar{Z}_{\text{Th}} = z_{ii} + z_{jj} - z_{ij} - z_{ji} \end{cases}$$
+          $$\text{Si } A = k,\; B = 0: \quad \begin{cases} \underline{E}_{\text{Th}} = \underline{V}_k \\ \underline{Z}_{\text{Th}} = z_{kk} \end{cases} \qquad\qquad \text{Si } A = i,\; B = j: \quad \begin{cases} \underline{E}_{\text{Th}} = \underline{V}_i - \underline{V}_j \\ \underline{Z}_{\text{Th}} = z_{ii} + z_{jj} - z_{ij} - z_{ji} \end{cases}$$
         </div>
 
         <div class="box box-exam">
           <div class="box-title">Clave de examen: aprovechar la simetría y la elección de referencia</div>
           <p>
-            Si un problema pide el equivalente de Thévenin entre A y B, elige el nudo B como referencia $0$ siempre que sea posible: así $\bar{Z}_{\text{Th}}$ se lee directamente en la diagonal $z_{AA}$. Si no es posible (o si ya te dan $[Y_N]^{-1}$ con otra referencia), aplica $z_{ii} + z_{jj} - 2z_{ij}$ (en redes simétricas).
+            Si un problema pide el equivalente de Thévenin entre A y B, elige el nudo B como referencia $0$ siempre que sea posible: así $\underline{Z}_{\text{Th}}$ se lee directamente en la diagonal $z_{AA}$. Si no es posible (o si ya te dan $[Y_N]^{-1}$ con otra referencia), aplica $z_{ii} + z_{jj} - 2z_{ij}$ (en redes simétricas).
           </p>
         </div>
       </section>
@@ -351,29 +351,29 @@
 
         <p><strong>Paso 1 (FTR a FC):</strong></p>
         <ul>
-          <li>Rama $1$–$0$: $\bar{J}_{10} = \frac{100\angle 0^\circ}{5}\text{ A}$ <strong>entrando</strong> al nudo $1$, en paralelo con $R = 5\,\Omega$.</li>
-          <li>Rama $3$–$0$: como el terminal $+$ apunta hacia el nudo $0$, la fuente equivalente $\bar{J}_{30} = \frac{100\angle 90^\circ}{4 + j2}\text{ A}$ <strong>sale</strong> del nudo $3$ (signo negativo en la fila 3), en paralelo con $\bar{Z}_{30} = 4 + j2\,\Omega$.</li>
+          <li>Rama $1$–$0$: $\underline{J}_{10} = \frac{100\angle 0^\circ}{5}\text{ A}$ <strong>entrando</strong> al nudo $1$, en paralelo con $R = 5\,\Omega$.</li>
+          <li>Rama $3$–$0$: como el terminal $+$ apunta hacia el nudo $0$, la fuente equivalente $\underline{J}_{30} = \frac{100\angle 90^\circ}{4 + j2}\text{ A}$ <strong>sale</strong> del nudo $3$ (signo negativo en la fila 3), en paralelo con $\underline{Z}_{30} = 4 + j2\,\Omega$.</li>
           <li>Rama $2$–$3$: la fuente ideal $10\angle 90^\circ\text{ A}$ sale de $2$ ($-10\angle 90^\circ$) y entra a $3$ ($+10\angle 90^\circ$).</li>
         </ul>
 
         <div class="eq-card">
           <span class="eq-label">Sistema matricial resultante (B20)</span>
-          $$\begin{pmatrix} \dfrac{1}{5} + \dfrac{1}{5+j15} + \dfrac{1}{-j20} & -\dfrac{1}{5+j15} & -\dfrac{1}{-j20} \\[10pt] -\dfrac{1}{5+j15} & \dfrac{1}{10} + \dfrac{1}{5+j15} & 0 \\[10pt] -\dfrac{1}{-j20} & 0 & \dfrac{1}{-j20} + \dfrac{1}{4+j2} \end{pmatrix} \begin{pmatrix} \bar{V}_1 \\ \bar{V}_2 \\ \bar{V}_3 \end{pmatrix} = \begin{pmatrix} \dfrac{100\angle 0^\circ}{5} \\[10pt] -10\angle 90^\circ \\[10pt] 10\angle 90^\circ - \dfrac{100\angle 90^\circ}{4+j2} \end{pmatrix}$$
+          $$\begin{pmatrix} \dfrac{1}{5} + \dfrac{1}{5+j15} + \dfrac{1}{-j20} & -\dfrac{1}{5+j15} & -\dfrac{1}{-j20} \\[10pt] -\dfrac{1}{5+j15} & \dfrac{1}{10} + \dfrac{1}{5+j15} & 0 \\[10pt] -\dfrac{1}{-j20} & 0 & \dfrac{1}{-j20} + \dfrac{1}{4+j2} \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{V}_3 \end{pmatrix} = \begin{pmatrix} \dfrac{100\angle 0^\circ}{5} \\[10pt] -10\angle 90^\circ \\[10pt] 10\angle 90^\circ - \dfrac{100\angle 90^\circ}{4+j2} \end{pmatrix}$$
         </div>
 
         <h3 id="s3-2">3.2. Casos rápidos de examen (23/11/96, B7 y B1)</h3>
         <ul>
-          <li><strong>Impedancia en serie con fuente de corriente (23/11/96 y B7):</strong> sea un circuito con una rama formada por $\bar{J}$ en serie con $\bar{Z}_1$ conectada en paralelo con una rama formada por $\bar{E}$ en serie con $\bar{Z}_2$ entre los nudos $a$ ($1$) y $b$ ($0$). Al plantear el MN típico, $\bar{Z}_1$ <strong>desaparece</strong> de la matriz de admitancias:
-          $$\frac{1}{\bar{Z}_2}\bar{V}_a = \bar{J} + \frac{\bar{E}}{\bar{Z}_2} \quad \Longrightarrow \quad \bar{V}_a = \bar{E} + \bar{Z}_2\bar{J}$$</li>
-          <li><strong>Red en $\Pi$ resonante (B1):</strong> una fuente $\bar{I}_g$ inyecta corriente en el nudo $1$, conectado a referencia $0$ por un condensador $-jX$; entre $1$ y $2$ hay una bobina $+jX$, y entre $2$ y $0$ otro condensador $-jX$. Al construir $[Y_N]$:
+          <li><strong>Impedancia en serie con fuente de corriente (23/11/96 y B7):</strong> sea un circuito con una rama formada por $\underline{J}$ en serie con $\underline{Z}_1$ conectada en paralelo con una rama formada por $\underline{E}$ en serie con $\underline{Z}_2$ entre los nudos $a$ ($1$) y $b$ ($0$). Al plantear el MN típico, $\underline{Z}_1$ <strong>desaparece</strong> de la matriz de admitancias:
+          $$\frac{1}{\underline{Z}_2}\underline{V}_a = \underline{J} + \frac{\underline{E}}{\underline{Z}_2} \quad \Longrightarrow \quad \underline{V}_a = \underline{E} + \underline{Z}_2\underline{J}$$</li>
+          <li><strong>Red en $\Pi$ resonante (B1):</strong> una fuente $\underline{I}_g$ inyecta corriente en el nudo $1$, conectado a referencia $0$ por un condensador $-jX$; entre $1$ y $2$ hay una bobina $+jX$, y entre $2$ y $0$ otro condensador $-jX$. Al construir $[Y_N]$:
           $$Y_{11} = \frac{1}{-jX} + \frac{1}{jX} = 0, \qquad Y_{22} = \frac{1}{jX} + \frac{1}{-jX} = 0, \qquad Y_{12} = Y_{21} = -\frac{1}{jX} = j\frac{1}{X}$$
-          $$\begin{bmatrix} 0 & j/X \\ j/X & 0 \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \end{bmatrix} = \begin{bmatrix} \bar{I}_g \\ 0 \end{bmatrix} \quad \Longrightarrow \quad \bar{V}_1 = 0\text{ V}, \quad \bar{V}_2 = -jX\bar{I}_g$$
+          $$\begin{bmatrix} 0 & j/X \\ j/X & 0 \end{bmatrix} \begin{bmatrix} \underline{V}_1 \\ \underline{V}_2 \end{bmatrix} = \begin{bmatrix} \underline{I}_g \\ 0 \end{bmatrix} \quad \Longrightarrow \quad \underline{V}_1 = 0\text{ V}, \quad \underline{V}_2 = -jX\underline{I}_g$$
           Pese a tener ceros en la diagonal por resonancia, la matriz es invertible ($\det[Y_N] = 1/X^2 \neq 0$) y el circuito actúa como un convertidor corriente-tensión puro (red de Boucherot).</li>
         </ul>
 
         <h3 id="s3-3">3.3. Equivalente de Thévenin analítico (Examen 2014-15 Q2, 9/7/15)</h3>
         <p>
-          <strong>Enunciado:</strong> Determinar las expresiones analíticas del equivalente de Thévenin ($\bar{E}_{\text{Th}}$ y $\bar{Z}_{\text{Th}}$) visto desde A–B mediante el método de los nudos y comprobarlo por un método alternativo.
+          <strong>Enunciado:</strong> Determinar las expresiones analíticas del equivalente de Thévenin ($\underline{E}_{\text{Th}}$ y $\underline{Z}_{\text{Th}}$) visto desde A–B mediante el método de los nudos y comprobarlo por un método alternativo.
         </p>
 
         <figure>
@@ -428,21 +428,21 @@
         </figure>
 
         <p>
-          <strong>a) Por el método de los nudos:</strong> definiendo $Y_i = 1/X_i$ ($i=1,2,3$), las admitancias son $\bar{Y}_1 = -jY_1$, $\bar{Y}_2 = -jY_2$ y $\bar{Y}_3 = +jY_3$. El sistema es:
+          <strong>a) Por el método de los nudos:</strong> definiendo $Y_i = 1/X_i$ ($i=1,2,3$), las admitancias son $\underline{Y}_1 = -jY_1$, $\underline{Y}_2 = -jY_2$ y $\underline{Y}_3 = +jY_3$. El sistema es:
         </p>
         <div class="eq-card">
           <span class="eq-label">Sistema e inversión analítica</span>
-          $$\begin{bmatrix} -jY_1 & jY_1 \\ jY_1 & j(Y_3 - Y_1 - Y_2) \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \end{bmatrix} = \begin{bmatrix} \bar{J} \\ 0 \end{bmatrix}$$
+          $$\begin{bmatrix} -jY_1 & jY_1 \\ jY_1 & j(Y_3 - Y_1 - Y_2) \end{bmatrix} \begin{bmatrix} \underline{V}_1 \\ \underline{V}_2 \end{bmatrix} = \begin{bmatrix} \underline{J} \\ 0 \end{bmatrix}$$
           $$\det[Y_N] = (-jY_1)\,j(Y_3 - Y_1 - Y_2) - (jY_1)^2 = Y_1(Y_3 - Y_2)$$
-          $$\begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \end{bmatrix} = \frac{1}{Y_1(Y_3 - Y_2)} \begin{bmatrix} j(Y_3 - Y_1 - Y_2) & -jY_1 \\ -jY_1 & -jY_1 \end{bmatrix} \begin{bmatrix} \bar{J} \\ 0 \end{bmatrix}$$
+          $$\begin{bmatrix} \underline{V}_1 \\ \underline{V}_2 \end{bmatrix} = \frac{1}{Y_1(Y_3 - Y_2)} \begin{bmatrix} j(Y_3 - Y_1 - Y_2) & -jY_1 \\ -jY_1 & -jY_1 \end{bmatrix} \begin{bmatrix} \underline{J} \\ 0 \end{bmatrix}$$
         </div>
         <p>De la segunda fila y del elemento diagonal $z_{22}$ se obtiene directamente:</p>
         <div class="eq-card">
           <span class="eq-label">Resultado de Thévenin</span>
-          $$\bar{E}_{\text{Th}} = \bar{V}_2 = j\frac{1}{Y_2 - Y_3}\bar{J} = j\frac{X_2 X_3}{X_3 - X_2}\bar{J}, \qquad \bar{Z}_{\text{Th}} = z_{22} = j\frac{1}{Y_2 - Y_3} = j\frac{X_2 X_3}{X_3 - X_2}$$
+          $$\underline{E}_{\text{Th}} = \underline{V}_2 = j\frac{1}{Y_2 - Y_3}\underline{J} = j\frac{X_2 X_3}{X_3 - X_2}\underline{J}, \qquad \underline{Z}_{\text{Th}} = z_{22} = j\frac{1}{Y_2 - Y_3} = j\frac{X_2 X_3}{X_3 - X_2}$$
         </div>
         <p>
-          <strong>b) Comprobación alternativa:</strong> la bobina $X_1$ está en serie con la fuente de corriente $\bar{J}$, por lo que toda la corriente $\bar{J}$ atraviesa el paralelo de $jX_2$ y $-jX_3$, y al pasivar $\bar{J}$ (circuito abierto) $X_1$ queda en circuito abierto sin influir en $\bar{Z}_{\text{Th}}$. Así, $\bar{Z}_{\text{Th}} = \frac{(jX_2)(-jX_3)}{j(X_2 - X_3)} = j\frac{X_2 X_3}{X_3 - X_2}$ y $\bar{E}_{\text{Th}} = \bar{J}\bar{Z}_{\text{Th}}$, coincidiendo exactamente.
+          <strong>b) Comprobación alternativa:</strong> la bobina $X_1$ está en serie con la fuente de corriente $\underline{J}$, por lo que toda la corriente $\underline{J}$ atraviesa el paralelo de $jX_2$ y $-jX_3$, y al pasivar $\underline{J}$ (circuito abierto) $X_1$ queda en circuito abierto sin influir en $\underline{Z}_{\text{Th}}$. Así, $\underline{Z}_{\text{Th}} = \frac{(jX_2)(-jX_3)}{j(X_2 - X_3)} = j\frac{X_2 X_3}{X_3 - X_2}$ y $\underline{E}_{\text{Th}} = \underline{J}\underline{Z}_{\text{Th}}$, coincidiendo exactamente.
         </p>
 
         <h3 id="s3-4">3.4. Esquema de máquina de inducción (Examen 2017-18 Q2, 11/6/18)</h3>
@@ -497,40 +497,40 @@
               <text x="492" y="96" fill="#64748b" font-style="italic">(R꜀ desconectada)</text>
             </g>
           </svg>
-          <figcaption>Figura 1.4 — Circuito de la máquina de inducción (2017-18 Q2) tras transformar la FTR ($\bar{E}, jX_S$) en FC y desconectar $R_C$.</figcaption>
+          <figcaption>Figura 1.4 — Circuito de la máquina de inducción (2017-18 Q2) tras transformar la FTR ($\underline{E}, jX_S$) en FC y desconectar $R_C$.</figcaption>
         </figure>
 
         <p>
-          Planteamos $[Y_N][\bar{V}_N] = [\bar{I}_N]$ con $n=2$ nudos independientes:
+          Planteamos $[Y_N][\underline{V}_N] = [\underline{I}_N]$ con $n=2$ nudos independientes:
         </p>
         <div class="eq-card">
           <span class="eq-label">Sistema matricial e inversa</span>
-          $$\begin{bmatrix} \dfrac{1}{jX_S} + \dfrac{1}{jX_M} + \dfrac{1}{jX_R} & -\dfrac{1}{jX_R} \\[10pt] -\dfrac{1}{jX_R} & \dfrac{1}{jX_R} \end{bmatrix} \begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \end{bmatrix} = \begin{bmatrix} \dfrac{\bar{E}}{jX_S} \\[8pt] 0 \end{bmatrix}$$
-          $$\begin{bmatrix} \bar{V}_1 \\ \bar{V}_2 \end{bmatrix} = -\frac{X_S X_M X_R}{X_S + X_M} \begin{bmatrix} \dfrac{1}{jX_R} & \dfrac{1}{jX_R} \\[10pt] \dfrac{1}{jX_R} & \dfrac{1}{jX_S} + \dfrac{1}{jX_M} + \dfrac{1}{jX_R} \end{bmatrix} \begin{bmatrix} \dfrac{\bar{E}}{jX_S} \\[8pt] 0 \end{bmatrix}$$
+          $$\begin{bmatrix} \dfrac{1}{jX_S} + \dfrac{1}{jX_M} + \dfrac{1}{jX_R} & -\dfrac{1}{jX_R} \\[10pt] -\dfrac{1}{jX_R} & \dfrac{1}{jX_R} \end{bmatrix} \begin{bmatrix} \underline{V}_1 \\ \underline{V}_2 \end{bmatrix} = \begin{bmatrix} \dfrac{\underline{E}}{jX_S} \\[8pt] 0 \end{bmatrix}$$
+          $$\begin{bmatrix} \underline{V}_1 \\ \underline{V}_2 \end{bmatrix} = -\frac{X_S X_M X_R}{X_S + X_M} \begin{bmatrix} \dfrac{1}{jX_R} & \dfrac{1}{jX_R} \\[10pt] \dfrac{1}{jX_R} & \dfrac{1}{jX_S} + \dfrac{1}{jX_M} + \dfrac{1}{jX_R} \end{bmatrix} \begin{bmatrix} \dfrac{\underline{E}}{jX_S} \\[8pt] 0 \end{bmatrix}$$
         </div>
 
         <p>De aquí se obtienen los parámetros de Thévenin:</p>
         <div class="eq-card">
           <span class="eq-label">Equivalente de Thévenin visto desde $R_C$</span>
-          $$\bar{E}_{\text{Th}} = \bar{V}_2 = \frac{X_M}{X_S + X_M}\bar{E}, \qquad \bar{Z}_{\text{Th}} = z_{22} = j\left(X_R + \frac{X_S X_M}{X_S + X_M}\right)$$
+          $$\underline{E}_{\text{Th}} = \underline{V}_2 = \frac{X_M}{X_S + X_M}\underline{E}, \qquad \underline{Z}_{\text{Th}} = z_{22} = j\left(X_R + \frac{X_S X_M}{X_S + X_M}\right)$$
         </div>
         <p>
-          <strong>Comprobación:</strong> en vacío no circula corriente por $X_R$, luego $\bar{E}_{\text{Th}}$ es simplemente el divisor de tensión inductivo entre $X_S$ y $X_M$; y al cortocircuitar $\bar{E}$, la impedancia vista desde A–B es $jX_R$ en serie con $jX_S \parallel jX_M$.
+          <strong>Comprobación:</strong> en vacío no circula corriente por $X_R$, luego $\underline{E}_{\text{Th}}$ es simplemente el divisor de tensión inductivo entre $X_S$ y $X_M$; y al cortocircuitar $\underline{E}$, la impedancia vista desde A–B es $jX_R$ en serie con $jX_S \parallel jX_M$.
         </p>
 
         <div class="quiz-block">
           <h4>Autoevaluación rápida — MN Típico</h4>
           <details>
             <summary>1. ¿Por qué la matriz de admitancias $[Y_N]$ de un circuito lineal pasivo sin fuentes controladas es siempre simétrica?</summary>
-            <div class="quiz-ans">Porque cada impedancia conectada entre los nudos $i$ y $j$ contribuye con la misma cantidad ($-\bar{Y}_{ij,\text{rama}}$) tanto al elemento $\bar{Y}_{ij}$ como al $\bar{Y}_{ji}$ (reciprocidad de los elementos pasivos lineales).</div>
+            <div class="quiz-ans">Porque cada impedancia conectada entre los nudos $i$ y $j$ contribuye con la misma cantidad ($-\underline{Y}_{ij,\text{rama}}$) tanto al elemento $\underline{Y}_{ij}$ como al $\underline{Y}_{ji}$ (reciprocidad de los elementos pasivos lineales).</div>
           </details>
           <details>
-            <summary>2. Si una fuente de corriente ideal $\bar{J}$ está en serie con una resistencia $R$, ¿dónde aparece $R$ en el sistema $[Y_N][\bar{V}_N] = [\bar{I}_N]$?</summary>
-            <div class="quiz-ans">No aparece en ningún sitio del sistema de nudos: la fuente ideal fija la corriente de la rama independientemente del valor de $R$, por lo que $R$ no contribuye a $[Y_N]$ ni a $[\bar{I}_N]$ (solo influye en la tensión en bornes de la propia fuente $\bar{J}$).</div>
+            <summary>2. Si una fuente de corriente ideal $\underline{J}$ está en serie con una resistencia $R$, ¿dónde aparece $R$ en el sistema $[Y_N][\underline{V}_N] = [\underline{I}_N]$?</summary>
+            <div class="quiz-ans">No aparece en ningún sitio del sistema de nudos: la fuente ideal fija la corriente de la rama independientemente del valor de $R$, por lo que $R$ no contribuye a $[Y_N]$ ni a $[\underline{I}_N]$ (solo influye en la tensión en bornes de la propia fuente $\underline{J}$).</div>
           </details>
           <details>
-            <summary>3. Si conocemos $[Z_N] = [Y_N]^{-1}$ respecto al nudo $0$, ¿cómo calculamos $\bar{Z}_{\text{Th}}$ entre los nudos $1$ y $3$?</summary>
-            <div class="quiz-ans">Mediante $\bar{Z}_{\text{Th}} = z_{11} + z_{33} - z_{13} - z_{31}$ (como $[Z_N]$ es simétrica en redes recíprocas, $z_{11} + z_{33} - 2z_{13}$).</div>
+            <summary>3. Si conocemos $[Z_N] = [Y_N]^{-1}$ respecto al nudo $0$, ¿cómo calculamos $\underline{Z}_{\text{Th}}$ entre los nudos $1$ y $3$?</summary>
+            <div class="quiz-ans">Mediante $\underline{Z}_{\text{Th}} = z_{11} + z_{33} - z_{13} - z_{31}$ (como $[Z_N]$ es simétrica en redes recíprocas, $z_{11} + z_{33} - 2z_{13}$).</div>
           </details>
         </div>
       </section>
@@ -556,26 +556,26 @@
           <div class="sum-box">
             <h4>2. Algoritmo de 4 pasos (MN Típico)</h4>
             <ul>
-              <li><strong>1. FTR $\to$ FC:</strong> $\bar{J} = \bar{E}/\bar{Z}$ en paralelo con $\bar{Z}$ (flecha hacia el $+$ de $\bar{E}$).</li>
-              <li><strong>2. Numerar nudos:</strong> elegir referencia $0$ ($\bar{V}_0 = 0$) y $1,\dots,n$.</li>
-              <li><strong>3. Plantear:</strong> $[Y_N][\bar{V}_N] = [\bar{I}_N]$.</li>
-              <li><strong>4. Resolver:</strong> $[\bar{V}_N] = [Y_N]^{-1}[\bar{I}_N] = [Z_N][\bar{I}_N]$.</li>
+              <li><strong>1. FTR $\to$ FC:</strong> $\underline{J} = \underline{E}/\underline{Z}$ en paralelo con $\underline{Z}$ (flecha hacia el $+$ de $\underline{E}$).</li>
+              <li><strong>2. Numerar nudos:</strong> elegir referencia $0$ ($\underline{V}_0 = 0$) y $1,\dots,n$.</li>
+              <li><strong>3. Plantear:</strong> $[Y_N][\underline{V}_N] = [\underline{I}_N]$.</li>
+              <li><strong>4. Resolver:</strong> $[\underline{V}_N] = [Y_N]^{-1}[\underline{I}_N] = [Z_N][\underline{I}_N]$.</li>
             </ul>
           </div>
           <div class="sum-box">
-            <h4>3. Reglas de inspección de $[Y_N]$ y $[\bar{I}_N]$</h4>
+            <h4>3. Reglas de inspección de $[Y_N]$ y $[\underline{I}_N]$</h4>
             <ul>
-              <li><strong>Diagonal $\bar{Y}_{ii}$:</strong> suma de todas las admitancias conectadas al nudo $i$.</li>
-              <li><strong>Fuera de diagonal $\bar{Y}_{ij}$:</strong> $-\sum$ admitancias entre $i$ y $j$ ($\bar{Y}_{ij}=\bar{Y}_{ji}$).</li>
-              <li><strong>Admitancia a tierra $\bar{Y}_{i0}$:</strong> suma de toda la fila $i$: $\bar{Y}_{i0} = \sum_{j=1}^n \bar{Y}_{ij}$.</li>
-              <li><strong>Vector $\bar{I}_{Ni}$:</strong> $+\bar{J}$ si entra al nudo $i$; $-\bar{J}$ si sale.</li>
+              <li><strong>Diagonal $\underline{Y}_{ii}$:</strong> suma de todas las admitancias conectadas al nudo $i$.</li>
+              <li><strong>Fuera de diagonal $\underline{Y}_{ij}$:</strong> $-\sum$ admitancias entre $i$ y $j$ ($\underline{Y}_{ij}=\underline{Y}_{ji}$).</li>
+              <li><strong>Admitancia a tierra $\underline{Y}_{i0}$:</strong> suma de toda la fila $i$: $\underline{Y}_{i0} = \sum_{j=1}^n \underline{Y}_{ij}$.</li>
+              <li><strong>Vector $\underline{I}_{Ni}$:</strong> $+\underline{J}$ si entra al nudo $i$; $-\underline{J}$ si sale.</li>
             </ul>
           </div>
           <div class="sum-box">
             <h4>4. Thévenin y trampas frecuentes</h4>
             <ul>
-              <li><strong>Thévenin $A=k,\; B=0$:</strong> $\bar{E}_{\text{Th}} = \bar{V}_k$, $\;\bar{Z}_{\text{Th}} = z_{kk}$.</li>
-              <li><strong>Thévenin $A=i,\; B=j$:</strong> $\bar{E}_{\text{Th}} = \bar{V}_i - \bar{V}_j$, $\;\bar{Z}_{\text{Th}} = z_{ii} + z_{jj} - 2z_{ij}$.</li>
+              <li><strong>Thévenin $A=k,\; B=0$:</strong> $\underline{E}_{\text{Th}} = \underline{V}_k$, $\;\underline{Z}_{\text{Th}} = z_{kk}$.</li>
+              <li><strong>Thévenin $A=i,\; B=j$:</strong> $\underline{E}_{\text{Th}} = \underline{V}_i - \underline{V}_j$, $\;\underline{Z}_{\text{Th}} = z_{ii} + z_{jj} - 2z_{ij}$.</li>
               <li><strong>Signos:</strong> $\frac{1}{jX_L} = -j/X_L$; $\;\frac{1}{-jX_C} = +j/X_C$.</li>
               <li><strong>Impedancia en serie con FC ideal:</strong> NO entra en $[Y_N]$.</li>
             </ul>

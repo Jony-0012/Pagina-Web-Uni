@@ -175,7 +175,7 @@
         <h2 class="sec-title"><span class="sec-num">02</span> Reducción del esquema fase-neutro y bases trifásicas</h2>
 
         <h3 id="s2-1">2.1. Paso al esquema fase-neutro y reducción (regla de las 3 preguntas)</h3>
-        <p>En régimen trifásico equilibrado, todo el sistema (red, líneas, transformador trifásico y cargas en estrella $\bar{Z}_Y$, triángulo $\bar{Z}_D$ o potencia $\bar{S}_L$) se analiza mediante su <strong>esquema equivalente fase-neutro</strong> (en estrella equivalente): las tensiones pasan a ser de fase ($U/\sqrt{3}$), las impedancias en triángulo se dividen por $3$ ($\bar{Z}_D / 3$) y las potencias trifásicas se dividen por $3$ ($\bar{S}_L / 3$).</p>
+        <p>En régimen trifásico equilibrado, todo el sistema (red, líneas, transformador trifásico y cargas en estrella $\underline{Z}_Y$, triángulo $\underline{Z}_D$ o potencia $\underline{S}_L$) se analiza mediante su <strong>esquema equivalente fase-neutro</strong> (en estrella equivalente): las tensiones pasan a ser de fase ($U/\sqrt{3}$), las impedancias en triángulo se dividen por $3$ ($\underline{Z}_D / 3$) y las potencias trifásicas se dividen por $3$ ($\underline{S}_L / 3$).</p>
 
         <figure>
           <svg viewBox="0 0 680 185" width="100%" height="auto" role="img" aria-label="Reducción del esquema fase-neutro trifásico al circuito reducido en pu">
@@ -262,7 +262,7 @@
         </div>
 
         <p>La elegancia del sistema por unidad trifásico radica en que los factores $\sqrt{3}$ y $3$ se cancelan automáticamente para tensiones y potencias, pero <strong>NO para impedancias en triángulo</strong>:</p>
-        $$u = \frac{U/\sqrt{3}}{U_{B1}/\sqrt{3}} = \frac{U}{U_{B1}}, \qquad i_2 = \frac{I_2}{I_{B2}}, \qquad \bar{s}_L = \frac{\bar{S}_L/3}{S_B/3} = \frac{\bar{S}_L}{S_B}, \qquad \bar{z}_Y = \frac{\bar{Z}_Y}{Z_{B2}}, \qquad \bar{z}_D = \frac{\bar{Z}_D / 3}{Z_{B2}}$$
+        $$u = \frac{U/\sqrt{3}}{U_{B1}/\sqrt{3}} = \frac{U}{U_{B1}}, \qquad i_2 = \frac{I_2}{I_{B2}}, \qquad \underline{s}_L = \frac{\underline{S}_L/3}{S_B/3} = \frac{\underline{S}_L}{S_B}, \qquad \underline{z}_Y = \frac{\underline{Z}_Y}{Z_{B2}}, \qquad \underline{z}_D = \frac{\underline{Z}_D / 3}{Z_{B2}}$$
 
         <div class="box box-error">
           <div class="box-title">Las 3 preguntas obligatorias antes de reducir cualquier magnitud trifásica</div>
@@ -340,6 +340,52 @@
             <p>Con $\cos\varphi_2 = 0{,}8\text{ (i)} \Rightarrow \sin\varphi_2 = 0{,}6$, luego $p_2 = 0{,}8\cdot 0{,}8 = 0{,}64\text{ pu}$ y $q_2 = 0{,}8\cdot 0{,}6 = 0{,}48\text{ pu}$.</p>
 
             <p><strong>Pasos 3 y 4 — Resolver en el mundo reducido (2.ª simplificación, ecuación bicuadrada):</strong></p>
+            <figure>
+              <svg viewBox="0 0 650 175" width="100%" height="auto" role="img" aria-label="Circuito equivalente monofásico fase-neutro reducido en pu del transformador trifásico en carga">
+                <rect x="8" y="8" width="634" height="159" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="325" y="27" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Circuito reducido fase-neutro en base pu trifásica (1 MVA · 25 kV/400 V) — 2.ª simplificación</text>
+                <!-- Fuente u1 -->
+                <circle cx="56" cy="96" r="18" fill="#fff" stroke="#1e3a8a" stroke-width="1.8"/>
+                <text x="56" y="100" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">~</text>
+                <text x="56" y="130" font-size="10" fill="#1e3a8a" text-anchor="middle">u₁ = 1,02 pu</text>
+                <line x1="56" y1="78" x2="56" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="56" y1="62" x2="140" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="56" y1="114" x2="56" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="56" y1="136" x2="455" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+                <polygon points="94,57 104,62 94,67" fill="#0369a1"/>
+                <text x="99" y="52" font-size="10" fill="#0369a1" text-anchor="middle">i₁ ≈ i₂</text>
+                <!-- r + jx -->
+                <rect x="140" y="54" width="44" height="16" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="162" y="48" font-size="10" text-anchor="middle">r = 0,013</text>
+                <line x1="184" y1="62" x2="202" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <path d="M202,62 Q208,48 214,62 Q220,48 226,62 Q232,48 238,62 Q244,48 250,62" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="226" y="48" font-size="10" text-anchor="middle">x = 0,0840</text>
+                <line x1="250" y1="62" x2="455" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <!-- Rama paralelo omitida -->
+                <line x1="330" y1="62" x2="330" y2="80" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+                <rect x="322" y="80" width="16" height="34" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+                <line x1="330" y1="114" x2="330" y2="136" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+                <line x1="312" y1="75" x2="348" y2="122" stroke="#dc2626" stroke-width="1.5"/>
+                <text x="330" y="152" font-size="9.2" fill="#64748b" text-anchor="middle">Rama vacío omitida (solo g=0,005 en η)</text>
+                <!-- Carga -->
+                <text x="415" y="102" font-size="10.2" font-weight="bold" fill="#dc2626" text-anchor="middle">u₂?</text>
+                <line x1="455" y1="62" x2="455" y2="76" stroke="#1e293b" stroke-width="1.8"/>
+                <rect x="438" y="76" width="34" height="44" rx="3" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+                <text x="455" y="102" font-size="10.2" font-weight="bold" fill="#059669" text-anchor="middle">Carga</text>
+                <line x1="455" y1="120" x2="455" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="556" y="86" font-size="9.8" fill="#059669" text-anchor="middle">s₂ = 0,8 pu</text>
+                <text x="556" y="101" font-size="9.8" fill="#059669" text-anchor="middle">p₂ = 0,64 · q₂ = 0,48</text>
+                <text x="556" y="116" font-size="9.2" fill="#475569" text-anchor="middle">cos φ₂ = 0,8 (i)</text>
+              </svg>
+              <figcaption>Circuito equivalente monofásico fase-neutro en base pu resuelto mediante la ecuación bicuadrada.</figcaption>
+            </figure>
+            <div class="box box-physics">
+              <div class="box-title">Simplificaciones aplicadas y por qué</div>
+              <ul>
+                <li><strong>Equivalente monofásico fase-neutro en pu:</strong> al ser un sistema trifásico equilibrado, las tres fases son idénticas (salvo desfase de $120^\circ$); usar bases trifásicas ($S_B$ trifásica y $U_{Bi}$ de línea) elimina los factores $\sqrt{3}$ dentro del circuito reducido.</li>
+                <li><strong>2.ª simplificación (sin rama paralelo en la malla):</strong> en carga ($ic = 82{,}6\%$) la corriente de vacío es despreciable frente a la de carga (y además no se da $i_0$), lo que permite usar la ecuación bicuadrada solo con $r + jx$. Para $\eta$, sí se incluye $g u_2^2$ con $g = W_0/S_N = 0{,}005\text{ pu}$.</li>
+              </ul>
+            </div>
             $$u_1^2 = \left(u_2 + \frac{r p_2 + x q_2}{u_2}\right)^2 + \left(\frac{x p_2 - r q_2}{u_2}\right)^2$$
             <p>Sustituyendo $u_1 = 1{,}02$, $r p_2 + x q_2 = 0{,}04864$ y $x p_2 - r q_2 = 0{,}04752$:</p>
             $$u_2 = 0{,}9686\text{ pu}, \qquad i_1 \approx i_2 = \frac{s_2}{u_2} = \frac{0{,}8}{0{,}9686} = 0{,}8259\text{ pu}$$
@@ -376,6 +422,74 @@
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
             <p><strong>1. Cortocircuito trifásico y reactancia limitadora $X_a$:</strong></p>
+            <figure>
+              <svg viewBox="0 0 660 175" width="100%" height="auto" role="img" aria-label="Circuitos reducidos fase-neutro en cortocircuito y en vacío del transformador trifásico">
+                <!-- Panel izquierdo: Cortocircuito -->
+                <rect x="6" y="8" width="320" height="159" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="166" y="26" font-size="10.8" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1) Cortocircuito (u₂ = 0) + x_a en serie</text>
+                <circle cx="38" cy="96" r="15" fill="#fff" stroke="#1e3a8a" stroke-width="1.6"/>
+                <text x="38" y="100" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">~</text>
+                <text x="38" y="126" font-size="9.2" fill="#1e3a8a" text-anchor="middle">u₁=1,02</text>
+                <line x1="38" y1="81" x2="38" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="38" y1="62" x2="72" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="38" y1="111" x2="38" y2="136" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="38" y1="136" x2="288" y2="136" stroke="#1e293b" stroke-width="1.6"/>
+                <!-- Xa -->
+                <rect x="72" y="48" width="54" height="28" rx="3" fill="#fffbeb" stroke="#d97706" stroke-dasharray="3,2"/>
+                <path d="M77,62 Q82,52 87,62 Q92,52 97,62 Q102,52 107,62 Q112,52 117,62" fill="none" stroke="#d97706" stroke-width="1.6"/>
+                <text x="99" y="43" font-size="9" font-weight="bold" fill="#d97706" text-anchor="middle">x_a (opc.)</text>
+                <line x1="117" y1="62" x2="146" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                <!-- r + jx -->
+                <rect x="146" y="55" width="32" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+                <text x="162" y="49" font-size="9" text-anchor="middle">r</text>
+                <line x1="178" y1="62" x2="190" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                <path d="M190,62 Q195,50 200,62 Q205,50 210,62 Q215,50 220,62 Q225,50 230,62" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+                <text x="210" y="49" font-size="9" text-anchor="middle">x</text>
+                <line x1="230" y1="62" x2="288" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                <!-- Cortocircuito -->
+                <line x1="288" y1="62" x2="288" y2="136" stroke="#dc2626" stroke-width="2.4"/>
+                <text x="275" y="102" font-size="9.5" font-weight="bold" fill="#dc2626" text-anchor="end">u₂=0</text>
+                <text x="166" y="155" font-size="9" fill="#64748b" text-anchor="middle">Rama paralelo anulada por el cortocircuito</text>
+
+                <!-- Panel derecho: Vacío -->
+                <rect x="334" y="8" width="320" height="159" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="494" y="26" font-size="10.8" font-weight="bold" fill="#1e3a8a" text-anchor="middle">2) Vacío (i₂₀ = 0) — solo g (sin dato de i₀)</text>
+                <circle cx="366" cy="96" r="15" fill="#fff" stroke="#1e3a8a" stroke-width="1.6"/>
+                <text x="366" y="100" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">~</text>
+                <text x="366" y="126" font-size="9.2" fill="#1e3a8a" text-anchor="middle"><tspan text-decoration="underline">u</tspan>₁=1,02</text>
+                <line x1="366" y1="81" x2="366" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="366" y1="62" x2="416" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="366" y1="111" x2="366" y2="136" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="366" y1="136" x2="610" y2="136" stroke="#1e293b" stroke-width="1.6"/>
+                <polygon points="386,58 394,62 386,66" fill="#0369a1"/>
+                <text x="390" y="53" font-size="9" fill="#0369a1" text-anchor="middle"><tspan text-decoration="underline">i</tspan>₁₀</text>
+                <!-- r + jx -->
+                <rect x="416" y="55" width="30" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+                <text x="431" y="49" font-size="9" text-anchor="middle">r</text>
+                <line x1="446" y1="62" x2="458" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                <path d="M458,62 Q463,50 468,62 Q473,50 478,62 Q483,50 488,62 Q493,50 498,62" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+                <text x="478" y="49" font-size="9" text-anchor="middle">x</text>
+                <line x1="498" y1="62" x2="610" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                <!-- Rama paralelo solo resistencia 1/g -->
+                <line x1="548" y1="62" x2="548" y2="80" stroke="#dc2626" stroke-width="1.8"/>
+                <rect x="540" y="80" width="16" height="36" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+                <line x1="548" y1="116" x2="548" y2="136" stroke="#dc2626" stroke-width="1.8"/>
+                <text x="534" y="102" font-size="9" font-weight="bold" fill="#dc2626" text-anchor="end">r_Fe=200</text>
+                <!-- Bornes abiertos -->
+                <circle cx="613" cy="62" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+                <circle cx="613" cy="136" r="3" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+                <text x="626" y="102" font-size="9.5" font-weight="bold" fill="#1e3a8a"><tspan text-decoration="underline">u</tspan>₂₀</text>
+                <text x="494" y="155" font-size="9" fill="#64748b" text-anchor="middle">b = 0 (no dada) · r_Fe = 1/g = 200 pu</text>
+              </svg>
+              <figcaption>Circuitos fase-neutro reducidos en pu para los dos regímenes extremos: cortocircuito trifásico (izquierda) y vacío (derecha).</figcaption>
+            </figure>
+            <div class="box box-physics">
+              <div class="box-title">Simplificaciones aplicadas y por qué</div>
+              <ul>
+                <li><strong>Cortocircuito trifásico (izquierda):</strong> en el esquema en L, $u_2 = 0$ cortocircuita exactamente la rama paralelo ($\underline{i}_{\text{Fe}} = 0$). La reactancia limitadora $X_a$ se modela como reactancia pura por fase ($r_a = 0$).</li>
+                <li><strong>Funcionamiento en vacío (derecha):</strong> al ser $i_{20} = 0$, es obligatorio conservar la rama paralelo (1.ª simplificación, nunca la 2.ª). Como el enunciado no proporciona $i_0$, solo se conoce la conductancia de pérdidas en el hierro ($g = W_0/S_N = 0{,}005\text{ pu}$, $b = 0$), por lo que la rama paralelo se reduce a una resistencia pura $r_{\text{Fe}} = 1/g = 200\text{ pu}$.</li>
+              </ul>
+            </div>
             <p>Con $u_2 = 0$, la corriente de cortocircuito en pu es:</p>
             $$i_{1cc} = i_{2cc} = \frac{u_1}{u_{cc}} = \frac{1{,}02}{0{,}085} = 12\text{ pu}$$
             <p>En amperios de línea (usando $I_{B1} = 23{,}094\text{ A}$ e $I_{B2} = 1443{,}4\text{ A}$): $I_{1cc} = 277{,}1\text{ A}$ y $I_{2cc} = 17{,}32\text{ kA}$.</p>
@@ -385,8 +499,8 @@
 
             <p><strong>2. Funcionamiento en vacío (solo se conoce $g = 0{,}005\text{ pu}$):</strong></p>
             <p>Al no proporcionarse $i_0$, la rama paralelo queda representada únicamente por la conductancia $g = 0{,}005\text{ pu}$ ($r_{\text{Fe}} = 1/g = 200\text{ pu}$):</p>
-            $$\bar{i}_{10} = \frac{\bar{u}_1}{r + jx + 1/g} = \frac{1{,}02\angle 0^\circ}{0{,}013 + j0{,}084 + 200} = 0{,}00510\angle -0{,}0241^\circ\text{ pu}$$
-            $$\bar{u}_{20} = \bar{i}_{10}\,\frac{1}{g} = (0{,}00510\angle -0{,}0241^\circ)\cdot 200 = 1{,}0199\angle -0{,}0241^\circ\text{ pu}$$
+            $$\underline{i}_{10} = \frac{\underline{u}_1}{r + jx + 1/g} = \frac{1{,}02\angle 0^\circ}{0{,}013 + j0{,}084 + 200} = 0{,}00510\angle -0{,}0241^\circ\text{ pu}$$
+            $$\underline{u}_{20} = \underline{i}_{10}\,\frac{1}{g} = (0{,}00510\angle -0{,}0241^\circ)\cdot 200 = 1{,}0199\angle -0{,}0241^\circ\text{ pu}$$
             <p>Volviendo al mundo real (línea): $I_{10} = 0{,}00510 \cdot 23{,}094 = 0{,}1178\text{ A}$ y $U_{20} = 1{,}0199 \cdot 400 = 407{,}97\text{ V}$.</p>
 
             <div class="final-answer">
@@ -408,7 +522,7 @@
           </div>
           <div class="statement">
             <div class="block-label">Enunciado</div>
-            <p>Una red de potencia infinita ($S_{cc} = \infty$) de tensión de línea $U_g$ alimenta, a través de una línea trifásica de impedancia por fase $\bar{Z}_L = j12\,\Omega$, un transformador trifásico de $S_N = 10\text{ MVA}$, $110\text{ kV}/25\text{ kV}$, $W_{cc} = 50\text{ kW}$, $u_{cc} = 0{,}12\text{ pu}$. En el secundario hay una carga equilibrada de $S_2 = 8\text{ MVA}$, $\cos\varphi_2 = 0{,}8\text{ (i)}$ a tensión de línea $U_2 = 24\text{ kV}$. Calcula $U_g$ (línea), el índice de carga $ic$ y la caída de tensión total $cdt$.</p>
+            <p>Una red de potencia infinita ($S_{cc} = \infty$) de tensión de línea $U_g$ alimenta, a través de una línea trifásica de impedancia por fase $\underline{Z}_L = j12\,\Omega$, un transformador trifásico de $S_N = 10\text{ MVA}$, $110\text{ kV}/25\text{ kV}$, $W_{cc} = 50\text{ kW}$, $u_{cc} = 0{,}12\text{ pu}$. En el secundario hay una carga equilibrada de $S_2 = 8\text{ MVA}$, $\cos\varphi_2 = 0{,}8\text{ (i)}$ a tensión de línea $U_2 = 24\text{ kV}$. Calcula $U_g$ (línea), el índice de carga $ic$ y la caída de tensión total $cdt$.</p>
           </div>
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
@@ -420,20 +534,65 @@
             <p>Del transformador ($W_{cc} = 50\text{ kW} = 0{,}05\text{ MW}$, $u_{cc} = 0{,}12\text{ pu}$):</p>
             $$r = \frac{W_{cc}}{S_N} = \frac{0{,}05}{10} = 0{,}005\text{ pu}, \qquad x = \sqrt{u_{cc}^2 - r^2} = \sqrt{0{,}12^2 - 0{,}005^2} = 0{,}1199\text{ pu}$$
             <p>De la línea (lado 1, impedancia de fase $\to$ dividir por $Z_{B1}$) y de la carga (lado 2):</p>
-            $$\bar{z}_L = \frac{\bar{Z}_L}{Z_{B1}} = \frac{j12}{1210} = j0{,}009917\text{ pu}, \qquad u_2 = \frac{24}{25} = 0{,}96\text{ pu}, \qquad s_2 = \frac{8}{10} = 0{,}8\text{ pu}$$
+            $$\underline{z}_L = \frac{\underline{Z}_L}{Z_{B1}} = \frac{j12}{1210} = j0{,}009917\text{ pu}, \qquad u_2 = \frac{24}{25} = 0{,}96\text{ pu}, \qquad s_2 = \frac{8}{10} = 0{,}8\text{ pu}$$
 
             <p><strong>Pasos 3 y 4 — Resolver en el mundo reducido:</strong></p>
-            <p>Tomando $\bar{u}_2 = 0{,}96\angle 0^\circ\text{ pu}$ y $\varphi_2 = +36{,}87^\circ$ ($\cos\varphi_2 = 0{,}8\text{ (i)}$):</p>
-            $$\bar{i}_1 \approx \bar{i}_2 = \left(\frac{\bar{s}_2}{\bar{u}_2}\right)^* = \frac{0{,}8}{0{,}96}\angle -36{,}87^\circ = 0{,}8333\angle -36{,}87^\circ\text{ pu}$$
+            <figure>
+              <svg viewBox="0 0 650 175" width="100%" height="auto" role="img" aria-label="Circuito reducido fase-neutro en pu de línea de AT en serie con transformador trifásico">
+                <rect x="8" y="8" width="634" height="159" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="325" y="27" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Circuito reducido fase-neutro en base pu (10 MVA · 110/25 kV): Red ideal + Línea + TR</text>
+                <!-- Red potencia infinita -->
+                <circle cx="52" cy="96" r="17" fill="#fff" stroke="#1e3a8a" stroke-width="1.8"/>
+                <text x="52" y="100" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">~</text>
+                <text x="52" y="128" font-size="10" font-weight="bold" fill="#dc2626" text-anchor="middle"><tspan text-decoration="underline">u</tspan>_g?</text>
+                <text x="52" y="142" font-size="8.8" fill="#64748b" text-anchor="middle">(S_cc = ∞)</text>
+                <line x1="52" y1="79" x2="52" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="52" y1="62" x2="112" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="52" y1="113" x2="52" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="52" y1="136" x2="465" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+                <!-- Línea z_L -->
+                <rect x="112" y="48" width="90" height="28" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="157" y="66" font-size="9.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle"><tspan text-decoration="underline">z</tspan>_L = j0,00992</text>
+                <text x="157" y="42" font-size="9.2" fill="#1d4ed8" text-anchor="middle">Línea AT</text>
+                <line x1="202" y1="62" x2="256" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <polygon points="224,57 234,62 224,67" fill="#0369a1"/>
+                <text x="229" y="52" font-size="9.8" fill="#0369a1" text-anchor="middle"><tspan text-decoration="underline">i</tspan>₁ = <tspan text-decoration="underline">i</tspan>₂</text>
+                <!-- TR r + jx -->
+                <rect x="256" y="48" width="124" height="28" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="318" y="66" font-size="9.5" font-weight="bold" fill="#1e293b" text-anchor="middle">0,005 + j0,1199</text>
+                <text x="318" y="42" font-size="9.2" fill="#475569" text-anchor="middle">TR (2.ª simplif.)</text>
+                <line x1="380" y1="62" x2="465" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <!-- Tensión u2 y carga -->
+                <text x="424" y="102" font-size="9.8" fill="#1e3a8a" text-anchor="middle"><tspan text-decoration="underline">u</tspan>₂ = 0,96∠0°</text>
+                <line x1="465" y1="62" x2="465" y2="76" stroke="#1e293b" stroke-width="1.8"/>
+                <rect x="448" y="76" width="34" height="44" rx="3" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+                <text x="465" y="102" font-size="10" font-weight="bold" fill="#059669" text-anchor="middle">Carga</text>
+                <line x1="465" y1="120" x2="465" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="562" y="88" font-size="9.8" fill="#059669" text-anchor="middle">s₂ = 0,8 pu</text>
+                <text x="562" y="103" font-size="9.8" fill="#059669" text-anchor="middle">cos φ₂ = 0,8 (i)</text>
+                <text x="562" y="118" font-size="9.2" fill="#475569" text-anchor="middle"><tspan text-decoration="underline">z</tspan>_tot = 0,005 + j0,1298</text>
+              </svg>
+              <figcaption>Circuito reducido en base pu común: la línea de AT y la impedancia serie del transformador quedan directamente en serie.</figcaption>
+            </figure>
+            <div class="box box-physics">
+              <div class="box-title">Simplificaciones aplicadas y por qué</div>
+              <ul>
+                <li><strong>Red de potencia infinita ($S_{cc} = \infty \Rightarrow \underline{z}_g = 0$):</strong> la red aguas arriba se modela como fuente ideal de tensión $\underline{u}_g$ sin impedancia interna.</li>
+                <li><strong>2.ª simplificación en el transformador (sin rama paralelo):</strong> no se dan parámetros de vacío y en carga ($ic = 83{,}3\%$) la corriente de vacío es despreciable, por lo que $\underline{z}_L$ y $\underline{z}_{cc}$ se suman en serie con una única corriente $\underline{i}_1 = \underline{i}_2$.</li>
+                <li><strong>Equivalente fase-neutro en base pu común:</strong> al referir la línea con $Z_{B1} = U_{B1}^2/S_B$ y el TR con su base nominal coincidente, desaparece el salto de tensión $110/25\text{ kV}$.</li>
+              </ul>
+            </div>
+            <p>Tomando $\underline{u}_2 = 0{,}96\angle 0^\circ\text{ pu}$ y $\varphi_2 = +36{,}87^\circ$ ($\cos\varphi_2 = 0{,}8\text{ (i)}$):</p>
+            $$\underline{i}_1 \approx \underline{i}_2 = \left(\frac{\underline{s}_2}{\underline{u}_2}\right)^* = \frac{0{,}8}{0{,}96}\angle -36{,}87^\circ = 0{,}8333\angle -36{,}87^\circ\text{ pu}$$
             $$\begin{aligned}
-            \bar{u}_g &= (\bar{z}_L + r + jx)\,\bar{i}_1 + \bar{u}_2 \\
+            \underline{u}_g &= (\underline{z}_L + r + jx)\,\underline{i}_1 + \underline{u}_2 \\
             &= (0{,}005 + j0{,}1298)\cdot(0{,}8333\angle -36{,}87^\circ) + 0{,}96\angle 0^\circ \\
             &= 1{,}0282 + j0{,}0840 = 1{,}0316\angle 4{,}67^\circ\text{ pu}
             \end{aligned}$$
 
             <p><strong>Pasos 5 y 6 — Volver al mundo real e indicadores:</strong></p>
             $$U_g = u_g \cdot U_{B1} = 1{,}0316 \cdot 110 = 113{,}5\text{ kV (línea)}$$
-            $$ic = i_1 = 0{,}833\text{ pu}\;(83{,}3\%), \qquad cdt = |\bar{u}_g| - |\bar{u}_2| = 1{,}0316 - 0{,}96 = 0{,}0716\text{ pu}\;(7{,}16\%)$$
+            $$ic = i_1 = 0{,}833\text{ pu}\;(83{,}3\%), \qquad cdt = |\underline{u}_g| - |\underline{u}_2| = 1{,}0316 - 0{,}96 = 0{,}0716\text{ pu}\;(7{,}16\%)$$
 
             <div class="final-answer">
               $U_g = 113{,}5\text{ kV}$ (línea), $ic = 83{,}3\%$, $cdt = 7{,}16\%$.
@@ -441,7 +600,7 @@
           </div>
           <div class="explanation-box">
             <div class="block-label">Explicación e interpretación</div>
-            <p>Al reducir todo a una única base común ($S_B = 10\text{ MVA}$), la línea de $110\text{ kV}$ y el transformador quedan simplemente en serie ($\bar{z}_L + \bar{z}_{cc}$). Además, nótese que en un transformador de $10\text{ MVA}$ la resistencia $r = 0{,}005\text{ pu}$ es $24$ veces menor que la reactancia $x = 0{,}12\text{ pu}$, lo que justifica la 3.ª simplificación en grandes subestaciones.</p>
+            <p>Al reducir todo a una única base común ($S_B = 10\text{ MVA}$), la línea de $110\text{ kV}$ y el transformador quedan simplemente en serie ($\underline{z}_L + \underline{z}_{cc}$). Además, nótese que en un transformador de $10\text{ MVA}$ la resistencia $r = 0{,}005\text{ pu}$ es $24$ veces menor que la reactancia $x = 0{,}12\text{ pu}$, lo que justifica la 3.ª simplificación en grandes subestaciones.</p>
           </div>
         </div>
 
@@ -454,7 +613,7 @@
           </div>
           <div class="statement">
             <div class="block-label">Enunciado</div>
-            <p>Un transformador trifásico de $200\text{ kVA}$, $11\text{ kV}/400\text{ V}$ ($W_{cc} = 3\text{ kW}$, $u_{cc} = 0{,}08\text{ pu}$, $W_0 = 2\text{ kW}$) se alimenta en el primario con tensión de línea $U_1 = 11\text{ kV}$ y alimenta un motor cuya impedancia por fase es $\bar{Z}_M = 4 + j2\,\Omega$. Calcula la tensión de línea en bornes del motor $U_2$ y las corrientes en ambos casos:</p>
+            <p>Un transformador trifásico de $200\text{ kVA}$, $11\text{ kV}/400\text{ V}$ ($W_{cc} = 3\text{ kW}$, $u_{cc} = 0{,}08\text{ pu}$, $W_0 = 2\text{ kW}$) se alimenta en el primario con tensión de línea $U_1 = 11\text{ kV}$ y alimenta un motor cuya impedancia por fase es $\underline{Z}_M = 4 + j2\,\Omega$. Calcula la tensión de línea en bornes del motor $U_2$ y las corrientes en ambos casos:</p>
             <ol>
               <li>Si el motor se conecta en <strong>Estrella ($\text{Y}$)</strong> y si se conecta en <strong>Triángulo ($\Delta$)</strong> (con el TR real).</li>
               <li>Compara con el caso en que el transformador se supone <strong>ideal</strong> ($r = x = 0$).</li>
@@ -466,22 +625,65 @@
             <p>$S_B = 200\text{ kVA}$, $U_{B1} = 11\text{ kV}$, $U_{B2} = 400\text{ V}$:</p>
             $$I_{B1} = \frac{200\,000}{\sqrt{3}\cdot 11\,000} = 10{,}50\text{ A}, \qquad I_{B2} = \frac{200\,000}{\sqrt{3}\cdot 400} = 288{,}7\text{ A}, \qquad Z_{B2} = \frac{400^2}{200\,000} = 0{,}8\,\Omega$$
 
-            <p><strong>Paso 2 — Parámetros pu y reducción de $\bar{Z}_M$ según conexión ($\text{Y}$ o $\Delta$):</strong></p>
+            <p><strong>Paso 2 — Parámetros pu y reducción de $\underline{Z}_M$ según conexión ($\text{Y}$ o $\Delta$):</strong></p>
             <p>Parámetros del TR: $r = 3/200 = 0{,}015\text{ pu}$, $x = \sqrt{0{,}08^2 - 0{,}015^2} = 0{,}07858\text{ pu}$. Tensión primaria: $u_1 = 11/11 = 1\text{ pu}$.</p>
-            <p>¡Atención a la 3.ª pregunta (¿tipo $\text{Y}$ o $\Delta$?) al reducir $\bar{Z}_M = 4 + j2\,\Omega$ (lado 2):</p>
-            $$\bar{z}_M^Y = \frac{\bar{Z}_M}{Z_{B2}} = \frac{4 + j2}{0{,}8} = 5 + j2{,}5\text{ pu} \quad (\text{Estrella})$$
-            $$\bar{z}_M^\Delta = \frac{\bar{Z}_M / 3}{Z_{B2}} = \frac{(4 + j2)/3}{0{,}8} = 1{,}667 + j0{,}833\text{ pu} \quad (\text{Triángulo})$$
+            <p>¡Atención a la 3.ª pregunta (¿tipo $\text{Y}$ o $\Delta$?) al reducir $\underline{Z}_M = 4 + j2\,\Omega$ (lado 2):</p>
+            $$\underline{z}_M^Y = \frac{\underline{Z}_M}{Z_{B2}} = \frac{4 + j2}{0{,}8} = 5 + j2{,}5\text{ pu} \quad (\text{Estrella})$$
+            $$\underline{z}_M^\Delta = \frac{\underline{Z}_M / 3}{Z_{B2}} = \frac{(4 + j2)/3}{0{,}8} = 1{,}667 + j0{,}833\text{ pu} \quad (\text{Triángulo})$$
 
-            <p><strong>1. Resolución con transformador real ($\bar{i}_2 = \bar{u}_1 / (r + jx + \bar{z}_M)$):</strong></p>
+            <p><strong>1. Resolución con transformador real ($\underline{i}_2 = \underline{u}_1 / (r + jx + \underline{z}_M)$):</strong></p>
+            <figure>
+              <svg viewBox="0 0 650 175" width="100%" height="auto" role="img" aria-label="Circuito reducido fase-neutro en pu para motor en estrella frente a triángulo">
+                <rect x="8" y="8" width="634" height="159" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="325" y="27" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Circuito reducido fase-neutro en pu (200 kVA · 11 kV/400 V) — Motor en Y vs. Δ</text>
+                <!-- Fuente u1 -->
+                <circle cx="56" cy="96" r="18" fill="#fff" stroke="#1e3a8a" stroke-width="1.8"/>
+                <text x="56" y="100" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">~</text>
+                <text x="56" y="130" font-size="10" fill="#1e3a8a" text-anchor="middle"><tspan text-decoration="underline">u</tspan>₁ = 1∠0° pu</text>
+                <line x1="56" y1="78" x2="56" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="56" y1="62" x2="152" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="56" y1="114" x2="56" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="56" y1="136" x2="415" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+                <polygon points="100,57 110,62 100,67" fill="#0369a1"/>
+                <text x="105" y="52" font-size="10" fill="#0369a1" text-anchor="middle"><tspan text-decoration="underline">i</tspan>₁ = <tspan text-decoration="underline">i</tspan>₂</text>
+                <!-- Impedancia TR -->
+                <rect x="152" y="48" width="136" height="28" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="220" y="66" font-size="9.6" font-weight="bold" fill="#1e293b" text-anchor="middle">r + jx = 0,015 + j0,0786</text>
+                <text x="220" y="42" font-size="9.2" fill="#475569" text-anchor="middle">TR real (0 si TR ideal)</text>
+                <line x1="288" y1="62" x2="415" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+                <!-- Tensión u2 -->
+                <text x="364" y="102" font-size="10.2" font-weight="bold" fill="#dc2626" text-anchor="middle"><tspan text-decoration="underline">u</tspan>₂?</text>
+                <!-- Motor equivalente en estrella -->
+                <line x1="415" y1="62" x2="415" y2="76" stroke="#1e293b" stroke-width="1.8"/>
+                <rect x="398" y="76" width="34" height="44" rx="3" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+                <text x="415" y="102" font-size="10.2" font-weight="bold" fill="#059669" text-anchor="middle"><tspan text-decoration="underline">z</tspan>_M</text>
+                <line x1="415" y1="120" x2="415" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+                <!-- Comparativa Y vs Delta -->
+                <rect x="448" y="54" width="182" height="74" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+                <text x="539" y="73" font-size="9.8" font-weight="bold" fill="#047857" text-anchor="middle">Motor equivalente en Y:</text>
+                <text x="539" y="92" font-size="9.6" fill="#065f46" text-anchor="middle">• Si Y: <tspan text-decoration="underline">z</tspan>_Mʸ = 5 + j2,5 pu</text>
+                <text x="539" y="110" font-size="9.6" fill="#065f46" text-anchor="middle">• Si Δ: <tspan text-decoration="underline">z</tspan>_M^Δ = 1,667 + j0,833 pu</text>
+                <text x="325" y="156" font-size="9.2" fill="#64748b" text-anchor="middle">Divisor de tensión serie (rama paralelo despreciada en carga)</text>
+              </svg>
+              <figcaption>Circuito equivalente fase-neutro en pu: la conexión $\Delta$ del motor se convierte a su estrella equivalente ($\underline{Z}_M/3$) antes de reducir por $Z_{B2}$.</figcaption>
+            </figure>
+            <div class="box box-physics">
+              <div class="box-title">Simplificaciones aplicadas y por qué</div>
+              <ul>
+                <li><strong>Conversión Triángulo $\to$ Estrella ($\underline{Z}_Y = \underline{Z}_\Delta / 3$):</strong> el esquema reducido fase-neutro exige todas las cargas en estrella; por eso al conectar el motor en $\Delta$ su impedancia reducida se divide por $3$.</li>
+                <li><strong>2.ª simplificación (TR real, ap. 1):</strong> se omite la rama paralelo (en carga la corriente de vacío es pequeña frente a la del motor), dejando un divisor de tensión entre $r + jx$ y $\underline{z}_M$.</li>
+                <li><strong>Modelo ideal ($r = x = 0$, ap. 2):</strong> elimina la caída de tensión interna ($\underline{u}_2 = \underline{u}_1 = 1\text{ pu}$) para cuantificar por comparación cuánto empeora la caída de tensión real al pasar de Y a $\Delta$.</li>
+              </ul>
+            </div>
             <ul>
-              <li><strong>Conexión Y:</strong> $\bar{i}_2 = \dfrac{1\angle 0^\circ}{5{,}015 + j2{,}579} = 0{,}1773\angle -27{,}21^\circ\text{ pu} \;\Rightarrow\; \bar{u}_2 = \bar{z}_M^Y\,\bar{i}_2 = 0{,}9913\angle -0{,}65^\circ\text{ pu} \;\Rightarrow\; U_2 = 0{,}9913\cdot 400 = 396{,}5\text{ V}\approx 397\text{ V}$.</li>
-              <li><strong>Conexión $\Delta$:</strong> $\bar{i}_2 = \dfrac{1\angle 0^\circ}{1{,}682 + j0{,}912} = 0{,}5227\angle -28{,}47^\circ\text{ pu} \;\Rightarrow\; \bar{u}_2 = \bar{z}_M^\Delta\,\bar{i}_2 = 0{,}9741\angle -1{,}90^\circ\text{ pu} \;\Rightarrow\; U_2 = 0{,}9741\cdot 400 = 389{,}6\text{ V}\approx 390\text{ V}$.</li>
+              <li><strong>Conexión Y:</strong> $\underline{i}_2 = \dfrac{1\angle 0^\circ}{5{,}015 + j2{,}579} = 0{,}1773\angle -27{,}21^\circ\text{ pu} \;\Rightarrow\; \underline{u}_2 = \underline{z}_M^Y\,\underline{i}_2 = 0{,}9913\angle -0{,}65^\circ\text{ pu} \;\Rightarrow\; U_2 = 0{,}9913\cdot 400 = 396{,}5\text{ V}\approx 397\text{ V}$.</li>
+              <li><strong>Conexión $\Delta$:</strong> $\underline{i}_2 = \dfrac{1\angle 0^\circ}{1{,}682 + j0{,}912} = 0{,}5227\angle -28{,}47^\circ\text{ pu} \;\Rightarrow\; \underline{u}_2 = \underline{z}_M^\Delta\,\underline{i}_2 = 0{,}9741\angle -1{,}90^\circ\text{ pu} \;\Rightarrow\; U_2 = 0{,}9741\cdot 400 = 389{,}6\text{ V}\approx 390\text{ V}$.</li>
             </ul>
 
-            <p><strong>2. Comparación con transformador ideal ($r = x = 0 \Rightarrow \bar{u}_2 = \bar{u}_1 = 1\text{ pu} \Rightarrow U_2 = 400\text{ V}$):</strong></p>
+            <p><strong>2. Comparación con transformador ideal ($r = x = 0 \Rightarrow \underline{u}_2 = \underline{u}_1 = 1\text{ pu} \Rightarrow U_2 = 400\text{ V}$):</strong></p>
             <ul>
-              <li><strong>Conexión Y:</strong> $\bar{i}_2 = \dfrac{1}{5 + j2{,}5} = 0{,}1789\angle -26{,}57^\circ\text{ pu} \;\Rightarrow\; I_1 = 1{,}88\text{ A}$, $I_2 = 51{,}6\text{ A}$ (línea).</li>
-              <li><strong>Conexión $\Delta$:</strong> $\bar{i}_2 = \dfrac{1}{1{,}667 + j0{,}833} = 0{,}5367\angle -26{,}57^\circ\text{ pu} \;\Rightarrow\; I_1 = 5{,}63\text{ A}$, $I_2 = 154{,}9\text{ A}$ (línea).</li>
+              <li><strong>Conexión Y:</strong> $\underline{i}_2 = \dfrac{1}{5 + j2{,}5} = 0{,}1789\angle -26{,}57^\circ\text{ pu} \;\Rightarrow\; I_1 = 1{,}88\text{ A}$, $I_2 = 51{,}6\text{ A}$ (línea).</li>
+              <li><strong>Conexión $\Delta$:</strong> $\underline{i}_2 = \dfrac{1}{1{,}667 + j0{,}833} = 0{,}5367\angle -26{,}57^\circ\text{ pu} \;\Rightarrow\; I_1 = 5{,}63\text{ A}$, $I_2 = 154{,}9\text{ A}$ (línea).</li>
             </ul>
 
             <div class="final-answer">
@@ -511,6 +713,48 @@
             $$u_1 = \frac{25}{25} = 1\text{ pu}, \qquad u_2 = \frac{395}{400} = 0{,}9875\text{ pu}$$
 
             <p><strong>Paso 2 — Resolver en pu (carga resistiva pura: $q_L = 0$):</strong></p>
+            <figure>
+              <svg viewBox="0 0 650 170" width="100%" height="auto" role="img" aria-label="Circuito reducido fase-neutro en pu para hallar resistencia en triángulo RL conocida U2">
+                <rect x="8" y="8" width="634" height="154" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="325" y="27" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Circuito reducido fase-neutro en pu (200 kVA · 25 kV/400 V) — Carga resistiva en Δ</text>
+                <!-- Fuente u1 -->
+                <circle cx="56" cy="94" r="18" fill="#fff" stroke="#1e3a8a" stroke-width="1.8"/>
+                <text x="56" y="98" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">~</text>
+                <text x="56" y="128" font-size="10" fill="#1e3a8a" text-anchor="middle">u₁ = 1,00 pu</text>
+                <line x1="56" y1="76" x2="56" y2="60" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="56" y1="60" x2="152" y2="60" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="56" y1="112" x2="56" y2="134" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="56" y1="134" x2="435" y2="134" stroke="#1e293b" stroke-width="1.8"/>
+                <!-- r + jx -->
+                <rect x="152" y="52" width="44" height="16" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="174" y="46" font-size="10" text-anchor="middle">r = 0,015</text>
+                <line x1="196" y1="60" x2="214" y2="60" stroke="#1e293b" stroke-width="1.8"/>
+                <path d="M214,60 Q220,46 226,60 Q232,46 238,60 Q244,46 250,60 Q256,46 262,60" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="238" y="46" font-size="10" text-anchor="middle">x = 0,0477</text>
+                <line x1="262" y1="60" x2="435" y2="60" stroke="#1e293b" stroke-width="1.8"/>
+                <!-- Tensión u2 conocida -->
+                <text x="366" y="100" font-size="10" fill="#1e3a8a" text-anchor="middle">u₂ = 0,9875 pu</text>
+                <!-- Resistencia r_L -->
+                <line x1="435" y1="60" x2="435" y2="74" stroke="#1e293b" stroke-width="1.8"/>
+                <rect x="423" y="74" width="24" height="44" fill="#fff" stroke="#dc2626" stroke-width="1.8"/>
+                <text x="435" y="100" font-size="10.2" font-weight="bold" fill="#dc2626" text-anchor="middle">r_L?</text>
+                <line x1="435" y1="118" x2="435" y2="134" stroke="#1e293b" stroke-width="1.8"/>
+                <!-- Relación con RL en triángulo -->
+                <text x="544" y="84" font-size="9.8" fill="#059669" text-anchor="middle">Carga resistiva (q_L = 0)</text>
+                <text x="544" y="100" font-size="9.8" font-weight="bold" fill="#dc2626" text-anchor="middle">r_L = (R_L / 3) / Z_B2</text>
+                <text x="544" y="116" font-size="9.2" fill="#475569" text-anchor="middle">⇒ R_L = 3 · Z_B2 · r_L</text>
+                <text x="325" y="152" font-size="9.2" fill="#64748b" text-anchor="middle">2.ª simplificación (sin rama paralelo) + equivalente en estrella de la carga en Δ</text>
+              </svg>
+              <figcaption>Circuito reducido fase-neutro en pu: la incógnita $r_L$ representa la resistencia equivalente en estrella de la carga conectada en triángulo.</figcaption>
+            </figure>
+            <div class="box box-physics">
+              <div class="box-title">Simplificaciones aplicadas y por qué</div>
+              <ul>
+                <li><strong>2.ª simplificación (sin rama paralelo):</strong> no se dan datos de ensayo de vacío y en carga resistiva normal la corriente de vacío es despreciable, quedando únicamente $r + jx$ en serie con $r_L$.</li>
+                <li><strong>Carga resistiva pura ($q_L = 0$):</strong> anula todos los términos con $q_L$ en la ecuación de caída de tensión, permitiendo despejar directamente $p_L$ y de ahí $r_L = u_2^2/p_L$.</li>
+                <li><strong>Equivalente en estrella de la carga en $\Delta$:</strong> en el circuito fase-neutro se obtiene la resistencia por fase equivalente en estrella ($r_L = (R_L/3)/Z_{B2}$), por lo que al volver al mundo real hay que multiplicar por $3$.</li>
+              </ul>
+            </div>
             <p>Aplicamos la ecuación exacta de caída de tensión con $q_L = 0$ para despejar la potencia activa $p_L$:</p>
             $$u_1^2 = \left(u_2 + \frac{r\,p_L}{u_2}\right)^2 + \left(\frac{x\,p_L}{u_2}\right)^2$$
             <p>Sustituyendo $u_1 = 1$, $u_2 = 0{,}9875$, $r = 0{,}015$ y $x = 0{,}04770$, se obtiene $p_L = 0{,}776\text{ pu}$. De $p_L = u_2^2 / r_L$ despejamos la resistencia reducida en estrella equivalente:</p>
@@ -541,8 +785,8 @@
             <div class="quiz-ans">Porque $Z_{Bi} = \dfrac{U_{F,Bi}}{I_{Bi}} = \dfrac{U_{Bi}/\sqrt{3}}{S_B / (\sqrt{3}U_{Bi})} = \dfrac{U_{Bi}^2}{S_B}$: los dos factores $\sqrt{3}$ se simplifican exactamente, resultando directamente una impedancia base de fase (estrella).</div>
           </details>
           <details>
-            <summary>3. Si una carga en triángulo $\bar{Z}_D$ se reduce a pu con $Z_{B2}$, ¿cuál es la fórmula correcta?</summary>
-            <div class="quiz-ans">Primero se pasa a su estrella equivalente ($\bar{Z}_Y = \bar{Z}_D / 3$) y luego se divide por $Z_{B2}$: $\bar{z}_D = \dfrac{\bar{Z}_D / 3}{Z_{B2}}$.</div>
+            <summary>3. Si una carga en triángulo $\underline{Z}_D$ se reduce a pu con $Z_{B2}$, ¿cuál es la fórmula correcta?</summary>
+            <div class="quiz-ans">Primero se pasa a su estrella equivalente ($\underline{Z}_Y = \underline{Z}_D / 3$) y luego se divide por $Z_{B2}$: $\underline{z}_D = \dfrac{\underline{Z}_D / 3}{Z_{B2}}$.</div>
           </details>
         </div>
       </section>
@@ -580,8 +824,8 @@
             <ul>
               <li><strong>1) ¿Qué?</strong> ($U, I, Z, S$) · <strong>2) ¿De dónde?</strong> (lado 1 o 2) · <strong>3) ¿Tipo?</strong> (línea/fase, Y/$\Delta$).</li>
               <li>Tensiones y potencias: $u = U/U_{Bi}$ y $s = S/S_B$ (valen igual línea y fase).</li>
-              <li>Impedancia en estrella: $\bar{z}_Y = \bar{Z}_Y / Z_{Bi}$.</li>
-              <li><strong>Impedancia en triángulo:</strong> $\bar{z}_D = (\bar{Z}_D / 3) / Z_{Bi}$.</li>
+              <li>Impedancia en estrella: $\underline{z}_Y = \underline{Z}_Y / Z_{Bi}$.</li>
+              <li><strong>Impedancia en triángulo:</strong> $\underline{z}_D = (\underline{Z}_D / 3) / Z_{Bi}$.</li>
             </ul>
           </div>
           <div class="sum-box">

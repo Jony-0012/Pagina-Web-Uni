@@ -104,7 +104,7 @@
           </div>
           <div class="statement">
             <div class="block-label">Enunciado</div>
-            <p>La impedancia equivalente de una línea que conecta dos nudos (<span class="cat-term">busos</span>) tiene un valor $\bar{Z} = 0{,}03 + j0{,}04\ \Omega$. ¿Qué conclusión puede determinarse sobre el tipo de red eléctrica?<br/>
+            <p>La impedancia equivalente de una línea que conecta dos nudos (<span class="cat-term">busos</span>) tiene un valor $\underline{Z} = 0{,}03 + j0{,}04\ \Omega$. ¿Qué conclusión puede determinarse sobre el tipo de red eléctrica?<br/>
             a) Se trata de una red de distribución.<br/>
             b) Se trata de una red de transporte.<br/>
             c) Se trata de un punto de consumo aislado.<br/>
@@ -125,11 +125,11 @@
         </div>
 
         <h3 id="s1-2">1.2. Paso del esquema trifásico al equivalente fase-neutro y diagrama unifilar</h3>
-        <p>En una red trifásica equilibrada (todas las líneas con igual impedancia por fase $\bar{Z}_{ij}$ y cargas equilibradas en estrella $\bar{Z}_Y$, en triángulo $\bar{Z}_\Delta$ o definidas por su potencia trifásica $\bar{S}_L$), todos los neutros virtuales están al mismo potencial ($h \equiv n$). Esto permite analizar la red completa mediante el <strong>circuito equivalente monofásico fase-neutro</strong> (<span class="cat-term">circuit equivalent fase-neutre</span>) y representarla de forma compacta mediante el <strong>esquema unifilar</strong> (<span class="cat-term">esquema unifilar</span>):</p>
+        <p>En una red trifásica equilibrada (todas las líneas con igual impedancia por fase $\underline{Z}_{ij}$ y cargas equilibradas en estrella $\underline{Z}_Y$, en triángulo $\underline{Z}_\Delta$ o definidas por su potencia trifásica $\underline{S}_L$), todos los neutros virtuales están al mismo potencial ($h \equiv n$). Esto permite analizar la red completa mediante el <strong>circuito equivalente monofásico fase-neutro</strong> (<span class="cat-term">circuit equivalent fase-neutre</span>) y representarla de forma compacta mediante el <strong>esquema unifilar</strong> (<span class="cat-term">esquema unifilar</span>):</p>
 
         <div class="eq-card">
           <span class="eq-label">Reglas de reducción al equivalente monofásico fase-neutro</span>
-          $$\bar{V}_{an} = \frac{U_L}{\sqrt{3}}\angle 0^\circ, \qquad \bar{Z}_{\Delta \to Y} = \frac{\bar{Z}_\Delta}{3}, \qquad \bar{S}_{1\phi} = \frac{\bar{S}_{3\phi}}{3} \implies \bar{I}_{a,k} = \left(\frac{\bar{S}_{L,k}}{3\,\bar{V}_{an,k}}\right)^*$$
+          $$\underline{V}_{an} = \frac{U_L}{\sqrt{3}}\angle 0^\circ, \qquad \underline{Z}_{\Delta \to Y} = \frac{\underline{Z}_\Delta}{3}, \qquad \underline{S}_{1\phi} = \frac{\underline{S}_{3\phi}}{3} \implies \underline{I}_{a,k} = \left(\frac{\underline{S}_{L,k}}{3\,\underline{V}_{an,k}}\right)^*$$
         </div>
 
         <figure>
@@ -226,11 +226,11 @@
         <h2 class="sec-title"><span class="sec-num">02</span> Redes malladas y flujo de cargas iterativo</h2>
 
         <h3 id="s2-1">2.1. Planteamiento con el Método de los Nudos</h3>
-        <p>En una red de distribución con múltiples consumos especificados por sus potencias trifásicas $\bar{S}_k = P_k + jQ_k$, el sistema es <strong>no lineal</strong> porque la corriente absorbida en cada nudo depende de la tensión desconocida en ese mismo nudo: $\bar{I}_k = \left(\frac{\bar{S}_k/3}{\bar{U}_{AN,k}}\right)^*$. Para resolverlo se combina el <strong>Método de los Nudos</strong> con un proceso iterativo:</p>
+        <p>En una red de distribución con múltiples consumos especificados por sus potencias trifásicas $\underline{S}_k = P_k + jQ_k$, el sistema es <strong>no lineal</strong> porque la corriente absorbida en cada nudo depende de la tensión desconocida en ese mismo nudo: $\underline{I}_k = \left(\frac{\underline{S}_k/3}{\underline{U}_{AN,k}}\right)^*$. Para resolverlo se combina el <strong>Método de los Nudos</strong> con un proceso iterativo:</p>
         <ol>
-          <li><strong>Formular la matriz de admitancias $[Y]$</strong> del equivalente fase-neutro para los nudos de tensión desconocida. Los nudos alimentados con tensión conocida $\bar{U}_{AN,g}$ pasan al vector independiente como inyecciones $\bar{U}_{AN,g}/\bar{Z}_{kg}$.</li>
-          <li><strong>Iteración 0 (inicialización):</strong> suponer todas las tensiones de nudo iguales a la tensión de referencia de cabecera ($\bar{U}_{AN,k}^{(0)} = \bar{U}_{AN,1} = U_1/\sqrt{3}\angle 0^\circ$).</li>
-          <li><strong>Iteración 1 (solución aproximada):</strong> evaluar las corrientes de carga $\bar{I}_k^{(1)} = \left(\frac{\bar{S}_k/3}{\bar{U}_{AN,k}^{(0)}}\right)^*$ y resolver $[Y][\bar{U}_{AN}^{(1)}] = [\bar{I}^{(1)}]$.</li>
+          <li><strong>Formular la matriz de admitancias $[Y]$</strong> del equivalente fase-neutro para los nudos de tensión desconocida. Los nudos alimentados con tensión conocida $\underline{U}_{AN,g}$ pasan al vector independiente como inyecciones $\underline{U}_{AN,g}/\underline{Z}_{kg}$.</li>
+          <li><strong>Iteración 0 (inicialización):</strong> suponer todas las tensiones de nudo iguales a la tensión de referencia de cabecera ($\underline{U}_{AN,k}^{(0)} = \underline{U}_{AN,1} = U_1/\sqrt{3}\angle 0^\circ$).</li>
+          <li><strong>Iteración 1 (solución aproximada):</strong> evaluar las corrientes de carga $\underline{I}_k^{(1)} = \left(\frac{\underline{S}_k/3}{\underline{U}_{AN,k}^{(0)}}\right)^*$ y resolver $[Y][\underline{U}_{AN}^{(1)}] = [\underline{I}^{(1)}]$.</li>
           <li><strong>Iteraciones sucesivas (solución exacta):</strong> recalcular las corrientes con las tensiones recién obtenidas y repetir hasta convergencia (normalmente 3 a 5 iteraciones).</li>
         </ol>
 
@@ -243,7 +243,7 @@
           </div>
           <div class="statement">
             <div class="block-label">Enunciado</div>
-            <p>Un sistema de distribución trifásico en anillo de 5 nudos (longitudes: $L_{12}=280\ \text{km}$, $L_{23}=50\ \text{km}$, $L_{34}=80\ \text{km}$, $L_{45}=100\ \text{km}$, $L_{51}=70\ \text{km}$) está alimentado por el nudo 1 a una tensión de línea $U_1 = 400\ \text{kV}$. La impedancia unitaria de todas las líneas es $\bar{z} = 0{,}10 + j0{,}30\ \Omega/\text{km}$. Los consumos trifásicos conectados son:<br/>
+            <p>Un sistema de distribución trifásico en anillo de 5 nudos (longitudes: $L_{12}=280\ \text{km}$, $L_{23}=50\ \text{km}$, $L_{34}=80\ \text{km}$, $L_{45}=100\ \text{km}$, $L_{51}=70\ \text{km}$) está alimentado por el nudo 1 a una tensión de línea $U_1 = 400\ \text{kV}$. La impedancia unitaria de todas las líneas es $\underline{z} = 0{,}10 + j0{,}30\ \Omega/\text{km}$. Los consumos trifásicos conectados son:<br/>
             • Nudo 2: $P_2 = 200\ \text{MW}$, $\cos\varphi_2 = 0{,}8\ \text{(i)}$.<br/>
             • Nudo 3: sin generación ni consumo.<br/>
             • Nudo 4: $P_4 = 100\ \text{MW}$, $\cos\varphi_4 = 1$.<br/>
@@ -253,23 +253,23 @@
           </div>
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
-            <p><strong>Apartado a) Alimentación única en nudo 1 ($\bar{U}_{AN,1} = \frac{400}{\sqrt{3}}\angle 0^\circ\ \text{kV} = 230{,}94\angle 0^\circ\ \text{kV}$):</strong></p>
-            <p>Con las admitancias $\bar{Y}_{ij} = \frac{1}{\ell_{ij}\bar{z}}$, el sistema de nudos $4\times 4$ para los nudos 2, 3, 4 y 5 es:</p>
+            <p><strong>Apartado a) Alimentación única en nudo 1 ($\underline{U}_{AN,1} = \frac{400}{\sqrt{3}}\angle 0^\circ\ \text{kV} = 230{,}94\angle 0^\circ\ \text{kV}$):</strong></p>
+            <p>Con las admitancias $\underline{Y}_{ij} = \frac{1}{\ell_{ij}\underline{z}}$, el sistema de nudos $4\times 4$ para los nudos 2, 3, 4 y 5 es:</p>
             <div class="eq-card">
-              $$\frac{1}{\bar{z}}
+              $$\frac{1}{\underline{z}}
               \begin{bmatrix}
                 \frac{1}{280}+\frac{1}{50} & -\frac{1}{50} & 0 & 0 \\
                 -\frac{1}{50} & \frac{1}{50}+\frac{1}{80} & -\frac{1}{80} & 0 \\
                 0 & -\frac{1}{80} & \frac{1}{80}+\frac{1}{100} & -\frac{1}{100} \\
                 0 & 0 & -\frac{1}{100} & \frac{1}{100}+\frac{1}{70}
               \end{bmatrix}
-              \begin{bmatrix} \bar{U}_{AN,2} \\ \bar{U}_{AN,3} \\ \bar{U}_{AN,4} \\ \bar{U}_{AN,5} \end{bmatrix}
+              \begin{bmatrix} \underline{U}_{AN,2} \\ \underline{U}_{AN,3} \\ \underline{U}_{AN,4} \\ \underline{U}_{AN,5} \end{bmatrix}
               =
               \begin{bmatrix}
-                -\left(\frac{\bar{S}_2/3}{\bar{U}_{AN,2}}\right)^* + \frac{\bar{U}_{AN,1}}{280\bar{z}} \\
+                -\left(\frac{\underline{S}_2/3}{\underline{U}_{AN,2}}\right)^* + \frac{\underline{U}_{AN,1}}{280\underline{z}} \\
                 0 \\
-                -\left(\frac{\bar{S}_4/3}{\bar{U}_{AN,4}}\right)^* \\
-                -\left(\frac{\bar{S}_5/3}{\bar{U}_{AN,5}}\right)^* + \frac{\bar{U}_{AN,1}}{70\bar{z}}
+                -\left(\frac{\underline{S}_4/3}{\underline{U}_{AN,4}}\right)^* \\
+                -\left(\frac{\underline{S}_5/3}{\underline{U}_{AN,5}}\right)^* + \frac{\underline{U}_{AN,1}}{70\underline{z}}
               \end{bmatrix}$$
             </div>
 
@@ -284,37 +284,37 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>$\bar{U}_{AN,2}$ [kV] / $U_2$ [kV]</td><td>$230{,}94\angle 0^\circ$</td><td>$213{,}22\angle -3{,}79^\circ$ / $369{,}31$</td><td>$210{,}76\angle -3{,}84^\circ$ / $365{,}05$</td></tr>
-                  <tr><td>$\bar{U}_{AN,3}$ [kV] / $U_3$ [kV]</td><td>$230{,}94\angle 0^\circ$</td><td>$214{,}61\angle -3{,}57^\circ$ / $371{,}72$</td><td>$212{,}39\angle -3{,}63^\circ$ / $367{,}87$</td></tr>
-                  <tr><td>$\bar{U}_{AN,4}$ [kV] / $U_4$ [kV]</td><td>$230{,}94\angle 0^\circ$</td><td>$216{,}85\angle -3{,}23^\circ$ / $375{,}59$</td><td>$215{,}01\angle -3{,}29^\circ$ / $372{,}40$</td></tr>
-                  <tr><td>$\bar{U}_{AN,5}$ [kV] / $U_5$ [kV]</td><td>$230{,}94\angle 0^\circ$</td><td>$220{,}93\angle -1{,}66^\circ$ / $382{,}66$</td><td>$219{,}92\angle -1{,}67^\circ$ / $380{,}91$</td></tr>
-                  <tr><td>$\bar{I}_2,\ \bar{I}_4,\ \bar{I}_5$ [A]</td><td>—</td><td>$360{,}8\angle -36{,}9^\circ;\ 144{,}3\angle 0^\circ;\ 336{,}8\angle -53{,}1^\circ$</td><td>$395{,}4\angle -40{,}7^\circ;\ 155{,}0\angle -3{,}3^\circ;\ 353{,}7\angle -54{,}8^\circ$</td></tr>
+                  <tr><td>$\underline{U}_{AN,2}$ [kV] / $U_2$ [kV]</td><td>$230{,}94\angle 0^\circ$</td><td>$213{,}22\angle -3{,}79^\circ$ / $369{,}31$</td><td>$210{,}76\angle -3{,}84^\circ$ / $365{,}05$</td></tr>
+                  <tr><td>$\underline{U}_{AN,3}$ [kV] / $U_3$ [kV]</td><td>$230{,}94\angle 0^\circ$</td><td>$214{,}61\angle -3{,}57^\circ$ / $371{,}72$</td><td>$212{,}39\angle -3{,}63^\circ$ / $367{,}87$</td></tr>
+                  <tr><td>$\underline{U}_{AN,4}$ [kV] / $U_4$ [kV]</td><td>$230{,}94\angle 0^\circ$</td><td>$216{,}85\angle -3{,}23^\circ$ / $375{,}59$</td><td>$215{,}01\angle -3{,}29^\circ$ / $372{,}40$</td></tr>
+                  <tr><td>$\underline{U}_{AN,5}$ [kV] / $U_5$ [kV]</td><td>$230{,}94\angle 0^\circ$</td><td>$220{,}93\angle -1{,}66^\circ$ / $382{,}66$</td><td>$219{,}92\angle -1{,}67^\circ$ / $380{,}91$</td></tr>
+                  <tr><td>$\underline{I}_2,\ \underline{I}_4,\ \underline{I}_5$ [A]</td><td>—</td><td>$360{,}8\angle -36{,}9^\circ;\ 144{,}3\angle 0^\circ;\ 336{,}8\angle -53{,}1^\circ$</td><td>$395{,}4\angle -40{,}7^\circ;\ 155{,}0\angle -3{,}3^\circ;\ 353{,}7\angle -54{,}8^\circ$</td></tr>
                 </tbody>
               </table>
             </div>
 
             <p>Las corrientes por tramo y el rendimiento se calculan como:</p>
-            <p>$$\bar{I}_{ij} = \frac{\bar{U}_{AN,i} - \bar{U}_{AN,j}}{\ell_{ij}\bar{z}}, \qquad \bar{I}_1 = \bar{I}_{12} + \bar{I}_{15}, \qquad P_{\text{entrada}} = 3\,\operatorname{Re}\{\bar{U}_{AN,1}\bar{I}_1^*\}, \qquad \eta = \frac{P_{\text{salida}}}{P_{\text{entrada}}}\cdot 100\%$$</p>
+            <p>$$\underline{I}_{ij} = \frac{\underline{U}_{AN,i} - \underline{U}_{AN,j}}{\ell_{ij}\underline{z}}, \qquad \underline{I}_1 = \underline{I}_{12} + \underline{I}_{15}, \qquad P_{\text{entrada}} = 3\,\operatorname{Re}\{\underline{U}_{AN,1}\underline{I}_1^*\}, \qquad \eta = \frac{P_{\text{salida}}}{P_{\text{entrada}}}\cdot 100\%$$</p>
 
-            <p><strong>Apartado b) Doble alimentación simultánea en nudo 1 y nudo 3 ($\bar{U}_{AN,3} = \frac{410}{\sqrt{3}}\angle -2^\circ\ \text{kV}$):</strong></p>
-            <p>Al ser conocida $\bar{U}_{AN,3}$, se elimina la fila y columna del nudo 3, reduciéndose el sistema a $3\times 3$ (nudos 2, 4 y 5), y el nudo 2 queda desacoplado de 4 y 5:</p>
+            <p><strong>Apartado b) Doble alimentación simultánea en nudo 1 y nudo 3 ($\underline{U}_{AN,3} = \frac{410}{\sqrt{3}}\angle -2^\circ\ \text{kV}$):</strong></p>
+            <p>Al ser conocida $\underline{U}_{AN,3}$, se elimina la fila y columna del nudo 3, reduciéndose el sistema a $3\times 3$ (nudos 2, 4 y 5), y el nudo 2 queda desacoplado de 4 y 5:</p>
             <div class="eq-card">
-              $$\frac{1}{\bar{z}}
+              $$\frac{1}{\underline{z}}
               \begin{bmatrix}
                 \frac{1}{280}+\frac{1}{50} & 0 & 0 \\
                 0 & \frac{1}{80}+\frac{1}{100} & -\frac{1}{100} \\
                 0 & -\frac{1}{100} & \frac{1}{100}+\frac{1}{70}
               \end{bmatrix}
-              \begin{bmatrix} \bar{U}_{AN,2} \\ \bar{U}_{AN,4} \\ \bar{U}_{AN,5} \end{bmatrix}
+              \begin{bmatrix} \underline{U}_{AN,2} \\ \underline{U}_{AN,4} \\ \underline{U}_{AN,5} \end{bmatrix}
               =
               \begin{bmatrix}
-                -\left(\frac{\bar{S}_2/3}{\bar{U}_{AN,2}}\right)^* + \frac{\bar{U}_{AN,1}}{280\bar{z}} + \frac{\bar{U}_{AN,3}}{50\bar{z}} \\
-                -\left(\frac{\bar{S}_4/3}{\bar{U}_{AN,4}}\right)^* + \frac{\bar{U}_{AN,3}}{80\bar{z}} \\
-                -\left(\frac{\bar{S}_5/3}{\bar{U}_{AN,5}}\right)^* + \frac{\bar{U}_{AN,1}}{70\bar{z}}
+                -\left(\frac{\underline{S}_2/3}{\underline{U}_{AN,2}}\right)^* + \frac{\underline{U}_{AN,1}}{280\underline{z}} + \frac{\underline{U}_{AN,3}}{50\underline{z}} \\
+                -\left(\frac{\underline{S}_4/3}{\underline{U}_{AN,4}}\right)^* + \frac{\underline{U}_{AN,3}}{80\underline{z}} \\
+                -\left(\frac{\underline{S}_5/3}{\underline{U}_{AN,5}}\right)^* + \frac{\underline{U}_{AN,1}}{70\underline{z}}
               \end{bmatrix}$$
             </div>
             <div class="final-answer">
-              En 3 iteraciones converge a: $U_2 = 401{,}56\ \text{kV}$, $U_4 = 401{,}39\ \text{kV}$, $U_5 = 393{,}17\ \text{kV}$ (con $P_{\text{entrada}} = 3\,\operatorname{Re}\{\bar{U}_{AN,1}\bar{I}_1^* + \bar{U}_{AN,3}\bar{I}_3^*\}$).
+              En 3 iteraciones converge a: $U_2 = 401{,}56\ \text{kV}$, $U_4 = 401{,}39\ \text{kV}$, $U_5 = 393{,}17\ \text{kV}$ (con $P_{\text{entrada}} = 3\,\operatorname{Re}\{\underline{U}_{AN,1}\underline{I}_1^* + \underline{U}_{AN,3}\underline{I}_3^*\}$).
             </div>
           </div>
           <div class="explanation-box">
@@ -347,30 +347,30 @@
           </div>
           <div class="statement">
             <div class="block-label">Enunciado</div>
-            <p>Una instalación trifásica está alimentada en el nudo 1 por una red de tensión de vacío $U_0 = 6\ \text{kV}$ y potencia de cortocircuito $S_{cc}$. Las líneas tienen impedancia unitaria $\bar{z}_L = 0{,}1 + j0{,}2\ \Omega/\text{km}$ y longitudes: $L_{12} = 5\ \text{km}$, $L_{23} = 5\ \text{km}$, $L_{24} = 10\ \text{km}$ y una línea opcional de enlace $L_{34} = 8\ \text{km}$. Los consumos en los nudos 3 y 4 (tomando como referencia la tensión fase-neutro de vacío) son $\bar{I}_3 = 60\angle -10^\circ\ \text{A}$ y $\bar{I}_4 = 30\angle -20^\circ\ \text{A}$.<br/>
+            <p>Una instalación trifásica está alimentada en el nudo 1 por una red de tensión de vacío $U_0 = 6\ \text{kV}$ y potencia de cortocircuito $S_{cc}$. Las líneas tienen impedancia unitaria $\underline{z}_L = 0{,}1 + j0{,}2\ \Omega/\text{km}$ y longitudes: $L_{12} = 5\ \text{km}$, $L_{23} = 5\ \text{km}$, $L_{24} = 10\ \text{km}$ y una línea opcional de enlace $L_{34} = 8\ \text{km}$. Los consumos en los nudos 3 y 4 (tomando como referencia la tensión fase-neutro de vacío) son $\underline{I}_3 = 60\angle -10^\circ\ \text{A}$ y $\underline{I}_4 = 30\angle -20^\circ\ \text{A}$.<br/>
             <strong>a)</strong> Con $S_{cc} = \infty$ y la línea de $8\ \text{km}$ desconectada (red radial), calcula las caídas de tensión entre el nudo 1 y los nudos 3 y 4.<br/>
             <strong>b)</strong> Con $S_{cc} = 20\ \text{MVA}$ y la línea de $8\ \text{km}$ en servicio (red mallada), calcula nuevamente las caídas de tensión entre el nudo 1 y los nudos 3 y 4.</p>
           </div>
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
             <p><strong>Apartado a) Red radial con $S_{cc} = \infty$:</strong></p>
-            <p>Como $S_{cc} = \infty$, $\bar{U}_{AN,1} = \frac{6000}{\sqrt{3}}\angle 0^\circ = 3464{,}1\angle 0^\circ\ \text{V}$. Al ser radial y conocidas las corrientes, aplicamos directamente la caída de tensión por tramo ($\bar{I}_{12} = \bar{I}_3 + \bar{I}_4$):</p>
-            <p>$$\bar{U}_{AN,3} = \bar{U}_{AN,1} - 5\bar{z}_L(\bar{I}_3 + \bar{I}_4) - 5\bar{z}_L\bar{I}_3 = 3{,}3624\angle -2{,}23^\circ\ \text{kV} \implies U_3 = \sqrt{3}\,|\bar{U}_{AN,3}| = 5{,}8238\ \text{kV}$$
-            $$\bar{U}_{AN,4} = \bar{U}_{AN,1} - 5\bar{z}_L(\bar{I}_3 + \bar{I}_4) - 10\bar{z}_L\bar{I}_4 = 3{,}3533\angle -2{,}10^\circ\ \text{kV} \implies U_4 = \sqrt{3}\,|\bar{U}_{AN,4}| = 5{,}8081\ \text{kV}$$</p>
+            <p>Como $S_{cc} = \infty$, $\underline{U}_{AN,1} = \frac{6000}{\sqrt{3}}\angle 0^\circ = 3464{,}1\angle 0^\circ\ \text{V}$. Al ser radial y conocidas las corrientes, aplicamos directamente la caída de tensión por tramo ($\underline{I}_{12} = \underline{I}_3 + \underline{I}_4$):</p>
+            <p>$$\underline{U}_{AN,3} = \underline{U}_{AN,1} - 5\underline{z}_L(\underline{I}_3 + \underline{I}_4) - 5\underline{z}_L\underline{I}_3 = 3{,}3624\angle -2{,}23^\circ\ \text{kV} \implies U_3 = \sqrt{3}\,|\underline{U}_{AN,3}| = 5{,}8238\ \text{kV}$$
+            $$\underline{U}_{AN,4} = \underline{U}_{AN,1} - 5\underline{z}_L(\underline{I}_3 + \underline{I}_4) - 10\underline{z}_L\underline{I}_4 = 3{,}3533\angle -2{,}10^\circ\ \text{kV} \implies U_4 = \sqrt{3}\,|\underline{U}_{AN,4}| = 5{,}8081\ \text{kV}$$</p>
             <p>Caídas de tensión respecto a $U_1 = 6\ \text{kV}$: $\Delta U_{13} = 176{,}21\ \text{V}\ (2{,}94\%)$ y $\Delta U_{14} = 191{,}86\ \text{V}\ (3{,}20\%)$.</p>
 
             <p><strong>Apartado b) Red mallada con $S_{cc} = 20\ \text{MVA}$:</strong></p>
             <p>La reactancia de cortocircuito es $X_{cc} = \frac{U_0^2}{S_{cc}} = \frac{6^2}{20} = 1{,}8\ \Omega$. Al cerrar la línea de $8\ \text{km}$ entre 3 y 4 y haber $jX_{cc}$ antes del nudo 1, planteamos el Método de los Nudos $4\times 4$:</p>
             <div class="eq-card">
               $$\begin{bmatrix}
-                \frac{1}{jX_{cc}}+\frac{1}{5\bar{z}_L} & -\frac{1}{5\bar{z}_L} & 0 & 0 \\
-                -\frac{1}{5\bar{z}_L} & \frac{2}{5\bar{z}_L}+\frac{1}{10\bar{z}_L} & -\frac{1}{5\bar{z}_L} & -\frac{1}{10\bar{z}_L} \\
-                0 & -\frac{1}{5\bar{z}_L} & \frac{1}{5\bar{z}_L}+\frac{1}{8\bar{z}_L} & -\frac{1}{8\bar{z}_L} \\
-                0 & -\frac{1}{10\bar{z}_L} & -\frac{1}{8\bar{z}_L} & \frac{1}{10\bar{z}_L}+\frac{1}{8\bar{z}_L}
+                \frac{1}{jX_{cc}}+\frac{1}{5\underline{z}_L} & -\frac{1}{5\underline{z}_L} & 0 & 0 \\
+                -\frac{1}{5\underline{z}_L} & \frac{2}{5\underline{z}_L}+\frac{1}{10\underline{z}_L} & -\frac{1}{5\underline{z}_L} & -\frac{1}{10\underline{z}_L} \\
+                0 & -\frac{1}{5\underline{z}_L} & \frac{1}{5\underline{z}_L}+\frac{1}{8\underline{z}_L} & -\frac{1}{8\underline{z}_L} \\
+                0 & -\frac{1}{10\underline{z}_L} & -\frac{1}{8\underline{z}_L} & \frac{1}{10\underline{z}_L}+\frac{1}{8\underline{z}_L}
               \end{bmatrix}
-              \begin{bmatrix} \bar{U}_{AN,1} \\ \bar{U}_{AN,2} \\ \bar{U}_{AN,3} \\ \bar{U}_{AN,4} \end{bmatrix}
+              \begin{bmatrix} \underline{U}_{AN,1} \\ \underline{U}_{AN,2} \\ \underline{U}_{AN,3} \\ \underline{U}_{AN,4} \end{bmatrix}
               =
-              \begin{bmatrix} \frac{U_0/\sqrt{3}}{jX_{cc}} \\ 0 \\ -\bar{I}_3 \\ -\bar{I}_4 \end{bmatrix}$$
+              \begin{bmatrix} \frac{U_0/\sqrt{3}}{jX_{cc}} \\ 0 \\ -\underline{I}_3 \\ -\underline{I}_4 \end{bmatrix}$$
             </div>
             <p>Resolviendo el sistema se obtienen las tensiones de línea: $U_1 = 5{,}9418\ \text{kV}$, $U_2 = 5{,}8382\ \text{kV}$, $U_3 = 5{,}7729\ \text{kV}$, $U_4 = 5{,}7673\ \text{kV}$.</p>
             <div class="final-answer">
@@ -400,39 +400,39 @@
             <div class="block-label">Enunciado</div>
             <p>Una vivienda dispone de una red monofásica a $U_g = 230\ \text{V}$ y $S_{cc} = 630\ \text{kVA}$ (nudo 1 de conexión a red). Desde el nudo 1 sale una línea de $100\ \text{m}$ hasta el nudo 2, y desde el nudo 2 dos derivaciones: $50\ \text{m}$ al nudo 3 ($P_3 = 4\ \text{kW}$, $\cos\varphi_3 = 0{,}98\ \text{(i)}$) y $75\ \text{m}$ al nudo 4 ($P_4 = 5\ \text{kW}$, $\cos\varphi_4 = 0{,}9\ \text{(i)}$). Las distancias ya incluyen ida y vuelta del conductor, con resistencia unitaria $r = 1{,}5\ \text{m}\Omega/\text{m}$.<br/>
             <strong>a)</strong> Despreciando pérdidas y caídas de tensión, y aplicando un factor de simultaneidad de $0{,}75$, calcula $I$, $P$ y $\cos\varphi$ en el punto de conexión.<br/>
-            <strong>b)</strong> Con cargas modeladas como $\bar{Z}_3 = 17 + j3\ \Omega$ y $\bar{Z}_4 = 11 + j5\ \Omega$, calcula los parámetros del circuito equivalente ($X_g, R_{12}, R_{23}, R_{24}$).<br/>
+            <strong>b)</strong> Con cargas modeladas como $\underline{Z}_3 = 17 + j3\ \Omega$ y $\underline{Z}_4 = 11 + j5\ \Omega$, calcula los parámetros del circuito equivalente ($X_g, R_{12}, R_{23}, R_{24}$).<br/>
             <strong>c)</strong> Calcula $U_2, U_3, U_4$ y comprueba que ninguna caída de tensión supera el $5\%$.<br/>
-            <strong>d)–e)</strong> Se añade un cargador nocturno de vehículo eléctrico ($P_5 = 7{,}4\ \text{kW}$, $\cos\varphi = 1$) conectado al nudo 2 con $30\ \text{m}$ de cable ($r = 1{,}5\ \text{m}\Omega/\text{m}$). Si durante la noche $\bar{I}_3 = 3\angle -15^\circ\ \text{A}$ y $\bar{I}_4 = 4\angle -10^\circ\ \text{A}$, halla el equivalente de Thévenin visto desde el cargador (nudo 5).<br/>
+            <strong>d)–e)</strong> Se añade un cargador nocturno de vehículo eléctrico ($P_5 = 7{,}4\ \text{kW}$, $\cos\varphi = 1$) conectado al nudo 2 con $30\ \text{m}$ de cable ($r = 1{,}5\ \text{m}\Omega/\text{m}$). Si durante la noche $\underline{I}_3 = 3\angle -15^\circ\ \text{A}$ y $\underline{I}_4 = 4\angle -10^\circ\ \text{A}$, halla el equivalente de Thévenin visto desde el cargador (nudo 5).<br/>
             <strong>f)</strong> Calcula la corriente $I$ del cargador a máxima potencia y la tensión en el nudo 2.</p>
           </div>
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
             <p><strong>a) Potencia y corriente con factor de simultaneidad $0{,}75$:</strong></p>
-            <p>$$\bar{S}_3 = 0{,}75\left(4 + j4\tan(\arccos 0{,}98)\right) = 3 + j0{,}609\ \text{kVA}, \qquad \bar{S}_4 = 0{,}75\left(5 + j5\tan(\arccos 0{,}9)\right) = 3{,}75 + j1{,}816\ \text{kVA}$$
-            $$\bar{S}_g = \bar{S}_3 + \bar{S}_4 = 6{,}75 + j2{,}425\ \text{kVA} \implies S_g = 7{,}172\ \text{kVA}, \quad I = \frac{S_g}{U_g} = 31{,}18\ \text{A}, \quad \cos\varphi = \frac{6{,}75}{7{,}172} = 0{,}941$$</p>
+            <p>$$\underline{S}_3 = 0{,}75\left(4 + j4\tan(\arccos 0{,}98)\right) = 3 + j0{,}609\ \text{kVA}, \qquad \underline{S}_4 = 0{,}75\left(5 + j5\tan(\arccos 0{,}9)\right) = 3{,}75 + j1{,}816\ \text{kVA}$$
+            $$\underline{S}_g = \underline{S}_3 + \underline{S}_4 = 6{,}75 + j2{,}425\ \text{kVA} \implies S_g = 7{,}172\ \text{kVA}, \quad I = \frac{S_g}{U_g} = 31{,}18\ \text{A}, \quad \cos\varphi = \frac{6{,}75}{7{,}172} = 0{,}941$$</p>
 
             <p><strong>b) Parámetros del circuito equivalente:</strong></p>
             <p>$$X_g = \frac{U_g^2}{S_{cc}} = \frac{230^2}{630\,000} = 0{,}084\ \Omega, \quad R_{12} = 100\cdot 0{,}0015 = 0{,}15\ \Omega, \quad R_{23} = 0{,}075\ \Omega, \quad R_{24} = 0{,}1125\ \Omega$$</p>
 
             <p><strong>c) Tensiones y caídas de tensión por reducción SPR:</strong></p>
-            <p>Con $\bar{Z}_P = (\bar{Z}_3 + R_{23}) \parallel (\bar{Z}_4 + R_{24})$ y $\bar{I}_g = \frac{\bar{U}_g}{jX_g + R_{12} + \bar{Z}_P}$, se obtiene $U_1 = |\bar{U}_g - jX_g\bar{I}_g|$ y:</p>
+            <p>Con $\underline{Z}_P = (\underline{Z}_3 + R_{23}) \parallel (\underline{Z}_4 + R_{24})$ y $\underline{I}_g = \frac{\underline{U}_g}{jX_g + R_{12} + \underline{Z}_P}$, se obtiene $U_1 = |\underline{U}_g - jX_g\underline{I}_g|$ y:</p>
             <p>$$U_2 = 224{,}74\ \text{V}\ (\Delta U_2 = 1{,}94\%), \qquad U_3 = 223{,}77\ \text{V}\ (\Delta U_3 = 2{,}36\%), \qquad U_4 = 222{,}85\ \text{V}\ (\Delta U_4 = 2{,}76\%) < 5\%$$</p>
 
             <p><strong>d)–e) Equivalente de Thévenin nocturno visto desde el nudo 5 ($R_{25} = 30 \cdot 0{,}0015 = 0{,}045\ \Omega$):</strong></p>
-            <p>Al anular las fuentes independientes ($\bar{U}_g \to$ corto; $\bar{I}_3, \bar{I}_4 \to$ abierto), la impedancia de Thévenin es la suma en serie desde el nudo 5 hasta la red:</p>
-            <p>$$\bar{Z}_{th} = jX_g + R_{12} + R_{25} = 0{,}15 + 0{,}045 + j0{,}084 = 0{,}195 + j0{,}084\ \Omega$$
-            $$\bar{E}_{th} = \bar{U}_g - (jX_g + R_{12})(\bar{I}_3 + \bar{I}_4) \implies U_{th} = |\bar{E}_{th}| = 228{,}85\ \text{V}$$</p>
+            <p>Al anular las fuentes independientes ($\underline{U}_g \to$ corto; $\underline{I}_3, \underline{I}_4 \to$ abierto), la impedancia de Thévenin es la suma en serie desde el nudo 5 hasta la red:</p>
+            <p>$$\underline{Z}_{th} = jX_g + R_{12} + R_{25} = 0{,}15 + 0{,}045 + j0{,}084 = 0{,}195 + j0{,}084\ \Omega$$
+            $$\underline{E}_{th} = \underline{U}_g - (jX_g + R_{12})(\underline{I}_3 + \underline{I}_4) \implies U_{th} = |\underline{E}_{th}| = 228{,}85\ \text{V}$$</p>
 
             <p><strong>f) Conexión del cargador ($P_5 = 7{,}4\ \text{kW}$, $Q_5 = 0$):</strong></p>
-            <p>Resolviendo la ecuación bicuadrada Thévenin-Carga para $U_5$ con $E_{th} = 228{,}85\ \text{V}$ y $\bar{Z}_{th} = 0{,}195 + j0{,}084\ \Omega$, se halla la corriente del cargador y la tensión en el nudo 2:</p>
+            <p>Resolviendo la ecuación bicuadrada Thévenin-Carga para $U_5$ con $E_{th} = 228{,}85\ \text{V}$ y $\underline{Z}_{th} = 0{,}195 + j0{,}084\ \Omega$, se halla la corriente del cargador y la tensión en el nudo 2:</p>
             <div class="final-answer">
               <strong>a)</strong> $I = 31{,}18\ \text{A},\ P = 6{,}75\ \text{kW},\ \cos\varphi = 0{,}941$ &nbsp;|&nbsp; <strong>c)</strong> $\Delta U_{\text{máx}} = 2{,}76\% < 5\%$ (cumple)<br/>
-              <strong>e)</strong> $U_{th} = 228{,}85\ \text{V},\ \bar{Z}_{th} = 0{,}195 + j0{,}084\ \Omega$ &nbsp;|&nbsp; <strong>f)</strong> $I = 30{,}36\ \text{A},\ U_2 = 223{,}71\ \text{V}$
+              <strong>e)</strong> $U_{th} = 228{,}85\ \text{V},\ \underline{Z}_{th} = 0{,}195 + j0{,}084\ \Omega$ &nbsp;|&nbsp; <strong>f)</strong> $I = 30{,}36\ \text{A},\ U_2 = 223{,}71\ \text{V}$
             </div>
           </div>
           <div class="explanation-box">
             <div class="block-label">Explicación e interpretación</div>
-            <p>Fíjate en por qué las ramas 2–3 y 2–4 <strong>no aparecen en $\bar{Z}_{th}$</strong>: durante la noche los consumos de los nudos 3 y 4 están modelados como fuentes de corriente ideales $\bar{I}_3, \bar{I}_4$; al anularlas para calcular $\bar{Z}_{th}$ quedan en <strong>circuito abierto</strong> y desconectan $R_{23}$ y $R_{24}$. Además, el factor de simultaneidad ($0{,}75$) evita sobredimensionar la acometida al reflejar que no todos los aparatos funcionan a la vez al 100%.</p>
+            <p>Fíjate en por qué las ramas 2–3 y 2–4 <strong>no aparecen en $\underline{Z}_{th}$</strong>: durante la noche los consumos de los nudos 3 y 4 están modelados como fuentes de corriente ideales $\underline{I}_3, \underline{I}_4$; al anularlas para calcular $\underline{Z}_{th}$ quedan en <strong>circuito abierto</strong> y desconectan $R_{23}$ y $R_{24}$. Además, el factor de simultaneidad ($0{,}75$) evita sobredimensionar la acometida al reflejar que no todos los aparatos funcionan a la vez al 100%.</p>
           </div>
         </div>
 
@@ -440,10 +440,10 @@
         <div class="box box-physics">
           <div class="box-title">Mapa de decisión para cualquier problema de circuitos (Bloques 1–4)</div>
           <ul>
-            <li><strong>Solo impedancias ($\bar{V} = \bar{Z}\bar{I}$):</strong> Circuito simple (KCL/KVL) → 1 fuente (Impedancias equivalentes SPR) → Varias fuentes (Superposición o Método de los Nudos).</li>
-            <li><strong>Impedancias y consumos ($\bar{V} = \bar{Z}\bar{I}$ y $\bar{S} = \bar{V}\bar{I}^*$):</strong>
+            <li><strong>Solo impedancias ($\underline{V} = \underline{Z}\underline{I}$):</strong> Circuito simple (KCL/KVL) → 1 fuente (Impedancias equivalentes SPR) → Varias fuentes (Superposición o Método de los Nudos).</li>
+            <li><strong>Impedancias y consumos ($\underline{V} = \underline{Z}\underline{I}$ y $\underline{S} = \underline{V}\underline{I}^*$):</strong>
               <ul>
-                <li><strong>1 consumo con $U$ conocida:</strong> $\bar{I} = (\bar{S}/\bar{V})^*$ y luego Ley de Ohm.</li>
+                <li><strong>1 consumo con $U$ conocida:</strong> $\underline{I} = (\underline{S}/\underline{V})^*$ y luego Ley de Ohm.</li>
                 <li><strong>1 consumo con $U$ desconocida:</strong> reducir el resto a Thévenin y resolver <strong>Thévenin-Carga</strong> (bicuadrada en $U$).</li>
                 <li><strong>Más de 1 consumo:</strong> aproximación de potencias / <strong>Método de los Nudos + Iteración</strong>.</li>
               </ul>
@@ -485,17 +485,17 @@
           <div class="sum-box">
             <h4>2. Equivalente fase-neutro (3$\phi$)</h4>
             <ul>
-              <li>Tensión de cabecera: $\bar{V}_{an} = \frac{U_L}{\sqrt{3}}\angle 0^\circ$.</li>
-              <li>Cargas $\Delta \to \bar{Z}_\Delta/3$; potencias $\bar{S}_{1\phi} = \bar{S}_{3\phi}/3$.</li>
-              <li>Corriente de consumo: $\bar{I}_k = \left(\frac{\bar{S}_k / 3}{\bar{U}_{AN,k}}\right)^*$.</li>
-              <li>Tensión de línea en nudo $k$: $U_k = \sqrt{3}\,|\bar{U}_{AN,k}|$.</li>
+              <li>Tensión de cabecera: $\underline{V}_{an} = \frac{U_L}{\sqrt{3}}\angle 0^\circ$.</li>
+              <li>Cargas $\Delta \to \underline{Z}_\Delta/3$; potencias $\underline{S}_{1\phi} = \underline{S}_{3\phi}/3$.</li>
+              <li>Corriente de consumo: $\underline{I}_k = \left(\frac{\underline{S}_k / 3}{\underline{U}_{AN,k}}\right)^*$.</li>
+              <li>Tensión de línea en nudo $k$: $U_k = \sqrt{3}\,|\underline{U}_{AN,k}|$.</li>
             </ul>
           </div>
           <div class="sum-box">
             <h4>3. Flujo de cargas iterativo</h4>
             <ul>
-              <li>Montar $[Y][\bar{U}_{AN}] = [\bar{I}]$ (los nudos con tensión conocida pasan al vector derecho).</li>
-              <li><strong>Iter. 0:</strong> $\bar{U}_{AN,k}^{(0)} = U_1/\sqrt{3}\angle 0^\circ$.</li>
+              <li>Montar $[Y][\underline{U}_{AN}] = [\underline{I}]$ (los nudos con tensión conocida pasan al vector derecho).</li>
+              <li><strong>Iter. 0:</strong> $\underline{U}_{AN,k}^{(0)} = U_1/\sqrt{3}\angle 0^\circ$.</li>
               <li><strong>Iter. 1:</strong> solución aproximada. Repetir hasta convergencia.</li>
               <li>Rendimiento: $\eta = \frac{P_{\text{salida}}}{P_{\text{entrada}}}\cdot 100\%$.</li>
             </ul>
@@ -505,7 +505,7 @@
             <ul>
               <li>$\Delta U_{1k} = U_1 - U_k$; $\quad \Delta U_{1k}(\%) = \frac{U_1 - U_k}{U_0}\cdot 100$.</li>
               <li>En redes monofásicas: $I = S/U$, y comprobar que la distancia de cable incluye ida y vuelta.</li>
-              <li>En redes radiales con $I$ conocidas: suma directa $\bar{U}_k = \bar{U}_1 - \sum \bar{Z}_j \bar{I}_j$.</li>
+              <li>En redes radiales con $I$ conocidas: suma directa $\underline{U}_k = \underline{U}_1 - \sum \underline{Z}_j \underline{I}_j$.</li>
             </ul>
           </div>
         </div>
