@@ -1,6 +1,8 @@
 # Matices — TMAiS · Tecnologia del Medi Ambient i Sostenibilitat (ETSEIB)
 
 - **Atributo HTML:** `<body data-asignatura="tmais">`
+- **Método oficial ETSEIB:** Plantear siempre el **balance entero y luego tachar términos** justificando cada cero ($Q_0 C_0 + G - D - Q_s C = 0$, con $D = V k C$); comprobar «$n$ ecuaciones, $n$ incógnitas»; agua en $\text{kcal}$ con $c_p = 1\ \text{kcal/(kg}\cdot{}^\circ\text{C)}$; factores de conversión en cadena; rendimiento $\eta = (\text{entra} - \text{sale})/\text{entra}$; $c_p$ media entre $0^\circ\text{C}$ y $T$. Referencia: *Llibre de Problemes TMA*.
+- **Normativa de examen (240051):** Dos parciales **tipo test** (20 % cada uno) con **calculadora NO programable** (enfoque conceptual); examen **final de 3 problemas** (50 %) con **calculadora programable SÍ** y tablas/formularios autorizados.
 - **Separación obligatoria teoría vs. actualización:** Cuando las diapositivas de clase incluyan datos ambientales o normativa histórica (p. ej. concentraciones antiguas de $\text{CO}_2$, Decreto 833/1975, umbrales antiguos de $\text{O}_3$ o ICQA clásico), conserva el dato de los apuntes para el examen y añade una caja `.box-update` con el valor o directiva UE vigente en 2026.
 - **Terminología bilingüe:** Si el documento está en castellano, añade entre paréntesis con `<span class="cat-term">` los términos técnicos en catalán usados en la asignatura (ej. *inmisión*, *cámara de sedimentación*, *columna de relleno*).
 - **Equipos de tratamiento (aire, agua, residuos):** Incluye tablas comparativas de rangos operativos ($d_p$, $\Delta P$, $v$, $\eta$, ventajas/inconvenientes) y explica el compromiso técnico-económico CAPEX/OPEX en cajas `.box-industry`.

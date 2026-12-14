@@ -110,6 +110,7 @@ IGNORED_DIRS = {
     ".git",
     ".github",
     "node_modules",
+    "upcxclaude",
 }
 
 ROOT_IGNORED_FILES = {

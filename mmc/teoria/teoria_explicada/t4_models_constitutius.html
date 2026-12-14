@@ -30,8 +30,9 @@
       <li>
         <a href="#sec-3">3. Ley de Hooke generalizada</a>
         <ul class="toc-sub">
-          <li><a href="#s3-1">3.1 Isotropía y termoelasticidad</a></li>
-          <li><a href="#s3-2">3.2 Materiales ortótropos (9 ctes.)</a></li>
+          <li><a href="#s3-0">3.1 Matriz general y simetrías</a></li>
+          <li><a href="#s3-1">3.2 Isotropía y termoelasticidad</a></li>
+          <li><a href="#s3-2">3.3 Materiales ortótropos (9 ctes.)</a></li>
         </ul>
       </li>
       <li><a href="#sec-4">4. Ecuaciones de Lamé</a></li>
@@ -53,12 +54,13 @@
           <span class="badge badge-slate">ETSEIB — UPC</span>
         </div>
         <h1>Modelos Constitutivos (<span class="cat-term">Models Constitutius</span>)</h1>
-        <p class="doc-subtitle">Densidad de energía de deformación, modelos reológicos, principios universales, Ley de Hooke generalizada con termoelasticidad, materiales ortótropos, Ecuaciones de Lamé e índice de compresibilidad $K$.</p>
+        <p class="doc-subtitle">Del comportamiento discreto al medio continuo 3D: teorema de las fuerzas vivas, densidad de energía de deformación, modelos reológicos, principios universales, Ley de Hooke generalizada con termoelasticidad, materiales ortótropos, Ecuaciones de Lamé e índice de compresibilidad $K$.</p>
       </header>
 
       <!-- SECCIÓN 0 -->
       <section id="sec-0">
         <h2 class="sec-title"><span class="sec-num">00</span> Nomenclatura y convenios (UPC)</h2>
+        <p>En este tema se establece el nexo entre el estado tensional $[\sigma]$ (Tema 3) y el estado de deformación $[\varepsilon]$ (Tema 2). Conviene fijar con precisión la notación utilizada en la ETSEIB, especialmente en lo referente a las componentes tangenciales en los vectores columna de 6 elementos.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -72,22 +74,37 @@
               <tr>
                 <td>$\{\bar{\sigma}\},\ \{\bar{\varepsilon}\}$</td>
                 <td>Vectores columna (Voigt) de 6 componentes</td>
-                <td>$\{\sigma_{11},\sigma_{22},\sigma_{33},\sigma_{12},\sigma_{13},\sigma_{23}\}^T$ y análogo para $\varepsilon_{ij}$</td>
+                <td>$\{\sigma_{11},\sigma_{22},\sigma_{33},\sigma_{12},\sigma_{13},\sigma_{23}\}^T$ y $\{\varepsilon_{11},\varepsilon_{22},\varepsilon_{33},\varepsilon_{12},\varepsilon_{13},\varepsilon_{23}\}^T$ (sin factor $2$ en $\varepsilon_{ij}$)</td>
               </tr>
               <tr>
                 <td>$[C],\ [D]$</td>
-                <td>Matrices de flexibilidad y de rigidez</td>
-                <td>$\{\bar{\varepsilon}\}=[C]\{\bar{\sigma}\}$ y $\{\bar{\sigma}\}=[D]\{\bar{\varepsilon}\}$, con $[D]=[C]^{-1}$</td>
+                <td>Matrices de flexibilidad y de rigidez ($6\times 6$)</td>
+                <td>$\{\bar{\varepsilon}\}=[C]\{\bar{\sigma}\}$ y $\{\bar{\sigma}\}=[D]\{\bar{\varepsilon}\}$, simétricas con $[D]=[C]^{-1}$</td>
+              </tr>
+              <tr>
+                <td>$[\sigma_0],\ [s]$</td>
+                <td>Partes esférica (hidrostática) y desviadora de $[\sigma]$</td>
+                <td>$[\sigma] = [\sigma_0] + [s]$, con $\sigma_0 = \frac{1}{3}\operatorname{tr}[\sigma]$ y $\operatorname{tr}[s] = 0$</td>
+              </tr>
+              <tr>
+                <td>$[\varepsilon_0],\ [e]$</td>
+                <td>Partes esférica y desviadora de $[\varepsilon]$</td>
+                <td>$[\varepsilon] = [\varepsilon_0] + [e]$, con $\varepsilon_0 = \frac{1}{3}\varepsilon_V = \frac{1}{3}\operatorname{tr}[\varepsilon]$ y $\operatorname{tr}[e] = 0$</td>
+              </tr>
+              <tr>
+                <td>$P_{\text{ext}}^*,\ P_\sigma^*$</td>
+                <td>Densidades de potencia externa y de tensión</td>
+                <td>$P_\sigma^* = -P_{\text{int}}^* = [\sigma]:[\dot{\varepsilon}] = \operatorname{tr}([\sigma]^T[\dot{\varepsilon}])$ [$\text{W/m}^3$]</td>
               </tr>
               <tr>
                 <td>$E_\varepsilon^*,\ E_\varepsilon$</td>
                 <td>Densidad y energía total de deformación</td>
-                <td>$\mathrm{d}E_\varepsilon^* = [\sigma]:[\mathrm{d}\varepsilon] = \mathrm{tr}([\sigma][\mathrm{d}\varepsilon])$; $E_\varepsilon = \int_V E_\varepsilon^*\,\mathrm{d}V$</td>
+                <td>$\mathrm{d}E_\varepsilon^* = [\sigma]:[\mathrm{d}\varepsilon] = \operatorname{tr}([\sigma][\mathrm{d}\varepsilon])$; $E_\varepsilon = \int_V E_\varepsilon^*\,\mathrm{d}V$</td>
               </tr>
               <tr>
                 <td>$E,\ \nu,\ G$</td>
                 <td>Módulo de Young, Poisson y módulo transversal</td>
-                <td>$E,G$ en $\text{MPa}$; $-1 < \nu < 0{,}5$; $G = \frac{E}{2(1+\nu)}$</td>
+                <td>$E,G$ en $\text{MPa}$ ($\text{N/mm}^2$); $-1 < \nu < 0{,}5$; $G = \frac{E}{2(1+\nu)}$</td>
               </tr>
               <tr>
                 <td>$\lambda,\ \mu$</td>
@@ -96,13 +113,13 @@
               </tr>
               <tr>
                 <td>$K$</td>
-                <td>Índice (módulo) de compresibilidad</td>
+                <td>Índice (módulo) de compresibilidad (<span class="cat-term">índex de compressibilitat</span>)</td>
                 <td>$K = \frac{\sigma_0}{\varepsilon_V} = \frac{E}{3(1-2\nu)}$ [$\text{MPa}$]</td>
               </tr>
               <tr>
                 <td>$\alpha,\ \Delta T$</td>
-                <td>Dilatación térmica y salto de temperatura</td>
-                <td>$+\alpha\Delta T[I]$ en $[\varepsilon]$ y $-3K\alpha\Delta T[I]$ en $[\sigma]$</td>
+                <td>Coeficiente de dilatación térmica y salto térmico</td>
+                <td>$+\alpha\Delta T[I]$ en $[\varepsilon]$ y $-3K\alpha\Delta T[I]$ en $[\sigma]$ ($\alpha$ en $^\circ\text{C}^{-1}$)</td>
               </tr>
             </tbody>
           </table>
@@ -114,18 +131,104 @@
         <h2 class="sec-title"><span class="sec-num">01</span> Introducción, energía de deformación y reología</h2>
 
         <div class="box box-physics">
-          <div class="box-title">¿Qué aporta el modelo constitutivo?</div>
-          <p>La cinemática (Tema 2) y la estática (Tema 3) son puramente geométricas y de equilibrio: son idénticas para el acero y para la goma. El <strong>modelo constitutivo</strong> es la «huella dactilar» del material: la ley experimental que vincula tensiones $[\sigma]$ con deformaciones $[\varepsilon]$ y velocidades $[\dot{\varepsilon}]$, generalizando al continuo 3D lo que en 1D hacen un muelle ($k$) y un amortiguador ($c$).</p>
+          <div class="box-title">¿Por qué necesitamos un modelo constitutivo?</div>
+          <p>Las ecuaciones de la <strong>cinemática</strong> (Tema 2: relación entre desplazamientos $\mathbf{u}$ y deformaciones $[\varepsilon]$) y de la <strong>estática/dinámica</strong> (Tema 3: equilibrio $\operatorname{div}[\sigma] + \mathbf{b} = \rho\mathbf{a}$) son leyes universales que se cumplen para <em>cualquier</em> medio continuo: un bloque de acero, una pieza de goma, un tronco de madera o un fluido. Sin embargo, con ellas solas tenemos 15 incógnitas ($6$ de $[\sigma]$, $6$ de $[\varepsilon]$ y $3$ de $\mathbf{u}$) y únicamente 9 ecuaciones ($3$ de equilibrio y $6$ cinemáticas).</p>
+          <p>El <strong>modelo constitutivo</strong> (<span class="cat-term">equació constitutiva</span>) es la «huella dactilar» experimental de cada material: aporta las 6 relaciones que vinculan las tensiones $[\sigma]$ con las deformaciones $[\varepsilon]$, sus velocidades $[\dot{\varepsilon}]$ y, eventualmente, la temperatura $\Delta T$.</p>
         </div>
+
+        <p>En un <strong>sistema discreto 1D</strong> (como un muelle de rigidez $k$ en paralelo con un amortiguador de constante $c$), un incremento de fuerza $\Delta F$ se relaciona directamente con el alargamiento $\Delta a$ y la velocidad de alargamiento $\dot{a}$ mediante $\Delta F = k\,\Delta a + c\,\dot{a}$. Al pasar a un <strong>medio continuo 3D</strong>, las fuerzas se sustituyen por el tensor de tensiones $[\sigma]$, el desplazamiento por el tensor de deformaciones $[\varepsilon]$ y la velocidad por el tensor velocidad de deformación $[\dot{\varepsilon}]$: el objetivo del tema es definir el equivalente tensorial de la «rigidez» y la «viscosidad».</p>
 
         <h3 id="s1-1">1.1. Teorema de las fuerzas vivas y densidad de energía de deformación</h3>
-        <p>La potencia aportada por las fuerzas externas ($P_{\text{ext}}$) se invierte en aumentar la energía cinética ($\frac{\mathrm{D}E_c}{\mathrm{D}t}$) o en deformar el sólido venciendo las tensiones internas ($P_\sigma = -P_{\text{int}}$). En forma intensiva (por unidad de volumen):</p>
+        <p>Antes de formular relaciones concretas entre $[\sigma]$ y $[\varepsilon]$, el balance mecánico de energía nos permite cuantificar exactamente qué parte de la potencia suministrada por las cargas exteriores se transforma en movimiento y qué parte se almacena o disipa en la deformación interna del sólido.</p>
+
+        <p>Según el <strong>Teorema de las Fuerzas Vivas</strong> (<span class="cat-term">teorema de les forces vives</span>), en cualquier instante la suma de la potencia de las acciones exteriores ($P_{\text{ext}}$: fuerzas de superficie $\mathbf{f}$ y fuerzas de volumen $\mathbf{b}$) y la potencia de las tensiones internas ($P_{\text{int}}$) iguala la derivada material de la energía cinética ($E_c$):</p>
 
         <div class="eq-card">
-          <span class="eq-label">Densidad de potencia y densidad de energía de deformación</span>
-          $$P_{\text{ext}}^* = \frac{\mathrm{D}}{\mathrm{D}t}\!\left(\frac{1}{2}\rho v^2\right) + [\sigma]:[\dot{\varepsilon}], \qquad \mathrm{d}E_\varepsilon^* = [\sigma]:[\mathrm{d}\varepsilon] = \underbrace{[\sigma_0]:[\mathrm{d}\varepsilon_0]}_{\text{volumétrica}} + \underbrace{[s]:[\mathrm{d}e]}_{\text{distorsión}}$$
-          $$\text{Caso uniaxial elástico lineal:}\quad E_\varepsilon^* = \frac{1}{2}\sigma_T\varepsilon_T = \frac{1}{2}E\varepsilon_T^2 = \frac{\sigma_T^2}{2E}, \qquad E_\varepsilon = \frac{1}{2}V_0\sigma_T\varepsilon_T$$
+          <span class="eq-label">Teorema de las fuerzas vivas: forma global, diferencial e intensiva</span>
+          $$P_{\text{ext}} + P_{\text{int}} = \frac{\mathrm{D}E_c}{\mathrm{D}t}, \qquad \text{sobre un }\mathrm{d}V:\quad \delta P_{\text{ext}} + \delta P_{\text{int}} = \frac{\mathrm{D}}{\mathrm{D}t}(\delta E_c)$$
+          $$\delta P_{\text{ext}} = \underbrace{\mathbf{v}^T\big(\operatorname{div}[\sigma] + \mathbf{b}\big)\,\mathrm{d}V}_{\frac{\mathrm{D}}{\mathrm{D}t}\!\left(\frac{1}{2}\rho v^2\,\mathrm{d}V\right)} + \underbrace{[\sigma]:[\dot{\varepsilon}]\,\mathrm{d}V}_{\delta P_\sigma = -\delta P_{\text{int}}}$$
+          $$P_{\text{ext}}^* = \lim_{\Delta V\to 0}\frac{\delta P_{\text{ext}}}{\Delta V} = \frac{\mathrm{D}}{\mathrm{D}t}\!\left(\frac{1}{2}\rho v^2\right) + [\sigma]:[\dot{\varepsilon}]$$
         </div>
+
+        <p>Aquí $[\sigma]:[\dot{\varepsilon}] = \operatorname{tr}([\sigma]^T[\dot{\varepsilon}]) = \sum_{i,j} \sigma_{ij}\dot{\varepsilon}_{ij}$ es la <strong>densidad de potencia de tensión</strong> $P_\sigma^* = -P_{\text{int}}^*$, que mide la potencia invertida por unidad de volumen en deformar el elemento diferencial venciendo las tensiones internas. El primer término, al aplicar la 2.ª ley de Newton ($\operatorname{div}[\sigma] + \mathbf{b} = \rho\mathbf{a}$), coincide exactamente con $\rho\mathbf{v}\cdot\mathbf{a}\,\mathrm{d}V = \frac{\mathrm{D}}{\mathrm{D}t}\left(\frac{1}{2}\rho v^2\,\mathrm{d}V\right)$.</p>
+
+        <p>Multiplicando la densidad de potencia de tensión $P_\sigma^*$ por un intervalo diferencial de tiempo $\mathrm{d}t$ (de modo que $[\mathrm{d}\varepsilon] = [\dot{\varepsilon}]\,\mathrm{d}t$), obtenemos el incremento elemental de <strong>densidad de energía de deformación</strong> $\mathrm{d}E_\varepsilon^*$ (<span class="cat-term">densitat d'energia de deformació</span>), es decir, el trabajo interno por unidad de volumen necesario para pasar de la configuración inicial a la actual:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Densidad de energía de deformación $E_\varepsilon^*$ y descomposición volumétrica–distorsión</span>
+          $$\begin{aligned}
+            \mathrm{d}E_\varepsilon^* &= [\sigma]:[\mathrm{d}\varepsilon] = \operatorname{tr}\!\big([\sigma][\mathrm{d}\varepsilon]\big) \\
+            &= \sigma_{11}\mathrm{d}\varepsilon_{11} + \sigma_{22}\mathrm{d}\varepsilon_{22} + \sigma_{33}\mathrm{d}\varepsilon_{33} + 2\sigma_{12}\mathrm{d}\varepsilon_{12} + 2\sigma_{13}\mathrm{d}\varepsilon_{13} + 2\sigma_{23}\mathrm{d}\varepsilon_{23}
+          \end{aligned}$$
+          $$E_\varepsilon^* = \int_0^{[\varepsilon]} [\sigma]:[\mathrm{d}\varepsilon], \qquad\qquad E_\varepsilon = \int_V E_\varepsilon^*\,\mathrm{d}V = \int_V \left(\int_0^{[\varepsilon]} [\sigma]:[\mathrm{d}\varepsilon]\right)\mathrm{d}V$$
+          $$\mathrm{d}E_\varepsilon^* = \big([\sigma_0] + [s]\big):\big([\mathrm{d}\varepsilon_0] + [\mathrm{d}e]\big) = \underbrace{[\sigma_0]:[\mathrm{d}\varepsilon_0]}_{\text{energía volumétrica}} + \underbrace{[s]:[\mathrm{d}e]}_{\text{energía de distorsión}}$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">¿Por qué se anulan los términos cruzados en la descomposición?</div>
+          <p>Al desarrollar $([\sigma_0]+[s]):([\mathrm{d}\varepsilon_0]+[\mathrm{d}e])$ aparecen dos productos cruzados: $[\sigma_0]:[\mathrm{d}e] = \sigma_0\,\operatorname{tr}[\mathrm{d}e]$ y $[s]:[\mathrm{d}\varepsilon_0] = \mathrm{d}\varepsilon_0\,\operatorname{tr}[s]$. Como todo tensor desviador tiene traza idénticamente nula ($\operatorname{tr}[s]=0$ y $\operatorname{tr}[\mathrm{d}e]=0$), <strong>ambos términos cruzados son siempre cero</strong>, para cualquier material (lineal o no lineal).</p>
+          <p>Esto significa que la energía de deformación se separa de manera exacta en dos parcelas físicamente independientes: el trabajo para <strong>cambiar el volumen</strong> sin cambiar la forma ($[\sigma_0]:[\mathrm{d}\varepsilon_0] = \sigma_0\,\mathrm{d}\varepsilon_V$) y el trabajo para <strong>cambiar la forma</strong> a volumen constante ($[s]:[\mathrm{d}e]$). En materiales dúctiles, el criterio de <strong>Von Mises</strong> (Tema 3.3) establece precisamente que la plastificación se inicia cuando la densidad de energía de distorsión alcanza el valor crítico del ensayo de tracción simple.</p>
+        </div>
+
+        <p>En el caso particular de un <strong>material elástico lineal</strong> (donde $[\sigma]$ es proporcional a $[\varepsilon]$), la integral se reduce exactamente a la mitad del producto final (el área de un triángulo en el diagrama $\sigma$–$\varepsilon$):</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Densidad de energía elástica en elasticidad lineal (general, uniaxial y descompuesta)</span>
+          $$E_\varepsilon^* = \frac{1}{2}[\sigma]:[\varepsilon] = \frac{1}{2}\big(\sigma_1^*\varepsilon_1^* + \sigma_2^*\varepsilon_2^* + \sigma_3^*\varepsilon_3^*\big) = \frac{1}{2}\{\bar{\sigma}\}^T\{\bar{\varepsilon}_{\text{ing}}\}$$
+          $$\text{Caso uniaxial:}\quad E_\varepsilon^* = \int_0^{\varepsilon_T} E\varepsilon_{11}\,\mathrm{d}\varepsilon_{11} = \frac{1}{2}E\varepsilon_T^2 = \frac{1}{2}\sigma_T\varepsilon_T = \frac{\sigma_T^2}{2E}, \qquad E_\varepsilon = \frac{1}{2}V_0\sigma_T\varepsilon_T$$
+          $$\text{Isótropo 3D:}\quad E_\varepsilon^* = \underbrace{\frac{\sigma_0^2}{2K}}_{E_{\varepsilon,\text{vol}}^*} + \underbrace{\frac{1}{4G}[s]:[s]}_{E_{\varepsilon,\text{dist}}^*} = \frac{1}{2}K\varepsilon_V^2 + G[e]:[e]$$
+        </div>
+
+        <figure style="margin: 18px 0; text-align: center;">
+          <svg viewBox="0 0 640 210" width="100%" style="max-width:620px; height:auto; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;">
+            <!-- Panel izquierdo: Elástico lineal -->
+            <text x="155" y="22" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Elástico lineal (reversible)</text>
+            <line x1="45" y1="175" x2="275" y2="175" stroke="#334155" stroke-width="1.6"/>
+            <line x1="45" y1="175" x2="45" y2="38" stroke="#334155" stroke-width="1.6"/>
+            <polygon points="275,175 268,171 268,179" fill="#334155"/>
+            <polygon points="45,38 41,45 49,45" fill="#334155"/>
+            <text x="278" y="180" font-size="12" font-style="italic" fill="#334155">ε</text>
+            <text x="32" y="45" font-size="12" font-style="italic" fill="#334155">σ</text>
+            <!-- Área triangular -->
+            <polygon points="45,175 220,175 220,62" fill="#bfdbfe" fill-opacity="0.7"/>
+            <line x1="45" y1="175" x2="220" y2="62" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="220" y1="62" x2="220" y2="175" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.2"/>
+            <line x1="45" y1="62" x2="220" y2="62" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.2"/>
+            <circle cx="220" cy="62" r="4" fill="#dc2626"/>
+            <text x="220" y="191" font-size="11" fill="#1e293b" text-anchor="middle">ε_T</text>
+            <text x="29" y="66" font-size="11" fill="#1e293b" text-anchor="end">σ_T</text>
+            <text x="155" y="142" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">E*_ε = ½ σ_T ε_T</text>
+            <text x="155" y="157" font-size="10" fill="#1e40af" text-anchor="middle">(100% recuperable)</text>
+            <text x="115" y="102" font-size="10" fill="#1d4ed8" transform="rotate(-33 115 102)">pendiente E</text>
+
+            <!-- Separador -->
+            <line x1="320" y1="20" x2="320" y2="195" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1.2"/>
+
+            <!-- Panel derecho: Elasto-plástico con descarga -->
+            <text x="480" y="22" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Elasto-plástico (carga y descarga)</text>
+            <line x1="365" y1="175" x2="600" y2="175" stroke="#334155" stroke-width="1.6"/>
+            <line x1="365" y1="175" x2="365" y2="38" stroke="#334155" stroke-width="1.6"/>
+            <polygon points="600,175 593,171 593,179" fill="#334155"/>
+            <polygon points="365,38 361,45 369,45" fill="#334155"/>
+            <text x="604" y="180" font-size="12" font-style="italic" fill="#334155">ε</text>
+            <text x="352" y="45" font-size="12" font-style="italic" fill="#334155">σ</text>
+            <!-- Área disipada -->
+            <polygon points="365,175 430,82 555,66 490,175" fill="#fecaca" fill-opacity="0.7"/>
+            <!-- Área recuperable -->
+            <polygon points="490,175 555,175 555,66" fill="#bbf7d0" fill-opacity="0.8"/>
+            <!-- Curva carga y descarga -->
+            <polyline points="365,175 430,82 555,66" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="555" y1="66" x2="490" y2="175" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <line x1="365" y1="82" x2="430" y2="82" stroke="#64748b" stroke-dasharray="3 3" stroke-width="1"/>
+            <text x="355" y="86" font-size="11" fill="#1e293b" text-anchor="end">σ_e</text>
+            <text x="490" y="191" font-size="11" fill="#991b1b" text-anchor="middle">ε_p (rem.)</text>
+            <text x="555" y="191" font-size="11" fill="#14532d" text-anchor="middle">ε_tot</text>
+            <text x="455" y="132" font-size="10" font-weight="700" fill="#991b1b" text-anchor="middle">Disipada</text>
+            <text x="455" y="145" font-size="9.5" fill="#991b1b" text-anchor="middle">(calor/plast.)</text>
+            <text x="531" y="152" font-size="9.5" font-weight="700" fill="#14532d" text-anchor="middle">Elástica</text>
+          </svg>
+          <figcaption style="font-size:0.82rem; color:#475569; margin-top:6px;"><strong>Figura 4.1.</strong> Interpretación gráfica de la densidad de energía de deformación $E_\varepsilon^*$ en tracción uniaxial: en régimen elástico lineal toda la energía es recuperable; en régimen elasto-plástico solo se recupera el triángulo elástico de descarga (pendiente $E$) y el resto se disipa de forma irreversible.</figcaption>
+        </figure>
 
         <div class="problem-card">
           <div class="problem-header">
@@ -139,18 +242,28 @@
           </div>
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
-            <p><strong>1. Deformación alcanzada:</strong> $\varepsilon_T = \frac{\sigma_T}{E} = \frac{200}{200\,000} = 10^{-3}$.</p>
-            <p><strong>2. Densidad de energía elástica:</strong> $E_\varepsilon^* = \frac{1}{2}\sigma_T\varepsilon_T = \frac{1}{2}(200)(10^{-3}) = 0{,}10\ \text{N}\cdot\text{mm/mm}^3 = 0{,}10\ \text{MJ/m}^3$.</p>
-            <p><strong>3. Energía total almacenada:</strong></p>
+            <p><strong>1. Deformación uniaxial alcanzada:</strong> aplicando la ley de Hooke uniaxial $\varepsilon_T = \frac{\sigma_T}{E}$, con $\sigma_T = 200\ \text{MPa}$ y $E = 200\,000\ \text{MPa}$ (datos del enunciado):</p>
+            <p>$$\varepsilon_T = \frac{\sigma_T}{E} = \frac{200}{200\,000} = 10^{-3}$$</p>
+            <p><strong>2. Densidad de energía elástica:</strong> usando $E_\varepsilon^* = \frac{1}{2}\sigma_T\varepsilon_T$, con $\sigma_T = 200\ \text{N/mm}^2$ (dato) y $\varepsilon_T = 10^{-3}$ (paso 1):</p>
+            <p>$$E_\varepsilon^* = \frac{1}{2}\sigma_T\varepsilon_T = \frac{1}{2}(200)(10^{-3}) = 0{,}10\ \text{N}\cdot\text{mm/mm}^3 = 0{,}10\ \text{MJ/m}^3$$</p>
+            <p><strong>3. Energía total almacenada:</strong> como el estado tensional es uniforme en toda la barra, $E_\varepsilon = \int_V E_\varepsilon^*\,\mathrm{d}V = E_\varepsilon^* V_0$, con $V_0 = A_0 L_0 = 100\,000\ \text{mm}^3$ (dato):</p>
             <div class="final-answer">$$E_\varepsilon = E_\varepsilon^* V_0 = 0{,}10 \times 100\,000 = 10\,000\ \text{N}\cdot\text{mm} = 10\ \text{J}$$</div>
           </div>
           <div class="explanation-box">
             <div class="block-label">Explicación e interpretación</div>
-            <p>Recuerda que $1\ \text{N}\cdot\text{mm} = 10^{-3}\ \text{J}$ y $1\ \text{N}\cdot\text{mm/mm}^3 = 1\ \text{MPa} = 1\ \text{MJ/m}^3$. En régimen elástico reversible, esos $10\ \text{J}$ se recuperan íntegramente al descargar la barra.</p>
+            <p>Recuerda la equivalencia dimensional clave en MMC: $1\ \text{N}\cdot\text{mm} = 10^{-3}\ \text{J}$ y $1\ \text{N}\cdot\text{mm/mm}^3 = 1\ \text{MPa} = 1\ \text{MJ/m}^3$. En régimen elástico reversible, estos $10\ \text{J}$ quedan almacenados como energía potencial elástica (igual a $\frac{1}{2}F\Delta L$ con $F = 40\ \text{kN}$ y $\Delta L = 0{,}5\ \text{mm}$) y se recuperan íntegramente al descargar la barra.</p>
           </div>
         </div>
 
         <h3 id="s1-2">1.2. Modelos reológicos discretos</h3>
+        <p>La <strong>reología</strong> estudia la relación entre tensiones, deformaciones y tiempo combinando tres elementos mecánicos ideales 1D:</p>
+        <ul>
+          <li><strong>Muelle lineal (Hooke):</strong> representa la <em>elasticidad</em> instantánea y reversible ($\sigma = E\varepsilon$). Almacena energía sin disiparla.</li>
+          <li><strong>Bloque de fricción seca (Saint-Venant):</strong> representa la <em>plasticidad</em> con umbral $\sigma_e$. Mientras $|\sigma| < \sigma_e$ permanece rígido ($\varepsilon = 0$); al alcanzar $|\sigma| = \sigma_e$ desliza irreversiblemente disipando energía.</li>
+          <li><strong>Amortiguador viscoso (Newton):</strong> representa la <em>viscosidad</em> ($\sigma = \eta\dot{\varepsilon}$). Su respuesta depende de la velocidad de deformación $\dot{\varepsilon}$ y toda la energía se disipa en calor.</li>
+        </ul>
+        <p>Al combinar estos elementos se siguen dos reglas universales: en <strong>serie</strong> todos los elementos soportan la misma tensión y sus deformaciones se suman ($\sigma = \sigma_1 = \sigma_2$, $\varepsilon = \varepsilon_1 + \varepsilon_2$); en <strong>paralelo</strong> todos sufren la misma deformación y sus tensiones se suman ($\varepsilon = \varepsilon_1 = \varepsilon_2$, $\sigma = \sigma_1 + \sigma_2$).</p>
+
         <div class="table-wrap">
           <table>
             <thead>
@@ -158,82 +271,200 @@
                 <th>Categoría</th>
                 <th>Modelo</th>
                 <th>Combinación de elementos</th>
-                <th>Comportamiento</th>
+                <th>Ecuación / Respuesta característica</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td rowspan="4"><strong>Atemporales</strong> ($\sigma$ vs. $\varepsilon$)</td>
+                <td rowspan="4"><strong>Atemporales</strong><br/>($\sigma$ vs. $\varepsilon$)</td>
                 <td><strong>Hooke</strong></td>
-                <td>Muelle ($k$)</td>
-                <td>Elástico lineal reversible.</td>
+                <td>Muelle ($E$)</td>
+                <td>$\sigma = E\varepsilon$. Elástico lineal reversible; recuperación total al descargar.</td>
               </tr>
               <tr>
                 <td><strong>Rígido–perf. plástico</strong></td>
-                <td>Bloque de fricción seca</td>
-                <td>No deforma hasta $\sigma_e$; luego fluye a tensión constante.</td>
+                <td>Fricción seca ($\sigma_e$)</td>
+                <td>$\varepsilon = 0$ si $|\sigma| < \sigma_e$; fluye a tensión constante $|\sigma| = \sigma_e$ (sin recuperación).</td>
               </tr>
               <tr>
                 <td><strong>Elástico–perf. plástico</strong></td>
                 <td>Muelle + fricción en serie</td>
-                <td>Elástico hasta $\sigma_e$, luego meseta plástica.</td>
+                <td>Elástico de pendiente $E$ hasta $\sigma_e$; después meseta plástica horizontal. Descarga paralela a $E$.</td>
               </tr>
               <tr>
                 <td><strong>Elasto-plástico con endurec.</strong></td>
-                <td>Muelle en serie con (fricción $\parallel$ muelle)</td>
-                <td>Tras $\sigma_e$, sigue creciendo con pendiente menor.</td>
+                <td>Muelle $E_1$ en serie con (fricción $\parallel$ muelle $E_2$)</td>
+                <td>Pendiente $E_1$ hasta $\sigma_e$; tras plastificar crece con pendiente tangente $E_t = \frac{E_1 E_2}{E_1+E_2} < E_1$.</td>
               </tr>
               <tr>
-                <td rowspan="5"><strong>Temporales</strong> ($\dot{\varepsilon}$)</td>
+                <td rowspan="5"><strong>Temporales</strong><br/>($\sigma, \varepsilon, \dot{\varepsilon}$)</td>
                 <td><strong>Newton</strong></td>
-                <td>Amortiguador ($c$)</td>
-                <td>Viscoso puro ($\sigma \propto \dot{\varepsilon}$).</td>
+                <td>Amortiguador ($\eta$)</td>
+                <td>$\sigma = \eta\dot{\varepsilon}$. Viscoso puro (fluido newtoniano); deformación lineal en el tiempo bajo carga constante.</td>
               </tr>
               <tr>
                 <td><strong>Maxwell</strong></td>
                 <td>Muelle + amortiguador en serie</td>
-                <td>Visco-elástico (relajación de tensiones).</td>
+                <td>$\dot{\varepsilon} = \frac{\dot{\sigma}}{E} + \frac{\sigma}{\eta}$. Modela bien la <strong>relajación de tensiones</strong> ($\sigma(t)=\sigma_0 e^{-Et/\eta}$ a $\varepsilon$ cte.); en fluencia deja deformación permanente.</td>
               </tr>
               <tr>
-                <td><strong>Kelvin</strong></td>
+                <td><strong>Kelvin–Voigt</strong></td>
                 <td>Muelle $\parallel$ amortiguador</td>
-                <td>Visco-elástico (fluencia diferida reversible).</td>
+                <td>$\sigma = E\varepsilon + \eta\dot{\varepsilon}$. Modela la <strong>fluencia diferida reversible</strong> (<span class="cat-term">fluència</span>): bajo carga constante $\varepsilon(t)=\frac{\sigma_0}{E}(1-e^{-Et/\eta})$, y recupera lentamente al descargar.</td>
               </tr>
               <tr>
                 <td><strong>Burger</strong></td>
                 <td>Maxwell + Kelvin en serie</td>
-                <td>Visco-elástico completo.</td>
+                <td>Visco-elástico completo: captura respuesta elástica instantánea, fluencia diferida, flujo viscoso permanente y relajación.</td>
               </tr>
               <tr>
                 <td><strong>Bingham</strong></td>
                 <td>Muelle en serie con (fricción $\parallel$ amort.)</td>
-                <td>Visco-elasto-plástico (con umbral).</td>
+                <td>Visco-elasto-plástico con umbral: elástico si $|\sigma|<\sigma_e$; para $|\sigma|>\sigma_e$ fluye viscosamente con $\sigma = \sigma_e + \eta\dot{\varepsilon}_p$.</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">Aplicaciones reales de los modelos reológicos</div>
+          <p>Los aceros estructurales a temperatura ambiente se modelan habitualmente como <strong>elasto-plásticos con endurecimiento</strong>; los polímeros y el hormigón sometido a carga sostenida muestran comportamiento <strong>viscoelástico</strong> (Maxwell/Kelvin/Burger: fluencia y relajación de cables pretensados); y fluidos con umbral como pastas de cemento fresco, pinturas, lodos o grasas lubricantes siguen el modelo de <strong>Bingham</strong>.</p>
         </div>
       </section>
 
       <!-- SECCIÓN 2 -->
       <section id="sec-2">
         <h2 class="sec-title"><span class="sec-num">02</span> Principios básicos de las ecuaciones constitutivas</h2>
+        <p>No cualquier ecuación matemática que relacione $[\sigma]$ con $[\varepsilon]$ es físicamente admisible como modelo constitutivo. Toda ley constitutiva rigurosa debe respetar cuatro <strong>principios universales</strong>:</p>
+
         <ol>
-          <li><strong>Principio de determinismo:</strong> $[\sigma]$ en el instante $t$ depende solo de la historia cinemática previa (causalidad, no del futuro).</li>
-          <li><strong>Principio de acción local:</strong> $[\sigma]$ en un punto depende únicamente de la cinemática del entorno inmediato de ese punto.</li>
-          <li><strong>Principio de objetividad material (indiferencia al observador):</strong> la ley constitutiva refleja propiedades intrínsecas y no depende del sistema de referencia elegido.</li>
-          <li><strong>Compatibilidad termodinámica:</strong> respeto al 1.er Principio (conservación de energía) y al 2.º Principio (disipación interna $\ge 0$; en elasticidad reversible, el trabajo se almacena como energía potencial elástica).</li>
+          <li><strong>Principio de determinismo (causalidad temporal):</strong> el estado tensional $[\sigma(\mathbf{x}, t)]$ en un punto material en el instante $t$ queda determinado exclusivamente por la <em>historia temporal</em> del movimiento hasta ese instante ($\tau \le t$). El futuro no puede influir en el presente. En materiales elásticos ideales sin memoria (hiperelásticos), solo importa el estado cinemático actual $[\varepsilon(t)]$; en materiales plásticos o viscoelásticos importa toda la trayectoria previa.</li>
+          <li><strong>Principio de acción local:</strong> la tensión $[\sigma]$ en un punto $P$ depende únicamente de la cinemática del <em>entorno inmediato</em> de $P$ (en medios simples, del gradiente de deformación en $P$, es decir, $[\varepsilon]$ y $[\dot{\varepsilon}]$). Las deformaciones que ocurran en regiones lejanas solo afectan a $P$ indirectamente a través de las ecuaciones de equilibrio y compatibilidad.</li>
+          <li><strong>Principio de objetividad material (indiferencia al observador):</strong> la ecuación constitutiva describe propiedades intrínsecas del material y, por tanto, <strong>no puede depender del sistema de referencia</strong> ni de movimientos de sólido rígido superpuestos. Consecuencia directa: $[\sigma]$ puede depender de la parte simétrica $[\varepsilon]$ (deformación pura), pero <strong>nunca</strong> del desplazamiento $\mathbf{u}$ ni de la rotación de sólido rígido $[\Omega]$.</li>
+          <li><strong>Compatibilidad termodinámica (1.er y 2.º Principios):</strong> la ley constitutiva debe conservar la energía (1.er Principio) y respetar la irreversibilidad (2.º Principio: la tasa de disipación interna debe ser siempre $\ge 0$). En elasticidad reversible, la disipación es cero y el trabajo de deformación se almacena como una función de estado (energía potencial elástica $E_\varepsilon^* > 0$ para cualquier $[\varepsilon]\neq[0]$), lo que impone restricciones estrictas sobre las constantes elásticas (como $E > 0$, $G > 0$, $K > 0$ y $-1 < \nu < 0{,}5$).</li>
         </ol>
+
+        <div class="box box-physics">
+          <div class="box-title">Hipótesis de la Elasticidad Lineal Clásica (MMC)</div>
+          <p>En el resto del curso trabajaremos bajo cinco hipótesis simultáneas: (1) <strong>pequeñas deformaciones y desplazamientos</strong> (linealidad geométrica), (2) <strong>relación lineal</strong> entre $[\sigma]$ y $[\varepsilon]$ (linealidad física, ley de Hooke), (3) <strong>reversibilidad</strong> sin dependencia del tiempo ni histéresis, (4) <strong>homogeneidad</strong> (las constantes elásticas no varían de un punto a otro) y (5) estado inicial natural libre de tensiones residuales.</p>
+        </div>
       </section>
 
       <!-- SECCIÓN 3 -->
       <section id="sec-3">
         <h2 class="sec-title"><span class="sec-num">03</span> Ley de Hooke generalizada</h2>
 
-        <h3 id="s3-1">3.1. Isotropía y termoelasticidad</h3>
-        <div class="box box-physics">
-          <div class="box-title">De 21 constantes a solo 2 ($E$ y $\nu$)</div>
-          <p>En un sólido elástico lineal general (anisótropo), la matriz de flexibilidad $[C]$ tiene $36$ coeficientes ($21$ independientes por simetría energética). Si el material es <strong>isótropo</strong>, las propiedades son invariantes frente a cualquier rotación: los $21$ parámetros colapsan en <strong>2 constantes independientes</strong> ($E$ y $\nu$) y se desacoplan totalmente las componentes normales de las tangenciales. Además, los <strong>ejes principales de tensión y deformación coinciden siempre</strong> con el mismo orden ($\sigma_I \ge \sigma_{II} \ge \sigma_{III} \iff \varepsilon_I \ge \varepsilon_{II} \ge \varepsilon_{III}$).</p>
+        <h3 id="s3-0">3.1. Formulación matricial general y reducción por simetrías</h3>
+        <p>En un sólido elástico lineal tridimensional cualquiera, cada una de las 6 componentes independientes del tensor de deformaciones $[\varepsilon]$ es una combinación lineal de las 6 componentes independientes del tensor de tensiones $[\sigma]$. Agrupándolas en los vectores columna de Voigt $\{\bar{\varepsilon}\}$ y $\{\bar{\sigma}\}$ se escribe:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ley constitutiva lineal general (flexibilidad $[C]$ y rigidez $[D]$)</span>
+          $$\{\bar{\varepsilon}\} = [C]\{\bar{\sigma}\} \quad\Longleftrightarrow\quad \{\bar{\sigma}\} = [D]\{\bar{\varepsilon}\}, \qquad [D] = [C]^{-1}$$
+          $$\{\bar{\varepsilon}\} = \{\varepsilon_{11},\ \varepsilon_{22},\ \varepsilon_{33},\ \varepsilon_{12},\ \varepsilon_{13},\ \varepsilon_{23}\}^T, \qquad \{\bar{\sigma}\} = \{\sigma_{11},\ \sigma_{22},\ \sigma_{33},\ \sigma_{12},\ \sigma_{13},\ \sigma_{23}\}^T$$
         </div>
+
+        <p>En principio, una matriz $6\times 6$ contiene $36$ coeficientes. Sin embargo, al existir un potencial elástico $E_\varepsilon^*$ (compatibilidad termodinámica), las derivadas segundas cruzadas coinciden ($\frac{\partial^2 E_\varepsilon^*}{\partial\sigma_i\partial\sigma_j} = \frac{\partial^2 E_\varepsilon^*}{\partial\sigma_j\partial\sigma_i}$), lo que obliga a que $[C]$ y $[D]$ sean <strong>matrices simétricas</strong> (con la salvedad del factor $2$ si no se usa $\gamma_{ij}$ en el vector; en forma energética simétrica las constantes independientes son exactamente $21$).</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de simetría material</th>
+                <th>Planos / ejes de simetría</th>
+                <th>Constantes independientes</th>
+                <th>Ejemplos habituales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Anisótropo general</strong> (triclínico)</td>
+                <td>Ninguno</td>
+                <td><strong>21</strong></td>
+                <td>Cristales triclínicos, composites asimétricos complejos</td>
+              </tr>
+              <tr>
+                <td><strong>Monoclínico</strong></td>
+                <td>1 plano de simetría</td>
+                <td><strong>13</strong></td>
+                <td>Laminados con fibras orientadas fuera de ejes principales</td>
+              </tr>
+              <tr>
+                <td><strong>Ortótropo</strong></td>
+                <td>3 planos ortogonales de simetría</td>
+                <td><strong>9</strong></td>
+                <td>Madera ($L,T,R$), composites laminados ortogonales, chapa laminada</td>
+              </tr>
+              <tr>
+                <td><strong>Transversalmente isótropo</strong></td>
+                <td>1 eje de simetría (plano isótropo)</td>
+                <td><strong>5</strong></td>
+                <td>Composite unidireccional de fibra larga, roca estratificada, hueso cortical</td>
+              </tr>
+              <tr>
+                <td><strong>Isótropo</strong></td>
+                <td>Infinitos (invariante a cualquier rotación)</td>
+                <td><strong>2</strong> ($E,\nu$)</td>
+                <td>Metales policristalinos (acero, aluminio), vidrio, polímeros amorfos, hormigón</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s3-1">3.2. Materiales isótropos, deducción por superposición y termoelasticidad</h3>
+        <p>Un material es <strong>isótropo</strong> (<span class="cat-term">isòtrop</span>) cuando sus propiedades mecánicas son idénticas en todas las direcciones del espacio: las matrices $[C]$ y $[D]$ son <strong>independientes de la base ortonormal</strong> en la que se expresen. Imponer esta invariancia frente a rotaciones simplifica radicalmente $[C]$:</p>
+        <ul>
+          <li>Las <strong>componentes normales y transversales quedan completamente desacopladas</strong> (bloques nulos fuera de la diagonal principal de bloques $3\times 3$): una tensión normal pura no produce distorsiones angulares en sus propios ejes, y una cortadura pura no produce cambios de longitud en sus propios ejes.</li>
+          <li>Solo quedan tres coeficientes aparentes $c_1, c_2, c_3$, pero la invariancia bajo una rotación de $45^\circ$ impone la ligadura <strong>$c_3 = c_1 - c_2$</strong>, reduciendo el número de constantes independientes a <strong>únicamente 2</strong>.</li>
+        </ul>
+
+        <div class="box box-physics">
+          <div class="box-title">Coincidencia de ejes principales (Elipsoide de Lamé y Elipsoide de Deformaciones)</div>
+          <p>En un material <strong>isótropo en régimen elástico</strong>, el tensor $[\varepsilon]$ es una combinación lineal del tensor $[\sigma]$ y la identidad $[I]$. Por álgebra lineal, si $\mathbf{n}^*$ es un vector propio de $[\sigma]$ con valor propio $\sigma^*$, entonces $[\varepsilon]\mathbf{n}^* = \big(-\frac{3\nu}{E}\sigma_0 + \frac{1+\nu}{E}\sigma^*\big)\mathbf{n}^* = \varepsilon^*\mathbf{n}^*$.</p>
+          <p>En consecuencia, <strong>los ejes principales de tensión y de deformación coinciden siempre</strong> (el elipsoide de Lamé y el elipsoide deformado comparten exactamente los mismos ejes) y mantienen el <strong>mismo orden de mayor a menor</strong> ($\sigma_I \ge \sigma_{II} \ge \sigma_{III} \iff \varepsilon_I \ge \varepsilon_{II} \ge \varepsilon_{III}$).</p>
+        </div>
+
+        <p><strong>Deducción por superposición a partir del ensayo uniaxial (Actividad 4.1):</strong> en un ensayo de tracción uniaxial según la dirección principal $1^*$ ($\sigma_1^* = F/A_0$, $\sigma_2^* = \sigma_3^* = 0$), se mide experimentalmente en la zona proporcional:</p>
+        <p>$$\varepsilon_1^* = \frac{\sigma_1^*}{E}, \qquad \varepsilon_2^* = \varepsilon_3^* = -\nu\,\varepsilon_1^* = -\nu\frac{\sigma_1^*}{E}$$</p>
+        <p>donde $E$ es el <strong>módulo de elasticidad o de Young</strong> [$\text{N/mm}^2 = \text{MPa}$] y $\nu$ es el <strong>coeficiente de Poisson</strong> (adimensional, normalmente $0 < \nu < 0{,}5$). Si actúan simultáneamente las tres tensiones principales $\sigma_1^*, \sigma_2^*, \sigma_3^*$, el <strong>principio de superposición</strong> permite sumar las contribuciones de los tres estados uniaxiales:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Deformación principal</th>
+                <th>Efecto de $\sigma_1^*$</th>
+                <th>Efecto de $\sigma_2^*$</th>
+                <th>Efecto de $\sigma_3^*$</th>
+                <th>Suma total (superposición)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$\varepsilon_1^*$</td>
+                <td>$+\sigma_1^*/E$</td>
+                <td>$-\nu\sigma_2^*/E$</td>
+                <td>$-\nu\sigma_3^*/E$</td>
+                <td>$\varepsilon_1^* = \frac{1}{E}\big[\sigma_1^* - \nu(\sigma_2^*+\sigma_3^*)\big] = -\frac{\nu}{E}(3\sigma_0) + \frac{1+\nu}{E}\sigma_1^*$</td>
+              </tr>
+              <tr>
+                <td>$\varepsilon_2^*$</td>
+                <td>$-\nu\sigma_1^*/E$</td>
+                <td>$+\sigma_2^*/E$</td>
+                <td>$-\nu\sigma_3^*/E$</td>
+                <td>$\varepsilon_2^* = \frac{1}{E}\big[\sigma_2^* - \nu(\sigma_1^*+\sigma_3^*)\big] = -\frac{\nu}{E}(3\sigma_0) + \frac{1+\nu}{E}\sigma_2^*$</td>
+              </tr>
+              <tr>
+                <td>$\varepsilon_3^*$</td>
+                <td>$-\nu\sigma_1^*/E$</td>
+                <td>$-\nu\sigma_2^*/E$</td>
+                <td>$+\sigma_3^*/E$</td>
+                <td>$\varepsilon_3^* = \frac{1}{E}\big[\sigma_3^* - \nu(\sigma_1^*+\sigma_2^*)\big] = -\frac{\nu}{E}(3\sigma_0) + \frac{1+\nu}{E}\sigma_3^*$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Al escribir esta relación en forma tensorial ($[\varepsilon^*] = -\frac{3\nu}{E}\sigma_0[I] + \frac{1+\nu}{E}[\sigma^*]$) y observar que $\sigma_0 = \frac{1}{3}I_1$ es un invariante y que $[I]$ no cambia al rotar ejes, la expresión es válida en <strong>cualquier sistema de referencia ortonormal $(1,2,3)$</strong>. Añadiendo la dilatación térmica libre $+\alpha\Delta T[I]$ (<strong>termoelasticidad lineal</strong>), obtenemos la Ley de Hooke generalizada completa:</p>
 
         <div class="eq-card">
           <span class="eq-label">Ley de Hooke generalizada con termoelasticidad (material isótropo)</span>
@@ -241,9 +472,20 @@
           $$\varepsilon_{ii} = \frac{1}{E}\big[\sigma_{ii} - \nu(\sigma_{jj} + \sigma_{kk})\big] + \alpha\Delta T, \qquad \varepsilon_{ij} = \frac{1+\nu}{E}\sigma_{ij} = \frac{\sigma_{ij}}{2G} \quad (i\neq j)$$
         </div>
 
+        <p>En forma matricial $6\times 6$ (sin término térmico, sumando $+\alpha\Delta T$ a las tres primeras filas si $\Delta T \neq 0$), identificando $c_1 = 1/E$, $c_2 = -\nu/E$ y $c_3 = c_1 - c_2 = (1+\nu)/E = 1/(2G)$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Matriz de flexibilidad $[C]$ para material isótropo (convenio ETSEIB)</span>
+          $$\begin{Bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{33} \\ \varepsilon_{12} \\ \varepsilon_{13} \\ \varepsilon_{23} \end{Bmatrix} = \frac{1}{E}\begin{bmatrix} 1 & -\nu & -\nu & 0 & 0 & 0 \\ -\nu & 1 & -\nu & 0 & 0 & 0 \\ -\nu & -\nu & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1+\nu & 0 & 0 \\ 0 & 0 & 0 & 0 & 1+\nu & 0 \\ 0 & 0 & 0 & 0 & 0 & 1+\nu \end{bmatrix}\begin{Bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{13} \\ \sigma_{23} \end{Bmatrix}$$
+          $$= \begin{bmatrix} 1/E & -\nu/E & -\nu/E & 0 & 0 & 0 \\ -\nu/E & 1/E & -\nu/E & 0 & 0 & 0 \\ -\nu/E & -\nu/E & 1/E & 0 & 0 & 0 \\ 0 & 0 & 0 & 1/2G & 0 & 0 \\ 0 & 0 & 0 & 0 & 1/2G & 0 \\ 0 & 0 & 0 & 0 & 0 & 1/2G \end{bmatrix}\begin{Bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{13} \\ \sigma_{23} \end{Bmatrix}$$
+        </div>
+
+        <p><strong>Significado físico de $G = \frac{E}{2(1+\nu)}$:</strong> en cortadura pura ($\sigma_{12} = \tau$, resto nulas), la distorsión angular es $\gamma_{12} = 2\varepsilon_{12} = \frac{2(1+\nu)}{E}\tau = \frac{\tau}{G}$. Por tanto, el <strong>módulo de elasticidad transversal</strong> $G$ (<span class="cat-term">mòdul d'elasticitat transversal</span>) mide la rigidez frente al cambio de ángulo ($\tau = G\gamma$). Si rotamos $45^\circ$ los ejes, la cortadura pura equivale a $\sigma_I = +\tau$ y $\sigma_{II} = -\tau$, de donde $\varepsilon_I = \frac{1+\nu}{E}\tau$ y $\gamma_{\text{máx}} = \varepsilon_I - \varepsilon_{II} = \frac{2(1+\nu)}{E}\tau$, demostrando geométricamente por qué $G$ no es una tercera constante independiente.</p>
+
         <div class="box box-exam">
-          <div class="box-title">Clave térmica en materiales isótropos</div>
-          <p>Un cambio de temperatura $\Delta T$ en un material isótropo produce únicamente dilataciones normales idénticas en todas las direcciones ($+\alpha\Delta T$) y <strong>nunca</strong> produce distorsiones angulares ($\varepsilon_{ij} = 0$ por causa térmica).</p>
+          <div class="box-title">Claves térmicas de examen en materiales isótropos</div>
+          <p>1. Un cambio de temperatura $\Delta T$ en un material isótropo produce únicamente dilataciones normales idénticas en todas las direcciones ($+\alpha\Delta T$) y <strong>nunca</strong> produce distorsiones angulares ($\varepsilon_{ij} = 0$ por causa térmica).<br/>
+          2. <strong>Dilatación libre vs. coaccionada:</strong> si un cuerpo isótropo se calienta uniformemente y puede dilatarse libremente sin enlaces, aparecen deformaciones ($\varepsilon_{ii} = \alpha\Delta T$) pero <strong>tensiones nulas</strong> ($[\sigma]=[0]$). Las <em>tensiones térmicas</em> solo aparecen cuando los apoyos, la geometría o un gradiente térmico impiden la deformación libre (por ejemplo, una barra empotrada en sus extremos con $\varepsilon_{11}=0$ desarrolla $\sigma_{11} = -E\alpha\Delta T$).</p>
         </div>
 
         <div class="problem-card">
@@ -254,42 +496,124 @@
           </div>
           <div class="statement">
             <div class="block-label">Enunciado</div>
-            <p>Un punto de una pieza de acero ($E = 200\,000\ \text{MPa}$, $\nu = 0{,}3$, $\alpha = 12\times 10^{-6}\ ^\circ\text{C}^{-1}$) soporta $\sigma_{11}=100$, $\sigma_{22}=-50$, $\sigma_{33}=0$, $\sigma_{12}=40\ \text{MPa}$ y sufre un calentamiento $\Delta T = +20\,^\circ\text{C}$. Calcula $\varepsilon_{11}, \varepsilon_{22}, \varepsilon_{33}$ y $\varepsilon_{12}$.</p>
+            <p>Un punto de una pieza de acero ($E = 200\,000\ \text{MPa}$, $\nu = 0{,}3$, $\alpha = 12\times 10^{-6}\ ^\circ\text{C}^{-1}$) soporta $\sigma_{11}=100$, $\sigma_{22}=-50$, $\sigma_{33}=0$, $\sigma_{12}=40\ \text{MPa}$ ($\sigma_{13}=\sigma_{23}=0$) y sufre un calentamiento $\Delta T = +20\,{}^\circ\text{C}$. Calcula $\varepsilon_{11}, \varepsilon_{22}, \varepsilon_{33}$ y $\varepsilon_{12}$.</p>
           </div>
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
-            <p><strong>1. Término térmico:</strong> $\alpha\Delta T = 12\times 10^{-6}\times 20 = +240\times 10^{-6}$.</p>
-            <p><strong>2. Deformaciones normales:</strong></p>
-            <p>$$\varepsilon_{11} = \frac{100 - 0{,}3(-50)}{200\,000} + 240\times 10^{-6} = (575+240)\times 10^{-6} = 815\times 10^{-6}$$</p>
-            <p>$$\varepsilon_{22} = \frac{-50 - 0{,}3(100)}{200\,000} + 240\times 10^{-6} = (-400+240)\times 10^{-6} = -160\times 10^{-6}$$</p>
-            <p>$$\varepsilon_{33} = \frac{0 - 0{,}3(50)}{200\,000} + 240\times 10^{-6} = (-75+240)\times 10^{-6} = 165\times 10^{-6}$$</p>
-            <p><strong>3. Deformación tangencial:</strong> $G = \frac{200\,000}{2(1{,}3)} = 76\,923\ \text{MPa}$:</p>
-            <div class="final-answer">$$\varepsilon_{12} = \frac{1+0{,}3}{200\,000}(40) = 260\times 10^{-6} \quad (\gamma_{12} = 520\times 10^{-6}\ \text{rad})$$</div>
+            <p><strong>1. Deformación térmica unitaria:</strong> usando $\varepsilon_{\text{term}} = \alpha\Delta T$, con $\alpha = 12\times 10^{-6}\ ^\circ\text{C}^{-1}$ y $\Delta T = +20\,{}^\circ\text{C}$ (datos del enunciado):</p>
+            <p>$$\varepsilon_{\text{term}} = \alpha\Delta T = 12\times 10^{-6}\times 20 = +240\times 10^{-6}$$</p>
+            <p><strong>2. Deformaciones normales:</strong> aplicamos $\varepsilon_{ii} = \frac{1}{E}\big[\sigma_{ii} - \nu(\sigma_{jj}+\sigma_{kk})\big] + \alpha\Delta T$, con $E = 200\,000\ \text{MPa}$, $\nu = 0{,}3$, $\sigma_{11}=100$, $\sigma_{22}=-50$, $\sigma_{33}=0\ \text{MPa}$ (datos) y $\alpha\Delta T = 240\times 10^{-6}$ (paso 1):</p>
+            <p>$$\varepsilon_{11} = \frac{100 - 0{,}3(-50 + 0)}{200\,000} + 240\times 10^{-6} = (575+240)\times 10^{-6} = 815\times 10^{-6}$$</p>
+            <p>$$\varepsilon_{22} = \frac{-50 - 0{,}3(100 + 0)}{200\,000} + 240\times 10^{-6} = (-400+240)\times 10^{-6} = -160\times 10^{-6}$$</p>
+            <p>$$\varepsilon_{33} = \frac{0 - 0{,}3(100 - 50)}{200\,000} + 240\times 10^{-6} = (-75+240)\times 10^{-6} = 165\times 10^{-6}$$</p>
+            <p><strong>3. Deformación tangencial:</strong> usando $\varepsilon_{12} = \frac{1+\nu}{E}\sigma_{12}$ (sin término térmico por isotropía), con $\sigma_{12} = 40\ \text{MPa}$ (dato) y $G = \frac{E}{2(1+\nu)} = \frac{200\,000}{2(1{,}3)} = 76\,923\ \text{MPa}$:</p>
+            <div class="final-answer">$$\varepsilon_{12} = \frac{1+0{,}3}{200\,000}(40) = 260\times 10^{-6} \quad (\gamma_{12} = 2\varepsilon_{12} = 520\times 10^{-6}\ \text{rad})$$</div>
           </div>
           <div class="explanation-box">
             <div class="block-label">Explicación e interpretación</div>
-            <p>Aunque $\sigma_{33}=0$ (tensión plana), $\varepsilon_{33} = +165\times 10^{-6} \neq 0$ debido tanto al efecto Poisson ($-75\times 10^{-6}$) como a la dilatación térmica ($+240\times 10^{-6}$). En tensión plana, $\varepsilon_{33}$ casi nunca es nula.</p>
+            <p>Aunque $\sigma_{33}=0$ (estado de tensión plana), $\varepsilon_{33} = +165\times 10^{-6} \neq 0$ debido tanto al efecto Poisson ($-75\times 10^{-6}$, contracción porque $\sigma_{11}+\sigma_{22} = +50 > 0$) como a la dilatación térmica ($+240\times 10^{-6}$), que en este caso domina y hace que el espesor aumente. Recuerda que en tensión plana $\varepsilon_{33}$ casi nunca es nula.</p>
           </div>
         </div>
 
-        <h3 id="s3-2">3.2. Materiales ortótropos (9 constantes independientes)</h3>
-        <p>Un material ortótropo (madera en ejes $L, T, R$, o laminados de fibra) presenta 3 planos ortogonales de simetría material. En su matriz de flexibilidad $[C]$ aparecen $E_1, E_2, E_3$, $G_{12}, G_{13}, G_{23}$ y los 6 coeficientes de Poisson $\nu_{ij}$, ligados por <strong>3 relaciones de reciprocidad</strong> (por simetría de $[C]$), lo que deja <strong>9 constantes independientes</strong>:</p>
+        <h3 id="s3-2">3.3. Materiales ortótropos (9 constantes independientes)</h3>
+        <p>Un <strong>material ortótropo</strong> (<span class="cat-term">material ortòtrop</span>) posee <strong>3 planos ortogonales de simetría material</strong>, cuyas intersecciones definen los <em>ejes principales de ortotropía</em> $(1, 2, 3)$. Son ejemplos clásicos la <strong>madera</strong> —composite natural con ejes <em>longitudinal</em> ($1\equiv L$, dirección de las fibras), <em>tangencial</em> ($2\equiv T$, tangente a los anillos de crecimiento) y <em>radial</em> ($3\equiv R$)— y los materiales compuestos laminados con fibras orientadas a $0^\circ/90^\circ$.</p>
+
+        <p>Expresada en sus ejes principales de ortotropía, la matriz de flexibilidad $[C]$ conserva el desacoplamiento entre componentes normales y tangenciales, pero cada dirección posee su propio módulo elástico ($E_1, E_2, E_3$), cada plano su propio módulo de cortadura ($G_{12}, G_{13}, G_{23}$) y existen 6 coeficientes de Poisson $\nu_{ij}$:</p>
 
         <div class="eq-card">
-          <span class="eq-label">Relaciones de reciprocidad en materiales ortótropos</span>
-          $$\frac{\nu_{12}}{E_2} = \frac{\nu_{21}}{E_1}, \qquad\qquad \frac{\nu_{13}}{E_3} = \frac{\nu_{31}}{E_1}, \qquad\qquad \frac{\nu_{23}}{E_3} = \frac{\nu_{32}}{E_2}$$
+          <span class="eq-label">Matriz de flexibilidad $[C]$ y relaciones de reciprocidad en materiales ortótropos</span>
+          $$\begin{Bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{33} \\ \varepsilon_{12} \\ \varepsilon_{13} \\ \varepsilon_{23} \end{Bmatrix} = \begin{bmatrix} 1/E_1 & -\nu_{12}/E_2 & -\nu_{13}/E_3 & 0 & 0 & 0 \\ -\nu_{21}/E_1 & 1/E_2 & -\nu_{23}/E_3 & 0 & 0 & 0 \\ -\nu_{31}/E_1 & -\nu_{32}/E_2 & 1/E_3 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1/2G_{12} & 0 & 0 \\ 0 & 0 & 0 & 0 & 1/2G_{13} & 0 \\ 0 & 0 & 0 & 0 & 0 & 1/2G_{23} \end{bmatrix}\begin{Bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{13} \\ \sigma_{23} \end{Bmatrix}$$
+          $$\text{Simetría de }[C]\text{ (3 ligaduras):}\qquad \frac{\nu_{12}}{E_2} = \frac{\nu_{21}}{E_1}, \qquad \frac{\nu_{13}}{E_3} = \frac{\nu_{31}}{E_1}, \qquad \frac{\nu_{23}}{E_3} = \frac{\nu_{32}}{E_2}$$
+        </div>
+
+        <p>Así, de los $12$ parámetros aparentes ($3$ módulos $E_i$, $3$ módulos $G_{ij}$ y $6$ coeficientes $\nu_{ij}$), las $3$ relaciones de reciprocidad dejan exactamente <strong>$12 - 3 = 9$ constantes elásticas independientes</strong>.</p>
+
+        <div class="box box-exam">
+          <div class="box-title">Cuidado con el orden de subíndices de $\nu_{ij}$ y consecuencias de la ortotropía</div>
+          <p><strong>Convenio ETSEIB de subíndices:</strong> en la matriz superior, el término $-\frac{\nu_{ij}}{E_j}$ multiplica a $\sigma_{jj}$ para contribuir a $\varepsilon_{ii}$, de modo que $\nu_{ij} = -\frac{\varepsilon_{ii}}{\varepsilon_{jj}}$ cuando solo actúa $\sigma_{jj}$ (el primer subíndice indica la dirección de la deformación lateral inducida y el segundo la de la carga aplicada; algunos libros internacionales usan el convenio inverso: ¡comprueba siempre qué $E$ aparece en el denominador de la reciprocidad!).<br/>
+          <strong>¿Cómo se miden las 9 constantes? (Actividad 4.3):</strong> suponiendo igual comportamiento a tracción y compresión, bastan <strong>6 ensayos independientes</strong>: 3 ensayos de tracción/compresión uniaxial en direcciones $L, T, R$ (cada uno mide un $E_i$ y dos $\nu$, obteniendo $E_L, E_T, E_R$ y los $\nu_{ij}$ redundantes que permiten verificar la reciprocidad) + 3 ensayos de cortadura pura en los planos $LT, LR, TR$ (para $G_{LT}, G_{LR}, G_{TR}$). En la madera suele cumplirse $E_L \gg E_R > E_T$, $G_{LR} > G_{TL} \gg G_{RT}$ y $\nu_{RT} > \nu_{LT} > \nu_{LR} \approx \nu_{TR} \gg \nu_{RL} > \nu_{TL}$.<br/>
+          <strong>Diferencia clave frente a isótropos:</strong> en un material ortótropo, los ejes principales de $[\sigma]$ y $[\varepsilon]$ <strong>no coinciden</strong> en general (salvo cuando las cargas actúan según los ejes de ortotropía), y al rotar la matriz $[C]$ a ejes arbitrarios aparecen acoplamientos entre tensiones normales y distorsiones angulares.</p>
         </div>
       </section>
 
       <!-- SECCIÓN 4 -->
       <section id="sec-4">
         <h2 class="sec-title"><span class="sec-num">04</span> Ecuaciones de Lamé (inversión de Hooke)</h2>
-        <p>Cuando conocemos $[\varepsilon]$ (por ejemplo, a partir del campo de desplazamientos $\mathbf{u}$ o en el MEF) y deseamos obtener $[\sigma]$, invertimos la ley de Hooke ($\{\bar{\sigma}\} = [D]\{\bar{\varepsilon}\}$ con $[D]=[C]^{-1}$):</p>
+        <p>Cuando conocemos el tensor de deformaciones $[\varepsilon]$ (por ejemplo, a partir del campo de desplazamientos $\mathbf{u}$, de mediciones con galgas extensométricas o dentro del Método de los Elementos Finitos) y queremos calcular el tensor de tensiones $[\sigma]$, invertimos la Ley de Hooke ($\{\bar{\sigma}\} = [D]\{\bar{\varepsilon}\}$ con $[D]=[C]^{-1}$).</p>
+
+        <p><strong>Deducción paso a paso a partir de Hooke:</strong> partimos de $[\varepsilon] = -\frac{3\nu}{E}[\sigma_0] + \frac{1+\nu}{E}[\sigma] + \alpha\Delta T[I]$ y tomamos la traza en ambos miembros, recordando que $\operatorname{tr}[\varepsilon] = \varepsilon_V$, $\operatorname{tr}[\sigma] = 3\sigma_0$ y $\operatorname{tr}[I] = 3$:</p>
+        <p>$$\begin{aligned}
+          \varepsilon_V &= -\frac{3\nu}{E}(3\sigma_0) + \frac{1+\nu}{E}(3\sigma_0) + 3\alpha\Delta T = \frac{3(1-2\nu)}{E}\sigma_0 + 3\alpha\Delta T \\
+          \implies \sigma_0 &= \frac{E}{3(1-2\nu)}(\varepsilon_V - 3\alpha\Delta T) = K\varepsilon_V - 3K\alpha\Delta T
+        \end{aligned}$$</p>
+        <p>Sustituyendo $[\sigma_0] = \sigma_0[I]$ de vuelta en la Ley de Hooke y despejando $[\sigma]$:</p>
+        <p>$$\begin{aligned}
+          [\sigma] &= \frac{E}{1+\nu}\left([\varepsilon] + \frac{3\nu}{E}\sigma_0[I] - \alpha\Delta T[I]\right) \\
+          &= \underbrace{\frac{E\nu}{(1+\nu)(1-2\nu)}}_{\lambda}\varepsilon_V[I] + 2\underbrace{\frac{E}{2(1+\nu)}}_{\mu}[\varepsilon] - \underbrace{\frac{E}{1-2\nu}}_{3K}\alpha\Delta T[I]
+        \end{aligned}$$</p>
 
         <div class="eq-card">
-          <span class="eq-label">Ecuaciones de Lamé y conversión de constantes elásticas</span>
-          $$[\sigma] = \lambda\varepsilon_V[I] + 2\mu[\varepsilon] - 3K\alpha\Delta T[I], \qquad \sigma_{ii} = \lambda\varepsilon_V + 2\mu\varepsilon_{ii} - 3K\alpha\Delta T, \qquad \sigma_{ij} = 2\mu\varepsilon_{ij}$$
+          <span class="eq-label">Ecuaciones de Lamé (tensorial, por componentes y matriz de rigidez $[D]$ $6\times 6$)</span>
+          $$[\sigma] = \lambda\varepsilon_V[I] + 2\mu[\varepsilon] - 3K\alpha\Delta T[I]$$
+          $$\sigma_{ii} = \lambda\varepsilon_V + 2\mu\varepsilon_{ii} - 3K\alpha\Delta T, \qquad \sigma_{ij} = 2\mu\varepsilon_{ij}\quad (i\neq j)$$
           $$\lambda = \frac{E\nu}{(1+\nu)(1-2\nu)}, \qquad \mu = G = \frac{E}{2(1+\nu)}, \qquad E = \mu\frac{3\lambda+2\mu}{\lambda+\mu}, \qquad \nu = \frac{\lambda}{2(\lambda+\mu)}$$
+          $$\begin{Bmatrix} \sigma_{11} \\ \sigma_{22} \\ \sigma_{33} \\ \sigma_{12} \\ \sigma_{13} \\ \sigma_{23} \end{Bmatrix} = \frac{E}{(1+\nu)(1-2\nu)}\begin{bmatrix} 1-\nu & \nu & \nu & 0 & 0 & 0 \\ \nu & 1-\nu & \nu & 0 & 0 & 0 \\ \nu & \nu & 1-\nu & 0 & 0 & 0 \\ 0 & 0 & 0 & 1-2\nu & 0 & 0 \\ 0 & 0 & 0 & 0 & 1-2\nu & 0 \\ 0 & 0 & 0 & 0 & 0 & 1-2\nu \end{bmatrix}\begin{Bmatrix} \varepsilon_{11} \\ \varepsilon_{22} \\ \varepsilon_{33} \\ \varepsilon_{12} \\ \varepsilon_{13} \\ \varepsilon_{23} \end{Bmatrix} \quad (\text{si }\Delta T=0)$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">Interpretación física de las constantes de Lamé ($\lambda$ y $\mu$)</div>
+          <p>La segunda constante de Lamé coincide exactamente con el módulo de cortadura ($\mu \equiv G$). La primera constante $\lambda$ cuantifica el acoplamiento lateral por efecto Poisson: si $\nu = 0$ (como el corcho), entonces $\lambda = 0$ y cada tensión normal depende solo de su propia deformación ($\sigma_{ii} = E\varepsilon_{ii}$); en el extremo opuesto, cuando $\nu \to 0{,}5$ (material casi incompresible como la goma), $\lambda \to \infty$ porque incluso una diminuta dilatación volumétrica $\varepsilon_V$ requiere presiones gigantescas.</p>
+        </div>
+
+        <p>Dado que un material isótropo queda completamente definido por <strong>dos constantes elásticas cualesquiera</strong>, la siguiente tabla resume las conversiones más útiles entre $(E, \nu, G, \lambda, K)$:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Par conocido</th>
+                <th>$E$</th>
+                <th>$\nu$</th>
+                <th>$G = \mu$</th>
+                <th>$\lambda$</th>
+                <th>$K$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>$(E,\ \nu)$</strong></td>
+                <td>$E$</td>
+                <td>$\nu$</td>
+                <td>$\dfrac{E}{2(1+\nu)}$</td>
+                <td>$\dfrac{E\nu}{(1+\nu)(1-2\nu)}$</td>
+                <td>$\dfrac{E}{3(1-2\nu)}$</td>
+              </tr>
+              <tr>
+                <td><strong>$(\lambda,\ \mu)$</strong></td>
+                <td>$\dfrac{\mu(3\lambda+2\mu)}{\lambda+\mu}$</td>
+                <td>$\dfrac{\lambda}{2(\lambda+\mu)}$</td>
+                <td>$\mu$</td>
+                <td>$\lambda$</td>
+                <td>$\lambda + \dfrac{2}{3}\mu$</td>
+              </tr>
+              <tr>
+                <td><strong>$(K,\ G)$</strong></td>
+                <td>$\dfrac{9KG}{3K+G}$</td>
+                <td>$\dfrac{3K-2G}{2(3K+G)}$</td>
+                <td>$G$</td>
+                <td>$K - \dfrac{2}{3}G$</td>
+                <td>$K$</td>
+              </tr>
+              <tr>
+                <td><strong>$(E,\ G)$</strong></td>
+                <td>$E$</td>
+                <td>$\dfrac{E}{2G}-1$</td>
+                <td>$G$</td>
+                <td>$\dfrac{G(E-2G)}{3G-E}$</td>
+                <td>$\dfrac{EG}{3(3G-E)}$</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="problem-card">
@@ -300,18 +624,50 @@
           </div>
           <div class="statement">
             <div class="block-label">Enunciado</div>
-            <p>Un sólido isótropo ($E = 100\,000\ \text{MPa}$, $\nu = 0{,}25$) presenta en un punto $[\varepsilon] = \operatorname{diag}(2,\ -1,\ 0)\times 10^{-3}$ sin variación térmica. Calcula $[\sigma]$.</p>
+            <p>Un sólido isótropo ($E = 100\,000\ \text{MPa}$, $\nu = 0{,}25$) presenta en un punto $[\varepsilon] = \operatorname{diag}(2,\ -1,\ 0)\times 10^{-3}$ sin variación térmica ($\Delta T = 0$). Calcula el tensor de tensiones $[\sigma]$.</p>
           </div>
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
-            <p><strong>1. Constantes de Lamé:</strong> $\mu = \frac{100\,000}{2(1{,}25)} = 40\,000\ \text{MPa}$; $\lambda = \frac{100\,000\times 0{,}25}{1{,}25\times 0{,}50} = 40\,000\ \text{MPa}$.</p>
-            <p><strong>2. Dilatación cúbica:</strong> $\varepsilon_V = (2 - 1 + 0)\times 10^{-3} = +10^{-3} \implies \lambda\varepsilon_V = 40\ \text{MPa}$.</p>
-            <p><strong>3. Tensiones principales ($\sigma_{ii} = \lambda\varepsilon_V + 2\mu\varepsilon_{ii}$):</strong></p>
-            <div class="final-answer">$$\sigma_{11} = 40 + 80\,000(2\times 10^{-3}) = 200\ \text{MPa}, \quad \sigma_{22} = 40 - 80 = -40\ \text{MPa}, \quad \sigma_{33} = 40\ \text{MPa}$$</div>
+            <p><strong>1. Constantes de Lamé:</strong> usando $\mu = \frac{E}{2(1+\nu)}$ y $\lambda = \frac{E\nu}{(1+\nu)(1-2\nu)}$, con $E = 100\,000\ \text{MPa}$ y $\nu = 0{,}25$ (datos):</p>
+            <p>$$\mu = \frac{100\,000}{2(1+0{,}25)} = 40\,000\ \text{MPa}, \qquad \lambda = \frac{100\,000\times 0{,}25}{(1{,}25)(0{,}50)} = 40\,000\ \text{MPa}$$</p>
+            <p><strong>2. Dilatación cúbica:</strong> usando $\varepsilon_V = \varepsilon_{11} + \varepsilon_{22} + \varepsilon_{33}$, con las deformaciones dadas:</p>
+            <p>$$\varepsilon_V = (2 - 1 + 0)\times 10^{-3} = +10^{-3} \implies \lambda\varepsilon_V = 40\,000\times 10^{-3} = 40\ \text{MPa}$$</p>
+            <p><strong>3. Tensiones principales:</strong> aplicando $\sigma_{ii} = \lambda\varepsilon_V + 2\mu\varepsilon_{ii}$ (con $\Delta T = 0$ y $\sigma_{ij} = 0$ para $i\neq j$ al ser $[\varepsilon]$ diagonal):</p>
+            <div class="final-answer">$$\sigma_{11} = 40 + 80\,000(2\times 10^{-3}) = 200\ \text{MPa}, \quad \sigma_{22} = 40 + 80\,000(-10^{-3}) = -40\ \text{MPa}, \quad \sigma_{33} = 40\ \text{MPa}$$</div>
           </div>
           <div class="explanation-box">
             <div class="block-label">Explicación e interpretación</div>
-            <p>Fíjate que $\varepsilon_{33} = 0$ (deformación plana) <strong>no</strong> implica $\sigma_{33} = 0$: aparece $\sigma_{33} = 40\ \text{MPa} = \nu(\sigma_{11}+\sigma_{22}) = 0{,}25(200-40)$ para impedir que el material se contraiga en dirección $3$.</p>
+            <p>Fíjate que $\varepsilon_{33} = 0$ (deformación plana) <strong>no</strong> implica $\sigma_{33} = 0$: aparece $\sigma_{33} = 40\ \text{MPa} = \nu(\sigma_{11}+\sigma_{22}) = 0{,}25(200-40)$ como tensión de tracción necesaria para impedir que el material se contraiga en dirección $3$ por efecto Poisson.</p>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 4.4 — Prisma confinado en una cavidad rígida con calentamiento (tipo Actividad 4.7)</h3>
+            <span class="problem-points">Confinamiento + $\Delta T$</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un prisma rectangular de altura $h = 30\ \text{mm}$ ($E = 2\,000\ \text{MPa}$, $\nu = 0{,}3$, $\alpha = 20\times 10^{-6}\ ^\circ\text{C}^{-1}$) se aloja perfectamente ajustado dentro de una cavidad infinitamente rígida sin fricción (paredes laterales e inferior fijas). Sobre su cara superior (dirección $3$) se aplica una presión uniforme $p = 2\ \text{MPa}$. Calcula: (a) la variación de altura $\Delta h$ a temperatura constante y las tensiones laterales $\sigma_{11}, \sigma_{22}$; (b) el nuevo $\Delta h$ si además el material se calienta $\Delta T = +10\,{}^\circ\text{C}$ (suponiendo $E$ constante en este ejemplo).</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Condiciones de contorno del confinamiento:</strong> al ser las paredes laterales rígidas y sin rozamiento, $\varepsilon_{11} = \varepsilon_{22} = 0$ y todas las cortantes son nulas ($\sigma_{ij}=0$ para $i\neq j$). En la cara superior actúa compresión uniforme: $\sigma_{33} = -p = -2\ \text{MPa}$ (dato).</p>
+            <p><strong>2. Caso isotermo ($\Delta T = 0$):</strong> por simetría lateral $\sigma_{11} = \sigma_{22}$. Aplicamos la Ley de Hooke $\varepsilon_{11} = \frac{1}{E}[\sigma_{11} - \nu(\sigma_{22}+\sigma_{33})] = 0$:</p>
+            <p>$$\sigma_{11}(1-\nu) - \nu\sigma_{33} = 0 \implies \sigma_{11} = \sigma_{22} = \frac{\nu}{1-\nu}\sigma_{33} = \frac{0{,}3}{0{,}7}(-2) = -0{,}857\ \text{MPa}$$</p>
+            <p>Calculamos $\varepsilon_{33} = \frac{1}{E}[\sigma_{33} - \nu(\sigma_{11}+\sigma_{22})]$ sustituyendo $\sigma_{11}=\sigma_{22}=\frac{\nu}{1-\nu}\sigma_{33}$:</p>
+            <p>$$\varepsilon_{33} = \frac{\sigma_{33}}{E}\left(1 - \frac{2\nu^2}{1-\nu}\right) = \frac{-2}{2\,000}\left(1 - \frac{2\times 0{,}09}{0{,}7}\right) = -10^{-3}(0{,}7429) = -7{,}429\times 10^{-4}$$</p>
+            <p>La variación de altura es $\Delta h = \varepsilon_{33}\,h = (-7{,}429\times 10^{-4})(30) = -0{,}0223\ \text{mm}$.</p>
+            <p><strong>3. Caso con calentamiento ($\Delta T = +10\,{}^\circ\text{C}$):</strong> ahora $\varepsilon_{11} = \frac{1}{E}[\sigma_{11}(1-\nu) - \nu\sigma_{33}] + \alpha\Delta T = 0$, con $\alpha\Delta T = 20\times 10^{-6}\times 10 = 2{,}0\times 10^{-4}$:</p>
+            <p>$$\sigma_{11} = \sigma_{22} = \frac{\nu\sigma_{33} - E\alpha\Delta T}{1-\nu} = \frac{0{,}3(-2) - 2\,000(2\times 10^{-4})}{0{,}7} = \frac{-1{,}0}{0{,}7} = -1{,}429\ \text{MPa}$$</p>
+            <p>Sustituyendo en $\varepsilon_{33} = \frac{1}{E}[\sigma_{33} - 2\nu\sigma_{11}] + \alpha\Delta T$:</p>
+            <p>$$\varepsilon_{33} = \frac{-2 - 2(0{,}3)(-1{,}429)}{2\,000} + 2{,}0\times 10^{-4} = -5{,}714\times 10^{-4} + 2{,}0\times 10^{-4} = -3{,}714\times 10^{-4}$$</p>
+            <div class="final-answer">$$\text{(a) }\Delta h = -0{,}0223\ \text{mm},\ \sigma_{11}=\sigma_{22}=-0{,}857\ \text{MPa}; \qquad \text{(b) }\Delta h_{+10^\circ\text{C}} = -0{,}0111\ \text{mm}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>El confinamiento lateral <strong>rigidiza</strong> el prisma: en compresión libre bajaría $\Delta h_{\text{libre}} = \frac{-2}{2000}\times 30 = -0{,}030\ \text{mm}$, mientras que confinado solo baja $-0{,}0223\ \text{mm}$ (un $26\,\%$ menos) gracias a la compresión lateral reactiva de las paredes. Al calentarlo, la dilatación lateral impedida aumenta la compresión en las paredes (de $-0{,}857$ a $-1{,}429\ \text{MPa}$), lo que por efecto Poisson empuja el prisma hacia arriba sumándose a la dilatación vertical directa $+\alpha\Delta T$ (efecto neto vertical $\frac{1+\nu}{1-\nu}\alpha\Delta T = 1{,}857\,\alpha\Delta T$).</p>
           </div>
         </div>
       </section>
@@ -320,37 +676,92 @@
       <section id="sec-5">
         <h2 class="sec-title"><span class="sec-num">05</span> Índice de compresibilidad $K$ y desacoplamiento</h2>
 
-        <div class="box box-physics">
-          <div class="box-title">Desacoplamiento perfecto volumen–forma</div>
-          <p>En un material isótropo, el <strong>cambio de volumen</strong> solo depende de la presión media $\sigma_0$ (a través de $K$), mientras que el <strong>cambio de forma</strong> solo depende de la parte desviadora $[s]$ (a través de $G$). Además, como la estabilidad termodinámica exige $K > 0$ y $G > 0$, se deduce el rango físico del coeficiente de Poisson: <strong>$-1 < \nu < 0{,}5$</strong> (cuando $\nu \to 0{,}5$, $K \to \infty$ y el material es incompresible).</p>
-        </div>
+        <p>En el Tema 2 y el Tema 3 descompusimos los tensores de deformación y tensión en una parte <strong>esférica (hidrostática)</strong>, asociada al cambio de volumen, y una parte <strong>desviadora</strong>, asociada al cambio de forma: $[\varepsilon] = [\varepsilon_0] + [e]$ y $[\sigma] = [\sigma_0] + [s]$. En un material elástico lineal isótropo, esta descomposición produce un <strong>desacoplamiento constitutivo total</strong>.</p>
+
+        <p><strong>Deducción de $K$:</strong> sumando las tres ecuaciones normales de la Ley de Hooke sin variación térmica ($\varepsilon_{11}+\varepsilon_{22}+\varepsilon_{33} = \varepsilon_V$ y $\sigma_{11}+\sigma_{22}+\sigma_{33} = 3\sigma_0$):</p>
+        <p>$$\varepsilon_V = \frac{1-2\nu}{E}(\sigma_{11}+\sigma_{22}+\sigma_{33}) = \frac{3(1-2\nu)}{E}\sigma_0 \implies K \equiv \frac{\sigma_0}{\varepsilon_V} = \frac{E}{3(1-2\nu)}$$</p>
+        <p>Restando $[\varepsilon_0] = \frac{[\sigma_0]}{3K}$ de la Ley de Hooke generalizada $[\varepsilon] = -\frac{3\nu}{E}[\sigma_0] + \frac{1+\nu}{E}([\sigma_0]+[s])$ se obtiene directamente $[e] = \frac{1+\nu}{E}[s] = \frac{[s]}{2G}$. Por tanto:</p>
 
         <div class="eq-card">
-          <span class="eq-label">Índice de compresibilidad $K$ y ley constitutiva descompuesta</span>
-          $$K = \frac{\sigma_0}{\varepsilon_V} = \frac{E}{3(1-2\nu)}, \qquad \varepsilon_0 = \frac{\sigma_0}{3K}, \qquad e_{ij} = \frac{s_{ij}}{2G}$$
+          <span class="eq-label">Índice de compresibilidad $K$ y ley constitutiva descompuesta (esférica + desviadora)</span>
+          $$K = \frac{\sigma_0}{\varepsilon_V} = \frac{E}{3(1-2\nu)}, \qquad \varepsilon_0 = \frac{\sigma_0}{3K} \iff \sigma_0 = 3K\varepsilon_0, \qquad e_{ij} = \frac{s_{ij}}{2G} \iff s_{ij} = 2Ge_{ij}$$
           $$[\varepsilon] = \frac{[\sigma_0]}{3K} + \frac{[s]}{2G} + \alpha\Delta T[I], \qquad\qquad [\sigma] = 3K[\varepsilon_0] + 2G[e] - 3K\alpha\Delta T[I]$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">Desacoplamiento perfecto volumen–forma y demostración de $-1 < \nu < 0{,}5$</div>
+          <p>En un material isótropo, el <strong>cambio de volumen</strong> ($\varepsilon_V = 3\varepsilon_0$) solo depende de la tensión media $\sigma_0$ (controlado por $K$) y de la temperatura $\Delta T$, mientras que el <strong>cambio de forma</strong> ($[e]$) solo depende de la parte desviadora $[s]$ (controlado por $G$).</p>
+          <p>Por el 2.º Principio de la Termodinámica, la densidad de energía de deformación $E_\varepsilon^* = \frac{\sigma_0^2}{2K} + \frac{1}{4G}[s]:[s]$ debe ser <strong>estrictamente positiva</strong> para cualquier estado tensional no nulo. Como podemos imponer un estado puramente hidrostático ($[s]=[0] \implies K > 0$) o puramente desviador ($\sigma_0 = 0 \implies G > 0$), resulta obligatorio:</p>
+          <p>$$K = \frac{E}{3(1-2\nu)} > 0 \implies 1 - 2\nu > 0 \implies \nu < 0{,}5; \qquad G = \frac{E}{2(1+\nu)} > 0 \implies 1 + \nu > 0 \implies \nu > -1$$</p>
+          <p>De aquí surge el rango termodinámico universal para todo material elástico lineal isótropo: <strong>$-1 < \nu < 0{,}5$</strong>.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rango de $\nu$</th>
+                <th>Relación entre $K, G, E$</th>
+                <th>Comportamiento físico y ejemplos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$-1 < \nu < 0$</td>
+                <td>$G > E/2$, $K < E/3$</td>
+                <td><strong>Materiales auxéticos</strong> (espumas reentrantes, metamateriales): al estirarlos se <em>ensanchan</em> lateralmente.</td>
+              </tr>
+              <tr>
+                <td>$\nu \approx 0$</td>
+                <td>$G \approx E/2$, $K \approx E/3$, $\lambda \approx 0$</td>
+                <td><strong>Corcho:</strong> casi sin efecto Poisson (por eso entra en el cuello de una botella sin expandirse lateralmente).</td>
+              </tr>
+              <tr>
+                <td>$0{,}15 \le \nu \le 0{,}25$</td>
+                <td>$K \approx (0{,}48\text{–}0{,}67)E$</td>
+                <td>Hormigón ($\nu\approx 0{,}15\text{–}0{,}20$), vidrio y cerámicos técnicos ($\nu\approx 0{,}22$).</td>
+              </tr>
+              <tr>
+                <td>$0{,}28 \le \nu \le 0{,}35$</td>
+                <td>$K \approx (0{,}76\text{–}1{,}11)E$, $G \approx 0{,}38E$</td>
+                <td>Metales estructurales: acero ($\nu\approx 0{,}30$), aluminio ($\nu\approx 0{,}33$), cobre ($\nu\approx 0{,}34$).</td>
+              </tr>
+              <tr>
+                <td>$\nu \to 0{,}5$</td>
+                <td>$K \to \infty$, $\lambda \to \infty$, $G \to E/3$</td>
+                <td><strong>Materiales casi incompresibles</strong> (goma, elastómeros, tejidos blandos): deforman fácil en forma pero apenas cambian de volumen ($\varepsilon_V \approx 0$).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-exam">
+          <div class="box-title">Atajo térmico con $K$: sólido totalmente confinado</div>
+          <p>Si un cuerpo isótropo está completamente confinado en sus 3 dimensiones ($[\varepsilon]=[0]$, por lo que $[\varepsilon_0]=[0]$ y $[e]=[0]$) y sufre un salto de temperatura $\Delta T$, las ecuaciones de Lamé descompuestas dan inmediatamente $[\sigma] = -3K\alpha\Delta T[I]$: aparece una <strong>presión hidrostática pura</strong> $\sigma_0 = -3K\alpha\Delta T$ (sin tensiones tangenciales ni desviadoras). Cuanto más incompresible sea el material ($\nu \to 0{,}5 \implies K \to \infty$), más extrema es la presión térmica generada.</p>
         </div>
 
         <div class="problem-card">
           <div class="problem-header">
             <span class="problem-badge">Ejercicio</span>
-            <h3>Ejemplo 4.4 — Presión hidrostática sobre un cubo de goma</h3>
+            <h3>Ejemplo 4.5 — Presión hidrostática sobre un cubo de goma</h3>
             <span class="problem-points">Compresibilidad $K$</span>
           </div>
           <div class="statement">
             <div class="block-label">Enunciado</div>
-            <p>Un cubo de goma ($E = 30\ \text{MPa}$, $\nu = 0{,}45$) de lado $100\ \text{mm}$ ($V_0 = 10^6\ \text{mm}^3$) se sumerge bajo una presión hidrostática uniforme $p = 3\ \text{MPa}$ ($\sigma_0 = -3\ \text{MPa}$, $[s]=[0]$). Calcula la variación de volumen $\Delta V$.</p>
+            <p>Un cubo de goma ($E = 30\ \text{MPa}$, $\nu = 0{,}45$) de lado $100\ \text{mm}$ ($V_0 = 10^6\ \text{mm}^3$) se sumerge bajo una presión hidrostática uniforme $p = 3\ \text{MPa}$ ($\sigma_0 = -3\ \text{MPa}$, $[s]=[0]$). Calcula el módulo $K$, la variación de volumen $\Delta V$ y la densidad de energía elástica almacenada $E_\varepsilon^*$.</p>
           </div>
           <div class="solution-body">
             <div class="block-label">Resolución paso a paso</div>
-            <p><strong>1. Módulo de compresibilidad:</strong> $K = \frac{E}{3(1-2\nu)} = \frac{30}{3(1-0{,}90)} = 100\ \text{MPa}$.</p>
-            <p><strong>2. Dilatación cúbica:</strong> $\varepsilon_V = \frac{\sigma_0}{K} = \frac{-3}{100} = -0{,}03$ ($-3\,\%$).</p>
-            <p><strong>3. Variación de volumen:</strong></p>
-            <div class="final-answer">$$\Delta V = \varepsilon_V V_0 = -0{,}03 \times 10^6 = -30\,000\ \text{mm}^3 \quad (\text{sin cambio de forma: } [e]=[0])$$</div>
+            <p><strong>1. Módulo de compresibilidad:</strong> usando $K = \frac{E}{3(1-2\nu)}$, con $E = 30\ \text{MPa}$ y $\nu = 0{,}45$ (datos):</p>
+            <p>$$K = \frac{E}{3(1-2\nu)} = \frac{30}{3(1-0{,}90)} = 100\ \text{MPa}$$</p>
+            <p><strong>2. Dilatación cúbica:</strong> usando $\varepsilon_V = \frac{\sigma_0}{K}$, con $\sigma_0 = -3\ \text{MPa}$ (dato) y $K = 100\ \text{MPa}$ (paso 1):</p>
+            <p>$$\varepsilon_V = \frac{\sigma_0}{K} = \frac{-3}{100} = -0{,}03 \quad (-3\,\%)$$</p>
+            <p><strong>3. Variación de volumen y densidad de energía:</strong> usando $\Delta V = \varepsilon_V V_0$ (con $V_0 = 10^6\ \text{mm}^3$) y $E_\varepsilon^* = \frac{\sigma_0^2}{2K}$ (ya que $[s]=[0] \implies E_{\varepsilon,\text{dist}}^* = 0$):</p>
+            <div class="final-answer">$$\Delta V = -0{,}03 \times 10^6 = -30\,000\ \text{mm}^3, \qquad E_\varepsilon^* = \frac{(-3)^2}{2(100)} = 0{,}045\ \text{MJ/m}^3 \quad ([e]=[0])$$</div>
           </div>
           <div class="explanation-box">
             <div class="block-label">Explicación e interpretación</div>
-            <p>Al ser $\nu = 0{,}45$ cercano a $0{,}5$, la goma es mucho más rígida frente a compresión volumétrica ($K = 100\ \text{MPa}$) que frente a tracción uniaxial ($E = 30\ \text{MPa}$) o cortadura ($G = 10{,}3\ \text{MPa}$).</p>
+            <p>Al ser $\nu = 0{,}45$ cercano a $0{,}5$, la goma es mucho más rígida frente a compresión volumétrica ($K = 100\ \text{MPa}$) que frente a tracción uniaxial ($E = 30\ \text{MPa}$) o cortadura ($G = \frac{30}{2(1{,}45)} = 10{,}34\ \text{MPa}$). Además, al no existir parte desviadora ($[s]=[0]$), el cubo sigue siendo un cubo perfecto más pequeño ($[e]=[0]$) y toda la energía es puramente volumétrica.</p>
           </div>
         </div>
 
@@ -358,11 +769,23 @@
           <h4>Autoevaluación rápida — Tema 4</h4>
           <details>
             <summary>1. ¿Por qué no puede existir un material elástico lineal isótropo con $\nu = 0{,}6$?</summary>
-            <div class="quiz-ans">Porque para $\nu > 0{,}5$, $K = \frac{E}{3(1-2\nu)} < 0$, lo que implicaría que al comprimir hidrostáticamente el material este se expandiría (violando la estabilidad termodinámica y la positividad de la energía de deformación).</div>
+            <div class="quiz-ans">Porque para $\nu > 0{,}5$, $K = \frac{E}{3(1-2\nu)} < 0$, lo que implicaría que al comprimir hidrostáticamente el material este se expandiría (violando la estabilidad termodinámica y la positividad de la energía de deformación $E_\varepsilon^* > 0$).</div>
           </details>
           <details>
             <summary>2. En un material isótropo en elasticidad lineal, ¿pueden las direcciones principales de $[\varepsilon]$ ser distintas a las de $[\sigma]$?</summary>
-            <div class="quiz-ans"><strong>Nunca.</strong> La ley de Hooke expresa $[\varepsilon]$ como combinación lineal de $[\sigma]$ e $[I]$, por lo que ambos tensores comparten exactamente los mismos vectores propios (direcciones principales) y en el mismo orden.</div>
+            <div class="quiz-ans"><strong>Nunca.</strong> La ley de Hooke expresa $[\varepsilon]$ como combinación lineal de $[\sigma]$ e $[I]$, por lo que ambos tensores comparten exactamente los mismos vectores propios (direcciones principales) y en el mismo orden. En materiales ortótropos o anisótropos, en cambio, sí pueden ser distintos.</div>
+          </details>
+          <details>
+            <summary>3. ¿Qué diferencia hay entre el modelo de Maxwell y el de Kelvin–Voigt ante una carga constante aplicada bruscamente?</summary>
+            <div class="quiz-ans">En <strong>Maxwell</strong> (muelle y amortiguador en serie) hay una deformación elástica instantánea seguida de un flujo viscoso lineal ilimitado que deja deformación permanente al descargar. En <strong>Kelvin–Voigt</strong> (muelle y amortiguador en paralelo) no hay deformación instantánea, sino una fluencia exponencial acotada hacia $\sigma_0/E$ que se recupera por completo al retirar la carga.</div>
+          </details>
+          <details>
+            <summary>4. ¿Por qué la matriz de flexibilidad $[C]$ de un material ortótropo tiene 9 constantes independientes y no 12?</summary>
+            <div class="quiz-ans">Porque la existencia del potencial de energía elástica obliga a que $[C]$ sea simétrica, lo que impone las 3 relaciones de reciprocidad $\nu_{12}/E_2 = \nu_{21}/E_1$, $\nu_{13}/E_3 = \nu_{31}/E_1$ y $\nu_{23}/E_3 = \nu_{32}/E_2$, reduciendo las 12 constantes aparentes a $12 - 3 = 9$.</div>
+          </details>
+          <details>
+            <summary>5. Si un prisma de acero se calienta $\Delta T = +50\,{}^\circ\text{C}$ estando apoyado libremente sobre una mesa sin rozamiento, ¿qué tensiones térmicas aparecen?</summary>
+            <div class="quiz-ans"><strong>Ninguna ($[\sigma] = [0]$).</strong> Al ser isótropo, homogéneo y con calentamiento uniforme sin coacciones externas, el cuerpo se dilata libremente ($\varepsilon_{11}=\varepsilon_{22}=\varepsilon_{33}=\alpha\Delta T$, $\varepsilon_{ij}=0$) sin que se generen tensiones internas.</div>
           </details>
         </div>
       </section>
@@ -378,10 +801,12 @@
 
         <div class="summary-grid">
           <div class="sum-box">
-            <h4>1. Energía de deformación</h4>
+            <h4>1. Energía y reología</h4>
             <ul>
+              <li>$P_{\text{ext}}^* = \frac{\mathrm{D}}{\mathrm{D}t}(\frac{1}{2}\rho v^2) + [\sigma]:[\dot{\varepsilon}]$.</li>
               <li>$\mathrm{d}E_\varepsilon^* = [\sigma]:[\mathrm{d}\varepsilon] = [\sigma_0]:[\mathrm{d}\varepsilon_0] + [s]:[\mathrm{d}e]$.</li>
-              <li>Uniaxial lineal: $E_\varepsilon^* = \frac{1}{2}\sigma\varepsilon = \frac{\sigma^2}{2E}$.</li>
+              <li>Lineal: $E_\varepsilon^* = \frac{1}{2}[\sigma]:[\varepsilon] = \frac{\sigma_0^2}{2K} + \frac{1}{4G}[s]:[s]$.</li>
+              <li>Reología: Hooke, Maxwell (serie), Kelvin ($\parallel$), Burger, Bingham.</li>
               <li>Principios: determinismo, acción local, objetividad, termodinámica.</li>
             </ul>
           </div>
@@ -390,23 +815,26 @@
             <ul>
               <li>$[\varepsilon] = -\frac{3\nu}{E}[\sigma_0] + \frac{1+\nu}{E}[\sigma] + \alpha\Delta T[I]$.</li>
               <li>$\varepsilon_{ii} = \frac{1}{E}[\sigma_{ii}-\nu(\sigma_{jj}+\sigma_{kk})]+\alpha\Delta T$; $\varepsilon_{ij}=\frac{\sigma_{ij}}{2G}$.</li>
-              <li>$\Delta T$ no produce cortantes $\varepsilon_{ij}$ en isótropos.</li>
+              <li>Ejes principales de $[\sigma]$ y $[\varepsilon]$ coinciden en igual orden.</li>
+              <li>$\Delta T$ nunca produce $\varepsilon_{ij}$ en isótropos; sin coacción $\Rightarrow [\sigma]=[0]$.</li>
             </ul>
           </div>
           <div class="sum-box">
-            <h4>3. Ecuaciones de Lamé</h4>
+            <h4>3. Lamé y materiales ortótropos</h4>
             <ul>
               <li>$[\sigma] = \lambda\varepsilon_V[I] + 2\mu[\varepsilon] - 3K\alpha\Delta T[I]$.</li>
               <li>$\lambda = \frac{E\nu}{(1+\nu)(1-2\nu)}$; $\mu = G = \frac{E}{2(1+\nu)}$.</li>
-              <li>Ortótropo: 9 constantes independientes ($\frac{\nu_{ij}}{E_j}=\frac{\nu_{ji}}{E_i}$).</li>
+              <li>$E = \mu\frac{3\lambda+2\mu}{\lambda+\mu}$; $\nu = \frac{\lambda}{2(\lambda+\mu)}$.</li>
+              <li>Ortótropo: 9 constantes ($\frac{\nu_{12}}{E_2}=\frac{\nu_{21}}{E_1}$, etc.; 6 ensayos).</li>
             </ul>
           </div>
           <div class="sum-box">
             <h4>4. Compresibilidad $K$ y límites</h4>
             <ul>
-              <li>$K = \frac{\sigma_0}{\varepsilon_V} = \frac{E}{3(1-2\nu)}$; $-1 < \nu < 0{,}5$.</li>
+              <li>$K = \frac{\sigma_0}{\varepsilon_V} = \frac{E}{3(1-2\nu)}$; rango físico: $-1 < \nu < 0{,}5$.</li>
               <li>$[\varepsilon] = \frac{[\sigma_0]}{3K} + \frac{[s]}{2G} + \alpha\Delta T[I]$.</li>
               <li>$[\sigma] = 3K[\varepsilon_0] + 2G[e] - 3K\alpha\Delta T[I]$.</li>
+              <li>$\nu\to 0{,}5 \implies K\to\infty$ (incompresible); confinado: $\sigma_0 = -3K\alpha\Delta T$.</li>
             </ul>
           </div>
         </div>

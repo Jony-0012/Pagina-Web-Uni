@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios — Método de los Nudos 3 (MNudos_3) | Electrotècnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTÈCNIA · EJERCICIOS</span>
+      <h2>Método de los Nudos 3<br/>(MNudos_3)</h2>
+      <p>Preguntas de examen resueltas paso a paso</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Tabla resumen de resultados</a></li>
+      <li><a href="#ej-1">Ejercicio 1 — 31/10/19 Preg. 2</a></li>
+      <li><a href="#ej-2">Ejercicio 2 — 8/1/20 Preg. 6</a></li>
+      <li><a href="#ej-3-no-disp">Ejercicio 3 — 5/11/21 Preg. 3 (no disp.)</a></li>
+      <li><a href="#ej-4">Ejercicio 4 — 21/1/22 Preg. 2</a></li>
+      <li><a href="#ej-5">Ejercicio 5 — 9/4/26 Preg. 1</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotècnia · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Método de los Nudos 3 — Ejercicios de Examen</h1>
+        <p class="doc-subtitle">Recopilación y resolución paso a paso de los ejercicios propuestos al final del tema <strong>MNudos_3</strong>: interpretación de matrices de admitancias, método de los nudos ampliados (MNA) y obtención del equivalente Thévenin desde la matriz inversa $[\boldsymbol{H}]^{-1}$.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de ejercicios y respuestas verificadas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>N.º</th>
+              <th>Examen y pregunta</th>
+              <th>Tema principal</th>
+              <th>Respuesta oficial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#ej-1">Ej. 1</a></td>
+              <td>Parcial 31/10/2019 · Preg. 2</td>
+              <td>Reconstrucción de circuito desde $\boldsymbol{G}^{-1}$</td>
+              <td><strong>a) $8\ \Omega$</strong></td>
+            </tr>
+            <tr>
+              <td><a href="#ej-2">Ej. 2</a></td>
+              <td>Final 8/1/2020 · Preg. 6</td>
+              <td>Lectura de sistema MNA $[\boldsymbol{H}][\boldsymbol{X}] = [\boldsymbol{W}]$</td>
+              <td><strong>a) Càrrega inductiva de $100\ \text{VA}$ i una font de tensió</strong></td>
+            </tr>
+            <tr>
+              <td><a href="#ej-3-no-disp">Ej. 3</a></td>
+              <td>Parcial 5/11/2021 · Preg. 3</td>
+              <td>—</td>
+              <td><em>PDF no disponible en el repositorio</em></td>
+            </tr>
+            <tr>
+              <td><a href="#ej-4">Ej. 4</a></td>
+              <td>Final 21/1/2022 · Preg. 2</td>
+              <td>Tensión de Thévenin desde $[\boldsymbol{H}]^{-1}$ en red trifásica</td>
+              <td><strong>d) $23{,}964\ \text{kV}$</strong></td>
+            </tr>
+            <tr>
+              <td><a href="#ej-5">Ej. 5</a></td>
+              <td>Parcial 9/4/2026 · Preg. 1</td>
+              <td>Identificación de elementos desde $\underline{\boldsymbol{Y}}\,\underline{\boldsymbol{V}} = \underline{\boldsymbol{I}}$</td>
+              <td><strong>d) Hi ha una resistència de $10\ \Omega$</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- EJERCICIO 1: 31/10/19 Preg. 2                             -->
+      <!-- ========================================================= -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Identificación de una resistencia a partir de la ecuación nodal</h3>
+          <span class="problem-points">Parcial 31/10/2019 · Preg. 2 (0,5 p.)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>2. Respecte el circuit que compleix l’expressió següent,</p>
+          <div class="eq-card">
+            $$\begin{pmatrix} e_1 \\ e_2 \\ e_3 \end{pmatrix} = \begin{pmatrix} \frac{1}{2}+\frac{1}{8} & -\frac{1}{2} & 0 \\ -\frac{1}{2} & \frac{1}{2}+\frac{1}{6}+\frac{1}{4} & -\frac{1}{6} \\ 0 & -\frac{1}{6} & \frac{1}{6}+\frac{1}{3} \end{pmatrix}^{-1} \begin{pmatrix} 25 \\ 0 \\ 0 \end{pmatrix}$$
+          </div>
+          <p>indicar el valor de la resistència que es troba en paral·lel amb la font de corrent</p>
+          <ul>
+            <li>a) $8\ \Omega$</li>
+            <li>b) $4\ \Omega$</li>
+            <li>c) $6\ \Omega$</li>
+            <li>d) $3\ \Omega$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Paso 1. Reexpresión en forma directa $\boldsymbol{G}\,\boldsymbol{e} = \boldsymbol{i}$.</strong></p>
+            <p>El sistema dado tiene la forma $\boldsymbol{e} = \boldsymbol{G}^{-1}\boldsymbol{i}$, donde $\boldsymbol{e} = (e_1, e_2, e_3)^T$ es el vector de tensiones nodales respecto del nudo de referencia ($0$), $\boldsymbol{G}$ es la matriz de conductancias nodales y $\boldsymbol{i}$ es el vector de corrientes inyectadas por fuentes independientes. Multiplicando por $\boldsymbol{G}$ a ambos lados:</p>
+            <div class="eq-card">
+              $$\boldsymbol{G}\,\boldsymbol{e} = \boldsymbol{i}$$
+            </div>
+            <p>donde, por lectura directa del vector columna de la derecha en el enunciado, las inyecciones de corriente son:</p>
+            <div class="eq-card">
+              $$i_1 = 25\ \text{A}, \qquad i_2 = 0\ \text{A}, \qquad i_3 = 0\ \text{A}$$
+            </div>
+            <p>Esto significa que existe una única fuente ideal de corriente de $J = 25\ \text{A}$ conectada entre el <strong>nudo de referencia ($0$) y el nudo $1$</strong> (inyectando corriente hacia el nudo $1$). Por tanto, la resistencia en paralelo con la fuente de corriente es precisamente la resistencia $R_{10}$ conectada directamente entre el nudo $1$ y la referencia ($0$).</p>
+
+            <p><strong>Paso 2. Reglas de lectura de la matriz de conductancias $\boldsymbol{G}$.</strong></p>
+            <p>En un circuito puramente resistivo sin fuentes dependientes:</p>
+            <ul>
+              <li>Cada elemento fuera de la diagonal principal es el negativo de la conductancia conectada entre los nudos $i$ y $j$:
+                $$G_{ij} = -g_{ij} = -\frac{1}{R_{ij}} \quad (i \neq j)$$
+              </li>
+              <li>Cada elemento de la diagonal principal es la suma de todas las conductancias conectadas al nudo $i$ (tanto la que va a referencia, $g_{i0}$, como las que conectan con otros nudos $j \neq i$):
+                $$G_{ii} = g_{i0} + \sum_{j \neq i} g_{ij} \implies g_{i0} = G_{ii} + \sum_{j \neq i} G_{ij}$$
+              </li>
+            </ul>
+
+            <p><strong>Paso 3. Cálculo de $g_{10}$ y $R_{10}$ (y reconstrucción completa para comprobar).</strong></p>
+            <p>Tomando los coeficientes de la fila $1$ de la matriz $\boldsymbol{G}$ del enunciado ($G_{11} = \frac{1}{2}+\frac{1}{8}\ \text{S}$, $G_{12} = -\frac{1}{2}\ \text{S}$, $G_{13} = 0$):</p>
+            <div class="eq-card">
+              $$g_{10} = G_{11} + G_{12} + G_{13} = \left(\frac{1}{2} + \frac{1}{8}\right) + \left(-\frac{1}{2}\right) + 0 = \frac{1}{8}\ \text{S}$$
+            </div>
+            <p>Invirtiendo la conductancia obtenemos la resistencia buscada:</p>
+            <div class="eq-card">
+              $$R_{10} = \frac{1}{g_{10}} = \frac{1}{1/8\ \text{S}} = 8\ \Omega$$
+            </div>
+            <p>Como comprobación adicional, el resto de ramas del circuito son: $R_{12} = 2\ \Omega$ (de $G_{12} = -1/2$), $R_{23} = 6\ \Omega$ (de $G_{23} = -1/6$), $R_{20} = 4\ \Omega$ (de $g_{20} = G_{21}+G_{22}+G_{23} = 1/4$) y $R_{30} = 3\ \Omega$ (de $g_{30} = G_{31}+G_{32}+G_{33} = 1/3$).</p>
+
+            <figure>
+              <svg viewBox="0 0 580 215" width="580" height="215" role="img" aria-label="Circuito reconstruido del Ejercicio 1">
+                <!-- Nudo de referencia inferior -->
+                <line x1="60" y1="175" x2="520" y2="175" stroke="#1e293b" stroke-width="2"/>
+                <!-- Símbolo masa en centro -->
+                <line x1="290" y1="175" x2="290" y2="190" stroke="#1e293b" stroke-width="2"/>
+                <line x1="276" y1="190" x2="304" y2="190" stroke="#1e293b" stroke-width="2"/>
+                <line x1="281" y1="196" x2="299" y2="196" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="286" y1="202" x2="294" y2="202" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="312" y="196" font-size="12" fill="#475569" font-family="sans-serif">Ref. (0)</text>
+
+                <!-- Fuente de corriente 25 A en nudo 1 -->
+                <line x1="60" y1="175" x2="60" y2="132" stroke="#1e293b" stroke-width="2"/>
+                <circle cx="60" cy="112" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <line x1="60" y1="124" x2="60" y2="100" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="60,96 55,105 65,105" fill="#0f172a"/>
+                <line x1="60" y1="92" x2="60" y2="50" stroke="#1e293b" stroke-width="2"/>
+                <line x1="60" y1="50" x2="155" y2="50" stroke="#1e293b" stroke-width="2"/>
+                <text x="14" y="116" font-size="13" font-weight="600" fill="#0f172a" font-family="sans-serif">25 A</text>
+
+                <!-- Nudo 1 -->
+                <circle cx="155" cy="50" r="4" fill="#2563eb"/>
+                <text x="148" y="34" font-size="13" font-weight="700" fill="#2563eb" font-family="sans-serif">e₁</text>
+
+                <!-- R10 = 8 Ohm (destacada) -->
+                <line x1="155" y1="50" x2="155" y2="82" stroke="#dc2626" stroke-width="2.2"/>
+                <rect x="145" y="82" width="20" height="60" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2" rx="2"/>
+                <line x1="155" y1="142" x2="155" y2="175" stroke="#dc2626" stroke-width="2.2"/>
+                <text x="172" y="116" font-size="13" font-weight="700" fill="#dc2626" font-family="sans-serif">8 Ω</text>
+
+                <!-- R12 = 2 Ohm -->
+                <line x1="155" y1="50" x2="215" y2="50" stroke="#1e293b" stroke-width="2"/>
+                <rect x="215" y="40" width="60" height="20" fill="#f8fafc" stroke="#1e293b" stroke-width="2" rx="2"/>
+                <line x1="275" y1="50" x2="335" y2="50" stroke="#1e293b" stroke-width="2"/>
+                <text x="234" y="32" font-size="13" fill="#0f172a" font-family="sans-serif">2 Ω</text>
+
+                <!-- Nudo 2 -->
+                <circle cx="335" cy="50" r="4" fill="#2563eb"/>
+                <text x="328" y="34" font-size="13" font-weight="700" fill="#2563eb" font-family="sans-serif">e₂</text>
+
+                <!-- R20 = 4 Ohm -->
+                <line x1="335" y1="50" x2="335" y2="82" stroke="#1e293b" stroke-width="2"/>
+                <rect x="325" y="82" width="20" height="60" fill="#f8fafc" stroke="#1e293b" stroke-width="2" rx="2"/>
+                <line x1="335" y1="142" x2="335" y2="175" stroke="#1e293b" stroke-width="2"/>
+                <text x="352" y="116" font-size="13" fill="#0f172a" font-family="sans-serif">4 Ω</text>
+
+                <!-- R23 = 6 Ohm -->
+                <line x1="335" y1="50" x2="395" y2="50" stroke="#1e293b" stroke-width="2"/>
+                <rect x="395" y="40" width="60" height="20" fill="#f8fafc" stroke="#1e293b" stroke-width="2" rx="2"/>
+                <line x1="455" y1="50" x2="520" y2="50" stroke="#1e293b" stroke-width="2"/>
+                <text x="414" y="32" font-size="13" fill="#0f172a" font-family="sans-serif">6 Ω</text>
+
+                <!-- Nudo 3 -->
+                <circle cx="520" cy="50" r="4" fill="#2563eb"/>
+                <text x="513" y="34" font-size="13" font-weight="700" fill="#2563eb" font-family="sans-serif">e₃</text>
+
+                <!-- R30 = 3 Ohm -->
+                <line x1="520" y1="50" x2="520" y2="82" stroke="#1e293b" stroke-width="2"/>
+                <rect x="510" y="82" width="20" height="60" fill="#f8fafc" stroke="#1e293b" stroke-width="2" rx="2"/>
+                <line x1="520" y1="142" x2="520" y2="175" stroke="#1e293b" stroke-width="2"/>
+                <text x="537" y="116" font-size="13" fill="#0f172a" font-family="sans-serif">3 Ω</text>
+              </svg>
+              <figcaption>Figura 1. Circuito resistivo reconstruido a partir de la matriz de conductancias $\boldsymbol{G}$; en rojo se destaca $R_{10} = 8\ \Omega$, en paralelo con la fuente de corriente de $25\ \text{A}$.</figcaption>
+            </figure>
+
+            <div class="final-answer">
+              Opción correcta: <strong>a) $8\ \Omega$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Clave conceptual:</strong> En la matriz de conductancias (o admitancias) del método de los nudos, la suma de todos los elementos de la fila $i$ cancela automáticamente las ramas que conectan el nudo $i$ con otros nudos, dejando exactamente la conductancia conectada entre el nudo $i$ y el nudo de referencia ($g_{i0}$).</p>
+          <p><strong>Trampa típica de examen:</strong> Confundir la resistencia en paralelo con la fuente ($R_{10} = 8\ \Omega$) con las resistencias a referencia de otros nudos ($4\ \Omega$ en el nudo $2$ o $3\ \Omega$ en el nudo $3$) o con una resistencia entre nudos ($6\ \Omega$ entre $2$ y $3$). Por eso siempre hay que mirar primero en qué fila del vector $\boldsymbol{i}$ está la fuente de corriente.</p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- EJERCICIO 2: 8/1/20 Preg. 6                               -->
+      <!-- ========================================================= -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Interpretación de un sistema MNA con carga PQ, bobinas acopladas y fuente de tensión</h3>
+          <span class="problem-points">Final 8/1/2020 · Preg. 6 (0,2 p.)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>6. Respecte del circuit que compleix l’expressió</p>
+          <div class="eq-card">
+            $$[\boldsymbol{H}][\boldsymbol{X}] = [\boldsymbol{W}]$$
+          </div>
+          <p>on</p>
+          <div class="eq-card">
+            $$[\boldsymbol{H}] = \begin{bmatrix} \frac{1}{2}+\frac{1}{8} & -\frac{1}{2} & 0 & 0 & 1 & 0 \\ -\frac{1}{2} & \frac{1}{2}+\frac{1}{6}+\frac{1}{4} & -\frac{1}{6} & 1 & 0 & 1 \\ 0 & -\frac{1}{6} & \frac{1}{6}+\frac{1}{3} & -1 & 0 & 0 \\ 0 & 1 & -1 & -j2 & -j2 & 0 \\ 1 & 0 & 0 & -j2 & -j8 & 0 \\ 0 & 1 & 0 & 0 & 0 & 0 \end{bmatrix}$$
+          </div>
+          <div class="eq-card">
+            $$[\boldsymbol{X}] = \begin{bmatrix} \underline{v}_1 \\ \underline{v}_2 \\ \underline{v}_3 \\ \underline{i}_1 \\ \underline{i}_2 \\ \underline{i}_3 \end{bmatrix}, \qquad [\boldsymbol{W}] = \begin{bmatrix} 25\angle 0^\circ \\ 0 \\ -\dfrac{80 - j60}{\underline{v}_3^*} \\ 0 \\ 0 \\ 10\angle 45^\circ \end{bmatrix},$$
+          </div>
+          <p>indicar la resposta correcta:</p>
+          <ul>
+            <li>a) hi ha una càrrega inductiva de $100\ \text{VA}$ i una font de tensió.</li>
+            <li>b) hi ha una càrrega de $80\ \text{VA}$ i dues inductàncies acoblades amb $X_m = 2\ \Omega$.</li>
+            <li>c) hi ha $3$ inductàncies acoblades amb $X_m = 2\ \Omega$.</li>
+            <li>d) hi ha dues fonts de corrent i una càrrega capacitiva de $100\ \text{VA}$.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p>El sistema $[\boldsymbol{H}][\boldsymbol{X}] = [\boldsymbol{W}]$ corresponde al <strong>Método de los Nudos Ampliados (MNA)</strong> de dimensión $6 \times 6$, con $3$ tensiones nodales ($\underline{v}_1, \underline{v}_2, \underline{v}_3$) y $3$ corrientes de rama adicionales ($\underline{i}_1, \underline{i}_2, \underline{i}_3$). Inspeccionamos cada bloque de ecuaciones:</p>
+
+            <p><strong>1. Inyecciones en los nudos (filas $1$ a $3$ del vector $[\boldsymbol{W}]$).</strong></p>
+            <ul>
+              <li><strong>Nudo $1$ (fila $1$):</strong> $W_1 = 25\angle 0^\circ\ \text{A}$ indica que hay <strong>una sola fuente ideal de corriente</strong> de $25\angle 0^\circ\ \text{A}$ inyectando corriente en el nudo $1$.</li>
+              <li><strong>Nudo $3$ (fila $3$):</strong> Una carga de potencia compleja constante $\underline{S}_k = P_k + jQ_k$ conectada al nudo $k$ absorbe una corriente $\underline{I}_k = \left(\frac{\underline{S}_k}{\underline{v}_k}\right)^* = \frac{\underline{S}_k^*}{\underline{v}_k^*}$, por lo que aparece en el vector de inyecciones $[\boldsymbol{W}]$ con signo negativo:
+                $$W_3 = -\frac{\underline{S}_3^*}{\underline{v}_3^*} = -\frac{P_3 - jQ_3}{\underline{v}_3^*}$$
+                Comparando con el enunciado, $W_3 = -\dfrac{80 - j60}{\underline{v}_3^*}$, se identifica directamente:
+                $$\underline{S}_3^* = 80 - j60\ \text{VA} \implies \underline{S}_3 = 80 + j60\ \text{VA}$$
+                Por tanto, $P_3 = 80\ \text{W}$ y $Q_3 = +60\ \text{var} > 0$, lo que significa que la carga es <strong>inductiva</strong>. Su potencia aparente es:
+                $$S_3 = \sqrt{P_3^2 + Q_3^2} = \sqrt{80^2 + 60^2} = \sqrt{6400 + 3600} = 100\ \text{VA}$$
+              </li>
+            </ul>
+
+            <p><strong>2. Ecuaciones adicionales de rama (filas $4$, $5$ y $6$).</strong></p>
+            <ul>
+              <li><strong>Filas $4$ y $5$ (inductancias acopladas):</strong> Desarrollando el producto matricial con $[\boldsymbol{X}]$:
+                $$\begin{aligned}
+                  \underline{v}_2 - \underline{v}_3 - j2\,\underline{i}_1 - j2\,\underline{i}_2 &= 0 \implies \underline{v}_2 - \underline{v}_3 = j2\,\underline{i}_1 + j2\,\underline{i}_2 \\
+                  \underline{v}_1 - j2\,\underline{i}_1 - j8\,\underline{i}_2 &= 0 \implies \underline{v}_1 = j2\,\underline{i}_1 + j8\,\underline{i}_2
+                \end{aligned}$$
+                Estas dos ecuaciones describen exactamente <strong>dos inductancias acopladas magnéticamente</strong>: una de reactancia propia $X_1 = 2\ \Omega$ entre los nudos $2$ y $3$, otra de reactancia propia $X_2 = 8\ \Omega$ entre el nudo $1$ y referencia, con reactancia mutua $X_m = 2\ \Omega$.
+              </li>
+              <li><strong>Fila $6$ (fuente ideal de tensión):</strong> El producto de la fila $6$ por $[\boldsymbol{X}]$ igualado a $W_6$ da:
+                $$\begin{bmatrix} 0 & 1 & 0 & 0 & 0 & 0 \end{bmatrix}[\boldsymbol{X}] = 10\angle 45^\circ \implies \underline{v}_2 = 10\angle 45^\circ\ \text{V}$$
+                Se trata de <strong>una fuente ideal de tensión</strong> de valor $10\angle 45^\circ\ \text{V}$ conectada entre el nudo $2$ y la referencia, cuya corriente asociada es $\underline{i}_3$ (que aparece con coeficiente $+1$ en la fila $2$).
+              </li>
+            </ul>
+
+            <p><strong>3. Comprobación de todas las opciones:</strong></p>
+            <ul>
+              <li><strong>a) Correcta:</strong> Hay una carga inductiva de $100\ \text{VA}$ (en el nudo $3$) y una fuente de tensión (en el nudo $2$).</li>
+              <li><strong>b) Incorrecta:</strong> $80\ \text{W}$ es la potencia <em>activa</em>, pero la potencia aparente de la carga es $100\ \text{VA}$, no $80\ \text{VA}$.</li>
+              <li><strong>c) Incorrecta:</strong> Solo hay $2$ inductancias acopladas ($\underline{i}_1, \underline{i}_2$), no $3$ (la corriente $\underline{i}_3$ pertenece a la fuente de tensión).</li>
+              <li><strong>d) Incorrecta:</strong> Solo hay $1$ fuente de corriente (en el nudo $1$) y la carga es inductiva ($Q_3 = +60\ \text{var}$), no capacitiva.</li>
+            </ul>
+
+            <div class="final-answer">
+              Opción correcta: <strong>a) hi ha una càrrega inductiva de $100\ \text{VA}$ i una font de tensió.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Clave conceptual:</strong> En el método de los nudos ampliados (MNA), cada elemento que no admite representación directa como admitancia (fuentes ideales de tensión, bobinas acopladas, fuentes controladas) añade una columna de corriente y una fila con su ecuación constitutiva. Las cargas de potencia constante ($P, Q$) se introducen en $[\boldsymbol{W}]$ como inyecciones de corriente $-\underline{S}_k^*/\underline{v}_k^*$.</p>
+          <p><strong>Trampa típica de examen:</strong> Olvidar el <strong>conjugado</strong> en $\underline{S}_k^* = P_k - jQ_k$ y concluir erróneamente que el signo $-j60$ del numerador implica una carga capacitiva. Como la corriente absorbida es $\underline{I} = (\underline{S}/\underline{V})^* = (P - jQ)/\underline{V}^*$, un signo menos delante de $jQ$ en el numerador corresponde a $Q > 0$ (carga inductiva).</p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- EJERCICIO 3 (NO DISPONIBLE): 5/11/21 Preg. 3              -->
+      <!-- ========================================================= -->
+      <section id="ej-3-no-disp">
+        <div class="box box-update">
+          <div class="box-title">Ejercicio 3 — Examen parcial 5/11/2021 · Preg. 3 (no disponible)</div>
+          <p>El archivo correspondiente al examen parcial del 5/11/2021 (<code>2021-2022 Q1 Parcial Electrotecnia.pdf</code>) <strong>no está disponible actualmente</strong> en la carpeta <code>electrotecnia/examens/parcials/</code> del repositorio. Por este motivo no se incluye la transcripción ni la resolución de la <strong>Preg. 3 del 5/11/21</strong> en este documento; se añadirá en cuanto se incorpore el PDF original.</p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- EJERCICIO 4: 21/1/22 Preg. 2                              -->
+      <!-- ========================================================= -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Tensión de Thévenin en un nudo a partir de la matriz inversa $[\boldsymbol{H}]^{-1}$</h3>
+          <span class="problem-points">Final 21/1/2022 · Preg. 2 (0,2 p.)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>2. A la Figura 1a es representa l’expressió corresponent al mètode dels nusos per una xarxa de distribució trifàsica. Determina la tensió de Thévenin al nus 4.</p>
+          <div class="eq-card">
+            $$\begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{V}_3 \\ \underline{V}_4 \\ \underline{V}_5 \\ \underline{I}_g \end{pmatrix} = \begin{pmatrix} 0 & 0 & 0 & 0 & 0 & 1 \\ 0 & j0{,}08 & j0{,}06 & j0{,}04 & j0{,}02 & 1 \\ 0 & j0{,}06 & j0{,}12 & j0{,}08 & j0{,}04 & 1 \\ 0 & j0{,}04 & j0{,}08 & j0{,}12 & j0{,}06 & 1 \\ 0 & j0{,}02 & j0{,}04 & j0{,}06 & j0{,}08 & 1 \\ 1 & 1 & 1 & 1 & 1 & 0 \end{pmatrix} \begin{pmatrix} 0 \\ -2500\angle -10^\circ \\ 0 \\ 0 \\ -1500\angle -3^\circ \\ \dfrac{24000}{\sqrt{3}} \end{pmatrix}$$
+          </div>
+          <p><em>(Figura 1a: Equació resultant del mètode dels nusos per una xarxa elèctrica.)</em></p>
+          <ul>
+            <li>a) $23{,}940\ \text{kV}$</li>
+            <li>b) $23{,}952\ \text{kV}$</li>
+            <li>c) $23{,}932\ \text{kV}$</li>
+            <li>d) $23{,}964\ \text{kV}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Paso 1. Identificación del modelo trifásico y condición de circuito abierto.</strong></p>
+            <p>La ecuación corresponde al equivalente monofásico fase-neutro de una red trifásica equilibrada: el generador en el nudo $1$ impone la tensión simple (fase-neutro) $\underline{V}_g = \frac{24\,000}{\sqrt{3}}\ \text{V}$, las corrientes del vector derecho están en amperios y los elementos de la matriz $[\boldsymbol{H}]^{-1}$ en ohmios.</p>
+            <p>Observando la 4.ª componente del vector de la derecha, el consumo en el nudo $4$ es nulo ($-\underline{I}_4 = 0$). Es decir, <strong>el nudo $4$ ya está en vacío (circuito abierto)</strong>, por lo que su tensión fase-neutro $\underline{V}_4$ coincide directamente con la tensión de Thévenin de fase $\underline{V}_{\text{th},4}$.</p>
+
+            <p><strong>Paso 2. Fórmula simbólica a partir de la fila $4$ de $[\boldsymbol{H}]^{-1}$.</strong></p>
+            <p>Multiplicando la fila $4$ de $[\boldsymbol{H}]^{-1}$ por el vector de excitaciones $[\boldsymbol{W}]$:</p>
+            <div class="eq-card">
+              $$\underline{V}_{\text{th},4} = \underline{V}_4 = H^{-1}_{42}(-\underline{I}_2) + H^{-1}_{45}(-\underline{I}_5) + H^{-1}_{46}\,\underline{V}_g$$
+            </div>
+            <p>De la Figura 1a leemos directamente los valores: $H^{-1}_{42} = j0{,}04\ \Omega$, $H^{-1}_{45} = j0{,}06\ \Omega$, $H^{-1}_{46} = 1$, $-\underline{I}_2 = -2500\angle -10^\circ\ \text{A}$, $-\underline{I}_5 = -1500\angle -3^\circ\ \text{A}$ y $\underline{V}_g = \frac{24\,000}{\sqrt{3}}\angle 0^\circ\ \text{V}$.</p>
+
+            <p><strong>Paso 3. Sustitución numérica y paso a forma binómica.</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+                H^{-1}_{42}(-\underline{I}_2) &= -j0{,}04 \cdot (2500\angle -10^\circ) = 100\angle -100^\circ = -17{,}365 - j98{,}481\ \text{V} \\
+                H^{-1}_{45}(-\underline{I}_5) &= -j0{,}06 \cdot (1500\angle -3^\circ) = 90\angle -93^\circ = -4{,}710 - j89{,}877\ \text{V} \\
+                H^{-1}_{46}\,\underline{V}_g &= \frac{24\,000}{\sqrt{3}} = 13\,856{,}406\ \text{V}
+              \end{aligned}$$
+            </div>
+            <p>Sumando las partes reales e imaginarias:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+                \underline{V}_{\text{th},4} &= (13\,856{,}406 - 17{,}365 - 4{,}710) + j(-98{,}481 - 89{,}877) \\
+                &= 13\,834{,}331 - j188{,}358\ \text{V} = 13\,835{,}613\angle -0{,}78^\circ\ \text{V}
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Paso 4. Conversión a tensión de línea de Thévenin.</strong></p>
+            <p>En redes trifásicas, la tensión de Thévenin se expresa habitualmente como tensión compuesta (de línea), $U_{\text{th},4} = \sqrt{3}\,|\underline{V}_{\text{th},4}|$:</p>
+            <div class="eq-card">
+              $$U_{\text{th},4} = \sqrt{3} \cdot 13\,835{,}613\ \text{V} = 23\,964{,}0\ \text{V} = 23{,}964\ \text{kV}$$
+            </div>
+
+            <div class="final-answer">
+              Opción correcta: <strong>d) $23{,}964\ \text{kV}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Clave conceptual:</strong> Cuando el enunciado ya entrega la matriz inversa ampliada $[\boldsymbol{H}]^{-1}$, hallar el equivalente Thévenin visto desde cualquier nudo $k$ es inmediato: $\underline{V}_{\text{th},k}$ se obtiene multiplicando la fila $k$ por $[\boldsymbol{W}]$ imponiendo $\underline{I}_k = 0$ (aquí ya era nula), y la impedancia de Thévenin se lee directamente en el elemento diagonal $\underline{Z}_{\text{th},k} = H^{-1}_{kk}$ (en este caso, $\underline{Z}_{\text{th},4} = j0{,}12\ \Omega$).</p>
+          <p><strong>Trampas típicas de examen:</strong></p>
+          <ul>
+            <li>Olvidar el factor $\sqrt{3}$ al pasar de la tensión fase-neutro $\underline{V}_4$ a la tensión de línea $U_{\text{th},4}$.</li>
+            <li>Equivocarse en el signo de $-j = 1\angle -90^\circ$ al multiplicar $-j0{,}04 \cdot (2500\angle -10^\circ) = 100\angle -100^\circ$, lo que invierte la pequeña caída de tensión resistiva equivalente y lleva a los distractores a), b) o c).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- EJERCICIO 5: 9/4/26 Preg. 1                               -->
+      <!-- ========================================================= -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 5</span>
+          <h3>Identificación de componentes desde la matriz de admitancias complejas</h3>
+          <span class="problem-points">Parcial 9/4/2026 · Preg. 1 (0,667 p.)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>1. Després d’aplicar el mètode dels nusos a un circuit s’ha obtingut l’equació mostrada a la Figura 5. Quina és l’afirmació correcta?</p>
+          <div class="eq-card">
+            $$\begin{pmatrix} 0{,}5 - j0{,}05 & j0{,}25 & -j0{,}2 \\ j0{,}25 & 0{,}3 - j0{,}25 & -0{,}1 \\ -j0{,}2 & -0{,}1 & 0{,}35 + j0{,}2 \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{V}_3 \end{pmatrix} = \begin{pmatrix} -j100 \\ j100 \\ 0 \end{pmatrix}$$
+          </div>
+          <p><em>(Figura 5: Equació 5.)</em></p>
+          <ul>
+            <li>a) Hi ha una bobina de reactància $5\ \Omega$</li>
+            <li>b) Hi ha un condensador de reactància $4\ \Omega$</li>
+            <li>c) Hi ha una resistència de $6\ \Omega$</li>
+            <li>d) Hi ha una resistència de $10\ \Omega$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Paso 1. Reglas de lectura de la matriz de admitancias $\underline{\boldsymbol{Y}}$.</strong></p>
+            <p>En la ecuación nodal $\underline{\boldsymbol{Y}}\,\underline{\boldsymbol{V}} = \underline{\boldsymbol{I}}$, para un circuito pasivo sin acoplamientos ni fuentes dependientes:</p>
+            <ul>
+              <li>La admitancia de la rama conectada entre dos nudos distintos $i$ y $j$ es el opuesto del elemento fuera de la diagonal:
+                $$\underline{y}_{ij} = -\underline{Y}_{ij} \implies \underline{Z}_{ij} = \frac{1}{\underline{y}_{ij}} = -\frac{1}{\underline{Y}_{ij}} \quad (i \neq j)$$
+              </li>
+              <li>La admitancia conectada entre el nudo $i$ y el nudo de referencia ($0$) es la suma de todos los elementos de la fila $i$:
+                $$\underline{y}_{i0} = \underline{Y}_{ii} + \sum_{j \neq i} \underline{Y}_{ij} \implies \underline{Z}_{i0} = \frac{1}{\underline{y}_{i0}}$$
+              </li>
+            </ul>
+
+            <p><strong>Paso 2. Ramas entre nudos (elementos fuera de la diagonal).</strong></p>
+            <p>Leyendo $\underline{Y}_{12} = j0{,}25\ \text{S}$, $\underline{Y}_{13} = -j0{,}2\ \text{S}$ y $\underline{Y}_{23} = -0{,}1\ \text{S}$ de la Figura 5:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+                \underline{y}_{12} &= -\underline{Y}_{12} = -j0{,}25\ \text{S} &\implies \underline{Z}_{12} &= \frac{1}{-j0{,}25} = +j4\ \Omega \quad (\text{bobina, } X_L = 4\ \Omega) \\
+                \underline{y}_{13} &= -\underline{Y}_{13} = +j0{,}2\ \text{S} &\implies \underline{Z}_{13} &= \frac{1}{j0{,}2} = -j5\ \Omega \quad (\text{condensador, } X_C = 5\ \Omega) \\
+                \underline{y}_{23} &= -\underline{Y}_{23} = +0{,}1\ \text{S} &\implies \underline{Z}_{23} &= \frac{1}{0{,}1} = 10\ \Omega \quad (\text{resistencia, } R_{23} = 10\ \Omega)
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Paso 3. Ramas a referencia (suma de cada fila).</strong></p>
+            <p>Para comprobar si existe alguna resistencia de $6\ \Omega$ u otro elemento conectado a masa, calculamos $\underline{y}_{i0}$ para los tres nudos:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+                \underline{y}_{10} &= (0{,}5 - j0{,}05) + j0{,}25 - j0{,}2 = 0{,}5\ \text{S} &\implies \underline{Z}_{10} &= \frac{1}{0{,}5} = 2\ \Omega \\
+                \underline{y}_{20} &= j0{,}25 + (0{,}3 - j0{,}25) - 0{,}1 = 0{,}2\ \text{S} &\implies \underline{Z}_{20} &= \frac{1}{0{,}2} = 5\ \Omega \\
+                \underline{y}_{30} &= -j0{,}2 - 0{,}1 + (0{,}35 + j0{,}2) = 0{,}25\ \text{S} &\implies \underline{Z}_{30} &= \frac{1}{0{,}25} = 4\ \Omega
+              \end{aligned}$$
+            </div>
+            <p>Además, el vector $\underline{\boldsymbol{I}} = (-j100,\; j100,\; 0)^T\ \text{A}$ corresponde a una fuente de corriente de $\underline{I}_s = j100\ \text{A}$ conectada entre el nudo $1$ y el nudo $2$ (saliendo de $1$ y entrando en $2$).</p>
+
+            <figure>
+              <svg viewBox="0 0 600 245" width="600" height="245" role="img" aria-label="Circuito reconstruido del Ejercicio 5">
+                <!-- Nudo de referencia inferior -->
+                <line x1="80" y1="205" x2="520" y2="205" stroke="#1e293b" stroke-width="2"/>
+                <line x1="300" y1="205" x2="300" y2="220" stroke="#1e293b" stroke-width="2"/>
+                <line x1="286" y1="220" x2="314" y2="220" stroke="#1e293b" stroke-width="2"/>
+                <line x1="291" y1="226" x2="309" y2="226" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="296" y1="232" x2="304" y2="232" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="322" y="226" font-size="12" fill="#475569" font-family="sans-serif">Ref. (0)</text>
+
+                <!-- Rama superior 1-3: Condensador XC = 5 Ohm -->
+                <line x1="110" y1="90" x2="110" y2="28" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="110" y1="28" x2="294" y2="28" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="294" y1="14" x2="294" y2="42" stroke="#1e293b" stroke-width="2.4"/>
+                <line x1="306" y1="14" x2="306" y2="42" stroke="#1e293b" stroke-width="2.4"/>
+                <line x1="306" y1="28" x2="490" y2="28" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="490" y1="28" x2="490" y2="90" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="316" y="20" font-size="12" fill="#0f172a" font-family="sans-serif">−j5 Ω (C)</text>
+
+                <!-- Fuente de corriente j100 A entre nudo 1 y nudo 2 (arriba de la bobina) -->
+                <line x1="110" y1="90" x2="110" y2="60" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="110" y1="60" x2="188" y2="60" stroke="#1e293b" stroke-width="1.6"/>
+                <circle cx="205" cy="60" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <line x1="196" y1="60" x2="213" y2="60" stroke="#0f172a" stroke-width="1.8"/>
+                <polygon points="216,60 208,56 208,64" fill="#0f172a"/>
+                <line x1="220" y1="60" x2="300" y2="60" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="300" y1="60" x2="300" y2="90" stroke="#1e293b" stroke-width="1.6"/>
+                <text x="226" y="54" font-size="11.5" fill="#0f172a" font-family="sans-serif"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="9">s</tspan><tspan dy="-3"> = j100 A</tspan></text>
+
+                <!-- Nudo 1 -->
+                <circle cx="110" cy="90" r="4" fill="#2563eb"/>
+                <text x="86" y="86" font-size="13" font-weight="700" fill="#2563eb" font-family="sans-serif"><tspan text-decoration="underline">V</tspan><tspan dy="3" font-size="10">1</tspan></text>
+
+                <!-- R10 = 2 Ohm -->
+                <line x1="110" y1="90" x2="110" y2="120" stroke="#1e293b" stroke-width="2"/>
+                <rect x="100" y="120" width="20" height="55" fill="#f8fafc" stroke="#1e293b" stroke-width="2" rx="2"/>
+                <line x1="110" y1="175" x2="110" y2="205" stroke="#1e293b" stroke-width="2"/>
+                <text x="126" y="152" font-size="13" fill="#0f172a" font-family="sans-serif">2 Ω</text>
+
+                <!-- Rama 1-2: Bobina XL = 4 Ohm -->
+                <line x1="110" y1="90" x2="165" y2="90" stroke="#1e293b" stroke-width="2"/>
+                <path d="M165,90 Q175,75 185,90 Q195,75 205,90 Q215,75 225,90 Q235,75 245,90" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <line x1="245" y1="90" x2="300" y2="90" stroke="#1e293b" stroke-width="2"/>
+                <text x="178" y="109" font-size="12" fill="#0f172a" font-family="sans-serif">+j4 Ω (L)</text>
+
+                <!-- Nudo 2 -->
+                <circle cx="300" cy="90" r="4" fill="#2563eb"/>
+                <text x="307" y="80" font-size="13" font-weight="700" fill="#2563eb" font-family="sans-serif"><tspan text-decoration="underline">V</tspan><tspan dy="3" font-size="10">2</tspan></text>
+
+                <!-- R20 = 5 Ohm -->
+                <line x1="300" y1="90" x2="300" y2="120" stroke="#1e293b" stroke-width="2"/>
+                <rect x="290" y="120" width="20" height="55" fill="#f8fafc" stroke="#1e293b" stroke-width="2" rx="2"/>
+                <line x1="300" y1="175" x2="300" y2="205" stroke="#1e293b" stroke-width="2"/>
+                <text x="316" y="152" font-size="13" fill="#0f172a" font-family="sans-serif">5 Ω</text>
+
+                <!-- Rama 2-3: Resistencia 10 Ohm (destacada) -->
+                <line x1="300" y1="90" x2="365" y2="90" stroke="#dc2626" stroke-width="2.2"/>
+                <rect x="365" y="80" width="60" height="20" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2" rx="2"/>
+                <line x1="425" y1="90" x2="490" y2="90" stroke="#dc2626" stroke-width="2.2"/>
+                <text x="378" y="72" font-size="13" font-weight="700" fill="#dc2626" font-family="sans-serif">10 Ω</text>
+
+                <!-- Nudo 3 -->
+                <circle cx="490" cy="90" r="4" fill="#2563eb"/>
+                <text x="502" y="86" font-size="13" font-weight="700" fill="#2563eb" font-family="sans-serif"><tspan text-decoration="underline">V</tspan><tspan dy="3" font-size="10">3</tspan></text>
+
+                <!-- R30 = 4 Ohm -->
+                <line x1="490" y1="90" x2="490" y2="120" stroke="#1e293b" stroke-width="2"/>
+                <rect x="480" y="120" width="20" height="55" fill="#f8fafc" stroke="#1e293b" stroke-width="2" rx="2"/>
+                <line x1="490" y1="175" x2="490" y2="205" stroke="#1e293b" stroke-width="2"/>
+                <text x="506" y="152" font-size="13" fill="#0f172a" font-family="sans-serif">4 Ω</text>
+              </svg>
+              <figcaption>Figura 2. Circuito reconstruido a partir de la matriz $\underline{\boldsymbol{Y}}$ del Ejercicio 5; en rojo se destaca la resistencia $R_{23} = 10\ \Omega$ entre los nudos $2$ y $3$.</figcaption>
+            </figure>
+
+            <p><strong>Paso 4. Verificación de las cuatro opciones:</strong></p>
+            <ul>
+              <li><strong>a) Incorrecta:</strong> El elemento de reactancia $5\ \Omega$ (entre los nudos $1$ y $3$) es un <em>condensador</em> ($\underline{Z}_{13} = -j5\ \Omega$), no una bobina.</li>
+              <li><strong>b) Incorrecta:</strong> El elemento de reactancia $4\ \Omega$ (entre los nudos $1$ y $2$) es una <em>bobina</em> ($\underline{Z}_{12} = +j4\ \Omega$), no un condensador.</li>
+              <li><strong>c) Incorrecta:</strong> Las resistencias presentes en el circuito son $2\ \Omega$, $4\ \Omega$, $5\ \Omega$ y $10\ \Omega$; no hay ninguna de $6\ \Omega$.</li>
+              <li><strong>d) Correcta:</strong> Entre los nudos $2$ y $3$ hay una resistencia de $R_{23} = 10\ \Omega$.</li>
+            </ul>
+
+            <div class="final-answer">
+              Opción correcta: <strong>d) Hi ha una resistència de $10\ \Omega$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Clave conceptual:</strong> Al trabajar en régimen permanente sinusoidal (RPS) con admitancias complejas, el signo de la parte imaginaria se invierte dos veces al pasar de impedancia a elemento fuera de la diagonal de $\underline{\boldsymbol{Y}}$:
+          $$\text{Bobina: } \underline{Z}_L = +jX_L \xrightarrow{\text{admitancia}} \underline{y}_L = -j\frac{1}{X_L} \xrightarrow{\text{fuera diagonal } (-\underline{y}_{ij})} \underline{Y}_{ij} = +j\frac{1}{X_L}$$
+          $$\text{Condensador: } \underline{Z}_C = -jX_C \xrightarrow{\text{admitancia}} \underline{y}_C = +j\frac{1}{X_C} \xrightarrow{\text{fuera diagonal } (-\underline{y}_{ij})} \underline{Y}_{ij} = -j\frac{1}{X_C}$$</p>
+          <p><strong>Trampa típica de examen:</strong> Olvidar el signo menos de los términos fuera de la diagonal ($\underline{Y}_{ij} = -\underline{y}_{ij}$) o el cambio de signo al invertir $1/j = -j$. Precisamente las opciones a) y b) están diseñadas para atrapar a quien confunde bobina con condensador al leer $+j0{,}25$ y $-j0{,}2$ fuera de la diagonal.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

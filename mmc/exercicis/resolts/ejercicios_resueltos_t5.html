@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos Tema 5 — Elasticidad Lineal | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EJERCICIOS RESUELTOS</span>
+      <h2>Tema 5<br/>Elasticidad Lineal</h2>
+      <p>Actividades de clase y examen (sin entregables)</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#act-5-2">Activitat 5.2 — Prisma en cavidad rígida (+ térmico)</a></li>
+      <li><a href="#act-5-3">Activitat 5.3 — Columna de hormigón sumergida</a></li>
+      <li><a href="#act-5-3p">Activitat 5.3' — Columna triangular sumergida (Examen)</a></li>
+      <li><a href="#act-5-4">Activitat 5.4 — Funciones de interpolación [N] (1D)</a></li>
+      <li><a href="#act-5-5">Activitat 5.5 — Matrices [B] y [S] (1D)</a></li>
+      <li><a href="#act-5-6">Activitat 5.6 — Matriz de rigidez [Ke] (1D)</a></li>
+      <li><a href="#act-5-7">Activitat 5.7 — Problema elástico MEF de 3 tramos</a></li>
+      <li><a href="#act-5-8">Activitat 5.8 — Llave fija por MEF (Examen)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Problemas Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Ejercicios del Tema 5 — Elasticidad Lineal</h1>
+        <p class="doc-subtitle">Resolución paso a paso de todas las actividades del Tema 5 (<span class="cat-term">Elasticitat Lineal</span>) excluyendo los entregables (11, 12, 13 y 14, disponibles en su documento propio): confinamiento rígido y termoelasticidad, columnas sumergidas bajo peso propio y presión hidrostática, y formulación completa del Método de los Elementos Finitos (MEF) 1D y 2D.</p>
+      </header>
+
+      <!-- ============================================================
+           ACTIVITAT 5.2
+           ============================================================ -->
+      <section id="act-5-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Activitat 5.2 — Prisma en cavidad rígida con carga y calentamiento</h3>
+          <span class="problem-points">Confinamiento 3D · Termoelasticidad · 30 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>El prisma rectangular de base $a \times b$ y altura $h = 3\ \text{cm}$ está alojado en una cavidad de gran rigidez (infinitamente rígida) y comprimido en su cara superior con una presión uniforme de $p = 2\ \text{N/mm}^2$. Se pueden despreciar tanto la fricción de contacto como las fuerzas de volumen.</p>
+          <p><strong>Datos del material:</strong> $E = 2000\ \text{N/mm}^2$, $\nu = 0.3$.</p>
+          <ol type="a">
+            <li>Determinar la variación de altura $\Delta h$ del prisma.</li>
+            <li>¿Qué sucede si el material se calienta $\Delta T = +50^\circ\text{C}$? Datos adicionales: $\alpha = 20 \cdot 10^{-6}\ {}^\circ\text{C}^{-1}$ y $E_{+50^\circ\text{C}} = 1900\ \text{N/mm}^2$.</li>
+          </ol>
+          <figure>
+            <svg viewBox="0 0 460 190" width="100%" style="max-width:440px;display:block;margin:0 auto;">
+              <!-- Cavidad rígida -->
+              <path d="M 80 75 L 140 75 L 140 155 L 270 155 L 270 75 L 330 75 L 330 175 L 80 175 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <!-- Prisma -->
+              <rect x="142" y="75" width="126" height="78" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.8"/>
+              <!-- Presión superior -->
+              <line x1="142" y1="35" x2="268" y2="35" stroke="#dc2626" stroke-width="2"/>
+              <g stroke="#dc2626" stroke-width="1.5">
+                <line x1="150" y1="35" x2="150" y2="70"/><polygon points="150,74 146,66 154,66" fill="#dc2626"/>
+                <line x1="176" y1="35" x2="176" y2="70"/><polygon points="176,74 172,66 180,66" fill="#dc2626"/>
+                <line x1="205" y1="35" x2="205" y2="70"/><polygon points="205,74 201,66 209,66" fill="#dc2626"/>
+                <line x1="234" y1="35" x2="234" y2="70"/><polygon points="234,74 230,66 238,66" fill="#dc2626"/>
+                <line x1="260" y1="35" x2="260" y2="70"/><polygon points="260,74 256,66 264,66" fill="#dc2626"/>
+              </g>
+              <text x="205" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">p = 2 N/mm²</text>
+              <!-- Cota altura -->
+              <line x1="348" y1="75" x2="348" y2="153" stroke="#0f172a" stroke-width="1.2"/>
+              <line x1="342" y1="75" x2="354" y2="75" stroke="#0f172a" stroke-width="1.2"/>
+              <line x1="342" y1="153" x2="354" y2="153" stroke="#0f172a" stroke-width="1.2"/>
+              <text x="360" y="118" font-size="12" fill="#0f172a">h = 30 mm</text>
+              <!-- Ejes -->
+              <line x1="32" y1="155" x2="68" y2="155" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="72,155 64,151 64,159" fill="#0f172a"/>
+              <text x="74" y="159" font-size="12" font-weight="bold">1</text>
+              <line x1="32" y1="155" x2="32" y2="115" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="32,111 28,119 36,119" fill="#0f172a"/>
+              <text x="27" y="106" font-size="12" font-weight="bold">3</text>
+              <text x="205" y="120" text-anchor="middle" font-size="12" fill="#1e3a8a">ε₁₁ = ε₂₂ = 0</text>
+            </svg>
+            <figcaption>Esquema de corte del prisma confinado en la cavidad rígida lisa (sistema de referencia 1–2–3).</figcaption>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Sistema de referencia e hipótesis:</strong> Elegimos los ejes $1$ y $2$ horizontales (paralelos a los lados $a$ y $b$) y el eje $3$ vertical (paralelo a la altura $h = 3\ \text{cm} = 30\ \text{mm}$). El material es elástico lineal e isótropo en pequeñas deformaciones.</p>
+            <ul>
+              <li><strong>Paredes laterales rígidas sin fricción:</strong> impiden cualquier dilatación horizontal ($\varepsilon_{11} = \varepsilon_{22} = 0$) y no transmiten tensiones tangenciales ($\sigma_{12} = \sigma_{13} = \sigma_{23} = 0$).</li>
+              <li><strong>Equilibrio vertical sin fuerzas de volumen ($\mathbf{b}=\mathbf{0}$):</strong> la tensión vertical es uniforme en todo el prisma e igual a la presión aplicada en la cara superior: $\sigma_{33} = -p = -2\ \text{N/mm}^2$ (signo negativo por compresión).</li>
+            </ul>
+
+            <h4>Apartado a) Variación de altura sin cambio de temperatura ($\Delta T = 0$)</h4>
+            <p><strong>Paso 1. Tensiones laterales $\sigma_{11}$ y $\sigma_{22}$ mediante la ley de Hooke generalizada:</strong></p>
+            <p>Escribimos las deformaciones horizontales e imponemos el confinamiento rígido ($\varepsilon_{11} = \varepsilon_{22} = 0$). Por simetría en el plano $1\text{–}2$, $\sigma_{11} = \sigma_{22}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \varepsilon_{11} &= \frac{1}{E}\big[\sigma_{11} - \nu(\sigma_{22} + \sigma_{33})\big] = 0 \\
+              \sigma_{11} - \nu(\sigma_{11} + \sigma_{33}) &= 0 \implies \sigma_{11} = \sigma_{22} = \frac{\nu}{1 - \nu}\,\sigma_{33}
+              \end{aligned}$$
+            </div>
+            <p>Sustituimos los datos del enunciado ($\nu = 0.3$ y $\sigma_{33} = -2\ \text{N/mm}^2$):</p>
+            <div class="eq-card">
+              $$\sigma_{11} = \sigma_{22} = \frac{0.3}{1 - 0.3}(-2) = -\frac{6}{7} \approx -0.857\ \text{N/mm}^2$$
+            </div>
+
+            <p><strong>Paso 2. Deformación vertical $\varepsilon_{33}$ y variación de altura $\Delta h$:</strong></p>
+            <p>Aplicamos la ley de Hooke en dirección $3$ y sustituimos la relación $\sigma_{11} = \sigma_{22} = \frac{\nu}{1-\nu}\sigma_{33}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \varepsilon_{33} &= \frac{1}{E}\big[\sigma_{33} - \nu(\sigma_{11} + \sigma_{22})\big] = \frac{\sigma_{33}}{E}\left(1 - \frac{2\nu^2}{1 - \nu}\right) \\
+              &= \frac{\sigma_{33}}{E}\cdot\frac{(1 + \nu)(1 - 2\nu)}{1 - \nu}
+              \end{aligned}$$
+            </div>
+            <p>Sustituyendo $\sigma_{33} = -2\ \text{N/mm}^2$, $E = 2000\ \text{N/mm}^2$ y $\nu = 0.3$ (datos del enunciado):</p>
+            <div class="eq-card">
+              $$\varepsilon_{33} = \frac{-2}{2000}\cdot\frac{(1 + 0.3)(1 - 0.6)}{1 - 0.3} = -10^{-3}\cdot\frac{0.52}{0.70} = -7.429 \cdot 10^{-4}$$
+            </div>
+            <p>Como la deformación es uniforme en toda la altura $h = 30\ \text{mm}$:</p>
+            <div class="eq-card">
+              $$\Delta h = \varepsilon_{33}\cdot h = (-7.4286 \cdot 10^{-4})(30\ \text{mm}) = -0.02229\ \text{mm} \approx -22.29\ \mu\text{m}$$
+            </div>
+
+            <h4>Apartado b) Efecto del calentamiento $\Delta T = +50^\circ\text{C}$</h4>
+            <p><strong>Paso 1. Ley de Hooke termoelástica (Duhamel-Neumann) con confinamiento lateral:</strong></p>
+            <p>Al añadir la deformación térmica isótropa $\varepsilon^{\text{th}} = \alpha\,\Delta T$ y actualizar el módulo elástico a $E' = E_{+50^\circ\text{C}} = 1900\ \text{N/mm}^2$ (manteniendo $\nu = 0.3$, $\sigma_{33} = -2\ \text{N/mm}^2$ y $\varepsilon_{11} = \varepsilon_{22} = 0$ por la cavidad rígida):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \varepsilon_{11} &= \frac{1}{E'}\big[\sigma_{11} - \nu(\sigma_{11} + \sigma_{33})\big] + \alpha\,\Delta T = 0 \\
+              \sigma_{11} = \sigma_{22} &= \frac{\nu}{1 - \nu}\,\sigma_{33} - \frac{E'\,\alpha\,\Delta T}{1 - \nu}
+              \end{aligned}$$
+            </div>
+            <p>Calculamos el término térmico con $\alpha = 20 \cdot 10^{-6}\ {}^\circ\text{C}^{-1}$, $\Delta T = 50^\circ\text{C}$ y $E' = 1900\ \text{N/mm}^2$ (datos del enunciado):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \alpha\,\Delta T &= (20 \cdot 10^{-6})(50) = 1.0 \cdot 10^{-3} \\
+              \sigma_{11} = \sigma_{22} &= \frac{0.3}{0.7}(-2) - \frac{1900 \cdot 10^{-3}}{0.7} = -\frac{0.6 + 1.9}{0.7} = -3.571\ \text{N/mm}^2
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Paso 2. Nueva deformación vertical $\varepsilon_{33}$ y variación de altura $\Delta h_{+50^\circ\text{C}}$:</strong></p>
+            <p>Sustituimos $\sigma_{11} = \sigma_{22}$ en la expresión termoelástica de $\varepsilon_{33}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \varepsilon_{33} &= \frac{1}{E'}\big[\sigma_{33} - 2\nu\sigma_{11}\big] + \alpha\,\Delta T \\
+              &= \frac{\sigma_{33}}{E'}\cdot\frac{(1+\nu)(1-2\nu)}{1-\nu} + \frac{1+\nu}{1-\nu}\,\alpha\,\Delta T
+              \end{aligned}$$
+            </div>
+            <p>Sustituyendo $\sigma_{33} = -2\ \text{N/mm}^2$, $E' = 1900\ \text{N/mm}^2$, $\nu = 0.3$ y $\alpha\,\Delta T = 10^{-3}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \varepsilon_{33} &= \frac{-2}{1900}\cdot\frac{0.52}{0.70} + \frac{1.3}{0.7}\cdot 10^{-3} \\
+              &= -7.820 \cdot 10^{-4} + 18.571 \cdot 10^{-4} = +10.752 \cdot 10^{-4} = +1.075 \cdot 10^{-3}
+              \end{aligned}$$
+            </div>
+            <p>Multiplicando por la altura inicial $h = 30\ \text{mm}$:</p>
+            <div class="eq-card">
+              $$\Delta h_{+50^\circ\text{C}} = \varepsilon_{33}\cdot h = (+1.0752 \cdot 10^{-3})(30\ \text{mm}) = +0.03226\ \text{mm} \approx +32.26\ \mu\text{m}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Resultados finales:</strong><br/>
+              a) Sin calentamiento: $\Delta h = -0.0223\ \text{mm}$ (acortamiento de $22.29\ \mu\text{m}$), con $\sigma_{11}=\sigma_{22}=-0.857\ \text{N/mm}^2$.<br/>
+              b) Con $\Delta T = +50^\circ\text{C}$: $\Delta h_{+50^\circ\text{C}} = +0.0323\ \text{mm}$ (alargamiento neto de $32.26\ \mu\text{m}$), y la compresión lateral aumenta hasta $\sigma_{11}=\sigma_{22}=-3.571\ \text{N/mm}^2$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En el apartado a), las dimensiones de la base ($a, b$) no influyen porque el estado tensional es uniforme (estado edométrico). El confinamiento lateral rigidiza el prisma: el factor $\frac{(1+\nu)(1-2\nu)}{1-\nu} = 0.743 < 1$ reduce el acortamiento respecto a una compresión uniaxial libre ($\Delta h_{\text{libre}} = -0.030\ \text{mm}$).</p>
+          <p>En el apartado b), al calentar el prisma encerrado en una cavidad rígida ocurren dos efectos: aumenta fuertemente la compresión contra las paredes laterales (de $-0.857$ a $-3.571\ \text{N/mm}^2$) y, por efecto Poisson, esa compresión lateral impedida amplifica la dilatación libre vertical por un factor $\frac{1+\nu}{1-\nu} = 1.857$. El error típico de examen es sumar únicamente $+\alpha\Delta T$ a $\varepsilon_{33}$ olvidando la contribución térmica sobre $\sigma_{11}$ y $\sigma_{22}$.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITAT 5.3
+           ============================================================ -->
+      <section id="act-5-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Activitat 5.3 — Columna de hormigón sumergida en un depósito de agua</h3>
+          <span class="problem-points">Equilibrio interno · Peso propio + Hidrostática · 30 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Una columna de hormigón de sección cuadrada $1\ \text{m} \times 1\ \text{m}$ y altura $H = 9\ \text{m}$, sometida en su cara superior a una compresión axial uniforme de $F = 300\ \text{kN}$, se encuentra sumergida dentro de un depósito de agua (con el nivel libre del agua coincidiendo con la cara superior de la columna). Suponer el agua en reposo e ideal (sin fricción en los laterales) y una reacción uniforme y perpendicular en la base.</p>
+          <p><strong>Datos:</strong> Hormigón: $E = 20\,000\ \text{N/mm}^2$, $\nu = 0.12$, $\rho_f = 2300\ \text{kg/m}^3$. Agua: $\rho_a = 1000\ \text{kg/m}^3$.</p>
+          <p><strong>Se pide:</strong> Determinar la variación de altura $\Delta H$ que experimenta la columna.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Paso 1. Sistema de referencia, fuerzas de volumen y condiciones de contorno:</strong></p>
+            <p>Situamos el origen en la cara superior de la columna (superficie libre del agua) con el eje $z$ (eje $3$) vertical <strong>hacia abajo</strong> ($0 \le z \le H = 9\ \text{m}$), y ejes $x, y$ ($1, 2$) paralelos a los lados de la sección cuadrada ($A = 1\ \text{m} \times 1\ \text{m} = 1\ \text{m}^2 = 10^6\ \text{mm}^2$). Adoptamos $g = 9.81\ \text{m/s}^2$.</p>
+            <ul>
+              <li><strong>Fuerzas de volumen (peso propio):</strong> $\mathbf{b} = \{0,\ 0,\ +\rho_f g\}^T$.</li>
+              <li><strong>Cara superior ($z = 0$):</strong> presión del agua $p_a(0) = 0$ y carga axial $F = 300\,000\ \text{N}$:
+                $$\sigma_{zz}(0) = -\frac{F}{A} = -\frac{300\,000\ \text{N}}{10^6\ \text{mm}^2} = -0.30\ \text{N/mm}^2 = -300\,000\ \text{Pa}$$
+              </li>
+              <li><strong>Caras laterales ($0 \le z \le H$):</strong> presión hidrostática normal sin cortante ($\sigma_{xy} = \sigma_{xz} = \sigma_{yz} = 0$):
+                $$\sigma_{xx}(z) = \sigma_{yy}(z) = -p_a(z) = -\rho_a g z$$
+              </li>
+            </ul>
+
+            <p><strong>Paso 2. Ecuación de equilibrio interno en dirección $z$:</strong></p>
+            <p>Partimos de las ecuaciones diferenciales de equilibrio $\frac{\partial \sigma_{ij}}{\partial x_j} + b_i = 0$. Con tensiones tangenciales nulas y $b_3 = +\rho_f g$:</p>
+            <div class="eq-card">
+              $$\frac{\partial \sigma_{zz}}{\partial z} + \rho_f g = 0 \implies \sigma_{zz}(z) = \sigma_{zz}(0) - \rho_f g z = -\frac{F}{A} - \rho_f g z$$
+            </div>
+            <p>Las otras dos ecuaciones de equilibrio ($\frac{\partial \sigma_{xx}}{\partial x} = 0$, $\frac{\partial \sigma_{yy}}{\partial y} = 0$) y las 6 ecuaciones de compatibilidad se verifican idénticamente porque todas las componentes de $[\boldsymbol{\sigma}]$ y $[\boldsymbol{\varepsilon}]$ son funciones lineales de $z$ (sus derivadas segundas son nulas).</p>
+
+            <p><strong>Paso 3. Deformación vertical $\varepsilon_{zz}(z)$ mediante la ley de Hooke:</strong></p>
+            <p>Escribimos la fórmula simbólica de $\varepsilon_{zz}$ y sustituimos las tensiones obtenidas en los pasos 1 y 2:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \varepsilon_{zz}(z) &= \frac{1}{E}\Big[\sigma_{zz}(z) - \nu\big(\sigma_{xx}(z) + \sigma_{yy}(z)\big)\Big] \\
+              &= \frac{1}{E}\left[-\frac{F}{A} - \rho_f g z - \nu(-2\rho_a g z)\right] \\
+              &= \frac{1}{E}\left[-\frac{F}{A} - (\rho_f - 2\nu\rho_a)\,g z\right]
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Paso 4. Integración para obtener la variación de altura $\Delta H$:</strong></p>
+            <p>Como $\varepsilon_{zz}(z) = \frac{\partial u_z}{\partial z}$, integramos entre $z = 0$ y $z = H$:</p>
+            <div class="eq-card">
+              $$\Delta H = \int_0^H \varepsilon_{zz}(z)\,dz = \frac{1}{E}\left[-\frac{F}{A}H - (\rho_f - 2\nu\rho_a)\,g\frac{H^2}{2}\right]$$
+            </div>
+            <p>Sustituimos los datos en unidades SI ($E = 20 \cdot 10^9\ \text{Pa}$, $F/A = 300\,000\ \text{Pa}$, $\rho_f = 2300\ \text{kg/m}^3$, $\rho_a = 1000\ \text{kg/m}^3$, $\nu = 0.12$, $H = 9\ \text{m}$, $g = 9.81\ \text{m/s}^2$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              (\rho_f - 2\nu\rho_a) &= 2300 - 2(0.12)(1000) = 2060\ \text{kg/m}^3 \\
+              \Delta H &= \frac{1}{20 \cdot 10^9}\left[-300\,000 \cdot 9 - 2060 \cdot 9.81 \cdot \frac{9^2}{2}\right] \\
+              &= \frac{-2\,700\,000 - 818\,448.3}{20 \cdot 10^9} = -1.7592 \cdot 10^{-4}\ \text{m} = -0.1759\ \text{mm}
+              \end{aligned}$$
+            </div>
+            <p><em>(Nota: tomando $g = 10\ \text{m/s}^2$, se obtiene $\Delta H = -0.1767\ \text{mm}$.)</em></p>
+
+            <div class="final-answer">
+              Resultado final: $\Delta H = -0.1759\ \text{mm}$ (acortamiento de $0.176\ \text{mm}$ con $g = 9.81\ \text{m/s}^2$; $-0.177\ \text{mm}$ con $g = 10\ \text{m/s}^2$).
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Físicamente, la carga axial $F$ produce el $76.7\%$ del acortamiento ($-0.135\ \text{mm}$), el peso propio del hormigón añade compresión creciente con la profundidad ($-0.0457\ \text{mm}$), y la presión hidrostática lateral del agua actúa en sentido contrario: al comprimir los laterales, tiende a <strong>alargar</strong> la columna verticalmente por efecto Poisson ($+2\nu\rho_a g H^2/(2E) = +0.0048\ \text{mm}$).</p>
+          <p>Un error muy habitual es restar el empuje de Arquímedes al peso propio en $\sigma_{zz}$: dado que el agua <strong>no penetra bajo la base apoyada</strong> (o aunque exista presión bajo la base, el equilibrio vertical de la rebanada $[0, z]$ solo depende de lo que actúa por encima de la cota $z$), $\sigma_{zz}(z)$ lleva $\rho_f$ completo, no $\rho_f - \rho_a$.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITAT 5.3'
+           ============================================================ -->
+      <section id="act-5-3p" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Activitat 5.3' — Columna sumergida de sección triangular equilátera (Examen 12.01.04)</h3>
+          <span class="problem-points">Problema de examen · 75 min · 5 apartados</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Se tiene una columna de material elástico lineal, totalmente sumergida en un fluido ideal en reposo y apoyada verticalmente sobre la superficie inferior sin rozamiento. La superficie superior de la columna se halla a $h_0 = 1\ \text{m}$ de profundidad, soportando una carga vertical adicional de $F = 200\ \text{kN}$ uniformemente distribuida sobre dicha superficie. La altura de la columna es $H = 2.5\ \text{m}$ y su sección transversal es un triángulo equilátero de lado $a$ y área $A = 200\ \text{cm}^2$.</p>
+          <p><strong>Datos:</strong> Fluido: $\rho_f = 2000\ \text{kg/m}^3$, $g \approx 10\ \text{m/s}^2$. Material de la columna (hormigón): $\rho_c = 2500\ \text{kg/m}^3$, $E_c = 20\,000\ \text{N/mm}^2$, $\nu_c = 0.2$, $\sigma_{\text{rotura a compresión}} = -25\ \text{N/mm}^2$.</p>
+          <ol>
+            <li>Determinar razonadamente las solicitaciones a las que está sometida la columna.</li>
+            <li>Determinar y razonar las expresiones de los tensores tensión y deformación para un punto cualquiera de la columna.</li>
+            <li>Calcular las variaciones geométricas que se producen en una sección transversal cualquiera de la columna (ángulos y longitudes de los lados) y determinarlas numéricamente para las secciones extremas (superior e inferior).</li>
+            <li>Calcular la altura final de la columna una vez deformada.</li>
+            <li>Si la columna es de hormigón (frágil), ¿cuánto vale el coeficiente de seguridad?</li>
+          </ol>
+          <figure>
+            <svg viewBox="0 0 460 220" width="100%" style="max-width:440px;display:block;margin:0 auto;">
+              <!-- Superficie libre fluido -->
+              <line x1="40" y1="28" x2="290" y2="28" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,3"/>
+              <polygon points="240,28 235,20 245,20" fill="#0284c7"/>
+              <text x="62" y="21" font-size="11" fill="#0369a1">Superficie libre del fluido</text>
+              <!-- Fondo fluido -->
+              <rect x="40" y="28" width="250" height="162" fill="#e0f2fe" fill-opacity="0.45"/>
+              <!-- Columna -->
+              <rect x="135" y="72" width="56" height="118" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+              <line x1="163" y1="72" x2="163" y2="190" stroke="#64748b" stroke-width="1.2"/>
+              <!-- Base -->
+              <line x1="90" y1="190" x2="240" y2="190" stroke="#0f172a" stroke-width="2.5"/>
+              <!-- Carga 200 kN -->
+              <line x1="163" y1="36" x2="163" y2="66" stroke="#dc2626" stroke-width="2.5"/>
+              <polygon points="163,71 157,61 169,61" fill="#dc2626"/>
+              <text x="174" y="54" font-size="12" font-weight="bold" fill="#dc2626">F = 200 kN</text>
+              <!-- Cotas -->
+              <line x1="258" y1="28" x2="258" y2="72" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="266" y="54" font-size="11">h₀ = 1 m</text>
+              <line x1="258" y1="72" x2="258" y2="190" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="266" y="135" font-size="11">H = 2.5 m</text>
+              <!-- Eje z -->
+              <line x1="92" y1="72" x2="92" y2="128" stroke="#1d4ed8" stroke-width="1.6"/>
+              <polygon points="92,134 88,125 96,125" fill="#1d4ed8"/>
+              <text x="68" y="84" font-size="11" fill="#1d4ed8">z = 0</text>
+              <text x="98" y="133" font-size="12" font-weight="bold" fill="#1d4ed8">+z (3)</text>
+              <!-- Sección triangular -->
+              <polygon points="345,75 425,75 385,144" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="385" y="67" text-anchor="middle" font-size="12">a</text>
+              <text x="353" y="118" font-size="12">a</text>
+              <text x="411" y="118" font-size="12">a</text>
+              <text x="385" y="166" text-anchor="middle" font-size="11" fill="#334155">A = 200 cm²</text>
+              <text x="385" y="182" text-anchor="middle" font-size="11" fill="#334155">(triángulo equilátero)</text>
+            </svg>
+            <figcaption>Geometría, profundidad de inmersión, eje $z$ elegido y sección transversal triangular equilátera.</figcaption>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Sistema de referencia:</strong> Ejes $1$ y $2$ en el plano horizontal de la sección transversal, y eje $3 \equiv z$ vertical <strong>hacia abajo</strong> con origen $z = 0$ en la cara superior de la columna ($z \in [0,\ 2.5]\ \text{m}$). La profundidad bajo la superficie libre del fluido en cualquier punto es $h(z) = h_0 + z = 1 + z\ (\text{m})$. Conversión de área: $A = 200\ \text{cm}^2 = 20\,000\ \text{mm}^2 = 0.02\ \text{m}^2$.</p>
+
+            <h4>Apartado 1) Solicitaciones sobre la columna</h4>
+            <ul>
+              <li><strong>Fuerzas de volumen (peso propio del hormigón):</strong> actúan en todo el volumen en sentido $+z$:
+                $$\mathbf{b} = \begin{Bmatrix} 0 \\ 0 \\ +\rho_c g \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \\ 2500 \cdot 10 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \\ 25\,000 \end{Bmatrix}\ \text{N/m}^3 = \begin{Bmatrix} 0 \\ 0 \\ 0.025 \end{Bmatrix}\ \text{N/mm}^2\cdot\text{m}^{-1}$$
+              </li>
+              <li><strong>Fuerzas de superficie en la cara superior ($z = 0$, normal exterior $\mathbf{n} = \{0,0,-1\}^T$):</strong> se suman la presión debida a la carga externa $F = 200\,000\ \text{N}$ y la presión hidrostática del fluido a profundidad $h_0 = 1\ \text{m}$:
+                $$\begin{aligned}
+                p_F &= \frac{F}{A} = \frac{200\,000\ \text{N}}{20\,000\ \text{mm}^2} = 10.00\ \text{N/mm}^2 \\
+                p_{\text{hid}}(0) &= \rho_f g h_0 = 2000 \cdot 10 \cdot 1 = 20\,000\ \text{Pa} = 0.02\ \text{N/mm}^2 \\
+                \mathbf{f}_{\text{sup}} &= \{0,\ 0,\ +(p_F + p_{\text{hid}}(0))\}^T = \{0,\ 0,\ +10.02\}^T\ \text{N/mm}^2
+                \end{aligned}$$
+              </li>
+              <li><strong>Fuerzas de superficie en las 3 caras laterales ($0 \le z \le 2.5\ \text{m}$):</strong> al ser un fluido ideal en reposo, solo ejerce presión hidrostática normal hacia el interior (sin rozamiento):
+                $$p_{\text{hid}}(z) = \rho_f g (h_0 + z) = 20\,000(1 + z)\ \text{Pa} = 0.02(1 + z)\ \text{N/mm}^2 \implies \mathbf{f}_{\text{lat}}(z) = -p_{\text{hid}}(z)\,\mathbf{n}$$
+              </li>
+              <li><strong>Reacción en la base inferior ($z = H = 2.5\ \text{m}$, normal exterior $\mathbf{n} = \{0,0,+1\}^T$):</strong> apoyo liso sin rozamiento; por equilibrio vertical global, la presión normal de reacción equilibra la fuerza superior más el peso propio total de la columna:
+                $$p_{\text{base}} = p_F + \rho_f g h_0 + \rho_c g H = 10.02 + 0.025(2.5) = 10.0825\ \text{N/mm}^2 \implies \mathbf{f}_{\text{base}} = \{0,\ 0,\ -10.0825\}^T\ \text{N/mm}^2$$
+              </li>
+            </ul>
+
+            <h4>Apartado 2) Tensores tensión $[\boldsymbol{\sigma}](z)$ y deformación $[\boldsymbol{\varepsilon}](z)$</h4>
+            <p><strong>Tensor tensión:</strong> Como la presión hidrostática lateral es igual en todas las caras verticales del prisma triangular, proponemos un estado hidrostático en el plano horizontal ($\sigma_{11} = \sigma_{22} = -p_{\text{hid}}(z)$, $\sigma_{12} = 0$) y sin cortantes verticales ($\sigma_{13} = \sigma_{23} = 0$). Sobre cualquier cara lateral con normal $\mathbf{n} = \{n_1, n_2, 0\}^T$ se cumple exactamente la condición de contorno de Cauchy $\mathbf{f} = [\boldsymbol{\sigma}]\mathbf{n} = -p_{\text{hid}}(z)\mathbf{n}$.</p>
+            <p>De la tercera ecuación de equilibrio $\frac{\partial \sigma_{33}}{\partial z} + \rho_c g = 0$ con condición $\sigma_{33}(0) = -(p_F + \rho_f g h_0)$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \sigma_{11}(z) = \sigma_{22}(z) &= -\rho_f g (h_0 + z) = -0.02\,(1 + z)\ \text{N/mm}^2 \\
+              \sigma_{33}(z) &= -(p_F + \rho_f g h_0 + \rho_c g z) = -(10.02 + 0.025\,z)\ \text{N/mm}^2
+              \end{aligned}$$
+            </div>
+            <p>Con $z$ expresado en metros ($0 \le z \le 2.5\ \text{m}$):</p>
+            <div class="eq-card">
+              $$[\boldsymbol{\sigma}](z) = \begin{bmatrix} -0.02(1+z) & 0 & 0 \\ 0 & -0.02(1+z) & 0 \\ 0 & 0 & -(10.02 + 0.025z) \end{bmatrix}\ \text{N/mm}^2$$
+            </div>
+            <p><em>Justificación (unicidad):</em> Este campo satisface las 3 ecuaciones de equilibrio interno, todas las condiciones de contorno y, al ser lineal en $z$, las 6 ecuaciones de compatibilidad (derivadas segundas nulas). Por el teorema de unicidad de la elasticidad lineal, es la solución exacta.</p>
+
+            <p><strong>Tensor deformación:</strong> Aplicando la ley de Hooke generalizada con $E_c = 20\,000\ \text{N/mm}^2$ y $\nu_c = 0.2$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \varepsilon_{11}(z) = \varepsilon_{22}(z) &= \frac{1}{E_c}\big[(1-\nu_c)\sigma_{11}(z) - \nu_c\sigma_{33}(z)\big] \\
+              &= \frac{1}{20\,000}\Big[0.8\big(-0.02(1+z)\big) - 0.2\big(-(10.02+0.025z)\big)\Big] \\
+              &= \frac{1.988 - 0.011\,z}{20\,000} = (99.4 - 0.55\,z)\cdot 10^{-6}
+              \end{aligned}$$
+            </div>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \varepsilon_{33}(z) &= \frac{1}{E_c}\big[\sigma_{33}(z) - 2\nu_c\sigma_{11}(z)\big] \\
+              &= \frac{1}{20\,000}\Big[-(10.02 + 0.025z) - 0.4\big(-0.02(1+z)\big)\Big] \\
+              &= \frac{-10.012 - 0.017\,z}{20\,000} = (-500.6 - 0.85\,z)\cdot 10^{-6}
+              \end{aligned}$$
+            </div>
+            <p>Y $\varepsilon_{12} = \varepsilon_{13} = \varepsilon_{23} = 0$, luego $[\boldsymbol{\varepsilon}](z) = \text{diag}\big(\varepsilon_{11}(z),\ \varepsilon_{11}(z),\ \varepsilon_{33}(z)\big)$.</p>
+
+            <h4>Apartado 3) Variaciones geométricas en la sección transversal (ángulos y lados)</h4>
+            <p><strong>Ángulos:</strong> En cualquier sección horizontal $z$, el tensor deformación en el plano $1\text{–}2$ es <strong>isótropo</strong> ($\varepsilon_{11} = \varepsilon_{22}$ y $\varepsilon_{12} = 0$). Toda dirección del plano $1\text{–}2$ es dirección principal con la misma deformación longitudinal $\varepsilon_n = \varepsilon_{11}(z)$ y deformación tangencial nula ($\gamma = 0$). Por tanto, <strong>los ángulos del triángulo equilátero no varían</strong> ($\Delta\theta = 0$, siguen siendo $60^\circ$).</p>
+            <p><strong>Longitud de los lados:</strong> Calculamos primero el lado inicial $a$ a partir del área $A = 20\,000\ \text{mm}^2$ de un triángulo equilátero:</p>
+            <div class="eq-card">
+              $$A = \frac{\sqrt{3}}{4}a^2 \implies a = \sqrt{\frac{4A}{\sqrt{3}}} = \sqrt{\frac{80\,000}{\sqrt{3}}} = 214.914\ \text{mm}$$
+            </div>
+            <p>En cualquier cota $z$, cada lado experimenta $\Delta a(z) = \varepsilon_{11}(z)\cdot a$. Evaluamos en las secciones extremas:</p>
+            <ul>
+              <li><strong>Sección superior ($z = 0\ \text{m}$):</strong>
+                $$\varepsilon_{11}(0) = +99.40 \cdot 10^{-6} \implies \Delta a_{\text{sup}} = (99.40 \cdot 10^{-6})(214.914\ \text{mm}) = +0.02136\ \text{mm}\ (+21.36\ \mu\text{m})$$
+              </li>
+              <li><strong>Sección inferior ($z = 2.5\ \text{m}$):</strong>
+                $$\varepsilon_{11}(2.5) = \big(99.4 - 0.55(2.5)\big)\cdot 10^{-6} = +98.025 \cdot 10^{-6} \implies \Delta a_{\text{inf}} = (98.025 \cdot 10^{-6})(214.914\ \text{mm}) = +0.02107\ \text{mm}\ (+21.07\ \mu\text{m})$$
+              </li>
+            </ul>
+
+            <h4>Apartado 4) Altura final de la columna deformada</h4>
+            <p>Integramos $\varepsilon_{33}(z) = (-500.6 - 0.85\,z)\cdot 10^{-6}$ entre $z = 0$ y $z = H = 2.5\ \text{m}$ (con $H = 2500\ \text{mm}$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \Delta H &= \int_0^{2.5} (-500.6 - 0.85\,z)\cdot 10^{-6}\,dz = \left[-500.6\,z - 0.425\,z^2\right]_0^{2.5}\cdot 10^{-6}\ \text{m} \\
+              &= (-1251.5 - 2.65625)\cdot 10^{-6}\ \text{m} = -1.2542 \cdot 10^{-3}\ \text{m} = -1.2542\ \text{mm}
+              \end{aligned}$$
+            </div>
+            <div class="eq-card">
+              $$H_{\text{final}} = H + \Delta H = 2500 - 1.2542 = 2498.746\ \text{mm} \approx 2.4987\ \text{m}$$
+            </div>
+
+            <h4>Apartado 5) Coeficiente de seguridad (hormigón frágil)</h4>
+            <p>Para un material frágil sometido a compresión triaxial ($\sigma_I = \sigma_{II} = \sigma_{11} < 0$, $\sigma_{III} = \sigma_{33} < 0$) del que se conoce $\sigma_{\text{rotura a compresión}} = -25\ \text{N/mm}^2$, aplicamos el <strong>criterio de Rankine</strong> (tensión principal máxima en valor absoluto). El punto más solicitado está en la <strong>base</strong> ($z = 2.5\ \text{m}$), donde $\sigma_{III,\text{mín}} = \sigma_{33}(2.5) = -10.0825\ \text{N/mm}^2$:</p>
+            <div class="eq-card">
+              $$\gamma_S = \frac{|\sigma_{\text{rotura a compresión}}|}{|\sigma_{III,\text{base}}|} = \frac{25\ \text{N/mm}^2}{10.0825\ \text{N/mm}^2} = 2.48$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Resultados finales:</strong><br/>
+              3) Ángulos invariantes ($\Delta\theta = 0$); $\Delta a_{\text{sup}} = +0.02136\ \text{mm}$, $\Delta a_{\text{inf}} = +0.02107\ \text{mm}$.<br/>
+              4) $\Delta H = -1.254\ \text{mm} \implies H_{\text{final}} = 2498.75\ \text{mm}$. &nbsp;|&nbsp; 5) $\gamma_S = 2.48$ (Rankine, base).
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Este ejercicio ilustra por qué un estado hidrostático en el plano $1\text{–}2$ ($\sigma_{11} = \sigma_{22}, \sigma_{12}=0$) resuelve exactamente la condición de contorno sobre un prisma de <strong>cualquier</strong> sección poligonal o circular: en un círculo de Mohr degenerado en un punto, toda normal $\mathbf{n}$ del plano es principal con la misma tensión normal.</p>
+          <p>Observa también que los lados se <strong>expanden</strong> ($\Delta a > 0$) porque el efecto Poisson de los $10\ \text{MPa}$ de compresión axial supera con creces la pequeña presión hidrostática lateral ($0.02\text{–}0.07\ \text{MPa}$), pero se expanden ligeramente menos en la base que en la cima debido al mayor confinamiento hidrostático al aumentar la profundidad.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITAT 5.4
+           ============================================================ -->
+      <section id="act-5-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Activitat 5.4 — Funciones de interpolación $[N]$ para un elemento unidimensional</h3>
+          <span class="problem-points">MEF 1D · Funciones de forma · 10 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Establecer las funciones de interpolación $[N]$ (relación entre los desplazamientos de los nodos $I$ y $J$ y el desplazamiento de un punto interior $P$ cualquiera a distancia $x$ del nodo $I$) para un elemento barra unidimensional de longitud $L$, expresando $\{u_P\} = [N]\{u_e\}$.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Paso 1. Polinomio de interpolación en coordenadas generalizadas $\{u_P\} = [P]\{A\}$:</strong></p>
+            <p>El elemento 1D tiene 2 nodos ($I$ en $x = 0$ y $J$ en $x = L$) y 1 grado de libertad por nodo ($u_I, u_J$), en total 2 grados de libertad. Por tanto, elegimos un polinomio lineal completo con 2 parámetros ($a_1, a_2$):</p>
+            <div class="eq-card">
+              $$u_P(x) = a_1 + a_2 x = \begin{bmatrix} 1 & x \end{bmatrix}\begin{Bmatrix} a_1 \\ a_2 \end{Bmatrix} = [P]\{A\}$$
+            </div>
+
+            <p><strong>Paso 2. Imposición de los valores nodales $\{u_e\} = [C]\{A\}$:</strong></p>
+            <p>Evaluamos $u_P(x)$ en el nodo $I$ ($x = 0$) y en el nodo $J$ ($x = L$):</p>
+            <div class="eq-card">
+              $$\begin{cases} u_I = u_P(0) = a_1 \\ u_J = u_P(L) = a_1 + a_2 L \end{cases} \implies \begin{Bmatrix} u_I \\ u_J \end{Bmatrix} = \begin{bmatrix} 1 & 0 \\ 1 & L \end{bmatrix}\begin{Bmatrix} a_1 \\ a_2 \end{Bmatrix} = [C]\{A\}$$
+            </div>
+
+            <p><strong>Paso 3. Inversión de $[C]$ para despejar $\{A\} = [C]^{-1}\{u_e\}$:</strong></p>
+            <p>El determinante es $\det[C] = 1\cdot L - 0\cdot 1 = L \ne 0$, luego:</p>
+            <div class="eq-card">
+              $$[C]^{-1} = \frac{1}{L}\begin{bmatrix} L & 0 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ -\dfrac{1}{L} & \dfrac{1}{L} \end{bmatrix}$$
+            </div>
+
+            <p><strong>Paso 4. Obtención de la matriz de funciones de forma $[N] = [P][C]^{-1}$:</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              [N] = [P][C]^{-1} &= \begin{bmatrix} 1 & x \end{bmatrix}\begin{bmatrix} 1 & 0 \\ -\dfrac{1}{L} & \dfrac{1}{L} \end{bmatrix} = \begin{bmatrix} 1 - \dfrac{x}{L} & \dfrac{x}{L} \end{bmatrix} \\
+              u_P(x) &= \begin{bmatrix} N_I(x) & N_J(x) \end{bmatrix}\begin{Bmatrix} u_I \\ u_J \end{Bmatrix} = \left(1 - \frac{x}{L}\right)u_I + \frac{x}{L}u_J
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              Resultado final: $[N(x)] = \begin{bmatrix} 1 - \dfrac{x}{L} & \dfrac{x}{L} \end{bmatrix}$, con $N_I(x) = 1 - \dfrac{x}{L}$ y $N_J(x) = \dfrac{x}{L}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Las funciones de forma cumplen las dos propiedades fundamentales de Kronecker y partición de la unidad: $N_I(0) = 1, N_I(L) = 0$; $N_J(0) = 0, N_J(L) = 1$; y $N_I(x) + N_J(x) = 1$ en todo punto $x \in [0, L]$. Esto garantiza que un desplazamiento de sólido rígido ($u_I = u_J = c$) reproduce exactamente $u_P(x) = c$ sin deformar el elemento.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITAT 5.5
+           ============================================================ -->
+      <section id="act-5-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Activitat 5.5 — Matrices de deformaciones $[B]$ y de tensiones $[S]$ (elemento 1D)</h3>
+          <span class="problem-points">MEF 1D · Cinemática y Hooke · 5 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Deducir la matriz de deformaciones $[B]$ ($\{\varepsilon\} = [B]\{u_e\}$) y la matriz de tensiones $[S]$ ($\{\sigma\} = [S]\{u_e\}$) para el elemento barra unidimensional de longitud $L$ y módulo de elasticidad $E$.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Paso 1. Matriz de deformaciones $[B] = [L][N]$:</strong></p>
+            <p>En un elemento barra 1D (tracción/compresión uniaxial), la única componente relevante de deformación es $\varepsilon_x = \frac{du}{dx}$, por lo que el operador diferencial es $[L] = \frac{d}{dx}$. Aplicándolo a $[N] = \begin{bmatrix} 1 - \frac{x}{L} & \frac{x}{L} \end{bmatrix}$ (obtenido en la Activitat 5.4):</p>
+            <div class="eq-card">
+              $$[B] = [L][N] = \frac{d}{dx}\begin{bmatrix} 1 - \dfrac{x}{L} & \dfrac{x}{L} \end{bmatrix} = \begin{bmatrix} -\dfrac{1}{L} & \dfrac{1}{L} \end{bmatrix} = \frac{1}{L}\begin{bmatrix} -1 & 1 \end{bmatrix}$$
+            </div>
+            <p>Así, la deformación en cualquier punto del elemento resulta:</p>
+            <div class="eq-card">
+              $$\varepsilon_x = [B]\{u_e\} = \frac{1}{L}\begin{bmatrix} -1 & 1 \end{bmatrix}\begin{Bmatrix} u_I \\ u_J \end{Bmatrix} = \frac{u_J - u_I}{L}$$
+            </div>
+
+            <p><strong>Paso 2. Matriz de tensiones $[S] = [D][B]$:</strong></p>
+            <p>Por la ley de Hooke uniaxial ($\sigma_x = E\,\varepsilon_x$), la matriz de elasticidad 1D es el escalar $[D] = [E]$. Multiplicando $[D]$ por $[B]$:</p>
+            <div class="eq-card">
+              $$[S] = [D][B] = E\cdot\frac{1}{L}\begin{bmatrix} -1 & 1 \end{bmatrix} = \frac{E}{L}\begin{bmatrix} -1 & 1 \end{bmatrix}$$
+            </div>
+            <p>La tensión axial en el elemento es $\sigma_x = [S]\{u_e\} = \frac{E}{L}(u_J - u_I)$.</p>
+
+            <div class="final-answer">
+              Resultado final: $[B] = \dfrac{1}{L}\begin{bmatrix} -1 & 1 \end{bmatrix}$ &nbsp; y &nbsp; $[S] = \dfrac{E}{L}\begin{bmatrix} -1 & 1 \end{bmatrix}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Al haber usado funciones de forma lineales (grado 1), sus derivadas son constantes: tanto $[B]$ como $[S]$ no dependen de $x$. Por tanto, el elemento barra de 2 nodos es un elemento de <strong>deformación y tensión constantes</strong> (análogo 1D del triángulo CST en 2D). Si hubiera fuerzas de volumen o sección variable a lo largo de la barra, habría que subdividirla en varios elementos para aproximar la variación de $\sigma_x(x)$.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITAT 5.6
+           ============================================================ -->
+      <section id="act-5-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Activitat 5.6 — Deducción de la matriz de rigidez elemental $[K_e]$ (elemento 1D)</h3>
+          <span class="problem-points">MEF 1D · Trabajos Virtuales · 10 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Deducir la matriz de rigidez elemental $[K_e]$ ($\{F_e\} = [K_e]\{u_e\}$) para un elemento unidimensional de sección transversal constante $A$, longitud $L$ y módulo elástico $E$, a partir del Principio de los Trabajos Virtuales.</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Paso 1. Expresión de $[K_e]$ desde el Principio de los Trabajos Virtuales (PTV):</strong></p>
+            <p>Igualando el trabajo virtual exterior $\{u_e^*\}^T\{F_e\}$ al trabajo virtual de deformación interior $\int_V \{\varepsilon^*\}^T\{\sigma\}\,dV$ con $\{\varepsilon^*\} = [B]\{u_e^*\}$ y $\{\sigma\} = [D][B]\{u_e\}$, se obtiene la fórmula general de la matriz de rigidez elemental:</p>
+            <div class="eq-card">
+              $$[K_e] = \int_V [B]^T [D] [B]\,dV$$
+            </div>
+
+            <p><strong>Paso 2. Sustitución de $[B]$ y $[D]$ del elemento 1D (Activitat 5.5):</strong></p>
+            <p>Con $[B] = \frac{1}{L}\begin{bmatrix} -1 & 1 \end{bmatrix}$, $[B]^T = \frac{1}{L}\begin{bmatrix} -1 \\ 1 \end{bmatrix}$ y $[D] = E$:</p>
+            <div class="eq-card">
+              $$[B]^T [D] [B] = \frac{1}{L}\begin{bmatrix} -1 \\ 1 \end{bmatrix} E \cdot \frac{1}{L}\begin{bmatrix} -1 & 1 \end{bmatrix} = \frac{E}{L^2}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}$$
+            </div>
+
+            <p><strong>Paso 3. Integración sobre el volumen $V = A \cdot L$:</strong></p>
+            <p>Como $E$, $L$ y la sección $A$ son constantes a lo largo de $x \in [0, L]$ ($dV = A\,dx$):</p>
+            <div class="eq-card">
+              $$[K_e] = \int_0^L \frac{E}{L^2}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} A\,dx = \frac{EA}{L^2}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}\cdot L = \frac{EA}{L}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}$$
+            </div>
+
+            <div class="final-answer">
+              Resultado final: $[K_e] = \dfrac{EA}{L}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}$, donde $k = \dfrac{EA}{L}$ es la rigidez axial del tramo.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>La matriz $[K_e]$ cumple las dos propiedades clave de toda matriz de rigidez elemental: es <strong>simétrica</strong> ($k_{12} = k_{21}$, teorema de reciprocidad de Betti-Maxwell) y <strong>singular</strong> ($\det[K_e] = 0$), porque la suma de cada fila es cero. Físicamente, la singularidad significa que si el elemento no está apoyado, puede trasladarse como sólido rígido ($u_I = u_J$) con fuerzas nodales nulas.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITAT 5.7
+           ============================================================ -->
+      <section id="act-5-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Activitat 5.7 — Resolución de problema elástico 1D de 3 tramos mediante MEF</h3>
+          <span class="problem-points">MEF 1D · Ensamblaje y Sistema Reducido · 10 min</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Resolver el siguiente problema elástico mediante elementos finitos uniaxiales: una barra compuesta por tres tramos en serie de propiedades $(E_1, A_1, L_1)$, $(E_2, A_2, L_2)$ y $(E_3, A_3, L_3)$ está empotrada en ambos extremos y sometida a una fuerza axial $F$ dirigida hacia la derecha aplicada en la unión entre los tramos 1 y 2. Obtener $[K_{EG}]$, el sistema reducido, los desplazamientos nodales $\{u_E\}$, las deformaciones $\{\varepsilon\}$, las tensiones $\{\sigma\}$ y las reacciones $\{P_S\}$.</p>
+          <figure>
+            <svg viewBox="0 0 480 140" width="100%" style="max-width:460px;display:block;margin:0 auto;">
+              <!-- Empotramiento izq -->
+              <line x1="40" y1="30" x2="40" y2="105" stroke="#0f172a" stroke-width="2.5"/>
+              <g stroke="#64748b" stroke-width="1.2">
+                <line x1="30" y1="38" x2="40" y2="30"/><line x1="30" y1="50" x2="40" y2="42"/>
+                <line x1="30" y1="62" x2="40" y2="54"/><line x1="30" y1="74" x2="40" y2="66"/>
+                <line x1="30" y1="86" x2="40" y2="78"/><line x1="30" y1="98" x2="40" y2="90"/>
+              </g>
+              <!-- Tramo 1 -->
+              <rect x="40" y="54" width="140" height="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+              <text x="110" y="42" text-anchor="middle" font-size="12" font-weight="bold">E₁, A₁, L₁</text>
+              <!-- Tramo 2 -->
+              <rect x="180" y="60" width="120" height="14" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+              <text x="240" y="42" text-anchor="middle" font-size="12" font-weight="bold">E₂, A₂, L₂</text>
+              <!-- Tramo 3 -->
+              <rect x="300" y="48" width="130" height="38" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
+              <text x="365" y="42" text-anchor="middle" font-size="12" font-weight="bold">E₃, A₃, L₃</text>
+              <!-- Empotramiento der -->
+              <line x1="430" y1="30" x2="430" y2="105" stroke="#0f172a" stroke-width="2.5"/>
+              <g stroke="#64748b" stroke-width="1.2">
+                <line x1="430" y1="38" x2="440" y2="30"/><line x1="430" y1="50" x2="440" y2="42"/>
+                <line x1="430" y1="62" x2="440" y2="54"/><line x1="430" y1="74" x2="440" y2="66"/>
+                <line x1="430" y1="86" x2="440" y2="78"/><line x1="430" y1="98" x2="440" y2="90"/>
+              </g>
+              <!-- Fuerza F -->
+              <line x1="142" y1="67" x2="174" y2="67" stroke="#dc2626" stroke-width="3"/>
+              <polygon points="180,67 169,61 169,73" fill="#dc2626"/>
+              <text x="160" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">F</text>
+              <!-- Nodos -->
+              <circle cx="40" cy="67" r="4.5" fill="#f59e0b" stroke="#0f172a"/>
+              <circle cx="180" cy="67" r="4.5" fill="#f59e0b" stroke="#0f172a"/>
+              <circle cx="300" cy="67" r="4.5" fill="#f59e0b" stroke="#0f172a"/>
+              <circle cx="430" cy="67" r="4.5" fill="#f59e0b" stroke="#0f172a"/>
+              <text x="40" y="122" text-anchor="middle" font-size="11">Nodo 1 (u₁=0)</text>
+              <text x="180" y="122" text-anchor="middle" font-size="11">Nodo 2 (u₂)</text>
+              <text x="300" y="122" text-anchor="middle" font-size="11">Nodo 3 (u₃)</text>
+              <text x="430" y="122" text-anchor="middle" font-size="11">Nodo 4 (u₄=0)</text>
+            </svg>
+            <figcaption>Discretización en 3 elementos finitos 1D y 4 nodos (empotramientos en nodos 1 y 4; fuerza $F$ en el nodo 2).</figcaption>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>Paso 1. Discretización y matrices de rigidez elementales:</strong></p>
+            <p>Dividimos la barra en 3 elementos (conectividades $1\text{–}2$, $2\text{–}3$ y $3\text{–}4$) y definimos las rigideces axiales $k_1 = \frac{E_1 A_1}{L_1}$, $k_2 = \frac{E_2 A_2}{L_2}$ y $k_3 = \frac{E_3 A_3}{L_3}$ (Activitat 5.6):</p>
+            <div class="eq-card">
+              $$[K_1] = k_1\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix},\quad [K_2] = k_2\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix},\quad [K_3] = k_3\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}$$
+            </div>
+
+            <p><strong>Paso 2. Ensamblaje de la matriz de rigidez global $[K_{EG}]$ ($4\times 4$):</strong></p>
+            <p>Sumando las contribuciones de los elementos concurrentes en cada nodo ($1, 2, 3, 4$), el sistema global $\{P_{EG}\} = [K_{EG}]\{u_{EG}\}$ es:</p>
+            <div class="eq-card">
+              $$\begin{Bmatrix} R_1 \\ F \\ 0 \\ R_4 \end{Bmatrix} = \begin{bmatrix} k_1 & -k_1 & 0 & 0 \\ -k_1 & k_1 + k_2 & -k_2 & 0 \\ 0 & -k_2 & k_2 + k_3 & -k_3 \\ 0 & 0 & -k_3 & k_3 \end{bmatrix}\begin{Bmatrix} u_1 \\ u_2 \\ u_3 \\ u_4 \end{Bmatrix}$$
+            </div>
+
+            <p><strong>Paso 3. Condiciones de contorno y sistema reducido $\{P_E\} = [K_E]\{u_E\}$:</strong></p>
+            <p>Los empotramientos imponen $u_1 = 0$ y $u_4 = 0$. Eliminando las filas y columnas 1 y 4 del sistema global obtenemos el sistema reducido $2\times 2$ para las incógnitas $\{u_E\} = \{u_2,\ u_3\}^T$:</p>
+            <div class="eq-card">
+              $$\begin{Bmatrix} F \\ 0 \end{Bmatrix} = \begin{bmatrix} k_1 + k_2 & -k_2 \\ -k_2 & k_2 + k_3 \end{bmatrix}\begin{Bmatrix} u_2 \\ u_3 \end{Bmatrix}$$
+            </div>
+
+            <p><strong>Paso 4. Resolución del sistema reducido $\{u_E\} = [K_E]^{-1}\{P_E\}$:</strong></p>
+            <p>Calculamos el determinante $\Delta = \det[K_E]$ y la inversa de la matriz $2\times 2$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \Delta &= (k_1 + k_2)(k_2 + k_3) - (-k_2)^2 = k_1 k_2 + k_1 k_3 + k_2 k_3 \\
+              \begin{Bmatrix} u_2 \\ u_3 \end{Bmatrix} &= \frac{1}{\Delta}\begin{bmatrix} k_2 + k_3 & k_2 \\ k_2 & k_1 + k_2 \end{bmatrix}\begin{Bmatrix} F \\ 0 \end{Bmatrix} = \begin{Bmatrix} \dfrac{k_2 + k_3}{k_1 k_2 + k_1 k_3 + k_2 k_3}\,F \\[10pt] \dfrac{k_2}{k_1 k_2 + k_1 k_3 + k_2 k_3}\,F \end{Bmatrix}
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Paso 5. Postproceso: deformaciones $\{\varepsilon\} = [B]\{u_e\}$ y tensiones $\{\sigma\} = [S]\{u_e\}$:</strong></p>
+            <p>Usando las expresiones de la Activitat 5.5 ($\varepsilon_i = \frac{u_J - u_I}{L_i}$ y $\sigma_i = E_i\varepsilon_i = \frac{k_i}{A_i}(u_J - u_I)$) con $u_1 = u_4 = 0$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \text{Tramo 1:}\quad & \varepsilon_1 = \frac{u_2}{L_1} = \frac{k_2 + k_3}{\Delta\,L_1}F,\qquad \sigma_1 = +\frac{k_1(k_2 + k_3)}{\Delta}\,\frac{F}{A_1}\quad (\text{tracción}) \\
+              \text{Tramo 2:}\quad & \varepsilon_2 = \frac{u_3 - u_2}{L_2} = -\frac{k_3}{\Delta\,L_2}F,\qquad \sigma_2 = -\frac{k_2 k_3}{\Delta}\,\frac{F}{A_2}\quad (\text{compresión}) \\
+              \text{Tramo 3:}\quad & \varepsilon_3 = \frac{-u_3}{L_3} = -\frac{k_2}{\Delta\,L_3}F,\qquad \sigma_3 = -\frac{k_2 k_3}{\Delta}\,\frac{F}{A_3}\quad (\text{compresión})
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Paso 6. Reacciones en los empotramientos $\{P_S\} = [K_{SE}]\{u_E\}$:</strong></p>
+            <p>De las filas 1 y 4 del sistema global (con $u_1 = u_4 = 0$):</p>
+            <div class="eq-card">
+              $$\begin{Bmatrix} R_1 \\ R_4 \end{Bmatrix} = \begin{bmatrix} -k_1 & 0 \\ 0 & -k_3 \end{bmatrix}\begin{Bmatrix} u_2 \\ u_3 \end{Bmatrix} = \begin{Bmatrix} -k_1 u_2 \\ -k_3 u_3 \end{Bmatrix} = \begin{Bmatrix} -\dfrac{k_1(k_2 + k_3)}{k_1 k_2 + k_1 k_3 + k_2 k_3}\,F \\[10pt] -\dfrac{k_2 k_3}{k_1 k_2 + k_1 k_3 + k_2 k_3}\,F \end{Bmatrix}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Resultados finales ($\Delta = k_1 k_2 + k_1 k_3 + k_2 k_3$):</strong><br/>
+              $u_2 = \dfrac{k_2 + k_3}{\Delta}F,\quad u_3 = \dfrac{k_2}{\Delta}F;\qquad R_1 = -\dfrac{k_1(k_2+k_3)}{\Delta}F,\quad R_4 = -\dfrac{k_2 k_3}{\Delta}F$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Comprobación física y de equilibrio:</strong> (1) La suma de reacciones cumple $R_1 + R_4 = -\frac{k_1 k_2 + k_1 k_3 + k_2 k_3}{\Delta}F = -F$, equilibrando exactamente la fuerza externa $+F$. (2) El esfuerzo axil en los tramos 2 y 3 es idéntico ($N_2 = \sigma_2 A_2 = N_3 = \sigma_3 A_3 = R_4 < 0$, compresión), porque no hay ninguna fuerza aplicada en el nodo 3. (3) La estructura equivale a un muelle $k_1$ en paralelo con la serie $(k_2, k_3)$ de rigidez $k_{23} = \frac{k_2 k_3}{k_2 + k_3}$, lo que confirma $u_2 = \frac{F}{k_1 + k_{23}}$.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITAT 5.8
+           ============================================================ -->
+      <section id="act-5-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Activitat 5.8 — Análisis MEF de una llave fija (Examen 22.06.07)</h3>
+          <span class="problem-points">MEF 2D + Tensión plana + Fallo · Examen</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>El estudio tensional (elástico y lineal) de una llave fija mediante el método de los elementos finitos proporciona el mapa de tensiones principales máximas ($\sigma_I$). El valor más intenso se produce en el punto $A$ (borde libre interior de la garganta inferior de la boca de la llave), donde $\sigma_I = 450\ \text{N/mm}^2$. Del mismo modelo se obtiene el mapa de tensiones tangenciales $\sigma_{12}$ con un valor máximo de $\sigma_{12} = -225\ \text{N/mm}^2$ en el mismo punto $A$.</p>
+          <p><strong>Datos del modelo:</strong> Espesor constante $t = 10\ \text{mm}$; carga exterior resultante $F = 1000\ \text{N}$; sin acciones externas perpendiculares al plano de la pieza. <strong>Malla:</strong> $997$ nodos, $357$ elementos sólidos 2D de $8$ nodos y $2$ grados de libertad por nodo. <strong>Enlaces indicados en la figura:</strong> un apoyo articulado fijo en la mordaza superior y un apoyo móvil (patín/rodillo) en la mordaza inferior.</p>
+          <p><strong>Se pide, para el punto $A$</strong> <em>(en clase del Tema 5 se destaca especialmente el apartado 10 de MEF; aquí resolvemos los 10 apartados completos):</em></p>
+          <ol>
+            <li>Razonar en qué planos, dirección y sentido actúa la tensión ilustrada de $450\ \text{N/mm}^2$.</li>
+            <li>Expresar el tensor tensión en direcciones principales y describir sus particularidades.</li>
+            <li>Determinar gráficamente (Mohr) el ángulo que forma la normal a la superficie en $A$ con los ejes $1\text{–}2$.</li>
+            <li>Deducir el tensor tensión en la base $1\text{–}2\text{–}3$ e interpretar su significado físico.</li>
+            <li>Si el material falla de manera dúctil, razonar en qué plano se iniciará la plastificación.</li>
+            <li>Si el material fallase de manera frágil, razonar en qué plano se iniciaría la rotura.</li>
+            <li>Determinar la tensión equivalente según Rankine, Tresca y von Mises, y razonar coincidencias/discrepancias.</li>
+            <li>Determinar el límite elástico mínimo $\sigma_e$ para obtener un coeficiente de seguridad $\gamma_S \ge 1.2$ con cada criterio.</li>
+            <li>Si el límite elástico elegido es $\sigma_e = 900\ \text{N/mm}^2$, determinar la carga exterior máxima aplicable sin disminuir la seguridad.</li>
+            <li><strong>(MEF — Tema 5)</strong> Según las características de la malla y los enlaces indicados, razonar cuál sería la dimensión de la matriz de rigidez reducida $[K_E]$.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <h4>Apartado 10 (Foco del Tema 5 — MEF): Dimensión de la matriz de rigidez reducida $[K_E]$</h4>
+            <p><strong>Paso 1. Grados de libertad totales de la malla:</strong></p>
+            <p>Según los datos de la malla del enunciado, hay $n_{\text{nodos}} = 997$ nodos con $g = 2$ grados de libertad por nodo ($u_1, u_2$ en el plano):</p>
+            <div class="eq-card">
+              $$\text{G.L. totales} = n_{\text{nodos}} \times g = 997 \times 2 = 1994\ \text{G.L.}$$
+            </div>
+            <p>Por tanto, la matriz de rigidez global $[K_{EG}]$ tiene dimensión $1994 \times 1994$ (y es singular antes de imponer enlaces).</p>
+            <p><strong>Paso 2. Grados de libertad restringidos por los enlaces:</strong></p>
+            <p>En la figura del modelo 2D se indican dos apoyos en las mordazas de la llave:</p>
+            <ul>
+              <li>Un <strong>apoyo fijo (articulación)</strong> en la mordaza superior $\implies$ restringe <strong>2 G.L.</strong> ($u_1 = 0$ y $u_2 = 0$).</li>
+              <li>Un <strong>apoyo móvil (rodillo/patín)</strong> en la mordaza inferior $\implies$ restringe <strong>1 G.L.</strong> ($u_2 = 0$).</li>
+            </ul>
+            <p>En total son $2 + 1 = 3$ grados de libertad restringidos (el mínimo isostático en 2D necesario para impedir las 2 traslaciones y la rotación de sólido rígido).</p>
+            <p><strong>Paso 3. Dimensión de $[K_E]$:</strong></p>
+            <div class="eq-card">
+              $$\text{G.L. libres} = 1994 - 3 = 1991 \implies \dim([K_E]) = 1991 \times 1991$$
+            </div>
+
+            <h4>Apartados 1 y 2: Planos, dirección, sentido y tensor principal en $A$</h4>
+            <p>Al no haber cargas perpendiculares al plano y tener espesor constante $t = 10\ \text{mm}$, la llave trabaja en <strong>tensión plana</strong> ($\sigma_{33} = \sigma_{13} = \sigma_{23} = 0$, luego el eje $3$ es dirección principal con $\sigma_{3^*} = 0$). Además, $A$ está sobre un <strong>borde libre</strong> de la garganta interior ($\mathbf{f} = [\boldsymbol{\sigma}]\mathbf{n}_A = \mathbf{0}$), por lo que la normal al contorno $\mathbf{n}_A$ es también dirección principal con tensión principal nula ($\sigma_n = 0$).</p>
+            <p>En consecuencia, la tensión principal máxima $\sigma_I = +450\ \text{N/mm}^2$ es una <strong>tracción uniaxial pura</strong> que actúa en la dirección <strong>tangente al contorno libre en $A$</strong> (sobre el plano perpendicular al contorno):</p>
+            <div class="eq-card">
+              $$[\boldsymbol{\sigma}]_{I,II,III} = \begin{bmatrix} 450 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{N/mm}^2\qquad (\sigma_I = +450,\ \sigma_{II} = \sigma_{III} = 0)$$
+            </div>
+            <p><em>Particularidad:</em> Es un estado <strong>uniaxial puro</strong>; cualquier dirección perpendicular a la dirección principal $I$ (en el plano formado por $\mathbf{n}_A$ y el eje $3$) es dirección principal con tensión nula, y los tres círculos de Mohr degeneran en un único círculo de diámetro $[0,\ 450]\ \text{N/mm}^2$.</p>
+
+            <h4>Apartados 3 y 4: Ángulo de la normal (Mohr) y tensor $[\boldsymbol{\sigma}]_{1,2,3}$</h4>
+            <p>El círculo de Mohr en el plano $1\text{–}2$ tiene centro $C = \frac{\sigma_I + 0}{2} = 225\ \text{N/mm}^2$ y radio $R = \frac{\sigma_I - 0}{2} = 225\ \text{N/mm}^2$. Como el enunciado indica que en $A$ se tiene $\sigma_{12} = -225\ \text{N/mm}^2 = -R$, los planos de los ejes $1$ y $2$ ocupan exactamente los extremos inferior y superior del círculo ($\pm 90^\circ$ en Mohr $\implies \pm 45^\circ$ en el espacio real):</p>
+            <figure>
+              <svg viewBox="0 0 420 185" width="100%" style="max-width:400px;display:block;margin:0 auto;">
+                <!-- Ejes Mohr -->
+                <line x1="30" y1="95" x2="225" y2="95" stroke="#0f172a" stroke-width="1.4"/>
+                <polygon points="229,95 221,91 221,99" fill="#0f172a"/>
+                <text x="233" y="99" font-size="12" font-weight="bold">σ</text>
+                <line x1="60" y1="175" x2="60" y2="15" stroke="#0f172a" stroke-width="1.4"/>
+                <polygon points="60,11 56,19 64,19" fill="#0f172a"/>
+                <text x="54" y="13" font-size="12" font-weight="bold">τ</text>
+                <!-- Círculo Mohr: centro (130,95), R=70 -->
+                <circle cx="130" cy="95" r="70" fill="#dbeafe" fill-opacity="0.35" stroke="#1d4ed8" stroke-width="2"/>
+                <circle cx="60" cy="95" r="3.5" fill="#0f172a"/><text x="40" y="110" font-size="10">0</text>
+                <circle cx="200" cy="95" r="3.5" fill="#1d4ed8"/><text x="194" y="112" font-size="11" fill="#1d4ed8">450</text>
+                <circle cx="130" cy="25" r="4" fill="#dc2626"/><text x="137" y="24" font-size="10" fill="#dc2626">P₂ (225, +225)</text>
+                <circle cx="130" cy="165" r="4" fill="#dc2626"/><text x="137" y="172" font-size="10" fill="#dc2626">P₁ (225, −225)</text>
+                <line x1="130" y1="25" x2="130" y2="165" stroke="#dc2626" stroke-dasharray="4,3"/>
+                <text x="134" y="90" font-size="10">C=225</text>
+                <!-- Orientación física -->
+                <g transform="translate(325,95)">
+                  <line x1="-50" y1="0" x2="55" y2="0" stroke="#64748b" stroke-width="1.2"/>
+                  <text x="58" y="4" font-size="11">1</text>
+                  <line x1="0" y1="50" x2="0" y2="-55" stroke="#64748b" stroke-width="1.2"/>
+                  <text x="-4" y="-60" font-size="11">2</text>
+                  <!-- Contorno tangente a 135° / -45° -->
+                  <line x1="-38" y1="-38" x2="38" y2="38" stroke="#1d4ed8" stroke-width="2.2"/>
+                  <text x="-48" y="-42" font-size="10" fill="#1d4ed8">σ_I (135°)</text>
+                  <!-- Normal n_A a +45° -->
+                  <line x1="0" y1="0" x2="38" y2="-38" stroke="#0f766e" stroke-width="2"/>
+                  <polygon points="42,-42 32,-38 38,-32" fill="#0f766e"/>
+                  <text x="38" y="-45" font-size="11" font-weight="bold" fill="#0f766e">n_A (+45°)</text>
+                </g>
+              </svg>
+              <figcaption>Círculo de Mohr del punto $A$ (en $\text{N/mm}^2$) y orientación a $45^\circ$ de la normal $\mathbf{n}_A$ y la dirección principal $I$.</figcaption>
+            </figure>
+            <p>Observando la geometría de la garganta en $A$ y el signo negativo $\sigma_{12} = -225\ \text{N/mm}^2$, la dirección traccionada $I$ (tangente al borde) está a $135^\circ$ ($-45^\circ$) y la <strong>normal al contorno $\mathbf{n}_A$ forma $+45^\circ$ con el eje $+1$</strong> (primer cuadrante). En la base $(1,2,3)$, ambos planos coordenados tienen $\sigma_{11} = \sigma_{22} = C = +225\ \text{N/mm}^2$ y $\sigma_{12} = -225\ \text{N/mm}^2$:</p>
+            <div class="eq-card">
+              $$[\boldsymbol{\sigma}]_{1,2,3} = \begin{bmatrix} 225 & -225 & 0 \\ -225 & 225 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{N/mm}^2$$
+            </div>
+            <p><em>Significado físico:</em> Los planos horizontal y vertical en $A$ son precisamente planos de tensión tangencial máxima ($|\tau_{\text{máx}}| = 225\ \text{N/mm}^2$) combinada con tracción normal de $225\ \text{N/mm}^2$.</p>
+
+            <h4>Apartados 5 y 6: Planos de inicio de fallo dúctil y fallo frágil</h4>
+            <ul>
+              <li><strong>Fallo dúctil (deslizamiento por máxima tensión tangencial):</strong> se inicia en los planos de $\tau_{\text{máx}} = 225\ \text{N/mm}^2$, situados a $\pm 45^\circ$ de la dirección principal $I$; es decir, en los propios <strong>planos horizontal y vertical</strong> (normales a los ejes $1$ y $2$) o en planos inclinados a $45^\circ$ respecto al espesor (eje $3$).</li>
+              <li><strong>Fallo frágil (separación por máxima tracción normal):</strong> se inicia en el plano de $\sigma_I = 450\ \text{N/mm}^2$, es decir, el <strong>plano perpendicular a la tangente del contorno en $A$</strong> (a $45^\circ$ de los ejes $1$ y $2$), propagándose la grieta hacia el interior de la llave en dirección perpendicular al borde libre.</li>
+            </ul>
+
+            <h4>Apartados 7, 8 y 9: Criterios de fallo, $\sigma_{e,\text{mín}}$ y carga máxima $F_{\text{máx}}$</h4>
+            <p><strong>7) Tensión equivalente:</strong> Como $\sigma_I = 450\ \text{N/mm}^2$ y $\sigma_{II} = \sigma_{III} = 0$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \sigma_{\text{eq}}^{\text{Rankine}} &= \max(|\sigma_I|, |\sigma_{III}|) = 450\ \text{N/mm}^2 \\
+              \sigma_{\text{eq}}^{\text{Tresca}} &= \sigma_I - \sigma_{III} = 450 - 0 = 450\ \text{N/mm}^2 \\
+              \sigma_{\text{eq}}^{\text{vM}} &= \sqrt{\frac{1}{2}\big[(\sigma_I-\sigma_{II})^2 + (\sigma_{II}-\sigma_{III})^2 + (\sigma_{III}-\sigma_I)^2\big]} = \sqrt{450^2} = 450\ \text{N/mm}^2
+              \end{aligned}$$
+            </div>
+            <p><em>Motivo de la coincidencia:</em> Todos los criterios de fallo se calibran con el ensayo de tracción uniaxial; al ser el estado en $A$ uniaxial puro, los tres criterios dan exactamente el mismo valor ($450\ \text{N/mm}^2$).</p>
+            <p><strong>8) Límite elástico mínimo para $\gamma_S \ge 1.2$:</strong></p>
+            <div class="eq-card">
+              $$\gamma_S = \frac{\sigma_e}{\sigma_{\text{eq}}} \ge 1.2 \implies \sigma_{e,\text{mín}} = 1.2 \times 450 = 540\ \text{N/mm}^2\quad (\text{en los 3 criterios})$$
+            </div>
+            <p><strong>9) Carga exterior máxima con $\sigma_e = 900\ \text{N/mm}^2$ y $\gamma_S \ge 1.2$:</strong></p>
+            <p>La tensión admisible es $\sigma_{\text{adm}} = \frac{\sigma_e}{\gamma_S} = \frac{900}{1.2} = 750\ \text{N/mm}^2$. Al ser un modelo elástico lineal, las tensiones son proporcionales a la carga aplicada ($\sigma_{\text{eq}} \propto F$):</p>
+            <div class="eq-card">
+              $$F_{\text{máx}} = F\cdot\frac{\sigma_{\text{adm}}}{\sigma_{\text{eq}}} = 1000\ \text{N}\cdot\frac{750}{450} = 1666.67\ \text{N}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Resultados clave:</strong><br/>
+              <strong>Ap. 10 (MEF):</strong> $\dim([K_E]) = 1991 \times 1991$ ($997\times 2 - 3$ G.L.).<br/>
+              <strong>Ap. 1–9:</strong> Estado uniaxial $\sigma_I = 450\ \text{N/mm}^2$ ($\mathbf{n}_A$ a $45^\circ$); $\sigma_{\text{eq}} = 450\ \text{N/mm}^2$ (Rankine = Tresca = vM); $\sigma_{e,\text{mín}} = 540\ \text{N/mm}^2$; $F_{\text{máx}} = 1666.67\ \text{N}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En el apartado 10 (el objetivo directo del Tema 5), la clave es que el número de elementos ($357$) y el número de nodos por elemento ($8$) son datos distractores para la dimensión de $[K_E]$: el tamaño del sistema global depende <strong>únicamente</strong> del número total de nodos ($997$) multiplicado por los grados de libertad por nodo ($2$), menos los grados de libertad bloqueados por los apoyos ($2 + 1 = 3$). Un error frecuente es olvidar restar los 3 enlaces o intentar multiplicar $357 \times 8$ (lo que contaría varias veces los nodos compartidos entre elementos).</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

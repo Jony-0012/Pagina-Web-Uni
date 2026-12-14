@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Método de los Nudos 2 (MNudos_2) | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · EJERCICIOS</span>
+      <h2>Método de los Nudos 2<br/>(MNudos_2)</h2>
+      <p>Preguntas de examen resueltas paso a paso</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de ejercicios</a></li>
+      <li><a href="#ej-1">Ejercicio 1 — 07/04/22 Prob. 1 (ap. b)</a></li>
+      <li><a href="#ej-2">Ejercicio 2 — 31/10/23 Preg. 11</a></li>
+      <li><a href="#ej-3">Ejercicio 3 — 09/04/24 Preg. 14</a></li>
+      <li><a href="#ej-4">Ejercicio 4 — 25/06/24 Preg. 10</a></li>
+      <li><a href="#ej-5">Ejercicio 5 — 05/07/24 Preg. 14</a></li>
+      <li><a href="#ej-6">Ejercicio 6 — 30/10/24 Preg. 6</a></li>
+      <li><a href="#ej-7">Ejercicio 7 — 09/04/25 Preg. 1</a></li>
+      <li><a href="#ej-8">Ejercicio 8 — 09/04/25 Preg. 7</a></li>
+      <li><a href="#ej-9">Ejercicio 9 — 05/06/25 Preg. 4</a></li>
+      <li><a href="#ej-10">Ejercicio 10 — 30/06/25 Preg. 4 (ref. 15)</a></li>
+      <li><a href="#ej-11">Ejercicio 11 — 19/06/26 Preg. 4</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Método de los Nudos 2 — Ejercicios de Examen</h1>
+        <p class="doc-subtitle">Selección oficial de los 11 ejercicios de exámenes parciales, finales y reevaluaciones propuestos en el tema <strong>MNudos_2</strong>: <strong>Método de los Nudos Ampliado (MNA)</strong> con fuentes de tensión puras, bobinas acopladas, detección de errores en matrices nodales, interpretación topológica y cálculo del equivalente de Thévenin desde $\underline{\mathbf{H}}^{-1}$.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de ejercicios y respuestas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Ejercicio</th>
+              <th>Examen de origen</th>
+              <th>Concepto clave</th>
+              <th>Respuesta correcta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#ej-1">Ejercicio 1</a></td>
+              <td>Parcial 07/04/2022 — Prob. 1 (ap. b)*</td>
+              <td>Planteamiento MNA con fuente ideal y bobinas acopladas</td>
+              <td>Sistema MNA $5\times 5$ (o reducido $3\times 3$)</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-2">Ejercicio 2</a></td>
+              <td>Parcial 31/10/2023 — Preg. 11</td>
+              <td>Interpretación de matriz MNA $6\times 6$ con acoplamiento</td>
+              <td><strong>d)</strong> Cap de les anteriors</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-3">Ejercicio 3</a></td>
+              <td>Parcial 09/04/2024 — Preg. 14</td>
+              <td>Topología y convenio de potencia en MNA $3\times 3$</td>
+              <td><strong>d)</strong> $\underline{U}_s$ i $\underline{I}_{s2}$ estan en paral·lel</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-4">Ejercicio 4</a></td>
+              <td>Final 25/06/2024 — Preg. 10</td>
+              <td>Detección de error dimensional en vector de fuentes</td>
+              <td><strong>c)</strong> Vector fonts: element fila 2</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-5">Ejercicio 5</a></td>
+              <td>Reava 05/07/2024 — Preg. 14</td>
+              <td>Detección de error en diagonal de matriz de admitancias</td>
+              <td><strong>b)</strong> Matriu admitàncies: fila 3-col. 3</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-6">Ejercicio 6</a></td>
+              <td>Parcial 30/10/2024 — Preg. 6</td>
+              <td>Cálculo de resistencia desde conductancia nodal</td>
+              <td><strong>c)</strong> $4\ \Omega$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-7">Ejercicio 7</a></td>
+              <td>Parcial 09/04/2025 — Preg. 1</td>
+              <td>Signos de $-\underline{\mathbf{Z}}_m$ en MNA con acoplamiento perfecto</td>
+              <td><strong>b)</strong> $H_{(2,2)} = H_{(3,3)} = j\omega L$, $H_{(4,4)} = 0$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-8">Ejercicio 8</a></td>
+              <td>Parcial 09/04/2025 — Preg. 7</td>
+              <td>$\underline{Z}_{\text{th}}$ entre nudos 2 y 3 desde $\underline{\mathbf{H}}^{-1}$</td>
+              <td><strong>d)</strong> $\underline{Z}_{\text{th}} = 0,7 + j0,1\ \Omega$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-9">Ejercicio 9</a></td>
+              <td>Final 05/06/2025 — Preg. 4</td>
+              <td>Estructura MNA $5\times 5$ con dos fuentes de tensión ideales</td>
+              <td><strong>d)</strong> Posicions (1,4), (1,5) són iguals</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-10">Ejercicio 10</a></td>
+              <td>Reava 30/06/2025 — Preg. 4 (ref. 15)*</td>
+              <td>Identificación de elementos desde matriz MNA $4\times 4$</td>
+              <td><strong>c)</strong> Hi ha dues impedàncies inductives</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-11">Ejercicio 11</a></td>
+              <td>Final 19/06/2026 — Preg. 4</td>
+              <td>Equivalente Thévenin trifásico en bus 3 desde $\underline{\mathbf{H}}^{-1}$</td>
+              <td><strong>d)</strong> Cap de les anteriors</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><small><em>*Notas de correspondencia con la diapositiva <code>MNudos_2.pdf</code>: en el Ej. 1, la referencia «Prob. 1 (ap 1)» corresponde al apartado <strong>b)</strong> (planteamiento MNA) del Problema 1 en el PDF publicado; en el Ej. 10, la referencia «30/6/25 Preg. 15» corresponde a la <strong>Preg. 4</strong> del modelo publicado (en la que aparece la matriz MNA).</em></small></p>
+      </section>
+
+      <!-- ==================== EJERCICIO 1 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Planteamiento MNA de un circuito con fuente de tensión pura y transformador</h3>
+          <span class="problem-points">Parcial 07/04/2022 · Prob. 1 (ap. b) (1,75 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>Problema 1:</strong> El circuit de la Figura 2 representa una màquina síncrona alimentant una càrrega a través d’un transformador i les formes d’ona de les senyals de tensió $e(t)$ i $v(t)$. El valor de la reactància de la màquina és $X_s = 1\ \Omega$.</p>
+          <p>Menyspreant la reactància de la màquina síncrona ($X_s = 0\ \Omega$),</p>
+          <p><strong>b)</strong> escriure l’equació matricial que caracteritza el circuit pel mètode dels nusos. <em>(1,75p)</em></p>
+
+          <figure>
+            <svg viewBox="0 0 600 220" width="100%" role="img" aria-label="Circuito del Problema 1 con Xs=0: fuente de tensión ideal E, bobinas acopladas X1, X2, Xm y fuente de corriente J">
+              <!-- Reference bottom wire (node 0) -->
+              <line x1="80" y1="175" x2="510" y2="175" stroke="#1e293b" stroke-width="2" />
+              <!-- Ground symbol -->
+              <line x1="295" y1="175" x2="295" y2="192" stroke="#1e293b" stroke-width="2" />
+              <line x1="281" y1="192" x2="309" y2="192" stroke="#1e293b" stroke-width="2" />
+              <line x1="286" y1="198" x2="304" y2="198" stroke="#1e293b" stroke-width="2" />
+              <line x1="291" y1="204" x2="299" y2="204" stroke="#1e293b" stroke-width="2" />
+              <text x="315" y="196" font-size="13" font-weight="bold" fill="#475569">0</text>
+
+              <!-- Top left wire (node 1) -->
+              <line x1="80" y1="55" x2="255" y2="55" stroke="#1e293b" stroke-width="2" />
+              <circle cx="170" cy="55" r="3.5" fill="#dc2626" />
+              <text x="165" y="42" font-size="14" font-weight="bold" fill="#dc2626">1</text>
+
+              <!-- Voltage source E -->
+              <line x1="80" y1="55" x2="80" y2="95" stroke="#1e293b" stroke-width="2" />
+              <line x1="80" y1="135" x2="80" y2="175" stroke="#1e293b" stroke-width="2" />
+              <circle cx="80" cy="115" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+              <path d="M 70 115 Q 75 105 80 115 T 90 115" fill="none" stroke="#1e293b" stroke-width="2" />
+              <text x="64" y="92" font-size="14" font-weight="bold" fill="#1e293b">+</text>
+              <text x="66" y="150" font-size="14" font-weight="bold" fill="#1e293b">−</text>
+              <text x="35" y="120" font-size="15" font-style="italic" fill="#1e293b"><tspan text-decoration="underline">E</tspan></text>
+              <!-- Current Ig arrow (leaving node 1 into source +) -->
+              <line x1="100" y1="70" x2="100" y2="92" stroke="#2563eb" stroke-width="1.8" />
+              <polygon points="100,96 96,88 104,88" fill="#2563eb" />
+              <text x="108" y="86" font-size="13" font-style="italic" fill="#2563eb"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">g</tspan></text>
+
+              <!-- Primary coil X1 (between node 1 and 0) -->
+              <line x1="255" y1="55" x2="255" y2="85" stroke="#1e293b" stroke-width="2" />
+              <path d="M 255 85 C 268 85, 268 97, 255 97 C 268 97, 268 109, 255 109 C 268 109, 268 121, 255 121 C 268 121, 268 133, 255 133 C 268 133, 268 145, 255 145" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="255" y1="145" x2="255" y2="175" stroke="#1e293b" stroke-width="2" />
+              <circle cx="244" cy="88" r="3" fill="#1e293b" />
+              <text x="215" y="122" font-size="14" font-style="italic" fill="#1e293b">X<tspan dy="3" font-size="10">1</tspan></text>
+              <!-- Current Im1 arrow -->
+              <line x1="238" y1="62" x2="238" y2="80" stroke="#2563eb" stroke-width="1.8" />
+              <polygon points="238,84 234,76 242,76" fill="#2563eb" />
+              <text x="200" y="76" font-size="13" font-style="italic" fill="#2563eb"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">m1</tspan></text>
+
+              <!-- Mutual coupling arc Xm -->
+              <path d="M 272 78 Q 295 62 318 78" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="285" y="62" font-size="14" font-style="italic" fill="#475569">X<tspan dy="3" font-size="10">m</tspan></text>
+
+              <!-- Secondary coil X2 (between node 2 and 0) -->
+              <line x1="335" y1="55" x2="335" y2="85" stroke="#1e293b" stroke-width="2" />
+              <path d="M 335 85 C 322 85, 322 97, 335 97 C 322 97, 322 109, 335 109 C 322 109, 322 121, 335 121 C 322 121, 322 133, 335 133 C 322 133, 322 145, 335 145" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="335" y1="145" x2="335" y2="175" stroke="#1e293b" stroke-width="2" />
+              <circle cx="346" cy="88" r="3" fill="#1e293b" />
+              <text x="355" y="122" font-size="14" font-style="italic" fill="#1e293b">X<tspan dy="3" font-size="10">2</tspan></text>
+              <!-- Current Im2 arrow -->
+              <line x1="352" y1="62" x2="352" y2="80" stroke="#2563eb" stroke-width="1.8" />
+              <polygon points="352,84 348,76 356,76" fill="#2563eb" />
+              <text x="360" y="76" font-size="13" font-style="italic" fill="#2563eb"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">m2</tspan></text>
+
+              <!-- Top right wire (node 2) -->
+              <line x1="335" y1="55" x2="510" y2="55" stroke="#1e293b" stroke-width="2" />
+              <circle cx="425" cy="55" r="3.5" fill="#dc2626" />
+              <text x="420" y="42" font-size="14" font-weight="bold" fill="#dc2626">2</text>
+
+              <!-- Current source J pointing downward -->
+              <line x1="510" y1="55" x2="510" y2="95" stroke="#1e293b" stroke-width="2" />
+              <line x1="510" y1="135" x2="510" y2="175" stroke="#1e293b" stroke-width="2" />
+              <circle cx="510" cy="115" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+              <line x1="510" y1="102" x2="510" y2="124" stroke="#1e293b" stroke-width="2" />
+              <polygon points="510,129 505,120 515,120" fill="#1e293b" />
+              <text x="538" y="120" font-size="15" font-style="italic" fill="#1e293b"><tspan text-decoration="underline">J</tspan></text>
+
+              <!-- Section labels -->
+              <text x="80" y="24" text-anchor="middle" font-size="12" fill="#0369a1">Màquina (Xs = 0)</text>
+              <text x="295" y="24" text-anchor="middle" font-size="12" fill="#0369a1">Transformador</text>
+              <text x="510" y="24" text-anchor="middle" font-size="12" fill="#0369a1">Càrrega</text>
+            </svg>
+            <figcaption>Circuito equivalente en régimen permanente sinusoidal con $X_s = 0\ \Omega$, numeración de nudos ($0, 1, 2$) y corrientes de rama ampliadas ($\underline{I}_g, \underline{I}_{m1}, \underline{I}_{m2}$).</figcaption>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Estructura general del Método de los Nudos Ampliado (MNA):</strong></p>
+            <p>Cuando un circuito contiene bobinas acopladas y fuentes de tensión puras (sin impedancia en serie, ya que $X_s = 0\ \Omega$), el sistema matricial ampliado adopta la forma estándar por bloques:</p>
+            <div class="eq-card">
+              $$\begin{pmatrix} \underline{\mathbf{Y}} & \mathbf{A}_m & \mathbf{A}_g \\ \mathbf{A}_m^t & -\underline{\mathbf{Z}}_m & \mathbf{0} \\ \mathbf{A}_g^t & \mathbf{0} & \mathbf{0} \end{pmatrix} \begin{pmatrix} \underline{\mathbf{V}} \\ \underline{\mathbf{I}}_m \\ \underline{\mathbf{I}}_g \end{pmatrix} = \begin{pmatrix} \underline{\mathbf{J}} \\ \mathbf{0} \\ \underline{\mathbf{U}}_g \end{pmatrix}$$
+            </div>
+            <p>donde:</p>
+            <ul>
+              <li>$\underline{\mathbf{V}}$ contiene los potenciales de los nudos distintos de la referencia ($0$).</li>
+              <li>$\underline{\mathbf{I}}_m$ contiene las corrientes de las ramas con bobinas acopladas (tomadas entrando por el borne punteado).</li>
+              <li>$\underline{\mathbf{I}}_g$ contiene las corrientes de las fuentes de tensión puras (tomadas saliendo del nudo conectado al borne $+$ hacia el interior de la fuente).</li>
+            </ul>
+
+            <p><strong>2. Identificación de nudos y ramas del circuito ($X_s = 0\ \Omega$):</strong></p>
+            <ul>
+              <li><strong>Nudos:</strong> Nudo $0$ (referencia inferior), nudo $1$ (borne positivo de $\underline{E}$ y borne superior punteado de $X_1$) y nudo $2$ (borne superior punteado de $X_2$ y borne superior de $\underline{J}$).</li>
+              <li><strong>Ramas pasivas no acopladas:</strong> Ninguna ($\underline{\mathbf{Y}} = \mathbf{0}_{2\times 2}$).</li>
+              <li><strong>Bobinas acopladas ($X_1, X_2, X_m$):</strong> $\underline{I}_{m1}$ sale del nudo $1$ hacia $0$ (entra por el punto de $X_1$) y $\underline{I}_{m2}$ sale del nudo $2$ hacia $0$ (entra por el punto de $X_2$). Al entrar ambas corrientes por los bornes homólogos (punteados), el acoplamiento es positivo ($+jX_m$):
+                $$\mathbf{A}_m = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \qquad \underline{\mathbf{Z}}_m = \begin{pmatrix} jX_1 & jX_m \\ jX_m & jX_2 \end{pmatrix}$$
+              </li>
+              <li><strong>Fuente de tensión pura ($\underline{E}$):</strong> Conectada con el borne $+$ en el nudo $1$ y el $-$ en el nudo $0$, imponiendo $\underline{V}_1 = \underline{E}$. Por tanto, $\mathbf{A}_g = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ y $\underline{U}_g = \underline{E}$.</li>
+              <li><strong>Fuente de corriente ($\underline{J}$):</strong> Apunta hacia abajo (sale del nudo $2$ hacia el $0$), por lo que la inyección neta de corriente en el nudo $2$ es $-\underline{J}$, resultando $\underline{\mathbf{J}} = \begin{pmatrix} 0 \\ -\underline{J} \end{pmatrix}$.</li>
+            </ul>
+
+            <p><strong>3. Planteamiento del sistema matricial completo ($5\times 5$):</strong></p>
+            <p>Ensamblando cada bloque en la ecuación simbólica general:</p>
+            <div class="eq-card">
+              $$\begin{pmatrix} 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \\ 1 & 0 & -jX_1 & -jX_m & 0 \\ 0 & 1 & -jX_m & -jX_2 & 0 \\ 1 & 0 & 0 & 0 & 0 \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{I}_{m1} \\ \underline{I}_{m2} \\ \underline{I}_g \end{pmatrix} = \begin{pmatrix} 0 \\ -\underline{J} \\ 0 \\ 0 \\ \underline{E} \end{pmatrix}$$
+            </div>
+            <p>Comprobación ecuación por ecuación: fila 1 ($\underline{I}_{m1} + \underline{I}_g = 0$, LCK en nudo 1); fila 2 ($\underline{I}_{m2} = -\underline{J}$, LCK en nudo 2); filas 3 y 4 ($\underline{V}_1 = jX_1\underline{I}_{m1} + jX_m\underline{I}_{m2}$ y $\underline{V}_2 = jX_m\underline{I}_{m1} + jX_2\underline{I}_{m2}$); fila 5 ($\underline{V}_1 = \underline{E}$).</p>
+
+            <p><strong>4. Forma reducida alternativa ($3\times 3$):</strong></p>
+            <p>Como el potencial del nudo del generador ya es conocido ($\underline{V}_1 = \underline{E}$), se puede eliminar la fila 1 (cálculo de $\underline{I}_g$) y la fila 5, trasladando $\underline{E}$ al término independiente de la ecuación del primario y renombrando la única tensión nodal incógnita ($\underline{V}_2 \to \underline{V}_1$):</p>
+            <div class="eq-card">
+              $$\begin{pmatrix} 0 & 0 & 1 \\ 0 & -jX_1 & -jX_m \\ 1 & -jX_m & -jX_2 \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{I}_{m1} \\ \underline{I}_{m2} \end{pmatrix} = \begin{pmatrix} -\underline{J} \\ -\underline{E} \\ 0 \end{pmatrix}$$
+            </div>
+
+            <div class="final-answer">
+              Ecuación matricial MNA ($5\times 5$): $\begin{pmatrix} 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \\ 1 & 0 & -jX_1 & -jX_m & 0 \\ 0 & 1 & -jX_m & -jX_2 & 0 \\ 1 & 0 & 0 & 0 & 0 \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{I}_{m1} \\ \underline{I}_{m2} \\ \underline{I}_g \end{pmatrix} = \begin{pmatrix} 0 \\ -\underline{J} \\ 0 \\ 0 \\ \underline{E} \end{pmatrix}$ (o su forma reducida $3\times 3$).
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Clave conceptual:</strong> Al anular la reactancia serie $X_s = 0\ \Omega$, la máquina síncrona pasa de ser una fuente de tensión real (convertible a Norton) a una <strong>fuente de tensión pura</strong>, lo que obliga a utilizar el MNA añadiendo su corriente $\underline{I}_g$ como incógnita (o reduciendo el nudo de potencial conocido).</p>
+          <p><strong>Errores típicos de examen:</strong></p>
+          <ul>
+            <li>Poner $+\underline{J}$ en lugar de $-\underline{J}$ en el vector de términos independientes sin fijarse en que la flecha de $j(t)$ sale del nudo 2 hacia referencia.</li>
+            <li>Olvidar el signo negativo en el bloque $-\underline{\mathbf{Z}}_m$ de las bobinas acopladas, rompiendo la simetría de la matriz $\underline{\mathbf{H}}$.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 2 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Interpretación topológica y acoplamiento en una matriz MNA $6\times 6$</h3>
+          <span class="problem-points">Parcial 31/10/2023 · Preg. 11 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>11.</strong> L’equació matricial 1a resulta de l’aplicació del mètode dels nusos ampliat a un circuit en règim sinusoïdal permanent format per fonts de tensió i corrent, bobines acoblades, resistències, bobines i condendadors. Indicar la resposta correcta:</p>
+
+          <div class="eq-card">
+            $$\begin{pmatrix} \underline{e}_1 \\ \underline{e}_2 \\ \underline{e}_3 \\ \underline{I}_{L1} \\ \underline{I}_{L2} \\ \underline{I}_E \end{pmatrix} = \begin{pmatrix} \frac{1}{2} + \frac{1}{-j8} & -\frac{1}{2} & \frac{1}{j8} & 0 & 0 & 1 \\ -\frac{1}{2} & \frac{1}{2} & 0 & -1 & -1 & 0 \\ \frac{1}{j8} & 0 & \frac{1}{j5} + \frac{1}{-j8} & 1 & 0 & 0 \\ 0 & -1 & 1 & -j6 & -j6 & 0 \\ 0 & -1 & 0 & -j6 & -j8 & 0 \\ 1 & 0 & 0 & 0 & 0 & 0 \end{pmatrix}^{-1} \begin{pmatrix} 0 \\ 0 \\ -25 \\ 0 \\ 0 \\ 100 \end{pmatrix}$$
+          </div>
+          <p><em>(Equació 1a)</em></p>
+
+          <ul>
+            <li>a) L’acoblament és perfecte.</li>
+            <li>b) El circuit té dues resistències de $2\ \Omega$.</li>
+            <li>c) Una inductància acoblada es troba en paral·lel amb la no acoblada.</li>
+            <li>d) Cap de les anteriors.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Análisis del bloque de bobinas acopladas $-\underline{\mathbf{Z}}_m$ (filas y columnas 4 y 5):</strong></p>
+            <p>La ecuación dada es $\underline{\mathbf{X}} = \underline{\mathbf{H}}^{-1} \underline{\mathbf{W}}$, por lo que la matriz interior (antes de invertir) es directamente $\underline{\mathbf{H}}$. En las filas 4 y 5, columnas 4 y 5, leemos el bloque $-\underline{\mathbf{Z}}_m$:</p>
+            <div class="eq-card">
+              $$-\underline{\mathbf{Z}}_m = \begin{pmatrix} -j6 & -j6 \\ -j6 & -j8 \end{pmatrix} \implies \underline{\mathbf{Z}}_m = \begin{pmatrix} jX_{L1} & jX_M \\ jX_M & jX_{L2} \end{pmatrix} = \begin{pmatrix} j6 & j6 \\ j6 & j8 \end{pmatrix}\ \Omega$$
+            </div>
+            <p>Comprobamos la condición de acoplamiento perfecto ($k = 1 \iff X_M^2 = X_{L1} X_{L2}$):</p>
+            <div class="eq-card">
+              $$k = \frac{|X_M|}{\sqrt{X_{L1}\, X_{L2}}} = \frac{6}{\sqrt{6 \cdot 8}} = \frac{6}{\sqrt{48}} = \frac{\sqrt{3}}{2} \approx 0,866 \neq 1$$
+            </div>
+            <p>Por tanto, el acoplamiento <strong>no es perfecto</strong> $\implies$ <strong>opción a) falsa</strong>.</p>
+
+            <p><strong>2. Análisis del bloque de admitancias $\underline{\mathbf{Y}}$ (filas y columnas 1 a 3):</strong></p>
+            <p>Recordemos que $\underline{Y}_{ij} = -\underline{y}_{ij}$ (para $i \neq j$) indica la admitancia conectada entre los nudos $i$ y $j$, mientras que $\underline{Y}_{ii}$ es la suma de todas las admitancias incidentes en el nudo $i$:</p>
+            <ul>
+              <li><strong>Entre nudos 1 y 2:</strong> $\underline{Y}_{12} = \underline{Y}_{21} = -\frac{1}{2}\text{ S} \implies$ existe <strong>una única resistencia</strong> de $R = 2\ \Omega$ conectada entre los nudos 1 y 2. Al restar su conductancia $\frac{1}{2}$ de $\underline{Y}_{11}$ y $\underline{Y}_{22}$, no queda ninguna otra parte real en la matriz. Por tanto, solo hay <strong>una</strong> resistencia de $2\ \Omega$ (no dos) $\implies$ <strong>opción b) falsa</strong>.</li>
+              <li><strong>Entre nudos 1 y 3:</strong> $\underline{Y}_{13} = \underline{Y}_{31} = \frac{1}{j8} = -\frac{1}{-j8}\text{ S} \implies$ un condensador de $X_C = 8\ \Omega$ ($\underline{Z}_C = -j8\ \Omega$) entre los nudos 1 y 3.</li>
+              <li><strong>Entre nudo 3 y referencia 0:</strong> En $\underline{Y}_{33} = \frac{1}{j5} + \frac{1}{-j8}$, el término $\frac{1}{-j8}$ corresponde al condensador anterior y el término restante $\frac{1}{j5}$ corresponde a la <strong>bobina no acoplada</strong> de $X_L = 5\ \Omega$, conectada entre el <strong>nudo 3 y el nudo 0</strong>.</li>
+            </ul>
+
+            <p><strong>3. Conexión de las bobinas acopladas (matriz $\mathbf{A}_m$, columnas 4 y 5):</strong></p>
+            <ul>
+              <li><strong>Columna 4 ($\underline{I}_{L1}$):</strong> Tiene $-1$ en fila 2 y $+1$ en fila 3 $\implies$ la bobina acoplada $L_1$ está conectada entre los <strong>nudos 3 y 2</strong>.</li>
+              <li><strong>Columna 5 ($\underline{I}_{L2}$):</strong> Tiene $-1$ en fila 2 y $0$ en filas 1 y 3 $\implies$ la bobina acoplada $L_2$ está conectada entre los <strong>nudos 0 y 2</strong>.</li>
+            </ul>
+            <p>Ninguna de las dos bobinas acopladas ($3\text{–}2$ ni $0\text{–}2$) comparte ambos terminales con la bobina no acoplada ($3\text{–}0$). Por tanto, ninguna está en paralelo con la no acoplada $\implies$ <strong>opción c) falsa</strong>.</p>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>d)</strong> Cap de les anteriors.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Lectura inversa de la matriz MNA:</strong> Cada elemento pasivo conectado entre dos nudos $i$ y $j$ aparece <em>cuatro veces</em> en $\underline{\mathbf{Y}}$ (en $(i,i)$, $(j,j)$ con signo $+$ y en $(i,j)$, $(j,i)$ con signo $-$). Confundir esas dos apariciones diagonales con «dos resistencias» es uno de los errores más frecuentes.</p>
+          <p><strong>Trampa en la opción a):</strong> Ver $X_M = X_{L1} = 6\ \Omega$ engaña a primera vista, pero el acoplamiento perfecto exige $X_M = \sqrt{X_{L1} X_{L2}} = \sqrt{48} \approx 6,93\ \Omega$, no $X_M = X_{L1}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 3 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Topología y criterio de signos de potencia en una ecuación MNA</h3>
+          <span class="problem-points">Parcial 09/04/2024 · Preg. 14 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>14.</strong> L’equació matricial representada a la Figura 5 és la solució de l’anàlisi d’un circuit monofàsic mitjançant el mètode dels nusos. Quina de les següents frases és correcta?</p>
+
+          <div class="eq-card">
+            $$\begin{pmatrix} \underline{Y}_1 + \underline{Y}_2 + \underline{Y}_3 & -\underline{Y}_2 - \underline{Y}_3 & 0 \\ -\underline{Y}_2 - \underline{Y}_3 & \underline{Y}_2 + \underline{Y}_3 & 1 \\ 0 & 1 & 0 \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{I}_U \end{pmatrix} = \begin{pmatrix} \underline{I}_{s1} \\ \underline{I}_{s2} \\ \underline{U}_s \end{pmatrix}$$
+          </div>
+          <p><em>(Figura 5: Equació 5)</em></p>
+
+          <ul>
+            <li>a) L’equació no és correcta.</li>
+            <li>b) Les admitàncies 2 i 3 estan en sèrie.</li>
+            <li>c) La potència activa subministrada per la font de tensió s’obté de $\text{Re}(\underline{U}_s \underline{I}_U^*)$.</li>
+            <li>d) La font de tensió $\underline{U}_s$ i la font de corrent $\underline{I}_{s2}$ estan en paral·lel.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Reconstrucción de las ecuaciones del sistema:</strong></p>
+            <p>Desarrollando el producto matricial fila a fila obtenemos:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \text{Nudo 1:}\quad & \underline{Y}_1 \underline{V}_1 + (\underline{Y}_2 + \underline{Y}_3)(\underline{V}_1 - \underline{V}_2) = \underline{I}_{s1} \\
+              \text{Nudo 2:}\quad & (\underline{Y}_2 + \underline{Y}_3)(\underline{V}_2 - \underline{V}_1) + \underline{I}_U = \underline{I}_{s2} \\
+              \text{Fuente } \underline{U}_s\text{:}\quad & \underline{V}_2 = \underline{U}_s
+              \end{aligned}$$
+            </div>
+
+            <p><strong>2. Evaluación de cada afirmación:</strong></p>
+            <ul>
+              <li><strong>a) Falsa:</strong> La matriz es simétrica, dimensionalmente homogénea y cumple todas las reglas del MNA. La ecuación es completamente correcta.</li>
+              <li><strong>b) Falsa:</strong> En el elemento fuera de la diagonal aparece $-(\underline{Y}_2 + \underline{Y}_3)$. En admitancias, la suma $\underline{Y}_2 + \underline{Y}_3$ indica que ambas admitancias están conectadas entre los mismos nudos (1 y 2), es decir, en <strong>paralelo</strong>, no en serie.</li>
+              <li><strong>c) Falsa (trampa de convenio de signos):</strong> En la ecuación del nudo 2, los términos $(\underline{Y}_2 + \underline{Y}_3)(\underline{V}_2 - \underline{V}_1)$ representan corrientes que <em>salen</em> del nudo 2. Por tanto, el término $+\underline{I}_U$ en el primer miembro indica que $\underline{I}_U$ <strong>sale del nudo 2</strong> y <strong>entra por el borne positivo ($+$)</strong> de la fuente $\underline{U}_s$ (puesto que $\underline{V}_2 = +\underline{U}_s$). Bajo este convenio pasivo (consumidor):
+                $$\underline{S}_{\text{absorbida}} = \underline{U}_s \underline{I}_U^* \implies P_{\text{suministrada}} = -\text{Re}(\underline{U}_s \underline{I}_U^*)$$
+                Luego $\text{Re}(\underline{U}_s \underline{I}_U^*)$ es la potencia <em>consumida</em> por la fuente, no la suministrada.</li>
+              <li><strong>d) Correcta:</strong> Tanto la fuente ideal de tensión $\underline{U}_s$ (fila 3: $\underline{V}_2 - 0 = \underline{U}_s$) como la fuente de corriente $\underline{I}_{s2}$ (inyectada en el nudo 2 desde la referencia $0$) están conectadas entre el <strong>nudo 2 y el nudo de referencia 0</strong>; al compartir ambos terminales, están en <strong>paralelo</strong>.</li>
+            </ul>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>d)</strong> La font de tensió $\underline{U}_s$ i la font de corrent $\underline{I}_{s2}$ estan en paral·lel.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa clásica de examen (opción c):</strong> En el MNA simétrico de la ETSEIB, cuando $\mathbf{A}_g$ tiene un $+1$ en el nudo del borne positivo de la fuente de tensión, la corriente $\underline{I}_U$ siempre está definida <em>entrando por el terminal positivo</em> de la fuente (convenio receptor). Por ello, la potencia suministrada por una fuente ideal de tensión en el MNA lleva signo menos: $\underline{S}_{\text{gen}} = -\underline{U}_s \underline{I}_U^*$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 4 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Detección de error dimensional en el vector de fuentes MNA</h3>
+          <span class="problem-points">Final 25/06/2024 · Preg. 10 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>10.</strong> L’equació matricial de la Figura 1g representa la solució mitjançant el mètode dels nusos d’un circuit monofàsic, on $R_p$, $X_p$, $\underline{V}_p$, $\underline{I}_p$, $\underline{J}_p$ i $\underline{E}_p$, representen resistències, reactàncies, potencials elèctrics, corrent elèctric, font de corrent i font de tensió, respectivament, i $p$ el subíndex corresponent. Quin terme de l’equació és erroni?</p>
+
+          <div class="eq-card">
+            $$\begin{pmatrix} \frac{1}{R_1} + \frac{1}{jX_2} & -\frac{1}{R_1} & \frac{1}{-jX_2} & -1 \\ -\frac{1}{R_1} & \frac{1}{R_1} & 0 & 0 \\ -\frac{1}{jX_2} & 0 & \frac{1}{jX_2} & 0 \\ -1 & 0 & 0 & 0 \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{V}_3 \\ \underline{I}_4 \end{pmatrix} = \begin{pmatrix} \underline{J}_1 \\ \underline{E}_1 \\ -\underline{J}_3 \\ \underline{E}_2 \end{pmatrix}$$
+          </div>
+          <p><em>(Figura 1g: Equació matricial)</em></p>
+
+          <ul>
+            <li>a) Matriu admitàncies: element fila 1-columna 3.</li>
+            <li>b) Matriu admitàncies: elements fila 1-columna 4, i fila 4-columna 1.</li>
+            <li>c) Vector fonts: element fila 2.</li>
+            <li>d) Vector fonts: element fila 3.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Estructura y homogeneidad dimensional del sistema MNA:</strong></p>
+            <p>El vector incógnita $\underline{\mathbf{X}} = (\underline{V}_1, \underline{V}_2, \underline{V}_3, \underline{I}_4)^T$ corresponde a un circuito con 3 nudos no de referencia y 1 fuente de tensión ideal. En la forma $\underline{\mathbf{H}}\,\underline{\mathbf{X}} = \underline{\mathbf{W}}$:</p>
+            <ul>
+              <li>Las <strong>filas 1, 2 y 3</strong> son ecuaciones de la Ley de Corrientes de Kirchhoff (LCK) en los nudos 1, 2 y 3; por tanto, sus términos independientes deben tener dimensiones de <strong>corriente (A)</strong> (fuentes de corriente $\underline{J}_p$ o cero).</li>
+              <li>Solo la <strong>fila 4</strong> corresponde a la ecuación de rama de la fuente de tensión ideal; su término independiente debe tener dimensiones de <strong>tensión (V)</strong> (fuente de tensión $\underline{E}_p$).</li>
+            </ul>
+
+            <p><strong>2. Comprobación de cada opción:</strong></p>
+            <ul>
+              <li><strong>a) Elemento (1,3):</strong> $\frac{1}{-jX_2} = -\frac{1}{jX_2}$, que es exactamente igual al elemento simétrico (3,1) $= -\frac{1}{jX_2}$. Es correcto.</li>
+              <li><strong>b) Elementos (1,4) y (4,1):</strong> Ambos valen $-1$, lo que corresponde de forma válida a una fuente ideal de tensión con su borne negativo en el nudo 1 y el positivo en referencia ($-\underline{V}_1 = \underline{E}_2$) y corriente $\underline{I}_4$ entrando al nudo 1. Es correcto.</li>
+              <li><strong>c) Vector fuentes, fila 2:</strong> En la fila 2 (LCK del nudo 2) aparece $\underline{E}_1$, que según el enunciado es una <strong>fuente de tensión</strong>:
+                $$-\frac{1}{R_1}\underline{V}_1 + \frac{1}{R_1}\underline{V}_2 = \underline{E}_1 \quad \text{(¡Amperios = Voltios!)}$$
+                Esto es dimensional y estructuralmente <strong>erróneo</strong>.</li>
+              <li><strong>d) Vector fuentes, fila 3:</strong> Aparece $-\underline{J}_3$ (corriente saliendo del nudo 3 hacia referencia), que tiene dimensiones correctas de corriente.</li>
+            </ul>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>c)</strong> Vector fonts: element fila 2.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Verificación rápida en exámenes:</strong> Ante una pregunta de «¿qué término es erróneo?» en el MNA, comprueba siempre cuatro reglas en orden: (1) simetría de $\underline{\mathbf{H}}$, (2) suma de admitancias en la diagonal de $\underline{\mathbf{Y}}$, (3) ceros en el bloque inferior derecho de fuentes ideales, y (4) <strong>homogeneidad dimensional del vector $\underline{\mathbf{W}}$</strong> (corrientes en las filas de nudos, tensiones en las filas de fuentes de tensión).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 5 ==================== -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 5</span>
+          <h3>Detección de error en la diagonal de la matriz de admitancias MNA</h3>
+          <span class="problem-points">Reavaluació 05/07/2024 · Preg. 14 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>14.</strong> L’equació matricial de la Figura 1g representa la solució mitjançant el mètode dels nusos d’un circuit monofàsic, on $R_p$, $X_p$, $\underline{V}_p$, $\underline{I}_p$, $\underline{J}$ i $\underline{E}$, representen una resistència, una reactància d’una bobina, potencials elèctrics, corrent elèctric, font de corrent i font de tensió, respectivament, i $p$ el subíndex corresponent. Quin terme de l’equació és erroni?</p>
+
+          <div class="eq-card">
+            $$\begin{pmatrix} \frac{1}{R_1} + \frac{1}{jX_2} & -\frac{1}{R_1} & -\frac{1}{jX_2} & 1 \\ -\frac{1}{R_1} & \frac{1}{R_1} & 0 & 0 \\ -\frac{1}{jX_2} & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{V}_3 \\ \underline{I}_4 \end{pmatrix} = \begin{pmatrix} \underline{J} \\ 0 \\ 0 \\ \underline{E} \end{pmatrix}$$
+          </div>
+          <p><em>(Figura 1g: Equació matricial)</em></p>
+
+          <ul>
+            <li>a) Matriu admitàncies: element fila 1-columna 3.</li>
+            <li>b) Matriu admitàncies: element fila 3-columna 3.</li>
+            <li>c) Vector fonts: element fila 1.</li>
+            <li>d) Vector fonts: element fila 2.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Regla de formación de los términos diagonales de $\underline{\mathbf{Y}}$:</strong></p>
+            <p>En la matriz de admitancias nodales $\underline{\mathbf{Y}}$, cada elemento diagonal $\underline{Y}_{ii}$ es igual a la suma de todas las admitancias conectadas al nudo $i$, incluyendo las admitancias mutuas con otros nudos $k \neq i$:</p>
+            <div class="eq-card">
+              $$\underline{Y}_{ii} = \underline{y}_{i0} + \sum_{k \neq i} \underline{y}_{ik} = \underline{y}_{i0} - \sum_{k \neq i} \underline{Y}_{ik}$$
+            </div>
+
+            <p><strong>2. Inspección del nudo 3 (fila 3 de la matriz):</strong></p>
+            <ul>
+              <li>Los elementos fuera de la diagonal $\underline{Y}_{13} = \underline{Y}_{31} = -\frac{1}{jX_2}$ indican que la bobina de reactancia $jX_2$ está conectada entre el <strong>nudo 1</strong> y el <strong>nudo 3</strong>.</li>
+              <li>En consecuencia, el término diagonal $\underline{Y}_{33}$ (fila 3, columna 3) debe incluir al menos la admitancia de dicha bobina, es decir, $+\frac{1}{jX_2}$ (y nunca puede ser $0$):
+                $$\underline{Y}_{33} = \frac{1}{jX_2} \neq 0$$
+              </li>
+            </ul>
+            <p>El resto de los elementos indicados en las opciones (elemento (1,3) $= -\frac{1}{jX_2}$, vector fuentes fila 1 $= \underline{J}$ y fila 2 $= 0$) son completamente coherentes con un circuito que tiene $R_1$ entre 1–2, $jX_2$ entre 1–3, fuente de corriente $\underline{J}$ y fuente de tensión $\underline{E}$ en el nudo 1.</p>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>b)</strong> Matriu admitàncies: element fila 3-columna 3.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Consecuencia algebraica del error:</strong> Si $\underline{Y}_{33} = 0$, la ecuación del nudo 3 quedaría $-\frac{1}{jX_2}\underline{V}_1 = 0 \implies \underline{V}_1 = 0$, entrando en contradicción directa con la fila 4 ($\underline{V}_1 = \underline{E}$), haciendo el sistema incompatible para $\underline{E} \neq 0$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 6 ==================== -->
+      <section id="ej-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 6</span>
+          <h3>Valor de una resistencia a partir de la matriz de admitancias</h3>
+          <span class="problem-points">Parcial 30/10/2024 · Preg. 6 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>6.</strong> L’equació matricial (5) és el resultat d’aplicar el mètode dels nusos a un circuit de corrent altern. Si només hi ha una sola resistència al circuit, quin és el seu valor?</p>
+
+          <div class="eq-card">
+            $$\begin{pmatrix} 0,25 + j0,5 & -0,25 \\ -0,25 & 0,25 - j1 \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \end{pmatrix} = \begin{pmatrix} 10\angle 0^\circ \\ 5\angle 15^\circ \end{pmatrix}$$
+          </div>
+          <p><em>(Figura 5: Equació (5))</em></p>
+
+          <ul>
+            <li>a) $0,25\ \Omega$</li>
+            <li>b) $1\ \Omega$</li>
+            <li>c) $4\ \Omega$</li>
+            <li>d) No es pot determinar.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Relación entre la matriz de admitancias $\underline{\mathbf{Y}}$ y la resistencia $R$:</strong></p>
+            <p>El sistema está escrito en la forma $\underline{\mathbf{Y}}\,\underline{\mathbf{V}} = \underline{\mathbf{J}}$, donde cada elemento fuera de la diagonal principal equivale al negativo de la admitancia conectada directamente entre los dos nudos:</p>
+            <div class="eq-card">
+              $$\underline{Y}_{12} = -\underline{y}_{12} = -\frac{1}{\underline{Z}_{12}}$$
+            </div>
+            <p>Para una rama puramente resistiva ($\underline{Z}_{12} = R$), su admitancia es la conductancia real $G = \frac{1}{R}$:</p>
+            <div class="eq-card">
+              $$R = \frac{1}{G} = \frac{1}{-\underline{Y}_{12}}$$
+            </div>
+
+            <p><strong>2. Lectura de la matriz y cálculo:</strong></p>
+            <p>De la Equació (5) leemos $\underline{Y}_{12} = \underline{Y}_{21} = -0,25\text{ S}$ (puramente real), por lo que la conductancia entre los nudos 1 y 2 es $G = 0,25\text{ S}$. Sustituyendo:</p>
+            <div class="eq-card">
+              $$R = \frac{1}{0,25\text{ S}} = 4\ \Omega$$
+            </div>
+            <p>Verificamos la consistencia de los términos diagonales: $\underline{Y}_{11} = 0,25 + j0,5\text{ S}$ (la resistencia de $4\ \Omega$ más un condensador $\underline{y}_{10} = j0,5\text{ S}$ a referencia) y $\underline{Y}_{22} = 0,25 - j1\text{ S}$ (la misma resistencia de $4\ \Omega$ más una bobina $\underline{y}_{20} = -j1\text{ S}$ a referencia). Así pues, existe exactamente una sola resistencia en el circuito y vale $4\ \Omega$.</p>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>c)</strong> $4\ \Omega$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Error típico de examen:</strong> Confundir admitancia (en siemens, $\text{S}$) con impedancia (en ohmios, $\Omega$) y responder directamente $0,25\ \Omega$ (opción a). Recuerda siempre comprobar si el sistema está escrito como $\underline{\mathbf{Y}}\underline{\mathbf{V}} = \underline{\mathbf{J}}$ (matriz en siemens) o como $\underline{\mathbf{V}} = \underline{\mathbf{Z}}\underline{\mathbf{J}}$ (matriz en ohmios).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 7 ==================== -->
+      <section id="ej-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 7</span>
+          <h3>Signos en la matriz MNA con bobinas en acoplamiento perfecto</h3>
+          <span class="problem-points">Parcial 09/04/2025 · Preg. 1 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>1.</strong> Considera el circuit de la Figura 1 on les bobines tenen un acoblament perfecte, i $\omega$ és la freqüència angular de la font de tensió. Quina afirmació <strong>no és correcta</strong> respecte a l’aplicació del mètode dels nusos, $H X = Y$?</p>
+
+          <figure>
+            <svg viewBox="0 0 420 190" width="100%" role="img" aria-label="Circuito de la Figura 1: fuente de tensión U en paralelo con dos bobinas acopladas L y L con puntos en la parte superior">
+              <!-- Top wire (node 1) -->
+              <line x1="80" y1="45" x2="330" y2="45" stroke="#1e293b" stroke-width="2" />
+              <circle cx="205" cy="45" r="3.5" fill="#dc2626" />
+              <text x="200" y="33" font-size="14" font-weight="bold" fill="#dc2626">1</text>
+
+              <!-- Bottom wire (node 0) -->
+              <line x1="80" y1="150" x2="330" y2="150" stroke="#1e293b" stroke-width="2" />
+              <line x1="205" y1="150" x2="205" y2="165" stroke="#1e293b" stroke-width="2" />
+              <line x1="193" y1="165" x2="217" y2="165" stroke="#1e293b" stroke-width="2" />
+              <line x1="198" y1="171" x2="212" y2="171" stroke="#1e293b" stroke-width="2" />
+              <text x="223" y="170" font-size="13" font-weight="bold" fill="#475569">0</text>
+
+              <!-- Voltage source U -->
+              <line x1="80" y1="45" x2="80" y2="78" stroke="#1e293b" stroke-width="2" />
+              <line x1="80" y1="118" x2="80" y2="150" stroke="#1e293b" stroke-width="2" />
+              <circle cx="80" cy="98" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+              <path d="M 70 98 Q 75 88 80 98 T 90 98" fill="none" stroke="#1e293b" stroke-width="2" />
+              <text x="64" y="75" font-size="14" font-weight="bold" fill="#1e293b">+</text>
+              <text x="38" y="103" font-size="15" font-style="italic" fill="#1e293b"><tspan text-decoration="underline">U</tspan></text>
+
+              <!-- Coil 1 (L) -->
+              <line x1="205" y1="45" x2="205" y2="70" stroke="#1e293b" stroke-width="2" />
+              <path d="M 205 70 C 218 70, 218 82, 205 82 C 218 82, 218 94, 205 94 C 218 94, 218 106, 205 106 C 218 106, 218 118, 205 118 C 218 118, 218 130, 205 130" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="205" y1="130" x2="205" y2="150" stroke="#1e293b" stroke-width="2" />
+              <circle cx="222" cy="74" r="3" fill="#1e293b" />
+              <text x="228" y="104" font-size="14" font-style="italic" fill="#1e293b">L</text>
+
+              <!-- Coil 2 (L) -->
+              <line x1="330" y1="45" x2="330" y2="70" stroke="#1e293b" stroke-width="2" />
+              <path d="M 330 70 C 343 70, 343 82, 330 82 C 343 82, 343 94, 330 94 C 343 94, 343 106, 330 106 C 343 106, 343 118, 330 118 C 343 118, 343 130, 330 130" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="330" y1="130" x2="330" y2="150" stroke="#1e293b" stroke-width="2" />
+              <circle cx="347" cy="74" r="3" fill="#1e293b" />
+              <text x="353" y="104" font-size="14" font-style="italic" fill="#1e293b">L</text>
+            </svg>
+            <figcaption>Figura 1: Fuente de tensión ideal $\underline{U}$ en paralelo con dos bobinas de inductancia $L$ perfectamente acopladas ($M = L$).</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $H_{(1,1)} = 0$, $H_{(1,2)} = H_{(3,1)} = H_{(1,4)} = 1$</li>
+            <li>b) $H_{(2,2)} = H_{(3,3)} = j\omega L$, $H_{(4,4)} = 0$</li>
+            <li>c) $Y_{(1)} = Y_{(2)} = Y_{(3)} = 0$, $Y_{(4)} = \underline{U}$</li>
+            <li>d) $H_{(2,3)} = H_{(3,2)} = -j\omega L$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Planteamiento simbólico del sistema MNA ($\underline{\mathbf{H}}\,\underline{\mathbf{X}} = \underline{\mathbf{Y}}$):</strong></p>
+            <p>El circuito tiene 1 nudo distinto de la referencia (nudo 1), 2 bobinas acopladas (corrientes $\underline{I}_{m1}, \underline{I}_{m2}$ entrando por los bornes punteados superiores) y 1 fuente de tensión ideal (corriente $\underline{I}_g$ entrando por el borne $+$). Con acoplamiento perfecto ($k = 1$), la inductancia mutua es:</p>
+            <div class="eq-card">
+              $$M = k\sqrt{L_1 L_2} = 1 \cdot \sqrt{L \cdot L} = L \implies j\omega M = j\omega L$$
+            </div>
+            <p>Las ecuaciones de tensión de las bobinas acopladas son $\underline{V}_1 - j\omega L\,\underline{I}_{m1} - j\omega M\,\underline{I}_{m2} = 0$ y $\underline{V}_1 - j\omega M\,\underline{I}_{m1} - j\omega L\,\underline{I}_{m2} = 0$. Ensamblando la matriz $\underline{\mathbf{H}}$ con vector incógnita $\underline{\mathbf{X}} = (\underline{V}_1, \underline{I}_{m1}, \underline{I}_{m2}, \underline{I}_g)^T$:</p>
+            <div class="eq-card">
+              $$\begin{pmatrix} 0 & 1 & 1 & 1 \\ 1 & -j\omega L & -j\omega L & 0 \\ 1 & -j\omega L & -j\omega L & 0 \\ 1 & 0 & 0 & 0 \end{pmatrix} \begin{pmatrix} \underline{V}_1 \\ \underline{I}_{m1} \\ \underline{I}_{m2} \\ \underline{I}_g \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ \underline{U} \end{pmatrix}$$
+            </div>
+
+            <p><strong>2. Verificación de cada opción:</strong></p>
+            <ul>
+              <li><strong>a) Correcta:</strong> $H_{(1,1)} = 0$ (no hay admitancias no acopladas en el nudo 1), y $H_{(1,2)} = H_{(3,1)} = H_{(1,4)} = 1$.</li>
+              <li><strong>b) Incorrecta:</strong> En el bloque $-\underline{\mathbf{Z}}_m$ (filas y columnas 2 y 3), los elementos diagonales llevan signo negativo: $H_{(2,2)} = H_{(3,3)} = -j\omega L$, no $+j\omega L$. (Aunque $H_{(4,4)} = 0$ sí es correcto, la afirmación completa es falsa).</li>
+              <li><strong>c) Correcta:</strong> El vector de términos independientes es $\underline{\mathbf{Y}} = (0, 0, 0, \underline{U})^T$.</li>
+              <li><strong>d) Correcta:</strong> Los términos de acoplamiento mutuo son $H_{(2,3)} = H_{(3,2)} = -j\omega M = -j\omega L$.</li>
+            </ul>
+
+            <div class="final-answer">
+              Respuesta correcta (afirmación falsa): <strong>b)</strong> $H_{(2,2)} = H_{(3,3)} = j\omega L$, $H_{(4,4)} = 0$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Consistencia de signos en $-\underline{\mathbf{Z}}_m$:</strong> Si en la fila 2 escribimos $+1\cdot \underline{V}_1$ (positivo), obligatoriamente las caídas inductivas $j\omega L\,\underline{I}_{m1} + j\omega M\,\underline{I}_{m2}$ pasan al mismo miembro con signo <strong>negativo</strong> ($-j\omega L$). Además, fíjate en que las opciones b) y d) se contradicen entre sí si las dos bobinas tienen acoplamiento aditivo ($+$ puntos arriba): o ambos signos de $-\underline{\mathbf{Z}}_m$ son negativos (correcto), o no pueden tener signos opuestos.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 8 ==================== -->
+      <section id="ej-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 8</span>
+          <h3>Impedancia de Thévenin entre dos nudos a partir de $\underline{\mathbf{H}}^{-1}$</h3>
+          <span class="problem-points">Parcial 09/04/2025 · Preg. 7 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>7.</strong> L’equació matricial de la Figura 5 és la solució d’aplicar el mètode dels nusos al circuit de la mateixa Figura. Quina és la impedància del circuit equivalent de Thévenin entre els nodes 2 i 3?</p>
+
+          <figure>
+            <svg viewBox="0 0 560 190" width="100%" role="img" aria-label="Circuito de la Figura 5 con fuente de tensión U en nudo 1, fuente de corriente Is en nudo 2, resistencias R1, R2, R3, bobina XL y condensador XC">
+              <!-- Bottom wire (node 0) -->
+              <line x1="70" y1="150" x2="490" y2="150" stroke="#1e293b" stroke-width="2" />
+              <text x="275" y="170" font-size="13" font-weight="bold" fill="#475569">0</text>
+
+              <!-- Voltage source U at node 1 -->
+              <line x1="70" y1="50" x2="70" y2="80" stroke="#1e293b" stroke-width="2" />
+              <line x1="70" y1="120" x2="70" y2="150" stroke="#1e293b" stroke-width="2" />
+              <circle cx="70" cy="100" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+              <path d="M 60 100 Q 65 90 70 100 T 80 100" fill="none" stroke="#1e293b" stroke-width="2" />
+              <text x="53" y="77" font-size="14" font-weight="bold" fill="#1e293b">+</text>
+              <text x="30" y="105" font-size="15" font-style="italic" fill="#1e293b"><tspan text-decoration="underline">U</tspan></text>
+
+              <!-- Node 1 -->
+              <circle cx="70" cy="50" r="3.5" fill="#dc2626" />
+              <text x="66" y="37" font-size="14" font-weight="bold" fill="#dc2626">1</text>
+
+              <!-- R1 between 1 and 2 -->
+              <line x1="70" y1="50" x2="115" y2="50" stroke="#1e293b" stroke-width="2" />
+              <polyline points="115,50 122,42 130,58 138,42 146,58 154,42 162,58 168,50" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="168" y1="50" x2="210" y2="50" stroke="#1e293b" stroke-width="2" />
+              <text x="135" y="34" font-size="14" font-style="italic" fill="#1e293b">R<tspan dy="3" font-size="10">1</tspan></text>
+
+              <!-- Node 2 and Is -->
+              <circle cx="210" cy="50" r="3.5" fill="#dc2626" />
+              <text x="206" y="37" font-size="14" font-weight="bold" fill="#dc2626">2</text>
+              <line x1="210" y1="50" x2="210" y2="80" stroke="#1e293b" stroke-width="2" />
+              <line x1="210" y1="120" x2="210" y2="150" stroke="#1e293b" stroke-width="2" />
+              <circle cx="210" cy="100" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+              <line x1="210" y1="112" x2="210" y2="91" stroke="#1e293b" stroke-width="2" />
+              <polygon points="210,86 205,95 215,95" fill="#1e293b" />
+              <text x="236" y="105" font-size="14" font-style="italic" fill="#1e293b"><tspan text-decoration="underline">I</tspan><tspan dy="3" font-size="10">s</tspan></text>
+
+              <!-- R2 between 2 and 3 -->
+              <line x1="210" y1="50" x2="255" y2="50" stroke="#1e293b" stroke-width="2" />
+              <polyline points="255,50 262,42 270,58 278,42 286,58 294,42 302,58 308,50" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="308" y1="50" x2="350" y2="50" stroke="#1e293b" stroke-width="2" />
+              <text x="275" y="34" font-size="14" font-style="italic" fill="#1e293b">R<tspan dy="3" font-size="10">2</tspan></text>
+
+              <!-- Node 3 and XL -->
+              <circle cx="350" cy="50" r="3.5" fill="#dc2626" />
+              <text x="346" y="37" font-size="14" font-weight="bold" fill="#dc2626">3</text>
+              <line x1="350" y1="50" x2="350" y2="75" stroke="#1e293b" stroke-width="2" />
+              <path d="M 350 75 C 362 75, 362 87, 350 87 C 362 87, 362 99, 350 99 C 362 99, 362 111, 350 111 C 362 111, 362 123, 350 123" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="350" y1="123" x2="350" y2="150" stroke="#1e293b" stroke-width="2" />
+              <text x="368" y="105" font-size="14" font-style="italic" fill="#1e293b">X<tspan dy="3" font-size="10">L</tspan></text>
+
+              <!-- R3 between 3 and 4 -->
+              <line x1="350" y1="50" x2="395" y2="50" stroke="#1e293b" stroke-width="2" />
+              <polyline points="395,50 402,42 410,58 418,42 426,58 434,42 442,58 448,50" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="448" y1="50" x2="490" y2="50" stroke="#1e293b" stroke-width="2" />
+              <text x="415" y="34" font-size="14" font-style="italic" fill="#1e293b">R<tspan dy="3" font-size="10">3</tspan></text>
+
+              <!-- Node 4 and XC -->
+              <circle cx="490" cy="50" r="3.5" fill="#dc2626" />
+              <text x="486" y="37" font-size="14" font-weight="bold" fill="#dc2626">4</text>
+              <line x1="490" y1="50" x2="490" y2="93" stroke="#1e293b" stroke-width="2" />
+              <line x1="474" y1="93" x2="506" y2="93" stroke="#1e293b" stroke-width="2.5" />
+              <line x1="474" y1="105" x2="506" y2="105" stroke="#1e293b" stroke-width="2.5" />
+              <line x1="490" y1="105" x2="490" y2="150" stroke="#1e293b" stroke-width="2" />
+              <text x="514" y="105" font-size="14" font-style="italic" fill="#1e293b">X<tspan dy="3" font-size="10">C</tspan></text>
+            </svg>
+            <figcaption>Figura 5: Circuito con 4 nudos no de referencia y fuente ideal de tensión $\underline{U}$.</figcaption>
+          </figure>
+
+          <div class="eq-card">
+            $$\begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{V}_3 \\ \underline{V}_4 \\ \underline{I}_u \end{pmatrix} = \begin{pmatrix} 0 & 0 & 0 & 0 & 1 \\ 0 & 0,7+j0,1 & 0,4+j0,2 & 0,3-j0,1 & 0,7+j0,1 \\ 0 & 0,4+j0,2 & 0,8+j0,4 & 0,6-j0,2 & 0,4+j0,2 \\ 0 & 0,3-j0,1 & 0,6-j0,2 & 0,7-j0,9 & 0,3-j0,1 \\ 1 & 0,7+j0,1 & 0,4+j0,2 & 0,3-j0,1 & -0,3+j0,1 \end{pmatrix} \begin{pmatrix} 0 \\ 5\angle 12^\circ \\ 0 \\ 0 \\ 100\angle 0^\circ \end{pmatrix}$$
+          </div>
+
+          <ul>
+            <li>a) $\underline{Z}_{\text{th}} = 2,3 + j0,9\ \Omega$</li>
+            <li>b) $\underline{Z}_{\text{th}} = 1,1 + j0,3\ \Omega$</li>
+            <li>c) $\underline{Z}_{\text{th}} = 0,8 + j0,4\ \Omega$</li>
+            <li>d) $\underline{Z}_{\text{th}} = 0,7 + j0,1\ \Omega$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Identificación de la matriz $\underline{\mathbf{G}} = \underline{\mathbf{H}}^{-1}$:</strong></p>
+            <p>El sistema dado ya está resuelto en la forma $\underline{\mathbf{X}} = \underline{\mathbf{G}}\,\underline{\mathbf{W}}$, donde $\underline{\mathbf{G}} = \underline{\mathbf{H}}^{-1}$. El bloque superior izquierdo $4\times 4$ de $\underline{\mathbf{G}}$ contiene las impedancias nodales (en $\Omega$) cuando las fuentes independientes están pasivadas.</p>
+
+            <p><strong>2. Fórmula de la impedancia de Thévenin entre dos nudos $i$ y $k$:</strong></p>
+            <p>Para un circuito recíproco (matriz simétrica $\underline{G}_{ik} = \underline{G}_{ki}$), la impedancia equivalente de Thévenin vista entre los nudos $i$ y $k$ (distintos de la referencia) viene dada por:</p>
+            <div class="eq-card">
+              $$\underline{Z}_{\text{th}, ik} = \underline{G}_{ii} + \underline{G}_{kk} - \underline{G}_{ik} - \underline{G}_{ki} = \underline{G}_{ii} + \underline{G}_{kk} - 2\underline{G}_{ik}$$
+            </div>
+
+            <p><strong>3. Lectura de los coeficientes y sustitución para $i = 2$, $k = 3$:</strong></p>
+            <ul>
+              <li>$\underline{G}_{22} = 0,7 + j0,1\ \Omega$ (fila 2, columna 2 de la matriz).</li>
+              <li>$\underline{G}_{33} = 0,8 + j0,4\ \Omega$ (fila 3, columna 3 de la matriz).</li>
+              <li>$\underline{G}_{23} = \underline{G}_{32} = 0,4 + j0,2\ \Omega$ (fila 2, columna 3 y fila 3, columna 2).</li>
+            </ul>
+            <p>Sustituimos en la fórmula simbólica:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{Z}_{\text{th}, 23} &= \underline{G}_{22} + \underline{G}_{33} - 2\underline{G}_{23} \\
+              &= (0,7 + j0,1) + (0,8 + j0,4) - 2(0,4 + j0,2) \\
+              &= (0,7 + 0,8 - 0,8) + j(0,1 + 0,4 - 0,4) \\
+              &= 0,7 + j0,1\ \Omega
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>d)</strong> $\underline{Z}_{\text{th}} = 0,7 + j0,1\ \Omega$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Atención a la coincidencia numérica:</strong> En este ejercicio particular ocurre que $\underline{G}_{33} = 2\underline{G}_{23}$, por lo que $\underline{Z}_{\text{th}, 23}$ coincide numéricamente con $\underline{G}_{22} = 0,7 + j0,1\ \Omega$. En general <strong>nunca</strong> debe tomarse $\underline{G}_{22}$ (que es $\underline{Z}_{\text{th}}$ entre el nudo 2 y tierra) ni $\underline{G}_{33}$ (opción c, entre el nudo 3 y tierra) ni $\underline{G}_{22} + \underline{G}_{33} + 2\underline{G}_{23}$ (opción a, con signo erróneo).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 9 ==================== -->
+      <section id="ej-9" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 9</span>
+          <h3>Estructura de la matriz MNA con dos fuentes ideales de tensión</h3>
+          <span class="problem-points">Final 05/06/2025 · Preg. 4 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>4.</strong> Respecte al circuit de la Figura 3, la matriu del Mètode dels Nusos Ampliat (MNA) $HX = W$ ordenant els nodes pels seus números i agafant el node 0 com a referència, quina de les següents afirmacions és <strong>falsa</strong>?</p>
+
+          <figure>
+            <svg viewBox="0 0 480 190" width="100%" role="img" aria-label="Circuito de la Figura 3: fuente u(t) en nudo 1, tres resistencias R entre 1-2, 2-0 y 2-3, y fuente -u(t) en nudo 3">
+              <!-- Bottom wire (node 0) -->
+              <line x1="90" y1="150" x2="390" y2="150" stroke="#1e293b" stroke-width="2" />
+              <circle cx="240" cy="150" r="3" fill="#475569" />
+              <text x="236" y="170" font-size="13" font-weight="bold" fill="#475569">0</text>
+
+              <!-- Source u(t) at node 1 -->
+              <line x1="90" y1="45" x2="90" y2="78" stroke="#1e293b" stroke-width="2" />
+              <line x1="90" y1="118" x2="90" y2="150" stroke="#1e293b" stroke-width="2" />
+              <circle cx="90" cy="98" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+              <text x="90" y="93" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">+</text>
+              <text x="90" y="111" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">−</text>
+              <text x="35" y="103" font-size="14" font-style="italic" fill="#1e293b">u(t)</text>
+
+              <!-- Node 1 -->
+              <circle cx="90" cy="45" r="3.5" fill="#dc2626" />
+              <text x="86" y="33" font-size="14" font-weight="bold" fill="#dc2626">1</text>
+
+              <!-- R between 1 and 2 -->
+              <line x1="90" y1="45" x2="135" y2="45" stroke="#1e293b" stroke-width="2" />
+              <polyline points="135,45 142,37 150,53 158,37 166,53 174,37 182,53 188,45" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="188" y1="45" x2="240" y2="45" stroke="#1e293b" stroke-width="2" />
+              <text x="158" y="30" font-size="14" font-style="italic" fill="#1e293b">R</text>
+
+              <!-- Node 2 and vertical R -->
+              <circle cx="240" cy="45" r="3.5" fill="#dc2626" />
+              <text x="236" y="33" font-size="14" font-weight="bold" fill="#dc2626">2</text>
+              <line x1="240" y1="45" x2="240" y2="75" stroke="#1e293b" stroke-width="2" />
+              <polyline points="240,75 232,82 248,90 232,98 248,106 232,114 248,122 240,128" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="240" y1="128" x2="240" y2="150" stroke="#1e293b" stroke-width="2" />
+              <text x="216" y="105" font-size="14" font-style="italic" fill="#1e293b">R</text>
+              <text x="255" y="75" font-size="13" fill="#0369a1">+</text>
+              <text x="255" y="105" font-size="14" font-style="italic" fill="#0369a1">u<tspan dy="3" font-size="10">2</tspan><tspan dy="-3">(t)</tspan></text>
+              <text x="255" y="135" font-size="13" fill="#0369a1">−</text>
+
+              <!-- R between 2 and 3 -->
+              <line x1="240" y1="45" x2="285" y2="45" stroke="#1e293b" stroke-width="2" />
+              <polyline points="285,45 292,37 300,53 308,37 316,53 324,37 332,53 338,45" fill="none" stroke="#1e293b" stroke-width="2" />
+              <line x1="338" y1="45" x2="390" y2="45" stroke="#1e293b" stroke-width="2" />
+              <text x="308" y="30" font-size="14" font-style="italic" fill="#1e293b">R</text>
+
+              <!-- Node 3 and source -u(t) -->
+              <circle cx="390" cy="45" r="3.5" fill="#dc2626" />
+              <text x="386" y="33" font-size="14" font-weight="bold" fill="#dc2626">3</text>
+              <line x1="390" y1="45" x2="390" y2="78" stroke="#1e293b" stroke-width="2" />
+              <line x1="390" y1="118" x2="390" y2="150" stroke="#1e293b" stroke-width="2" />
+              <circle cx="390" cy="98" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+              <text x="390" y="93" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">+</text>
+              <text x="390" y="111" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">−</text>
+              <text x="418" y="103" font-size="14" font-style="italic" fill="#1e293b">−u(t)</text>
+            </svg>
+            <figcaption>Figura 3: Circuito resistivo con dos fuentes ideales de tensión $+u(t)$ y $-u(t)$.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) La matriu $H$ és de dimensió $5 \times 5$.</li>
+            <li>b) El vector $W$ té tres zeros.</li>
+            <li>c) Les posicions (1,2), (2,1), (2,3) i (3,2) de la matriu $H$ són iguals.</li>
+            <li>d) Les posicions (1,4), (1,5) de la matriu $H$ són iguals.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Dimensión y planteamiento del sistema MNA ($\mathbf{H}\mathbf{X} = \mathbf{W}$):</strong></p>
+            <p>El circuito cuenta con $n = 3$ nudos distintos de la referencia (nudos 1, 2 y 3) y $m = 2$ fuentes ideales de tensión (conectadas en los nudos 1 y 3 respecto a 0). Por tanto, la dimensión del sistema es $(n+m) \times (n+m) = 5 \times 5$.</p>
+            <p>Con el vector incógnita $\mathbf{X} = (V_1, V_2, V_3, I_{g1}, I_{g2})^T$, donde $I_{g1}$ es la corriente de la fuente en el nudo 1 e $I_{g2}$ la de la fuente en el nudo 3:</p>
+            <div class="eq-card">
+              $$\begin{pmatrix} \frac{1}{R} & -\frac{1}{R} & 0 & 1 & 0 \\ -\frac{1}{R} & \frac{3}{R} & -\frac{1}{R} & 0 & 0 \\ 0 & -\frac{1}{R} & \frac{1}{R} & 0 & 1 \\ 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 \end{pmatrix} \begin{pmatrix} V_1 \\ V_2 \\ V_3 \\ I_{g1} \\ I_{g2} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ u(t) \\ -u(t) \end{pmatrix}$$
+            </div>
+
+            <p><strong>2. Comprobación de cada opción:</strong></p>
+            <ul>
+              <li><strong>a) Verdadera:</strong> La matriz $\mathbf{H}$ tiene $3 + 2 = 5$ filas y columnas ($5 \times 5$).</li>
+              <li><strong>b) Verdadera:</strong> Al no haber fuentes de corriente independientes, las tres primeras componentes de $\mathbf{W}$ son nulas ($W_1 = W_2 = W_3 = 0$), luego $\mathbf{W}$ tiene exactamente tres ceros.</li>
+              <li><strong>c) Verdadera:</strong> Las posiciones $(1,2)$, $(2,1)$, $(2,3)$ y $(3,2)$ valen todas $-\frac{1}{R}$.</li>
+              <li><strong>d) Falsa:</strong> La columna 4 corresponde a la fuente conectada al nudo 1 ($H_{1,4} = 1$) y la columna 5 a la fuente conectada al nudo 3 ($H_{1,5} = 0$, $H_{3,5} = 1$). Por tanto, $H_{1,4} = 1 \neq 0 = H_{1,5}$.</li>
+            </ul>
+
+            <div class="final-answer">
+              Respuesta correcta (afirmación falsa): <strong>d)</strong> Les posicions (1,4), (1,5) de la matriu $H$ són iguals.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Propiedad de la submatriz $\mathbf{A}_g$:</strong> Cada columna de $\mathbf{A}_g$ representa una única fuente ideal de tensión conectada a tierra (un solo $1$ en la fila de su nudo) o flotante (un $+1$ y un $-1$). Como las dos fuentes están en nudos distintos (1 y 3), la fila 1 solo puede tener un $1$ en la columna de la fuente conectada al nudo 1 y un $0$ en la otra.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 10 ==================== -->
+      <section id="ej-10" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 10</span>
+          <h3>Identificación de elementos del circuito a partir de la matriz MNA</h3>
+          <span class="problem-points">Reavaluació 30/06/2025 · Preg. 4 (ref. Preg. 15) (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>4.</strong> La matriu resultant d’aplicar el mètode dels nusos ampliats a un circuit es mostra a la Figura 3. Indica quina afirmació és <strong>falsa</strong> respecte als elements del circuit.</p>
+
+          <div class="eq-card">
+            $$H = \begin{pmatrix} \frac{1}{R+jX} + j\frac{1}{X_c} & -\frac{1}{R+jX} & 1 & 0 \\ -\frac{1}{R+jX} & \frac{1}{R+jX} + j\frac{1}{X_c} & 0 & 1 \\ 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix}$$
+          </div>
+          <p><em>(Figura 3)</em></p>
+
+          <ul>
+            <li>a) Hi ha dues fonts de tensió ideals.</li>
+            <li>b) Hi ha dos condensadors.</li>
+            <li>c) Hi ha dues impedàncies inductives.</li>
+            <li>d) Hi ha una resistència i una bobina en sèrie.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Descomposición por bloques de la matriz $\underline{\mathbf{H}}$ ($4\times 4$):</strong></p>
+            <p>Identificamos el bloque de admitancias $\underline{\mathbf{Y}}$ ($2\times 2$, nudos 1 y 2) y el bloque de fuentes de tensión ideales $\mathbf{A}_g$ ($2\times 2$, filas/columnas 3 y 4):</p>
+            <div class="eq-card">
+              $$\underline{\mathbf{Y}} = \begin{pmatrix} \frac{1}{R+jX} + \frac{1}{-jX_c} & -\frac{1}{R+jX} \\ -\frac{1}{R+jX} & \frac{1}{R+jX} + \frac{1}{-jX_c} \end{pmatrix}, \qquad \mathbf{A}_g = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$$
+            </div>
+            <p><em>(Nótese que $j\frac{1}{X_c} = \frac{1}{-jX_c}$ es la admitancia de un condensador de reactancia $X_c$).</em></p>
+
+            <p><strong>2. Reconstrucción de todos los elementos del circuito:</strong></p>
+            <ul>
+              <li><strong>Fuentes de tensión ideales (bloque $\mathbf{A}_g$):</strong> Dos columnas con $1$ en las filas 1 y 2 y bloque inferior derecho nulo $\implies$ hay <strong>dos fuentes de tensión ideales</strong> (una en el nudo 1 y otra en el nudo 2, respecto a referencia). <strong>Opción a) verdadera.</strong></li>
+              <li><strong>Condensadores (términos solo diagonales):</strong> El término $+j\frac{1}{X_c}$ aparece en $H_{11}$ y en $H_{22}$, pero <em>no</em> en $H_{12}$ $\implies$ hay <strong>dos condensadores</strong> conectados a referencia (uno en el nudo 1 y otro en el nudo 2). <strong>Opción b) verdadera.</strong></li>
+              <li><strong>Rama entre nudos 1 y 2 (término fuera de la diagonal):</strong> $H_{12} = H_{21} = -\frac{1}{R+jX}$ indica la existencia de <strong>una única rama</strong> entre los nudos 1 y 2 con impedancia $\underline{Z}_{12} = R + jX$ (una resistencia y una bobina en serie). Al restar $\underline{y}_{12} = \frac{1}{R+jX}$ de $H_{11}$ y $H_{22}$, no queda ningún otro término inductivo en la matriz. Por tanto:
+                <ul>
+                  <li><strong>Opción d) verdadera:</strong> sí hay una resistencia y una bobina en serie ($R + jX$).</li>
+                  <li><strong>Opción c) falsa:</strong> solo hay <strong>una</strong> impedancia inductiva ($R+jX$), no dos.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="final-answer">
+              Respuesta correcta (afirmación falsa): <strong>c)</strong> Hi ha dues impedàncies inductives.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Significado físico (modelo en $\Pi$ de una línea):</strong> Esta matriz $\underline{\mathbf{H}}$ representa exactamente el modelo en $\Pi$ de una línea eléctrica (impedancia serie $R+jX$ entre nudos 1 y 2, y dos condensadores en derivación $X_c$ en ambos extremos) alimentada por sendas fuentes ideales en los nudos 1 y 2.</p>
+          <p><strong>Trampa habitual:</strong> Contar $\frac{1}{R+jX}$ dos veces porque aparece en $H_{11}$ y en $H_{22}$, olvidando que toda rama entre dos nudos $i$ y $j$ suma su admitancia en <em>ambos</em> términos diagonales y la resta en $(i,j)$ y $(j,i)$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 11 ==================== -->
+      <section id="ej-11" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 11</span>
+          <h3>Equivalente de Thévenin de una red trifásica a partir de $\underline{\mathbf{H}}^{-1}$</h3>
+          <span class="problem-points">Final 19/06/2026 · Preg. 4 (0,4 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>4.</strong> L’equació representada a la Figura 2 és la resultant d’aplicar el mètode dels nusos a una xarxa elèctrica trifàsica. Determina l’equivalent de Thévenin vist des de el bus 3 si hi ha connectat un generador de $22\text{ kV}$ en el bus 1 i dos consums de $3\angle -30^\circ\text{ kA}$ i $2\angle -35^\circ\text{ kA}$ als busos 2 i 3, respectivament.</p>
+
+          <div class="eq-card">
+            $$\begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{V}_3 \\ \underline{I}_g \end{pmatrix} = \begin{pmatrix} 0 & 0 & 0 & 1 \\ 0 & 0,0160+j0,0247 & 0,0059+j0,0070 & 1 \\ 0 & 0,0059-j0,0071 & 0,0213+j0,0308 & 1 \\ 1 & 1 & 1 & -0,1 \end{pmatrix} \begin{pmatrix} \underline{I}_1 \\ \underline{I}_2 \\ \underline{I}_3 \\ \underline{U}_g \end{pmatrix}$$
+          </div>
+          <p><em>(Figura 2)</em></p>
+
+          <ul>
+            <li>a) $U_{\text{th}} = 21,9934\text{ kV}$, $\underline{Z}_{\text{th}} = 0,0213 + j0,0308\ \Omega$</li>
+            <li>b) $U_{\text{th}} = 22,0047\text{ kV}$, $\underline{Z}_{\text{th}} = 0,0016 + j0,0247\ \Omega$</li>
+            <li>c) $U_{\text{th}} = 21,9958\text{ kV}$, $\underline{Z}_{\text{th}} = 2,2322 + j32,5265\ \Omega$</li>
+            <li>d) Cap de les anteriors.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Datos en el circuito equivalente monofásico (fase-neutro):</strong></p>
+            <p>En una red trifásica simétrica en unidades físicas ($\Omega, \text{kV}, \text{kA}$), el análisis nodal trabaja con tensiones de fase (simples) y corrientes de línea:</p>
+            <ul>
+              <li><strong>Generador en el bus 1:</strong> Tensión de línea $U_g = 22\text{ kV} \implies$ tensión de fase:
+                $$\underline{V}_g = \frac{U_g}{\sqrt{3}}\angle 0^\circ = \frac{22}{\sqrt{3}}\angle 0^\circ = 12,7017\angle 0^\circ\text{ kV}$$
+              </li>
+              <li><strong>Consumo en el bus 2:</strong> $\underline{I}_{c2} = 3\angle -30^\circ\text{ kA}$ (saliente del bus). En el vector de corrientes inyectadas entra con signo negativo:
+                $$\underline{I}_2 = -\underline{I}_{c2} = -3\angle -30^\circ = -2,5981 + j1,5000\text{ kA}$$
+              </li>
+              <li><strong>Bus 1 sin consumo directo:</strong> $\underline{I}_1 = 0$.</li>
+              <li><strong>Bus 3 en vacío (para hallar el equivalente de Thévenin visto desde el bus 3):</strong> Se desconecta la carga del bus 3, por lo que $\underline{I}_3 = 0$.</li>
+            </ul>
+
+            <p><strong>2. Fórmulas del equivalente de Thévenin desde la fila 3 de $\underline{\mathbf{H}}^{-1}$:</strong></p>
+            <p>De la tercera fila de $\underline{\mathbf{X}} = \underline{\mathbf{H}}^{-1}\underline{\mathbf{W}}$ con $\underline{I}_1 = 0$ y $\underline{I}_3 = 0$:</p>
+            <div class="eq-card">
+              $$\underline{V}_{\text{th}, 3} = \underline{H}^{-1}_{32}\,\underline{I}_2 + \underline{H}^{-1}_{34}\,\underline{V}_g, \qquad U_{\text{th}, 3} = \sqrt{3}\,|\underline{V}_{\text{th}, 3}|, \qquad \underline{Z}_{\text{th}, 3} = \underline{H}^{-1}_{33}$$
+            </div>
+
+            <p><strong>3. Lectura de coeficientes y sustitución:</strong></p>
+            <p>De la fila 3 de la Figura 2 leemos $\underline{H}^{-1}_{32} = 0,0059 - j0,0071\ \Omega$, $\underline{H}^{-1}_{33} = 0,0213 + j0,0308\ \Omega$ y $\underline{H}^{-1}_{34} = 1$. Calculamos primero la caída debida a $\underline{I}_2$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{H}^{-1}_{32}\,\underline{I}_2 &= (0,0059 - j0,0071)(-2,5981 + j1,5000) \\
+              &= (-0,01533 + 0,01065) + j(0,00885 + 0,01845) \\
+              &= -0,00468 + j0,02730\text{ kV}
+              \end{aligned}$$
+            </div>
+            <p>Sumamos la contribución de la fuente $\underline{V}_g$ para obtener la tensión de Thévenin de fase y de línea:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{V}_{\text{th}, 3} &= 12,70171 - 0,00468 + j0,02730 \\
+              &= 12,69703 + j0,02730 = 12,69706\angle 0,12^\circ\text{ kV} \\[4pt]
+              U_{\text{th}, 3} &= \sqrt{3} \cdot 12,69706 = 21,9919\text{ kV}
+              \end{aligned}$$
+            </div>
+            <p>Y la impedancia de Thévenin vista desde el bus 3 es directamente el elemento diagonal $(3,3)$ de $\underline{\mathbf{H}}^{-1}$:</p>
+            <div class="eq-card">
+              $$\underline{Z}_{\text{th}, 3} = \underline{H}^{-1}_{33} = 0,0213 + j0,0308\ \Omega$$
+            </div>
+            <p>Comparando con las opciones: a) acierta $\underline{Z}_{\text{th}}$ pero da $U_{\text{th}} = 21,9934\text{ kV} \neq 21,9919\text{ kV}$ (incluso si se usara directamente $22\text{ kV}$ sin dividir por $\sqrt{3}$ daría $21,9953\text{ kV}$); b) toma $\underline{H}^{-1}_{22}$ por error; c) escala erróneamente $\underline{Z}_{\text{th}}$. Ninguna de las opciones a), b) o c) es correcta.</p>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>d)</strong> Cap de les anteriors ($U_{\text{th}} = 21,9919\text{ kV}$, $\underline{Z}_{\text{th}} = 0,0213 + j0,0308\ \Omega$).
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Claves para redes trifásicas con MNA:</strong></p>
+          <ul>
+            <li>Para hallar el equivalente de Thévenin en un bus $k$, se <strong>desconecta la carga propia del bus $k$</strong> ($\underline{I}_k = 0$), pero se mantienen activas las demás fuentes y cargas de corriente constante ($\underline{I}_2 \neq 0$).</li>
+            <li>Una corriente <em>consumida</em> en un bus entra en el vector de fuentes del MNA con <strong>signo negativo</strong> ($\underline{I}_2 = -\underline{I}_{c2}$).</li>
+            <li>En unidades físicas, la matriz $\underline{\mathbf{H}}^{-1}$ relaciona tensiones de <strong>fase</strong> ($\underline{V}_g = U_g/\sqrt{3}$) con corrientes de línea; al final hay que multiplicar $|\underline{V}_{\text{th}, 3}|$ por $\sqrt{3}$ para expresar $U_{\text{th}}$ como tensión de línea.</li>
+          </ul>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

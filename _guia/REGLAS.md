@@ -21,7 +21,9 @@ Lee este archivo + la plantilla correspondiente (`_guia/plantillas/`) + la ficha
 ## 3. Fórmulas, rigor técnico y estilo visual
 - Usa **KaTeX**: `$...$` en línea y `$$...$$` dentro de `<div class="eq-card">` para ecuaciones clave. Escribe unidades en texto recto (`\text{kJ/kg}`, `\text{MPa}`, `\mu\text{g/m}^3`).
   - **Grados en KaTeX:** escribe siempre `^\circ\text{C}` (o `\,{}^\circ\text{C}`), **nunca** `\,^\circ\text{C}` (el espacio fino `\,` seguido de `^` provoca error de parseo en KaTeX).
+  - **Desigualdades y `$` en HTML:** dentro de fórmulas KaTeX escribe `\lt` y `\gt` en lugar de `<` y `>` (evita que el parser HTML rompa la fórmula). Comprueba siempre que cada `$` tenga su pareja y no uses símbolos tipográficos de relleno como `§`, `cf.` o `∴`.
   - **Sin desbordamientos laterales:** nada debe sobresalir por los laterales de su contenedor (ni ecuaciones `$$...$$`, ni cajas `.final-answer`, ni tablas). Si una fórmula es larga, divídela en varias líneas (`\begin{aligned}...\end{aligned}` o bloques separados).
+  - **SVG sin LaTeX:** dentro de etiquetas `<svg>` no se renderiza KaTeX; usa texto Unicode limpio o `<tspan>` (subíndices/superíndices/subrayados).
 - Usa las cajas semánticas de `apuntes.css` con criterio:
   - `.box-physics`: intuición física, hipótesis o criterios de diseño.
   - `.box-exam`: trampas habituales de examen y claves conceptuales.
@@ -35,8 +37,11 @@ Siempre que se incluya un ejercicio o ejemplo resuelto (en apuntes de teoría, c
 1. **Cabecera identificativa (`.problem-header`):** incluir siempre `<span class="problem-badge">Ejercicio</span>` junto al título (`<h3>`) y la etiqueta lateral (`.problem-points`).
 2. **Enunciado (`.statement`):** encabezado por `<div class="block-label">Enunciado</div>`. Contiene únicamente el planteamiento y datos proporcionados al alumno, sin mezclar pasos de solución.
 3. **Resolución (`.solution-body`):** encabezado por `<div class="block-label">Resolución paso a paso</div>` (puede ir directamente o dentro de `<details class="solution-toggle" open>`).
-   - **Fórmulas y procedencia de datos (obligatorio):** siempre que se use una fórmula, antes de sustituir los números se debe escribir primero la **fórmula con las letras (simbólica)** e indicar explícitamente **de dónde sale cada valor** (dato del enunciado, lectura de tablas, cálculo de un paso anterior o hipótesis).
-   - Destaca el resultado final en `<div class="final-answer">`, cuidando que no sobresalga por los laterales.
+   - **Método oficial de la asignatura:** al inicio de la resolución indica brevemente el **`Método:`** oficial usado en la asignatura (ver `_guia/matices/<asignatura>.md`) y, si existe, contra qué solucionario oficial se contrasta. Si **no** hay solucionario oficial disponible para verificar el resultado, indícalo explícitamente en una caja `.box-error` o `.box-exam`.
+   - **Resolución completa, sin atajos:** prohibido despachar apartados con *"análogamente"*, *"es aislar"*, *"directamente"* o *"queda"*. Cada apartado se resuelve entero y toda simplificación debe justificar qué término se anula y qué dato o hipótesis lo permite.
+   - **Fórmulas y procedencia de datos (obligatorio):** siempre que se use una fórmula, antes de sustituir los números se debe escribir primero la **fórmula con las letras (simbólica)** e indicar explícitamente **de dónde sale cada valor** (dato del enunciado, lectura de tablas, cálculo de un paso anterior o hipótesis). En números complejos, muestra siempre la conversión entre forma binómica y polar (módulo y ángulo) sin saltos.
+   - **Verificación numérica:** antes de cerrar cualquier ejercicio o examen resuelto, recalcula los valores numéricos clave con Python y comprueba unidades, signos y coherencia física.
+   - Destaca el resultado final en `<div class="final-answer">`, siempre con unidades y cuidando que no sobresalga por los laterales.
 4. **Explicación (`.explanation-box`):** encabezado por `<div class="block-label">Explicación e interpretación</div>`. Bloque separado al final del ejercicio que explica el razonamiento, el significado físico del resultado y errores frecuentes a evitar.
 
 ## 4. Integración en el portal y reglas de edición

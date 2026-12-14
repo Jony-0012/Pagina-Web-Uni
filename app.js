@@ -14,6 +14,87 @@
   const STORAGE_PROGRESS_KEY = "etseib_study_progress";
   const PLAYBACK_RATES = [1, 1.25, 1.5, 2];
 
+  const SUBJECT_EXAM_INFO = {
+    termodinamica: {
+      codeEcts: "240052 · 6,0 ECTS · MMT",
+      ca: {
+        grading: "0,55·Final + 0,10·Parcial + 0,10·Lab + 0,25·Cont. (parcial i contínua només sumen si milloren el final).",
+        allowed: "Formulari manuscrit (1 foli, 2 cares) + Llibret oficial de taules + Calculadora programable.",
+        method: "4 passos fixos: (1) esquema i numeració d'estats, (2) 2 propietats a taules (comprovar 0 ≤ x ≤ 1), (3) balanços amb |W| i |Q|, (4) rendiments.",
+      },
+      es: {
+        grading: "0,55·Final + 0,10·Parcial + 0,10·Lab + 0,25·Cont. (parcial y continua solo suman si mejoran el final).",
+        allowed: "Formulario manuscrito (1 folio, 2 caras) + Librito oficial de tablas + Calculadora programable.",
+        method: "4 pasos fijos: (1) esquema y numeración de estados, (2) 2 propiedades en tablas (comprobar 0 ≤ x ≤ 1), (3) balances con |W| y |Q|, (4) rendimientos.",
+      },
+    },
+    mmc: {
+      codeEcts: "240054 · 4,5 ECTS · RMEE",
+      ca: {
+        grading: "0,30·Parcial + 0,20·Lab/Treball + 0,50·Final (el parcial no té funció màxim: sí que pot baixar).",
+        allowed: "Parcial: 1 full A4 propi sense explicacions. Final: només el FORMULARI OFICIAL + calculadora bàsica no programable.",
+        method: "[F] per columnes, J = det(F), ε_V = J − 1, [C] = [F]ᵀ[F], λ² = Nᵀ·C·N; tensions i cercles de Mohr amb el conveni d'Ayneto & Ferrer.",
+      },
+      es: {
+        grading: "0,30·Parcial + 0,20·Lab/Trabajo + 0,50·Final (el parcial no tiene función máximo: sí puede bajar).",
+        allowed: "Parcial: 1 hoja A4 propia sin explicaciones. Final: solo el FORMULARI OFICIAL + calculadora básica no programable.",
+        method: "[F] por columnas, J = det(F), ε_V = J − 1, [C] = [F]ᵀ[F], λ² = Nᵀ·C·N; tensiones y círculos de Mohr con el convenio de Ayneto & Ferrer.",
+      },
+    },
+    electrotecnia: {
+      codeEcts: "240053 · 6,0 ECTS · DEE",
+      ca: {
+        grading: "0,10·Lab + 0,10·ExLab + 0,80·max(0,35·Parcial + 0,65·Final ; Final). Sense nota de lab no hi ha reavaluació.",
+        allowed: "Parcial (1 h 15): formulari d'1 full. Final (3 h 30, inclou lab): formulari de 2 fulls (4 cares). Sense unitats el resultat no val.",
+        method: "Fasors subratllats en forma polar; mètode de nusos (Millman), Thévenin i Boucherot; en trifàsica, equivalent fase-neutre i Kennelly.",
+      },
+      es: {
+        grading: "0,10·Lab + 0,10·ExLab + 0,80·max(0,35·Parcial + 0,65·Final ; Final). Sin nota de lab no hay reevaluación.",
+        allowed: "Parcial (1 h 15): formulario de 1 hoja. Final (3 h 30, incluye lab): formulario de 2 hojas (4 caras). Sin unidades el resultado no vale.",
+        method: "Fasores subrayados en forma polar; método de nudos (Millman), Thévenin y Boucherot; en trifásica, equivalente fase-neutro y Kennelly.",
+      },
+    },
+    tsm: {
+      codeEcts: "240151 · 4,5 ECTS · CEM",
+      ca: {
+        grading: "0,40·EP1 + 0,40·EP2 + 0,20·Pràctiques. No hi ha examen final ni funció màxim (reavaluació amb topall de 5).",
+        allowed: "Res permès: ni formulari, ni apunts, ni calculadora programable. Assignatura de memorització i comprensió.",
+        method: "Connectar Estructura ↔ Propietats ↔ Processat ↔ Aplicació; lectura precisa de diagrames Fe-C, TTT/CCT i índexs d'Ashby.",
+      },
+      es: {
+        grading: "0,40·EP1 + 0,40·EP2 + 0,20·Prácticas. No hay examen final ni función máximo (reevaluación con tope de 5).",
+        allowed: "Nada permitido: ni formulario, ni apuntes, ni calculadora programable. Asignatura de memorización y comprensión.",
+        method: "Conectar Estructura ↔ Propiedades ↔ Procesado ↔ Aplicación; lectura precisa de diagramas Fe-C, TTT/CCT e índices de Ashby.",
+      },
+    },
+    tmais: {
+      codeEcts: "240051 · 6,0 ECTS · EQ",
+      ca: {
+        grading: "0,10·Pràctiques + 0,20·P1 (test) + 0,20·P2 (test) + 0,50·Final (3 problemes).",
+        allowed: "Parcials (test, 1 h): calculadora NO programable. Final (2 h): calculadora programable SÍ + taules i formularis autoritzats.",
+        method: "Plantejar sempre el balanç sencer i ratllar termes (Q₀C₀ + G − D − QsC = 0); comprovar n equacions/incògnites i factors de conversió en cadena.",
+      },
+      es: {
+        grading: "0,10·Prácticas + 0,20·P1 (test) + 0,20·P2 (test) + 0,50·Final (3 problemas).",
+        allowed: "Parciales (test, 1 h): calculadora NO programable. Final (2 h): calculadora programable SÍ + tablas y formularios autorizados.",
+        method: "Plantear siempre el balance entero y tachar términos (Q₀C₀ + G − D − QsC = 0); comprobar n ecuaciones/incógnitas y factores de conversión en cadena.",
+      },
+    },
+    teq: {
+      codeEcts: "240055 · 3,0 ECTS · EIO",
+      ca: {
+        grading: "0,40·Avaluació continuada (qüestionaris de casos curts + treball) + 0,60·Proves de síntesi.",
+        allowed: "Normativa ETSEIB; casos d'aula invertida resolts amb Minitab (molts qüestionaris d'Atenea tenen 1 sol intent).",
+        method: "Estructura en 5 passos (H₀/H₁, estadístic, p-valor, decisió α, conclusió industrial) i interpretació directa de sortides de Minitab.",
+      },
+      es: {
+        grading: "0,40·Evaluación continua (cuestionarios de casos cortos + trabajo) + 0,60·Pruebas de síntesis.",
+        allowed: "Normativa ETSEIB; casos de aula invertida resueltos con Minitab (muchos cuestionarios de Atenea tienen 1 solo intento).",
+        method: "Estructura en 5 pasos (H₀/H₁, estadístico, p-valor, decisión α, conclusión industrial) e interpretación directa de salidas de Minitab.",
+      },
+    },
+  };
+
   const I18N = {
     ca: {
       pageTitle: "Portal d'Apunts · ETSEIB (UPC)",
@@ -77,6 +158,10 @@
       },
       progressMastered: (done, total) => `${done} / ${total} dominats`,
       btnOpenFormula: "Obrir Formulari / Taules",
+      examSheetSummary: "Guia d'avaluació i normativa d'examen",
+      examLabelGrading: "Fórmula de nota",
+      examLabelAllowed: "Material permès a l'examen",
+      examLabelMethod: "Mètode clau ETSEIB",
       subtitleMatchLabel: "Subtítol:",
       audioPlayAria: "Reproduir o pausar",
       audioCloseAria: "Tancar reproductor",
@@ -164,6 +249,10 @@
       },
       progressMastered: (done, total) => `${done} / ${total} dominados`,
       btnOpenFormula: "Abrir Formulario / Tablas",
+      examSheetSummary: "Guía de evaluación y normativa de examen",
+      examLabelGrading: "Fórmula de nota",
+      examLabelAllowed: "Material permitido en examen",
+      examLabelMethod: "Método clave ETSEIB",
       subtitleMatchLabel: "Subtítulo:",
       audioPlayAria: "Reproducir o pausar",
       audioCloseAria: "Cerrar reproductor",
@@ -1822,6 +1911,42 @@
       `;
     }
 
+    const examInfo = SUBJECT_EXAM_INFO[subj.id];
+    const examSheetHtml = examInfo
+      ? (() => {
+          const info = examInfo[state.lang] || examInfo.es;
+          return `
+            <details class="subject-exam-sheet">
+              <summary class="subject-exam-summary">
+                <span class="subject-exam-summary-left">
+                  <svg class="subject-exam-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                  <span>${escapeHtml(tr.examSheetSummary)}</span>
+                </span>
+                <span class="subject-exam-code">${escapeHtml(examInfo.codeEcts)}</span>
+              </summary>
+              <div class="subject-exam-grid">
+                <div class="subject-exam-item">
+                  <span class="subject-exam-label">${escapeHtml(tr.examLabelGrading)}</span>
+                  <p class="subject-exam-text">${escapeHtml(info.grading)}</p>
+                </div>
+                <div class="subject-exam-item">
+                  <span class="subject-exam-label">${escapeHtml(tr.examLabelAllowed)}</span>
+                  <p class="subject-exam-text">${escapeHtml(info.allowed)}</p>
+                </div>
+                <div class="subject-exam-item subject-exam-item-wide">
+                  <span class="subject-exam-label">${escapeHtml(tr.examLabelMethod)}</span>
+                  <p class="subject-exam-text">${escapeHtml(info.method)}</p>
+                </div>
+              </div>
+            </details>
+          `;
+        })()
+      : "";
+
     const headerBottomHtml =
       (subjProgress && subjProgress.total > 0) || formulaBtnHtml
         ? `
@@ -1879,6 +2004,7 @@
               </div>
             </div>
             ${headerBottomHtml}
+            ${examSheetHtml}
           </header>
 
           <div class="mobile-block-tabs" role="tablist">

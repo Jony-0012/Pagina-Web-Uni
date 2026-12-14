@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Circuitos Monofásicos 2 (Monof_2) | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · EJERCICIOS</span>
+      <h2>Circuitos Monofásicos 2<br/>(Monof_2)</h2>
+      <p>Alimentación alterna, valores eficaces y fasores</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de ejercicios</a></li>
+      <li><a href="#ej-1">Ej. 1 — 31/10/19 Prob. 1 (ap. a)</a></li>
+      <li><a href="#ej-2">Ej. 2 — 31/10/23 Preg. 2</a></li>
+      <li><a href="#ej-3">Ej. 3 — 31/10/23 Preg. 4</a></li>
+      <li><a href="#ej-4">Ej. 4 — 31/10/23 Preg. 8</a></li>
+      <li><a href="#ej-5">Ej. 5 — 12/01/24 Preg. 14</a></li>
+      <li><a href="#ej-6">Ej. 6 — 09/04/24 Preg. 8</a></li>
+      <li><a href="#ej-7">Ej. 7 — 25/06/24 Preg. 19</a></li>
+      <li><a href="#ej-8">Ej. 8 — 05/07/24 Preg. 4</a></li>
+      <li><a href="#ej-9">Ej. 9 — 17/01/25 Preg. 6</a></li>
+      <li><a href="#ej-10">Ej. 10 — 17/01/25 Preg. 10</a></li>
+      <li><a href="#ej-11">Ej. 11 — 09/04/25 Preg. 14</a></li>
+      <li><a href="#ej-12">Ej. 12 — 05/06/25 Preg. 5</a></li>
+      <li><a href="#ej-13">Ej. 13 — 05/06/25 Preg. 14</a></li>
+      <li><a href="#ej-14">Ej. 14 — 05/06/25 Preg. 19</a></li>
+      <li><a href="#ej-15">Ej. 15 — 31/10/25 Preg. 11</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Circuitos Monofásicos 2 — Ejercicios de Examen</h1>
+        <p class="doc-subtitle">Selección oficial de problemas y preguntas de examen correspondientes al tema <strong>Monof_2 (Alimentación alterna y fasores)</strong>: cálculo de valores eficaces (RMS) de señales periódicas, relación tensión-corriente en elementos pasivos, interpretación de desfases en formas de onda, fuentes dependientes y régimen estacionario de corriente continua frente a alterna.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de ejercicios y respuestas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Ejercicio</th>
+              <th>Examen de origen</th>
+              <th>Concepto clave</th>
+              <th>Respuesta correcta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#ej-1">Ejercicio 1</a></td>
+              <td>Parcial 31/10/2019 — Prob. 1 (ap. a)</td>
+              <td>Formas de onda, fasores y lectura de A y V</td>
+              <td><strong>$A = 8,15\text{ A}$, $V = 224,0\text{ V}$</strong></td>
+            </tr>
+            <tr>
+              <td><a href="#ej-2">Ejercicio 2</a></td>
+              <td>Parcial 31/10/2023 — Preg. 2</td>
+              <td>Dependencia frecuencial de reactancias</td>
+              <td><strong>b)</strong> Reactàncies independents de $f$ (falsa)</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-3">Ejercicio 3</a></td>
+              <td>Parcial 31/10/2023 — Preg. 4</td>
+              <td>Malla con fuente de tensión controlada por corriente</td>
+              <td><strong>c)</strong> $2,5\text{ A}$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-4">Ejercicio 4</a></td>
+              <td>Parcial 31/10/2023 — Preg. 8</td>
+              <td>Bobinas acopladas en régimen permanente de CC</td>
+              <td><strong>d)</strong> $50\text{ A}$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-5">Ejercicio 5</a></td>
+              <td>Final 12/01/2024 — Preg. 14</td>
+              <td>Derivada de tensión triangular en condensador</td>
+              <td><strong>b)</strong> $I_c = 3\text{ A}$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-6">Ejercicio 6</a></td>
+              <td>Parcial 09/04/2024 — Preg. 8</td>
+              <td>Impedancia a partir de formas de onda $u(t), i(t)$</td>
+              <td><strong>c)</strong> $\underline{Z} = -j2\ \Omega$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-7">Ejercicio 7</a></td>
+              <td>Final 25/06/2024 — Preg. 19</td>
+              <td>Valor eficaz de onda rectangular asimétrica</td>
+              <td><strong>d)</strong> $\sqrt{5}\text{ A}$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-8">Ejercicio 8</a></td>
+              <td>Reavaluació 05/07/2024 — Preg. 4</td>
+              <td>Valor eficaz de tren de pulsos (ciclo $3/4$)</td>
+              <td><strong>b)</strong> $5\frac{\sqrt{3}}{2}\text{ A}$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-9">Ejercicio 9</a></td>
+              <td>Final 17/01/2025 — Preg. 6</td>
+              <td>Naturaleza de carga según desfase temporal $\Delta t$</td>
+              <td><strong>b)</strong> inductiva pura</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-10">Ejercicio 10</a></td>
+              <td>Final 17/01/2025 — Preg. 10</td>
+              <td>Valor eficaz de sinusoide con componente continua</td>
+              <td><strong>c)</strong> $2,1213\text{ V}$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-11">Ejercicio 11</a></td>
+              <td>Parcial 09/04/2025 — Preg. 14</td>
+              <td>Identificación de impedancia RL por desfase</td>
+              <td><strong>a)</strong> RL</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-12">Ejercicio 12</a></td>
+              <td>Final 05/06/2025 — Preg. 5</td>
+              <td>Oposición de fase ($180^\circ$) y criterio consumidor</td>
+              <td><strong>d)</strong> Font que genera potència activa</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-13">Ejercicio 13</a></td>
+              <td>Final 05/06/2025 — Preg. 14</td>
+              <td>Valor eficaz de onda triangular unipolar</td>
+              <td><strong>d)</strong> $1/\sqrt{3}\text{ A}$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-14">Ejercicio 14</a></td>
+              <td>Final 05/06/2025 — Preg. 19</td>
+              <td>Circuito con fuente de corriente controlada</td>
+              <td><strong>d)</strong> $40\text{ V}$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-15">Ejercicio 15</a></td>
+              <td>Parcial 31/10/2025 — Preg. 11</td>
+              <td>Carga predominantemente inductiva y signo de $Q$</td>
+              <td><strong>b)</strong> Predominantment inductiva i consumeix $Q$</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== EJERCICIO 1 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Medidas de amperímetro y voltímetro a partir de formas de onda</h3>
+          <span class="problem-points">Parcial 31/10/2019 · Prob. 1 ap. a (1,25 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>Problema 1:</strong> El circuit de la Figura 1a representa un exemple de compensació de potencia reactiva d’una càrrega inductiva, connectada a un generador ($E$).</p>
+          <p><strong>a)</strong> Considerant les formes d’ona de la Figura 1b, determinar les mesures de l’amperímetre i del voltímetre. (1,25p)</p>
+
+          <figure>
+            <svg viewBox="0 0 640 230" width="100%" role="img" aria-label="Circuito de compensación de reactiva y formas de onda i1 e i2">
+              <!-- Figura 1a: Circuito -->
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <!-- Bucle principal -->
+                <line x1="55" y1="45" x2="100" y2="45" />
+                <circle cx="116" cy="45" r="16" fill="#ffffff" />
+                <text x="116" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b" stroke="none">A</text>
+                <line x1="132" y1="45" x2="275" y2="45" />
+                <line x1="55" y1="185" x2="275" y2="185" />
+                <!-- Fuente E -->
+                <line x1="55" y1="45" x2="55" y2="95" />
+                <circle cx="55" cy="115" r="20" fill="#ffffff" />
+                <path d="M 45 115 Q 50 105 55 115 T 65 115" />
+                <line x1="55" y1="135" x2="55" y2="185" />
+                <text x="27" y="120" font-size="14" font-style="italic" fill="#1e293b" stroke="none">E</text>
+                <text x="41" y="92" font-size="14" fill="#1e293b" stroke="none">+</text>
+                <!-- Voltímetro V -->
+                <circle cx="155" cy="45" r="2.5" fill="#1e293b" />
+                <circle cx="155" cy="185" r="2.5" fill="#1e293b" />
+                <line x1="155" y1="45" x2="155" y2="99" />
+                <circle cx="155" cy="115" r="16" fill="#ffffff" />
+                <text x="155" y="121" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b" stroke="none">V</text>
+                <line x1="155" y1="131" x2="155" y2="185" />
+                <!-- Condensador XC -->
+                <circle cx="215" cy="45" r="2.5" fill="#1e293b" />
+                <circle cx="215" cy="185" r="2.5" fill="#1e293b" />
+                <line x1="215" y1="45" x2="215" y2="108" />
+                <line x1="201" y1="108" x2="229" y2="108" stroke-width="2.2" />
+                <line x1="201" y1="118" x2="229" y2="118" stroke-width="2.2" />
+                <line x1="215" y1="118" x2="215" y2="185" />
+                <text x="234" y="118" font-size="13" font-style="italic" fill="#1e293b" stroke="none">X<tspan dy="3" font-size="10">C</tspan></text>
+                <!-- Flecha i1(t) -->
+                <path d="M 215 152 L 211 144 L 219 144 Z" fill="#1e293b" stroke="none" />
+                <text x="224" y="155" font-size="12" font-style="italic" fill="#1e293b" stroke="none">i<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">(t)</tspan></text>
+                <!-- Rama RL -->
+                <line x1="275" y1="45" x2="275" y2="68" />
+                <!-- Resistencia R -->
+                <polyline points="275,68 281,73 269,79 281,85 269,91 281,97 269,103 275,108" />
+                <text x="287" y="92" font-size="12" fill="#1e293b" stroke="none"><tspan font-style="italic">R</tspan>=16 &#937;</text>
+                <line x1="275" y1="108" x2="275" y2="128" />
+                <!-- Bobina X -->
+                <path d="M 275 128 C 285 128 285 138 275 138 C 285 138 285 148 275 148 C 285 148 285 158 275 158 C 285 158 285 168 275 168" />
+                <text x="287" y="153" font-size="12" fill="#1e293b" stroke="none"><tspan font-style="italic">X</tspan>=16 &#937;</text>
+                <line x1="275" y1="168" x2="275" y2="185" />
+                <!-- Flecha i2(t) -->
+                <path d="M 250 45 L 242 41 L 242 49 Z" fill="#1e293b" stroke="none" />
+                <text x="245" y="36" font-size="12" font-style="italic" text-anchor="middle" fill="#1e293b" stroke="none">i<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">(t)</tspan></text>
+              </g>
+              <text x="170" y="215" font-size="12" font-weight="600" text-anchor="middle" fill="#475569">(a) Circuit elèctric</text>
+
+              <!-- Figura 1b: Formas de onda -->
+              <g transform="translate(365, 18)">
+                <!-- Cuadrícula -->
+                <rect x="35" y="10" width="210" height="160" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+                <g stroke="#cbd5e1" stroke-width="0.9">
+                  <line x1="87.5" y1="10" x2="87.5" y2="170" />
+                  <line x1="140" y1="10" x2="140" y2="170" />
+                  <line x1="192.5" y1="10" x2="192.5" y2="170" />
+                  <line x1="35" y1="50" x2="245" y2="50" />
+                  <line x1="35" y1="90" x2="245" y2="90" stroke="#64748b" />
+                  <line x1="35" y1="130" x2="245" y2="130" />
+                </g>
+                <!-- Etiquetas ejes -->
+                <g font-size="10" fill="#334155" text-anchor="end">
+                  <text x="30" y="14">20</text>
+                  <text x="30" y="54">10</text>
+                  <text x="30" y="94">0</text>
+                  <text x="30" y="134">−10</text>
+                  <text x="30" y="173">−20</text>
+                </g>
+                <g font-size="10" fill="#334155" text-anchor="middle">
+                  <text x="35" y="183">0</text>
+                  <text x="87.5" y="183">5</text>
+                  <text x="140" y="183">10</text>
+                  <text x="192.5" y="183">15</text>
+                  <text x="245" y="183">20</text>
+                  <text x="140" y="196" font-style="italic">t <tspan font-style="normal">(ms)</tspan></text>
+                </g>
+                <text x="-90" y="6" transform="rotate(-90)" font-size="10" text-anchor="middle" fill="#334155" font-style="italic">i<tspan dy="2" font-size="8">1</tspan><tspan dy="-2">, i</tspan><tspan dy="2" font-size="8">2</tspan><tspan dy="-2" font-style="normal"> (A)</tspan></text>
+                <!-- Onda i2(t) = 14 cos(wt - 45°) -> y = 90 - 4*14*cos(...) = 90 - 56*cos(...) -->
+                <!-- t=0: 90-39.6=50.4; t=2.5 (x=61.25): 34; t=5 (x=87.5): 50.4; t=7.5 (x=113.75): 90; t=10 (x=140): 129.6; t=12.5 (x=166.25): 146; t=15 (x=192.5): 129.6; t=17.5 (x=218.75): 90; t=20 (x=245): 50.4 -->
+                <path d="M 35 50.4 C 44 39, 52 34, 61.25 34 C 71 34, 79 40, 87.5 50.4 C 97 62, 105 76, 113.75 90 C 122 104, 131 118, 140 129.6 C 149 140, 157 146, 166.25 146 C 176 146, 184 140, 192.5 129.6 C 201 118, 210 104, 218.75 90 C 227 76, 236 62, 245 50.4" fill="none" stroke="#2563eb" stroke-width="2" />
+                <!-- Onda i1(t) = -4 sin(wt) -> y = 90 + 16*sin(wt) -->
+                <!-- t=0: 90; t=5 (x=87.5): 106; t=10 (x=140): 90; t=15 (x=192.5): 74; t=20 (x=245): 90 -->
+                <path d="M 35 90 C 52 99, 70 106, 87.5 106 C 105 106, 122 99, 140 90 C 157 81, 175 74, 192.5 74 C 210 74, 227 81, 245 90" fill="none" stroke="#334155" stroke-width="1.8" />
+                <!-- Cotas -->
+                <line x1="61.25" y1="34" x2="61.25" y2="170" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,2" />
+                <line x1="35" y1="34" x2="61.25" y2="34" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,2" />
+                <text x="64" y="166" font-size="9" fill="#2563eb">2,5 ms</text>
+                <text x="40" y="30" font-size="9" fill="#2563eb">14 A</text>
+                <text x="72" y="29" font-size="10" font-style="italic" font-weight="700" fill="#2563eb">i<tspan dy="2" font-size="8">2</tspan></text>
+
+                <line x1="192.5" y1="74" x2="192.5" y2="170" stroke="#334155" stroke-width="1" stroke-dasharray="3,2" />
+                <line x1="35" y1="74" x2="192.5" y2="74" stroke="#334155" stroke-width="1" stroke-dasharray="3,2" />
+                <text x="195" y="166" font-size="9" fill="#334155">15 ms</text>
+                <text x="40" y="70" font-size="9" fill="#334155">4 A</text>
+                <text x="197" y="69" font-size="10" font-style="italic" font-weight="700" fill="#334155">i<tspan dy="2" font-size="8">1</tspan></text>
+              </g>
+              <text x="505" y="222" font-size="12" font-weight="600" text-anchor="middle" fill="#475569">(b) Formes d’ona</text>
+            </svg>
+            <figcaption>Figura 1: Circuito y formas de onda del Problema 1 (Parcial 31/10/2019).</figcaption>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Extracción de parámetros de las formas de onda (Figura 1b):</strong></p>
+            <p>Ambas señales son sinusoidales con periodo $T = 20\text{ ms}$ (frecuencia $f = 1/T = 50\text{ Hz}$ y pulsación $\omega = 2\pi f = 100\pi\text{ rad/s}$). Para expresar una onda en forma de coseno $i(t) = I_{\text{máx}} \cos(\omega t + \varphi)$, el ángulo de fase $\varphi$ se obtiene a partir del instante $t_{\text{máx}}$ en el que alcanza su máximo positivo:</p>
+            <div class="eq-card">
+              $$\varphi = -\frac{t_{\text{máx}}}{T}\cdot 360^\circ$$
+            </div>
+            <ul>
+              <li><strong>Corriente por el condensador $i_1(t)$:</strong> amplitud $I_{1,\text{máx}} = 4\text{ A}$ (dato gráfico) y máximo positivo en $t_{1,\text{máx}} = 15\text{ ms}$ (dato gráfico):
+                $$\varphi_1 = -\frac{15}{20}\cdot 360^\circ = -270^\circ \equiv +90^\circ$$
+                $$I_1 = \frac{I_{1,\text{máx}}}{\sqrt{2}} = \frac{4}{\sqrt{2}} = 2,828\text{ A} \implies \underline{I}_1 = 2,828\angle 90^\circ = j2,828\text{ A}$$
+              </li>
+              <li><strong>Corriente por la rama $R\text{--}L$, $i_2(t)$:</strong> amplitud $I_{2,\text{máx}} = 14\text{ A}$ (dato gráfico) y máximo positivo en $t_{2,\text{máx}} = 2,5\text{ ms}$ (dato gráfico):
+                $$\varphi_2 = -\frac{2,5}{20}\cdot 360^\circ = -45^\circ$$
+                $$I_2 = \frac{I_{2,\text{máx}}}{\sqrt{2}} = \frac{14}{\sqrt{2}} = 9,899\text{ A} \implies \underline{I}_2 = 9,899\angle -45^\circ = 7 - j7\text{ A}$$
+              </li>
+            </ul>
+
+            <p><strong>2. Medida del amperímetro ($A$):</strong></p>
+            <p>Por la Ley de Corrientes de Kirchhoff (LCK) en el nudo superior, el fasor corriente total que atraviesa el amperímetro ideal es la suma fasorial de $\underline{I}_1$ y $\underline{I}_2$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{I}_A &= \underline{I}_1 + \underline{I}_2 = j2,828 + (7 - j7) = 7 - j4,172\text{ A} \\
+              A &= |\underline{I}_A| = \sqrt{7^2 + (-4,172)^2} = \sqrt{49 + 17,402} = 8,15\text{ A}
+              \end{aligned}$$
+            </div>
+
+            <p><strong>3. Medida del voltímetro ($V$):</strong></p>
+            <p>El voltímetro ideal mide el valor eficaz de la tensión aplicada en bornes de la rama inductiva ($\underline{Z}_2 = R + jX$, con $R = 16\ \Omega$ y $X = 16\ \Omega$ del enunciado). Aplicando la ley de Ohm fasorial:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{Z}_2 &= R + jX = 16 + j16\ \Omega \implies |\underline{Z}_2| = \sqrt{R^2 + X^2} = \sqrt{16^2 + 16^2} = 16\sqrt{2} = 22,627\ \Omega \\
+              V &= |\underline{Z}_2| \cdot I_2 = 16\sqrt{2} \cdot \frac{14}{\sqrt{2}} = 16 \cdot 14 = 224,00\text{ V}
+              \end{aligned}$$
+            </div>
+            <p><em>Nota:</em> Si se sustituyen los valores intermedios redondeados ($22,627 \times 9,90 = 224,01\text{ V}$), se obtiene el $224,01\text{ V}$ que figura en la hoja oficial del examen.</p>
+
+            <div class="final-answer">
+              <strong>Resultado:</strong> $A = 8,15\text{ A}$, $V = 224,00\text{ V}$ (hoja oficial: $224,01\text{ V}$).
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Un error muy frecuente consiste en sumar directamente los valores eficaces de las dos ramas ($2,83 + 9,90 = 12,73\text{ A}$). Sin embargo, el condensador introduce una corriente adelantada $90^\circ$ respecto a la tensión ($\underline{V} = 224\angle 0^\circ\text{ V}$), mientras que la carga $R\text{--}L$ absorbe una corriente retrasada $45^\circ$. Al tener componentes imaginarias de signo opuesto, el condensador <strong>compensa parcialmente la reactiva</strong> y reduce el módulo de la corriente total de $9,90\text{ A}$ a $8,15\text{ A}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 2 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Conceptos fundamentales de circuitos en régimen alterno</h3>
+          <span class="problem-points">Parcial 31/10/2023 · Preg. 2 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>2.</strong> Indica quina de les següents afirmacions és falsa:</p>
+          <ul>
+            <li>a) La segona Llei de Kirchhoff (o llei de les tensions) diu que la suma algebraica de les tensions en un camí tancat d’un circuit és igual a zero.</li>
+            <li>b) El valor de les reactàncies d’un circuit és independent de la freqüència d’alimentació.</li>
+            <li>c) El Teorema de Superposició afirma que la tensió en els terminals d’un element d’un circuit lineal és igual a la suma de les tensions en els terminals d’aquell element degut a cada una de les fonts actives del circuit.</li>
+            <li>d) Un fasor és un número complex que caracteritza l’amplitud (i/o valor RMS) i la fase d’una funció sinusoïdal i permet resoldre circuits elèctrics en règim permanent sinusoïdal.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Verificación de cada afirmación:</strong></p>
+            <ul>
+              <li><strong>a) Verdadera:</strong> Es el enunciado exacto de la Segunda Ley de Kirchhoff (LTK): $\sum u_k(t) = 0$ a lo largo de cualquier malla o camino cerrado.</li>
+              <li><strong>b) Falsa:</strong> Tanto la reactancia inductiva $X_L$ como la reactancia capacitiva $X_C$ dependen explícitamente de la frecuencia angular $\omega = 2\pi f$:
+                <div class="eq-card">
+                  $$X_L = \omega L = 2\pi f L, \qquad X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C}$$
+                </div>
+                Lo que es independiente de la frecuencia (en régimen lineal) son los parámetros físicos $L$ (inductancia) y $C$ (capacidad), pero no sus reactancias.
+              </li>
+              <li><strong>c) Verdadera:</strong> Es la formulación del Teorema de Superposición válido para todo circuito lineal.</li>
+              <li><strong>d) Verdadera:</strong> Es la definición de fasor en régimen permanente sinusoidal (RPS).</li>
+            </ul>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b)</strong> El valor de les reactàncies d’un circuit és independent de la freqüència d’alimentació.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En exámenes de Electrotecnia es habitual jugar con la distinción entre <em>parámetro físico</em> ($R, L, C$) y <em>reactancia</em> ($X_L, X_C$). Mientras $L$ y $C$ dependen solo de la geometría y materiales del componente, $X_L$ crece linealmente con la frecuencia $f$ y $X_C$ decrece inversamente con $f$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 3 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Corriente en un circuito con fuente de tensión dependiente</h3>
+          <span class="problem-points">Parcial 31/10/2023 · Preg. 4 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>4.</strong> Considera el circuit de la Figura 1b, on $u(t) = 10\text{ V}$, $R = 2\ \Omega$ i $u_{cs}(t) = 2i(t)$. Quin és el valor del corrent $i(t)$?</p>
+
+          <figure>
+            <svg viewBox="0 0 360 155" width="75%" role="img" aria-label="Circuito con fuente independiente u(t), resistencia R y fuente dependiente u_cs(t)">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <!-- Malla -->
+                <line x1="75" y1="38" x2="145" y2="38" />
+                <!-- Resistencia R -->
+                <polyline points="145,38 150,31 157,45 164,31 171,45 178,31 185,45 190,38" />
+                <line x1="190" y1="38" x2="275" y2="38" />
+                <line x1="75" y1="128" x2="275" y2="128" />
+                <!-- Fuente independiente u(t) -->
+                <line x1="75" y1="38" x2="75" y2="65" />
+                <circle cx="75" cy="83" r="18" fill="#ffffff" />
+                <text x="75" y="79" font-size="13" text-anchor="middle" fill="#1e293b" stroke="none">+</text>
+                <text x="75" y="95" font-size="14" text-anchor="middle" fill="#1e293b" stroke="none">−</text>
+                <line x1="75" y1="101" x2="75" y2="128" />
+                <text x="38" y="88" font-size="13" font-style="italic" fill="#1e293b" stroke="none">u(t)</text>
+                <!-- Fuente dependiente u_cs(t) -->
+                <line x1="275" y1="38" x2="275" y2="61" />
+                <polygon points="275,61 295,83 275,105 255,83" fill="#ffffff" />
+                <text x="275" y="79" font-size="13" text-anchor="middle" fill="#1e293b" stroke="none">+</text>
+                <text x="275" y="96" font-size="14" text-anchor="middle" fill="#1e293b" stroke="none">−</text>
+                <line x1="275" y1="105" x2="275" y2="128" />
+                <text x="302" y="88" font-size="13" font-style="italic" fill="#1e293b" stroke="none">u<tspan dy="3" font-size="9">cs</tspan><tspan dy="-3">(t)</tspan></text>
+                <!-- Etiquetas R e i(t) -->
+                <text x="167" y="24" font-size="13" font-style="italic" text-anchor="middle" fill="#1e293b" stroke="none">R</text>
+                <path d="M 228 38 L 220 34 L 220 42 Z" fill="#1e293b" stroke="none" />
+                <text x="225" y="25" font-size="13" font-style="italic" text-anchor="middle" fill="#1e293b" stroke="none">i(t)</text>
+              </g>
+            </svg>
+            <figcaption>Figura 1b (Parcial 31/10/2023): Circuito con fuente dependiente de tensión controlada por corriente.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $0\text{ A}$</li>
+            <li>b) $1,25\text{ A}$</li>
+            <li>c) $2,5\text{ A}$</li>
+            <li>d) $5\text{ A}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Ecuación de malla (Segunda Ley de Kirchhoff):</strong></p>
+            <p>Recorriendo la única malla del circuito en sentido horario (el sentido de $i(t)$), la subida de tensión en la fuente independiente $u(t)$ se iguala a la suma de las caídas en la resistencia $R$ y en la fuente dependiente $u_{cs}(t)$:</p>
+            <div class="eq-card">
+              $$u(t) - R\,i(t) - u_{cs}(t) = 0$$
+            </div>
+
+            <p><strong>2. Sustitución de la ecuación de control y los datos del enunciado:</strong></p>
+            <p>Con $u_{cs}(t) = 2\,i(t)$, $u(t) = 10\text{ V}$ y $R = 2\ \Omega$ (todos datos del enunciado):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              u(t) &= R\,i(t) + 2\,i(t) = (R + 2)\,i(t) \\
+              i(t) &= \frac{u(t)}{R + 2} = \frac{10}{2 + 2} = \frac{10}{4} = 2,5\text{ A}
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: c)</strong> $2,5\text{ A}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Físicamente, una fuente de tensión controlada por su propia corriente con polaridad pasiva ($u_{cs} = r_m i$, con $r_m = 2\ \Omega$) se comporta exactamente igual que una resistencia adicional de valor $2\ \Omega$ en serie con $R$. Por eso la resistencia total vista por $u(t)$ es $R_{\text{eq}} = 2 + 2 = 4\ \Omega$, dando $i = 10/4 = 2,5\text{ A}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 4 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Circuito con bobinas acopladas alimentado en corriente continua</h3>
+          <span class="problem-points">Parcial 31/10/2023 · Preg. 8 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>8.</strong> Donat el circuit de la Figura 1e, si l’acoblament és perfecte i la tensió d’alimentació és contínua de valor $u(t) = 100\text{ V}$, quin dels següents valors correspon al corrent subministrat pel generador?</p>
+
+          <figure>
+            <svg viewBox="0 0 420 175" width="82%" role="img" aria-label="Circuito con R1, L1, L2 acopladas y R2">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <!-- Rama superior e inferior -->
+                <line x1="65" y1="42" x2="105" y2="42" />
+                <!-- R1 -->
+                <polyline points="105,42 110,35 117,49 124,35 131,49 138,35 145,49 150,42" />
+                <text x="127" y="27" font-size="13" font-style="italic" text-anchor="middle" fill="#1e293b" stroke="none">R<tspan dy="3" font-size="9">1</tspan></text>
+                <line x1="150" y1="42" x2="185" y2="42" />
+                <!-- L1 horizontal -->
+                <path d="M 185 42 C 185 32 195 32 195 42 C 195 32 205 32 205 42 C 205 32 215 32 215 42 C 215 32 225 32 225 42" />
+                <circle cx="188" cy="31" r="2.5" fill="#1e293b" />
+                <text x="205" y="25" font-size="13" font-style="italic" text-anchor="middle" fill="#1e293b" stroke="none">L<tspan dy="3" font-size="9">1</tspan></text>
+                <line x1="225" y1="42" x2="345" y2="42" />
+                <line x1="65" y1="142" x2="345" y2="142" />
+                <!-- Terminales de fuente u(t) -->
+                <circle cx="65" cy="42" r="3" fill="#ffffff" />
+                <circle cx="65" cy="142" r="3" fill="#ffffff" />
+                <text x="65" y="61" font-size="13" text-anchor="middle" fill="#1e293b" stroke="none">+</text>
+                <text x="65" y="131" font-size="14" text-anchor="middle" fill="#1e293b" stroke="none">−</text>
+                <text x="42" y="96" font-size="13" font-style="italic" text-anchor="middle" fill="#1e293b" stroke="none">u(t)</text>
+                <!-- L2 vertical -->
+                <circle cx="270" cy="42" r="2.5" fill="#1e293b" />
+                <circle cx="270" cy="142" r="2.5" fill="#1e293b" />
+                <line x1="270" y1="42" x2="270" y2="72" />
+                <path d="M 270 72 C 280 72 280 82 270 82 C 280 82 280 92 270 92 C 280 92 280 102 270 102 C 280 102 280 112 270 112" />
+                <circle cx="282" cy="112" r="2.5" fill="#1e293b" />
+                <text x="292" y="96" font-size="13" font-style="italic" fill="#1e293b" stroke="none">L<tspan dy="3" font-size="9">2</tspan></text>
+                <line x1="270" y1="112" x2="270" y2="142" />
+                <!-- R2 vertical -->
+                <line x1="345" y1="42" x2="345" y2="68" />
+                <polyline points="345,68 352,73 338,80 352,87 338,94 352,101 338,108 345,113" />
+                <text x="360" y="95" font-size="13" font-style="italic" fill="#1e293b" stroke="none">R<tspan dy="3" font-size="9">2</tspan></text>
+                <line x1="345" y1="113" x2="345" y2="142" />
+              </g>
+              <text x="210" y="166" font-size="11.5" text-anchor="middle" fill="#475569">R₁ = 2 Ω, R₂ = 3 Ω, L₁ = 12,7324 mH, L₂ = 6,3662 mH</text>
+            </svg>
+            <figcaption>Figura 1e (Parcial 31/10/2023): Circuito con inductancias acopladas.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $20\text{ A}$</li>
+            <li>b) $30\text{ A}$</li>
+            <li>c) $40\text{ A}$</li>
+            <li>d) $50\text{ A}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Comportamiento de las bobinas en corriente continua (CC) estacionaria:</strong></p>
+            <p>La alimentación es continua ($f = 0\text{ Hz}$, $\omega = 0\text{ rad/s}$). En régimen estacionario todas las corrientes son constantes ($\frac{di}{dt} = 0$), por lo que las tensiones en las bobinas acopladas son idénticamente nulas:</p>
+            <div class="eq-card">
+              $$u_{L1} = L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt} = 0, \qquad u_{L2} = L_2\frac{di_2}{dt} \pm M\frac{di_1}{dt} = 0$$
+            </div>
+            <p>En consecuencia, tanto $L_1$ como $L_2$ se comportan como <strong>cortocircuitos ideales</strong>.</p>
+
+            <p><strong>2. Cálculo de la corriente del generador:</strong></p>
+            <p>Al comportarse $L_2$ como un cortocircuito en paralelo con $R_2$, la resistencia $R_2$ queda cortocircuitada (no circula corriente por ella). Toda la tensión $u(t) = 100\text{ V}$ (enunciado) cae exclusivamente sobre $R_1 = 2\ \Omega$ (dato de la Figura 1e):</p>
+            <div class="eq-card">
+              $$I = \frac{u}{R_1} = \frac{100}{2} = 50\text{ A}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: d)</strong> $50\text{ A}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Los datos de inductancia ($L_1, L_2$), el acoplamiento perfecto y el valor de $R_2$ son distractores deliberados para comprobar si el alumno recuerda el principio básico de régimen permanente en CC: <strong>las bobinas son cortocircuitos y los condensadores son circuitos abiertos</strong>. Si se hubiera olvidado que $L_2$ cortocircuita a $R_2$, se habría calculado $100/(2+3) = 20\text{ A}$ (opción a, trampa clásica).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 5 ==================== -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 5</span>
+          <h3>Valor eficaz de la corriente en un condensador con tensión triangular</h3>
+          <span class="problem-points">Final 12/01/2024 · Preg. 14 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>14.</strong> La forma d’ona de la Figura 1e representa la tensió en bornes d’un condensador de $60\ \mu\text{F}$. Quin és el valor eficaç del corrent del condensador? $\left(i_c = C\frac{du_c}{dt}\right)$</p>
+
+          <figure>
+            <svg viewBox="0 0 380 185" width="76%" role="img" aria-label="Forma de onda triangular u_C(t) entre 0 y 100 V con periodo 4 ms">
+              <rect x="55" y="15" width="290" height="130" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+              <!-- Cuadrícula: x de 0 a 10 ms (29 px/ms), y de 0 a 120 V (130/6 = 21.67 px por 20 V) -->
+              <g stroke="#cbd5e1" stroke-width="0.9">
+                <line x1="113" y1="15" x2="113" y2="145" />
+                <line x1="171" y1="15" x2="171" y2="145" />
+                <line x1="229" y1="15" x2="229" y2="145" />
+                <line x1="287" y1="15" x2="287" y2="145" />
+                <line x1="55" y1="36.7" x2="345" y2="36.7" />
+                <line x1="55" y1="58.3" x2="345" y2="58.3" />
+                <line x1="55" y1="80.0" x2="345" y2="80.0" />
+                <line x1="55" y1="101.7" x2="345" y2="101.7" />
+                <line x1="55" y1="123.3" x2="345" y2="123.3" />
+              </g>
+              <!-- Etiquetas Y -->
+              <g font-size="10" fill="#334155" text-anchor="end">
+                <text x="49" y="19">120</text>
+                <text x="49" y="40">100</text>
+                <text x="49" y="62">80</text>
+                <text x="49" y="84">60</text>
+                <text x="49" y="105">40</text>
+                <text x="49" y="127">20</text>
+                <text x="49" y="148">0</text>
+              </g>
+              <!-- Etiquetas X -->
+              <g font-size="10" fill="#334155" text-anchor="middle">
+                <text x="55" y="160">0</text>
+                <text x="113" y="160">2</text>
+                <text x="171" y="160">4</text>
+                <text x="229" y="160">6</text>
+                <text x="287" y="160">8</text>
+                <text x="345" y="160">10</text>
+                <text x="200" y="176" font-style="italic">t <tspan font-style="normal">(ms)</tspan></text>
+              </g>
+              <text x="-80" y="18" transform="rotate(-90)" font-size="10.5" text-anchor="middle" fill="#334155" font-style="italic">u<tspan dy="2" font-size="8">C</tspan><tspan dy="-2" font-style="normal"> (V)</tspan></text>
+              <!-- Onda triangular: (0,0)-(2,100)-(4,0)-(6,100)-(8,0)-(10,100) -->
+              <polyline points="55,145 113,36.7 171,145 229,36.7 287,145 345,36.7" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            </svg>
+            <figcaption>Figura 1e (Final 12/01/2024): Tensión triangular periódica en bornes del condensador.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $I_c = 3 \cdot 10^{-4}\text{ A}$</li>
+            <li>b) $I_c = 3\text{ A}$</li>
+            <li>c) $I_c = 50\text{ A}$</li>
+            <li>d) Cap de les anteriors.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Obtención de la forma de onda de la corriente $i_c(t)$:</strong></p>
+            <p>La tensión $u_c(t)$ es una onda triangular de periodo $T = 4\text{ ms}$ que varía linealmente entre $0\text{ V}$ y $100\text{ V}$ en intervalos de $\Delta t = 2\text{ ms}$ (lectura de la Figura 1e). Aplicando la relación constitutiva del condensador con $C = 60\ \mu\text{F} = 60 \times 10^{-6}\text{ F}$ (enunciado):</p>
+            <div class="eq-card">
+              $$i_c(t) = C\frac{du_c(t)}{dt}$$
+            </div>
+            <ul>
+              <li>Para $0 < t < 2\text{ ms}$ (rampa ascendente):
+                $$i_c(t) = 60 \times 10^{-6} \cdot \frac{100 - 0}{2 \times 10^{-3}} = +3\text{ A}$$
+              </li>
+              <li>Para $2 < t < 4\text{ ms}$ (rampa descendente):
+                $$i_c(t) = 60 \times 10^{-6} \cdot \frac{0 - 100}{2 \times 10^{-3}} = -3\text{ A}$$
+              </li>
+            </ul>
+
+            <p><strong>2. Cálculo del valor eficaz $I_c$:</strong></p>
+            <p>La corriente resultante es una onda cuadrada simétrica de amplitud $3\text{ A}$. Aplicando la definición de valor eficaz:</p>
+            <div class="eq-card">
+              $$I_c = \sqrt{\frac{1}{T}\int_0^T i_c^2(t)\,dt} = \sqrt{\frac{1}{4}\left(3^2 \cdot 2 + (-3)^2 \cdot 2\right)} = \sqrt{\frac{18 + 18}{4}} = \sqrt{9} = 3\text{ A}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b)</strong> $I_c = 3\text{ A}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En cualquier onda cuadrada simétrica de valores $+A$ y $-A$, el cuadrado de la señal es constante e igual a $A^2$ en todo el periodo, de modo que su valor eficaz coincide directamente con su amplitud $A$. Cuidado con las unidades: olvidar el factor $10^{-3}$ de los milisegundos produce $3 \times 10^{-4}\text{ A}$ (opción a, distractor de unidades).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 6 ==================== -->
+      <section id="ej-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 6</span>
+          <h3>Cálculo de la impedancia a partir de las formas de onda $u(t)$ e $i(t)$</h3>
+          <span class="problem-points">Parcial 09/04/2024 · Preg. 8 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>8.</strong> A quina impedància corresponen les mesures de tensió i corrent de la Figura 7?</p>
+
+          <figure>
+            <svg viewBox="0 0 380 195" width="76%" role="img" aria-label="Formas de onda u(t) = 100 cos(wt) e i(t) = -50 sin(wt)">
+              <rect x="55" y="15" width="280" height="140" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+              <!-- Cuadrícula: x 0..20 ms (14 px/ms), y -100..100 (0.6 px/unidad, centro y=85, +100 en y=25, -100 en y=145) -->
+              <g stroke="#cbd5e1" stroke-width="0.9">
+                <line x1="125" y1="15" x2="125" y2="155" />
+                <line x1="195" y1="15" x2="195" y2="155" />
+                <line x1="265" y1="15" x2="265" y2="155" />
+                <line x1="55" y1="25" x2="335" y2="25" />
+                <line x1="55" y1="55" x2="335" y2="55" />
+                <line x1="55" y1="85" x2="335" y2="85" stroke="#64748b" />
+                <line x1="55" y1="115" x2="335" y2="115" />
+                <line x1="55" y1="145" x2="335" y2="145" />
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="end">
+                <text x="49" y="29">100</text>
+                <text x="49" y="59">50</text>
+                <text x="49" y="89">0</text>
+                <text x="49" y="119">−50</text>
+                <text x="49" y="149">−100</text>
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="middle">
+                <text x="55" y="170">0</text>
+                <text x="125" y="170">5</text>
+                <text x="195" y="170">10</text>
+                <text x="265" y="170">15</text>
+                <text x="335" y="170">20</text>
+                <text x="195" y="186" font-style="italic">t <tspan font-style="normal">(ms)</tspan></text>
+              </g>
+              <text x="-85" y="17" transform="rotate(-90)" font-size="10.5" text-anchor="middle" fill="#334155" font-style="italic">u<tspan font-style="normal">(V), </tspan>i<tspan font-style="normal">(A)</tspan></text>
+              <!-- u(t) = 100 cos(wt): t=0 -> y=25; t=5 -> y=85; t=10 -> y=145; t=15 -> y=85; t=20 -> y=25 -->
+              <path d="M 55 25 C 80 25, 102 52, 125 85 C 148 118, 170 145, 195 145 C 220 145, 242 118, 265 85 C 288 52, 310 25, 335 25" fill="none" stroke="#2563eb" stroke-width="2.2" />
+              <text x="86" y="34" font-size="11.5" font-style="italic" font-weight="700" fill="#2563eb">u</text>
+              <!-- i(t) = -50 sin(wt): t=0 -> y=85; t=5 -> y=115; t=10 -> y=85; t=15 -> y=55; t=20 -> y=85 -->
+              <path d="M 55 85 C 78 102, 100 115, 125 115 C 150 115, 172 102, 195 85 C 218 68, 240 55, 265 55 C 290 55, 312 68, 335 85" fill="none" stroke="#0f766e" stroke-width="2" />
+              <text x="242" y="51" font-size="11.5" font-style="italic" font-weight="700" fill="#0f766e">i</text>
+            </svg>
+            <figcaption>Figura 7 (Parcial 09/04/2024): Formas de onda de tensión y corriente.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $\underline{Z} = 2\ \Omega$</li>
+            <li>b) $\underline{Z} = j2\ \Omega$</li>
+            <li>c) $\underline{Z} = -j2\ \Omega$</li>
+            <li>d) $\underline{Z} = \sqrt{2} + j\sqrt{2}\ \Omega$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Expresión fasorial de tensión y corriente (Figura 7):</strong></p>
+            <p>El periodo de ambas señales es $T = 20\text{ ms}$. Leyendo amplitudes y posiciones de los máximos positivos:</p>
+            <ul>
+              <li><strong>Tensión $u(t)$:</strong> amplitud $U_{\text{máx}} = 100\text{ V}$ con máximo en $t_{u,\text{máx}} = 0\text{ ms}$ ($\varphi_u = 0^\circ$):
+                $$\underline{U} = \frac{U_{\text{máx}}}{\sqrt{2}}\angle 0^\circ = \frac{100}{\sqrt{2}}\angle 0^\circ\text{ V}$$
+              </li>
+              <li><strong>Corriente $i(t)$:</strong> amplitud $I_{\text{máx}} = 50\text{ A}$ con máximo positivo en $t_{i,\text{máx}} = 15\text{ ms}$ (es decir, $\varphi_i = -\frac{15}{20}\cdot 360^\circ = -270^\circ \equiv +90^\circ$):
+                $$\underline{I} = \frac{I_{\text{máx}}}{\sqrt{2}}\angle 90^\circ = \frac{50}{\sqrt{2}}\angle 90^\circ\text{ A}$$
+              </li>
+            </ul>
+
+            <p><strong>2. Cálculo de la impedancia compleja $\underline{Z}$:</strong></p>
+            <p>Aplicando la ley de Ohm fasorial $\underline{Z} = \underline{U}/\underline{I}$:</p>
+            <div class="eq-card">
+              $$\underline{Z} = \frac{\underline{U}}{\underline{I}} = \frac{\frac{100}{\sqrt{2}}\angle 0^\circ}{\frac{50}{\sqrt{2}}\angle 90^\circ} = 2\angle -90^\circ = -j2\ \Omega$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: c)</strong> $\underline{Z} = -j2\ \Omega$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En la gráfica, la corriente alcanza su máximo en $t = 15\text{ ms}$, es decir, $5\text{ ms}$ ($T/4 = 90^\circ$) <strong>antes</strong> del siguiente máximo de tensión en $t = 20\text{ ms}$. Una corriente adelantada $90^\circ$ respecto a la tensión corresponde a un <strong>condensador puro</strong>, cuya impedancia es imaginaria negativa ($\underline{Z} = -jX_C = -j2\ \Omega$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 7 ==================== -->
+      <section id="ej-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 7</span>
+          <h3>Valor eficaz de una onda rectangular asimétrica</h3>
+          <span class="problem-points">Final 25/06/2024 · Preg. 19 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>19.</strong> Quin és el valor eficaç del corrent periòdic de la Figura 1d?</p>
+
+          <figure>
+            <svg viewBox="0 0 360 185" width="72%" role="img" aria-label="Onda rectangular periódica de periodo 4 ms que vale 3 A durante 2 ms y -1 A durante 2 ms">
+              <rect x="55" y="15" width="260" height="132" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+              <!-- x: 0..8 ms (32.5 px/ms). y: -2..4 A (22 px/A; y=0 en 103, y=3 en 37, y=-1 en 125) -->
+              <g stroke="#cbd5e1" stroke-width="0.9">
+                <line x1="120" y1="15" x2="120" y2="147" />
+                <line x1="185" y1="15" x2="185" y2="147" />
+                <line x1="250" y1="15" x2="250" y2="147" />
+                <line x1="55" y1="59" x2="315" y2="59" />
+                <line x1="55" y1="103" x2="315" y2="103" stroke="#64748b" />
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="end">
+                <text x="49" y="19">4</text>
+                <text x="49" y="41">3</text>
+                <text x="49" y="63">2</text>
+                <text x="49" y="107">0</text>
+                <text x="49" y="129">−1</text>
+                <text x="49" y="150">−2</text>
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="middle">
+                <text x="55" y="162">0</text>
+                <text x="120" y="162">2</text>
+                <text x="185" y="162">4</text>
+                <text x="250" y="162">6</text>
+                <text x="315" y="162">8</text>
+                <text x="185" y="177">Time (ms)</text>
+              </g>
+              <text x="-80" y="18" transform="rotate(-90)" font-size="10.5" text-anchor="middle" fill="#334155"><tspan font-style="italic">i(t)</tspan> (A)</text>
+              <!-- Onda: 0-2 ms -> 3 A (y=37), 2-4 ms -> -1 A (y=125), 4-6 ms -> 3 A, 6-8 ms -> -1 A -->
+              <polyline points="55,37 120,37 120,125 185,125 185,37 250,37 250,125 315,125" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            </svg>
+            <figcaption>Figura 1d (Final 25/06/2024): Corriente periódica de periodo $T = 4\text{ ms}$.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $1\text{ A}$</li>
+            <li>b) $2\text{ A}$</li>
+            <li>c) $\sqrt{2}\text{ A}$</li>
+            <li>d) $\sqrt{5}\text{ A}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Identificación del periodo y los tramos constantes (Figura 1d):</strong></p>
+            <p>La señal tiene periodo $T = 4\text{ ms}$ y es constante a trozos:</p>
+            <ul>
+              <li>$i(t) = 3\text{ A}$ durante $\Delta t_1 = 2\text{ ms}$ (de $0$ a $2\text{ ms}$).</li>
+              <li>$i(t) = -1\text{ A}$ durante $\Delta t_2 = 2\text{ ms}$ (de $2$ a $4\text{ ms}$).</li>
+            </ul>
+
+            <p><strong>2. Aplicación de la definición de valor eficaz:</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              I &= \sqrt{\frac{1}{T}\int_0^T i^2(t)\,dt} = \sqrt{\frac{1}{T}\left(I_1^2 \Delta t_1 + I_2^2 \Delta t_2\right)} \\
+              I &= \sqrt{\frac{1}{4}\left(3^2 \cdot 2 + (-1)^2 \cdot 2\right)} = \sqrt{\frac{18 + 2}{4}} = \sqrt{\frac{20}{4}} = \sqrt{5}\text{ A}
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: d)</strong> $\sqrt{5}\text{ A}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>También puede interpretarse descomponiendo la onda en una componente continua $I_0 = \frac{3 + (-1)}{2} = 1\text{ A}$ más una onda cuadrada simétrica de amplitud $2\text{ A}$: por ortogonalidad, $I = \sqrt{1^2 + 2^2} = \sqrt{5}\text{ A}$. La opción a) ($1\text{ A}$) corresponde al valor medio, no al valor eficaz.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 8 ==================== -->
+      <section id="ej-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 8</span>
+          <h3>Valor eficaz de un tren de pulsos rectangulares</h3>
+          <span class="problem-points">Reavaluació 05/07/2024 · Preg. 4 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>4.</strong> Determina el valor eficaç del corrent de la Figura 1f.</p>
+
+          <figure>
+            <svg viewBox="0 0 360 185" width="72%" role="img" aria-label="Tren de pulsos de periodo 4 ms que vale 0 A durante 1 ms y 5 A durante 3 ms">
+              <rect x="55" y="15" width="260" height="128" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+              <!-- x: 0..8 ms (32.5 px/ms). y: -1..6 A -> 128/7 = 18.29 px/A; y=0 en 124.7, y=5 en 33.3 -->
+              <g stroke="#cbd5e1" stroke-width="0.9">
+                <line x1="87.5" y1="15" x2="87.5" y2="143" />
+                <line x1="120" y1="15" x2="120" y2="143" />
+                <line x1="152.5" y1="15" x2="152.5" y2="143" />
+                <line x1="185" y1="15" x2="185" y2="143" />
+                <line x1="217.5" y1="15" x2="217.5" y2="143" />
+                <line x1="250" y1="15" x2="250" y2="143" />
+                <line x1="282.5" y1="15" x2="282.5" y2="143" />
+                <line x1="55" y1="51.6" x2="315" y2="51.6" />
+                <line x1="55" y1="88.1" x2="315" y2="88.1" />
+                <line x1="55" y1="124.7" x2="315" y2="124.7" stroke="#64748b" />
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="end">
+                <text x="49" y="19">6</text>
+                <text x="49" y="37">5</text>
+                <text x="49" y="55">4</text>
+                <text x="49" y="92">2</text>
+                <text x="49" y="128">0</text>
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="middle">
+                <text x="55" y="158">0</text>
+                <text x="120" y="158">2</text>
+                <text x="185" y="158">4</text>
+                <text x="250" y="158">6</text>
+                <text x="315" y="158">8</text>
+                <text x="185" y="175">Time (ms)</text>
+              </g>
+              <text x="-78" y="18" transform="rotate(-90)" font-size="10.5" text-anchor="middle" fill="#334155"><tspan font-style="italic">i(t)</tspan> (A)</text>
+              <!-- Onda: 0-1 ms -> 0 A, 1-4 ms -> 5 A, 4-5 ms -> 0 A, 5-8 ms -> 5 A -->
+              <polyline points="55,124.7 87.5,124.7 87.5,33.3 185,33.3 185,124.7 217.5,124.7 217.5,33.3 315,33.3" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            </svg>
+            <figcaption>Figura 1f (Reavaluació 05/07/2024): Corriente periódica de periodo $T = 4\text{ ms}$.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $\dfrac{5}{2}\text{ A}$</li>
+            <li>b) $5\dfrac{\sqrt{3}}{2}\text{ A}$</li>
+            <li>c) $5\dfrac{3}{4}\text{ A}$</li>
+            <li>d) $4\text{ A}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Lectura de los intervalos en un periodo (Figura 1f):</strong></p>
+            <p>El periodo es $T = 4\text{ ms}$:</p>
+            <ul>
+              <li>$i(t) = 0\text{ A}$ durante $\Delta t_1 = 1\text{ ms}$ (de $0$ a $1\text{ ms}$).</li>
+              <li>$i(t) = 5\text{ A}$ durante $\Delta t_2 = 3\text{ ms}$ (de $1$ a $4\text{ ms}$), es decir, un ciclo de trabajo $D = \frac{\Delta t_2}{T} = \frac{3}{4}$.</li>
+            </ul>
+
+            <p><strong>2. Cálculo del valor eficaz:</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              I &= \sqrt{\frac{1}{T}\int_0^T i^2(t)\,dt} = \sqrt{\frac{1}{T}\left(0^2 \cdot \Delta t_1 + I_{\text{máx}}^2 \cdot \Delta t_2\right)} = I_{\text{máx}}\sqrt{D} \\
+              I &= \sqrt{\frac{1}{4}\left(0^2 \cdot 1 + 5^2 \cdot 3\right)} = 5\sqrt{\frac{3}{4}} = 5\frac{\sqrt{3}}{2}\text{ A} \approx 4,33\text{ A}
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b)</strong> $5\dfrac{\sqrt{3}}{2}\text{ A}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Para un tren de pulsos rectangulares unipolares de amplitud $I_{\text{máx}}$ y ciclo de trabajo $D$, conviene recordar la diferencia entre el valor medio ($I_{\text{med}} = I_{\text{máx}} \cdot D = 5 \cdot \frac{3}{4}$, opción c, distractor) y el valor eficaz ($I = I_{\text{máx}}\sqrt{D}$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 9 ==================== -->
+      <section id="ej-9" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 9</span>
+          <h3>Identificación de una carga monofásica a partir del desfase temporal</h3>
+          <span class="problem-points">Final 17/01/2025 · Preg. 6 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>6.</strong> La Figura 1g mostra la forma d’ona de la tensió i corrent consumits per una càrrega monofàsica. La càrrega és...</p>
+
+          <figure>
+            <svg viewBox="0 0 380 195" width="76%" role="img" aria-label="Formas de onda u(t) con máximo en 3,33 ms e i(t) con máximo en 8,33 ms">
+              <rect x="55" y="15" width="280" height="140" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+              <!-- x: 0..20 ms (14 px/ms). y: -100..100 (0.6 px/u, centro y=85, +100 en y=25, +50 en y=55) -->
+              <g stroke="#cbd5e1" stroke-width="0.9">
+                <line x1="125" y1="15" x2="125" y2="155" />
+                <line x1="195" y1="15" x2="195" y2="155" />
+                <line x1="265" y1="15" x2="265" y2="155" />
+                <line x1="55" y1="25" x2="335" y2="25" />
+                <line x1="55" y1="55" x2="335" y2="55" />
+                <line x1="55" y1="85" x2="335" y2="85" stroke="#64748b" />
+                <line x1="55" y1="115" x2="335" y2="115" />
+                <line x1="55" y1="145" x2="335" y2="145" />
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="end">
+                <text x="49" y="29">100</text>
+                <text x="49" y="59">50</text>
+                <text x="49" y="89">0</text>
+                <text x="49" y="119">−50</text>
+                <text x="49" y="149">−100</text>
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="middle">
+                <text x="55" y="170">0</text>
+                <text x="125" y="170">5</text>
+                <text x="195" y="170">10</text>
+                <text x="265" y="170">15</text>
+                <text x="335" y="170">20</text>
+                <text x="195" y="186" font-style="italic">t <tspan font-style="normal">(ms)</tspan></text>
+              </g>
+              <text x="-85" y="17" transform="rotate(-90)" font-size="10" text-anchor="middle" fill="#334155" font-style="italic">u<tspan font-style="normal">(kV), </tspan>i<tspan font-style="normal">(A)</tspan></text>
+              <!-- u(t) = 100 cos(wt - 60°): t=0 -> 50 (y=55); t=3.33 (x=101.7) -> 100 (y=25); t=8.33 (x=171.7) -> 0 (y=85); t=13.33 (x=241.7) -> -100 (y=145); t=18.33 (x=311.7) -> 0 (y=85); t=20 -> 50 (y=55) -->
+              <path d="M 55 55 C 70 36, 86 25, 101.7 25 C 125 25, 148 52, 171.7 85 C 195 118, 218 145, 241.7 145 C 265 145, 288 118, 311.7 85 C 320 73, 328 63, 335 55" fill="none" stroke="#2563eb" stroke-width="2.2" />
+              <!-- i(t) = 50 cos(wt - 150°): t=0 -> -43.3 (y=111); t=3.33 (x=101.7) -> 0 (y=85); t=8.33 (x=171.7) -> 50 (y=55); t=13.33 (x=241.7) -> 0 (y=85); t=18.33 (x=311.7) -> -50 (y=115); t=20 -> -43.3 (y=111) -->
+              <path d="M 55 111 C 72 103, 87 94, 101.7 85 C 125 70, 148 55, 171.7 55 C 195 55, 218 70, 241.7 85 C 265 100, 288 115, 311.7 115 C 320 115, 328 113, 335 111" fill="none" stroke="#0f766e" stroke-width="2" />
+              <!-- Cotas -->
+              <line x1="101.7" y1="25" x2="101.7" y2="155" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,2" />
+              <text x="60" y="23" font-size="9" fill="#2563eb">100 kV</text>
+              <text x="108" y="23" font-size="10.5" font-style="italic" font-weight="700" fill="#2563eb">u</text>
+              <text x="98" y="148" font-size="8.5" text-anchor="end" fill="#2563eb">3,33 ms</text>
+
+              <line x1="171.7" y1="55" x2="171.7" y2="155" stroke="#0f766e" stroke-width="1" stroke-dasharray="3,2" />
+              <line x1="55" y1="55" x2="171.7" y2="55" stroke="#0f766e" stroke-width="1" stroke-dasharray="3,2" />
+              <text x="60" y="52" font-size="9" fill="#0f766e">50 A</text>
+              <text x="177" y="52" font-size="10.5" font-style="italic" font-weight="700" fill="#0f766e">i</text>
+              <text x="168" y="148" font-size="8.5" text-anchor="end" fill="#0f766e">8,33 ms</text>
+            </svg>
+            <figcaption>Figura 1g (Final 17/01/2025): Formas de onda de tensión y corriente de una carga monofásica.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) resistiva pura.</li>
+            <li>b) inductiva pura.</li>
+            <li>c) capacitiva pura.</li>
+            <li>d) Cap de les anteriors.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Lectura del periodo y los instantes de máximo (Figura 1g):</strong></p>
+            <ul>
+              <li>Periodo de ambas ondas: $T = 20\text{ ms}$ ($f = 50\text{ Hz}$).</li>
+              <li>Instante del máximo de tensión $u(t)$: $t_u = 3,33\text{ ms}$.</li>
+              <li>Instante del máximo de corriente $i(t)$: $t_i = 8,33\text{ ms}$.</li>
+            </ul>
+
+            <p><strong>2. Cálculo del desfase $\varphi = \varphi_u - \varphi_i$:</strong></p>
+            <p>Como el máximo de corriente ocurre después que el máximo de tensión ($t_i > t_u$), la corriente está <strong>retrasada</strong> respecto a la tensión un tiempo $\Delta t = t_i - t_u$:</p>
+            <div class="eq-card">
+              $$\Delta t = t_i - t_u = 8,33 - 3,33 = 5,00\text{ ms} = \frac{T}{4}$$
+              $$\varphi = \frac{\Delta t}{T}\cdot 360^\circ = \frac{5,00}{20}\cdot 360^\circ = +90^\circ$$
+            </div>
+            <p>Un retraso exacto de $90^\circ$ de la corriente respecto a la tensión caracteriza a una carga <strong>inductiva pura</strong> ($\underline{Z} = jX_L = X_L\angle 90^\circ$).</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b)</strong> inductiva pura.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En la gráfica también se aprecia directamente el desfase de $90^\circ$ observando que cuando la tensión alcanza su máximo ($t = 3,33\text{ ms}$), la corriente pasa por cero creciendo, y cuando la corriente alcanza su máximo ($t = 8,33\text{ ms}$), la tensión pasa por cero decreciendo.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 10 ==================== -->
+      <section id="ej-10" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 10</span>
+          <h3>Valor eficaz de una señal sinusoidal con componente continua</h3>
+          <span class="problem-points">Final 17/01/2025 · Preg. 10 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>10.</strong> Troba el valor eficaç del senyal de tensió mostrat a la Figura 1f.</p>
+
+          <figure>
+            <svg viewBox="0 0 360 185" width="72%" role="img" aria-label="Señal sinusoidal desplazada u(t) = 2 + sin(wt) V entre 1 V y 3 V">
+              <rect x="55" y="15" width="260" height="130" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+              <!-- x: 0..100 ms (2.6 px/ms). y: -0.5..3.5 V (32.5 px/V; y=3 en 31.25, y=2 en 63.75, y=1 en 96.25, y=0 en 128.75) -->
+              <g stroke="#cbd5e1" stroke-width="0.9">
+                <line x1="107" y1="15" x2="107" y2="145" />
+                <line x1="159" y1="15" x2="159" y2="145" />
+                <line x1="211" y1="15" x2="211" y2="145" />
+                <line x1="263" y1="15" x2="263" y2="145" />
+                <line x1="55" y1="31.25" x2="315" y2="31.25" />
+                <line x1="55" y1="63.75" x2="315" y2="63.75" />
+                <line x1="55" y1="96.25" x2="315" y2="96.25" />
+                <line x1="55" y1="128.75" x2="315" y2="128.75" stroke="#64748b" />
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="end">
+                <text x="49" y="35">3</text>
+                <text x="49" y="67">2</text>
+                <text x="49" y="100">1</text>
+                <text x="49" y="132">0</text>
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="middle">
+                <text x="55" y="160">0</text>
+                <text x="107" y="160">20</text>
+                <text x="159" y="160">40</text>
+                <text x="211" y="160">60</text>
+                <text x="263" y="160">80</text>
+                <text x="315" y="160">100</text>
+                <text x="185" y="176" font-style="italic">t <tspan font-style="normal">(ms)</tspan></text>
+              </g>
+              <text x="-80" y="18" transform="rotate(-90)" font-size="10.5" text-anchor="middle" fill="#334155" font-style="italic">u<tspan font-style="normal">(V)</tspan></text>
+              <!-- u(t) = 2 + sin(2*pi*t/40) -> T = 40 ms (104 px) -->
+              <!-- Ciclo 1: 0 (55,63.75), 10 (81,31.25), 20 (107,63.75), 30 (133,96.25), 40 (159,63.75) -->
+              <!-- Ciclo 2: 50 (185,31.25), 60 (211,63.75), 70 (237,96.25), 80 (263,63.75) -->
+              <!-- Medio ciclo 3: 90 (289,31.25), 100 (315,63.75) -->
+              <path d="M 55 63.75 C 64 44, 72 31.25, 81 31.25 C 90 31.25, 98 44, 107 63.75 C 116 83, 124 96.25, 133 96.25 C 142 96.25, 150 83, 159 63.75 C 168 44, 176 31.25, 185 31.25 C 194 31.25, 202 44, 211 63.75 C 220 83, 228 96.25, 237 96.25 C 246 96.25, 254 83, 263 63.75 C 272 44, 280 31.25, 289 31.25 C 298 31.25, 306 44, 315 63.75" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            </svg>
+            <figcaption>Figura 1f (Final 17/01/2025): Tensión sinusoidal con valor medio $U_0 = 2\text{ V}$ y amplitud $1\text{ V}$.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $0,7071\text{ V}$</li>
+            <li>b) $2\text{ V}$</li>
+            <li>c) $2,1213\text{ V}$</li>
+            <li>d) $3\text{ V}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Descomposición de la señal en continua y alterna (Figura 1f):</strong></p>
+            <p>La onda oscila sinusoidalmente entre $u_{\text{mín}} = 1\text{ V}$ y $u_{\text{máx}} = 3\text{ V}$:</p>
+            <div class="eq-card">
+              $$U_0 = \frac{u_{\text{máx}} + u_{\text{mín}}}{2} = \frac{3 + 1}{2} = 2\text{ V}, \qquad U_{1,\text{máx}} = \frac{u_{\text{máx}} - u_{\text{mín}}}{2} = \frac{3 - 1}{2} = 1\text{ V}$$
+            </div>
+            <p>Por tanto, $u(t) = 2 + 1\sin(\omega t)\text{ V}$.</p>
+
+            <p><strong>2. Cálculo del valor eficaz total:</strong></p>
+            <p>Al ser la componente continua ($0\text{ Hz}$) y la componente alterna sinusoidal ortogonales, el valor eficaz total es la raíz de la suma de los cuadrados de sus valores eficaces:</p>
+            <div class="eq-card">
+              $$U = \sqrt{U_0^2 + U_1^2} = \sqrt{U_0^2 + \left(\frac{U_{1,\text{máx}}}{\sqrt{2}}\right)^2} = \sqrt{2^2 + \left(\frac{1}{\sqrt{2}}\right)^2} = \sqrt{4 + 0,5} = \sqrt{4,5} = 2,1213\text{ V}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: c)</strong> $2,1213\text{ V}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Los distractores corresponden a los valores parciales de la señal: a) $0,7071\text{ V} = 1/\sqrt{2}$ es solo el valor eficaz de la componente alterna; b) $2\text{ V}$ es solo el valor medio (componente continua); d) $3\text{ V}$ es el valor de pico. Recuerda que para una señal $U_0 + U_{1,\text{máx}}\sin(\omega t)$ nunca se divide $U_0$ por $\sqrt{2}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 11 ==================== -->
+      <section id="ej-11" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 11</span>
+          <h3>Tipo de impedancia a partir de las formas de onda de tensión y corriente</h3>
+          <span class="problem-points">Parcial 09/04/2025 · Preg. 14 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>14.</strong> La Figura 6 mostra les formes d’ona de tensió i corrent d’una càrrega. Quin tipus d’impedància representa la càrrega?</p>
+
+          <figure>
+            <svg viewBox="0 0 380 195" width="76%" role="img" aria-label="Formas de onda u(t) = 100 cos(wt) e i(t) = 50 cos(wt - 30°)">
+              <rect x="55" y="15" width="280" height="140" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+              <g stroke="#cbd5e1" stroke-width="0.9">
+                <line x1="125" y1="15" x2="125" y2="155" />
+                <line x1="195" y1="15" x2="195" y2="155" />
+                <line x1="265" y1="15" x2="265" y2="155" />
+                <line x1="55" y1="25" x2="335" y2="25" />
+                <line x1="55" y1="55" x2="335" y2="55" />
+                <line x1="55" y1="85" x2="335" y2="85" stroke="#64748b" />
+                <line x1="55" y1="115" x2="335" y2="115" />
+                <line x1="55" y1="145" x2="335" y2="145" />
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="end">
+                <text x="49" y="29">100</text>
+                <text x="49" y="59">50</text>
+                <text x="49" y="89">0</text>
+                <text x="49" y="119">−50</text>
+                <text x="49" y="149">−100</text>
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="middle">
+                <text x="55" y="170">0</text>
+                <text x="125" y="170">5</text>
+                <text x="195" y="170">10</text>
+                <text x="265" y="170">15</text>
+                <text x="335" y="170">20</text>
+                <text x="195" y="186" font-style="italic">t <tspan font-style="normal">(ms)</tspan></text>
+              </g>
+              <text x="-85" y="17" transform="rotate(-90)" font-size="10.5" text-anchor="middle" fill="#334155" font-style="italic">u<tspan font-style="normal">(V), </tspan>i<tspan font-style="normal">(A)</tspan></text>
+              <!-- u(t) = 100 cos(wt) -->
+              <path d="M 55 25 C 80 25, 102 52, 125 85 C 148 118, 170 145, 195 145 C 220 145, 242 118, 265 85 C 288 52, 310 25, 335 25" fill="none" stroke="#2563eb" stroke-width="2.2" />
+              <text x="84" y="34" font-size="11.5" font-style="italic" font-weight="700" fill="#2563eb">u</text>
+              <!-- i(t) = 50 cos(wt - 30°): t=0 -> 43.3 (y=59); t=1.67 (x=78.3) -> 50 (y=55); t=6.67 (x=148.3) -> 0 (y=85); t=11.67 (x=218.3) -> -50 (y=115); t=16.67 (x=288.3) -> 0 (y=85); t=20 -> 43.3 (y=59) -->
+              <path d="M 55 59 C 63 56, 70 55, 78.3 55 C 102 55, 125 70, 148.3 85 C 172 100, 195 115, 218.3 115 C 242 115, 265 100, 288.3 85 C 304 75, 320 65, 335 59" fill="none" stroke="#0f766e" stroke-width="2" />
+              <text x="155" y="79" font-size="11.5" font-style="italic" font-weight="700" fill="#0f766e">i</text>
+            </svg>
+            <figcaption>Figura 6 (Parcial 09/04/2025): Formas de onda de tensión y corriente de la carga.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) RL</li>
+            <li>b) RC</li>
+            <li>c) C</li>
+            <li>d) R</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Análisis del desfase entre tensión y corriente (Figura 6):</strong></p>
+            <p>El periodo de ambas señales es $T = 20\text{ ms}$ ($T/4 = 5\text{ ms}$ corresponde a $90^\circ$).</p>
+            <ul>
+              <li>La tensión $u(t)$ alcanza su máximo en $t_u = 0\text{ ms}$ y cruza por cero bajando en $t = 5\text{ ms}$.</li>
+              <li>La corriente $i(t)$ alcanza su máximo en $t_i \approx 1,67\text{ ms}$ y cruza por cero bajando en $t \approx 6,67\text{ ms}$.</li>
+            </ul>
+
+            <p><strong>2. Determinación del carácter de la impedancia:</strong></p>
+            <p>El retraso temporal de la corriente respecto a la tensión es $\Delta t = t_i - t_u \approx 1,67\text{ ms}$, lo que equivale a un desfase:</p>
+            <div class="eq-card">
+              $$\varphi = \frac{\Delta t}{T}\cdot 360^\circ \approx \frac{1,67}{20}\cdot 360^\circ = +30^\circ$$
+            </div>
+            <p>Al estar el ángulo estrictamente entre $0^\circ$ y $+90^\circ$ ($0^\circ < \varphi < 90^\circ$), la impedancia tiene parte real positiva ($R > 0$) y parte imaginaria positiva ($X_L > 0$), es decir, es una impedancia <strong>RL</strong>.</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: a)</strong> RL.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En la lectura rápida de gráficas, basta fijarse en el cruce por cero con la misma pendiente (por ejemplo, bajando): $u(t)$ cruza por cero en $t = 5\text{ ms}$ e $i(t)$ lo hace después, hacia $t \approx 6,7\text{ ms}$ (menos de $5\text{ ms}$ más tarde). Corriente retrasada menos de $90^\circ$ $\implies$ carga resistiva-inductiva (RL).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 12 ==================== -->
+      <section id="ej-12" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 12</span>
+          <h3>Identificación de un dispositivo con tensión y corriente en oposición de fase</h3>
+          <span class="problem-points">Final 05/06/2025 · Preg. 5 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>5.</strong> La Figura 5 mostra les mesures de tensió i corrent en bornes del component de la Figura 6. El component és:</p>
+
+          <figure>
+            <svg viewBox="0 0 600 195" width="96%" role="img" aria-label="Formas de onda en oposición de fase (Figura 5) y dispositivo eléctrico con criterio consumidor (Figura 6)">
+              <!-- Figura 5 -->
+              <g transform="translate(0, 0)">
+                <rect x="50" y="15" width="260" height="140" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+                <!-- x: 0..20 ms (13 px/ms). y: -6..6 (140/12 = 11.67 px/u, centro y=85, +5 en 26.7, -5 en 143.3) -->
+                <g stroke="#cbd5e1" stroke-width="0.9">
+                  <line x1="115" y1="15" x2="115" y2="155" />
+                  <line x1="180" y1="15" x2="180" y2="155" />
+                  <line x1="245" y1="15" x2="245" y2="155" />
+                  <line x1="50" y1="38.3" x2="310" y2="38.3" />
+                  <line x1="50" y1="61.7" x2="310" y2="61.7" />
+                  <line x1="50" y1="85" x2="310" y2="85" stroke="#64748b" />
+                  <line x1="50" y1="108.3" x2="310" y2="108.3" />
+                  <line x1="50" y1="131.7" x2="310" y2="131.7" />
+                </g>
+                <g font-size="9.5" fill="#334155" text-anchor="end">
+                  <text x="44" y="19">6</text>
+                  <text x="44" y="42">4</text>
+                  <text x="44" y="65">2</text>
+                  <text x="44" y="88">0</text>
+                  <text x="44" y="112">−2</text>
+                  <text x="44" y="135">−4</text>
+                  <text x="44" y="158">−6</text>
+                </g>
+                <g font-size="9.5" fill="#334155" text-anchor="middle">
+                  <text x="50" y="168">0</text>
+                  <text x="115" y="168">5</text>
+                  <text x="180" y="168">10</text>
+                  <text x="245" y="168">15</text>
+                  <text x="310" y="168">20</text>
+                  <text x="180" y="182" font-style="italic">t <tspan font-style="normal">(ms)</tspan></text>
+                </g>
+                <text x="-85" y="14" transform="rotate(-90)" font-size="10" text-anchor="middle" fill="#334155" font-style="italic">u<tspan font-style="normal">(V), </tspan>i<tspan font-style="normal">(A)</tspan></text>
+                <!-- u(t) = 5 cos(wt) -->
+                <path d="M 50 26.7 C 74 26.7, 94 54, 115 85 C 136 116, 156 143.3, 180 143.3 C 204 143.3, 224 116, 245 85 C 266 54, 286 26.7, 310 26.7" fill="none" stroke="#2563eb" stroke-width="2.1" />
+                <!-- i(t) = -5 cos(wt) (discontinua) -->
+                <path d="M 50 143.3 C 74 143.3, 94 116, 115 85 C 136 54, 156 26.7, 180 26.7 C 204 26.7, 224 54, 245 85 C 266 116, 286 143.3, 310 143.3" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,3" />
+                <!-- Leyenda -->
+                <rect x="242" y="19" width="62" height="32" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" />
+                <line x1="247" y1="29" x2="265" y2="29" stroke="#2563eb" stroke-width="2" />
+                <text x="270" y="33" font-size="9.5" font-style="italic" fill="#1e293b">u(t)</text>
+                <line x1="247" y1="43" x2="265" y2="43" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,2" />
+                <text x="270" y="47" font-size="9.5" font-style="italic" fill="#1e293b">i(t)</text>
+                <text x="180" y="193" font-size="11" font-weight="600" text-anchor="middle" fill="#475569">Figura 5</text>
+              </g>
+
+              <!-- Figura 6 -->
+              <g transform="translate(365, 25)" stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="25" y1="28" x2="95" y2="28" />
+                <line x1="25" y1="108" x2="95" y2="108" />
+                <path d="M 65 28 L 57 24 L 57 32 Z" fill="#2563eb" stroke="none" />
+                <text x="58" y="18" font-size="12.5" font-style="italic" text-anchor="middle" fill="#2563eb" stroke="none">i(t)</text>
+                <text x="34" y="44" font-size="13" fill="#2563eb" stroke="none">+</text>
+                <text x="34" y="102" font-size="14" fill="#2563eb" stroke="none">−</text>
+                <text x="22" y="72" font-size="12.5" font-style="italic" text-anchor="middle" fill="#2563eb" stroke="none">u(t)</text>
+                <rect x="95" y="18" width="105" height="100" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.6" />
+                <text x="147.5" y="64" font-size="12.5" font-weight="600" text-anchor="middle" fill="#1e293b" stroke="none">Dispositiu</text>
+                <text x="147.5" y="82" font-size="12.5" font-weight="600" text-anchor="middle" fill="#1e293b" stroke="none">Elèctric</text>
+                <text x="112" y="168" font-size="11" font-weight="600" text-anchor="middle" fill="#475569" stroke="none">Figura 6</text>
+              </g>
+            </svg>
+            <figcaption>Figuras 5 y 6 (Final 05/06/2025): Medidas de tensión y corriente bajo referencia pasiva (consumidor).</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) Un condensador.</li>
+            <li>b) Una resistència.</li>
+            <li>c) Una inductància.</li>
+            <li>d) Una font que genera potència activa.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Criterio de signos y lectura de formas de onda (Figuras 5 y 6):</strong></p>
+            <p>En la Figura 6, la corriente $i(t)$ entra por el terminal positivo ($+$) de la tensión $u(t)$: se está aplicando el <strong>criterio de signos consumidor (pasivo)</strong>, bajo el cual $P > 0$ indica potencia absorbida y $P < 0$ indica potencia generada.</p>
+            <p>De la Figura 5 se lee:</p>
+            <div class="eq-card">
+              $$u(t) = 5\cos(\omega t)\text{ V}, \qquad i(t) = -5\cos(\omega t) = 5\cos(\omega t + 180^\circ)\text{ A}$$
+            </div>
+            <p>Tensión y corriente están en <strong>oposición de fase</strong> ($\varphi = \varphi_u - \varphi_i = 180^\circ$).</p>
+
+            <p><strong>2. Cálculo de la potencia activa absorbida:</strong></p>
+            <div class="eq-card">
+              $$P = U\,I\cos\varphi = \frac{5}{\sqrt{2}}\cdot\frac{5}{\sqrt{2}}\cdot\cos(180^\circ) = 12,5\cdot(-1) = -12,5\text{ W} < 0$$
+            </div>
+            <p>Al resultar $P < 0$ bajo criterio consumidor, el dispositivo no consume energía sino que <strong>entrega (genera) potencia activa</strong> al resto del circuito.</p>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: d)</strong> Una font que genera potència activa.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En cualquier elemento pasivo ($R$, $L$, $C$ o combinación de ellos), el desfase $\varphi$ está siempre acotado en $[-90^\circ, +90^\circ]$ porque $\cos\varphi \ge 0$ (no pueden generar potencia activa). Un desfase de $180^\circ$ implica $u(t)i(t) \le 0$ en todo instante, señal inequívoca de un elemento activo que suministra potencia.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 13 ==================== -->
+      <section id="ej-13" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 13</span>
+          <h3>Valor eficaz de una onda triangular unipolar</h3>
+          <span class="problem-points">Final 05/06/2025 · Preg. 14 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>14.</strong> Quin és el valor eficaç del corrent de la Figura 4?</p>
+
+          <figure>
+            <svg viewBox="0 0 380 185" width="76%" role="img" aria-label="Onda triangular unipolar entre 0 y 1 A con periodo 4 ms">
+              <rect x="55" y="15" width="290" height="130" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+              <!-- x: 0..10 ms (29 px/ms). y: 0..1.2 A (130/6 = 21.67 px por 0.2 A; y=1 en 36.7, y=0 en 145) -->
+              <g stroke="#cbd5e1" stroke-width="0.9">
+                <line x1="113" y1="15" x2="113" y2="145" />
+                <line x1="171" y1="15" x2="171" y2="145" />
+                <line x1="229" y1="15" x2="229" y2="145" />
+                <line x1="287" y1="15" x2="287" y2="145" />
+                <line x1="55" y1="36.7" x2="345" y2="36.7" />
+                <line x1="55" y1="58.3" x2="345" y2="58.3" />
+                <line x1="55" y1="80.0" x2="345" y2="80.0" />
+                <line x1="55" y1="101.7" x2="345" y2="101.7" />
+                <line x1="55" y1="123.3" x2="345" y2="123.3" />
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="end">
+                <text x="49" y="19">1,2</text>
+                <text x="49" y="40">1</text>
+                <text x="49" y="62">0,8</text>
+                <text x="49" y="84">0,6</text>
+                <text x="49" y="105">0,4</text>
+                <text x="49" y="127">0,2</text>
+                <text x="49" y="148">0</text>
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="middle">
+                <text x="55" y="160">0</text>
+                <text x="113" y="160">2</text>
+                <text x="171" y="160">4</text>
+                <text x="229" y="160">6</text>
+                <text x="287" y="160">8</text>
+                <text x="345" y="160">10</text>
+                <text x="200" y="176" font-style="italic">t <tspan font-style="normal">(ms)</tspan></text>
+              </g>
+              <text x="-80" y="18" transform="rotate(-90)" font-size="10.5" text-anchor="middle" fill="#334155"><tspan font-style="italic">i</tspan> (A)</text>
+              <polyline points="55,145 113,36.7 171,145 229,36.7 287,145 345,36.7" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            </svg>
+            <figcaption>Figura 4 (Final 05/06/2025): Onda triangular periódica entre $0\text{ A}$ y $1\text{ A}$.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $1/\sqrt{2}\text{ A}$</li>
+            <li>b) $1\text{ A}$</li>
+            <li>c) $\sqrt{6}/3\text{ A}$</li>
+            <li>d) $1/\sqrt{3}\text{ A}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Ecuación de la señal en medio periodo (Figura 4):</strong></p>
+            <p>La onda es triangular simétrica de periodo $T = 4\text{ ms}$ y amplitud $I_{\text{máx}} = 1\text{ A}$. Dado que la rampa de bajada es simétrica respecto a la de subida, el valor eficaz sobre un periodo completo $[0, T]$ coincide con el valor eficaz sobre el primer semiperiodo $[0, T/2]$, donde la recta es:</p>
+            <div class="eq-card">
+              $$i(t) = \frac{I_{\text{máx}}}{T/2}\,t \qquad \text{para } 0 \le t \le \frac{T}{2}$$
+            </div>
+
+            <p><strong>2. Integración por definición de valor eficaz:</strong></p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              I &= \sqrt{\frac{1}{T/2}\int_0^{T/2} i^2(t)\,dt} = \sqrt{\frac{1}{T/2}\int_0^{T/2} \left(\frac{I_{\text{máx}}}{T/2}\,t\right)^2 dt} \\
+              I &= \sqrt{\frac{I_{\text{máx}}^2}{(T/2)^3}\left[\frac{t^3}{3}\right]_0^{T/2}} = \sqrt{\frac{I_{\text{máx}}^2}{3}} = \frac{I_{\text{máx}}}{\sqrt{3}} = \frac{1}{\sqrt{3}}\text{ A}
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: d)</strong> $1/\sqrt{3}\text{ A}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Este es un resultado canónico muy útil en electrotecnia y electrónica de potencia: <strong>cualquier onda triangular o en diente de sierra que varíe linealmente entre $0$ y $A$ (o simétricamente entre $-A$ y $+A$) tiene valor eficaz $A/\sqrt{3}$</strong>, independientemente de su periodo $T$. No debe confundirse con el factor $1/\sqrt{2}$ (opción a), que solo aplica a ondas sinusoidales puras.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 14 ==================== -->
+      <section id="ej-14" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 14</span>
+          <h3>Tensión en bornes de una resistencia con fuente de corriente controlada</h3>
+          <span class="problem-points">Final 05/06/2025 · Preg. 19 (0,2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>19.</strong> El circuit de la Figura 2 té com a paràmetres, $u(t) = 10\text{ V}$, $R = 2\ \Omega$ i $i_{cs} = 2u(t)$. Quin és al valor de la tensió en borns de la resistència?</p>
+
+          <figure>
+            <svg viewBox="0 0 360 155" width="75%" role="img" aria-label="Circuito con fuente u(t), resistencia R y fuente de corriente dependiente i_cs">
+              <g stroke="#1e293b" stroke-width="1.8" fill="none">
+                <line x1="75" y1="38" x2="145" y2="38" />
+                <!-- Resistencia R -->
+                <polyline points="145,38 150,31 157,45 164,31 171,45 178,31 185,45 190,38" />
+                <line x1="190" y1="38" x2="275" y2="38" />
+                <line x1="75" y1="128" x2="275" y2="128" />
+                <!-- Fuente independiente u(t) -->
+                <line x1="75" y1="38" x2="75" y2="65" />
+                <circle cx="75" cy="83" r="18" fill="#ffffff" />
+                <text x="75" y="79" font-size="13" text-anchor="middle" fill="#1e293b" stroke="none">+</text>
+                <text x="75" y="95" font-size="14" text-anchor="middle" fill="#1e293b" stroke="none">−</text>
+                <line x1="75" y1="101" x2="75" y2="128" />
+                <text x="38" y="88" font-size="13" font-style="italic" fill="#1e293b" stroke="none">u(t)</text>
+                <!-- Fuente dependiente de corriente i_cs -->
+                <line x1="275" y1="38" x2="275" y2="61" />
+                <polygon points="275,61 295,83 275,105 255,83" fill="#ffffff" />
+                <line x1="275" y1="71" x2="275" y2="93" stroke-width="1.8" />
+                <path d="M 275 97 L 271 89 L 279 89 Z" fill="#1e293b" stroke="none" />
+                <line x1="275" y1="105" x2="275" y2="128" />
+                <text x="303" y="88" font-size="13" font-style="italic" fill="#1e293b" stroke="none">i<tspan dy="3" font-size="9">cs</tspan></text>
+                <!-- Etiquetas R y u_R -->
+                <text x="167" y="24" font-size="13" font-style="italic" text-anchor="middle" fill="#1e293b" stroke="none">R</text>
+                <text x="142" y="55" font-size="13" fill="#2563eb" stroke="none">+</text>
+                <text x="188" y="55" font-size="14" fill="#2563eb" stroke="none">−</text>
+                <text x="167" y="61" font-size="12.5" font-style="italic" text-anchor="middle" fill="#2563eb" stroke="none">u<tspan dy="3" font-size="9">R</tspan></text>
+              </g>
+            </svg>
+            <figcaption>Figura 2 (Final 05/06/2025): Malla con fuente de corriente dependiente controlada por tensión.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $5\text{ V}$</li>
+            <li>b) $10\text{ V}$</li>
+            <li>c) $20\text{ V}$</li>
+            <li>d) $40\text{ V}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Corriente impuesta en la malla:</strong></p>
+            <p>Todos los elementos del circuito están conectados en <strong>serie</strong> formando una única malla. Por tanto, la fuente de corriente dependiente $i_{cs}$ fija directamente el valor de la corriente que circula en sentido horario por la resistencia $R$ (entrando por el terminal $+$ de $u_R$). Sustituyendo $u(t) = 10\text{ V}$ (enunciado):</p>
+            <div class="eq-card">
+              $$i_R = i_{cs} = 2\,u(t) = 2 \cdot 10 = 20\text{ A}$$
+            </div>
+
+            <p><strong>2. Cálculo de la tensión $u_R$ por ley de Ohm:</strong></p>
+            <p>Con $R = 2\ \Omega$ (dato del enunciado):</p>
+            <div class="eq-card">
+              $$u_R = R \cdot i_R = 2 \cdot 20 = 40\text{ V}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: d)</strong> $40\text{ V}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En una rama serie con una fuente de corriente ideal, <strong>la corriente queda determinada exclusivamente por la fuente de corriente</strong>; la tensión en bornes de dicha fuente se ajustará automáticamente para cumplir la LTK ($u_{\text{fuente }i_{cs}} = u(t) - u_R = 10 - 40 = -30\text{ V}$, es decir, la fuente controlada actúa como generador aportando $30\text{ V}$ en el sentido de la corriente).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 15 ==================== -->
+      <section id="ej-15" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 15</span>
+          <h3>Carácter de la carga y sentido de la potencia reactiva</h3>
+          <span class="problem-points">Parcial 31/10/2025 · Preg. 11 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>11.</strong> La Figura 2 mostra les formes d’ona de tensió i corrent d’una càrrega. Quina afirmació és certa en relació a la càrrega?</p>
+
+          <figure>
+            <svg viewBox="0 0 380 195" width="76%" role="img" aria-label="Formas de onda de tensión u(t) y corriente i(t) retrasada unos 75°">
+              <rect x="55" y="15" width="280" height="140" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+              <!-- x: 0..20 ms (14 px/ms). y: -15..15 (4.67 px/u, centro y=85, +10 en 38.3, -10 en 131.7) -->
+              <g stroke="#cbd5e1" stroke-width="0.9">
+                <line x1="125" y1="15" x2="125" y2="155" />
+                <line x1="195" y1="15" x2="195" y2="155" />
+                <line x1="265" y1="15" x2="265" y2="155" />
+                <line x1="55" y1="38.3" x2="335" y2="38.3" />
+                <line x1="55" y1="85" x2="335" y2="85" stroke="#64748b" />
+                <line x1="55" y1="131.7" x2="335" y2="131.7" />
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="end">
+                <text x="49" y="42">10</text>
+                <text x="49" y="89">0</text>
+                <text x="49" y="135">−10</text>
+              </g>
+              <g font-size="10" fill="#334155" text-anchor="middle">
+                <text x="55" y="170">0</text>
+                <text x="125" y="170">5</text>
+                <text x="195" y="170">10</text>
+                <text x="265" y="170">15</text>
+                <text x="335" y="170">20</text>
+                <text x="195" y="186" font-style="italic">t <tspan font-style="normal">(ms)</tspan></text>
+              </g>
+              <!-- u(t) = 12 cos(wt - 45°): t=0 -> 8.5 (y=45.3); t=2.5 (x=90) -> 12 (y=29); t=7.5 (x=160) -> 0 (y=85); t=12.5 (x=230) -> -12 (y=141); t=17.5 (x=300) -> 0 (y=85); t=20 -> 8.5 (y=45.3) -->
+              <path d="M 55 45.3 C 66 35, 78 29, 90 29 C 114 29, 137 56, 160 85 C 183 114, 206 141, 230 141 C 254 141, 277 114, 300 85 C 312 70, 323 56, 335 45.3" fill="none" stroke="#2563eb" stroke-width="2.2" />
+              <!-- i(t) = 8 cos(wt - 120°): t=0 -> -4 (y=103.7); t=1.67 (x=78.3) -> 0 (y=85); t=6.67 (x=148.3) -> 8 (y=47.7); t=11.67 (x=218.3) -> 0 (y=85); t=16.67 (x=288.3) -> -8 (y=122.3); t=20 -> -4 (y=103.7) -->
+              <path d="M 55 103.7 C 63 97, 71 91, 78.3 85 C 102 65, 125 47.7, 148.3 47.7 C 172 47.7, 195 65, 218.3 85 C 242 105, 265 122.3, 288.3 122.3 C 304 122.3, 320 113, 335 103.7" fill="none" stroke="#dc2626" stroke-width="2.1" />
+              <!-- Etiquetas con flechas -->
+              <line x1="90" y1="29" x2="128" y2="23" stroke="#2563eb" stroke-width="0.9" stroke-dasharray="2,2" />
+              <text x="132" y="26" font-size="10.5" font-style="italic" font-weight="700" fill="#2563eb">u(t)</text>
+              <line x1="148.3" y1="47.7" x2="178" y2="39" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2,2" />
+              <text x="182" y="42" font-size="10.5" font-style="italic" font-weight="700" fill="#dc2626">i(t)</text>
+            </svg>
+            <figcaption>Figura 2 (Parcial 31/10/2025): Formas de onda de tensión y corriente de una carga.</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) La càrrega és predominantment capacitiva i consumeix potència reactiva.</li>
+            <li>b) La càrrega és predominantment inductiva i consumeix potència reactiva.</li>
+            <li>c) La càrrega és predominantment resistiva i subministra potència reactiva.</li>
+            <li>d) La càrrega és predominantment capacitiva i subministra potència reactiva.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Determinación del desfase entre $u(t)$ e $i(t)$ (Figura 2):</strong></p>
+            <p>El periodo de ambas señales es $T = 20\text{ ms}$:</p>
+            <ul>
+              <li>La tensión $u(t)$ alcanza su máximo positivo en $t_u \approx 2,5\text{ ms}$.</li>
+              <li>La corriente $i(t)$ alcanza su máximo positivo en $t_i \approx 6,7\text{ ms}$.</li>
+            </ul>
+            <p>El retraso temporal de la corriente respecto a la tensión es $\Delta t = t_i - t_u \approx 4,2\text{ ms}$:</p>
+            <div class="eq-card">
+              $$\varphi = \frac{\Delta t}{T}\cdot 360^\circ \approx \frac{4,2}{20}\cdot 360^\circ \approx +75^\circ$$
+            </div>
+
+            <p><strong>2. Naturaleza de la carga y signo de la potencia reactiva $Q$:</strong></p>
+            <ul>
+              <li>Como $45^\circ < \varphi < 90^\circ$, se cumple $X_L = R\tan\varphi > R$: la carga es <strong>predominantemente inductiva</strong>.</li>
+              <li>La potencia reactiva absorbida por la carga es:
+                $$Q = U\,I\sin\varphi > 0$$
+                Por convenio en Electrotecnia, una carga inductiva ($Q > 0$) <strong>consume potencia reactiva</strong> (mientras que un condensador, con $Q < 0$, la suministra).</li>
+            </ul>
+
+            <div class="final-answer">
+              <strong>Respuesta correcta: b)</strong> La càrrega és predominantment inductiva i consumeix potència reactiva.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En la opción a) aparece una contradicción conceptual (una carga capacitiva nunca <em>consume</em> potencia reactiva, sino que la <em>suministra</em>). Identificando primero que la corriente retrasa a la tensión ($\varphi > 0$, carga inductiva) y recordando que las inductancias consumen potencia reactiva ($Q > 0$), se confirma de inmediato la opción b).</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+</div>
+</body>
+</html>

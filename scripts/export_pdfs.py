@@ -30,6 +30,7 @@ IGNORED_DIRS = {
     ".git",
     ".github",
     "node_modules",
+    "upcxclaude",
 }
 
 

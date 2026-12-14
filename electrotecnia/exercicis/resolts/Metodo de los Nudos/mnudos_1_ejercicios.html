@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Método de los Nudos 1 (MNudos_1) | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · EJERCICIOS</span>
+      <h2>Método de los Nudos 1<br/>(MNudos_1)</h2>
+      <p>Preguntas de examen resueltas paso a paso</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de ejercicios</a></li>
+      <li><a href="#ej-1">Ejercicio 1 — 14/04/23 Preg. 2</a></li>
+      <li><a href="#ej-2">Ejercicio 2 — 09/04/26 Preg. 7</a></li>
+      <li><a href="#ej-3">Ejercicio 3 — 09/04/26 Preg. 14</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Método de los Nudos 1 — Ejercicios de Examen</h1>
+        <p class="doc-subtitle">Selección oficial de preguntas de exámenes parciales correspondientes al tema <strong>MNudos_1</strong>: construcción de la matriz de admitancias de nudo ($\underline{\mathbf{Y}}_{\text{bus}}$) y obtención de la impedancia equivalente de Thévenin a partir de la matriz de impedancias de nudo ($\underline{\mathbf{Z}}_{\text{bus}} = \underline{\mathbf{Y}}_{\text{bus}}^{-1}$).</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de ejercicios y respuestas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Ejercicio</th>
+              <th>Examen de origen</th>
+              <th>Concepto clave</th>
+              <th>Respuesta correcta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#ej-1">Ejercicio 1</a></td>
+              <td>Parcial 14/04/2023 — Preg. 2</td>
+              <td>$\underline{Z}_{\text{th}}$ entre nudos 1 y 3 desde $\underline{\mathbf{Z}}_{\text{bus}}$ (CA)</td>
+              <td><strong>b)</strong> $\underline{Z}_{\text{th}} = 3,5 - j2,5\ \Omega$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-2">Ejercicio 2</a></td>
+              <td>Parcial 09/04/2026 — Preg. 7</td>
+              <td>Elemento fuera de la diagonal $Y_{B,C}$ de la matriz $\mathbf{Y}$</td>
+              <td><strong>a)</strong> $0$</td>
+            </tr>
+            <tr>
+              <td><a href="#ej-3">Ejercicio 3</a></td>
+              <td>Parcial 09/04/2026 — Preg. 14</td>
+              <td>$Z_{\text{th}}$ entre terminales 2 y 3 desde $\mathbf{Z}_{\text{bus}}$ (CC)</td>
+              <td><strong>b)</strong> $2,1\ \Omega$</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== EJERCICIO 1 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Impedancia de Thévenin entre nudos 1 y 3 a partir de $\underline{\mathbf{Z}}_{\text{bus}}$</h3>
+          <span class="problem-points">Parcial 14/04/2023 · Preg. 2 (0,5 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>2.</strong> Després d’aplicar el mètode dels nusos a un circuit, s’obté l’equació matricial de l’Equació 1a. Quin és el valor de la impedància del circuit equivalent de Thévenin vist des dels nusos 1 i 3?</p>
+
+          <div class="eq-card">
+            $$\begin{pmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{V}_3 \end{pmatrix} = \begin{pmatrix} 0,5 + j3,5 & 3 + j3 & 3 + j3 \\ 3 + j3 & 6 & 6 \\ 3 + j3 & 6 & 9 \end{pmatrix} \begin{pmatrix} 5 \\ -2 \\ 0 \end{pmatrix}$$
+          </div>
+          <p><em>(Equació 1a)</em></p>
+
+          <ul>
+            <li>a) $\underline{Z}_{\text{th}} = 0,5 + j3\ \Omega$</li>
+            <li>b) $\underline{Z}_{\text{th}} = 3,5 - j2,5\ \Omega$</li>
+            <li>c) $\underline{Z}_{\text{th}} = 9\ \Omega$</li>
+            <li>d) Cap de les anteriors.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Identificación de la matriz dada:</strong></p>
+            <p>El sistema matricial del enunciado expresa el vector de tensiones nodales $\underline{\mathbf{V}}$ en función del vector de intensidades inyectadas $\underline{\mathbf{I}}$:</p>
+            <div class="eq-card">
+              $$\underline{\mathbf{V}} = \underline{\mathbf{Z}}_{\text{bus}} \, \underline{\mathbf{I}}, \qquad \text{donde } \underline{\mathbf{Z}}_{\text{bus}} = \underline{\mathbf{Y}}_{\text{bus}}^{-1}$$
+            </div>
+            <p>Por tanto, la matriz $3 \times 3$ proporcionada es directamente la <strong>matriz de impedancias de nudo</strong> $\underline{\mathbf{Z}}_{\text{bus}}$ (expresada en $\Omega$), no la matriz de admitancias.</p>
+
+            <p><strong>2. Fórmula de la impedancia de Thévenin entre dos nudos $i$ y $k$:</strong></p>
+            <p>Para hallar la impedancia equivalente de Thévenin vista entre dos nudos distintos del nudo de referencia ($i$ y $k$), anulamos las fuentes independientes y conectamos una fuente de prueba que inyecta $+\underline{I}_p$ en el nudo $i$ y extrae $-\underline{I}_p$ del nudo $k$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{V}_i &= \underline{Z}_{ii}\underline{I}_p + \underline{Z}_{ik}(-\underline{I}_p) = (\underline{Z}_{ii} - \underline{Z}_{ik})\underline{I}_p \\
+              \underline{V}_k &= \underline{Z}_{ki}\underline{I}_p + \underline{Z}_{kk}(-\underline{I}_p) = (\underline{Z}_{ki} - \underline{Z}_{kk})\underline{I}_p
+              \end{aligned}$$
+            </div>
+            <p>La impedancia de Thévenin vista entre $i$ y $k$ es la relación entre la tensión $\underline{V}_{ik} = \underline{V}_i - \underline{V}_k$ y la corriente de prueba $\underline{I}_p$:</p>
+            <div class="eq-card">
+              $$\underline{Z}_{\text{th}, ik} = \frac{\underline{V}_i - \underline{V}_k}{\underline{I}_p} = \underline{Z}_{ii} + \underline{Z}_{kk} - \underline{Z}_{ik} - \underline{Z}_{ki}$$
+            </div>
+            <p>Como la matriz es simétrica ($\underline{Z}_{ik} = \underline{Z}_{ki}$, circuito recíproco sin fuentes dependientes), la expresión se reduce a:</p>
+            <div class="eq-card">
+              $$\underline{Z}_{\text{th}, ik} = \underline{Z}_{ii} + \underline{Z}_{kk} - 2\underline{Z}_{ik}$$
+            </div>
+
+            <p><strong>3. Lectura de coeficientes y sustitución para los nudos $i = 1$ y $k = 3$:</strong></p>
+            <ul>
+              <li>$\underline{Z}_{11} = 0,5 + j3,5\ \Omega$ (elemento fila 1, columna 1 de la Equació 1a).</li>
+              <li>$\underline{Z}_{33} = 9\ \Omega$ (elemento fila 3, columna 3 de la Equació 1a).</li>
+              <li>$\underline{Z}_{13} = \underline{Z}_{31} = 3 + j3\ \Omega$ (elementos fila 1, columna 3 y fila 3, columna 1).</li>
+            </ul>
+            <p>Sustituimos en la fórmula simbólica:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \underline{Z}_{\text{th}, 13} &= \underline{Z}_{11} + \underline{Z}_{33} - 2\underline{Z}_{13} \\
+              &= (0,5 + j3,5) + 9 - 2(3 + j3) \\
+              &= (0,5 + 9 - 6) + j(3,5 - 6) \\
+              &= 3,5 - j2,5\ \Omega
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>b)</strong> $\underline{Z}_{\text{th}} = 3,5 - j2,5\ \Omega$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Significado físico:</strong> Los elementos de la diagonal principal de $\underline{\mathbf{Z}}_{\text{bus}}$ ($\underline{Z}_{ii}$) representan la impedancia de Thévenin vista entre el nudo $i$ y el <em>nudo de referencia</em> ($0$). Cuando el equivalente de Thévenin se pide entre dos nudos que no son la referencia ($1$ y $3$), el término $-2\underline{Z}_{13}$ descuenta la impedancia mutua compartida por ambos nudos respecto a la referencia.</p>
+          <p><strong>Errores típicos de examen:</strong></p>
+          <ul>
+            <li>Confundir la impedancia vista entre $1$ y $3$ con $\underline{Z}_{33} = 9\ \Omega$ (opción c, que solo sería válida entre el nudo $3$ y tierra).</li>
+            <li>Olvidar el factor $2$ en el término cruzado ($\underline{Z}_{11} + \underline{Z}_{33} - \underline{Z}_{13}$) o sumar en lugar de restar $2\underline{Z}_{13}$.</li>
+            <li>Perder tiempo usando el vector de corrientes $(5, -2, 0)^T$: la impedancia de Thévenin depende <em>exclusivamente</em> de la matriz $\underline{\mathbf{Z}}_{\text{bus}}$, nunca del valor de las fuentes independientes.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 2 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Elemento fuera de la diagonal $Y_{B,C}$ en la matriz de admitancias</h3>
+          <span class="problem-points">Parcial 09/04/2026 · Preg. 7 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>7.</strong> Donat el circuit de Figura 4, determina el valor de la matriu d’admitàncies en la posició $Y_{B,C}$.</p>
+
+          <figure>
+            <svg viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="Figura 4: Circuit 4 con nudos A, B, C, D, resistencias R1, R2, R3, R4 y fuentes de corriente i1 e i2">
+              <!-- Cables principales -->
+              <g stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Rama izquierda fuente i1 -->
+                <polyline points="145,45 65,45 65,86" />
+                <polyline points="65,134 65,175 145,175" />
+                <!-- Rama izquierda R1 (entre A y C) -->
+                <line x1="145" y1="45" x2="145" y2="82" />
+                <polyline points="145,82 138,87 152,95 138,103 152,111 138,119 152,127 145,132" />
+                <line x1="145" y1="132" x2="145" y2="175" />
+
+                <!-- Rama superior R2 (entre A y B) -->
+                <line x1="145" y1="45" x2="205" y2="45" />
+                <polyline points="205,45 210,38 218,52 226,38 234,52 242,38 250,52 255,45" />
+                <line x1="255" y1="45" x2="315" y2="45" />
+
+                <!-- Rama inferior R3 (entre C y D) -->
+                <line x1="145" y1="175" x2="205" y2="175" />
+                <polyline points="205,175 210,168 218,182 226,168 234,182 242,168 250,182 255,175" />
+                <line x1="255" y1="175" x2="315" y2="175" />
+
+                <!-- Rama derecha R4 (entre B y D) -->
+                <line x1="315" y1="45" x2="315" y2="82" />
+                <polyline points="315,82 308,87 322,95 308,103 322,111 308,119 322,127 315,132" />
+                <line x1="315" y1="132" x2="315" y2="175" />
+
+                <!-- Rama derecha fuente i2 -->
+                <polyline points="315,45 395,45 395,86" />
+                <polyline points="395,134 395,175 315,175" />
+
+                <!-- Fuente de corriente i1 (círculo + flecha hacia arriba) -->
+                <circle cx="65" cy="110" r="24" fill="#ffffff" />
+                <line x1="65" y1="126" x2="65" y2="96" />
+                <polyline points="59,103 65,95 71,103" />
+
+                <!-- Fuente de corriente i2 (círculo + flecha hacia arriba) -->
+                <circle cx="395" cy="110" r="24" fill="#ffffff" />
+                <line x1="395" y1="126" x2="395" y2="96" />
+                <polyline points="389,103 395,95 401,103" />
+              </g>
+
+              <!-- Nudos A, B, C, D -->
+              <g fill="#2563eb">
+                <circle cx="145" cy="45" r="4" />
+                <circle cx="315" cy="45" r="4" />
+                <circle cx="145" cy="175" r="4" />
+                <circle cx="315" cy="175" r="4" />
+              </g>
+
+              <!-- Etiquetas de nudos -->
+              <g font-family="serif" font-size="16" font-weight="bold" fill="#2563eb" text-anchor="middle">
+                <text x="145" y="31">A</text>
+                <text x="315" y="31">B</text>
+                <text x="145" y="198">C</text>
+                <text x="315" y="198">D</text>
+              </g>
+
+              <!-- Etiquetas de componentes -->
+              <g font-family="serif" font-style="italic" font-size="15" fill="#0f172a">
+                <text x="30" y="115" text-anchor="end">i<tspan dy="4" font-size="11" font-style="normal">1</tspan></text>
+                <text x="430" y="115" text-anchor="start">i<tspan dy="4" font-size="11" font-style="normal">2</tspan></text>
+                <text x="163" y="114">R<tspan dy="4" font-size="11" font-style="normal">1</tspan></text>
+                <text x="230" y="28" text-anchor="middle">R<tspan dy="4" font-size="11" font-style="normal">2</tspan></text>
+                <text x="230" y="160" text-anchor="middle">R<tspan dy="4" font-size="11" font-style="normal">3</tspan></text>
+                <text x="297" y="114" text-anchor="end">R<tspan dy="4" font-size="11" font-style="normal">4</tspan></text>
+              </g>
+            </svg>
+            <figcaption>Figura 4: Circuit 4 (Parcial 09/04/2026).</figcaption>
+          </figure>
+
+          <ul>
+            <li>a) $0$</li>
+            <li>b) $R_2$</li>
+            <li>c) $\dfrac{1}{R_2}$</li>
+            <li>d) $\dfrac{1}{R_1} + \dfrac{1}{R_2}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Regla de formación por inspección de la matriz de admitancias $\mathbf{Y}$:</strong></p>
+            <p>En el método de los nudos (<span class="cat-term">mètode dels nusos</span>) para un circuito con elementos pasivos lineales y sin fuentes dependientes, cada entrada de la matriz de admitancias de nudo $\mathbf{Y}$ cumple:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              Y_{i,i} &= \sum (\text{admitancias conectadas al nudo } i) \\
+              Y_{i,k} &= -\sum (\text{admitancias conectadas directamente entre el nudo } i \text{ y el nudo } k), \quad i \neq k
+              \end{aligned}$$
+            </div>
+
+            <p><strong>2. Inspección topológica de los nudos $B$ y $C$ en la Figura 4:</strong></p>
+            <ul>
+              <li>Al nudo $B$ están conectadas directamente la resistencia $R_2$ (hacia $A$), la resistencia $R_4$ (hacia $D$) y la fuente de corriente $i_2$ (hacia $D$).</li>
+              <li>Al nudo $C$ están conectadas directamente la resistencia $R_1$ (hacia $A$), la resistencia $R_3$ (hacia $D$) y la fuente de corriente $i_1$ (hacia $A$).</li>
+              <li><strong>No existe ninguna rama ni resistencia conectada directamente entre el nudo $B$ y el nudo $C$.</strong></li>
+            </ul>
+
+            <p><strong>3. Evaluación de $Y_{B,C}$:</strong></p>
+            <p>Aplicando la regla para elementos fuera de la diagonal ($i = B$, $k = C$, con $B \neq C$):</p>
+            <div class="eq-card">
+              $$Y_{B,C} = -\sum y_{BC} = 0$$
+            </div>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>a)</strong> $0$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Significado físico:</strong> La matriz de admitancias $\mathbf{Y}$ refleja la <em>conectividad directa</em> (topología) de la red. En grandes redes eléctricas, la mayoría de nudos no están conectados directamente entre sí, por lo que $\mathbf{Y}$ es una matriz dispersa (<em>sparse</em>) con muchos ceros, lo que facilita enormemente el cálculo computacional. Si tomáramos el nudo $D$ como referencia, la matriz $\mathbf{Y}$ completa de la Figura 4 sería:</p>
+          <div class="eq-card">
+            $$\mathbf{Y} = \begin{pmatrix} \frac{1}{R_1} + \frac{1}{R_2} & -\frac{1}{R_2} & -\frac{1}{R_1} \\ -\frac{1}{R_2} & \frac{1}{R_2} + \frac{1}{R_4} & 0 \\ -\frac{1}{R_1} & 0 & \frac{1}{R_1} + \frac{1}{R_3} \end{pmatrix}$$
+          </div>
+          <p><strong>Errores típicos de examen:</strong></p>
+          <ul>
+            <li>Confundir la posición $Y_{B,C}$ con $Y_{A,B} = -1/R_2$ o con $Y_{A,A} = 1/R_1 + 1/R_2$ (opciones c y d).</li>
+            <li>Pensar que como existe un camino indirecto entre $B$ y $C$ (a través de $A$ o de $D$), el término $Y_{B,C}$ es no nulo. La matriz $\mathbf{Y}$ solo registra conexiones <em>directas</em>; los caminos indirectos aparecen al invertir $\mathbf{Y}$ para obtener $\mathbf{Z}_{\text{bus}}$ (donde $Z_{B,C} \neq 0$, como se observa en el Ejercicio 3).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 3 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Impedancia de Thévenin entre terminales 2 y 3 a partir de $\mathbf{Z}_{\text{bus}}$</h3>
+          <span class="problem-points">Parcial 09/04/2026 · Preg. 14 (0,667 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>14.</strong> L’equació mostrada a la Figura 6 s’ha obtingut a partir del mètode dels nusos. Quin és el valor de la impedància de Thévenin vista des des terminals 2 i 3?</p>
+
+          <div class="eq-card">
+            $$\begin{pmatrix} v_A(t) \\ v_B(t) \\ v_C(t) \end{pmatrix} = \begin{pmatrix} 2,4 & 1,6 & 1,8 \\ 1,6 & 2,4 & 1,2 \\ 1,8 & 1,2 & 2,1 \end{pmatrix} \begin{pmatrix} i_1(t) \\ i_2(t) \\ -i_1(t) \end{pmatrix}$$
+          </div>
+          <p><em>(Figura 6: Equació 6)</em></p>
+
+          <ul>
+            <li>a) $1,2\ \Omega$</li>
+            <li>b) $2,1\ \Omega$</li>
+            <li>c) $2,4\ \Omega$</li>
+            <li>d) $4,5\ \Omega$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+
+            <p><strong>1. Identificación de la matriz y correspondencia de terminales:</strong></p>
+            <p>La ecuación de la Figura 6 ya está despejada en forma de tensiones nodales en función de las corrientes inyectadas:</p>
+            <div class="eq-card">
+              $$\mathbf{v}(t) = \mathbf{Z}_{\text{bus}} \, \mathbf{i}(t)$$
+            </div>
+            <p>La matriz $3 \times 3$ es la matriz de impedancias de nudo (en este caso puramente resistiva, en $\Omega$). Según el orden de filas y columnas del vector de tensiones $(v_A, v_B, v_C)^T$, los terminales 1, 2 y 3 corresponden respectivamente a los nudos $A$, $B$ y $C$.</p>
+
+            <p><strong>2. Fórmula simbólica de la impedancia de Thévenin entre los terminales 2 y 3:</strong></p>
+            <p>Para cualquier red lineal recíproca ($\mathbf{Z}_{\text{bus}}$ simétrica, $Z_{23} = Z_{32}$), la impedancia equivalente de Thévenin vista entre los terminales $i = 2$ y $k = 3$ viene dada por:</p>
+            <div class="eq-card">
+              $$Z_{\text{th}, 23} = Z_{22} + Z_{33} - Z_{23} - Z_{32} = Z_{22} + Z_{33} - 2Z_{23}$$
+            </div>
+
+            <p><strong>3. Lectura de valores en la Figura 6 y cálculo:</strong></p>
+            <ul>
+              <li>$Z_{22} = 2,4\ \Omega$ (fila 2, columna 2 de la matriz de la Figura 6).</li>
+              <li>$Z_{33} = 2,1\ \Omega$ (fila 3, columna 3 de la matriz de la Figura 6).</li>
+              <li>$Z_{23} = Z_{32} = 1,2\ \Omega$ (elementos cruzados entre fila/columna 2 y 3).</li>
+            </ul>
+            <p>Sustituimos los valores en la expresión simbólica:</p>
+            <div class="eq-card">
+              $$Z_{\text{th}, 23} = 2,4 + 2,1 - 2 \cdot 1,2 = 4,5 - 2,4 = 2,1\ \Omega$$
+            </div>
+
+            <div class="final-answer">
+              Respuesta correcta: <strong>b)</strong> $2,1\ \Omega$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Conexión con el Ejercicio 2:</strong> Observa que la Figura 6 corresponde precisamente a la ecuación nodal invertida del circuito de la Figura 4 (tomando el nudo $D$ como referencia, ya que las fuentes inyectan $+i_1$ en $A$, $+i_2$ en $B$ y $-i_1$ en $C$). Aunque $Y_{B,C} = 0$ (no había resistencia directa entre $B$ y $C$), al invertir la matriz aparece un acoplamiento indirecto $Z_{23} = 1,2\ \Omega \neq 0$.</p>
+          <p><strong>Errores típicos de examen:</strong></p>
+          <ul>
+            <li>Sumar únicamente los términos diagonales $Z_{22} + Z_{33} = 2,4 + 2,1 = 4,5\ \Omega$ olvidando restar $2Z_{23}$ (distractor d).</li>
+            <li>Tomar $Z_{22} = 2,4\ \Omega$ (opción c, que sería $Z_{\text{th}}$ entre el terminal 2 y la referencia) o $Z_{23} = 1,2\ \Omega$ (opción a).</li>
+            <li>Creer erróneamente que el resultado coincide con $Z_{33} = 2,1\ \Omega$ por alguna regla general: aquí es una pura coincidencia numérica porque $Z_{22} = 2Z_{23}$ ($2,4 = 2 \cdot 1,2$).</li>
+          </ul>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
