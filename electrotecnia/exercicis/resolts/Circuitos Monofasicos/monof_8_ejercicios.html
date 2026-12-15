@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circuitos Monofásicos 8 — Ejercicios Resueltos de Examen | Electrotecnia</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-course">Electrotecnia · ETSEIB</div>
+        <div class="brand-title">Monofásico 8 · Ejercicios</div>
+      </div>
+
+      <nav class="toc-section" aria-label="Índice de ejercicios">
+        <div class="toc-section-title">Índice</div>
+        <ul class="toc-list">
+          <li><a href="#resumen">Resumen de respuestas</a></li>
+          <li><a href="#ej-1">1. 31/10/19 · Prob. 1 (ap. b y c)</a></li>
+          <li><a href="#ej-2">2. 04/07/22 · Prob. 1</a></li>
+          <li><a href="#ej-3">3. 27/01/23 · Preg. 6</a></li>
+          <li><a href="#ej-4">4. 27/01/23 · Prob. 3</a></li>
+          <li><a href="#ej-5">5. 31/10/23 · Preg. 6</a></li>
+          <li><a href="#ej-6">6. 31/10/23 · Preg. 12</a></li>
+          <li><a href="#ej-7">7. 12/01/24 · Preg. 5</a></li>
+          <li><a href="#ej-8">8. 09/04/24 · Preg. 3</a></li>
+          <li><a href="#ej-9">9. 25/06/24 · Preg. 16</a></li>
+          <li><a href="#ej-10">10. 30/10/24 · Preg. 5</a></li>
+          <li><a href="#ej-11">11. 30/10/24 · Preg. 15</a></li>
+          <li><a href="#ej-12">12. 09/04/25 · Preg. 8</a></li>
+          <li><a href="#ej-13">13. 09/04/25 · Preg. 15</a></li>
+          <li><a href="#ej-14">14. 05/06/25 · Preg. 8</a></li>
+          <li><a href="#ej-15">15. 31/10/25 · Preg. 4</a></li>
+          <li><a href="#ej-16">16. 31/10/25 · Preg. 8</a></li>
+          <li><a href="#ej-17">17. 19/01/26 · Preg. 6</a></li>
+          <li><a href="#ej-18">18. 09/04/26 · Preg. 11</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button type="button" class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div class="page-eyebrow">Electrotecnia · Circuitos Monofásicos · Monof_8</div>
+        <h1 class="page-title">Condensadores y Compensación del Factor de Potencia — Ejercicios Resueltos</h1>
+        <p class="page-subtitle">
+          Recopilación completa de los ejercicios de examen propuestos al final del tema <em>Monof_8: Condensadores y compensación del factor de potencia</em>
+          (cálculo de baterías de condensadores en paralelo y en serie, corriente mínima, efecto Ferranti, sobrecompensación y balance de potencias).
+          Todos los resultados han sido contrastados con las soluciones oficiales de la ETSEIB (UPC).
+        </p>
+      </header>
+
+      <div class="box box-update">
+        <div class="box-title">Nota sobre disponibilidad de exámenes</div>
+        <p>
+          La lista oficial de ejercicios recomendados en las diapositivas de <code>Monof_8_Condensadores.pdf</code>
+          incluye <strong>19 ítems</strong> de examen en total. De ellos, <strong>18 ejercicios</strong> están disponibles y resueltos íntegramente a continuación.
+          El examen parcial del <strong>5/11/21 (2021-2022 Q1 Parcial — Prob. 1, ap. C)</strong> no se encuentra en el repositorio
+          de exámenes del curso, por lo que queda documentado como no disponible en la tabla resumen.
+        </p>
+      </div>
+
+      <section id="resumen" class="card">
+        <h2>Tabla resumen de ejercicios y soluciones verificadas</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Examen</th>
+                <th>Tema clave</th>
+                <th>Respuesta verificada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="#ej-1">1</a></td><td>31/10/19 · Prob. 1 (ap. b y c)</td><td>Compensación paralelo $RL\parallel C$</td><td>b) $X_C = 67{,}88\,\Omega$, $C = 46{,}89\,\mu\text{F}$; c) $\underline{Z}_{\text{eq}} = 32\,\Omega$</td></tr>
+              <tr><td>—</td><td>05/11/21 · Prob. 1 (ap. C)</td><td>Examen parcial 2021-2022 Q1</td><td><em>No disponible en el repositorio</em></td></tr>
+              <tr><td><a href="#ej-2">2</a></td><td>04/07/22 · Prob. 1</td><td>Compensación paralelo y serie (acopl.)</td><td>a) $X_C = \frac{R^2 + X_L^2}{X_L}$; b) $X_C = \frac{X}{2}$; c) $X_C = X$</td></tr>
+              <tr><td><a href="#ej-3">3</a></td><td>27/01/23 · Preg. 6</td><td>Reactancia $X_C$ para $I$ mínima</td><td><strong>d)</strong> Cap de les anteriors ($X_C = 16{,}67\,\Omega$)</td></tr>
+              <tr><td><a href="#ej-4">4</a></td><td>27/01/23 · Prob. 3</td><td>Red no ideal + $C$ paralelo + Ferranti</td><td>a) $541{,}55\,\mu\text{F}$; b) $238{,}37\text{ V}$; c) $300\text{ V}$; d) $48\text{ kVA}$; e) $0{,}12\,\Omega$</td></tr>
+              <tr><td><a href="#ej-5">5</a></td><td>31/10/23 · Preg. 6</td><td>Desfase, frecuencia y potencia media</td><td><strong>b)</strong> En càrrega inductiva la tensió està avançada, no retardada</td></tr>
+              <tr><td><a href="#ej-6">6</a></td><td>31/10/23 · Preg. 12</td><td>Compensar impedancia $Z=10\,\Omega$</td><td><strong>a)</strong> $116{,}7\,\mu\text{F}$</td></tr>
+              <tr><td><a href="#ej-7">7</a></td><td>12/01/24 · Preg. 5</td><td>Capacidad $C$ para $\cos\varphi' = 1$</td><td><strong>c)</strong> $C = 45{,}13\,\mu\text{F}$</td></tr>
+              <tr><td><a href="#ej-8">8</a></td><td>09/04/24 · Preg. 3</td><td>Compensación $RL$ a $\cos\varphi' = 1$</td><td><strong>a)</strong> $263{,}56\,\mu\text{F}$</td></tr>
+              <tr><td><a href="#ej-9">9</a></td><td>25/06/24 · Preg. 16</td><td>Nuevo $\cos\varphi'$ con $C = 100\,\mu\text{F}$</td><td><strong>a)</strong> $0{,}864$</td></tr>
+              <tr><td><a href="#ej-10">10</a></td><td>30/10/24 · Preg. 5</td><td>Sobrecompensación simétrica</td><td><strong>d)</strong> $FP$ no canvia, $FP = 0{,}981$</td></tr>
+              <tr><td><a href="#ej-11">11</a></td><td>30/10/24 · Preg. 15</td><td>Potencia reactiva $Q_C$ para $0{,}96$</td><td><strong>a)</strong> $-17{,}667\text{ kvar}$</td></tr>
+              <tr><td><a href="#ej-12">12</a></td><td>09/04/25 · Preg. 8</td><td>Expresión de $X_C$ para $\cos\varphi' = 1$</td><td><strong>a)</strong> $\dfrac{|\underline{Z}|^2}{X}$</td></tr>
+              <tr><td><a href="#ej-13">13</a></td><td>09/04/25 · Preg. 15</td><td>Conceptos de carga $RLC$ sinusoidal</td><td><strong>d)</strong> Cap de les anteriors</td></tr>
+              <tr><td><a href="#ej-14">14</a></td><td>05/06/25 · Preg. 8</td><td>Potencia en carga resistiva $P = U^2/R$</td><td><strong>d)</strong> Cap de les anteriors és certa</td></tr>
+              <tr><td><a href="#ej-15">15</a></td><td>31/10/25 · Preg. 4</td><td>Reducción de corriente con $C$ paralelo</td><td><strong>a)</strong> $0{,}625\dfrac{I_L}{\omega U}$</td></tr>
+              <tr><td><a href="#ej-16">16</a></td><td>31/10/25 · Preg. 8</td><td>Impedancia $\underline{Z}_c$ con $R$ en serie</td><td><strong>b)</strong> $\underline{Z}_c = -j5\,\Omega$</td></tr>
+              <tr><td><a href="#ej-17">17</a></td><td>19/01/26 · Preg. 6</td><td>Corriente mínima de instalación</td><td><strong>b)</strong> $195{,}65\text{ A}$</td></tr>
+              <tr><td><a href="#ej-18">18</a></td><td>09/04/26 · Preg. 11</td><td>Nuevo $\cos\varphi'$ con $C = 0{,}35\text{ mF}$</td><td><strong>c)</strong> millora i ara val $0{,}96$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 1 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 1 — 31/10/2019 · Problema 1 (apartados b y c)</h3>
+          <span class="problem-points">Parcial Q1 2019-20 · 2,25 p.</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            El circuit de la Figura 1a representa un exemple de compensació de potència reactiva d'una càrrega inductiva,
+            connectada a un generador ($E$). (A la Figura 1b del mateix problema es mostra un període complet de les formes d'ona
+            de corrent $i_1(t)$ i $i_2(t)$ amb període $T = 20\text{ ms}$, és a dir, $f = 50\text{ Hz}$.)
+          </p>
+          <p>
+            <strong>b)</strong> Considerant que les mesures dels corrents són $I_1 = 5\text{ A}$ i $I_2 = 15\text{ A}$, determinar el valor
+            de la reactància $X_C$ i de la capacitat $C$ del condensador. (1,25p)
+          </p>
+          <p>
+            <strong>c)</strong> Considerant $X_C = 32\,\Omega$, determinar el valor de la impedància equivalent vista pel generador $E$. (1p)
+          </p>
+          <figure>
+            <svg viewBox="0 0 480 210" width="440" aria-label="Circuito de la Figura 1a del parcial 31/10/2019">
+              <!-- Fuente E -->
+              <circle cx="65" cy="115" r="18" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M 56 115 Q 60.5 106 65 115 T 74 115" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="34" y="120" font-size="14" fill="currentColor">E</text>
+              <text x="50" y="92" font-size="13" fill="currentColor">+</text>
+              <!-- Línea superior hasta amperímetro A -->
+              <polyline points="65,97 65,40 120,40" fill="none" stroke="currentColor" stroke-width="2" />
+              <!-- Amperímetro A -->
+              <circle cx="136" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="131" y="45" font-size="14" font-weight="bold" fill="currentColor">A</text>
+              <line x1="152" y1="40" x2="365" y2="40" stroke="currentColor" stroke-width="2" />
+              <!-- Voltímetro V -->
+              <circle cx="205" cy="40" r="3" fill="currentColor" />
+              <line x1="205" y1="40" x2="205" y2="99" stroke="currentColor" stroke-width="2" />
+              <circle cx="205" cy="115" r="16" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="200" y="120" font-size="14" font-weight="bold" fill="currentColor">V</text>
+              <line x1="205" y1="131" x2="205" y2="180" stroke="currentColor" stroke-width="2" />
+              <circle cx="205" cy="180" r="3" fill="currentColor" />
+              <!-- Rama condensador XC -->
+              <circle cx="285" cy="40" r="3" fill="currentColor" />
+              <line x1="285" y1="40" x2="285" y2="108" stroke="currentColor" stroke-width="2" />
+              <line x1="270" y1="108" x2="300" y2="108" stroke="currentColor" stroke-width="2.5" />
+              <line x1="270" y1="118" x2="300" y2="118" stroke="currentColor" stroke-width="2.5" />
+              <line x1="285" y1="118" x2="285" y2="180" stroke="currentColor" stroke-width="2" />
+              <circle cx="285" cy="180" r="3" fill="currentColor" />
+              <text x="306" y="118" font-size="13" fill="currentColor">X_C</text>
+              <!-- Flecha i1(t) -->
+              <polygon points="285,158 281,148 289,148" fill="currentColor" />
+              <text x="296" y="156" font-size="12" fill="currentColor">i₁(t)</text>
+              <!-- Rama RL -->
+              <line x1="365" y1="40" x2="365" y2="62" stroke="currentColor" stroke-width="2" />
+              <!-- Flecha i2(t) -->
+              <polygon points="342,40 332,36 332,44" fill="currentColor" />
+              <text x="320" y="28" font-size="12" fill="currentColor">i₂(t)</text>
+              <!-- Resistencia R=16 -->
+              <rect x="356" y="62" width="18" height="40" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="382" y="86" font-size="13" fill="currentColor">R = 16 Ω</text>
+              <line x1="365" y1="102" x2="365" y2="116" stroke="currentColor" stroke-width="2" />
+              <!-- Inductancia X=16 -->
+              <path d="M 365 116 Q 380 123 365 130 Q 380 137 365 144 Q 380 151 365 158 Q 380 165 365 172" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="382" y="148" font-size="13" fill="currentColor">X = 16 Ω</text>
+              <line x1="365" y1="172" x2="365" y2="180" stroke="currentColor" stroke-width="2" />
+              <!-- Línea inferior común -->
+              <polyline points="65,133 65,180 365,180" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <figcaption>Figura 1a: Circuito de compensación de potencia reactiva con condensador $X_C$ en paralelo con una carga $RL$.</figcaption>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Ley de Ohm fasorial y cálculo de admitancias en paralelo en régimen permanente sinusoidal (RPS). Contrastado con las respuestas oficiales recuadradas en el enunciado.</p>
+
+            <p><strong>Apartado b) Cálculo de $X_C$ y $C$:</strong></p>
+            <p>
+              La impedancia de la rama inductiva $RL$ (datos de la Figura 1a: $R = 16\,\Omega$, $X = 16\,\Omega$) y su módulo son:
+            </p>
+            $$\underline{Z}_{RL} = R + jX = 16 + j16\,\Omega \implies |\underline{Z}_{RL}| = \sqrt{R^2 + X^2} = \sqrt{16^2 + 16^2} = 16\sqrt{2} \approx 22{,}6274\,\Omega$$
+            <p>
+              Al estar el condensador y la carga $RL$ conectados en paralelo, ambos están sometidos a la misma tensión eficaz $V$.
+              A partir de la corriente en la rama inductiva (dato del enunciado: $I_2 = 15\text{ A}$), aplicamos la ley de Ohm en módulos:
+            </p>
+            $$V = |\underline{Z}_{RL}| \cdot I_2 = 16\sqrt{2} \cdot 15 = 240\sqrt{2} \approx 339{,}41\text{ V}$$
+            <p>
+              Con la tensión $V$ y la corriente eficaz en el condensador (dato del enunciado: $I_1 = 5\text{ A}$), obtenemos la reactancia capacitiva $X_C$:
+            </p>
+            $$X_C = \frac{V}{I_1} = \frac{240\sqrt{2}}{5} = 48\sqrt{2} \approx 67{,}88\,\Omega$$
+            <p>
+              De la Figura 1b del examen, el período de la señal es $T = 20\text{ ms}$, por lo que $f = \frac{1}{T} = 50\text{ Hz}$ y $\omega = 2\pi f = 100\pi\text{ rad/s}$.
+              Despejamos la capacidad $C$ de $X_C = \dfrac{1}{\omega C}$:
+            </p>
+            $$C = \frac{1}{\omega X_C} = \frac{1}{2\pi \cdot 50 \cdot 67{,}882} = 46{,}89 \cdot 10^{-6}\text{ F} = 46{,}89\,\mu\text{F}$$
+
+            <p><strong>Apartado c) Impedancia equivalent vista por el generador $E$ con $X_C = 32\,\Omega$:</strong></p>
+            <p>
+              Calculamos la admitancia equivalente $\underline{Y}_{\text{eq}}$ del paralelo entre $\underline{Z}_{RL} = 16 + j16\,\Omega$ y $\underline{Z}_C = -jX_C = -j32\,\Omega$:
+            </p>
+            $$\underline{Y}_{\text{eq}} = \frac{1}{\underline{Z}_{RL}} + \frac{1}{\underline{Z}_C} = \frac{1}{R + jX} + \frac{1}{-jX_C} = \frac{R - jX}{R^2 + X^2} + j\frac{1}{X_C}$$
+            <p>Sustituyendo $R = 16\,\Omega$, $X = 16\,\Omega$ y $X_C = 32\,\Omega$:</p>
+            $$\underline{Y}_{\text{eq}} = \frac{16 - j16}{16^2 + 16^2} + j\frac{1}{32} = \frac{16 - j16}{512} + j\frac{1}{32} = \left(\frac{1}{32} - j\frac{1}{32}\right) + j\frac{1}{32} = \frac{1}{32}\text{ S}$$
+            <p>Invirtiendo la admitancia obtenemos la impedancia equivalente:</p>
+            $$\underline{Z}_{\text{eq}} = \frac{1}{\underline{Y}_{\text{eq}}} = 32 + j0\,\Omega = 32\,\Omega$$
+
+            <div class="final-answer">
+              <strong>b)</strong> $X_C = 67{,}88\,\Omega$, &nbsp; $C = 46{,}89\,\mu\text{F}$ &nbsp;|&nbsp;
+              <strong>c)</strong> $\underline{Z}_{\text{eq}} = 32\,\Omega$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            En el apartado <strong>c)</strong>, la reactancia $X_C = 32\,\Omega$ coincide exactamente con la condición de resonancia en paralelo
+            $X_C = \frac{R^2 + X^2}{X} = \frac{512}{16} = 32\,\Omega$. Por ello, la parte imaginaria de la admitancia se anula por completo, el conjunto se comporta
+            como una resistencia pura de valor $R_{\text{eq}} = \frac{R^2 + X^2}{R} = 32\,\Omega$ (superior a los $16\,\Omega$ originales) y el factor de potencia visto por el generador pasa a ser unitario ($\cos\varphi = 1$).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 2 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 2 — 04/07/2022 · Problema 1</h3>
+          <span class="problem-points">Reavaluació Q2 2021-22 · 2 p.</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            La Figura 1a mostra una càrrega $RL$ en paral·lel amb una bateria de condensadors de reactància $X_C$ i alimentada per una font de tensió $\underline{U}$.
+          </p>
+          <p>
+            <strong>a)</strong> Determina l'expressió de la reactància del condensador en funció dels paràmetres de la càrrega per tal que el corrent $I$ subministrat per la font d'alimentació sigui mínima. (0,5p.)
+          </p>
+          <p>
+            La Figura 1b mostra una càrrega representada per una font de corrent $\underline{J}$ i alimentada per una font de tensió $\underline{U}$ a través de dues línies en paral·lel compensades en sèrie amb una bateria de condensadors de reactància $X_C$.
+          </p>
+          <p>
+            <strong>b)</strong> Si les línies no estan acoblades, determina l'expressió de la reactància del condensador en funció dels paràmetres de les línies per tal que la caiguda de tensió $U_{AB}$ sigui mínima. (0,75p.)
+          </p>
+          <p>
+            <strong>c)</strong> Si les línies estan acoblades amb acoblament perfecte, determina l'expressió de la reactància del condensador en funció dels paràmetres de les línies per tal que la caiguda de tensió $U_{AB}$ sigui mínima. (0,75p.)
+          </p>
+          <figure>
+            <svg viewBox="0 0 600 185" width="560" aria-label="Circuitos de la Figura 1a y 1b de la revaluación 04/07/2022">
+              <!-- ===== FIGURA 1a ===== -->
+              <circle cx="38" cy="40" r="3" fill="#fff" stroke="currentColor" stroke-width="2" />
+              <circle cx="38" cy="145" r="3" fill="#fff" stroke="currentColor" stroke-width="2" />
+              <text x="34" y="62" font-size="13" fill="currentColor">+</text>
+              <text x="35" y="135" font-size="14" fill="currentColor">−</text>
+              <text x="20" y="98" font-size="14" fill="currentColor"><tspan text-decoration="underline">U</tspan></text>
+              <!-- Línea superior 1a -->
+              <line x1="41" y1="40" x2="185" y2="40" stroke="currentColor" stroke-width="2" />
+              <polygon points="88,40 78,36 78,44" fill="currentColor" />
+              <text x="76" y="28" font-size="13" fill="currentColor"><tspan text-decoration="underline">I</tspan></text>
+              <!-- Condensador XC -->
+              <circle cx="115" cy="40" r="3" fill="currentColor" />
+              <line x1="115" y1="40" x2="115" y2="87" stroke="currentColor" stroke-width="2" />
+              <line x1="101" y1="87" x2="129" y2="87" stroke="currentColor" stroke-width="2.5" />
+              <line x1="101" y1="97" x2="129" y2="97" stroke="currentColor" stroke-width="2.5" />
+              <line x1="115" y1="97" x2="115" y2="145" stroke="currentColor" stroke-width="2" />
+              <circle cx="115" cy="145" r="3" fill="currentColor" />
+              <text x="132" y="96" font-size="13" fill="currentColor">X_C</text>
+              <!-- Rama R + XL -->
+              <line x1="185" y1="40" x2="185" y2="55" stroke="currentColor" stroke-width="2" />
+              <rect x="176" y="55" width="18" height="34" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="199" y="76" font-size="13" fill="currentColor">R</text>
+              <line x1="185" y1="89" x2="185" y2="98" stroke="currentColor" stroke-width="2" />
+              <path d="M 185 98 Q 198 104 185 110 Q 198 116 185 122 Q 198 128 185 134" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="199" y="121" font-size="13" fill="currentColor">X_L</text>
+              <line x1="185" y1="134" x2="185" y2="145" stroke="currentColor" stroke-width="2" />
+              <!-- Línea inferior 1a -->
+              <line x1="41" y1="145" x2="185" y2="145" stroke="currentColor" stroke-width="2" />
+              <text x="108" y="172" font-size="13" fill="currentColor">(a)</text>
+
+              <!-- ===== FIGURA 1b ===== -->
+              <circle cx="275" cy="52" r="3" fill="#fff" stroke="currentColor" stroke-width="2" />
+              <circle cx="275" cy="145" r="3" fill="#fff" stroke="currentColor" stroke-width="2" />
+              <text x="271" y="72" font-size="13" fill="currentColor">+</text>
+              <text x="272" y="135" font-size="14" fill="currentColor">−</text>
+              <text x="255" y="102" font-size="14" fill="currentColor"><tspan text-decoration="underline">U</tspan></text>
+              <!-- Terminal A y condensador serie XC -->
+              <line x1="278" y1="52" x2="352" y2="52" stroke="currentColor" stroke-width="2" />
+              <circle cx="315" cy="52" r="3" fill="currentColor" />
+              <text x="311" y="42" font-size="13" font-weight="bold" fill="currentColor">A</text>
+              <line x1="352" y1="38" x2="352" y2="66" stroke="currentColor" stroke-width="2.5" />
+              <line x1="362" y1="38" x2="362" y2="66" stroke="currentColor" stroke-width="2.5" />
+              <text x="347" y="30" font-size="13" fill="currentColor">X_C</text>
+              <line x1="362" y1="52" x2="386" y2="52" stroke="currentColor" stroke-width="2" />
+              <circle cx="386" cy="52" r="3" fill="currentColor" />
+              <!-- Dos ramas paralelas -->
+              <!-- Rama superior -->
+              <polyline points="386,52 386,32 406,32" fill="none" stroke="currentColor" stroke-width="2" />
+              <rect x="406" y="24" width="32" height="16" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="417" y="18" font-size="12" fill="currentColor">R</text>
+              <line x1="438" y1="32" x2="452" y2="32" stroke="currentColor" stroke-width="2" />
+              <path d="M 452 32 Q 458 18 464 32 Q 470 18 476 32 Q 482 18 488 32" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="466" y="18" font-size="12" fill="currentColor">X</text>
+              <circle cx="490" cy="21" r="2.5" fill="currentColor" />
+              <polyline points="488,32 508,32 508,52" fill="none" stroke="currentColor" stroke-width="2" />
+              <!-- Rama inferior -->
+              <polyline points="386,52 386,74 406,74" fill="none" stroke="currentColor" stroke-width="2" />
+              <rect x="406" y="66" width="32" height="16" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="417" y="96" font-size="12" fill="currentColor">R</text>
+              <line x1="438" y1="74" x2="452" y2="74" stroke="currentColor" stroke-width="2" />
+              <path d="M 452 74 Q 458 60 464 74 Q 470 60 476 74 Q 482 60 488 74" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="466" y="96" font-size="12" fill="currentColor">X</text>
+              <circle cx="490" cy="63" r="2.5" fill="currentColor" />
+              <polyline points="488,74 508,74 508,52" fill="none" stroke="currentColor" stroke-width="2" />
+              <!-- Terminal B y fuente de corriente J -->
+              <circle cx="508" cy="52" r="3" fill="currentColor" />
+              <line x1="508" y1="52" x2="548" y2="52" stroke="currentColor" stroke-width="2" />
+              <circle cx="528" cy="52" r="3" fill="currentColor" />
+              <text x="524" y="42" font-size="13" font-weight="bold" fill="currentColor">B</text>
+              <line x1="548" y1="52" x2="548" y2="82" stroke="currentColor" stroke-width="2" />
+              <circle cx="548" cy="99" r="17" fill="none" stroke="currentColor" stroke-width="2" />
+              <line x1="548" y1="88" x2="548" y2="108" stroke="currentColor" stroke-width="1.8" />
+              <polygon points="548,111 544,102 552,102" fill="currentColor" />
+              <text x="571" y="104" font-size="14" fill="currentColor"><tspan text-decoration="underline">J</tspan></text>
+              <line x1="548" y1="116" x2="548" y2="145" stroke="currentColor" stroke-width="2" />
+              <!-- Línea inferior 1b -->
+              <line x1="278" y1="145" x2="548" y2="145" stroke="currentColor" stroke-width="2" />
+              <text x="415" y="172" font-size="13" fill="currentColor">(b)</text>
+            </svg>
+            <figcaption>Figura 1: (a) Compensación en paralelo de una carga $RL$; (b) Compensación en serie de dos líneas en paralelo (con puntos de acoplamiento en el extremo derecho).</figcaption>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Minimización de admitancia total (compensación en paralelo) y de impedancia serie equivalente (compensación en serie con y sin acoplamiento magnético). Contrastado con el solucionario oficial de la revaluación (04/07/2022).</p>
+
+            <p><strong>Apartado a) Compensación en paralelo (Figura 1a):</strong></p>
+            <p>
+              La corriente suministrada por la fuente de tensión ideal $\underline{U}$ tiene módulo $I = U\,|\underline{Y}_{\text{tot}}|$, donde la admitancia total es:
+            </p>
+            $$\underline{Y}_{\text{tot}} = \frac{1}{R + jX_L} + \frac{1}{-jX_C} = \frac{R - jX_L}{R^2 + X_L^2} + j\frac{1}{X_C} = \frac{R}{R^2 + X_L^2} + j\left(\frac{1}{X_C} - \frac{X_L}{R^2 + X_L^2}\right)$$
+            <p>
+              Su módulo es $|\underline{Y}_{\text{tot}}| = \sqrt{G^2 + B_{\text{tot}}^2}$. Como la conductancia $G = \dfrac{R}{R^2 + X_L^2}$ no depende de $X_C$,
+              el módulo de la corriente $I$ será mínimo cuando la susceptancia total se anule ($\text{Im}(\underline{Y}_{\text{tot}}) = 0$):
+            </p>
+            $$\frac{1}{X_C} - \frac{X_L}{R^2 + X_L^2} = 0 \implies X_C = \frac{R^2 + X_L^2}{X_L}$$
+
+            <p><strong>Apartado b) Compensación en serie sin acoplamiento (Figura 1b, $X_M = 0$):</strong></p>
+            <p>
+              La caída de tensión entre $A$ y $B$ viene dada por $U_{AB} = |\underline{Z}_{AB}|\,J$, siendo $J$ fijada por la fuente de corriente.
+              Al estar dos líneas idénticas $\underline{Z}_{\text{lín}} = R + jX$ en paralelo sin acoplamiento ($X_M = 0$), su impedancia equivalente es $\dfrac{R + jX}{2}$.
+              Añadiendo en serie la reactancia capacitiva $-jX_C$:
+            </p>
+            $$\underline{Z}_{AB} = -jX_C + \frac{R + jX}{2} = \frac{R}{2} + j\left(\frac{X}{2} - X_C\right)$$
+            <p>
+              Como la resistencia equivalente $R_{\text{eq}} = R/2$ no depende de $X_C$, la caída $U_{AB} = J\sqrt{R_{\text{eq}}^2 + X_{\text{eq}}^2}$ es mínima cuando se anula la reactancia total ($\text{Im}(\underline{Z}_{AB}) = 0$):
+            </p>
+            $$\frac{X}{2} - X_C = 0 \implies X_C = \frac{X}{2}$$
+
+            <p><strong>Apartado c) Compensación en serie con acoplamiento perfecto (Figura 1b, $X_M = \sqrt{X \cdot X} = X$):</strong></p>
+            <p>
+              Por simetría de las dos ramas idénticas y de los puntos (ambos situados en el extremo derecho, hacia $B$), la corriente $\underline{J}$ se divide en partes iguales:
+              $\underline{I}_1 = \underline{I}_2 = \underline{J}/2$. Ambas corrientes entran por el terminal sin punto y salen por el punto, por lo que el acoplamiento magnético es <strong>aditivo</strong> ($+jX_M$).
+              La caída de tensión a través de cada rama paralela es:
+            </p>
+            $$\underline{V}_{\text{par}} = (R + jX)\frac{\underline{J}}{2} + jX_M\frac{\underline{J}}{2} = \left(\frac{R}{2} + j\frac{X + X}{2}\right)\underline{J} = \left(\frac{R}{2} + jX\right)\underline{J}$$
+            <p>
+              Sumando en serie el condensador $-jX_C$, la impedancia total entre $A$ y $B$ resulta:
+            </p>
+            $$\underline{Z}_{AB} = \frac{R}{2} + j(X - X_C)$$
+            <p>
+              Anulando la parte imaginaria ($\text{Im}(\underline{Z}_{AB}) = 0$) para minimizar $U_{AB}$:
+            </p>
+            $$X - X_C = 0 \implies X_C = X$$
+
+            <div class="final-answer">
+              <strong>a)</strong> $X_C = \dfrac{R^2 + X_L^2}{X_L}$ &nbsp;|&nbsp;
+              <strong>b)</strong> $X_C = \dfrac{X}{2}$ &nbsp;|&nbsp;
+              <strong>c)</strong> $X_C = X$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Este problema contrasta las dos estrategias de compensación reactiva en sistemas eléctricos: en <strong>paralelo</strong> (minimizar la corriente de línea anulando la susceptancia $B_{\text{tot}}$)
+            y en <strong>serie</strong> (minimizar la caída de tensión en una línea inductiva anulando la reactancia $X_{\text{tot}}$). Además, el apartado <strong>c)</strong> ilustra un resultado fundamental:
+            dos bobinas idénticas en paralelo con acoplamiento aditivo perfecto tienen la misma reactancia equivalente que una sola ($X_{\text{eq}} = \frac{X + X}{2} = X$), el doble que sin acoplamiento ($X/2$).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 3 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 3 — 27/01/2023 · Pregunta 6</h3>
+          <span class="problem-points">Final Q1 2022-23 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            6. Es té una impedància de valor $\underline{Z} = 8 + j6\,\Omega$ en paral·lel amb un condensador de reactància $X_c$.
+            Quin ha de ser el valor de la reactància del condensador per tal que el corrent consumit pel conjunt sigui mínim?
+          </p>
+          <ol type="a">
+            <li>$0{,}60\,\Omega$</li>
+            <li>$1{,}67\,\Omega$</li>
+            <li>$1{,}33\,\Omega$</li>
+            <li>Cap de les anteriors</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Anulación de la susceptancia total del paralelo ($\text{Im}(\underline{Y}_{\text{tot}}) = 0$). Contrastado con el solucionario oficial del final (27/01/2023).</p>
+
+            <p>
+              De la impedancia de la carga $\underline{Z} = R + jX_L = 8 + j6\,\Omega$ identificamos $R = 8\,\Omega$ y $X_L = 6\,\Omega$.
+              La admitancia total del paralelo con el condensador ($\underline{Z}_c = -jX_c$) es:
+            </p>
+            $$\underline{Y}_{\text{tot}} = \frac{1}{R + jX_L} + \frac{1}{-jX_c} = \frac{R}{R^2 + X_L^2} + j\left(\frac{1}{X_c} - \frac{X_L}{R^2 + X_L^2}\right)$$
+            <p>
+              Para minimizar la corriente total ($I = U\,|\underline{Y}_{\text{tot}}|$), anulamos la parte imaginaria ($\cos\varphi = 1$):
+            </p>
+            $$X_c = \frac{R^2 + X_L^2}{X_L} = \frac{8^2 + 6^2}{6} = \frac{64 + 36}{6} = \frac{100}{6} \approx 16{,}67\,\Omega$$
+            <p>
+              Como $16{,}67\,\Omega$ no coincide con ninguna de las opciones a), b) o c) (nótese que b) $1{,}67\,\Omega$ tiene la coma decimal desplazada un orden de magnitud), la respuesta correcta es <strong>d)</strong>.
+            </p>
+
+            <div class="final-answer">
+              Opción correcta: <strong>d) Cap de les anteriors</strong> ($X_c = 16{,}67\,\Omega$)
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Trampa clásica de examen tipo test: la opción <strong>b)</strong> ($1{,}67\,\Omega$) es el valor correcto dividido por $10$ (error al usar $|\underline{Z}| = 10$ en lugar de $|\underline{Z}|^2 = 100$ en el numerador),
+            y <strong>a)</strong> ($0{,}60\,\Omega$) es $X_L / |\underline{Z}|$. Recordar siempre el análisis dimensional: $X_c$ debe tener unidades de $\Omega$, por lo que el numerador debe ser $|\underline{Z}|^2$ ($\Omega^2$) dividido por $X_L$ ($\Omega$).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 4 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 4 — 27/01/2023 · Problema 3</h3>
+          <span class="problem-points">Final Q1 2022-23 · 2 p.</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            La Figura 3 mostra una font de tensió monofàsica de $50\text{ Hz}$ amb una reactància interna de $X = 1{,}2\,\Omega$,
+            que alimenta una càrrega inductiva de $12\text{ kW}$ i factor de potència $0{,}8$, amb un condensador en paral·lel.
+          </p>
+          <figure>
+            <svg viewBox="0 0 470 185" width="440" aria-label="Circuito de la Figura 3 del final 27/01/2023">
+              <!-- Caja Font -->
+              <rect x="25" y="18" width="165" height="142" fill="#e8f3fb" stroke="#3b7ea1" stroke-width="1.5" stroke-dasharray="5,4" />
+              <text x="90" y="152" font-size="13" fill="#235773">Font</text>
+              <!-- Fuente Ug -->
+              <circle cx="62" cy="90" r="17" fill="#fff" stroke="currentColor" stroke-width="2" />
+              <path d="M 53 90 Q 57.5 81 62 90 T 71 90" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="30" y="95" font-size="13" fill="currentColor"><tspan text-decoration="underline">U</tspan>_g</text>
+              <text x="48" y="68" font-size="13" fill="currentColor">+</text>
+              <!-- Reactancia X -->
+              <polyline points="62,73 62,40 105,40" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M 105 40 Q 112 24 119 40 Q 126 24 133 40 Q 140 24 147 40 Q 154 24 161 40" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="128" y="25" font-size="13" fill="currentColor">X</text>
+              <line x1="161" y1="40" x2="270" y2="40" stroke="currentColor" stroke-width="2" />
+              <!-- Rama S2 + XC -->
+              <circle cx="220" cy="40" r="3" fill="currentColor" />
+              <line x1="220" y1="40" x2="220" y2="56" stroke="currentColor" stroke-width="2" />
+              <circle cx="220" cy="56" r="2.2" fill="currentColor" />
+              <line x1="220" y1="56" x2="233" y2="74" stroke="currentColor" stroke-width="2" />
+              <circle cx="220" cy="78" r="2.2" fill="currentColor" />
+              <text x="236" y="70" font-size="12" fill="currentColor">S₂</text>
+              <line x1="220" y1="78" x2="220" y2="98" stroke="currentColor" stroke-width="2" />
+              <line x1="205" y1="98" x2="235" y2="98" stroke="currentColor" stroke-width="2.5" />
+              <line x1="205" y1="108" x2="235" y2="108" stroke="currentColor" stroke-width="2.5" />
+              <line x1="220" y1="108" x2="220" y2="140" stroke="currentColor" stroke-width="2" />
+              <circle cx="220" cy="140" r="3" fill="currentColor" />
+              <text x="240" y="108" font-size="13" fill="currentColor">X_C</text>
+              <!-- Interruptor S1 -->
+              <circle cx="270" cy="40" r="2.2" fill="currentColor" />
+              <line x1="270" y1="40" x2="294" y2="28" stroke="currentColor" stroke-width="2" />
+              <circle cx="298" cy="40" r="2.2" fill="currentColor" />
+              <text x="278" y="24" font-size="12" fill="currentColor">S₁</text>
+              <line x1="298" y1="40" x2="335" y2="40" stroke="currentColor" stroke-width="2" />
+              <!-- Bloque Càrrega -->
+              <rect x="335" y="30" width="110" height="120" fill="#eef6fb" stroke="currentColor" stroke-width="1.8" />
+              <text x="364" y="84" font-size="13" font-weight="bold" fill="currentColor">Càrrega</text>
+              <text x="366" y="104" font-size="13" fill="currentColor">P, cos φ</text>
+              <!-- Línea inferior -->
+              <polyline points="62,107 62,140 335,140" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <figcaption>Figura 3: Instalación monofásica alimentada por una fuente no ideal con reactancia $X$ y condensador en paralelo $X_C$.</figcaption>
+          </figure>
+          <p>Amb els interruptors $S_1$ i $S_2$ tancats la tensió de la càrrega és $230\text{ V}$.</p>
+          <p><strong>a)</strong> Determina el valor del condensador perquè el corrent de la font sigui mínim. (0,5p.)</p>
+          <p><strong>b)</strong> Troba el valor de tensió de la font. (0,25p.)</p>
+          <p>Es desconnecta la càrrega ($S_1$ obert). Si la tensió de la font és $U_g = 240\text{ V}$, i el valor de la reactància del condensador és $X_C = 6\,\Omega$,</p>
+          <p><strong>c)</strong> Quina serà la tensió en borns del condensador? (0,5p.)</p>
+          <p><strong>d)</strong> Quina és la potència de curtcircuit de la font? (0,25p.)</p>
+          <p>Considera que la tensió de la font ideal és $U_g = 230\text{ V}$, però que es desconeix el valor de la reactància interna de la font. Amb l'interruptor $S_1$ tancat i $S_2$ obert,</p>
+          <p><strong>e)</strong> Quina ha de ser la reactància de la font, $X$, perquè la tensió en borns de la càrrega sigui $225\text{ V}$? (0,5p.)</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Teorema de Boucherot, análisis fasorial en RPS, divisor de tensión capacitivo-inductivo y ecuación exacta de caída de tensión en una reactancia pura. Contrastado con el solucionario oficial del final (27/01/2023).</p>
+
+            <p><strong>Datos previos de la carga:</strong> Con $P = 12\text{ kW} = 12\,000\text{ W}$ y $\cos\varphi = 0{,}8\text{(i)}$ ($\varphi = \arccos 0{,}8 = 36{,}87^\circ$, $\tan\varphi = 0{,}75$):</p>
+            $$Q = P\tan\varphi = 12\,000 \cdot 0{,}75 = 9\,000\text{ var} = 9\text{ kvar}, \qquad S = \frac{P}{\cos\varphi} = \frac{12\,000}{0{,}8} = 15\,000\text{ VA} = 15\text{ kVA}$$
+
+            <p><strong>Apartado a) Condensador para corriente mínima de la fuente ($S_1, S_2$ cerrados, $U = 230\text{ V}$):</strong></p>
+            <p>
+              Para minimizar el módulo de la corriente de la fuente a tensión $U$ fija en la carga, el factor de potencia total del conjunto carga + condensador debe ser unitario ($\cos\varphi' = 1 \implies Q' = 0$).
+              Por tanto, el condensador debe aportar toda la potencia reactiva de la carga ($|Q_C| = Q = 9\,000\text{ var}$):
+            </p>
+            $$|Q_C| = \omega C U^2 \implies C = \frac{Q}{2\pi f U^2} = \frac{9\,000}{2\pi \cdot 50 \cdot 230^2} = 541{,}55 \cdot 10^{-6}\text{ F} = 541{,}55\,\mu\text{F}$$
+
+            <p><strong>Apartado b) Tensión de la fuente $U_g$ ($X = 1{,}2\,\Omega$, $\cos\varphi' = 1$):</strong></p>
+            <p>
+              Tomamos la tensión en bornes de la carga como referencia de fase: $\underline{U} = 230\angle 0^\circ\text{ V}$.
+              Al estar totalmente compensada ($Q' = 0$), la corriente de la fuente está en fase con $\underline{U}$:
+            </p>
+            $$\underline{I} = \frac{P}{U}\angle 0^\circ = \frac{12\,000}{230}\angle 0^\circ = 52{,}174\angle 0^\circ\text{ A}$$
+            <p>Aplicando la 2.ª Ley de Kirchhoff (LKT) a través de la reactancia interna $jX = j1{,}2\,\Omega$:</p>
+            $$\underline{U}_g = \underline{U} + jX\underline{I} = 230 + j1{,}2 \cdot 52{,}174 = 230 + j62{,}609\text{ V}$$
+            $$U_g = |\underline{U}_g| = \sqrt{230^2 + 62{,}609^2} = \sqrt{52\,900 + 3\,919{,}85} = 238{,}37\text{ V}$$
+
+            <p><strong>Apartado c) Tensión en bornes del condensador en vacío ($S_1$ abierto, $S_2$ cerrado, $U_g = 240\text{ V}$, $X_C = 6\,\Omega$):</strong></p>
+            <p>
+              Al desconectar la carga, la reactancia interna $jX$ y el condensador $-jX_C$ forman un divisor de tensión puro:
+            </p>
+            $$\underline{U}_C = \underline{U}_g \cdot \frac{-jX_C}{jX - jX_C} \implies U_C = U_g \left|\frac{-jX_C}{j(X - X_C)}\right| = 240 \cdot \frac{6}{|1{,}2 - 6|} = 240 \cdot \frac{6}{4{,}8} = 300\text{ V}$$
+
+            <p><strong>Apartado d) Potencia de cortocircuito de la fuente ($U_g = 240\text{ V}$, $X = 1{,}2\,\Omega$):</strong></p>
+            <p>Por definición de potencia de cortocircuito en una fuente monofásica de reactancia interna $X$:</p>
+            $$S_g = \frac{U_g^2}{X} = \frac{240^2}{1{,}2} = \frac{57\,600}{1{,}2} = 48\,000\text{ VA} = 48\text{ kVA}$$
+
+            <p><strong>Apartado e) Reactancia $X$ para $U = 225\text{ V}$ con $U_g = 230\text{ V}$ ($S_1$ cerrado, $S_2$ abierto):</strong></p>
+            <p>
+              Sin condensador, la corriente que circula por $X$ es la de la carga: $\underline{I} = \left(\dfrac{P + jQ}{\underline{U}}\right)^*$.
+              Tomando $\underline{U} = U\angle 0^\circ$:
+            </p>
+            $$\underline{U}_g = U + jX\left(\frac{P - jQ}{U}\right) = \left(U + \frac{QX}{U}\right) + j\frac{PX}{U}$$
+            <p>Elevando al cuadrado el módulo y agrupando potencias de $X$ (usando $P^2 + Q^2 = S^2$):</p>
+            $$U_g^2 = \left(U + \frac{QX}{U}\right)^2 + \left(\frac{PX}{U}\right)^2 = U^2 + 2QX + \frac{S^2}{U^2}X^2$$
+            $$\frac{S^2}{U^2}X^2 + 2QX + (U^2 - U_g^2) = 0$$
+            <p>Sustituyendo $S = 15\,000\text{ VA}$, $Q = 9\,000\text{ var}$, $U = 225\text{ V}$ y $U_g = 230\text{ V}$:</p>
+            $$\left(\frac{15\,000}{225}\right)^2 X^2 + 2\cdot 9\,000\,X + (225^2 - 230^2) = 0$$
+            $$4\,444{,}44\,X^2 + 18\,000\,X - 2\,275 = 0$$
+            <p>Resolviendo la ecuación de segundo grado y tomando la raíz física positiva ($X \gt 0$):</p>
+            $$X = \frac{-18\,000 + \sqrt{18\,000^2 - 4(4\,444{,}44)(-2\,275)}}{2(4\,444{,}44)} = \frac{-18\,000 + 19\,090{,}43}{8\,888{,}89} = 0{,}1227\,\Omega \approx 0{,}12\,\Omega$$
+
+            <div class="final-answer">
+              <strong>a)</strong> $C = 541{,}55\,\mu\text{F}$ &nbsp;|&nbsp;
+              <strong>b)</strong> $U_g = 238{,}37\text{ V}$ &nbsp;|&nbsp;
+              <strong>c)</strong> $U_C = 300\text{ V}$ &nbsp;|&nbsp;
+              <strong>d)</strong> $S_g = 48\text{ kVA}$ &nbsp;|&nbsp;
+              <strong>e)</strong> $X = 0{,}12\,\Omega$
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            El apartado <strong>c)</strong> demuestra el peligroso <strong>efecto Ferranti</strong> (sobretensión en vacío): si se desconecta la carga dejando el condensador conectado a una red inductiva,
+            la tensión en el condensador ($300\text{ V}$) supera en un $25\%$ la tensión de la fuente ($240\text{ V}$). Por eso las baterías de condensadores industriales se regulan automáticamente por escalones y se desconectan cuando la carga cae.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 5 ==================== -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 5 — 31/10/2023 · Pregunta 6</h3>
+          <span class="problem-points">Parcial Q1 2023-24 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>6. Quina de les següents afirmacions és falsa?</p>
+          <ol type="a">
+            <li>Un condensador dissenyat per garantir factor de potència unitari en una instal·lació inductiva alimentada per una tensió sinusoïdal de freqüència $50\text{ Hz}$ no podrà garantir factor de potència unitari en la mateixa instal·lació si s'alimenta a $60\text{ Hz}$.</li>
+            <li>En una instal·lació (alimentada per una tensió sinusoïdal) amb factor de potència inductiu, l'ona tensió està retardada respecte l'ona intensitat.</li>
+            <li>La potència instantània en un circuit monofàsic té com a valor mig la potència activa.</li>
+            <li>En un circuit elèctric, les resistències, inductàncies i condensadors són elements passius.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Verificación teórica de cada afirmación a partir de las definiciones de régimen permanente sinusoidal (RPS) y compensación de potencia reactiva. Contrastado con la hoja de soluciones oficial del parcial (31/10/2023).</p>
+
+            <ul>
+              <li>
+                <strong>a) Verdadera:</strong> Para una carga inductiva $RL$, la capacidad que garantiza $\cos\varphi = 1$ es:
+                $$C = \frac{L}{R^2 + (\omega L)^2} = \frac{L}{R^2 + (2\pi f L)^2}$$
+                Como $C$ depende de la frecuencia $f$ (la reactancia inductiva $X_L = \omega L$ crece con $f$ y la capacitiva $X_C = \frac{1}{\omega C}$ disminuye con $f$), el condensador dimensionado para $50\text{ Hz}$ no anulará la potencia reactiva a $60\text{ Hz}$.
+              </li>
+              <li>
+                <strong>b) Falsa (la respuesta buscada):</strong> En una instalación con factor de potencia <strong>inductivo</strong> ($\varphi = \varphi_u - \varphi_i \gt 0$), es la <strong>corriente</strong> la que está retrasada respecto a la tensión (o equivalentemente, la tensión está <em>adelantada</em> respecto a la corriente). La afirmación invierte el sentido del desfase (que correspondería a una carga capacitiva).
+              </li>
+              <li>
+                <strong>c) Verdadera:</strong> Por definición, $p(t) = u(t)\,i(t) = P + S\cos(2\omega t - \varphi)$ en RPS; el valor medio temporal de la componente oscilante a $2\omega$ es cero, luego $\langle p(t)\rangle = P$.
+              </li>
+              <li>
+                <strong>d) Verdadera:</strong> Resistencias, bobinas y condensadores son elementos pasivos (no pueden suministrar energía neta de forma indefinida; disipan o almacenan energía).
+              </li>
+            </ul>
+
+            <div class="final-answer">
+              Opción correcta (afirmación falsa): <strong>b) En una instal·lació (alimentada per una tensió sinusoïdal) amb factor de potència inductiu, l'ona tensió està retardada respecte l'ona intensitat.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Regla mnemotécnica infalible para exámenes: en una <strong>bobina</strong> ($L$), la tensión adelanta a la corriente (<em>ELI</em>: $E$ antes que $I$ en $L$); en un <strong>condensador</strong> ($C$),
+            la corriente adelanta a la tensión (<em>ICE</em>: $I$ antes que $E$ en $C$). Además, conviene recordar siempre la afirmación a): los bancos de condensadores son sensibles a la frecuencia porque $Q_C = -\omega C U^2$ varía linealmente con $f$.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 6 ==================== -->
+      <section id="ej-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 6 — 31/10/2023 · Pregunta 12</h3>
+          <span class="problem-points">Parcial Q1 2023-24 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            12. Un element d'un circuit quan s'alimenta a $50\text{ Hz}$ presenta una impedància de mòdul $Z = 10\,\Omega$ i factor de potència
+            $\cos\varphi = 0{,}8\text{(i)}$. Trobar la capacitat del condensador que s'ha de col·locar en paral·lel per tal de millorar el factor de potència
+            del conjunt fins a $\cos\varphi = 0{,}96\text{(i)}$.
+          </p>
+          <ol type="a">
+            <li>$116{,}7\,\mu\text{F}$</li>
+            <li>$0{,}2727\,\mu\text{F}$</li>
+            <li>$j0{,}28\,\mu\text{F}$</li>
+            <li>$10(0{,}96 - j0{,}28)\,\Omega$</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Compensación de potencia reactiva mediante admitancias en paralelo (independiente de la tensión $U$). Contrastado con la hoja de soluciones oficial del parcial (31/10/2023).</p>
+
+            <p>
+              A partir de los datos del enunciado ($Z = 10\,\Omega$, $\cos\varphi = 0{,}8\text{(i)} \implies \sin\varphi = \sqrt{1 - 0{,}8^2} = 0{,}6$, $\varphi = 36{,}87^\circ$),
+              expresamos la impedancia en forma binómica y su admitancia $\underline{Y}_L = G - jB_L$:
+            </p>
+            $$\underline{Z} = Z(\cos\varphi + j\sin\varphi) = 10(0{,}8 + j0{,}6) = 8 + j6\,\Omega$$
+            $$\underline{Y}_L = \frac{1}{\underline{Z}} = \frac{1}{8 + j6} = \frac{8 - j6}{8^2 + 6^2} = \frac{8 - j6}{100} = 0{,}08 - j0{,}06\text{ S}$$
+            <p>
+              Al conectar un condensador de capacidad $C$ en paralelo ($\underline{Y}_C = j\omega C$), la admitancia total del conjunto es:
+            </p>
+            $$\underline{Y}_{\text{tot}} = \underline{Y}_L + \underline{Y}_C = G + j(\omega C - B_L) = 0{,}08 + j(\omega C - 0{,}06)\text{ S}$$
+            <p>
+              El nuevo factor de potencia deseado es $\cos\varphi' = 0{,}96\text{(i)}$, lo que implica un ángulo $\varphi' = \arccos(0{,}96) = 16{,}26^\circ$ y
+              $\tan\varphi' = \dfrac{\sin\varphi'}{\cos\varphi'} = \dfrac{0{,}28}{0{,}96} = \dfrac{7}{24} \approx 0{,}29167$.
+              Como el carácter sigue siendo inductivo ($\text{Im}(\underline{Y}_{\text{tot}}) = -G\tan\varphi' \lt 0$):
+            </p>
+            $$B_L - \omega C = G\tan\varphi' \implies \omega C = B_L - G\tan\varphi'$$
+            <p>Sustituyendo $B_L = 0{,}06\text{ S}$, $G = 0{,}08\text{ S}$ y $\tan\varphi' = \frac{7}{24}$:</p>
+            $$\omega C = 0{,}06 - 0{,}08 \cdot \frac{7}{24} = 0{,}06 - 0{,}02333 = 0{,}03667\text{ S}$$
+            <p>Con $f = 50\text{ Hz}$ ($\omega = 2\pi f = 100\pi\text{ rad/s}$), despejamos la capacidad $C$:</p>
+            $$C = \frac{\omega C}{2\pi f} = \frac{0{,}03667}{100\pi} = 116{,}71 \cdot 10^{-6}\text{ F} \approx 116{,}7\,\mu\text{F}$$
+
+            <div class="final-answer">
+              Opción correcta: <strong>a) $116{,}7\,\mu\text{F}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Nótese que el enunciado <strong>no proporciona la tensión de alimentación $U$</strong> y no hace falta:
+            usando $P = U^2 G$, $Q = U^2 B_L$ y $|Q_C| = U^2 \omega C$, la tensión $U^2$ se simplifica exactamente en la relación
+            $C = \dfrac{P(\tan\varphi - \tan\varphi')}{\omega U^2} = \dfrac{G(\tan\varphi - \tan\varphi')}{\omega}$.
+            Las opciones c) y d) se descartan al instante por unidades incorrectas (una capacidad es real positiva en $\text{F}$, nunca imaginaria ni en $\Omega$).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 7 ==================== -->
+      <section id="ej-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 7 — 12/01/2024 · Pregunta 5</h3>
+          <span class="problem-points">Final Q1 2023-24 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            5. En règim sinusoïdal estacionari, una càrrega monofàsica connectada a una xarxa ideal de $230\text{ V}$, $50\text{ Hz}$
+            consumeix $1\text{ kW}$ amb un factor de potència $\cos\varphi = 0{,}8\text{(i)}$. Quina és la capacitat del banc de condensadors
+            per tenir factor de potència unitari?
+          </p>
+          <ol type="a">
+            <li>$C = 81{,}68\,\mu\text{F}$</li>
+            <li>$C = 70{,}33\,\mu\text{F}$</li>
+            <li>$C = 45{,}13\,\mu\text{F}$</li>
+            <li>Cap de les anteriors.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Balance de potencias reactivas (teorema de Boucherot) para compensación a $\cos\varphi' = 1$. Contrastado con la hoja de soluciones oficial del final (12/01/2024).</p>
+
+            <p>
+              Con los datos del enunciado ($P = 1\text{ kW} = 1\,000\text{ W}$, $\cos\varphi = 0{,}8\text{(i)}$, $U = 230\text{ V}$, $f = 50\text{ Hz}$),
+              calculamos primero la potencia reactiva inductiva consumida por la carga ($\tan(\arccos 0{,}8) = 0{,}75$):
+            </p>
+            $$Q = P\tan\varphi = 1\,000 \cdot 0{,}75 = 750\text{ var}$$
+            <p>
+              Para alcanzar factor de potencia unitario ($\cos\varphi' = 1 \implies \tan\varphi' = 0 \implies Q' = 0$), el banco de condensadores en paralelo
+              debe compensar el $100\%$ de $Q$ ($Q_C = -Q = -750\text{ var}$):
+            </p>
+            $$C = \frac{P(\tan\varphi - \tan\varphi')}{2\pi f U^2} = \frac{Q}{2\pi f U^2} = \frac{750}{2\pi \cdot 50 \cdot 230^2} = \frac{750}{1{,}6619 \cdot 10^7} = 45{,}13 \cdot 10^{-6}\text{ F} = 45{,}13\,\mu\text{F}$$
+
+            <div class="final-answer">
+              Opción correcta: <strong>c) $C = 45{,}13\,\mu\text{F}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Aplicación directa de la fórmula fundamental de compensación monofásica $C = \frac{P(\tan\varphi - \tan\varphi')}{\omega U^2}$.
+            Al conectar este condensador de $45{,}13\,\mu\text{F}$ en paralelo, la corriente de red se reduce desde $I = \frac{1000}{230\cdot 0{,}8} = 5{,}43\text{ A}$
+            hasta $I' = \frac{1000}{230} = 4{,}35\text{ A}$ (una reducción del $20\%$).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 8 ==================== -->
+      <section id="ej-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 8 — 09/04/2024 · Pregunta 3</h3>
+          <span class="problem-points">Parcial Q2 2023-24 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            3. Considera el circuit de la Figura 3 on $e(t) = 50\sqrt{2}\cos\!\left(100\pi t + \dfrac{\pi}{6}\right)\text{ V}$,
+            $R = 5\,\Omega$ i $L = 30\text{ mH}$. Determina el valor del condensador $C$ que cal connectar en paral·lel a la càrrega $RL$
+            per tal que el conjunt tingui un factor de potència unitari.
+          </p>
+          <figure>
+            <svg viewBox="0 0 360 160" width="340" aria-label="Circuito de la Figura 3 del parcial 09/04/2024">
+              <!-- Fuente e(t) -->
+              <circle cx="65" cy="80" r="17" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="58" y="77" font-size="13" fill="currentColor">+</text>
+              <text x="59" y="92" font-size="14" fill="currentColor">−</text>
+              <text x="20" y="85" font-size="13" fill="currentColor">e(t)</text>
+              <!-- Línea superior -->
+              <polyline points="65,63 65,28 215,28" fill="none" stroke="currentColor" stroke-width="2" />
+              <!-- Rama R + L -->
+              <circle cx="165" cy="28" r="3" fill="currentColor" />
+              <line x1="165" y1="28" x2="165" y2="42" stroke="currentColor" stroke-width="2" />
+              <rect x="156" y="42" width="18" height="34" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="180" y="64" font-size="13" fill="currentColor">R</text>
+              <line x1="165" y1="76" x2="165" y2="86" stroke="currentColor" stroke-width="2" />
+              <path d="M 165 86 Q 178 92 165 98 Q 178 104 165 110 Q 178 116 165 122" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="180" y="109" font-size="13" fill="currentColor">L</text>
+              <line x1="165" y1="122" x2="165" y2="132" stroke="currentColor" stroke-width="2" />
+              <circle cx="165" cy="132" r="3" fill="currentColor" />
+              <!-- Interruptor superior y condensador C -->
+              <circle cx="215" cy="28" r="2.2" fill="currentColor" />
+              <line x1="215" y1="28" x2="236" y2="18" stroke="currentColor" stroke-width="2" />
+              <circle cx="240" cy="28" r="2.2" fill="currentColor" />
+              <polyline points="240,28 275,28 275,75" fill="none" stroke="currentColor" stroke-width="2" />
+              <line x1="260" y1="75" x2="290" y2="75" stroke="currentColor" stroke-width="2.5" />
+              <line x1="260" y1="85" x2="290" y2="85" stroke="currentColor" stroke-width="2.5" />
+              <text x="296" y="85" font-size="13" fill="currentColor">C</text>
+              <polyline points="275,85 275,132 240,132" fill="none" stroke="currentColor" stroke-width="2" />
+              <!-- Interruptor inferior -->
+              <circle cx="240" cy="132" r="2.2" fill="currentColor" />
+              <line x1="215" y1="132" x2="236" y2="122" stroke="currentColor" stroke-width="2" />
+              <circle cx="215" cy="132" r="2.2" fill="currentColor" />
+              <!-- Línea inferior -->
+              <polyline points="65,97 65,132 215,132" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <figcaption>Figura 3: Carga $RL$ conectada a una fuente sinusoidal $e(t)$ con condensador $C$ conectable en paralelo.</figcaption>
+          </figure>
+          <ol type="a">
+            <li>$263{,}56\,\mu\text{F}$</li>
+            <li>$369{,}57\,\mu\text{F}$</li>
+            <li>$134{,}23\,\mu\text{F}$</li>
+            <li>$188{,}48\,\mu\text{F}$</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Anulación de la susceptancia total ($\text{Im}(\underline{Y}_{\text{tot}}) = 0$) para factor de potencia unitario. Contrastado con la hoja de soluciones oficial del parcial (09/04/2024).</p>
+
+            <p>
+              De la expresión temporal $e(t) = 50\sqrt{2}\cos\!\left(100\pi t + \frac{\pi}{6}\right)\text{ V}$ extraemos la pulsación angular $\omega = 100\pi\text{ rad/s}$ ($f = 50\text{ Hz}$).
+              (Nótese que ni la tensión eficaz $E = 50\text{ V}$ ni la fase inicial $\frac{\pi}{6}$ influyen en el valor de $C$.)
+            </p>
+            <p>Calculamos la reactancia inductiva $X_L$ con $L = 30\text{ mH} = 0{,}030\text{ H}$:</p>
+            $$X_L = \omega L = 100\pi \cdot 0{,}030 = 3\pi \approx 9{,}4248\,\Omega$$
+            <p>
+              Para que el conjunto $RL \parallel C$ tenga factor de potencia unitario ($\text{Im}(\underline{Y}_{\text{tot}}) = 0$), la reactancia capacitiva debe cumplir:
+            </p>
+            $$X_C = \frac{R^2 + X_L^2}{X_L} = \frac{5^2 + 9{,}4248^2}{9{,}4248} = \frac{25 + 88{,}8264}{9{,}4248} = \frac{113{,}8264}{9{,}4248} = 12{,}0774\,\Omega$$
+            <p>Despejando la capacidad $C$ a partir de $X_C = \dfrac{1}{\omega C}$:</p>
+            $$C = \frac{1}{\omega X_C} = \frac{1}{100\pi \cdot 12{,}0774} = 263{,}56 \cdot 10^{-6}\text{ F} = 263{,}56\,\mu\text{F}$$
+
+            <div class="final-answer">
+              Opción correcta: <strong>a) $263{,}56\,\mu\text{F}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Un error muy frecuente consiste en igualar $X_C = X_L$ ($C = \frac{1}{\omega^2 L} = 337{,}7\,\mu\text{F}$), lo cual solo sería válido si $R$ estuviera en <em>paralelo</em> con $L$ o si $R = 0$.
+            Al estar $R$ y $L$ en <strong>serie</strong>, la presencia de $R$ aumenta el denominador $|\underline{Z}|^2 = R^2 + X_L^2$, por lo que se necesita una capacidad menor: $C = \frac{L}{R^2 + (\omega L)^2} = 263{,}56\,\mu\text{F}$.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 9 ==================== -->
+      <section id="ej-9" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 9 — 25/06/2024 · Pregunta 16</h3>
+          <span class="problem-points">Final Q2 2023-24 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            16. Una càrrega monofàsica de $10\text{ kW}$ i $\cos\varphi = 0{,}8\text{(i)}$ s'alimenta per una font de tensió de $230\text{ V}$ $50\text{ Hz}$,
+            i té connectat en paral·lel una bateria de condensadors de $100\,\mu\text{F}$. Determinar el valor del factor de potència del conjunt.
+          </p>
+          <ol type="a">
+            <li>$0{,}864$</li>
+            <li>$0{,}800$</li>
+            <li>$0{,}886$</li>
+            <li>$0{,}963$</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Teorema de Boucherot (suma de potencias activas y reactivas) y triángulo de potencias. Contrastado con la hoja de soluciones oficial del final (25/06/2024).</p>
+
+            <p><strong>1. Potencia reactiva de la carga:</strong> Con $P = 10\text{ kW} = 10\,000\text{ W}$ y $\cos\varphi = 0{,}8\text{(i)}$ ($\tan\varphi = 0{,}75$):</p>
+            $$Q = P\tan\varphi = 10\,000 \cdot 0{,}75 = +7\,500\text{ var}$$
+            <p><strong>2. Potencia reactiva del condensador:</strong> Con $C = 100\,\mu\text{F} = 100 \cdot 10^{-6}\text{ F}$, $U = 230\text{ V}$ y $f = 50\text{ Hz}$ ($\omega = 100\pi\text{ rad/s}$):</p>
+            $$Q_C = -\omega C U^2 = -2\pi \cdot 50 \cdot 100 \cdot 10^{-6} \cdot 230^2 = -1\,661{,}90\text{ var}$$
+            <p><strong>3. Potencias y factor de potencia del conjunto:</strong> Por Boucherot, el condensador ideal no consume potencia activa ($P_C = 0$):</p>
+            $$P_{\text{tot}} = P = 10\,000\text{ W}, \qquad Q_{\text{tot}} = Q + Q_C = 7\,500 - 1\,661{,}90 = +5\,838{,}10\text{ var}$$
+            $$S_{\text{tot}} = \sqrt{P_{\text{tot}}^2 + Q_{\text{tot}}^2} = \sqrt{10\,000^2 + 5\,838{,}10^2} = 11\,579{,}44\text{ VA}$$
+            $$\cos\varphi' = \frac{P_{\text{tot}}}{S_{\text{tot}}} = \frac{10\,000}{11\,579{,}44} = 0{,}8636 \approx 0{,}864\text{(i)}$$
+
+            <div class="final-answer">
+              Opción correcta: <strong>a) $0{,}864$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Como $|Q_C| = 1{,}662\text{ kvar} \lt Q = 7{,}5\text{ kvar}$, el condensador produce una compensación parcial: reduce la potencia reactiva total manteniendo
+            el carácter inductivo ($Q_{\text{tot}} \gt 0$) y elevando el factor de potencia de $0{,}800$ a $0{,}864$.
+          </p>
+        </div>
+      </section>
