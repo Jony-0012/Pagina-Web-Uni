@@ -1285,3 +1285,304 @@
           </p>
         </div>
       </section>
+
+      <!-- ==================== EJERCICIO 20 ==================== -->
+      <section id="ej-20" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 20</span>
+          <h3>31/10/2025 · Pregunta 5</h3>
+          <span class="problem-points">Parcial Q1 2025-26 · 0,667 p.</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            Donat el circuit de la Figura 3, amb els paràmetres $u(t) = 50\cos(\omega t)\text{ V}$, $R_a = 2\,\Omega$, $R_b = 8\,\Omega$, $L_a = 4\text{ mH}$, $L_b = 16\text{ mH}$, $C_a = 50\,\mu\text{F}$, $C_b = 200\,\mu\text{F}$, quina és la freqüència de la font que implica que la potència dissipada pels elements passius és màxima?
+          </p>
+          <figure>
+            <svg viewBox="0 0 380 155" width="350" aria-label="Circuit 3 del parcial 31/10/2025">
+              <!-- Fuente u(t) -->
+              <circle cx="55" cy="80" r="18" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="51" y="75" font-size="13" fill="currentColor">+</text>
+              <text x="51" y="92" font-size="14" fill="currentColor">−</text>
+              <text x="12" y="85" font-size="13" font-style="italic" fill="currentColor">u(t)</text>
+              <!-- Cable superior: Ra, i(t), La, Ca -->
+              <polyline points="55,62 55,30 82,30" fill="none" stroke="currentColor" stroke-width="2" />
+              <!-- Ra -->
+              <polyline points="82,30 86,23 93,37 100,23 107,37 114,23 121,37 125,30" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="95" y="16" font-size="13" font-style="italic" fill="currentColor">R_a</text>
+              <!-- Corriente i(t) -->
+              <line x1="125" y1="30" x2="158" y2="30" stroke="currentColor" stroke-width="2" />
+              <polygon points="140,26 148,30 140,34" fill="#0369a1" />
+              <text x="134" y="19" font-size="12" font-style="italic" fill="#0369a1">i(t)</text>
+              <!-- La -->
+              <path d="M 158 30 C 158 19, 167 19, 167 30 C 167 19, 176 19, 176 30 C 176 19, 185 19, 185 30 C 185 19, 194 19, 194 30" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="169" y="16" font-size="13" font-style="italic" fill="currentColor">L_a</text>
+              <line x1="194" y1="30" x2="258" y2="30" stroke="currentColor" stroke-width="2" />
+              <!-- Ca -->
+              <line x1="258" y1="16" x2="258" y2="44" stroke="currentColor" stroke-width="2.5" />
+              <line x1="268" y1="16" x2="268" y2="44" stroke="currentColor" stroke-width="2.5" />
+              <text x="255" y="12" font-size="13" font-style="italic" fill="currentColor">C_a</text>
+              <!-- Rama derecha: Rb y Lb -->
+              <polyline points="268,30 322,30 322,42" fill="none" stroke="currentColor" stroke-width="2" />
+              <polyline points="322,42 329,46 315,52 329,58 315,64 329,70 315,76 322,80" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="335" y="65" font-size="13" font-style="italic" fill="currentColor">R_b</text>
+              <line x1="322" y1="80" x2="322" y2="88" stroke="currentColor" stroke-width="2" />
+              <path d="M 322 88 C 333 88, 333 96, 322 96 C 333 96, 333 104, 322 104 C 333 104, 333 112, 322 112 C 333 112, 333 120, 322 120" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="335" y="109" font-size="13" font-style="italic" fill="currentColor">L_b</text>
+              <!-- Rama inferior: Cb -->
+              <polyline points="322,120 322,130 198,130" fill="none" stroke="currentColor" stroke-width="2" />
+              <line x1="198" y1="116" x2="198" y2="144" stroke="currentColor" stroke-width="2.5" />
+              <line x1="188" y1="116" x2="188" y2="144" stroke="currentColor" stroke-width="2.5" />
+              <text x="184" y="153" font-size="13" font-style="italic" fill="currentColor">C_b</text>
+              <polyline points="188,130 55,130 55,98" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <figcaption>Figura 3: Circuito RLC serie formado por $R_a, L_a, C_a, R_b, L_b, C_b$ en un único lazo.</figcaption>
+          </figure>
+          <p>
+            a) $50\text{ rad/s}$<br />
+            b) $314{,}16\text{ rad/s}$<br />
+            c) $447{,}24\text{ rad/s}$<br />
+            d) $1180{,}03\text{ rad/s}$
+          </p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Asociación serie de elementos pasivos y condición de resonancia serie para máxima potencia activa disipada. Contrastado con la solución oficial del examen parcial.</p>
+
+            <p>Todos los elementos del circuito están conectados en <strong>serie</strong> en un único lazo. Agrupamos las resistencias, inductancias y capacidades equivalentes:</p>
+            $$\begin{aligned}
+              R_{\text{eq}} &= R_a + R_b = 2 + 8 = 10\,\Omega \\
+              L_{\text{eq}} &= L_a + L_b = 4 + 16 = 20\text{ mH} = 0{,}020\text{ H} \\
+              C_{\text{eq}} &= \frac{C_a C_b}{C_a + C_b} = \frac{50 \cdot 200}{50 + 200} = \frac{10\,000}{250} = 40\,\mu\text{F} = 40 \times 10^{-6}\text{ F}
+            \end{aligned}$$
+
+            <p>La potencia activa disipada por los elementos pasivos en función de la frecuencia angular $\omega$ es:</p>
+            $$P(\omega) = R_{\text{eq}}\,I^2 = \frac{R_{\text{eq}}\,U^2}{R_{\text{eq}}^2 + \left(\omega L_{\text{eq}} - \dfrac{1}{\omega C_{\text{eq}}}\right)^2}$$
+
+            <p>Para que $P(\omega)$ sea <strong>máxima</strong>, el denominador debe ser mínimo, lo cual ocurre en la frecuencia angular de <strong>resonancia serie</strong> $\omega_0$ donde se anula la reactancia neta ($\omega_0 L_{\text{eq}} = \frac{1}{\omega_0 C_{\text{eq}}}$):</p>
+            $$\omega_0 = \frac{1}{\sqrt{L_{\text{eq}}\,C_{\text{eq}}}}$$
+
+            <p>Sustituimos $L_{\text{eq}} = 0{,}020\text{ H}$ y $C_{\text{eq}} = 40 \times 10^{-6}\text{ F}$:</p>
+            $$\omega_0 = \frac{1}{\sqrt{0{,}020 \cdot 40 \times 10^{-6}}} = \frac{1}{\sqrt{8 \times 10^{-7}}} = \frac{10^4}{\sqrt{80}} = 1118{,}034\text{ rad/s} \approx 1118{,}03\text{ rad/s}$$
+
+            <div class="box box-exam">
+              <div class="box-title">Errata tipográfica en el enunciado oficial</div>
+              <p>
+                El cálculo exacto da $\omega_0 = 1118{,}03\text{ rad/s}$, mientras que la opción d) impresa en el examen dice <code>1180,03 rad/s</code> (una transposición tipográfica de dígitos entre <code>1118</code> y <code>1180</code>). La hoja de soluciones oficial marca <strong>5-d)</strong>.
+              </p>
+            </div>
+
+            <div class="final-answer">Respuesta correcta: d) $1180{,}03\text{ rad/s}$ <em>(valor exacto: $1118{,}03\text{ rad/s}$)</em></div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            En un circuito RLC serie alimentado por una fuente de tensión ideal, la potencia activa disipada alcanza su máximo absoluto en resonancia ($\omega = \omega_0$), donde $|\underline{Z}|$ toma su mínimo valor $R_{\text{eq}}$ y la corriente es máxima. Recuerda además que los condensadores en <strong>serie</strong> se combinan mediante el inverso de la suma de inversos ($C_{\text{eq}} = 40\,\mu\text{F}$), nunca sumando sus capacidades ($50+200=250\,\mu\text{F}$ daría el distractor c) $447{,}21\text{ rad/s}$).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 21 ==================== -->
+      <section id="ej-21" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 21</span>
+          <h3>31/10/2025 · Pregunta 14</h3>
+          <span class="problem-points">Parcial Q1 2025-26 · 0,667 p.</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            El corrent consumit per una càrrega té un contingut harmònic del $3\%$. Quina és la resposta <strong>correcta</strong>?
+          </p>
+          <p>
+            a) Si es connecta un condensador en paral·lel es millorarà el factor de potència.<br />
+            b) Idealment s'hauria de millorar el THD fins a la unitat.<br />
+            c) El corrent té un tercer harmònic.<br />
+            d) La forma d'ona no es pot descriure per l'expressió $i(t) = I\cos(\omega t + \varphi)$.
+          </p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Interpretación conceptual de la distorsión armónica total ($\text{THD} \gt 0$). Contrastado con la hoja de soluciones oficial del examen parcial.</p>
+
+            <p>Que una corriente tenga un contenido armónico total $\text{THD}_i = 3\% \gt 0$ implica que existe al menos un armónico de orden $h \ge 2$ con amplitud no nula. Evaluamos cada opción:</p>
+            <ul>
+              <li><strong>a) Falsa:</strong> No sabemos si la componente fundamental de la carga es inductiva o capacitiva (ni siquiera si $\cos\varphi_1 \lt 1$); además, un condensador en paralelo no elimina los armónicos y puede incluso excitar resonancias armónicas y empeorar el factor de potencia.</li>
+              <li><strong>b) Falsa:</strong> El valor ideal del $\text{THD}$ es $0\%$ (onda puramente sinusoidal), nunca la unidad ($100\%$).</li>
+              <li><strong>c) Falsa:</strong> Saber que $\text{THD}_i = 3\%$ indica que hay armónicos de orden $h \ge 2$, pero no garantiza cuál en concreto (podría ser únicamente el 5.º armónico, el 7.º, etc., sin presencia del 3.º).</li>
+              <li><strong>d) Correcta:</strong> Una expresión del tipo $i(t) = I\cos(\omega t + \varphi)$ representa una sinusoide pura de una sola frecuencia ($\text{THD} = 0\%$). Al existir distorsión armónica ($\text{THD} = 3\% \ne 0$), la forma de onda es no sinusoidal y requiere una serie de Fourier con más de un término armónico.</li>
+            </ul>
+
+            <div class="final-answer">Respuesta correcta: d) La forma d'ona no es pot descriure per l'expressió $i(t) = I\cos(\omega t + \varphi)$.</div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            El $\text{THD}$ es un indicador global: solo nos dice que la señal se desvía de una sinusoide pura ($\text{THD} = 0 \iff \text{sinusoide pura}$), pero no especifica qué órdenes armónicos individuales están presentes ni el signo de la reactiva fundamental.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 22 ==================== -->
+      <section id="ej-22" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 22</span>
+          <h3>19/01/2026 · Pregunta 18</h3>
+          <span class="problem-points">Final Q1 2025-26 · 0,2 p.</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            Es coneix que el valor de tensió d'un dispositiu ve descrita per
+          </p>
+          $$u(t) = 10\cos(100\pi t) + 3\cos(300\pi t) + 0{,}5\cos(700\pi t)\text{ V}.$$
+          <p>
+            Quin és el valor eficaç de la tensió?
+          </p>
+          <p>
+            a) $7{,}07\text{ V}$<br />
+            b) $7{,}39\text{ V}$<br />
+            c) $10{,}45\text{ V}$<br />
+            d) $13{,}50\text{ V}$
+          </p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Teorema de Parseval para el valor eficaz de una señal periódica con múltiples armónicos. Contrastado con la hoja de soluciones oficial del examen final.</p>
+
+            <p>La forma de onda contiene tres armónicos de frecuencias distintas ($\omega_1 = 100\pi$, $\omega_3 = 300\pi$, $\omega_7 = 700\pi\text{ rad/s}$) con amplitudes $\hat{U}_1 = 10\text{ V}$, $\hat{U}_3 = 3\text{ V}$ y $\hat{U}_7 = 0{,}5\text{ V}$. La expresión simbólica del valor eficaz es:</p>
+            $$U_{\text{ef}} = \sqrt{U_1^2 + U_3^2 + U_7^2} = \sqrt{\frac{\hat{U}_1^2 + \hat{U}_3^2 + \hat{U}_7^2}{2}}$$
+
+            <p>Sustituyendo los valores del enunciado:</p>
+            $$U_{\text{ef}} = \sqrt{\frac{10^2 + 3^2 + 0{,}5^2}{2}} = \sqrt{\frac{100 + 9 + 0{,}25}{2}} = \sqrt{\frac{109{,}25}{2}} = \sqrt{54{,}625} = 7{,}3909\text{ V} \approx 7{,}39\text{ V}$$
+
+            <div class="final-answer">Respuesta correcta: b) $7{,}39\text{ V}$</div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            De nuevo aparecen los tres distractores clásicos: a) $7{,}07\text{ V} = 10/\sqrt{2}$ (solo fundamental), c) $10{,}45\text{ V} = \sqrt{10^2 + 3^2 + 0{,}5^2}$ (olvidar dividir por $\sqrt{2}$) y d) $13{,}50\text{ V} = 10 + 3 + 0{,}5$ (suma directa de amplitudes).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 23 ==================== -->
+      <section id="ej-23" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 23</span>
+          <h3>19/01/2026 · Pregunta 19</h3>
+          <span class="problem-points">Final Q1 2025-26 · 0,2 p.</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            Es coneix que el corrent consumit per un dispositiu connectat a una xarxa de $50\text{ Hz}$ ve descrit per la funció
+          </p>
+          $$i(t) = 10\cos(100\pi t) + 3\cos(300\pi t) + 0{,}5\cos(700\pi t)\text{ A}.$$
+          <p>
+            Quin és el contingut harmònic total (THD) del corrent?
+          </p>
+          <p>
+            a) $30{,}41\%$<br />
+            b) $35{,}00\%$<br />
+            c) $104{,}52\%$<br />
+            d) $135{,}00\%$
+          </p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Definición de la distorsión armónica total ($\text{THD}_i$). Contrastado con la hoja de soluciones oficial del examen final.</p>
+
+            <p>Para la red de $f_1 = 50\text{ Hz}$ ($\omega_1 = 100\pi\text{ rad/s}$), los armónicos de la corriente son $\hat{I}_1 = 10\text{ A}$ ($h=1$), $\hat{I}_3 = 3\text{ A}$ ($h=3$) y $\hat{I}_7 = 0{,}5\text{ A}$ ($h=7$). Aplicamos la fórmula del $\text{THD}_i$:</p>
+            $$\text{THD}_i = \frac{\sqrt{\hat{I}_3^2 + \hat{I}_7^2}}{\hat{I}_1}\cdot 100\%$$
+
+            <p>Sustituyendo los valores del enunciado:</p>
+            $$\text{THD}_i = \frac{\sqrt{3^2 + 0{,}5^2}}{10}\cdot 100\% = \frac{\sqrt{9 + 0{,}25}}{10}\cdot 100\% = \frac{\sqrt{9{,}25}}{10}\cdot 100\% = 30{,}4138\% \approx 30{,}41\%$$
+
+            <div class="final-answer">Respuesta correcta: a) $30{,}41\%$</div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Relacionando este ejercicio con el anterior (mismos coeficientes numéricos): observa que $I_{\text{ef}} = I_1\sqrt{1 + \text{THD}_i^2} = \frac{10}{\sqrt{2}}\sqrt{1 + 0{,}304138^2} = 7{,}0711 \cdot 1{,}04523 = 7{,}391\text{ A}$, comprobando la identidad fundamental entre valor eficaz total, fundamental y $\text{THD}$. El distractor c) $104{,}52\%$ corresponde precisamente a incluir erróneamente $\hat{I}_1^2$ dentro de la raíz del numerador ($\sqrt{10^2+3^2+0{,}5^2}/10$).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 24 ==================== -->
+      <section id="ej-24" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 24</span>
+          <h3>01/07/2026 · Pregunta 5</h3>
+          <span class="problem-points">Revaluación Q2 2025-26 · 0,4 p.</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            Determina el valor eficaç i la freqüència d'oscil·lació per a l'harmònic fonamental de la següent senyal periòdica del corrent:
+          </p>
+          $$i(t) = 4\cos(120\pi t - 1{,}24) + 2\cos(360\pi t - 0{,}31) + 3\cos(600\pi t)\text{ A}$$
+          <p>
+            a) $2{,}83\text{ A},\; 60\text{ Hz}$<br />
+            b) $1{,}41\text{ A},\; 60\text{ Hz}$<br />
+            c) $2{,}83\text{ A},\; 50\text{ Hz}$<br />
+            d) $1{,}41\text{ A},\; 50\text{ Hz}$
+          </p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Identificación de la componente fundamental en un desarrollo de Fourier y conversión de amplitud a valor eficaz y de pulsación angular $\omega_1$ a frecuencia $f_1$. Contrastado con la solución oficial del examen de revaluación.</p>
+
+            <p>En la serie periódica dada, las pulsaciones angulares presentes son $120\pi$, $360\pi = 3\cdot 120\pi$ y $600\pi = 5\cdot 120\pi\text{ rad/s}$. Por tanto, el máximo común divisor de las frecuencias (y término de menor frecuencia) es el <strong>armónico fundamental</strong>:</p>
+            $$i_1(t) = 4\cos(120\pi t - 1{,}24)\text{ A}$$
+
+            <p>Calculamos su valor eficaz $I_1$ a partir de su amplitud $\hat{I}_1 = 4\text{ A}$:</p>
+            $$I_1 = \frac{\hat{I}_1}{\sqrt{2}} = \frac{4}{\sqrt{2}} = 2\sqrt{2} = 2{,}8284\text{ A} \approx 2{,}83\text{ A}$$
+
+            <p>Calculamos su frecuencia de oscilación $f_1$ a partir de $\omega_1 = 2\pi f_1 = 120\pi\text{ rad/s}$:</p>
+            $$f_1 = \frac{\omega_1}{2\pi} = \frac{120\pi}{2\pi} = 60\text{ Hz}$$
+
+            <div class="final-answer">Respuesta correcta: a) $2{,}83\text{ A},\; 60\text{ Hz}$</div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            En Europa estamos acostumbrados a $100\pi t \leftrightarrow 50\text{ Hz}$, por lo que el distractor c) busca atrapar a quien asume automáticamente $50\text{ Hz}$ sin comprobar $\omega_1 / (2\pi)$. Aquí $\omega_1 = 120\pi\text{ rad/s}$ corresponde a una red de $60\text{ Hz}$ (como la norteamericana), y los otros dos términos son el 3.er armónico ($180\text{ Hz}$) y el 5.º armónico ($300\text{ Hz}$).
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

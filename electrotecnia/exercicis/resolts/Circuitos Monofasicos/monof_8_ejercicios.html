@@ -920,3 +920,618 @@
           </p>
         </div>
       </section>
+
+      <!-- ==================== EJERCICIO 10 ==================== -->
+      <section id="ej-10" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 10 — 30/10/2024 · Pregunta 5</h3>
+          <span class="problem-points">Parcial Q1 2024-25 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            5. En el circuit de la Figura 4 es connecta un condensador de $0{,}4\text{ F}$ en paral·lel a la càrrega inductiva
+            que consumeix $10\text{ kW}$ i $2\text{ kvar}$. Si la tensió de la font és $u(t) = 100\sqrt{2}\cos(t)\text{ V}$,
+            com canvia el factor de potència del conjunt respecte la càrrega, i quin és el valor del factor de potència del conjunt
+            després de connectar el condensador?
+          </p>
+          <figure>
+            <svg viewBox="0 0 340 135" width="320" aria-label="Circuito de la Figura 4 del parcial 30/10/2024">
+              <!-- Fuente u(t) -->
+              <circle cx="65" cy="68" r="17" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="58" y="65" font-size="13" fill="currentColor">+</text>
+              <text x="59" y="80" font-size="14" fill="currentColor">−</text>
+              <text x="20" y="73" font-size="13" fill="currentColor">u(t)</text>
+              <!-- Líneas de conexión -->
+              <polyline points="65,51 65,24 195,24" fill="none" stroke="currentColor" stroke-width="2" />
+              <polyline points="65,85 65,112 195,112" fill="none" stroke="currentColor" stroke-width="2" />
+              <!-- Condensador C en paralelo (punteado como añadido) -->
+              <circle cx="135" cy="24" r="3" fill="currentColor" />
+              <line x1="135" y1="24" x2="135" y2="63" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4,3" />
+              <line x1="122" y1="63" x2="148" y2="63" stroke="currentColor" stroke-width="2.2" />
+              <line x1="122" y1="73" x2="148" y2="73" stroke="currentColor" stroke-width="2.2" />
+              <line x1="135" y1="73" x2="135" y2="112" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4,3" />
+              <circle cx="135" cy="112" r="3" fill="currentColor" />
+              <text x="152" y="72" font-size="12" fill="currentColor">C</text>
+              <!-- Bloque Càrrega P, Q -->
+              <rect x="195" y="18" width="115" height="100" fill="#eef6fb" stroke="currentColor" stroke-width="1.8" />
+              <text x="226" y="62" font-size="13" font-weight="bold" fill="currentColor">Càrrega</text>
+              <text x="236" y="82" font-size="13" fill="currentColor">P, Q</text>
+            </svg>
+            <figcaption>Figura 4: Carga monofásica $P, Q$ alimentada por $u(t)$ a la que se conecta un condensador $C$ en paralelo.</figcaption>
+          </figure>
+          <ol type="a">
+            <li>$FP$ no canvia, $FP = 0{,}891$</li>
+            <li>$FP$ augmenta, $FP = 1$</li>
+            <li>$FP$ augmenta, $FP = 0{,}981$</li>
+            <li>$FP$ no canvia, $FP = 0{,}981$</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Balance de potencias (teorema de Boucherot) antes y después de conectar el condensador. Contrastado con la hoja de soluciones oficial del parcial (30/10/2024).</p>
+
+            <p><strong>1. Parámetros de la fuente y factor de potencia inicial:</strong></p>
+            <p>
+              De $u(t) = 100\sqrt{2}\cos(1\cdot t)\text{ V}$ leemos la tensión eficaz $U = 100\text{ V}$ y la pulsación angular $\omega = 1\text{ rad/s}$.
+              Con $P = 10\text{ kW} = 10\,000\text{ W}$ y $Q = +2\text{ kvar} = +2\,000\text{ var}$ (datos del enunciado), el factor de potencia inicial de la carga es:
+            </p>
+            $$FP_0 = \frac{P}{\sqrt{P^2 + Q^2}} = \frac{10}{\sqrt{10^2 + 2^2}} = \frac{10}{\sqrt{104}} = 0{,}9806 \approx 0{,}981\text{ (inductivo)}$$
+
+            <p><strong>2. Potencia reactiva del condensador y nuevo factor de potencia:</strong></p>
+            <p>Con $C = 0{,}4\text{ F}$, $\omega = 1\text{ rad/s}$ y $U = 100\text{ V}$:</p>
+            $$Q_C = -\omega C U^2 = -1 \cdot 0{,}4 \cdot 100^2 = -4\,000\text{ var} = -4\text{ kvar}$$
+            <p>Sumando potencias reactivas por Boucherot:</p>
+            $$Q_{\text{tot}} = Q + Q_C = +2 - 4 = -2\text{ kvar}$$
+            <p>El nuevo factor de potencia del conjunto resulta:</p>
+            $$FP_1 = \frac{P}{\sqrt{P^2 + Q_{\text{tot}}^2}} = \frac{10}{\sqrt{10^2 + (-2)^2}} = \frac{10}{\sqrt{104}} = 0{,}9806 \approx 0{,}981\text{ (capacitivo)}$$
+            <p>
+              El valor numérico del factor de potencia <strong>no cambia</strong> ($FP_1 = FP_0 = 0{,}981$), aunque su carácter pasa de inductivo a capacitivo por sobrecompensación exacta ($Q_C = -2Q$).
+            </p>
+
+            <div class="final-answer">
+              Opción correcta: <strong>d) $FP$ no canvia, $FP = 0{,}981$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Excelente pregunta conceptual sobre la <strong>sobrecompensación</strong>: instalar un condensador demasiado grande no siempre mejora el factor de potencia.
+            Aquí $|Q_C| = 4\text{ kvar}$ es exactamente el doble de $Q = 2\text{ kvar}$, por lo que el triángulo de potencias se refleja simétricamente respecto al eje real ($+2\text{ kvar} \to -2\text{ kvar}$),
+            dejando idénticos el módulo de la potencia aparente $S$, la corriente de línea $I$ y el valor de $FP = 0{,}981$.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 11 ==================== -->
+      <section id="ej-11" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 11 — 30/10/2024 · Pregunta 15</h3>
+          <span class="problem-points">Parcial Q1 2024-25 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            15. Una instal·lació monofàsica inductiva de $56\text{ kW}$ i $34\text{ kvar}$ està connectada a una xarxa ideal de $230\text{ V}$.
+            Si es vol millorar el factor de potència fins a $0{,}96$, quina ha de ser la potència reactiva del banc de condensadors a connectar en paral·lel?
+          </p>
+          <ol type="a">
+            <li>$-17{,}667\text{ kvar}$</li>
+            <li>$-11{,}333\text{ kvar}$</li>
+            <li>$-6{,}500\text{ kvar}$</li>
+            <li>$-14{,}250\text{ kvar}$</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Balance de potencias reactivas por el teorema de Boucherot ($Q_{\text{tot}} = Q + Q_C$). Contrastado con la hoja de soluciones oficial del parcial (30/10/2024).</p>
+
+            <p>
+              Datos del enunciado: $P = 56\text{ kW}$, $Q = +34\text{ kvar}$, factor de potencia objetivo $\cos\varphi' = 0{,}96\text{(i)}$.
+              Calculamos primero $\tan\varphi'$ a partir de $\cos\varphi' = 0{,}96$:
+            </p>
+            $$\sin\varphi' = \sqrt{1 - 0{,}96^2} = \sqrt{1 - 0{,}9216} = \sqrt{0{,}0784} = 0{,}28 \implies \tan\varphi' = \frac{0{,}28}{0{,}96} = \frac{7}{24} \approx 0{,}29167$$
+            <p>La potencia reactiva final deseada en el conjunto es:</p>
+            $$Q' = P\tan\varphi' = 56 \cdot \frac{7}{24} = \frac{49}{3} \approx 16{,}333\text{ kvar}$$
+            <p>Por el teorema de Boucherot ($Q' = Q + Q_C$), despejamos la potencia reactiva del banco de condensadores:</p>
+            $$Q_C = Q' - Q = 16{,}333 - 34 = -17{,}667\text{ kvar}$$
+
+            <div class="final-answer">
+              Opción correcta: <strong>a) $-17{,}667\text{ kvar}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            El signo negativo de $Q_C = -17{,}667\text{ kvar}$ refleja el convenio pasivo: un condensador <em>suministra</em> potencia reactiva inductiva (consume reactiva negativa).
+            Obsérvese también que la tensión de red ($230\text{ V}$) no interviene para calcular $Q_C$; solo sería necesaria si se pidiera la capacidad $C$ en microfaradios.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 12 ==================== -->
+      <section id="ej-12" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 12 — 09/04/2025 · Pregunta 8</h3>
+          <span class="problem-points">Parcial Q2 2024-25 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            8. Donat un dipol passiu format per una impedància inductiva $\underline{Z} = R + jX$ i un condensador en paral·lel,
+            quant val la reactància del condensador perquè el dipol tingui un comportament resistiu pur?
+          </p>
+          <ol type="a">
+            <li>$\dfrac{|\underline{Z}|^2}{X}$</li>
+            <li>$|\underline{Z}|$</li>
+            <li>$\dfrac{X^2}{R}$</li>
+            <li>$X$</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Condición de susceptancia total nula ($\text{Im}(\underline{Y}_{\text{eq}}) = 0$) en un circuito paralelo. Contrastado con la hoja de soluciones oficial del parcial (09/04/2025).</p>
+
+            <p>
+              La admitancia equivalente del paralelo entre $\underline{Z} = R + jX$ (con módulo al cuadrado $|\underline{Z}|^2 = R^2 + X^2$) y el condensador $\underline{Z}_C = -jX_C$ es:
+            </p>
+            $$\underline{Y}_{\text{eq}} = \frac{1}{\underline{Z}} + \frac{1}{-jX_C} = \frac{R - jX}{R^2 + X^2} + j\frac{1}{X_C} = \frac{R}{|\underline{Z}|^2} + j\left(\frac{1}{X_C} - \frac{X}{|\underline{Z}|^2}\right)$$
+            <p>
+              Para que el dipolo tenga un comportamiento resistiu pur ($\underline{Y}_{\text{eq}} \in \mathbb{R}$, equivalente a $\underline{Z}_{\text{eq}} \in \mathbb{R}$ y $\cos\varphi = 1$),
+              anulamos la parte imaginaria de $\underline{Y}_{\text{eq}}$:
+            </p>
+            $$\frac{1}{X_C} - \frac{X}{|\underline{Z}|^2} = 0 \implies X_C = \frac{|\underline{Z}|^2}{X}$$
+
+            <div class="final-answer">
+              Opción correcta: <strong>a) $\dfrac{|\underline{Z}|^2}{X}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Esta es la misma fórmula clave del Ejercicio 2a y del Ejercicio 3, escrita de forma compacta usando $|\underline{Z}|^2 = R^2 + X^2$.
+            Comprobación de caso límite: si $R = 0$ (bobina ideal), $|\underline{Z}|^2 = X^2$ y la fórmula se reduce a $X_C = X^2/X = X$ (resonancia paralelo $LC$ pura).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 13 ==================== -->
+      <section id="ej-13" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 13 — 09/04/2025 · Pregunta 15</h3>
+          <span class="problem-points">Parcial Q2 2024-25 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            15. Una càrrega formada per una resistència, una bobina i un condensador està alimentada per una font sinusoidal.
+            Quina de les següents frases és <strong>certa</strong>?
+          </p>
+          <ol type="a">
+            <li>El factor de potència de la càrrega no pot ser unitari.</li>
+            <li>La potència instantània consumida per la càrrega és pulsant i té la mateixa freqüència que la tensió i intensitat de la font.</li>
+            <li>La potència promig pot ser nul·la.</li>
+            <li>Cap de les anteriors.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Análisis conceptual de potencia instantánea, potencia activa y resonancia en circuitos $RLC$ en RPS. Contrastado con la hoja de soluciones oficial del parcial (09/04/2025).</p>
+
+            <ul>
+              <li>
+                <strong>a) Falsa:</strong> Al disponer simultáneamente de bobina ($Q_L \gt 0$) y condensador ($Q_C \lt 0$), sus potencias reactivas tienen signos opuestos y pueden compensarse exactamente ($Q_{\text{tot}} = Q_L + Q_C = 0$, condición de resonancia), logrando $\cos\varphi = 1$.
+              </li>
+              <li>
+                <strong>b) Falsa:</strong> En régimen permanente sinusoidal de frecuencia $f$ ($\omega = 2\pi f$), la potencia instantánea viene dada por:
+                $$p(t) = u(t)\,i(t) = P + S\cos(2\omega t - \varphi)$$
+                Es pulsant, pero oscila al <strong>doble</strong> de la frecuencia de la fuente ($2f$, es decir, $100\text{ Hz}$ para una red de $50\text{ Hz}$), no a la misma frecuencia $f$.
+              </li>
+              <li>
+                <strong>c) Falsa:</strong> En una carga $RLC$ alimentada por una fuente sinusoidal no nula, la resistencia disipa una potencia activa $P = I_R^2 R \gt 0$ (salvo que un tanque $LC$ paralelo ideal en serie con $R$ bloquee totalmente el paso de corriente, caso degenerado de resonancia ideal; en la práctica habitual de cargas $RLC$ estándar con tensión aplicada sobre $R$, la potencia promedio $P$ es estrictamente positiva).
+              </li>
+              <li>
+                <strong>d) Correcta:</strong> Al ser falsas las tres afirmaciones anteriores, la opción válida es <em>Cap de les anteriors</em>.
+              </li>
+            </ul>
+
+            <div class="final-answer">
+              Opción correcta: <strong>d) Cap de les anteriors.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Dos conceptos básicos que conviene retener sin dudar: (1) la potencia instantánea monofásica siempre pulsa a <strong>$2f$</strong> (nunca a $f$), y (2) la presencia conjunta de $L$ y $C$
+            permite siempre alcanzar $\cos\varphi = 1$ a la frecuencia de resonancia adecuada.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 14 ==================== -->
+      <section id="ej-14" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 14 — 05/06/2025 · Pregunta 8</h3>
+          <span class="problem-points">Final Q2 2024-25 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            8. Tenim una càrrega resistiva connectada a una font de tensió. Quina de les següents afirmacions és <strong>certa</strong>?
+          </p>
+          <ol type="a">
+            <li>Si es doble la tensió, es doble la potència activa consumida per càrrega.</li>
+            <li>Si es doble el valor de la resistència de la càrrega, es doble la potència activa consumida.</li>
+            <li>Si es doblen els valors de la tensió i de la resistència de la càrrega, la potència activa es manté igual.</li>
+            <li>Cap de les anteriors és certa.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Evaluación de la ley de Joule / potencia activa en una resistencia sometida a una tensión eficaz $U$. Contrastado con la hoja de soluciones oficial del final (05/06/2025).</p>
+
+            <p>Para una carga resistiva pura de resistencia $R$ conectada a una fuente de tensión de valor eficaz $U$, la potencia activa consumida es:</p>
+            $$P = \frac{U^2}{R}$$
+            <p>Evaluamos cada una de las tres afirmaciones:</p>
+            <ul>
+              <li><strong>a) Falsa:</strong> Si $U' = 2U$ manteniendo $R$: $P' = \dfrac{(2U)^2}{R} = 4\,\dfrac{U^2}{R} = 4P$ (se cuadruplica, no se duplica).</li>
+              <li><strong>b) Falsa:</strong> Si $R' = 2R$ manteniendo $U$: $P' = \dfrac{U^2}{2R} = \dfrac{1}{2}P$ (se reduce a la mitad, no se duplica).</li>
+              <li><strong>c) Falsa:</strong> Si $U' = 2U$ y $R' = 2R$: $P' = \dfrac{(2U)^2}{2R} = \dfrac{4U^2}{2R} = 2\,\dfrac{U^2}{R} = 2P$ (se duplica, no se mantiene igual).</li>
+            </ul>
+            <p>Por tanto, ninguna de las afirmaciones a), b) o c) es cierta.</p>
+
+            <div class="final-answer">
+              Opción correcta: <strong>d) Cap de les anteriors és certa.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            La dependencia cuadrática con la tensión ($P \propto U^2$) es una propiedad crítica en redes eléctricas: igual que la potencia de una resistencia crece con $U^2$,
+            la potencia reactiva de un condensador ($Q_C = -\omega C U^2$) también es proporcional al cuadrado de la tensión. Una caída de tensión del $10\%$ reduce en casi un $19\%$ la potencia reactiva que aporta una batería de condensadores.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 15 ==================== -->
+      <section id="ej-15" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 15 — 31/10/2025 · Pregunta 4</h3>
+          <span class="problem-points">Parcial Q1 2025-26 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            4. Una càrrega alimentada amb una font de tensió alterna de valor eficaç $U$ i freqüència $\omega$, consumeix un corrent $I_L$
+            amb un factor de potència $\cos\varphi = 0{,}6\text{(i)}$. Quan es connecta un condensador en paral·lel, el corrent consumit pel conjunt
+            es redueix en $0{,}625$ vegades el corrent consumit per la càrrega. Determina el valor de la capacitat del condensador.
+          </p>
+          <ol type="a">
+            <li>$0{,}625\,\dfrac{I_L}{\omega U}$</li>
+            <li>$\dfrac{I_L}{\omega U}$</li>
+            <li>$0{,}5\,\dfrac{I_L}{\omega U}$</li>
+            <li>$\dfrac{I_L}{U}$</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Descomposición fasorial de la corriente en componente activa y reactiva (1.ª Ley de Kirchhoff en paralelo). Contrastado con la hoja de soluciones oficial del parcial (31/10/2025).</p>
+
+            <p>
+              Tomando la tensión de alimentación como referencia de fase ($\underline{U} = U\angle 0^\circ$), la corriente de la carga inductiva con $\cos\varphi = 0{,}6\text{(i)}$
+              ($\sin\varphi = \sqrt{1 - 0{,}6^2} = 0{,}8$) se descompone en componente activa (en fase) y componente reactiva inductiva (en cuadratura retrasada):
+            </p>
+            $$\underline{I}_L = I_L(\cos\varphi - j\sin\varphi) = 0{,}6\,I_L - j\,0{,}8\,I_L$$
+            <p>
+              Al conectar un condensador de capacidad $C$ en paralelo con la carga, este absorbe una corriente puramente capacitiva (adelantada $90^\circ$ respecto a $\underline{U}$):
+            </p>
+            $$\underline{I}_C = j\omega C U = j I_C, \qquad \text{donde } I_C = \omega C U$$
+            <p>Por la 1.ª Ley de Kirchhoff (LKC), la corriente total del conjunto es:</p>
+            $$\underline{I}_{\text{tot}} = \underline{I}_L + \underline{I}_C = 0{,}6\,I_L + j(I_C - 0{,}8\,I_L)$$
+            <p>
+              Imponemos la condición del enunciado de que el módulo de la corriente total se reduce hasta ser $0{,}625$ veces el corriente original ($I_{\text{tot}} = 0{,}625\,I_L$):
+            </p>
+            $$I_{\text{tot}}^2 = (0{,}6\,I_L)^2 + (0{,}8\,I_L - I_C)^2 = (0{,}625\,I_L)^2$$
+            $$(0{,}8\,I_L - I_C)^2 = (0{,}625^2 - 0{,}6^2)\,I_L^2 = (0{,}390625 - 0{,}36)\,I_L^2 = 0{,}030625\,I_L^2$$
+            <p>Extrayendo la raíz cuadrada ($\sqrt{0{,}030625} = 0{,}175$):</p>
+            $$0{,}8\,I_L - I_C = \pm 0{,}175\,I_L \implies I_C = (0{,}8 - 0{,}175)\,I_L = 0{,}625\,I_L \quad (\text{o } 0{,}975\,I_L \text{ en sobrecompensación})$$
+            <p>
+              Tomando la solución de menor capacidad (subcompensación, aún inductiva), despejamos $C$ de $I_C = \omega C U$:
+            </p>
+            $$\omega C U = 0{,}625\,I_L \implies C = 0{,}625\,\frac{I_L}{\omega U}$$
+
+            <div class="final-answer">
+              Opción correcta: <strong>a) $0{,}625\,\dfrac{I_L}{\omega U}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Al conectar un condensador en paralelo, la componente activa $I_a = 0{,}6\,I_L$ permanece invariable (el valor mínimo absoluto posible de corriente sería $I_{\text{mín}} = 0{,}6\,I_L$ a $\cos\varphi' = 1$).
+            Aquí $I_{\text{tot}} = 0{,}625\,I_L$ está muy cerca de ese mínimo, correspondiendo a un factor de potencia mejorado $\cos\varphi' = \frac{0{,}6}{0{,}625} = 0{,}96\text{(i)}$.
+            Nótese además que la opción d) se descarta inmediatamente por dimensiones ($I_L/U$ tiene unidades de $\text{S}$, no de $\text{F}$).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 16 ==================== -->
+      <section id="ej-16" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 16 — 31/10/2025 · Pregunta 8</h3>
+          <span class="problem-points">Parcial Q1 2025-26 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            8. Donat el circuit de la Figura 5, amb els paràmetres $\underline{U} = 10\angle 10^\circ\text{ V}$, $R = 1\,\Omega$,
+            $\underline{Z} = 2 + j4\,\Omega$, quin és el valor de la impedància $\underline{Z}_c$ que s'ha de connectar en paral·lel amb la càrrega $\underline{Z}$
+            perquè el factor de potència consumit pel conjunt dels elements passius sigui unitari?
+          </p>
+          <figure>
+            <svg viewBox="0 0 360 155" width="340" aria-label="Circuito de la Figura 5 del parcial 31/10/2025">
+              <!-- Fuente U -->
+              <circle cx="55" cy="85" r="17" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M 46 85 Q 50.5 76 55 85 T 64 85" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="22" y="90" font-size="14" fill="currentColor"><tspan text-decoration="underline">U</tspan></text>
+              <text x="41" y="64" font-size="13" fill="currentColor">+</text>
+              <!-- Resistencia R en serie -->
+              <polyline points="55,68 55,32 95,32" fill="none" stroke="currentColor" stroke-width="2" />
+              <rect x="95" y="23" width="44" height="18" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="112" y="16" font-size="13" fill="currentColor">R</text>
+              <line x1="139" y1="32" x2="215" y2="32" stroke="currentColor" stroke-width="2" />
+              <!-- Rama Z -->
+              <circle cx="180" cy="32" r="3" fill="currentColor" />
+              <line x1="180" y1="32" x2="180" y2="62" stroke="currentColor" stroke-width="2" />
+              <rect x="170" y="62" width="20" height="46" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="196" y="90" font-size="13" fill="currentColor"><tspan text-decoration="underline">Z</tspan></text>
+              <line x1="180" y1="108" x2="180" y2="135" stroke="currentColor" stroke-width="2" />
+              <circle cx="180" cy="135" r="3" fill="currentColor" />
+              <!-- Interruptor superior y rama Zc -->
+              <circle cx="215" cy="32" r="2.2" fill="currentColor" />
+              <line x1="215" y1="32" x2="236" y2="22" stroke="currentColor" stroke-width="2" />
+              <circle cx="240" cy="32" r="2.2" fill="currentColor" />
+              <polyline points="240,32 275,32 275,62" fill="none" stroke="currentColor" stroke-width="2" />
+              <rect x="265" y="62" width="20" height="46" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="292" y="90" font-size="13" fill="currentColor"><tspan text-decoration="underline">Z</tspan>_c</text>
+              <polyline points="275,108 275,135 240,135" fill="none" stroke="currentColor" stroke-width="2" />
+              <!-- Interruptor inferior -->
+              <circle cx="240" cy="135" r="2.2" fill="currentColor" />
+              <line x1="215" y1="135" x2="236" y2="125" stroke="currentColor" stroke-width="2" />
+              <circle cx="215" cy="135" r="2.2" fill="currentColor" />
+              <!-- Línea inferior -->
+              <polyline points="55,102 55,135 215,135" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <figcaption>Figura 5: Resistencia serie $R$ seguida de la carga $\underline{Z}$ con una impedancia compensadora $\underline{Z}_c$ en paralelo.</figcaption>
+          </figure>
+          <ol type="a">
+            <li>$\underline{Z}_c = -j4\,\Omega$</li>
+            <li>$\underline{Z}_c = -j5\,\Omega$</li>
+            <li>$\underline{Z}_c = -2 + j4\,\Omega$</li>
+            <li>$\underline{Z}_c = -j2\,\Omega$</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Impedancia equivalente total del conjunto pasivo ($\text{Im}(\underline{Z}_{\text{eq}}) = 0$). Contrastado con la hoja de soluciones oficial del parcial (31/10/2025).</p>
+
+            <p>
+              La impedancia equivalente total vista por la fuente $\underline{U}$ es:
+            </p>
+            $$\underline{Z}_{\text{eq}} = R + (\underline{Z} \parallel \underline{Z}_c)$$
+            <p>
+              Como la resistencia serie $R = 1\,\Omega$ es puramente real ($\text{Im}(R) = 0$), la parte imaginaria de $\underline{Z}_{\text{eq}}$ coincide exactamente
+              con la parte imaginaria del paralelo $\underline{Z} \parallel \underline{Z}_c$. Por tanto, para que el factor de potencia del conjunto sea unitario
+              ($\text{Im}(\underline{Z}_{\text{eq}}) = 0$), basta con anular la susceptancia del paralelo $\underline{Z} \parallel \underline{Z}_c$:
+            </p>
+            $$\underline{Y}_{\text{par}} = \frac{1}{\underline{Z}} + \frac{1}{\underline{Z}_c} = \frac{1}{R_Z + jX_Z} + \frac{1}{-jX_c} = \frac{R_Z}{R_Z^2 + X_Z^2} + j\left(\frac{1}{X_c} - \frac{X_Z}{R_Z^2 + X_Z^2}\right)$$
+            <p>Sustituyendo los datos de $\underline{Z} = 2 + j4\,\Omega$ ($R_Z = 2\,\Omega$, $X_Z = 4\,\Omega$) e igualando a cero la parte imaginaria:</p>
+            $$X_c = \frac{R_Z^2 + X_Z^2}{X_Z} = \frac{2^2 + 4^2}{4} = \frac{4 + 16}{4} = \frac{20}{4} = 5\,\Omega$$
+            <p>Al ser un elemento capacitivo puro, su impedancia es $\underline{Z}_c = -jX_c = -j5\,\Omega$.</p>
+            <p><em>Comprobación directa:</em></p>
+            $$\underline{Z} \parallel \underline{Z}_c = \frac{(2 + j4)(-j5)}{2 + j4 - j5} = \frac{20 - j10}{2 - j1} = \frac{10(2 - j1)}{2 - j1} = 10\,\Omega \implies \underline{Z}_{\text{eq}} = 1 + 10 = 11\,\Omega \in \mathbb{R}$$
+
+            <div class="final-answer">
+              Opción correcta: <strong>b) $\underline{Z}_c = -j5\,\Omega$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            La clave de este ejercicio es advertir que una <strong>resistencia pura en serie</strong> ($R = 1\,\Omega$) no aporta potencia reactiva ($Q_R = 0$),
+            por lo que no modifica en absoluto el valor del condensador necesario para compensar $\underline{Z}$ hasta $\cos\varphi = 1$ (aunque sí cambia la tensión aplicada sobre $\underline{Z}$ y la corriente total).
+            En cambio, si en serie hubiera una reactancia inductiva $jX_{\text{lín}}$, sí habría que tenerla en cuenta en el balance reactivo global.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 17 ==================== -->
+      <section id="ej-17" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 17 — 19/01/2026 · Pregunta 6</h3>
+          <span class="problem-points">Final Q1 2025-26 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            6. Les càrregues connectades a una instal·lació monofàsica de $230\text{ V}$, $50\text{ Hz}$ es detallen a la Taula 1.
+            Si es millora el factor de potència, quin és el corrent mínim que pot consumir la instal·lació?
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Càrrega</th>
+                  <th>Potència</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>$20\text{ kW}$, $10\text{ kvar}$</td></tr>
+                <tr><td>2</td><td>$10\text{ kW}$, $\cos\varphi = 0{,}9\text{(i)}$</td></tr>
+                <tr><td>3</td><td>$15\text{ kVA}$, $\cos\varphi = 1$</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol type="a">
+            <li>$163{,}91\text{ A}$</li>
+            <li>$195{,}65\text{ A}$</li>
+            <li>$207{,}83\text{ A}$</li>
+            <li>$213{,}24\text{ A}$</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Teorema de Boucherot para la potencia activa total y condición de corriente mínima ($\cos\varphi' = 1$). Contrastado con la hoja de soluciones oficial del final (19/01/2026).</p>
+
+            <p><strong>1. Potencia activa total de la instalación:</strong></p>
+            <p>Extraemos la potencia activa de cada una de las tres cargas de la Taula 1:</p>
+            <ul>
+              <li>Carga 1: $P_1 = 20\text{ kW}$ (dato directo).</li>
+              <li>Carga 2: $P_2 = 10\text{ kW}$ (dato directo; $\cos\varphi = 0{,}9\text{(i)}$ solo afecta a $Q_2$).</li>
+              <li>Carga 3: $S_3 = 15\text{ kVA}$ con $\cos\varphi_3 = 1 \implies P_3 = S_3 \cos\varphi_3 = 15 \cdot 1 = 15\text{ kW}$.</li>
+            </ul>
+            <p>Por el teorema de Boucherot, la potencia activa total consumida por la instalación es:</p>
+            $$P_{\text{tot}} = P_1 + P_2 + P_3 = 20 + 10 + 15 = 45\text{ kW} = 45\,000\text{ W}$$
+
+            <p><strong>2. Corriente mínima al compensar el factor de potencia:</strong></p>
+            <p>
+              La relación entre potencia activa, tensión y corriente es $P_{\text{tot}} = U\,I\,\cos\varphi'$, luego $I = \dfrac{P_{\text{tot}}}{U\cos\varphi'}$.
+              El corriente mínimo se alcanza cuando se compensa completamente la potencia reactiva ($\cos\varphi' = 1$, $Q_{\text{tot}}' = 0$). Con $U = 230\text{ V}$:
+            </p>
+            $$I_{\text{mín}} = \frac{P_{\text{tot}}}{U} = \frac{45\,000}{230} = 195{,}65\text{ A}$$
+
+            <div class="final-answer">
+              Opción correcta: <strong>b) $195{,}65\text{ A}$</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            No es necesario calcular las potencias reactivas $Q_1$ ni $Q_2$ para hallar la corriente mínima tras la compensación:
+            un banco de condensadores ideales en paralelo no altera $P_{\text{tot}}$ y permite llevar $Q_{\text{tot}}'$ hasta $0$, haciendo que $S_{\text{mín}} = P_{\text{tot}}$ e $I_{\text{mín}} = P_{\text{tot}}/U$.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 18 ==================== -->
+      <section id="ej-18" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio</span>
+          <h3>Ejercicio 18 — 09/04/2026 · Pregunta 11</h3>
+          <span class="problem-points">Parcial Q2 2025-26 · Test</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>
+            11. Un motor elèctric connectat a una xarxa de $230\text{ V}$, $50\text{ Hz}$ absorbeix una potència $8\text{ kW}$
+            amb un factor de potència $0{,}7$ inductiu. Es connecta un condensador de $0{,}35\text{ mF}$ en paral·lel amb el motor.
+            Respecte al factor de potència...
+          </p>
+          <ol type="a">
+            <li>empitjora i ara val $0{,}50$.</li>
+            <li>millora i ara val $0{,}74$.</li>
+            <li>millora i ara val $0{,}96$.</li>
+            <li>no millora, perquè cal connectar el condensador en sèrie.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Solución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Balance de potencias reactivas (teorema de Boucherot) y cálculo del nuevo factor de potencia. Contrastado con la hoja de soluciones oficial del parcial (09/04/2026).</p>
+
+            <p><strong>1. Potencia reactiva del motor:</strong></p>
+            <p>
+              Con los datos del enunciado ($P = 8\text{ kW} = 8\,000\text{ W}$ y $\cos\varphi = 0{,}7\text{(i)}$), calculamos $\varphi = \arccos(0{,}7) = 45{,}573^\circ$ y $\tan\varphi = 1{,}0202$:
+            </p>
+            $$Q = P\tan\varphi = 8\,000 \cdot 1{,}0202 = +8\,161{,}63\text{ var}$$
+
+            <p><strong>2. Potencia reactiva del condensador en paralelo:</strong></p>
+            <p>
+              Convertimos la capacidad a faradios: $C = 0{,}35\text{ mF} = 0{,}35 \cdot 10^{-3}\text{ F} = 350\,\mu\text{F}$.
+              Con $U = 230\text{ V}$ y $f = 50\text{ Hz}$ ($\omega = 2\pi f = 100\pi\text{ rad/s}$):
+            </p>
+            $$Q_C = -\omega C U^2 = -2\pi \cdot 50 \cdot 0{,}35 \cdot 10^{-3} \cdot 230^2 = -5\,816{,}66\text{ var}$$
+
+            <p><strong>3. Nuevo balance de potencias y factor de potencia:</strong></p>
+            <p>Por el teorema de Boucherot ($P_{\text{tot}} = P = 8\,000\text{ W}$):</p>
+            $$Q_{\text{tot}} = Q + Q_C = 8\,161{,}63 - 5\,816{,}66 = +2\,344{,}97\text{ var}$$
+            $$S_{\text{tot}} = \sqrt{P_{\text{tot}}^2 + Q_{\text{tot}}^2} = \sqrt{8\,000^2 + 2\,344{,}97^2} = 8\,336{,}60\text{ VA}$$
+            $$\cos\varphi' = \frac{P_{\text{tot}}}{S_{\text{tot}}} = \frac{8\,000}{8\,336{,}60} = 0{,}9596 \approx 0{,}96\text{(i)}$$
+            <p>El factor de potencia mejora notablemente desde $0{,}70$ hasta $0{,}96$ (inductivo).</p>
+
+            <div class="final-answer">
+              Opción correcta: <strong>c) millora i ara val $0{,}96$.</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>
+            Atención al prefijo de unidad: el enunciado da $0{,}35\text{ mF}$ (<strong>milifaradios</strong>, $10^{-3}\text{ F}$), equivalente a $350\,\mu\text{F}$.
+            En compensación de motores inductivos, los condensadores se conectan siempre en <strong>paralelo</strong> (nunca en serie, lo que descarta d)) para suministrar localmente la energía reactiva sin alterar la tensión nominal aplicada al motor.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

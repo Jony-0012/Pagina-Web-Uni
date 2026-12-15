@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen de Reavaluació 2024-2025 Q2 (03.07.2025) — Termodinàmica · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TERMODINÀMICA · REAVALUACIÓ</span>
+      <h2>Reavaluació<br/>2024-2025 Q2</h2>
+      <p>03.07.2025 · Enunciats originals + Solució pas a pas</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#prob-1">Problema 1 — Bombona de propà</a></li>
+      <li><a href="#prob-1-sol">↳ Resolució Problema 1</a></li>
+      <li><a href="#prob-2">Problema 2 — Cogeneració i combustió</a></li>
+      <li><a href="#prob-2-sol">↳ Resolució Problema 2</a></li>
+      <li><a href="#prob-3">Problema 3 — Refrigeració NH₃ i torre</a></li>
+      <li><a href="#prob-3-sol">↳ Resolució Problema 3</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Termodinàmica 240052 · Reavaluació Resolta</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Examen de Reavaluació — 2024-2025 Q2 (03.07.2025)</h1>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatòria</strong>3 de juliol de 2025 (Q2)</div>
+          <div class="exam-info-item"><strong>Assignatura</strong>Termodinàmica (240052)</div>
+          <div class="exam-info-item"><strong>Durada</strong>1 h per bloc (3 problemes)</div>
+          <div class="exam-info-item"><strong>Contrast oficial</strong>Solucionaris Excel / EES del PDF</div>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           PROBLEMA 1
+           ============================================================ -->
+      <section id="prob-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Problema 1</span>
+          <h3>Ompliment i buidat isotèrmic d’una bombona de propà</h3>
+          <span class="problem-points">10 punts · 03.07.2025</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat original</div>
+          <p>En un procés industrial d’ompliment de bombones de propà, cada bombona de $5\text{ litres}$ de capacitat es connecta al tanc d’emmagatzematge que es troba a $10\text{ bar}$ en estat d’equilibri líquid-vapor (vegeu figura).</p>
+
+          <figure>
+            <svg viewBox="0 0 680 230" width="100%" style="max-width:640px;display:block;margin:0 auto;" aria-label="Esquema d'ompliment i buidat de la bombona de propà">
+              <!-- Tanc d'emmagatzematge -->
+              <ellipse cx="140" cy="40" rx="85" ry="16" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+              <path d="M55,40 L55,120 A85,16 0 0,0 225,120 L225,40" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+              <ellipse cx="140" cy="40" rx="85" ry="16" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+              <text x="140" y="78" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Tanc de propà</text>
+              <text x="140" y="98" text-anchor="middle" font-size="12" fill="#1e293b">Equilibri l-v, 10 bar</text>
+
+              <!-- Conducte i vàlvula de pas -->
+              <polyline points="140,136 140,185 315,185 315,148" fill="none" stroke="#1e293b" stroke-width="2"/>
+              <polygon points="311,152 319,152 315,143" fill="#1e293b"/>
+              <text x="132" y="166" text-anchor="end" font-size="11" fill="#334155">líq. sat.</text>
+
+              <!-- Vàlvula -->
+              <circle cx="225" cy="185" r="7" fill="#0f172a"/>
+              <line x1="225" y1="178" x2="225" y2="168" stroke="#0f172a" stroke-width="2"/>
+              <ellipse cx="225" cy="166" rx="12" ry="4" fill="none" stroke="#0f172a" stroke-width="2"/>
+              <text x="225" y="206" text-anchor="middle" font-size="11" fill="#334155">vàlvula de pas</text>
+
+              <!-- Bombona (ompliment) -->
+              <rect x="295" y="92" width="40" height="48" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+              <rect x="307" y="82" width="16" height="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.3"/>
+              <line x1="295" y1="106" x2="335" y2="106" stroke="#334155" stroke-width="1"/>
+              <line x1="295" y1="128" x2="335" y2="128" stroke="#334155" stroke-width="1"/>
+              <text x="345" y="108" font-size="13" font-weight="600" fill="#0f172a">Bombona</text>
+              <text x="345" y="124" font-size="11" fill="#334155">Capacitat: 5 L</text>
+
+              <!-- Separador vertical -->
+              <line x1="435" y1="25" x2="435" y2="210" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+              <!-- Ús domèstic: Bombona -> Estufa -->
+              <rect x="462" y="112" width="48" height="62" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+              <rect x="476" y="100" width="20" height="12" fill="#e2e8f0" stroke="#334155" stroke-width="1.3"/>
+              <line x1="462" y1="130" x2="510" y2="130" stroke="#334155" stroke-width="1"/>
+              <line x1="462" y1="158" x2="510" y2="158" stroke="#334155" stroke-width="1"/>
+              <text x="486" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Bombona</text>
+
+              <!-- Conducte cap a l'estufa -->
+              <line x1="486" y1="100" x2="486" y2="85" stroke="#1e293b" stroke-width="2"/>
+              <line x1="486" y1="85" x2="592" y2="85" stroke="#1e293b" stroke-width="2"/>
+              <polygon points="588,81 588,89 596,85" fill="#1e293b"/>
+              <text x="542" y="77" text-anchor="middle" font-size="11" fill="#334155">1 bar · 0,3 kg/h</text>
+
+              <!-- Cremador / Estufa -->
+              <rect x="598" y="80" width="52" height="10" rx="2" fill="#334155"/>
+              <path d="M608,77 Q612,62 616,77 M620,77 Q624,58 628,77 M632,77 Q636,62 640,77" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+              <text x="624" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Estufa</text>
+              <text x="556" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Ús domèstic (buidat)</text>
+            </svg>
+            <figcaption>Esquema reproduït de l’enunciat: procés industrial d’ompliment (esquerra) i ús domèstic de buidat a l’estufa (dreta).</figcaption>
+          </figure>
+
+          <p>Inicialment, la bombona es troba a $100\text{ kPa}$ i $22^\circ\text{C}$. Fent servir una vàlvula de pas a la part inferior del tanc, es deixa passar líquid saturat a la bombona. L’ompliment continua sense canvi de temperatura dins de la bombona i fins que el líquid ocupa $80\%$ del volum de la bombona. Per la seva mida, es pot suposar que l’estat termodinàmic no canvia al tanc durant el procés. Determineu:</p>
+          <ol>
+            <li>El títol final del propà dins de la bombona. <strong>[2 punts]</strong></li>
+            <li>La calor intercanviada per bombona amb l’entorn. <strong>[2 punts]</strong></li>
+            <li>El treball perdut en el procés d’ompliment si l’entorn es troba a $15^\circ\text{C}$. <strong>[2 punts]</strong></li>
+          </ol>
+
+          <p>Ara considereu l’ús domèstic d’una bombona plena (vegeu figura a la dreta). Se sap que en una estufa de gas el flux màssic de propà és $0{,}3\text{ kg/h}$ i que el propà surt de la bombona a $1\text{ bar}$. Se suposa que aquest procés de buidat és isotèrmic. La bombona es considera buida quan tot el seu contingut líquid s’hagi evaporat. Determineu:</p>
+          <ol start="4">
+            <li>El temps màxim d’ús de la bombona. <strong>[2 punts]</strong></li>
+            <li>La calor total intercanviada per la bombona i el treball perdut durant aquest temps si la temperatura ambiental a la cuina és $25^\circ\text{C}$. <strong>[2 punts]</strong></li>
+          </ol>
+        </div>
+
+        <div id="prob-1-sol" class="solution-body">
+          <div class="block-label">Resolució pas a pas</div>
+
+          <p><strong>Mètode (oficial ETSEIB):</strong> Sistema obert en règim <em>no estacionari</em> (estat uniforme, flux uniforme). Es segueix l’esquelet de 4 passos: (1) definició del volum de control (interior rígid de la bombona, $W = 0$) i dels estats, (2) determinació de propietats del propà a partir de les taules oficials, (3) balanços integrats de massa, 1r Principi i 2n Principi (entropia generada i treball perdut $W_{\text{perd}} = T_0 \Delta S_{\text{uni}}$), i (4) verificació física. Resultats contrastats amb el <strong>solucionari oficial en Excel</strong> inclòs a la pàgina 2 del PDF.</p>
+
+          <p><strong>Conveni de signes:</strong> $Q \gt 0$ calor que <em>entra</em> al volum de control (bombona); $W = 0$ perquè el dipòsit és rígid ($V = 5\text{ L} = 0{,}005\text{ m}^3 = \text{const.}$).</p>
+
+          <h4>Taula resum d’estats del propà (taules oficials / solucionari Excel)</h4>
+          <p>Fixem els 5 estats termodinàmics que intervenen a l’ompliment i al buidat (tots determinats per 2 propietats independents; a $T = 22^\circ\text{C}$ la pressió de saturació del propà és $p_{\text{sat}}(22^\circ\text{C}) = 8{,}814\text{ bar}$):</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Estat</th>
+                <th>Descripció</th>
+                <th>$p$ [bar]</th>
+                <th>$T$ [$^\circ\text{C}$]</th>
+                <th>$x$</th>
+                <th>$v$ [$\text{m}^3/\text{kg}$]</th>
+                <th>$u$ [kJ/kg]</th>
+                <th>$h$ [kJ/kg]</th>
+                <th>$s$ [$\text{kJ/(kg}\cdot\text{K)}$]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>e</strong></td>
+                <td>Conducte d’ompliment (líq. sat.)</td>
+                <td>$10{,}00$</td>
+                <td>$26{,}9$</td>
+                <td>$0$</td>
+                <td>—</td>
+                <td>—</td>
+                <td>$270{,}41$</td>
+                <td>$1{,}2421$</td>
+              </tr>
+              <tr>
+                <td><strong>i</strong></td>
+                <td>Bombona inicial (vapor sobreesc.)</td>
+                <td>$1{,}00$</td>
+                <td>$22{,}0$</td>
+                <td>—</td>
+                <td>$0{,}54734$</td>
+                <td>$570{,}60$</td>
+                <td>$625{,}34$</td>
+                <td>$2{,}8301$</td>
+              </tr>
+              <tr>
+                <td><strong>f</strong></td>
+                <td>Bombona plena (equilibri l-v)</td>
+                <td>$8{,}814$</td>
+                <td>$22{,}0$</td>
+                <td>$0{,}00950$</td>
+                <td>$0{,}002491$</td>
+                <td>$258{,}04$</td>
+                <td>—</td>
+                <td>$1{,}2088$</td>
+              </tr>
+              <tr>
+                <td><strong>g</strong></td>
+                <td>Bombona buida (vapor saturat)</td>
+                <td>$8{,}814$</td>
+                <td>$22{,}0$</td>
+                <td>$1$</td>
+                <td>$0{,}052458$</td>
+                <td>$551{,}69$</td>
+                <td>—</td>
+                <td>$2{,}3529$</td>
+              </tr>
+              <tr>
+                <td><strong>servei</strong></td>
+                <td>Sortida cap a l’estufa (vapor)</td>
+                <td>$1{,}00$</td>
+                <td>$22{,}0$</td>
+                <td>—</td>
+                <td>$0{,}54734$</td>
+                <td>$570{,}60$</td>
+                <td>$625{,}34$</td>
+                <td>$2{,}8301$</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>Apartat 1. Títol final del propà dins de la bombona ($x_f$)</h4>
+          <p>En finalitzar l’ompliment a $T_f = 22^\circ\text{C}$, coexisteixen líquid saturat i vapor saturat a $p_f = p_{\text{sat}}(22^\circ\text{C}) = 8{,}814\text{ bar}$. Les dades de l’enunciat fixen els volums ocupats per cada fase dins del volum total $V = 0{,}005\text{ m}^3$:</p>
+          <div class="eq-card">
+            $$V_l = 0{,}80\,V = 0{,}004\text{ m}^3, \qquad V_v = 0{,}20\,V = 0{,}001\text{ m}^3$$
+          </div>
+          <p>De les taules de saturació del propà a $22^\circ\text{C}$ llegim els volums específics de líquid saturat $v_l = 0{,}0020120\text{ m}^3/\text{kg}$ i de vapor saturat $v_v = 0{,}052458\text{ m}^3/\text{kg}$. Les masses de cada fase i la massa total final són:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            m_l &= \frac{V_l}{v_l} = \frac{0{,}004\text{ m}^3}{0{,}0020120\text{ m}^3/\text{kg}} = 1{,}9880\text{ kg} \\[4pt]
+            m_v &= \frac{V_v}{v_v} = \frac{0{,}001\text{ m}^3}{0{,}052458\text{ m}^3/\text{kg}} = 0{,}019063\text{ kg} \\[4pt]
+            m_f &= m_l + m_v = 1{,}9880 + 0{,}019063 = 2{,}0071\text{ kg}
+            \end{aligned}$$
+          </div>
+          <p>Aplicant la definició de títol de vapor $x_f = m_v / m_f$:</p>
+          <div class="eq-card">
+            $$x_f = \frac{m_v}{m_f} = \frac{0{,}019063\text{ kg}}{2{,}0071\text{ kg}} = 0{,}009498$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 1:</strong> El títol final del propà dins de la bombona és $x_f = 0{,}00950$ ($0{,}95\%$).
+          </div>
+
+          <h4>Apartat 2. Calor intercanviada per bombona amb l’entorn ($Q_{\text{omp}}$)</h4>
+          <p>Calculem primer la massa inicial dins la bombona ($p_i = 1\text{ bar}$, $T_i = 22^\circ\text{C}$, $v_i = 0{,}54734\text{ m}^3/\text{kg}$ de taules) i la massa entrada des del tanc ($m_e$) mitjançant el balanç de massa del volum de control:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            m_i &= \frac{V}{v_i} = \frac{0{,}005\text{ m}^3}{0{,}54734\text{ m}^3/\text{kg}} = 0{,}009135\text{ kg} \\[4pt]
+            m_e &= m_f - m_i = 2{,}007105 - 0{,}009135 = 1{,}99797\text{ kg}
+            \end{aligned}$$
+          </div>
+          <p>Apliquem el 1r Principi per a un sistema obert en règim no estacionari, menyspreant energies cinètica i potencial ($\Delta E_c \approx 0$, $\Delta E_p \approx 0$), sense treball d’eix ni de frontera ($W = 0$, dipòsit rígid) i sense sortida de massa ($m_s = 0$):</p>
+          <div class="eq-card">
+            $$\Delta U_{\text{VC}} = Q_{\text{omp}} - W + m_e h_e \implies Q_{\text{omp}} = m_f u_f - m_i u_i - m_e h_e$$
+          </div>
+          <p>Substituint $u_f = 258{,}04\text{ kJ/kg}$ (calculada amb $u_f = u_l + x_f(u_v - u_l)$ a $22^\circ\text{C}$), $u_i = 570{,}60\text{ kJ/kg}$ (taules a $1\text{ bar}$, $22^\circ\text{C}$) i $h_e = 270{,}41\text{ kJ/kg}$ (taules de líquid saturat a $10\text{ bar}$):</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            Q_{\text{omp}} &= (2{,}007105)(258{,}036) - (0{,}009135)(570{,}605) - (1{,}997970)(270{,}407) \\[4pt]
+            &= 517{,}906 - 5{,}213 - 540{,}265 = -27{,}57\text{ kJ}
+            \end{aligned}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 2:</strong> $Q_{\text{omp}} = -27{,}57\text{ kJ}$ (la bombona <em>cedeix</em> $27{,}57\text{ kJ}$ de calor a l’entorn).
+          </div>
+
+          <h4>Apartat 3. Treball perdut en el procés d’ompliment ($W_{\text{perd, omp}}$)</h4>
+          <p>L’entorn es troba a $T_{0,\text{omp}} = 15^\circ\text{C} = 288{,}15\text{ K}$ (dada de l’enunciat). El balanç d’entropia per al volum de control (bombona + entorn = univers) en règim no estacionari és:</p>
+          <div class="eq-card">
+            $$\Delta S_{\text{uni, omp}} = \Delta S_{\text{VC}} - m_e s_e + \Delta S_{\text{entorn}} = m_f s_f - m_i s_i - m_e s_e - \frac{Q_{\text{omp}}}{T_{0,\text{omp}}}$$
+          </div>
+          <p>Noteu el signe menys davant de $Q_{\text{omp}}/T_0$: si la calor surt de la bombona ($Q_{\text{omp}} \lt 0$), entra a l’entorn ($Q_{\text{entorn}} = -Q_{\text{omp}} \gt 0$) i fa augmentar l’entropia de l’entorn. Substituint $s_f = 1{,}20876\text{ kJ/(kg}\cdot\text{K)}$, $s_i = 2{,}83007\text{ kJ/(kg}\cdot\text{K)}$ i $s_e = 1{,}24205\text{ kJ/(kg}\cdot\text{K)}$ (taules):</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \Delta S_{\text{uni, omp}} &= (2{,}007105)(1{,}20876) - (0{,}009135)(2{,}83007) \\
+            &\quad - (1{,}997970)(1{,}24205) - \frac{-27{,}571}{288{,}15} \\[4pt]
+            &= 2{,}42612 - 0{,}02585 - 2{,}48158 + 0{,}09568 = 0{,}01436\text{ kJ/K}
+            \end{aligned}$$
+          </div>
+          <p>Com que $\Delta S_{\text{uni, omp}} \gt 0$, el procés compleix el 2n Principi. Pel teorema de Gouy-Stodola, el treball perdut és:</p>
+          <div class="eq-card">
+            $$W_{\text{perd, omp}} = T_{0,\text{omp}}\,\Delta S_{\text{uni, omp}} = (288{,}15\text{ K})(0{,}014365\text{ kJ/K}) = 4{,}14\text{ kJ}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 3:</strong> $W_{\text{perd, omp}} = 4{,}14\text{ kJ}$ (amb $\Delta S_{\text{uni, omp}} = 0{,}01436\text{ kJ/K}$).
+          </div>
+
+          <h4>Apartat 4. Temps màxim d’ús de la bombona ($t_{\text{màx}}$)</h4>
+          <p>La bombona parteix de l’estat ple ($m_f = 2{,}00711\text{ kg}$) i es buida isotèrmicament a $22^\circ\text{C}$ fins que tot el líquid s’ha evaporat, quedant únicament vapor saturat a $22^\circ\text{C}$ (estat <strong>g</strong>, $x_g = 1$, $v_g = 0{,}052458\text{ m}^3/\text{kg}$ de taules). La massa romanent dins la bombona i la massa màxima subministrada a l’estufa són:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            m_g &= \frac{V}{v_g} = \frac{0{,}005\text{ m}^3}{0{,}052458\text{ m}^3/\text{kg}} = 0{,}095315\text{ kg} \\[4pt]
+            m_{s,\text{màx}} &= m_f - m_g = 2{,}007105 - 0{,}095315 = 1{,}91179\text{ kg}
+            \end{aligned}$$
+          </div>
+          <p>Amb el cabal màssic de l’estufa $\dot{m}_{\text{útil}} = 0{,}3\text{ kg/h}$ (dada de l’enunciat), el temps màxim de funcionament és:</p>
+          <div class="eq-card">
+            $$t_{\text{màx}} = \frac{m_{s,\text{màx}}}{\dot{m}_{\text{útil}}} = \frac{1{,}91179\text{ kg}}{0{,}3\text{ kg/h}} = 6{,}373\text{ h} \approx 6\text{ h } 22\text{ min}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 4:</strong> $t_{\text{màx}} = 6{,}37\text{ h}$ ($6\text{ h } 22\text{ min } 21\text{ s}$).
+          </div>
+
+          <h4>Apartat 5. Calor total i treball perdut durant el buidat</h4>
+          <p>Apliquem el 1r Principi per al volum de control (bombona rígid, $W = 0$, sense entrada de massa $m_e = 0$ i amb sortida de massa $m_{s,\text{màx}}$ en estat de servei a $1\text{ bar}$ i $22^\circ\text{C}$, on $h_{\text{servei}} = 625{,}34\text{ kJ/kg}$):</p>
+          <div class="eq-card">
+            $$\Delta U_{\text{VC}} = Q_{\text{buidat}} - m_{s,\text{màx}} h_{\text{servei}} \implies Q_{\text{buidat}} = m_g u_g - m_f u_f + m_{s,\text{màx}} h_{\text{servei}}$$
+          </div>
+          <p>Substituint $u_g = 551{,}69\text{ kJ/kg}$ (vapor saturat a $22^\circ\text{C}$), $u_f = 258{,}04\text{ kJ/kg}$ i $h_{\text{servei}} = 625{,}34\text{ kJ/kg}$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            Q_{\text{buidat}} &= (0{,}095315)(551{,}693) - (2{,}007105)(258{,}036) + (1{,}911790)(625{,}338) \\[4pt]
+            &= 52{,}585 - 517{,}906 + 1195{,}516 = +730{,}19\text{ kJ}
+            \end{aligned}$$
+          </div>
+          <p>Ara apliquem el 2n Principi amb la temperatura de la cuina $T_{0,\text{bui}} = 25^\circ\text{C} = 298{,}15\text{ K}$ (dada de l’enunciat), $s_g = 2{,}35292\text{ kJ/(kg}\cdot\text{K)}$ i $s_{\text{servei}} = 2{,}83007\text{ kJ/(kg}\cdot\text{K)}$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \Delta S_{\text{uni, bui}} &= m_g s_g - m_f s_f + m_{s,\text{màx}} s_{\text{servei}} - \frac{Q_{\text{buidat}}}{T_{0,\text{bui}}} \\[4pt]
+            &= (0{,}095315)(2{,}35292) - (2{,}007105)(1{,}20876) \\
+            &\quad + (1{,}911790)(2{,}83007) - \frac{730{,}195}{298{,}15} \\[4pt]
+            &= 0{,}22427 - 2{,}42612 + 5{,}41050 - 2{,}44909 = 0{,}75957\text{ kJ/K}
+            \end{aligned}$$
+          </div>
+          <p>El treball perdut a la temperatura de l’entorn de la cuina ($T_{0,\text{bui}} = 298{,}15\text{ K}$) és:</p>
+          <div class="eq-card">
+            $$W_{\text{perd, bui}} = T_{0,\text{bui}}\,\Delta S_{\text{uni, bui}} = (298{,}15\text{ K})(0{,}75957\text{ kJ/K}) = 226{,}47\text{ kJ}$$
+          </div>
+
+          <div class="box-exam">
+            <strong>Contrast amb el solucionari oficial Excel (pàgina 2 del PDF):</strong> Els valors de $Q_{\text{buidat}} = 730{,}19\text{ kJ}$ i $\Delta S_{\text{uni, bui}} = 0{,}75957\text{ kJ/K}$ coincideixen exactament. Tanmateix, a la cel·la final <code>W_perd</code> del buidat, el full de càlcul oficial mostra <code>218,87 kJ</code> perquè per error va multiplicar $\Delta S_{\text{uni, bui}}$ per la temperatura de l’ompliment ($T_{0,\text{omp}} = 288{,}15\text{ K} \implies 288{,}15 \times 0{,}75957 = 218{,}87\text{ kJ}$) en lloc de la de la cuina ($T_{0,\text{bui}} = 298{,}15\text{ K}$). El valor físicament coherent amb $T_0 = 25^\circ\text{C}$ és <strong>$226{,}47\text{ kJ}$</strong>.
+          </div>
+
+          <div class="final-answer">
+            <strong>Resultat Apartat 5:</strong> $Q_{\text{buidat}} = +730{,}19\text{ kJ}$ (absorbits de la cuina) i $W_{\text{perd, bui}} = 226{,}47\text{ kJ}$ (al full Excel oficial figura $218{,}87\text{ kJ}$ per ús de $288{,}15\text{ K}$).
+          </div>
+        </div>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicació i interpretació</div>
+          <ul>
+            <li><strong>Per què el títol final $x_f = 0{,}95\%$ és tan petit si el vapor ocupa el $20\%$ del volum?</strong> Perquè a $22^\circ\text{C}$ el líquid saturat és unes $26$ vegades més dens que el vapor saturat ($v_v / v_l \approx 26{,}1$). Per això, quasi tota la massa ($99{,}05\%$) és en fase líquida i només el $0{,}95\%$ és vapor.</li>
+            <li><strong>Sentit de les calors i del 2n Principi:</strong> Durant l’ompliment, el propà entra a $10\text{ bar}$ ($T_{\text{sat}} \approx 26{,}9^\circ\text{C} \gt 22^\circ\text{C}$), per la qual cosa cal <em>extreure</em> calor ($Q_{\text{omp}} = -27{,}57\text{ kJ} \lt 0$) cap a l’entorn a $15^\circ\text{C}$ per mantenir la bombona a $22^\circ\text{C}$. En canvi, durant el buidat, el líquid s’ha d’evaporar i absorbeix molta calor latent de la cuina ($Q_{\text{buidat}} = +730{,}19\text{ kJ} \gt 0$, que passa de $25^\circ\text{C}$ a $22^\circ\text{C}$). En ambdós casos $\Delta S_{\text{uni}} \gt 0$.</li>
+            <li><strong>Per què el treball perdut al buidat ($226{,}5\text{ kJ}$) és molt més gran que a l’ompliment ($4{,}14\text{ kJ}$)?</strong> Perquè al buidat el gas s’expandeix irreversiblement des de $8{,}81\text{ bar}$ fins a $1\text{ bar}$ (laminació al regulador), generant una gran quantitat d’entropia, mentre que a l’ompliment la caiguda de pressió ($10 \to 8{,}81\text{ bar}$) és petita.</li>
+            <li><strong>Errors típics d’examen:</strong> (1) Confondre fracció volumètrica ($20\%$ de vapor) amb títol màssic $x_f$; (2) fer servir $h_f$ i $h_i$ en lloc de $u_f$ i $u_i$ dins del terme d’acumulació del volum de control; (3) equivocar el signe de $-Q/T_0$ al balanç d’entropia de l’univers.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 2
+           ============================================================ -->
+      <section id="prob-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Problema 2</span>
+          <h3>Sistema de cogeneració: motor de gas $\text{CH}_4$, cicle de Rankine i bescanviador d’ACS</h3>
+          <span class="problem-points">10 punts · 03.07.2025</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat original</div>
+          <p>La figura mostra un sistema de cogeneració amb un motor de gas i un cicle de Rankine amb vapor d’aigua, per a la calefacció i ACS (aigua calenta sanitària) d’un conjunt d’habitatges. El motor que utilitza gas metà ($\text{CH}_4$) com a combustible, produeix una potència ($\dot{W}$) de $200\text{ kW}$ i té unes pèrdues tèrmiques per unitat de temps de $25\text{ kW}$. L’aire i el combustible entren al motor a $100\text{ kPa}$ i $25^\circ\text{C}$ i els fums surten a $1\text{ bar}$ i $527^\circ\text{C}$ (estat a).</p>
+
+          <figure>
+            <svg viewBox="0 0 700 290" width="100%" style="max-width:660px;display:block;margin:0 auto;" aria-label="Esquema del sistema de cogeneració del Problema 2">
+              <!-- Motor -->
+              <rect x="115" y="18" width="115" height="44" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
+              <text x="172" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">MOTOR (CH₄)</text>
+              <!-- Entrades motor -->
+              <line x1="45" y1="30" x2="113" y2="30" stroke="#0f172a" stroke-width="2"/>
+              <polygon points="108,26 108,34 115,30" fill="#0f172a"/>
+              <text x="40" y="34" text-anchor="end" font-size="11" fill="#0f172a">CH₄</text>
+              <line x1="45" y1="50" x2="113" y2="50" stroke="#0f172a" stroke-width="2"/>
+              <polygon points="108,46 108,54 115,50" fill="#0f172a"/>
+              <text x="40" y="54" text-anchor="end" font-size="11" fill="#0f172a">Aire</text>
+              <!-- Potència motor -->
+              <line x1="230" y1="40" x2="290" y2="40" stroke="#b45309" stroke-width="2"/>
+              <polygon points="285,36 285,44 292,40" fill="#b45309"/>
+              <text x="298" y="44" font-size="12" font-weight="600" fill="#b45309">Ẇ = 200 kW</text>
+
+              <!-- Línia de fums a -> b -> c -->
+              <polyline points="172,62 172,102 220,102" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,3"/>
+              <polygon points="215,98 215,106 222,102" fill="#dc2626"/>
+              <text x="184" y="84" font-size="12" font-weight="700" fill="#dc2626">a (fums 527 °C)</text>
+
+              <!-- Caldera de recuperació -->
+              <rect x="222" y="88" width="120" height="44" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="282" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">CALDERA DE</text>
+              <text x="282" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">RECUPERACIÓ</text>
+
+              <!-- Fums b -->
+              <line x1="342" y1="102" x2="500" y2="102" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,3"/>
+              <polygon points="495,98 495,106 502,102" fill="#dc2626"/>
+              <text x="420" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">b (220 °C)</text>
+
+              <!-- Bescanviador ACS -->
+              <rect x="502" y="86" width="110" height="50" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+              <text x="557" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">BESCANVIADOR</text>
+              <text x="557" y="124" text-anchor="middle" font-size="10" fill="#7f1d1d">Calefacció / ACS</text>
+
+              <!-- Fums c -->
+              <line x1="612" y1="102" x2="665" y2="102" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,3"/>
+              <polygon points="660,98 660,106 667,102" fill="#dc2626"/>
+              <text x="642" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">c (150 °C)</text>
+
+              <!-- Aigua ACS (7 -> 8 -> Habitatges) -->
+              <polyline points="525,210 525,138" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <polygon points="521,143 529,143 525,136" fill="#2563eb"/>
+              <text x="516" y="178" text-anchor="end" font-size="11" font-weight="700" fill="#1d4ed8">7 (45 °C)</text>
+
+              <polyline points="590,136 590,208" fill="none" stroke="#dc2626" stroke-width="2"/>
+              <polygon points="586,203 594,203 590,210" fill="#dc2626"/>
+              <text x="598" y="178" font-size="11" font-weight="700" fill="#b91c1c">8 (90 °C)</text>
+
+              <rect x="498" y="212" width="118" height="38" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+              <text x="557" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">HABITATGES</text>
+              <text x="557" y="243" text-anchor="middle" font-size="10" fill="#334155">Q̇ₚ (calefacció + ACS)</text>
+
+              <!-- Cicle de Rankine: 4 -> Caldera -> 1 -> Turbina -> 2 -> Condensador -> 3 -> Bomba -> 4 -->
+              <!-- 1: Caldera a Turbina -->
+              <polyline points="342,120 398,120 398,148" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+              <polygon points="394,144 402,144 398,151" fill="#0284c7"/>
+              <text x="372" y="114" font-size="12" font-weight="700" fill="#0369a1">1</text>
+
+              <!-- Turbina -->
+              <polygon points="376,152 420,162 420,202 376,212" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+              <text x="398" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">TURB.</text>
+              <line x1="420" y1="182" x2="452" y2="182" stroke="#b45309" stroke-width="1.8"/>
+              <text x="456" y="186" font-size="11" font-weight="600" fill="#b45309">Ẇₙₑₜₐ</text>
+
+              <!-- 2: Turbina a Condensador -->
+              <polyline points="398,212 398,244 335,244" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+              <polygon points="340,240 340,248 333,244" fill="#0284c7"/>
+              <text x="408" y="238" font-size="12" font-weight="700" fill="#0369a1">2</text>
+
+              <!-- Condensador -->
+              <rect x="222" y="226" width="110" height="36" rx="5" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+              <text x="277" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">CONDENSADOR</text>
+              <text x="277" y="278" text-anchor="middle" font-size="10" fill="#334155">Aigua ref.: 6 (20 °C) → 5 (35 °C)</text>
+
+              <!-- 3: Condensador a Bomba -->
+              <polyline points="222,244 138,244 138,200" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+              <polygon points="134,205 142,205 138,198" fill="#0284c7"/>
+              <text x="180" y="238" font-size="12" font-weight="700" fill="#0369a1">3</text>
+
+              <!-- Bomba -->
+              <circle cx="138" cy="180" r="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+              <text x="138" y="184" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">BOMBA</text>
+
+              <!-- 4: Bomba a Caldera -->
+              <polyline points="138,162 138,120 220,120" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+              <polygon points="215,116 215,124 222,120" fill="#0284c7"/>
+              <text x="150" y="114" font-size="12" font-weight="700" fill="#0369a1">4</text>
+            </svg>
+            <figcaption>Diagrama de flux del sistema de cogeneració (motor de gas, cicle de Rankine i bescanviador d’ACS).</figcaption>
+          </figure>
+
+          <p>De la caldera de recuperació surten $1{,}6\text{ kg/s}$ de fums a $1\text{ bar}$ i $220^\circ\text{C}$ (estat b). El vapor d’aigua surt de la caldera a $4\text{ MPa}$ i $400^\circ\text{C}$ (estat 1). El vapor s’expandeix en una turbina adiabàtica fins a la pressió del condensador de $10\text{ kPa}$. La turbina té un rendiment isentròpic del $92\%$. Del condensador surt líquid saturat a $10\text{ kPa}$. La bomba té un rendiment isentròpic del $90\%$. Al condensador entra també una aigua de refrigeració a $20^\circ\text{C}$ i surt a $35^\circ\text{C}$. L’energia tèrmica per a la calefacció i ACS s’obté mitjançant el bescanviador (BESCANV.). L’aigua hi entra a $45^\circ\text{C}$ (estat 7) i surt a $90^\circ\text{C}$ (estat 8). Els fums surten a $1\text{ bar}$ i $150^\circ\text{C}$ (estat c). La capacitat calorífica específica dels fums és $c_P = 1{,}15\text{ kJ/(kg}\cdot\text{K)}$, i la de l’aigua, $c_P = 4{,}18\text{ kJ/(kg}\cdot\text{K)}$. Es demana:</p>
+          <ol>
+            <li>La potència neta que produeix ($\dot{W}_{\text{neta}}$) el cicle de Rankine en $\text{kW}$. <strong>[2 punts]</strong></li>
+            <li>El flux màssic d’aigua que passa pel bescanviador i la potència tèrmica ($\dot{Q}_P$) per a la calefacció i ACS en $\text{kW}$. <strong>[2 punts]</strong></li>
+            <li>El treball perdut a la caldera de recuperació. L’entorn es troba a $T_0 = 25^\circ\text{C}$. <strong>[2 punts]</strong></li>
+            <li>L’excés d’aire. <strong>[2 punts]</strong></li>
+            <li>El flux màssic de combustible. <strong>[2 punts]</strong></li>
+          </ol>
+        </div>
+
+        <div id="prob-2-sol" class="solution-body">
+          <div class="block-label">Resolució pas a pas</div>
+
+          <p><strong>Mètode (oficial ETSEIB):</strong> (1) Esquema d’estats del cicle de Rankine (1–4) i corrent de fums (a–c); (2) fixació de cada estat a les taules de l’aigua (vapor sobreescalfat, saturació i líquid comprimit); (3) balanços d’energia i entropia en règim estacionari per a la turbina, la bomba, la caldera de recuperació i el bescanviador; (4) balanç estequiomètric i d’energia de combustió del metà ($\text{CH}_4$) amb poder calorífic inferior ($\text{PCI} = 50\,025\text{ kJ/kg}$). Contrastat amb el <strong>solucionari oficial EES</strong> (pàgines 4–6 del PDF).</p>
+
+          <h4>Taula resum d’estats del cicle de Rankine (aigua)</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Estat</th>
+                <th>Regió</th>
+                <th>$p$ [kPa]</th>
+                <th>$T$ [$^\circ\text{C}$]</th>
+                <th>$x$</th>
+                <th>$h_s$ [kJ/kg]</th>
+                <th>$h$ [kJ/kg]</th>
+                <th>$s$ [$\text{kJ/(kg}\cdot\text{K)}$]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td>Vapor sobreescalfat</td>
+                <td>$4000$</td>
+                <td>$400{,}0$</td>
+                <td>—</td>
+                <td>—</td>
+                <td>$3214{,}0$</td>
+                <td>$6{,}771$</td>
+              </tr>
+              <tr>
+                <td><strong>2s</strong></td>
+                <td>Equilibri l-v (ideal)</td>
+                <td>$10$</td>
+                <td>$45{,}81$</td>
+                <td>$0{,}816$</td>
+                <td>$2145{,}0$</td>
+                <td>—</td>
+                <td>$6{,}771$</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td>Equilibri l-v (real)</td>
+                <td>$10$</td>
+                <td>$45{,}81$</td>
+                <td>$0{,}852$</td>
+                <td>—</td>
+                <td>$2230{,}0$</td>
+                <td>$7{,}040$</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td>Líquid saturat</td>
+                <td>$10$</td>
+                <td>$45{,}81$</td>
+                <td>$0$</td>
+                <td>—</td>
+                <td>$191{,}8$</td>
+                <td>$0{,}6492$</td>
+              </tr>
+              <tr>
+                <td><strong>4s</strong></td>
+                <td>Líquid comprimit (ideal)</td>
+                <td>$4000$</td>
+                <td>$45{,}94$</td>
+                <td>—</td>
+                <td>$195{,}8$</td>
+                <td>—</td>
+                <td>$0{,}6492$</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td>Líquid comprimit (real)</td>
+                <td>$4000$</td>
+                <td>$46{,}05$</td>
+                <td>—</td>
+                <td>—</td>
+                <td>$196{,}3$</td>
+                <td>$0{,}6506$</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <figure>
+            <svg viewBox="0 0 460 220" width="100%" style="max-width:440px;display:block;margin:0 auto;" aria-label="Diagrama T-s qualitatiu del cicle de Rankine">
+              <!-- Eixos -->
+              <line x1="50" y1="190" x2="430" y2="190" stroke="#334155" stroke-width="1.6"/>
+              <line x1="50" y1="190" x2="50" y2="20" stroke="#334155" stroke-width="1.6"/>
+              <polygon points="426,186 426,194 434,190" fill="#334155"/>
+              <polygon points="46,24 54,24 50,16" fill="#334155"/>
+              <text x="432" y="206" font-size="12" font-weight="600" fill="#0f172a">s [kJ/(kg·K)]</text>
+              <text x="20" y="26" font-size="12" font-weight="600" fill="#0f172a">T</text>
+
+              <!-- Campana de saturació -->
+              <path d="M90,185 Q185,40 235,45 Q290,50 365,185" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+
+              <!-- Isòbares -->
+              <path d="M115,152 L115,144 L175,92 L290,92 L338,34" fill="none" stroke="#0284c7" stroke-width="2"/>
+              <line x1="115" y1="152" x2="348" y2="152" stroke="#0284c7" stroke-width="2"/>
+
+              <!-- Expansió isentròpica 1 -> 2s i real 1 -> 2 -->
+              <line x1="338" y1="34" x2="338" y2="152" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="338" y1="34" x2="348" y2="152" stroke="#dc2626" stroke-width="2"/>
+
+              <!-- Punts -->
+              <circle cx="338" cy="34" r="3.5" fill="#0f172a"/>
+              <text x="346" y="34" font-size="11" font-weight="700" fill="#0f172a">1 (4 MPa, 400 °C)</text>
+              <circle cx="338" cy="152" r="3" fill="#64748b"/>
+              <text x="322" y="168" font-size="10" fill="#475569">2s</text>
+              <circle cx="348" cy="152" r="3.5" fill="#dc2626"/>
+              <text x="354" y="164" font-size="11" font-weight="700" fill="#dc2626">2 (10 kPa)</text>
+              <circle cx="115" cy="152" r="3.5" fill="#0f172a"/>
+              <text x="100" y="164" font-size="11" font-weight="700" fill="#0f172a">3</text>
+              <circle cx="115" cy="144" r="3" fill="#0f172a"/>
+              <text x="98" y="142" font-size="11" font-weight="700" fill="#0f172a">4</text>
+            </svg>
+            <figcaption>Diagrama $T\text{-}s$ qualitatiu del cicle de Rankine amb irreversibilitats a la turbina ($1\to 2$) i a la bomba ($3\to 4$).</figcaption>
+          </figure>
+
+          <h4>Apartat 1. Potència neta del cicle de Rankine ($\dot{W}_{\text{neta}}$)</h4>
+          <p><strong>a) Turbina ($1 \to 2$):</strong> De les taules de l’aigua a $4\text{ MPa}$ i $400^\circ\text{C}$ obtenim $h_1 = 3214\text{ kJ/kg}$ i $s_1 = 6{,}771\text{ kJ/(kg}\cdot\text{K)}$. En l’expansió isentròpica fins a $p_2 = 10\text{ kPa}$ ($s_{2s} = s_1$), com que $s_f \lt s_1 \lt s_g$, l’estat $2s$ és bifàsic amb $h_{2s} = 2145\text{ kJ/kg}$. Aplicant el rendiment isentròpic $\eta_T = 0{,}92$ (dada de l’enunciat):</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \eta_T &= \frac{h_1 - h_2}{h_1 - h_{2s}} \implies h_2 = h_1 - \eta_T (h_1 - h_{2s}) \\[4pt]
+            h_2 &= 3214 - 0{,}92\,(3214 - 2145) = 2230{,}5\text{ kJ/kg} \quad (\text{EES: } 2230\text{ kJ/kg}) \\[4pt]
+            w_T &= h_1 - h_2 = 3214 - 2230 = 984{,}0\text{ kJ/kg} \quad (\text{EES: } 984{,}4\text{ kJ/kg})
+            \end{aligned}$$
+          </div>
+
+          <p><strong>b) Bomba ($3 \to 4$):</strong> L’estat 3 és líquid saturat a $10\text{ kPa}$ ($h_3 = 191{,}8\text{ kJ/kg}$, $v_3 \approx 0{,}001010\text{ m}^3/\text{kg}$). El treball isentròpic és $w_{B,s} = h_{4s} - h_3 \approx v_3(p_4 - p_3) = 0{,}001010\,(4000 - 10) = 4{,}03\text{ kJ/kg}$ ($h_{4s} = 195{,}8\text{ kJ/kg}$). Amb $\eta_B = 0{,}90$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \eta_B &= \frac{h_{4s} - h_3}{h_4 - h_3} \implies w_B = h_4 - h_3 = \frac{h_{4s} - h_3}{\eta_B} = \frac{4{,}03}{0{,}90} = 4{,}48\text{ kJ/kg} \\[4pt]
+            h_4 &= h_3 + w_B = 191{,}8 + 4{,}48 = 196{,}3\text{ kJ/kg}
+            \end{aligned}$$
+          </div>
+
+          <p><strong>c) Balanç a la caldera de recuperació i potència neta:</strong> Suposant la caldera adiabàtica cap a l’exterior, la calor cedida pels fums ($\dot{m}_{\text{fums}} = 1{,}6\text{ kg/s}$, $c_{P,\text{fums}} = 1{,}15\text{ kJ/(kg}\cdot\text{K)}$, $T_a = 527^\circ\text{C}$, $T_b = 220^\circ\text{C}$) iguala la calor absorbida per l’aigua:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \dot{Q}_{\text{cald}} &= \dot{m}_{\text{fums}}\,c_{P,\text{fums}}\,(T_a - T_b) = (1{,}6)(1{,}15)(527 - 220) = 564{,}88\text{ kW} \\[4pt]
+            \dot{m}_{\text{Rankine}} &= \frac{\dot{Q}_{\text{cald}}}{h_1 - h_4} = \frac{564{,}88}{3214 - 196{,}3} = 0{,}1872\text{ kg/s} \\[4pt]
+            w_{\text{net}} &= w_T - w_B = 984{,}4 - 4{,}475 = 979{,}9\text{ kJ/kg} \\[4pt]
+            \dot{W}_{\text{neta}} &= \dot{m}_{\text{Rankine}}\,w_{\text{net}} = (0{,}1872\text{ kg/s})(979{,}9\text{ kJ/kg}) = 183{,}4\text{ kW}
+            \end{aligned}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 1:</strong> $\dot{W}_{\text{neta}} = 183{,}4\text{ kW}$ (amb $\dot{m}_{\text{Rankine}} = 0{,}1872\text{ kg/s}$).
+          </div>
+
+          <h4>Apartat 2. Flux màssic d’aigua al bescanviador i potència tèrmica $\dot{Q}_P$</h4>
+          <p>Al bescanviador adiabàtic d’ACS i calefacció, els fums es refreden de $T_b = 220^\circ\text{C}$ a $T_c = 150^\circ\text{C}$ i l’aigua ($c_P = 4{,}18\text{ kJ/(kg}\cdot\text{K)}$) s’escalfa de $T_7 = 45^\circ\text{C}$ a $T_8 = 90^\circ\text{C}$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \dot{Q}_P &= \dot{m}_{\text{fums}}\,c_{P,\text{fums}}\,(T_b - T_c) = (1{,}6)(1{,}15)(220 - 150) = 128{,}8\text{ kW} \\[4pt]
+            \dot{m}_{\text{aigua}} &= \frac{\dot{Q}_P}{c_{P,\text{aigua}}\,(T_8 - T_7)} = \frac{128{,}8}{(4{,}18)(90 - 45)} = 0{,}6847\text{ kg/s}
+            \end{aligned}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 2:</strong> $\dot{Q}_P = 128{,}8\text{ kW}$ i $\dot{m}_{\text{aigua}} = 0{,}6847\text{ kg/s}$.
+          </div>
+
+          <h4>Apartat 3. Treball perdut a la caldera de recuperació ($\dot{W}_{\text{perdut}}$)</h4>
+          <p>Com que la caldera de recuperació és adiabàtica ($\dot{Q}_{\text{ext}} = 0$) i els fums mantenen pressió constant ($p_a = p_b = 1\text{ bar}$), la generació d’entropia és la suma de les variacions d’entropia dels dos corrents (amb temperatures absolutes $T_a = 800{,}15\text{ K}$, $T_b = 493{,}15\text{ K}$ i $T_0 = 298{,}15\text{ K}$):</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \dot{S}_{\text{gen, aigua}} &= \dot{m}_{\text{Rankine}}(s_1 - s_4) = (0{,}1872)(6{,}771 - 0{,}6506) = +1{,}146\text{ kW/K} \\[4pt]
+            \dot{S}_{\text{gen, fums}} &= \dot{m}_{\text{fums}}\,c_{P,\text{fums}}\,\ln\!\left(\frac{T_b}{T_a}\right) = (1{,}6)(1{,}15)\ln\!\left(\frac{493{,}15}{800{,}15}\right) = -0{,}8905\text{ kW/K} \\[4pt]
+            \Delta \dot{S}_{\text{uni}} &= \dot{S}_{\text{gen, aigua}} + \dot{S}_{\text{gen, fums}} = 1{,}146 - 0{,}8905 = 0{,}255\text{ kW/K} \gt 0
+            \end{aligned}$$
+          </div>
+          <p>Aplicant el teorema de Gouy-Stodola ($\dot{W}_{\text{perdut}} = T_0\,\Delta \dot{S}_{\text{uni}}$):</p>
+          <div class="eq-card">
+            $$\dot{W}_{\text{perdut}} = (298{,}15\text{ K})(0{,}2550\text{ kW/K}) = 76{,}03\text{ kW}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 3:</strong> $\dot{W}_{\text{perdut}} = 76{,}03\text{ kW}$ ($\Delta\dot{S}_{\text{uni}} = 0{,}255\text{ kW/K}$).
+          </div>
+
+          <h4>Apartats 4 i 5. Excés d’aire i flux màssic de combustible</h4>
+          <p><strong>a) Estequiometria de la combustió del metà ($\text{CH}_4$):</strong></p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \text{Teòrica:}\quad &\text{CH}_4 + 2\,(\text{O}_2 + 3{,}76\,\text{N}_2) \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O} + 7{,}52\,\text{N}_2 \quad (a_T = 2) \\[4pt]
+            \text{Real:}\quad &\text{CH}_4 + a_R\,(\text{O}_2 + 3{,}76\,\text{N}_2) \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O} + (a_R - 2)\,\text{O}_2 + 3{,}76\,a_R\,\text{N}_2
+            \end{aligned}$$
+          </div>
+
+          <p><strong>b) Balanç de massa al motor:</strong> Cada mol de $\text{CH}_4$ ($M_{\text{comb}} = 0{,}01604\text{ kg/mol}$) reacciona amb $4{,}76\,a_R$ mols d’aire ($M_{\text{aire}} = 0{,}02897\text{ kg/mol}$). Per tant, el flux màssic total de fums ($\dot{m}_{\text{fums}} = 1{,}6\text{ kg/s}$) es relaciona amb el flux molar de combustible $\dot{n}_{\text{comb}}$ mitjançant:</p>
+          <div class="eq-card">
+            $$\dot{m}_{\text{fums}} = \dot{m}_{\text{comb}} + \dot{m}_{\text{aire}} = \dot{n}_{\text{comb}}\,(M_{\text{comb}} + 4{,}76\,a_R\,M_{\text{aire}})$$
+          </div>
+
+          <p><strong>c) Balanç d’energia de la reacció (mètode del PCI explicat a classe):</strong> Els reactius entren a $T_0 = 25^\circ\text{C}$ i els productes surten a $T_a = 527^\circ\text{C}$ ($800{,}15\text{ K}$). Del 1r Principi sobre el motor ($\dot{Q}_R = -25\text{ kW}$, $\dot{W}_R = -200\text{ kW}$, ambdues surten del motor):</p>
+          <div class="eq-card">
+            $$\dot{Q}_R + \dot{W}_R = \dot{n}_{\text{comb}}\,\Delta\bar{H}_R = \dot{n}_{\text{comb}}\,\big(\text{PCI}_{\text{molar}} + \Delta\bar{H}_{\text{productes}}(T_0 \to T_a)\big)$$
+          </div>
+          <p>Amb $\text{PCI} = 50\,025\text{ kJ/kg} \implies \text{PCI}_{\text{molar}} = -\text{PCI}\cdot M_{\text{comb}} = -802{,}40\text{ kJ/mol}$ i les variacions d’entalpia molar entre $25^\circ\text{C}$ i $527^\circ\text{C}$ (taules de gasos ideals / EES): $\Delta\bar{h}_{\text{CO}_2} = 22{,}815\text{ kJ/mol}$, $\Delta\bar{h}_{\text{H}_2\text{O}} = 18{,}008\text{ kJ/mol}$, $\Delta\bar{h}_{\text{O}_2} = 15{,}842\text{ kJ/mol}$ i $\Delta\bar{h}_{\text{N}_2} = 15{,}050\text{ kJ/mol}$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \Delta\bar{H}_R &= -802{,}40 + 22{,}815 + 2(18{,}008) + (a_R - 2)(15{,}842) + 3{,}76\,a_R\,(15{,}050) \\[4pt]
+            &= -775{,}25 + 72{,}430\,a_R \quad [\text{kJ/mol}]
+            \end{aligned}$$
+          </div>
+          <p>Dividint el balanç d’energia ($\dot{n}_{\text{comb}}\,\Delta\bar{H}_R = -225\text{ kW}$) pel balanç de massa ($\dot{n}_{\text{comb}}\,(0{,}01604 + 0{,}13790\,a_R) = 1{,}6\text{ kg/s}$) eliminem $\dot{n}_{\text{comb}}$ i aïllem $a_R$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \frac{-225}{1{,}6} &= \frac{-775{,}25 + 72{,}430\,a_R}{0{,}01604 + 0{,}13790\,a_R} \implies -140{,}625\,(0{,}01604 + 0{,}13790\,a_R) = -775{,}25 + 72{,}430\,a_R \\[4pt]
+            91{,}822\,a_R &= 772{,}99 \implies a_R = 8{,}419\text{ mol O}_2/\text{mol CH}_4
+            \end{aligned}$$
+          </div>
+          <p>A partir de $a_R = 8{,}419$ calculem l’excés d’aire i el flux màssic de combustible:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \text{Excés d'aire} &= \frac{a_R - a_T}{a_T}\times 100\% = \frac{8{,}419 - 2}{2}\times 100\% = 320{,}9\% \\[4pt]
+            \dot{n}_{\text{comb}} &= \frac{1{,}6}{0{,}01604 + 0{,}13790\,(8{,}419)} = 1{,}360\text{ mol/s} \\[4pt]
+            \dot{m}_{\text{comb}} &= \dot{n}_{\text{comb}}\,M_{\text{comb}} = (1{,}360)(0{,}01604) = 0{,}02181\text{ kg/s}
+            \end{aligned}$$
+          </div>
+
+          <div class="box-error">
+            <strong>Avís important sobre el solucionari oficial EES (pàgines 5–6 del PDF):</strong> Al codi EES del solucionari oficial es va escriure l’equació <code>n_dot_air = a_R * 4,76 [mol/s]</code> oblidant multiplicar per <code>n_dot_comb</code> (és a dir, va confondre mols d’aire per mol de combustible amb flux molar d’aire en $\text{mol/s}$). Aquest error fa que el solucionari oficial obtingui $a_R = 10{,}4$, <code>exces = 420,2 %</code> i <code>m_comb = 0,1655 kg/s</code>, uns valors físicament inconsistents (donarien una relació aire-combustible $\text{RAC} = 8{,}67\text{ kg/kg}$, inferior a l’estequiomètrica de $17{,}2\text{ kg/kg}$, i una entrada tèrmica de $8\,279\text{ kW}$ per a un motor de $200\text{ kW}$). La resolució rigorosa presentada a dalt dona <strong>$\text{excés} = 320{,}9\%$</strong> i <strong>$\dot{m}_{\text{comb}} = 0{,}0218\text{ kg/s}$</strong> (amb $\text{RAC} = 72{,}4\text{ kg aire/kg comb}$ i potència del combustible $\dot{m}_{\text{comb}}\cdot\text{PCI} = 1\,091\text{ kW}$).
+          </div>
+
+          <div class="final-answer">
+            <strong>Resultats Apartats 4 i 5:</strong> Excés d’aire $= 320{,}9\%$ ($a_R = 8{,}42$) i $\dot{m}_{\text{comb}} = 0{,}0218\text{ kg/s}$ (al PDF oficial EES figuren $420{,}2\%$ i $0{,}1655\text{ kg/s}$ per l’omissió de $\dot{n}_{\text{comb}}$).
+          </div>
+        </div>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicació i interpretació</div>
+          <ul>
+            <li><strong>Aprofitament en cascada (cogeneració):</strong> El motor de gas produeix $200\text{ kW}$ elèctrics, el cicle de Rankine recupera $183{,}4\text{ kW}$ addicionals dels fums d’alta temperatura ($527 \to 220^\circ\text{C}$) i el bescanviador extreu $128{,}8\text{ kW}$ tèrmics per a ACS/calefacció ($220 \to 150^\circ\text{C}$). La potència útil total arriba als $512{,}2\text{ kW}$ sobre $1\,091\text{ kW}$ de combustible ($\eta_{\text{cog}} \approx 47{,}0\%$).</li>
+            <li><strong>Verificació del 2n Principi:</strong> A la caldera de recuperació $\Delta\dot{S}_{\text{uni}} = +0{,}255\text{ kW/K} \gt 0$, generant $76{,}03\text{ kW}$ de treball perdut degut al gran salt tèrmic entre els fums ($527\text{–}220^\circ\text{C}$) i l’aigua en evaporació ($250{,}4^\circ\text{C}$ a $4\text{ MPa}$).</li>
+            <li><strong>Comprovació ràpida en combustió:</strong> Sempre que calculeu un excés d’aire positiu en combustió de metà, la relació aire-combustible $\text{RAC} = \dot{m}_{\text{aire}}/\dot{m}_{\text{comb}}$ ha de ser estrictament superior a l’estequiomètrica ($\text{RAC}_{\text{teòr}} = 17{,}2\text{ kg aire/kg CH}_4$). Aquesta comprovació permet detectar de seguida errors d’unitats entre mols i fluxos molars.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 3
+           ============================================================ -->
+      <section id="prob-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Problema 3</span>
+          <h3>Refrigeració industrial amb $\text{NH}_3$ (economitzador i compressió multietapa) + torre de refrigeració</h3>
+          <span class="problem-points">10 punts · 03.07.2025</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat original</div>
+          <p>Una planta industrial disposa d’un sistema de refrigeració de $450\text{ kW}$ de potència frigorífica que fa servir amoníac com a fluid refrigerant, i està basat en el següent esquema, que disposa d’economitzador i compressió multietapa amb refredament intermedi.</p>
+
+          <figure>
+            <svg viewBox="0 0 680 310" width="100%" style="max-width:640px;display:block;margin:0 auto;" aria-label="Esquema del cicle de refrigeració amb amoníac del Problema 3">
+              <!-- Condensador -->
+              <rect x="275" y="18" width="130" height="32" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+              <text x="340" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">Condensador</text>
+
+              <!-- 1: C1 -> Condensador -->
+              <polyline points="490,64 490,34 407,34" fill="none" stroke="#b91c1c" stroke-width="2"/>
+              <polygon points="412,30 412,38 405,34" fill="#b91c1c"/>
+              <text x="455" y="27" font-size="12" font-weight="700" fill="#b91c1c">1</text>
+
+              <!-- Compressor C1 -->
+              <polygon points="468,64 512,54 512,102 468,92" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+              <text x="490" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">C1</text>
+
+              <!-- 10: Interrefredador -> C1 -->
+              <line x1="490" y1="138" x2="490" y2="98" stroke="#d97706" stroke-width="2"/>
+              <polygon points="486,103 494,103 490,96" fill="#d97706"/>
+              <text x="476" y="122" text-anchor="end" font-size="12" font-weight="700" fill="#b45309">10</text>
+
+              <!-- Inter-refredador -->
+              <rect x="435" y="138" width="110" height="36" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+              <text x="490" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">Inter-</text>
+              <text x="490" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">refredador</text>
+
+              <!-- 2: Condensador -> Bifurcació 2a / 2b -->
+              <line x1="275" y1="34" x2="120" y2="34" stroke="#0284c7" stroke-width="2"/>
+              <text x="242" y="27" font-size="12" font-weight="700" fill="#0369a1">2</text>
+
+              <!-- Branca 2a -> V1 -> 3 -->
+              <line x1="190" y1="34" x2="190" y2="66" stroke="#0284c7" stroke-width="2"/>
+              <text x="180" y="54" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">2a</text>
+              <!-- Vàlvula V1 -->
+              <polygon points="181,66 199,66 190,78" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+              <polygon points="181,90 199,90 190,78" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+              <text x="206" y="82" font-size="11" font-weight="700" fill="#0f172a">V1</text>
+              <line x1="190" y1="90" x2="190" y2="118" stroke="#0284c7" stroke-width="2"/>
+              <text x="180" y="108" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">3</text>
+
+              <!-- Branca 2b -> Economitzador -->
+              <line x1="120" y1="34" x2="120" y2="118" stroke="#0284c7" stroke-width="2"/>
+              <text x="110" y="62" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">2b</text>
+
+              <!-- Economitzador -->
+              <rect x="98" y="118" width="114" height="54" rx="5" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+              <text x="222" y="148" font-size="12" font-weight="700" fill="#0c4a6e">Economitzador</text>
+              <line x1="120" y1="118" x2="120" y2="172" stroke="#0369a1" stroke-width="1.5"/>
+              <line x1="190" y1="118" x2="190" y2="172" stroke="#0369a1" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+              <!-- 5: Economitzador -> V2 -> 6 -->
+              <line x1="120" y1="172" x2="120" y2="206" stroke="#0284c7" stroke-width="2"/>
+              <text x="110" y="194" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">5</text>
+              <!-- Vàlvula V2 -->
+              <polygon points="111,206 129,206 120,218" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+              <polygon points="111,230 129,230 120,218" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+              <text x="104" y="222" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">V2</text>
+              <polyline points="120,230 120,275 186,275" fill="none" stroke="#0284c7" stroke-width="2"/>
+              <polygon points="181,271 181,279 188,275" fill="#0284c7"/>
+              <text x="110" y="262" text-anchor="end" font-size="11" font-weight="700" fill="#0369a1">6</text>
+
+              <!-- Evaporador -->
+              <rect x="188" y="259" width="120" height="32" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text x="248" y="279" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Evaporador</text>
+
+              <!-- 7: Evaporador -> C2 -->
+              <polyline points="308,275 395,275 395,256" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <polygon points="391,260 399,260 395,253" fill="#2563eb"/>
+              <text x="352" y="290" font-size="12" font-weight="700" fill="#1d4ed8">7</text>
+
+              <!-- Compressor C2 -->
+              <polygon points="373,253 417,263 417,215 373,225" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+              <text x="395" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">C2</text>
+
+              <!-- 8: C2 -> Mesclador -->
+              <line x1="395" y1="220" x2="395" y2="198" stroke="#d97706" stroke-width="2"/>
+              <text x="385" y="214" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">8</text>
+
+              <!-- 4: Economitzador -> Mesclador -->
+              <polyline points="190,172 190,192 387,192" fill="none" stroke="#0284c7" stroke-width="2"/>
+              <text x="242" y="186" font-size="11" font-weight="700" fill="#0369a1">4</text>
+
+              <!-- Caixa mescla -->
+              <rect x="387" y="184" width="16" height="16" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+
+              <!-- 9: Mesclador -> Interrefredador -->
+              <polyline points="403,192 490,192 490,176" fill="none" stroke="#d97706" stroke-width="2"/>
+              <polygon points="486,181 494,181 490,174" fill="#d97706"/>
+              <text x="442" y="186" font-size="12" font-weight="700" fill="#b45309">9</text>
+
+              <!-- Nota lateral torre -->
+              <rect x="560" y="195" width="110" height="90" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <text x="615" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Torre de</text>
+              <text x="615" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">refrigeració</text>
+              <text x="615" y="248" text-anchor="middle" font-size="10" fill="#334155">Aigua: 32 → 25 °C</text>
+              <text x="615" y="263" text-anchor="middle" font-size="10" fill="#334155">Aire: 25 °C (50%)</text>
+              <text x="615" y="276" text-anchor="middle" font-size="10" fill="#334155">→ 31 °C (100%)</text>
+            </svg>
+            <figcaption>Esquema del cicle de refrigeració amb amoníac ($\text{NH}_3$) amb economitzador, compressió en dues etapes, interrefredador i torre de refrigeració.</figcaption>
+          </figure>
+
+          <p>El líquid saturat a $1400\text{ kPa}$ que surt del condensador (2) es divideix en dues fraccions: la fracció 2a s’expandeix a una vàlvula V1 fins a $500\text{ kPa}$ (3), que circula per un economitzador (bescanviador de calor) on s’evapora completament fins a vapor saturat a $500\text{ kPa}$ (4), absorbint calor de la fracció 2b, que es refreda fins als $20^\circ\text{C}$ (5). El líquid (5) s’expandeix a una vàlvula fins als $100\text{ kPa}$ (6), abans d’entrar a l’evaporador, d’on surt com a vapor saturat (7). Aquest vapor es comprimeix fins als $500\text{ kPa}$ al compressor C2, amb un rendiment isentròpic del $80\%$ (8). Aquest vapor es reunifica amb el vapor (4) provinent de l’economitzador, i la mescla resultant (9) passa per un inter-refredador d’on surt a $50^\circ\text{C}$ (10). Finalment, es comprimeix fins a $1400\text{ kPa}$ al compressor C1, amb un rendiment isentròpic del $80\%$. El rendiment electromecànic dels compressors és del $90\%$. Determineu:</p>
+          <ol>
+            <li>Els fluxos màssics de les corrents 2a i 2b que circulen per l’economitzador ($\text{kg/s}$). <strong>[2 punts]</strong></li>
+            <li>El treball elèctric dels compressors i el $\text{COP}$ del sistema com a màquina frigorífica. <strong>[3 punts]</strong></li>
+            <li>La calor dissipada al condensador i l’interrefredador, i la calor bescanviada a l’economitzador (en $\text{kW}$). <strong>[1 punt]</strong></li>
+          </ol>
+
+          <p>La calor dissipada al condensador i l’interrefredador s’elimina mitjançant aigua de refrigeració, que s’escalfa dels $25$ als $32^\circ\text{C}$ en tots dos casos. L’aigua calenta es refreda de nou cap als $25^\circ\text{C}$ a una torre de refrigeració on entra aire a $25^\circ\text{C}$ i un $50\%$ d’humitat relativa, i en surt saturat a $31^\circ\text{C}$. La torre fa servir aigua de reposició a $25^\circ\text{C}$. La torre de refrigeració fa circular l’aire gràcies a un ventilador de $15\text{ kW}$ de potència. Determineu:</p>
+          <ol start="4">
+            <li>El cabal volumètric d’aire ($\text{m}^3/\text{s}$) processat a la torre, mesurat a les condicions de sortida. <strong>[2 punts]</strong></li>
+            <li>La fracció d’aigua de reposició necessària per a mantenir un flux constant d’aigua al condensador i l’interrefredador. <strong>[2 punts]</strong></li>
+          </ol>
+        </div>
+
+        <div id="prob-3-sol" class="solution-body">
+          <div class="block-label">Resolució pas a pas</div>
+
+          <p><strong>Mètode (oficial ETSEIB):</strong> (1) Fixació dels 10 estats de l’amoníac ($\text{NH}_3$) amb taules oficials (saturació, líquid subrefredat i vapor sobreescalfat), tenint en compte les expansions isoentàlpiques a les vàlvules ($h_3 = h_2$, $h_6 = h_5$) i els rendiments isentròpics dels compressors; (2) balanços d’energia en règim estacionari per obtenir els fluxos màssics, potències i $\text{COP}$; (3) psicrometria i balanços de massa i energia a la torre de refrigeració amb $p_{\text{atm}} = 101{,}3\text{ kPa}$. Resultats contrastats amb el <strong>solucionari oficial EES</strong> (pàgines 8–12 del PDF).</p>
+
+          <h4>Taula resum d’estats de l’amoníac ($\text{NH}_3$)</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Estat</th>
+                <th>Descripció / Regió</th>
+                <th>$p$ [kPa]</th>
+                <th>$T$ [$^\circ\text{C}$]</th>
+                <th>$x$</th>
+                <th>$h_s$ [kJ/kg]</th>
+                <th>$h$ [kJ/kg]</th>
+                <th>$s$ [$\text{kJ/(kg}\cdot\text{K)}$]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td>Sortida C1 (vapor sobreesc.)</td>
+                <td>$1400$</td>
+                <td>—</td>
+                <td>—</td>
+                <td>$1757{,}0$</td>
+                <td>$1801{,}0$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td>Sortida condensador (líq. sat.)</td>
+                <td>$1400$</td>
+                <td>$36{,}3$</td>
+                <td>$0$</td>
+                <td>—</td>
+                <td>$372{,}1$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td>Sortida V1 (bifàsic)</td>
+                <td>$500$</td>
+                <td>$4{,}1$</td>
+                <td>—</td>
+                <td>—</td>
+                <td>$372{,}1$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td>Sortida economitzador fred (vap. sat.)</td>
+                <td>$500$</td>
+                <td>$4{,}1$</td>
+                <td>$1$</td>
+                <td>—</td>
+                <td>$1466{,}0$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td>Sortida economitzador calent (líq. sub.)</td>
+                <td>$1400$</td>
+                <td>$20{,}0$</td>
+                <td>—</td>
+                <td>—</td>
+                <td>$294{,}0$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>6</strong></td>
+                <td>Sortida V2 (bifàsic)</td>
+                <td>$100$</td>
+                <td>$-33{,}58$</td>
+                <td>$0{,}1797$</td>
+                <td>—</td>
+                <td>$294{,}0$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>7</strong></td>
+                <td>Sortida evaporador (vapor sat.)</td>
+                <td>$100$</td>
+                <td>$-33{,}58$</td>
+                <td>$1$</td>
+                <td>—</td>
+                <td>$1418{,}0$</td>
+                <td>$6{,}127$</td>
+              </tr>
+              <tr>
+                <td><strong>8</strong></td>
+                <td>Sortida C2 (vapor sobreesc.)</td>
+                <td>$500$</td>
+                <td>$98{,}52$</td>
+                <td>—</td>
+                <td>$1640{,}0$</td>
+                <td>$1696{,}0$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>9</strong></td>
+                <td>Mescla $4 + 8$ (vapor sobreesc.)</td>
+                <td>$500$</td>
+                <td>$91{,}98$</td>
+                <td>—</td>
+                <td>—</td>
+                <td>$1680{,}0$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>10</strong></td>
+                <td>Sortida interrefredador (vapor sob.)</td>
+                <td>$500$</td>
+                <td>$50{,}0$</td>
+                <td>—</td>
+                <td>—</td>
+                <td>$1582{,}0$</td>
+                <td>$5{,}953$</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <figure>
+            <svg viewBox="0 0 500 230" width="100%" style="max-width:480px;display:block;margin:0 auto;" aria-label="Diagrama P-h qualitatiu del cicle d'amoníac">
+              <!-- Eixos -->
+              <line x1="55" y1="195" x2="475" y2="195" stroke="#334155" stroke-width="1.6"/>
+              <line x1="55" y1="195" x2="55" y2="18" stroke="#334155" stroke-width="1.6"/>
+              <polygon points="471,191 471,199 479,195" fill="#334155"/>
+              <polygon points="51,22 59,22 55,14" fill="#334155"/>
+              <text x="430" y="213" font-size="11" font-weight="600" fill="#0f172a">h [kJ/kg]</text>
+              <text x="14" y="26" font-size="11" font-weight="600" fill="#0f172a">log P</text>
+
+              <!-- Campana de saturació -->
+              <path d="M95,190 Q165,30 225,30 Q290,30 335,190" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+
+              <!-- Línies de pressió (1400, 500, 100 kPa) -->
+              <line x1="55" y1="68" x2="445" y2="68" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+              <text x="50" y="72" text-anchor="end" font-size="9" fill="#475569">1400</text>
+              <line x1="55" y1="118" x2="445" y2="118" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+              <text x="50" y="122" text-anchor="end" font-size="9" fill="#475569">500</text>
+              <line x1="55" y1="170" x2="445" y2="170" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+              <text x="50" y="174" text-anchor="end" font-size="9" fill="#475569">100</text>
+
+              <!-- Cicle -->
+              <!-- 1 -> 2 -> 5 -->
+              <line x1="425" y1="68" x2="128" y2="68" stroke="#b91c1c" stroke-width="2"/>
+              <!-- 2 -> 3 -> 4 (economitzador) -->
+              <line x1="150" y1="68" x2="150" y2="118" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,2"/>
+              <line x1="150" y1="118" x2="322" y2="118" stroke="#0284c7" stroke-width="1.8"/>
+              <!-- 5 -> 6 -> 7 -> 8 -->
+              <line x1="128" y1="68" x2="128" y2="170" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="128" y1="170" x2="320" y2="170" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="320" y1="170" x2="388" y2="118" stroke="#d97706" stroke-width="2"/>
+              <!-- 8 -> 9 -> 10 -> 1 -->
+              <line x1="388" y1="118" x2="355" y2="118" stroke="#b91c1c" stroke-width="2"/>
+              <line x1="355" y1="118" x2="425" y2="68" stroke="#d97706" stroke-width="2"/>
+
+              <!-- Punts -->
+              <circle cx="425" cy="68" r="3.2" fill="#0f172a"/><text x="432" y="66" font-size="11" font-weight="700">1</text>
+              <circle cx="150" cy="68" r="3.2" fill="#0f172a"/><text x="152" y="60" font-size="11" font-weight="700">2</text>
+              <circle cx="150" cy="118" r="3.2" fill="#0f172a"/><text x="155" y="131" font-size="11" font-weight="700">3</text>
+              <circle cx="322" cy="118" r="3.2" fill="#0f172a"/><text x="316" y="111" font-size="11" font-weight="700">4</text>
+              <circle cx="128" cy="68" r="3.2" fill="#0f172a"/><text x="115" y="64" font-size="11" font-weight="700">5</text>
+              <circle cx="128" cy="170" r="3.2" fill="#0f172a"/><text x="115" y="176" font-size="11" font-weight="700">6</text>
+              <circle cx="320" cy="170" r="3.2" fill="#0f172a"/><text x="326" y="182" font-size="11" font-weight="700">7</text>
+              <circle cx="388" cy="118" r="3.2" fill="#0f172a"/><text x="394" y="128" font-size="11" font-weight="700">8</text>
+              <circle cx="376" cy="118" r="2.8" fill="#475569"/><text x="374" y="111" font-size="10" font-weight="700">9</text>
+              <circle cx="355" cy="118" r="3.2" fill="#0f172a"/><text x="348" y="131" font-size="11" font-weight="700">10</text>
+            </svg>
+            <figcaption>Diagrama $\log P\text{-}h$ qualitatiu del cicle de refrigeració amb amoníac ($\text{NH}_3$).</figcaption>
+          </figure>
+
+          <h4>Apartat 1. Fluxos màssics de les corrents 2a ($\dot{m}_{\text{econ}}$) i 2b ($\dot{m}_{\text{evap}}$)</h4>
+          <p><strong>a) Balanç d’energia a l’evaporador:</strong> La potència frigorífica és $\dot{Q}_{\text{evap}} = 450\text{ kW}$ (dada de l’enunciat), amb $h_7 = 1418{,}0\text{ kJ/kg}$ (vapor saturat a $100\text{ kPa}$) i $h_6 = h_5 = 294{,}0\text{ kJ/kg}$ (líquid subrefredat a $1400\text{ kPa}$ i $20^\circ\text{C}$ laminat isoentàlpicament a V2):</p>
+          <div class="eq-card">
+            $$\dot{Q}_{\text{evap}} = \dot{m}_{2b}\,(h_7 - h_6) \implies \dot{m}_{2b} = \frac{450}{1418{,}0 - 294{,}0} = 0{,}4004\text{ kg/s}$$
+          </div>
+
+          <p><strong>b) Balanç d’energia a l’economitzador (adiabàtic):</strong> La calor cedida per la corrent 2b ($2 \to 5$) és absorbida per la corrent 2a ($3 \to 4$), amb $h_3 = h_2 = 372{,}1\text{ kJ/kg}$ (líquid saturat a $1400\text{ kPa}$) i $h_4 = 1466{,}0\text{ kJ/kg}$ (vapor saturat a $500\text{ kPa}$):</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \dot{m}_{2a}\,(h_4 - h_3) &= \dot{m}_{2b}\,(h_2 - h_5) \\[4pt]
+            \dot{m}_{2a} &= \dot{m}_{2b}\,\frac{h_2 - h_5}{h_4 - h_3} = (0{,}4004)\,\frac{372{,}1 - 294{,}0}{1466{,}0 - 372{,}1} = 0{,}02857\text{ kg/s}
+            \end{aligned}$$
+          </div>
+          <p>El cabal màssic total que circula pel compressor d’alta (C1), el condensador i l’interrefredador és $\dot{m}_{\text{total}} = \dot{m}_{2a} + \dot{m}_{2b} = 0{,}02857 + 0{,}4004 = 0{,}4290\text{ kg/s}$.</p>
+          <div class="final-answer">
+            <strong>Resultat Apartat 1:</strong> $\dot{m}_{2a} = 0{,}02857\text{ kg/s}$ i $\dot{m}_{2b} = 0{,}4004\text{ kg/s}$ ($\dot{m}_{\text{total}} = 0{,}4290\text{ kg/s}$).
+          </div>
+
+          <h4>Apartat 2. Treball elèctric dels compressors ($\dot{W}_{\text{elèc}}$) i $\text{COP}$</h4>
+          <p><strong>a) Compressor de baixa C2 ($7 \to 8$):</strong> Des de $p_7 = 100\text{ kPa}$ ($s_7 = 6{,}127\text{ kJ/(kg}\cdot\text{K)}$) fins a $p_8 = 500\text{ kPa}$ ($h_{8s} = 1640{,}0\text{ kJ/kg}$ de taules). Amb $\eta_{s,\text{comp}} = 0{,}80$:</p>
+          <div class="eq-card">
+            $$h_8 = h_7 + \frac{h_{8s} - h_7}{\eta_{s,\text{comp}}} = 1418{,}0 + \frac{1640{,}0 - 1418{,}0}{0{,}80} = 1695{,}5\text{ kJ/kg} \quad (\text{EES: } 1696\text{ kJ/kg})$$
+          </div>
+
+          <p><strong>b) Compressor d’alta C1 ($10 \to 1$):</strong> A la sortida de l’interrefredador ($p_{10} = 500\text{ kPa}$, $T_{10} = 50^\circ\text{C}$) llegim $h_{10} = 1582{,}0\text{ kJ/kg}$ i $s_{10} = 5{,}953\text{ kJ/(kg}\cdot\text{K)}$. Comprimint isentròpicament fins a $p_1 = 1400\text{ kPa}$ obtenim $h_{1s} = 1757{,}0\text{ kJ/kg}$. Amb $\eta_{s,\text{comp}} = 0{,}80$:</p>
+          <div class="eq-card">
+            $$h_1 = h_{10} + \frac{h_{1s} - h_{10}}{\eta_{s,\text{comp}}} = 1582{,}0 + \frac{1757{,}0 - 1582{,}0}{0{,}80} = 1800{,}8\text{ kJ/kg} \quad (\text{EES: } 1801\text{ kJ/kg})$$
+          </div>
+
+          <p><strong>c) Potència dels compressors, potència elèctrica ($\eta_{\text{elèc}} = 0{,}90$) i $\text{COP}$:</strong></p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \dot{W}_{\text{comp}} &= \dot{m}_{2b}\,(h_8 - h_7) + \dot{m}_{\text{total}}\,(h_1 - h_{10}) \\[4pt]
+            &= (0{,}4004)(1696 - 1418) + (0{,}4290)(1801 - 1582) \\[4pt]
+            &= 111{,}3 + 93{,}9 = 205{,}1\text{ kW} \\[4pt]
+            \dot{W}_{\text{elèc}} &= \frac{\dot{W}_{\text{comp}}}{\eta_{\text{elèc}}} = \frac{205{,}1}{0{,}90} = 227{,}9\text{ kW} \\[4pt]
+            \text{COP} &= \frac{\dot{Q}_{\text{evap}}}{\dot{W}_{\text{elèc}}} = \frac{450}{227{,}9} = 1{,}974
+            \end{aligned}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 2:</strong> $\dot{W}_{\text{elèc}} = 227{,}9\text{ kW}$ ($\dot{W}_{\text{comp}} = 205{,}1\text{ kW}$) i $\text{COP} = 1{,}974$.
+          </div>
+
+          <h4>Apartat 3. Calors al condensador, l’interrefredador i l’economitzador</h4>
+          <p>Primer trobem l’entalpia de la mescla adiabàtica (estat 9) que entra a l’interrefredador:</p>
+          <div class="eq-card">
+            $$h_9 = \frac{\dot{m}_{2b}\,h_8 + \dot{m}_{2a}\,h_4}{\dot{m}_{\text{total}}} = \frac{(0{,}4004)(1696) + (0{,}02857)(1466)}{0{,}4290} = 1680\text{ kJ/kg}$$
+          </div>
+          <p>Ara calculem cada potència tèrmica (amb signe negatiu si el refrigerant cedeix calor):</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \dot{Q}_{\text{cond}} &= \dot{m}_{\text{total}}\,(h_2 - h_1) = (0{,}4290)(372{,}1 - 1801) = -612{,}9\text{ kW} \\[4pt]
+            \dot{Q}_{\text{interref}} &= \dot{m}_{\text{total}}\,(h_{10} - h_9) = (0{,}4290)(1582 - 1680) = -42{,}28\text{ kW} \\[4pt]
+            \dot{Q}_{\text{econ}} &= \dot{m}_{2b}\,(h_5 - h_2) = (0{,}4004)(294{,}0 - 372{,}1) = -31{,}26\text{ kW}
+            \end{aligned}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 3:</strong> $|\dot{Q}_{\text{cond}}| = 612{,}9\text{ kW}$ (dissipada), $|\dot{Q}_{\text{interref}}| = 42{,}28\text{ kW}$ (dissipada) i $|\dot{Q}_{\text{econ}}| = 31{,}26\text{ kW}$ (bescanviada internament).
+          </div>
+
+          <h4>Apartat 4. Cabal volumètric d’aire a la sortida de la torre ($\dot{V}_{\text{aire, s}}$)</h4>
+          <p><strong>a) Cabal d’aigua de refrigeració:</strong> L’aigua ($c_{P,\text{aigua}} = 4{,}18\text{ kJ/(kg}\cdot\text{K)}$) absorbeix tota la calor dissipada al condensador i l’interrefredador, escalfant-se de $T_{\text{ref,a}} = 25^\circ\text{C}$ a $T_{\text{ref,b}} = 32^\circ\text{C}$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \dot{Q}_{\text{aigua, ref}} &= |\dot{Q}_{\text{cond}}| + |\dot{Q}_{\text{interref}}| = 612{,}9 + 42{,}28 = 655{,}1\text{ kW} \\[4pt]
+            \dot{m}_{\text{aigua, ref}} &= \frac{\dot{Q}_{\text{aigua, ref}}}{c_{P,\text{aigua}}\,(T_{\text{ref,b}} - T_{\text{ref,a}})} = \frac{655{,}1}{(4{,}18)(32 - 25)} = 22{,}39\text{ kg/s}
+            \end{aligned}$$
+          </div>
+
+          <p><strong>b) Propietats psicromètriques de l’aire ($p = 101{,}3\text{ kPa}$) i entalpies de l’aigua:</strong> Del diagrama psicromètric (o taules d’aire humit / aigua líquida):</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Corrent</th>
+                <th>Condicions</th>
+                <th>$\omega$ [$\text{kg}_v/\text{kg}_{as}$]</th>
+                <th>$h$ [$\text{kJ/kg}_{as}$ o $\text{kJ/kg}$]</th>
+                <th>$v$ [$\text{m}^3/\text{kg}_{as}$]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aire entrada (e)</td>
+                <td>$25^\circ\text{C}$, $\phi = 50\%$</td>
+                <td>$0{,}009884$</td>
+                <td>$50{,}28$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Aire sortida (s)</td>
+                <td>$31^\circ\text{C}$, $\phi = 100\%$</td>
+                <td>$0{,}02886$</td>
+                <td>$105{,}0$</td>
+                <td>$0{,}9019$</td>
+              </tr>
+              <tr>
+                <td>Aigua calenta (b)</td>
+                <td>Líquid a $32^\circ\text{C}$</td>
+                <td>—</td>
+                <td>$134{,}2$</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Aigua freda (a) i reposició</td>
+                <td>Líquid a $25^\circ\text{C}$</td>
+                <td>—</td>
+                <td>$104{,}9$</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p><strong>c) Balanços de massa i energia a la torre de refrigeració (adiabàtica, $\dot{W}_{\text{vent}} = 15\text{ kW}$ entrant):</strong></p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \text{Balanç d'aigua:}\quad &\dot{m}_{\text{repo}} = \dot{m}_{\text{aire}}\,(\omega_s - \omega_e) \\[4pt]
+            \text{1r Principi:}\quad &\dot{W}_{\text{vent}} + \dot{m}_{\text{aigua,ref}} h_{\text{aigua,b}} + \dot{m}_{\text{repo}} h_{\text{repo}} + \dot{m}_{\text{aire}} h_{\text{aire,e}} \\
+            &\quad = \dot{m}_{\text{aigua,ref}} h_{\text{aigua,a}} + \dot{m}_{\text{aire}} h_{\text{aire,s}}
+            \end{aligned}$$
+          </div>
+          <p>Substituint $\dot{m}_{\text{repo}}$ i aïllant el flux màssic d’aire sec $\dot{m}_{\text{aire}}$:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \dot{m}_{\text{aire}} &= \frac{\dot{W}_{\text{vent}} + \dot{m}_{\text{aigua,ref}}(h_{\text{aigua,b}} - h_{\text{aigua,a}})}{(h_{\text{aire,s}} - h_{\text{aire,e}}) - (\omega_s - \omega_e)\,h_{\text{repo}}} \\[4pt]
+            &= \frac{15 + 22{,}39\,(134{,}2 - 104{,}9)}{(105{,}0 - 50{,}28) - (0{,}02886 - 0{,}009884)(104{,}9)} = \frac{671{,}0}{52{,}73} = 12{,}7\text{ kg}_{as}/\text{s}
+            \end{aligned}$$
+          </div>
+          <p>El cabal volumètric d’aire mesurat a les condicions de sortida ($v_{\text{aire,s}} = 0{,}9019\text{ m}^3/\text{kg}_{as}$) és:</p>
+          <div class="eq-card">
+            $$\dot{V}_{\text{aire,s}} = \dot{m}_{\text{aire}}\,v_{\text{aire,s}} = (12{,}7\text{ kg}_{as}/\text{s})(0{,}9019\text{ m}^3/\text{kg}_{as}) = 11{,}45\text{ m}^3/\text{s}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 4:</strong> $\dot{V}_{\text{aire,s}} = 11{,}45\text{ m}^3/\text{s}$ (amb $\dot{m}_{\text{aire}} = 12{,}7\text{ kg}_{as}/\text{s}$).
+          </div>
+
+          <h4>Apartat 5. Fracció d’aigua de reposició ($f_{\text{repo}}$)</h4>
+          <p>El flux màssic d’aigua evaporada (que s’ha de reposar) i la seva fracció respecte al cabal circulant són:</p>
+          <div class="eq-card">
+            $$\begin{aligned}
+            \dot{m}_{\text{repo}} &= \dot{m}_{\text{aire}}\,(\omega_s - \omega_e) = (12{,}7)(0{,}02886 - 0{,}009884) = 0{,}241\text{ kg/s} \\[4pt]
+            f_{\text{repo}} &= \frac{\dot{m}_{\text{repo}}}{\dot{m}_{\text{aigua,ref}}}\times 100\% = \frac{0{,}241}{22{,}39}\times 100\% = 1{,}076\%
+            \end{aligned}$$
+          </div>
+          <div class="final-answer">
+            <strong>Resultat Apartat 5:</strong> $f_{\text{repo}} = 1{,}08\%$ ($\dot{m}_{\text{repo}} = 0{,}241\text{ kg/s}$ sobre $22{,}39\text{ kg/s}$).
+          </div>
+        </div>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicació i interpretació</div>
+          <ul>
+            <li><strong>Verificació del balanç global del cicle frigorífic:</strong> La calor total cedida al focus calent ha d’igualar exactament la calor absorbida a l’evaporador més el treball mecànic dels compressors: $\dot{Q}_{\text{evap}} + \dot{W}_{\text{comp}} = 450 + 205{,}1 = 655{,}1\text{ kW}$, que coincideix al decimal amb $|\dot{Q}_{\text{cond}}| + |\dot{Q}_{\text{interref}}| = 612{,}9 + 42{,}28 = 655{,}18\text{ kW}$. (La calor de l’economitzador és un bescanvi <em>intern</em> i no apareix al balanç global!).</li>
+            <li><strong>Funció de l’economitzador i l’interrefredador:</strong> L’economitzador subrefreda el líquid fins a $20^\circ\text{C}$ abans de la vàlvula V2, reduint el títol a l’entrada de l’evaporador ($x_6 = 0{,}18$) i augmentant l’efecte frigorífic per quilogram. L’interrefredador baixa la temperatura del vapor de $92^\circ\text{C}$ a $50^\circ\text{C}$ abans de C1, reduint el treball de compressió i evitant temperatures de descàrrega excessives.</li>
+            <li><strong>Ordre de magnitud a la torre de refrigeració:</strong> Una fracció d’aigua evaporada al voltant de l’$1\%$ ($1{,}08\%$) per un salt tèrmic de $7^\circ\text{C}$ és exactament la regla pràctica industrial ($\approx 1\%$ per cada $6\text{–}7^\circ\text{C}$ de refredament, ja que $c_p \Delta T / h_{fg} \approx 4{,}18\times 7 / 2430 \approx 1{,}2\%$).</li>
+            <li><strong>Errors típics d’examen:</strong> (1) Oblidar dividir $\dot{W}_{\text{comp}}$ pel rendiment electromecànic $\eta_{\text{elèc}} = 0{,}90$ per calcular $\dot{W}_{\text{elèc}}$ i el $\text{COP}$; (2) incloure $\dot{Q}_{\text{econ}}$ dins la calor evacuada per l’aigua de refrigeració; (3) oblidar la potència del ventilador ($15\text{ kW}$) o el terme $\dot{m}_{\text{repo}} h_{\text{repo}}$ al balanç de la torre.</li>
+          </ul>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
