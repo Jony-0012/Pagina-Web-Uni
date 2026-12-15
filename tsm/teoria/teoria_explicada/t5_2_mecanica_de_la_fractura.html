@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 5.2 — Mecánica de la Fractura | TSM · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="tsm">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TSM · ETSEIB (UPC)</span>
+      <h2>Tema 5.2<br/>Mecánica de la Fractura</h2>
+      <p>3.º GETI · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Concentradores de tensiones</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Esfuerzo teórico vs. real</a></li>
+          <li><a href="#s1-2">1.2 Factor $K_t$ e implicaciones de diseño</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Factor de intensidad $K$</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Modos de carga (I, II, III)</a></li>
+          <li><a href="#s2-2">2.2 Campo de tensiones y factor $Y$</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Tenacidad a fractura $K_{Ic}$</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Criterio de propagación y deformación plana</a></li>
+          <li><a href="#s3-2">3.2 Valores típicos y ensayo ASTM E-399</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Diseño y ejemplos resueltos</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Cálculo de $a_c$ y $\sigma_c$</a></li>
+          <li><a href="#s4-2">4.2 Ejemplos resueltos de clase</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TSM · Tema 5.2</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Mecánica de la Fractura: Concentradores de Tensiones y Tenacidad $K_{Ic}$</h1>
+        <p class="doc-subtitle">Relación cuantitativa entre esfuerzos aplicados, propiedades mecánicas y tamaño de defecto para predecir y prevenir la fractura frágil en servicio.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Esfuerzo real y concentradores de tensiones</h2>
+
+        <h3 id="s1-1">1.1. ¿Por qué los materiales reales son más débiles que el valor teórico?</h3>
+        <p>La <strong>Mecánica de la Fractura</strong> conecta tres variables fundamentales para establecer la fiabilidad estructural de un componente: <strong>(1) tensiones en servicio ($\sigma$)</strong>, <strong>(2) propiedades mecánicas ($K_{Ic}$)</strong> y <strong>(3) defectos presentes ($a$)</strong>.</p>
+
+        <p>El cálculo teórico de la resistencia cohesiva de un enlace atómico predice un esfuerzo de rotura del orden de $\sigma_{\text{teórico}} \approx E / 10$. Sin embargo, los materiales reales rompen a tensiones mucho menores porque contienen <strong>defectos</strong> tanto intrínsecos (inclusiones, bordes de grano) como de fabricación (poros, marcas de mecanizado, defectos de soldadura). Estos defectos actúan como <strong>concentradores de tensiones</strong>.</p>
+
+        <h3 id="s1-2">1.2. Factor de concentración de tensiones ($K_t$) e implicaciones en diseño</h3>
+        <p>Para una fisura elíptica interna de longitud total $2a$ (o grieta superficial de profundidad $a$) y radio de curvatura en la punta $\rho_t$, sometida a una tensión nominal $\sigma_0$, la tensión máxima en la punta del defecto viene dada por:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Factor de concentración de tensiones $K_t$ (Teoría de Griffith / Inglis)</span>
+          $$\sigma_{\max} \approx \sigma_0 \left(1 + 2\sqrt{\frac{a}{\rho_t}}\right) \approx 2\sigma_0\sqrt{\frac{a}{\rho_t}} \qquad\Longrightarrow\qquad K_t = \frac{\sigma_{\max}}{\sigma_0} = 2\sqrt{\frac{a}{\rho_t}}$$
+        </div>
+
+        <ul>
+          <li><strong>Efecto de la geometría:</strong> un agujero circular ($a = \rho_t$) produce $K_t = 3$ (moderado), mientras que una grieta aguda ($\rho_t \ll a$) produce $K_t \gg 3$ (muy peligroso).</li>
+          <li><strong>Condición de crecimiento:</strong> la fisura crece cuando $\sigma_{\max} \ge \sigma_c$ (esfuerzo de rotura teórico).</li>
+          <li><strong>Regla de diseño:</strong> en cambios de sección (de anchura $w$ a $h$ con radio de acuerdo $r$), $K_t$ crece bruscamente al disminuir $r/h$ o aumentar $w/h$. Por tanto, <strong>deben evitarse las esquinas agudas</strong> y redondear siempre los cambios de sección y aberturas (como las ventanillas de los aviones, tras los accidentes del <em>De Havilland Comet</em>).</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Factor de intensidad de tensiones ($K$)</h2>
+
+        <h3 id="s2-1">2.1. Modos de carga de una fisura</h3>
+        <p>El desplazamiento relativo de las caras de una grieta puede producirse según tres modos independientes:</p>
+        <ul>
+          <li><strong>Modo I — Apertura en tracción:</strong> tensiones normales perpendiculares al plano de la grieta. Es el <strong>más severo y frecuente</strong> en ingeniería (y el que define $K_{Ic}$).</li>
+          <li><strong>Modo II — Cizallamiento en el plano (deslizamiento):</strong> esfuerzo cortante perpendicular al frente de grieta.</li>
+          <li><strong>Modo III — Desgarro (cizallamiento fuera del plano):</strong> esfuerzo cortante paralelo al frente de grieta.</li>
+        </ul>
+
+        <h3 id="s2-2">2.2. Campo de tensiones y factor geométrico $Y$</h3>
+        <p>En coordenadas polares $(r, \theta)$ respecto al extremo de una grieta en Modo I, el campo local de tensiones es proporcional al <strong>factor de intensidad de tensiones $K$</strong>:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Campo local y Factor de Intensidad de Tensiones $K$</span>
+          $$\sigma_{\text{local}}(r, \theta) = \frac{K}{\sqrt{2\pi r}}\, f(\theta) \qquad\text{con}\qquad K = Y\,\sigma_{\text{apl}}\sqrt{\pi a} \quad \left[\text{MPa}\sqrt{\text{m}} \text{ o } \text{ksi}\sqrt{\text{pulg}}\right]$$
+        </div>
+
+        <p>El <strong>factor geométrico o de estructura $Y$</strong> (adimensional) depende de la geometría de la pieza y de la posición y tamaño de la grieta:</p>
+        <ul>
+          <li><strong>Grieta interna pasante de longitud total $2a$</strong> en placa infinitamente ancha: <strong>$Y = 1$</strong> (se introduce la semilongitud $a$ en la fórmula).</li>
+          <li><strong>Grieta de borde (superficial) de longitud $a$</strong> en placa infinitamente ancha: <strong>$Y = 1{,}12$</strong> (se introduce la longitud total $a$).</li>
+        </ul>
+
+        <div class="box box-exam">
+          <div class="box-title">Trampa clásica de examen: $a$ vs. $2a$</div>
+          <p>En la fórmula $K = Y\sigma\sqrt{\pi a}$, el parámetro $a$ es la <strong>longitud total</strong> si la grieta es <strong>superficial (de borde)</strong>, pero es la <strong>semilongitud (mitad de la longitud total)</strong> si la grieta es <strong>interna</strong>. Si el enunciado dice «grieta interna de $0{,}12\text{ pulg}$», debes usar $a = 0{,}06\text{ pulg}$.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Tenacidad a fractura ($K_{Ic}$)</h2>
+
+        <h3 id="s3-1">3.1. Criterio de fractura y condición de deformación plana</h3>
+        <p>Una grieta se propagará de forma inestable (fractura frágil) cuando el factor de intensidad de tensiones aplicado $K$ alcance un valor crítico $K_c$:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Criterio de fractura y condición de deformación plana</span>
+          $$K \ge K_c \qquad\text{siendo}\qquad K_c = Y\,\sigma_c\sqrt{\pi a}$$
+          $$B \ge 2{,}5 \left(\frac{K_{Ic}}{\sigma_y}\right)^2 \quad \Longrightarrow \quad K_c = K_{Ic} = \text{constante (deformación plana, } \varepsilon_z = 0\text{)}$$
+        </div>
+
+        <p>El valor crítico $K_c$ depende del espesor $B$ de la pieza: en chapas delgadas (<strong>tensión plana</strong>) $K_c$ es mayor, pero al aumentar el espesor $B$ disminuye hasta estabilizarse en un valor mínimo y constante llamado <strong>Tenacidad a Fractura en deformación plana ($K_{Ic}$)</strong>. Al ser una propiedad intrínseca del material (para una $T$, medio y velocidad de carga dados), $K_{Ic}$ se emplea directamente como variable de diseño.</p>
+
+        <h3 id="s3-2">3.2. Valores típicos de $K_{Ic}$ y ensayo ASTM E-399</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Familia / Material</th>
+                <th>Límite elástico $\sigma_y$ (MPa)</th>
+                <th>Tenacidad a fractura $K_{Ic}$ ($\text{MPa}\sqrt{\text{m}}$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Acero aleado 4340</strong> (revenido a $260^\circ\text{C}$ / a $425^\circ\text{C}$)</td>
+                <td>$1640$ / $1420$</td>
+                <td>$50{,}0$ / $87{,}4$</td>
+              </tr>
+              <tr>
+                <td><strong>Aleación de titanio</strong> (Ti-6Al-4V)</td>
+                <td>$910$</td>
+                <td>$44\text{–}66$</td>
+              </tr>
+              <tr>
+                <td><strong>Aleaciones de aluminio</strong> (2024-T351 / 7075-T651)</td>
+                <td>$325$ / $505$</td>
+                <td>$36$ / $29$</td>
+              </tr>
+              <tr>
+                <td><strong>Cerámicos</strong> ($\text{Al}_2\text{O}_3$, SiC, $\text{Si}_3\text{N}_4$ / vidrio / hormigón)</td>
+                <td>—</td>
+                <td>$3{,}0\text{–}6{,}0$ / $0{,}7\text{–}0{,}8$ / $0{,}2\text{–}1{,}4$</td>
+              </tr>
+              <tr>
+                <td><strong>Polímeros</strong> (PMMA, PS / PET, PP, PVC)</td>
+                <td>—</td>
+                <td>$0{,}8\text{–}1{,}1$ / $2{,}0\text{–}5{,}0$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>En orden de magnitud general: <strong>$K_{Ic}^{\text{metales}} \gg K_{Ic}^{\text{cerámicos}} \approx K_{Ic}^{\text{polímeros}}$</strong>. Además, observa en el acero 4340 el compromiso clásico resistencia-tenacidad: al subir la temperatura de revenido de $260^\circ\text{C}$ a $425^\circ\text{C}$, $\sigma_y$ baja ligeramente pero $K_{Ic}$ casi se duplica.</p>
+
+        <p>Experimentalmente, $K_{Ic}$ se determina según la norma <strong>ASTM E-399</strong> usando una probeta compacta entallada a la que primero se le genera una <strong>pregrieta aguda por fatiga</strong> (longitud inicial $a_0$) y luego se carga a tracción en Modo I hasta propagación crítica ($\sigma_c, a_c$), verificando el espesor mínimo $B \ge 2{,}5\,(K_{Ic}/\sigma_y)^2$.</p>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Aplicaciones de diseño y ejemplos resueltos</h2>
+
+        <h3 id="s4-1">4.1. Dos problemas inversos de diseño seguro</h3>
+        <div class="eq-card">
+          <span class="eq-label">Tamaño crítico de grieta ($a_c$) y Tensión crítica de servicio ($\sigma_c$)</span>
+          $$a_c = \frac{1}{\pi}\left(\frac{K_{Ic}}{Y\,\sigma}\right)^2 \qquad\qquad \sigma_c \le \frac{K_{Ic}}{Y\sqrt{\pi a}}$$
+        </div>
+
+        <h3 id="s4-2">4.2. Ejemplos resueltos de clase</h3>
+
+        <!-- EJEMPLO 1 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 1 — Longitud crítica de grieta interna (Al 7178-T651)</h3>
+            <span class="problem-points">Tema 5.2 · Clase</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Determine la longitud crítica de fractura para una grieta contenida dentro de una placa de aleación de aluminio 7178-T651 que está sometida a tensión uniaxial $\sigma = 90\text{ ksi}$. Datos: $K_{Ic} = 23{,}5\text{ ksi}\sqrt{\text{pulg}}$ y $Y = 1$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Mecánica de la fractura elástico-lineal (criterio $K = K_{Ic}$), contrastado con la solución de las diapositivas oficiales de clase.</p>
+            <p>Partimos de la expresión simbólica del tamaño crítico $a_c$:</p>
+            $$a_c = \frac{1}{\pi}\left(\frac{K_{Ic}}{Y\,\sigma}\right)^2$$
+            <p>Identificamos cada dato del enunciado: $K_{Ic} = 23{,}5\text{ ksi}\sqrt{\text{pulg}}$, $\sigma = 90\text{ ksi}$, $Y = 1$. Sustituimos:</p>
+            $$a_c = \frac{1}{\pi}\left(\frac{23{,}5}{1 \cdot 90}\right)^2 = \frac{1}{\pi}(0{,}26111)^2 = \frac{0{,}06818}{\pi} = 0{,}0217\text{ pulg}$$
+            <p>Como la grieta está <strong>contenida dentro de la placa</strong> (grieta interna), su longitud total es $2a_c$:</p>
+            $$2a_c = 2 \cdot 0{,}0217 = 0{,}0434\text{ pulg}$$
+            <div class="final-answer">Longitud crítica de la grieta interna: $2a_c = 0{,}0434\text{ pulg}$ ($a_c = 0{,}0217\text{ pulg}$)</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Cualquier defecto interno mayor de $0{,}0434\text{ pulg}$ ($\approx 1{,}1\text{ mm}$) provocará la fractura frágil catastrófica bajo esa carga. El error más frecuente en examen es olvidar multiplicar $a_c$ por $2$ cuando el enunciado pide la longitud de una grieta interna.</p>
+          </div>
+        </div>
+
+        <!-- EJEMPLO 2 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 2 — Tensión crítica con grieta interna conocida</h3>
+            <span class="problem-points">Tema 5.2 · Clase</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>La tenacidad a fractura $K_{Ic}$ de un material de diseño es $22{,}5\text{ ksi}\sqrt{\text{pulg}}$. ¿Cuál es la tensión aplicada que causará la fractura si el componente contiene una grieta interna de $0{,}12\text{ pulg}$ de longitud? Considerar $Y = 1$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Criterio de fractura $K = K_{Ic}$ despejando $\sigma_c$, contrastado con las diapositivas oficiales.</p>
+            <p>Al tratarse de una <strong>grieta interna</strong> de longitud total $2a = 0{,}12\text{ pulg}$, la semilongitud es:</p>
+            $$a = \frac{0{,}12}{2} = 0{,}06\text{ pulg}$$
+            <p>Escribimos la fórmula simbólica de la tensión crítica $\sigma_c$:</p>
+            $$\sigma_c = \frac{K_{Ic}}{Y\sqrt{\pi a}}$$
+            <p>Sustituimos los datos ($K_{Ic} = 22{,}5\text{ ksi}\sqrt{\text{pulg}}$, $Y = 1$, $a = 0{,}06\text{ pulg}$):</p>
+            $$\sigma_c = \frac{22{,}5}{1 \cdot \sqrt{\pi \cdot 0{,}06}} = \frac{22{,}5}{\sqrt{0{,}18850}} = \frac{22{,}5}{0{,}43416} = 51{,}8\text{ ksi}$$
+            <div class="final-answer">Tensión crítica de fractura: $\sigma_c = 51{,}8\text{ ksi}$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Para evitar la fractura frágil en servicio, la tensión aplicada debe mantenerse estrictamente por debajo de $51{,}8\text{ ksi}$ (aplicando además un coeficiente de seguridad). Si la grieta de $0{,}12\text{ pulg}$ hubiera sido superficial ($a = 0{,}12\text{ pulg}$, $Y = 1{,}12$), la tensión crítica caería drásticamente a $32{,}7\text{ ksi}$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Repaso rápido de examen — Tema 5.2 (Mecánica de la Fractura)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Concentradores de tensión ($K_t$)</h4>
+            <ul>
+              <li>$\sigma_{\text{teórico}} \sim E/10 \gg \sigma_{\text{real}}$ por defectos.</li>
+              <li>$K_t = \sigma_{\max}/\sigma_0 = 2\sqrt{a/\rho_t}$ (círculo $K_t=3$; grieta $K_t \gg 3$).</li>
+              <li><strong>Diseño:</strong> evitar esquinas agudas (aumentar radio $r/h$).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Factor $K$ y Modos</h4>
+            <ul>
+              <li><strong>Modo I:</strong> apertura en tracción (más crítico). II: cizalla. III: desgarro.</li>
+              <li>$K = Y\sigma\sqrt{\pi a}$ [$\text{MPa}\sqrt{\text{m}}$].</li>
+              <li>Grieta interna ($2a$): $Y = 1$. Grieta borde ($a$): $Y = 1{,}12$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Tenacidad a fractura ($K_{Ic}$)</h4>
+            <ul>
+              <li>Fractura si $K \ge K_{Ic}$.</li>
+              <li>Deformación plana: $B \ge 2{,}5\,(K_{Ic}/\sigma_y)^2$.</li>
+              <li>Ensayo: <strong>ASTM E-399</strong> (pregrieta por fatiga).</li>
+              <li>$K_{Ic}^{\text{metales}} (30\text{–}90) \gg K_{Ic}^{\text{cer}} \approx K_{Ic}^{\text{pol}} (0{,}5\text{–}6)$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Fórmulas de diseño</h4>
+            <ul>
+              <li>$a_c = \dfrac{1}{\pi}\left(\dfrac{K_{Ic}}{Y\sigma}\right)^2$ (¡multiplicar $\times 2$ si es interna!).</li>
+              <li>$\sigma_c \le \dfrac{K_{Ic}}{Y\sqrt{\pi a}}$ (¡dividir longitud $/2$ si es interna!).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

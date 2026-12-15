@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 5.4 — Corrosión y Desgaste | TSM · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="tsm">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TSM · ETSEIB (UPC)</span>
+      <h2>Tema 5.4<br/>Corrosión y Desgaste</h2>
+      <p>3.º GETI · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Corrosión electroquímica</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Ánodo, cátodo y reacciones</a></li>
+          <li><a href="#s1-2">1.2 Serie electroquímica y espontaneidad</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Tipos de corrosión</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Uniforme vs. localizada</a></li>
+          <li><a href="#s2-2">2.2 Galvánica y efecto de área</a></li>
+          <li><a href="#s2-3">2.3 SCC, picaduras, intergranular y resquicios</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Protección contra la corrosión</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Recubrimientos protectores</a></li>
+          <li><a href="#s3-2">3.2 Protección catódica</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Desgaste y Tribología</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Adhesivo (gripaje) y abrasivo</a></li>
+          <li><a href="#s4-2">4.2 Fretting y fatiga superficial (RCF)</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TSM · Tema 5.4</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Corrosión Electroquímica y Desgaste (Tribología)</h1>
+        <p class="doc-subtitle">Fundamentos electroquímicos, mecanismos de corrosión uniforme y localizada, métodos de protección catódica y por recubrimiento, y mecanismos de desgaste superficial.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Fundamentos de la corrosión electroquímica</h2>
+
+        <h3 id="s1-1">1.1. Definición y reacciones anódica y catódica</h3>
+        <p>La <strong>corrosión</strong> es la degradación medioambiental de los materiales (su coste anual en EE. UU. se estima en un <strong>3 % del PIB</strong> según la NACE). En los metales es un <strong>fenómeno electroquímico</strong> con transferencia de electrones entre dos zonas en contacto con un electrolito:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Reacciones electroquímicas fundamentales</span>
+          $$\text{Ánodo (oxidación, pérdida de } e^-\text{):} \qquad M \longrightarrow M^{n+} + n\,e^- \qquad (\text{ej. } \text{Fe} \longrightarrow \text{Fe}^{2+} + 2e^-)$$
+          $$\text{Cátodo (reducción, ganancia de } e^-\text{):} \qquad \begin{cases} 2\text{H}^+ + 2e^- \longrightarrow \text{H}_2 & (\text{medio ácido sin } \text{O}_2) \\ \text{O}_2 + 4\text{H}^+ + 4e^- \longrightarrow 2\text{H}_2\text{O} & (\text{medio ácido aireado}) \\ \text{O}_2 + 2\text{H}_2\text{O} + 4e^- \longrightarrow 4\text{OH}^- & (\text{medio neutro/básico aireado}) \end{cases}$$
+        </div>
+
+        <h3 id="s1-2">1.2. Serie electroquímica y criterio de espontaneidad</h3>
+        <p>Los metales se ordenan según su <strong>potencial estándar de reducción $E^0$</strong> (referido al electrodo de hidrógeno, $E^0 = 0{,}000\text{ V}$). Los metales más <strong>activos (anódicos)</strong> tienen $E^0$ muy negativo (Li $-3{,}05\text{ V}$, Mg $-2{,}36\text{ V}$, Al $-1{,}66\text{ V}$, Zn $-0{,}76\text{ V}$, Fe $-0{,}44\text{ V}$), mientras que los más <strong>nobles (catódicos)</strong> tienen $E^0$ positivo (Cu $+0{,}34\text{ V}$, Ag $+0{,}80\text{ V}$, Au $+1{,}50\text{ V}$).</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Criterio termodinámico de espontaneidad</span>
+          $$\Delta G^0 = -n\,F\,\Delta E^0 \qquad\text{con}\qquad E^0_{\text{ox}} = -E^0_{\text{red}} \qquad\Longrightarrow\qquad \Delta G^0 \lt 0 \;\Longleftrightarrow\; \Delta E^0 \gt 0 \;\text{(espontánea)}$$
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Tipos de corrosión: Uniforme vs. Localizada</h2>
+
+        <h3 id="s2-1">2.1. Corrosión uniforme frente a corrosión localizada</h3>
+        <ul>
+          <li><strong>Corrosión uniforme o generalizada (32 % de los casos):</strong> pérdida homogénea de material en toda la superficie expuesta (puentes, edificios, tuberías). Es la más fácil de analizar, predecir y prevenir (pintura, inhibidores, protección catódica).</li>
+          <li><strong>Corrosión localizada:</strong> actúa en una zona muy pequeña a velocidades <strong>órdenes de magnitud mayores</strong> que la uniforme. Es difícil de detectar y provoca fallos catastróficos inesperados. Sus principales formas (por frecuencia) son: <strong>corrosión bajo tensión (22 %)</strong>, <strong>picaduras / <em>pitting</em> (16 %)</strong>, <strong>intergranular (10 %)</strong>, <strong>erosión-corrosión (7 %)</strong>, <strong>corrosión-fatiga (2 %)</strong>, <strong>resquicios / <em>crevice</em> (2 %)</strong>, cavitación (1 %), disolución selectiva (1 %) y <em>fretting</em> (0,5 %).</li>
+        </ul>
+
+        <h3 id="s2-2">2.2. Corrosión galvánica y efecto de la relación de áreas</h3>
+        <p>Ocurre cuando <strong>dos materiales distintos</strong> están en contacto eléctrico en presencia de un electrolito: el más activo actúa como <strong>ánodo</strong> (se corroe) y el más noble como <strong>cátodo</strong> (queda protegido).</p>
+
+        <div class="box box-exam">
+          <div class="box-title">Regla de oro de examen — Relación de áreas Ánodo / Cátodo</div>
+          <ul>
+            <li><strong>Ánodo PEQUEÑO + Cátodo GRANDE → Velocidad de corrosión MUY ELEVADA</strong> (peligroso). Ejemplo: tornillo de acero galvanizado (ánodo pequeño, $\text{Zn} \to \text{Zn}^{2+} + 2e^-$) sujetando una gran placa de acero inoxidable (cátodo grande).</li>
+            <li><strong>Ánodo GRANDE + Cátodo PEQUEÑO → Velocidad de corrosión BAJA</strong> (aceptable). Ejemplo: tornillos de acero inoxidable (cátodo pequeño) en una estructura grande de acero galvanizado (ánodo grande).</li>
+          </ul>
+        </div>
+
+        <h3 id="s2-3">2.3. Principales formas de corrosión localizada</h3>
+        <ul>
+          <li><strong>Corrosión bajo tensión (SCC, <em>Stress-Corrosion Cracking</em>):</strong> requiere la presencia <strong>simultánea de 3 factores</strong>: (1) esfuerzos de tracción (aplicados o residuales), (2) medio corrosivo específico (ej. cloruros en aceros inoxidables, amoniaco en aleaciones de Cu, sosa cáustica en aceros) y (3) material sensible. Produce <strong>grietas muy ramificadas</strong> y roturas <strong>siempre frágiles</strong> (intergranulares o transgranulares). Eliminar cualquiera de los tres factores evita el fallo.</li>
+          <li><strong>Corrosión por picaduras (<em>pitting</em>):</strong> agujeros profundos y estrechos («pinchazos de alfiler») que perforan la pieza con mínima pérdida de peso total.
+            <br/><em>Ejemplo clave de clase:</em> si se raya un <strong>acero galvanizado</strong> (recubrimiento de Zn), <strong>NO habrá picaduras</strong> en el acero porque el Zn es más activo y se sacrifica protegiéndolo. En cambio, en el <strong>aluminio</strong> recubierto de óxido de aluminio ($\text{Al}_2\text{O}_3$, más noble), si se rompe la capa pasiva <strong>SÍ habrá picaduras</strong> (el Al expuesto actúa como ánodo pequeño frente a la gran capa de óxido catódica).</li>
+          <li><strong>Corrosión intergranular:</strong> ataque preferencial en los bordes de grano por segregación o precipitación de fases que empobrecen la zona adyacente (<strong>sensibilización</strong>). Ejemplo clásico: <strong>aceros inoxidables austeníticos cerca del cordón de soldadura</strong>, donde precipitan carburos de cromo en el borde de grano dejando zonas con $\% \text{Cr} \lt 12\,\%$ (sin pasivación). También ocurre en aleaciones de Al por precipitación de $\text{CuAl}_2$ o $\text{Mg}_2\text{Al}_3$.</li>
+          <li><strong>Corrosión por resquicios o rendijas (<em>crevice</em>) y aireación diferencial:</strong> típica en uniones remachadas, pernos y bajo juntas tóricas. La zona confinada con <strong>menor concentración de $\text{O}_2$ actúa como ánodo</strong> (se corroe), mientras que la zona exterior bien aireada actúa como cátodo ($\text{O}_2 + 2\text{H}_2\text{O} + 4e^- \to 4\text{OH}^-$). El mismo principio explica por qué una pila de hierro parcialmente sumergida en agua de mar se corroe justo debajo de la línea de flotación.</li>
+          <li><strong>Corrosión-fatiga:</strong> la acción simultánea de cargas cíclicas y un medio corrosivo (p. ej. solución $3\,\%\text{ NaCl}$) desploma la curva S-N y elimina el límite de fatiga.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Métodos de protección contra la corrosión</h2>
+
+        <h3 id="s3-1">3.1. Recubrimientos protectores (<em>Protective Coatings</em>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de recubrimiento</th>
+                <th>Ejemplos</th>
+                <th>Comportamiento ante un poro o rayadura</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Noble (catódico)</strong></td>
+                <td>Ag, Cu, Ni, Cr, Sn (electrodeposición) sobre acero.</td>
+                <td><strong>Muy peligroso si tiene poros:</strong> crea un ánodo pequeño (sustrato) y cátodo grande (recubrimiento), acelerando la corrosión localizada.</td>
+              </tr>
+              <tr>
+                <td><strong>De sacrificio (anódico)</strong></td>
+                <td>Zn (galvanizado), Al, Cd sobre acero.</td>
+                <td><strong>Protección activa:</strong> el recubrimiento más electropositivo se oxida preferentemente y protege catódicamente el sustrato expuesto.</td>
+              </tr>
+              <tr>
+                <td><strong>Orgánico</strong></td>
+                <td>Pinturas, lacas, barnices (disolvente + resina + pigmentos).</td>
+                <td>Barrera física frente al medio; los pigmentos pueden aportar además función inhibidora de la corrosión.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s3-2">3.2. Protección catódica</h3>
+        <p>Consiste en forzar a que la estructura de acero que queremos proteger (tuberías enterradas, cascos de barcos, puentes, depósitos) actúe como <strong>cátodo</strong> (recibe electrones), conectándola eléctricamente a un <strong>ánodo de sacrificio</strong> fabricado con un metal más electropositivo (activo) como <strong>magnesio (Mg), zinc (Zn) o aluminio (Al)</strong>, que se consume progresivamente y se reemplaza periódicamente.</p>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Desgaste (<em>Wear</em>) y Tribología</h2>
+
+        <p>El <strong>desgaste</strong> es el daño progresivo de una o ambas superficies sólidas en movimiento relativo (deslizamiento, rodamiento o impacto). Su coste se estima entre el <strong>1 % y 4 % del PIB</strong> (especialmente crítico en minería, obra pública, moldes y matrices). La ciencia que estudia la fricción, lubricación y desgaste se denomina <strong>Tribología</strong>.</p>
+
+        <h3 id="s4-1">4.1. Desgaste adhesivo (y gripaje) y desgaste abrasivo</h3>
+        <ul>
+          <li><strong>Desgaste adhesivo y <em>galling</em> (gripaje):</strong> ocurre en condiciones de <strong>poca lubricación o trabajo en seco</strong>, sobre todo entre piezas de <strong>composiciones similares</strong>. Las asperezas en contacto sufren microsoldaduras en frío y, al deslizar, se arranca y transfiere material (<em>debris</em>). <em>Consecuencias:</em> soldadura en frío, rayas severas y rotura/bloqueo (gripaje).</li>
+          <li><strong>Desgaste abrasivo:</strong> causado por <strong>partículas duras y afiladas</strong> que penetran en la superficie de rozamiento (abrasión a 2 cuerpos si están fijas o por picos de rugosidad de una superficie dura, o a 3 cuerpos si son partículas libres) sobre una superficie más blanda. <em>Consecuencias:</em> rayas, surcos paralelos y pérdida dimensional.</li>
+        </ul>
+
+        <h3 id="s4-2">4.2. <em>Fretting</em> y fatiga superficial (<em>Rolling Contact Fatigue</em>)</h3>
+        <ul>
+          <li><strong><em>Fretting</em> o ludimento:</strong> desgaste producido por microdeslizamientos oscilatorios de muy pequeña amplitud entre superficies en contacto bajo carga (uniones atornilladas, chavetas, asientos de rodamientos).</li>
+          <li><strong>Fatiga superficial (<em>Rolling Contact Fatigue</em>, RCF):</strong> ocurre en elementos sometidos a tensiones de contacto cíclicas (<strong>engranajes, levas, rodamientos, cojinetes</strong>). En rodadura pura, la tensión cortante máxima ($\tau_{\max}$) se sitúa <strong>por debajo de la superficie</strong> (en deslizamiento puro, en la superficie). Esto genera grietas transversales/verticales y subsuperficiales que propagan paralelas a la superficie y acaban desprendiendo fragmentos y formando cavidades (<em>spalling</em>). En engranajes cementados con núcleo demasiado blando, las grietas se originan justo debajo de la capa endurecida (<em>subcase-origin fatigue</em>).</li>
+        </ul>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 5.4</h4>
+          <details>
+            <summary>1. ¿Por qué un rayón en un acero galvanizado no produce picaduras en el acero, pero un rayón en aluminio anodizado sí?</summary>
+            <div class="quiz-ans">Porque el zinc (Zn) es más activo que el hierro y actúa como ánodo de sacrificio protegiendo al acero; en cambio, el óxido de aluminio ($\text{Al}_2\text{O}_3$) es más noble que el aluminio base, creando un ánodo pequeño (Al expuesto) frente a un cátodo grande ($\text{Al}_2\text{O}_3$) que dispara la picadura.</div>
+          </details>
+          <details>
+            <summary>2. ¿Qué tres elementos son necesarios simultáneamente para que exista corrosión bajo tensión (SCC)?</summary>
+            <div class="quiz-ans">Esfuerzos de tracción (aplicados o residuales), un medio corrosivo específico y un material susceptible.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Repaso rápido de examen — Tema 5.4 (Corrosión y Desgaste)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Electroquímica</h4>
+            <ul>
+              <li><strong>Ánodo:</strong> oxidación ($M \to M^{n+} + ne^-$), se corroe.</li>
+              <li><strong>Cátodo:</strong> reducción ($\text{O}_2 + 2\text{H}_2\text{O} + 4e^- \to 4\text{OH}^-$), protegido.</li>
+              <li>Espontánea si $\Delta G^0 \lt 0 \Leftrightarrow \Delta E^0 \gt 0$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Corrosión localizada</h4>
+            <ul>
+              <li><strong>Galvánica:</strong> ánodo pequeño + cátodo grande = ataque rapidísimo.</li>
+              <li><strong>SCC (22 %):</strong> tracción + medio + material; grietas ramificadas, rotura frágil.</li>
+              <li><strong>Pitting (16 %):</strong> Zn protege Fe (NO pitting); $\text{Al}_2\text{O}_3$ sobre Al (SÍ pitting).</li>
+              <li><strong>Intergranular:</strong> carburos de Cr en soldadura de inox ($\text{Cr} \lt 12\,\%$).</li>
+              <li><strong>Crevice:</strong> aireación diferencial (menos $\text{O}_2$ = ánodo).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Protección</h4>
+            <ul>
+              <li><strong>Recubrimientos nobles (Ni, Cr, Sn):</strong> sin poros.</li>
+              <li><strong>De sacrificio (Zn, Al, Cd):</strong> protegen aunque se rayen.</li>
+              <li><strong>Protección catódica:</strong> conectar acero a ánodos de <strong>Mg, Zn o Al</strong>.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Desgaste (Tribología)</h4>
+            <ul>
+              <li><strong>Adhesivo / gripaje:</strong> seco, materiales similares → soldadura en frío.</li>
+              <li><strong>Abrasivo:</strong> partículas duras/rugosidad → surcos y pérdida dimensional.</li>
+              <li><strong>Fretting:</strong> microdeslizamientos oscilatorios.</li>
+              <li><strong>Fatiga superficial (RCF):</strong> rodamientos/engranajes → $\tau_{\max}$ subsuperficial → <em>spalling</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
