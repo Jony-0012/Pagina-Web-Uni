@@ -13,7 +13,9 @@
 
   const STORAGE_API_KEY = "geminiApiKey";
   const STORAGE_MODEL_KEY = "geminiModel";
-  const DEFAULT_MODEL = "gemini-flash-latest";
+  const DEFAULT_MODEL = "gemini-4-hydrogen";
+  const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+  const REQUEST_TIMEOUT_MS = 45_000;
   const MAX_CONTEXT_CHARS = 200_000;
   const MAX_IMAGE_DIM = 1600;
   const MAX_QUOTE_CHARS = 3000;
@@ -22,27 +24,42 @@
 
   const GEMINI_MODELS = [
     {
-      id: "gemini-flash-latest",
+      id: "gemini-4-hydrogen",
       label: {
-        ca: "Gemini Flash (Equilibrat, recomanat)",
-        es: "Gemini Flash (Equilibrado, recomendado)",
+        ca: "Gemini 4 Hydrogen (Recomanat)",
+        es: "Gemini 4 Hydrogen (Recomendado)",
       },
     },
     {
-      id: "gemini-2.5-flash-lite",
+      id: "gemini-3.5-flash-lite",
       label: {
-        ca: "Gemini Flash-Lite (Més ràpid, major quota)",
-        es: "Gemini Flash-Lite (Más rápido, mayor cuota)",
+        ca: "Gemini 3.5 Flash-Lite (Ultra ràpid / Respaldo)",
+        es: "Gemini 3.5 Flash-Lite (Ultra rápido / Respaldo)",
       },
     },
     {
-      id: "gemini-2.5-pro",
+      id: "gemini-3.8-flash",
       label: {
-        ca: "Gemini Pro (Raonament complex, menor quota)",
-        es: "Gemini Pro (Razonamiento complejo, menor cuota)",
+        ca: "Gemini 3.8 Flash",
+        es: "Gemini 3.8 Flash",
+      },
+    },
+    {
+      id: "gemini-4-neon",
+      label: {
+        ca: "Gemini 4 Neon (Problemes avançats)",
+        es: "Gemini 4 Neon (Problemas avanzados)",
+      },
+    },
+    {
+      id: "gemini-4-carbon",
+      label: {
+        ca: "Gemini 4 Carbon (Raonament màxim)",
+        es: "Gemini 4 Carbon (Razonamiento máximo)",
       },
     },
   ];
+  const MODELOS_VALIDOS = GEMINI_MODELS.map((m) => m.id);
 
   const REGLAS_BASE_APUNTES = `
 Eres un tutor universitario de ingeniería industrial (ETSEIB, UPC).
@@ -96,6 +113,9 @@ Debes seguir estas reglas de forma estricta:
       basedOnNone: "Sense apunts associats",
       loadingWithTopic: (title) => `Consultant Gemini (${title})…`,
       loadingGeneral: "Consultant Gemini…",
+      loadingFallback: "Servidor saturat, reintentant amb Flash-Lite…",
+      errTimeout:
+        "La petició ha superat el temps màxim (45 s). Comprova la connexió o prova amb Gemini 3.5 Flash-Lite.",
       inputPlaceholder: "Pregunta sobre els apunts o enganxa una captura (Ctrl+V)…",
       sendAria: "Enviar pregunta",
       attachImageTitle: "Adjuntar imatge o captura",
@@ -154,6 +174,9 @@ Debes seguir estas reglas de forma estricta:
       basedOnNone: "Sin apuntes asociados",
       loadingWithTopic: (title) => `Consultando Gemini (${title})…`,
       loadingGeneral: "Consultando Gemini…",
+      loadingFallback: "Servidor saturado, reintentando con Flash-Lite…",
+      errTimeout:
+        "La petición superó el tiempo máximo (45 s). Comprueba tu conexión o prueba con Gemini 3.5 Flash-Lite.",
       inputPlaceholder: "Pregunta sobre los apuntes o pega una captura (Ctrl+V)…",
       sendAria: "Enviar pregunta",
       attachImageTitle: "Adjuntar imagen o captura",
@@ -213,9 +236,10 @@ Debes seguir estas reglas de forma estricta:
   function getSelectedModel() {
     try {
       const saved = (localStorage.getItem(STORAGE_MODEL_KEY) || "").trim();
-      if (saved && GEMINI_MODELS.some((m) => m.id === saved)) {
+      if (saved && MODELOS_VALIDOS.includes(saved)) {
         return saved;
       }
+      localStorage.setItem(STORAGE_MODEL_KEY, DEFAULT_MODEL);
     } catch (_) {
       // Ignorar
     }
@@ -223,7 +247,7 @@ Debes seguir estas reglas de forma estricta:
   }
 
   function setSelectedModel(modelId) {
-    const valid = GEMINI_MODELS.some((m) => m.id === modelId) ? modelId : DEFAULT_MODEL;
+    const valid = MODELOS_VALIDOS.includes(modelId) ? modelId : DEFAULT_MODEL;
     try {
       localStorage.setItem(STORAGE_MODEL_KEY, valid);
     } catch (_) {
@@ -445,6 +469,62 @@ Debes seguir estas reglas de forma estricta:
      D. LLAMADA A LA API DE GEMINI (DESACOPLADA Y MULTIMODAL)
      ========================================================================= */
 
+  async function ejecutarFetchGemini(modelo, clave, payload) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+    try {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": clave,
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        }
+      );
+
+      let datos = null;
+      try {
+        datos = await r.json();
+      } catch (_) {
+        datos = null;
+      }
+
+      if (!r.ok) {
+        const err = new Error(datos?.error?.message ?? `Error HTTP ${r.status}`);
+        err.status = r.status;
+        err.apiStatus = datos?.error?.status || "";
+        throw err;
+      }
+
+      return (
+        datos?.candidates?.[0]?.content?.parts
+          ?.map((p) => p.text || "")
+          .join("") ?? ""
+      );
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        const timeoutErr = new Error("TIMEOUT");
+        timeoutErr.isTimeout = true;
+        throw timeoutErr;
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function esErrorSaturacion(err) {
+    if (!err) return false;
+    if (err.status === 503) return true;
+    const msg = String(err.message || "").toLowerCase();
+    return msg.includes("high demand") || msg.includes("overloaded");
+  }
+
   async function preguntarGemini(pregunta, contexto, clave, opciones = {}) {
     const modelo = opciones.modelo || getSelectedModel();
     const imagenAdjunta = opciones.imagenAdjunta || null;
@@ -470,40 +550,22 @@ Debes seguir estas reglas de forma estricta:
       });
     }
 
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": clave,
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ role: "user", parts }],
-        }),
-      }
-    );
+    const payload = {
+      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents: [{ role: "user", parts }],
+    };
 
-    let datos = null;
     try {
-      datos = await r.json();
-    } catch (_) {
-      datos = null;
-    }
-
-    if (!r.ok) {
-      const err = new Error(datos?.error?.message ?? `Error HTTP ${r.status}`);
-      err.status = r.status;
-      err.apiStatus = datos?.error?.status || "";
+      return await ejecutarFetchGemini(modelo, clave, payload);
+    } catch (err) {
+      if (esErrorSaturacion(err) && modelo !== FALLBACK_MODEL) {
+        if (typeof opciones.onFallback === "function") {
+          opciones.onFallback(FALLBACK_MODEL);
+        }
+        return await ejecutarFetchGemini(FALLBACK_MODEL, clave, payload);
+      }
       throw err;
     }
-
-    return (
-      datos?.candidates?.[0]?.content?.parts
-        ?.map((p) => p.text || "")
-        .join("") ?? ""
-    );
   }
 
   /* =========================================================================
@@ -618,6 +680,9 @@ Debes seguir estas reglas de forma estricta:
 
   function formatApiError(err) {
     const tr = ui();
+    if (err?.isTimeout) {
+      return tr.errTimeout;
+    }
     const msg = String(err?.message || "");
     const lower = msg.toLowerCase();
     const status = err?.status;
@@ -1465,6 +1530,10 @@ Debes seguir estas reglas de forma estricta:
         imagenAdjunta: imagenParaEnviar,
         textoCitado: citaParaEnviar,
         systemInstruction,
+        onFallback: () => {
+          ctx.loadingLabel = tr.loadingFallback;
+          renderMessages();
+        },
       });
       // Limpiar imagen adjunta y cita tras envío exitoso
       clearAttachedImage();
