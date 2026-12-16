@@ -3931,3 +3931,83 @@ body.has-tutor-ia-open .tutor-ia-fab {
   margin-bottom: 0;
   font-size: 0.74rem;
 }
+
+/* Medidor de uso / cuota restante en la barra de modelo */
+.tutor-ia-model-bar .tutor-ia-model-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.tutor-ia-usage-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.22rem 0.48rem;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tutor-ia-usage-meter[hidden] {
+  display: none;
+}
+
+.tutor-ia-usage-meter:hover {
+  border-color: var(--subject-accent);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.tutor-ia-usage-track {
+  width: 42px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tutor-ia-usage-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--subject-accent);
+  transition: width 0.25s ease, background 0.2s ease;
+}
+
+.tutor-ia-usage-meter.is-warn .tutor-ia-usage-fill {
+  background: #f59e0b;
+}
+
+.tutor-ia-usage-meter.is-danger .tutor-ia-usage-fill {
+  background: #ef4444;
+}
+
+.tutor-ia-usage-meter.is-warn .tutor-ia-usage-pct {
+  color: #b45309;
+}
+
+.tutor-ia-usage-meter.is-danger .tutor-ia-usage-pct {
+  color: #b91c1c;
+}
+
+[data-theme="dark"] .tutor-ia-usage-meter.is-warn .tutor-ia-usage-pct {
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .tutor-ia-usage-meter.is-danger .tutor-ia-usage-pct {
+  color: #f87171;
+}
+
+.tutor-ia-usage-pct {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

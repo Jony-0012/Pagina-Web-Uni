@@ -19,6 +19,8 @@
   const STORAGE_LOCAL_TOKEN_KEY = "iaLocalToken";
   const STORAGE_WIDTH_KEY = "tutorIaPanelWidth";
   const STORAGE_USAGE_KEY = "tutorIaDailyUsage";
+  const STORAGE_CLAUDE_USAGE_KEY = "tutorIaClaudeWindowUsage";
+  const CLAUDE_WINDOW_MS = 5 * 60 * 60 * 1000; // Ventana móvil de 5 horas (Claude Pro)
   const PUENTE_URL = "http://127.0.0.1:8765";
   const DEFAULT_PROVIDER = "gemini-api";
   const PROVIDERS_VALIDOS = ["gemini-api", "local-agy", "local-claude"];
@@ -32,6 +34,19 @@
     "gemini-4-neon": 100,
     "gemini-4-carbon": 50,
     "gemini-2.5-flash-lite": 1000,
+  };
+  const AGY_DAILY_LIMITS = {
+    default: 250,
+    "gemini-4-hydrogen": 250,
+    "gemini-4-neon": 100,
+    "gemini-4-carbon": 50,
+    "gemini-3.8-flash": 250,
+  };
+  const CLAUDE_WINDOW_LIMITS = {
+    default: 45,
+    sonnet: 45,
+    opus: 20,
+    haiku: 120,
   };
   const FALLBACK_CHAIN = [
     "gemini-3.8-flash",
@@ -215,6 +230,13 @@ Debes seguir estas reglas de forma estricta:
       usageTooltip: (model, reqs, limit, pctStr, tokensStr) =>
         `Ús diari estimat (${model}): ${reqs} / ${limit} consultes (${pctStr}) · ${tokensStr} tokens. Clic per veure la quota oficial a Google AI Studio.`,
       usageOfficialLink: "Veure quota oficial →",
+      usageRemainingShort: (pct) => `${pct}% rest.`,
+      usageAgyRealTooltip: (grupo, remPct, usedPct, reset, reqs, tokensStr) =>
+        `Quota real Antigravity (${grupo}): ${remPct}% restant (${usedPct}% usat)${reset ? ` · Reinici: ${reset}` : ""} · Avui des del web: ${reqs} consultes (${tokensStr} tokens). Clic per actualitzar.`,
+      usageAgyEstTooltip: (model, reqs, limit, remPct, tokensStr) =>
+        `Ús diari estimat (${model}, des del web): ${reqs} / ${limit} consultes (${remPct}% restant) · ${tokensStr} tokens. Clic per comprovar la quota real.`,
+      usageClaudeTooltip: (model, reqs, limit, remPct, tokensStr, costeStr) =>
+        `Ús estimat Claude Pro (${model}, últimes 5h des del web): ${reqs} / ${limit} consultes (${remPct}% restant) · ${tokensStr} tokens${costeStr ? ` · $${costeStr}` : ""}. Clic per veure la quota oficial a claude.ai.`,
       contextTopicPrefix: "Tema obert:",
       contextSubjectPrefix: "Assignatura:",
       contextAutoHint: "cerca automàtica",
@@ -313,6 +335,13 @@ Debes seguir estas reglas de forma estricta:
       usageTooltip: (model, reqs, limit, pctStr, tokensStr) =>
         `Uso diario estimado (${model}): ${reqs} / ${limit} consultas (${pctStr}) · ${tokensStr} tokens. Clic para ver la cuota oficial en Google AI Studio.`,
       usageOfficialLink: "Ver cuota oficial →",
+      usageRemainingShort: (pct) => `${pct}% rest.`,
+      usageAgyRealTooltip: (grupo, remPct, usedPct, reset, reqs, tokensStr) =>
+        `Cuota real Antigravity (${grupo}): ${remPct}% restante (${usedPct}% usado)${reset ? ` · Reinicio: ${reset}` : ""} · Hoy desde la web: ${reqs} consultas (${tokensStr} tokens). Clic para actualizar.`,
+      usageAgyEstTooltip: (model, reqs, limit, remPct, tokensStr) =>
+        `Uso diario estimado (${model}, desde la web): ${reqs} / ${limit} consultas (${remPct}% restante) · ${tokensStr} tokens. Clic para comprobar la cuota real.`,
+      usageClaudeTooltip: (model, reqs, limit, remPct, tokensStr, costeStr) =>
+        `Uso estimado Claude Pro (${model}, últimas 5h desde la web): ${reqs} / ${limit} consultas (${remPct}% restante) · ${tokensStr} tokens${costeStr ? ` · $${costeStr}` : ""}. Clic para ver la cuota oficial en claude.ai.`,
       contextTopicPrefix: "Tema abierto:",
       contextSubjectPrefix: "Asignatura:",
       contextAutoHint: "búsqueda automática",
@@ -535,11 +564,11 @@ Debes seguir estas reglas de forma estricta:
     renderUsageBar();
   }
 
-  function getModelUsageStats(modelId) {
+  function getModelUsageStats(modelId, limitsMap = MODEL_DAILY_LIMITS, defaultLimit = 250) {
     const usage = loadDailyUsage();
     const key = modelId || DEFAULT_MODEL;
     const entry = usage.byModel[key] || { requests: 0, tokens: 0, hitLimit: false };
-    const limit = MODEL_DAILY_LIMITS[key] || 250;
+    const limit = limitsMap[key] || defaultLimit;
     const rawPct = entry.hitLimit ? 100 : Math.min(100, (entry.requests / limit) * 100);
     const pctStr =
       rawPct === 0
@@ -555,6 +584,107 @@ Debes seguir estas reglas de forma estricta:
       rawPct,
       pctStr,
     };
+  }
+
+  function loadClaudeWindowUsage() {
+    const cutoff = Date.now() - CLAUDE_WINDOW_MS;
+    try {
+      const raw = localStorage.getItem(STORAGE_CLAUDE_USAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.events)) {
+          const events = parsed.events.filter((ev) => ev && typeof ev.ts === "number" && ev.ts >= cutoff);
+          const hitLimitUntil = typeof parsed.hitLimitUntil === "number" && parsed.hitLimitUntil > Date.now()
+            ? parsed.hitLimitUntil
+            : 0;
+          return { events, hitLimitUntil };
+        }
+      }
+    } catch (_) {
+      // Ignorar
+    }
+    return { events: [], hitLimitUntil: 0 };
+  }
+
+  function saveClaudeWindowUsage(data) {
+    try {
+      localStorage.setItem(STORAGE_CLAUDE_USAGE_KEY, JSON.stringify(data));
+    } catch (_) {
+      // Ignorar
+    }
+  }
+
+  function recordClaudeWindowUsage(modelId, totalTokens = 0, costeUsd = 0, hitLimit = false) {
+    const data = loadClaudeWindowUsage();
+    const key = modelId || "default";
+    if (!hitLimit) {
+      data.events.push({
+        ts: Date.now(),
+        model: key,
+        tokens: Number.isFinite(totalTokens) && totalTokens > 0 ? totalTokens : 0,
+        cost: Number.isFinite(costeUsd) && costeUsd > 0 ? costeUsd : 0,
+      });
+    } else {
+      data.hitLimitUntil = Date.now() + CLAUDE_WINDOW_MS;
+    }
+    saveClaudeWindowUsage(data);
+    renderUsageBar();
+  }
+
+  function getClaudeWindowStats(modelId) {
+    const data = loadClaudeWindowUsage();
+    const key = modelId || "default";
+    const limit = CLAUDE_WINDOW_LIMITS[key] || CLAUDE_WINDOW_LIMITS.default;
+    const eventsForModel = data.events; // la cuota de Claude Pro es compartida en la ventana de 5h
+    const requests = eventsForModel.length;
+    let tokens = 0;
+    let costUsd = 0;
+    let weighted = 0;
+    for (const ev of eventsForModel) {
+      tokens += ev.tokens || 0;
+      costUsd += ev.cost || 0;
+      const evLimit = CLAUDE_WINDOW_LIMITS[ev.model] || CLAUDE_WINDOW_LIMITS.default;
+      weighted += 1 / evLimit;
+    }
+    const hitLimit = data.hitLimitUntil > Date.now();
+    const usedPct = hitLimit ? 100 : Math.min(100, weighted * 100);
+    const remainingPct = Math.max(0, Math.round((100 - usedPct) * 10) / 10);
+    return {
+      requests,
+      tokens,
+      costUsd,
+      limit,
+      hitLimit,
+      usedPct,
+      remainingPct,
+    };
+  }
+
+  function findAgyQuotaMatch(modelId) {
+    const grupos = ctx.localStatus?.uso?.agy?.grupos;
+    if (!Array.isArray(grupos) || grupos.length === 0) return null;
+    if (modelId && modelId !== "default") {
+      const mLow = modelId.toLowerCase();
+      const tokens = mLow.split(/[-_./\s]+/).filter((t) => t.length >= 3);
+      let mejor = null;
+      let mejorScore = 0;
+      for (const g of grupos) {
+        const gLow = String(g.grupo || "").toLowerCase();
+        if (gLow === mLow) return g;
+        let score = 0;
+        if (gLow.includes(mLow) || mLow.includes(gLow)) score += 10;
+        for (const t of tokens) {
+          if (gLow.includes(t)) score += 1;
+        }
+        if (score > mejorScore) {
+          mejorScore = score;
+          mejor = g;
+        }
+      }
+      if (mejor && mejorScore > 0) return mejor;
+    }
+    const geminiGroup = grupos.find((g) => String(g.grupo || "").toLowerCase().includes("gemini"));
+    return geminiGroup || grupos[0];
   }
 
   function formatCompactTokens(n) {
@@ -1224,11 +1354,12 @@ Debes seguir estas reglas de forma estricta:
     throw ultimoError || new Error("No se pudo conectar con Gemini.");
   }
 
-  async function estadoPuenteLocal() {
+  async function estadoPuenteLocal(forceRefresh = false) {
     try {
-      const r = await fetch(`${PUENTE_URL}/estado`, { cache: "no-store" });
+      const url = forceRefresh ? `${PUENTE_URL}/estado?refresh=1` : `${PUENTE_URL}/estado`;
+      const r = await fetch(url, { cache: "no-store" });
       if (!r.ok) return null;
-      return await r.json(); // { ok: true, motores: { agy: bool, claude: bool } }
+      return await r.json(); // { ok: true, motores: { agy, claude }, modelos, uso }
     } catch (_) {
       return null;
     }
@@ -1242,6 +1373,7 @@ Debes seguir estas reglas de forma estricta:
     systemInstruction,
     imagenAdjunta,
     textoCitado,
+    onUsage,
   }) {
     const token = getLocalToken();
     const modeloEnviar = modelo && modelo !== "default" ? modelo : "";
@@ -1285,7 +1417,17 @@ Debes seguir estas reglas de forma estricta:
       const err = new Error(datos?.error ?? `Error puente HTTP ${r.status}`);
       err.status = r.status;
       err.isLocalBridge = true;
+      err.limitReached = Boolean(datos?.limitReached);
       throw err;
+    }
+    if (typeof onUsage === "function") {
+      onUsage({
+        motor,
+        modelo: modelo || "default",
+        tokens: datos?.tokens || 0,
+        costeUsd: datos?.costeUsd ?? null,
+        uso: datos?.uso || null,
+      });
     }
     return datos?.respuesta ?? "";
   }
@@ -1724,7 +1866,7 @@ Debes seguir estas reglas de forma estricta:
     });
 
     document.getElementById("tutorIaLocalRefreshBtn").addEventListener("click", () => {
-      refreshLocalBridgeStatus();
+      refreshLocalBridgeStatus(true);
     });
 
     document.getElementById("tutorIaSaveLocalTokenBtn").addEventListener("click", handleSaveLocalToken);
@@ -1756,9 +1898,17 @@ Debes seguir estas reglas de forma estricta:
     document.getElementById("ia-modelo").addEventListener("change", (e) => {
       if (isLocalProvider()) {
         setSelectedLocalModel(e.target.value, ctx.provider);
+        renderUsageBar();
       } else {
         ctx.model = setSelectedModel(e.target.value);
         renderUsageBar();
+      }
+    });
+
+    document.getElementById("tutorIaUsageMeter").addEventListener("click", (e) => {
+      if (ctx.provider === "local-agy") {
+        e.preventDefault();
+        refreshLocalBridgeStatus(true);
       }
     });
 
@@ -2095,15 +2245,96 @@ Debes seguir estas reglas de forma estricta:
     const pctEl = document.getElementById("tutorIaUsagePct");
     if (!meter || !fill || !pctEl) return;
 
-    const stats = getModelUsageStats(ctx.model);
     const tr = ui();
+    meter.classList.remove("is-warn", "is-danger");
+
+    if (ctx.provider === "local-agy") {
+      const modeloId = getSelectedLocalModel("local-agy");
+      const usageKey = `local-agy:${modeloId}`;
+      const stats = getModelUsageStats(usageKey, AGY_DAILY_LIMITS, 250);
+      const cuotaReal = findAgyQuotaMatch(modeloId);
+
+      let usedPct;
+      let remPct;
+      let tip;
+
+      if (cuotaReal) {
+        usedPct = cuotaReal.usadoPct;
+        remPct = cuotaReal.restantePct;
+        tip = tr.usageAgyRealTooltip(
+          cuotaReal.grupo,
+          Math.round(remPct),
+          Math.round(usedPct),
+          cuotaReal.reset,
+          stats.requests,
+          formatCompactTokens(stats.tokens)
+        );
+      } else {
+        usedPct = stats.rawPct;
+        remPct = Math.max(0, Math.round(100 - usedPct));
+        tip = tr.usageAgyEstTooltip(
+          modeloId,
+          stats.requests,
+          stats.limit,
+          remPct,
+          formatCompactTokens(stats.tokens)
+        );
+      }
+
+      fill.style.width = `${Math.max(usedPct > 0 ? 4 : 0, Math.min(100, usedPct))}%`;
+      pctEl.textContent = tr.usageRemainingShort(Math.round(remPct));
+
+      if (usedPct >= 85) {
+        meter.classList.add("is-danger");
+      } else if (usedPct >= 60) {
+        meter.classList.add("is-warn");
+      }
+
+      meter.href = "#";
+      meter.removeAttribute("target");
+      meter.title = tip;
+      meter.setAttribute("aria-label", tip);
+      return;
+    }
+
+    if (ctx.provider === "local-claude") {
+      const modeloId = getSelectedLocalModel("local-claude");
+      const stats = getClaudeWindowStats(modeloId);
+      const usedPct = stats.usedPct;
+      const remPct = Math.round(stats.remainingPct);
+
+      fill.style.width = `${Math.max(usedPct > 0 ? 4 : 0, Math.min(100, usedPct))}%`;
+      pctEl.textContent = tr.usageRemainingShort(remPct);
+
+      if (usedPct >= 85) {
+        meter.classList.add("is-danger");
+      } else if (usedPct >= 60) {
+        meter.classList.add("is-warn");
+      }
+
+      const costeStr = stats.costUsd > 0 ? stats.costUsd.toFixed(3) : "";
+      const tip = tr.usageClaudeTooltip(
+        modeloId,
+        stats.requests,
+        stats.limit,
+        remPct,
+        formatCompactTokens(stats.tokens),
+        costeStr
+      );
+      meter.href = "https://claude.ai/settings/usage";
+      meter.target = "_blank";
+      meter.title = tip;
+      meter.setAttribute("aria-label", tip);
+      return;
+    }
+
+    const stats = getModelUsageStats(ctx.model);
     const modelObj = GEMINI_MODELS.find((m) => m.id === ctx.model);
     const modelName = modelObj ? (modelObj.label[ctx.lang] || modelObj.label.es) : ctx.model;
 
     fill.style.width = `${Math.max(stats.rawPct > 0 ? 4 : 0, Math.min(100, stats.rawPct))}%`;
     pctEl.textContent = stats.pctStr;
 
-    meter.classList.remove("is-warn", "is-danger");
     if (stats.rawPct >= 85) {
       meter.classList.add("is-danger");
     } else if (stats.rawPct >= 60) {
@@ -2117,6 +2348,8 @@ Debes seguir estas reglas de forma estricta:
       stats.pctStr,
       formatCompactTokens(stats.tokens)
     );
+    meter.href = "https://aistudio.google.com/rate-limit";
+    meter.target = "_blank";
     meter.title = tip;
     meter.setAttribute("aria-label", tip);
   }
@@ -2157,11 +2390,9 @@ Debes seguir estas reglas de forma estricta:
     select.value = activo;
 
     if (meter) {
-      meter.hidden = local;
+      meter.hidden = false;
     }
-    if (!local) {
-      renderUsageBar();
-    }
+    renderUsageBar();
   }
 
   function syncAudioPlayerOffset() {
@@ -2248,10 +2479,10 @@ Debes seguir estas reglas de forma estricta:
     renderMessages();
   }
 
-  async function refreshLocalBridgeStatus() {
+  async function refreshLocalBridgeStatus(forceRefresh = false) {
     ctx.localStatusChecking = true;
     renderLocalBridgeStatus();
-    const res = await estadoPuenteLocal();
+    const res = await estadoPuenteLocal(forceRefresh);
     ctx.localStatusChecking = false;
     ctx.localStatus = res && res.ok ? res : null;
     renderLocalBridgeStatus();
@@ -2667,6 +2898,19 @@ Debes seguir estas reglas de forma estricta:
           systemInstruction,
           imagenAdjunta: imagenParaEnviar,
           textoCitado: citaParaEnviar,
+          onUsage: ({ motor, modelo, tokens, costeUsd, uso }) => {
+            if (uso && typeof uso === "object") {
+              ctx.localStatus = {
+                ...(ctx.localStatus || { ok: true }),
+                uso: { ...(ctx.localStatus?.uso || {}), ...uso },
+              };
+            }
+            if (motor === "claude") {
+              recordClaudeWindowUsage(modelo, tokens, costeUsd || 0, false);
+            } else {
+              recordDailyUsage(`local-agy:${modelo || "default"}`, tokens, false);
+            }
+          },
         });
       } else {
         respuesta = await preguntarGemini(pregunta, contexto, clave, {
@@ -2693,6 +2937,13 @@ Debes seguir estas reglas de forma estricta:
         topicTitle: fuentesEfectivas.length ? fuentesEfectivas.join(" + ") : null,
       });
     } catch (err) {
+      if (err?.isLocalBridge && err?.limitReached) {
+        if (motorLocal === "claude") {
+          recordClaudeWindowUsage(modeloLocal || "default", 0, 0, true);
+        } else {
+          recordDailyUsage(`local-agy:${modeloLocal || "default"}`, 0, true);
+        }
+      }
       ctx.messages.push({
         role: "error",
         text: formatApiError(err),
