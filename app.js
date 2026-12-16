@@ -321,6 +321,7 @@
     arrowRight: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`,
     print: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
     external: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+    sparkle: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>`,
   };
 
   const state = {
@@ -2095,12 +2096,14 @@
     if (!subj) {
       setReaderModeActive(false);
       renderHomeView();
+      syncTutorContext(null);
       return;
     }
 
     const noteCtx = findNoteContext(subj, state.activeBlockId, state.activeNotePath);
     if (!noteCtx) {
       setReaderModeActive(false);
+      syncTutorContext(null);
       els.appRoot.innerHTML = `
         <div class="empty-box">
           <h3>${escapeHtml(tr.readerNotFoundTitle)}</h3>
@@ -2228,6 +2231,9 @@
           </div>
 
           <div class="reader-toolbar-right">
+            <button type="button" class="btn-resource btn-tutor-ia" data-open-tutor-ia="true" title="Tutor IA">
+              ${ACTION_ICONS.sparkle}<span class="reader-action-label">Tutor IA</span>
+            </button>
             ${studyBtnHtml}
             ${audioBtnHtml}
             ${pdfBtnHtml}
@@ -2264,6 +2270,23 @@
         syncReaderIframeTheme();
       });
     }
+
+    syncTutorContext(item);
+  }
+
+  function syncTutorContext(temaAbierto) {
+    if (!window.TutorIA || typeof window.TutorIA.setContext !== "function") return;
+    const subj = state.catalog?.subjects?.find((s) => s.id === state.activeSubjectId) || null;
+    const rawName = subj ? subj.name[state.lang] || subj.name.ca || subj.code : "";
+    const subjectName = rawName ? splitSubjectName(rawName).primary : "";
+    window.TutorIA.setContext({
+      catalog: state.catalog,
+      subjectId: subj ? subj.id : null,
+      subjectName,
+      accent: subj ? subj.accent : "#2563eb",
+      temaAbierto: temaAbierto || null,
+      lang: state.lang,
+    });
   }
 
   function renderApp() {
@@ -2277,6 +2300,7 @@
     if (q.length > 0) {
       setReaderModeActive(false);
       renderSearchResultsView(q);
+      syncTutorContext(null);
       return;
     }
 
@@ -2285,9 +2309,11 @@
     } else if (state.activeSubjectId) {
       setReaderModeActive(false);
       renderSubjectView();
+      syncTutorContext(null);
     } else {
       setReaderModeActive(false);
       renderHomeView();
+      syncTutorContext(null);
     }
   }
 
@@ -2352,6 +2378,13 @@
         const nextHash = readerNavBtn.dataset.readerNav;
         if (nextHash) {
           window.location.hash = nextHash;
+        }
+        return;
+      }
+
+      if (e.target.closest("[data-open-tutor-ia]")) {
+        if (window.TutorIA && typeof window.TutorIA.toggle === "function") {
+          window.TutorIA.toggle();
         }
         return;
       }

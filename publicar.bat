@@ -80,13 +80,3 @@ echo   https://jony-0012.github.io/Pagina-Web-Uni/
 echo ==================================================
 echo.
 pause
-
-@echo off
-git add .
-git commit -m "Actualización de apuntes"
-git push
-
-echo.
-echo Sincronizando nuevos apuntes con AnythingLLM...
-python sync_anythingllm.py
-pause
