@@ -12,7 +12,7 @@ Decisiones firmes de arquitectura, reglas de mantenimiento y prioridades pendien
 | 2 | Un único CSS/JS compartido (`assets/apuntes.css` y `assets/apuntes.js`) para todos los apuntes HTML | Ahorro de tokens, estética homogénea y compatibilidad automática con el lector integrado del portal y modo oscuro. |
 | 3 | Cero duplicados con nombres distintos | Antes de copiar un PDF, formulario o examen nuevo, comprobar que no exista ya en la asignatura (validar con `scripts/check_notes.py`). |
 | 4 | Ficha de evaluación y normativa de examen integrada en `app.js` (`SUBJECT_EXAM_INFO`) | Permite ver de un vistazo la fórmula de nota, el material permitido en examen y el método clave ETSEIB en CA/ES sin salir de la asignatura. |
-| 5 | Métodos oficiales y verificación en `_guia/REGLAS.md` y `_guia/matices/` | Garantiza que los ejercicios resueltos sigan exactamente el convenio y notación de cada departamento ETSEIB y se verifiquen numéricamente con Python. |
+| 5 | Métodos oficiales y verificación en `_guia/REGLAS.md` y `skills/` | Garantiza que los ejercicios resueltos sigan exactamente el convenio y notación de cada departamento ETSEIB y se verifiquen numéricamente con Python. |
 
 ---
 
@@ -29,6 +29,6 @@ Decisiones firmes de arquitectura, reglas de mantenimiento y prioridades pendien
 
 ## 3. Flujo de mantenimiento rápido
 
-1. Crear o editar apuntes siguiendo `_guia/REGLAS.md` y `_guia/matices/<asignatura>.md`.
+1. Crear o editar apuntes siguiendo `_guia/REGLAS.md` y `skills/<asignatura>.md`.
 2. Validar calidad HTML/KaTeX y ausencia de duplicados: `python3 scripts/check_notes.py`.
 3. Regenerar catálogo y publicar: ejecutar `publicar.bat` (o `python3 scripts/build_catalog.py` + `git push`).

@@ -1,6 +1,6 @@
 # Reglas Base de Generación de Apuntes — ETSEIB (UPC)
 
-Lee este archivo + la plantilla correspondiente (`_guia/plantillas/`) + la ficha de matices de la asignatura (`_guia/matices/<asignatura>.md`) antes de crear cualquier documento HTML nuevo.
+Lee este archivo + la plantilla correspondiente (`_guia/plantillas/`) + la ficha de matices de la asignatura (`skills/<asignatura>.md`) antes de crear cualquier documento HTML nuevo.
 
 ## 1. Arquitectura obligatoria (ahorro de tokens y homogeneidad)
 - **PROHIBIDO escribir `<style>` extensos ni cargar scripts de KaTeX manualmente** dentro de cada apunte.
@@ -37,7 +37,7 @@ Siempre que se incluya un ejercicio o ejemplo resuelto (en apuntes de teoría, c
 1. **Cabecera identificativa (`.problem-header`):** incluir siempre `<span class="problem-badge">Ejercicio</span>` junto al título (`<h3>`) y la etiqueta lateral (`.problem-points`).
 2. **Enunciado (`.statement`):** encabezado por `<div class="block-label">Enunciado</div>`. Contiene únicamente el planteamiento y datos proporcionados al alumno, sin mezclar pasos de solución.
 3. **Resolución (`.solution-body`):** encabezado por `<div class="block-label">Resolución paso a paso</div>` (puede ir directamente o dentro de `<details class="solution-toggle" open>`).
-   - **Método oficial de la asignatura:** al inicio de la resolución indica brevemente el **`Método:`** oficial usado en la asignatura (ver `_guia/matices/<asignatura>.md`) y, si existe, contra qué solucionario oficial se contrasta. Si **no** hay solucionario oficial disponible para verificar el resultado, indícalo explícitamente en una caja `.box-error` o `.box-exam`.
+   - **Método oficial de la asignatura:** al inicio de la resolución indica brevemente el **`Método:`** oficial usado en la asignatura (ver `skills/<asignatura>.md`) y, si existe, contra qué solucionario oficial se contrasta. Si **no** hay solucionario oficial disponible para verificar el resultado, indícalo explícitamente en una caja `.box-error` o `.box-exam`.
    - **Resolución completa, sin atajos:** prohibido despachar apartados con *"análogamente"*, *"es aislar"*, *"directamente"* o *"queda"*. Cada apartado se resuelve entero y toda simplificación debe justificar qué término se anula y qué dato o hipótesis lo permite.
    - **Fórmulas y procedencia de datos (obligatorio):** siempre que se use una fórmula, antes de sustituir los números se debe escribir primero la **fórmula con las letras (simbólica)** e indicar explícitamente **de dónde sale cada valor** (dato del enunciado, lectura de tablas, cálculo de un paso anterior o hipótesis). En números complejos, muestra siempre la conversión entre forma binómica y polar (módulo y ángulo) sin saltos.
    - **Verificación numérica:** antes de cerrar cualquier ejercicio o examen resuelto, recalcula los valores numéricos clave con Python y comprueba unidades, signos y coherencia física.

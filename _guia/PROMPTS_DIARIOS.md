@@ -7,21 +7,21 @@ Abre siempre un **chat nuevo** en Antigravity para cada tema, hoja de ejercicios
 ## 1. Crear un tema de teoría
 ```text
 Crea el apuntes HTML del Tema [N] ([Título]) de [ASIGNATURA] en `[carpeta_destino]/tema_[N]_[slug].html` a partir del material adjunto.
-Sigue estrictamente `_guia/REGLAS.md`, `_guia/plantillas/teoria.html` y `_guia/matices/[asignatura].md`.
+Sigue estrictamente `_guia/REGLAS.md`, `_guia/plantillas/teoria.html` y `skills/[asignatura].md`.
 No modifiques ningún otro archivo del repositorio.
 ```
 
 ## 2. Crear una colección de ejercicios resueltos
 ```text
 Crea la hoja de ejercicios resueltos en `[carpeta_destino]/[nombre_archivo].html` a partir de los enunciados adjuntos.
-Sigue estrictamente `_guia/REGLAS.md`, `_guia/plantillas/ejercicios.html` y `_guia/matices/[asignatura].md`.
+Sigue estrictamente `_guia/REGLAS.md`, `_guia/plantillas/ejercicios.html` y `skills/[asignatura].md`.
 Verifica todos los cálculos paso a paso antes de escribir el resultado final. No modifiques otros archivos.
 ```
 
 ## 3. Crear un examen resuelto
 ```text
 Resuelve el examen adjunto y genera el HTML en `[carpeta_destino]/examen_[convocatoria].html`.
-Sigue estrictamente `_guia/REGLAS.md`, `_guia/plantillas/examen.html` y `_guia/matices/[asignatura].md`.
+Sigue estrictamente `_guia/REGLAS.md`, `_guia/plantillas/examen.html` y `skills/[asignatura].md`.
 Incluye las trampas típicas de cada problema y comprueba unidades y signos. No modifiques otros archivos.
 ```
 
