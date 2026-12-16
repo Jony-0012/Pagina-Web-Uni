@@ -14,9 +14,18 @@
   const STORAGE_API_KEY = "geminiApiKey";
   const STORAGE_MODEL_KEY = "geminiModel";
   const STORAGE_WIDTH_KEY = "tutorIaPanelWidth";
+  const STORAGE_USAGE_KEY = "tutorIaDailyUsage";
   const DEFAULT_PANEL_WIDTH = 420;
   const MIN_PANEL_WIDTH = 320;
   const DEFAULT_MODEL = "gemini-4-hydrogen";
+  const MODEL_DAILY_LIMITS = {
+    "gemini-4-hydrogen": 250,
+    "gemini-3.5-flash-lite": 1000,
+    "gemini-3.8-flash": 250,
+    "gemini-4-neon": 100,
+    "gemini-4-carbon": 50,
+    "gemini-2.5-flash-lite": 1000,
+  };
   const FALLBACK_CHAIN = [
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
@@ -108,6 +117,10 @@ Debes seguir estas reglas de forma estricta:
       keyDeletedFeedback: "Clau esborrada del navegador.",
       keyEmptyFeedback: "Introdueix una clau vàlida abans de guardar.",
       modelLabel: "Model de Gemini",
+      usageLabel: "Ús diari:",
+      usageTooltip: (model, reqs, limit, pctStr, tokensStr) =>
+        `Ús diari estimat (${model}): ${reqs} / ${limit} consultes (${pctStr}) · ${tokensStr} tokens. Clic per veure la quota oficial a Google AI Studio.`,
+      usageOfficialLink: "Veure quota oficial →",
       contextTopicPrefix: "Tema obert:",
       contextSubjectPrefix: "Assignatura:",
       contextAutoHint: "cerca automàtica",
@@ -172,6 +185,10 @@ Debes seguir estas reglas de forma estricta:
       keyDeletedFeedback: "Clave borrada del navegador.",
       keyEmptyFeedback: "Introduce una clave válida antes de guardar.",
       modelLabel: "Modelo de Gemini",
+      usageLabel: "Uso diario:",
+      usageTooltip: (model, reqs, limit, pctStr, tokensStr) =>
+        `Uso diario estimado (${model}): ${reqs} / ${limit} consultas (${pctStr}) · ${tokensStr} tokens. Clic para ver la cuota oficial en Google AI Studio.`,
+      usageOfficialLink: "Ver cuota oficial →",
       contextTopicPrefix: "Tema abierto:",
       contextSubjectPrefix: "Asignatura:",
       contextAutoHint: "búsqueda automática",
@@ -274,6 +291,85 @@ Debes seguir estas reglas de forma estricta:
       }
     }
     return clamped;
+  }
+
+  function getTodayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function loadDailyUsage() {
+    const today = getTodayKey();
+    try {
+      const raw = localStorage.getItem(STORAGE_USAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.date === today && parsed.byModel && typeof parsed.byModel === "object") {
+          return parsed;
+        }
+      }
+    } catch (_) {
+      // Ignorar
+    }
+    return { date: today, byModel: {} };
+  }
+
+  function saveDailyUsage(data) {
+    try {
+      localStorage.setItem(STORAGE_USAGE_KEY, JSON.stringify(data));
+    } catch (_) {
+      // Ignorar
+    }
+  }
+
+  function recordDailyUsage(modelId, totalTokens = 0, hitLimit = false) {
+    const usage = loadDailyUsage();
+    const key = modelId || DEFAULT_MODEL;
+    if (!usage.byModel[key]) {
+      usage.byModel[key] = { requests: 0, tokens: 0, hitLimit: false };
+    }
+    if (!hitLimit) {
+      usage.byModel[key].requests += 1;
+      if (Number.isFinite(totalTokens) && totalTokens > 0) {
+        usage.byModel[key].tokens += totalTokens;
+      }
+    } else {
+      usage.byModel[key].hitLimit = true;
+    }
+    saveDailyUsage(usage);
+    renderUsageBar();
+  }
+
+  function getModelUsageStats(modelId) {
+    const usage = loadDailyUsage();
+    const key = modelId || DEFAULT_MODEL;
+    const entry = usage.byModel[key] || { requests: 0, tokens: 0, hitLimit: false };
+    const limit = MODEL_DAILY_LIMITS[key] || 250;
+    const rawPct = entry.hitLimit ? 100 : Math.min(100, (entry.requests / limit) * 100);
+    const pctStr =
+      rawPct === 0
+        ? "0%"
+        : rawPct < 1
+        ? `${rawPct.toFixed(1)}%`
+        : `${Math.round(rawPct)}%`;
+    return {
+      requests: entry.requests,
+      tokens: entry.tokens,
+      hitLimit: entry.hitLimit,
+      limit,
+      rawPct,
+      pctStr,
+    };
+  }
+
+  function formatCompactTokens(n) {
+    if (!n || n <= 0) return "0";
+    if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
+    if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
+    return String(n);
   }
 
   function getSelectedModel() {
@@ -734,12 +830,13 @@ Debes seguir estas reglas de forma estricta:
         throw err;
       }
 
-      return (
+      const text =
         datos?.candidates?.[0]?.content?.parts
           ?.filter((p) => !p.thought)
           ?.map((p) => p.text || "")
-          .join("") ?? ""
-      );
+          .join("") ?? "";
+      const totalTokens = datos?.usageMetadata?.totalTokenCount || 0;
+      return { text, totalTokens, model: modelo };
     } catch (err) {
       if (err && err.name === "AbortError") {
         const timeoutErr = new Error("TIMEOUT");
@@ -824,9 +921,16 @@ Debes seguir estas reglas de forma estricta:
       }
       try {
         const payload = construirPayloadParaModelo(modelo, systemInstruction, parts);
-        return await ejecutarFetchGemini(modelo, clave, payload);
+        const res = await ejecutarFetchGemini(modelo, clave, payload);
+        if (typeof opciones.onUsage === "function") {
+          opciones.onUsage({ model: res.model, totalTokens: res.totalTokens });
+        }
+        return res.text;
       } catch (err) {
         ultimoError = err;
+        if (err?.status === 429 || err?.apiStatus === "RESOURCE_EXHAUSTED") {
+          recordDailyUsage(modelo, 0, true);
+        }
         if (!esErrorReintentable(err)) {
           throw err;
         }
@@ -1074,6 +1178,18 @@ Debes seguir estas reglas de forma estricta:
           <div id="tutorIaModelBar" class="tutor-ia-model-bar" hidden>
             <label for="ia-modelo" id="tutorIaModelLabel" class="tutor-ia-model-inline-label"></label>
             <select id="ia-modelo" class="tutor-ia-model-select"></select>
+            <a
+              id="tutorIaUsageMeter"
+              class="tutor-ia-usage-meter"
+              href="https://aistudio.google.com/rate-limit"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="tutor-ia-usage-track" aria-hidden="true">
+                <span id="tutorIaUsageFill" class="tutor-ia-usage-fill"></span>
+              </span>
+              <span id="tutorIaUsagePct" class="tutor-ia-usage-pct">0%</span>
+            </a>
           </div>
 
           <div id="ia-cita-preview" class="tutor-ia-quote-preview" hidden>
@@ -1222,6 +1338,7 @@ Debes seguir estas reglas de forma estricta:
 
     document.getElementById("ia-modelo").addEventListener("change", (e) => {
       ctx.model = setSelectedModel(e.target.value);
+      renderUsageBar();
     });
 
     const attachBtn = document.getElementById("tutorIaAttachBtn");
@@ -1546,6 +1663,38 @@ Debes seguir estas reglas de forma estricta:
     }
   }
 
+  function renderUsageBar() {
+    const meter = document.getElementById("tutorIaUsageMeter");
+    const fill = document.getElementById("tutorIaUsageFill");
+    const pctEl = document.getElementById("tutorIaUsagePct");
+    if (!meter || !fill || !pctEl) return;
+
+    const stats = getModelUsageStats(ctx.model);
+    const tr = ui();
+    const modelObj = GEMINI_MODELS.find((m) => m.id === ctx.model);
+    const modelName = modelObj ? (modelObj.label[ctx.lang] || modelObj.label.es) : ctx.model;
+
+    fill.style.width = `${Math.max(stats.rawPct > 0 ? 4 : 0, Math.min(100, stats.rawPct))}%`;
+    pctEl.textContent = stats.pctStr;
+
+    meter.classList.remove("is-warn", "is-danger");
+    if (stats.rawPct >= 85) {
+      meter.classList.add("is-danger");
+    } else if (stats.rawPct >= 60) {
+      meter.classList.add("is-warn");
+    }
+
+    const tip = tr.usageTooltip(
+      modelName,
+      stats.requests,
+      stats.limit,
+      stats.pctStr,
+      formatCompactTokens(stats.tokens)
+    );
+    meter.title = tip;
+    meter.setAttribute("aria-label", tip);
+  }
+
   function renderModelSelect() {
     const select = document.getElementById("ia-modelo");
     const label = document.getElementById("tutorIaModelLabel");
@@ -1559,6 +1708,7 @@ Debes seguir estas reglas de forma estricta:
         )}</option>`
     ).join("");
     select.value = ctx.model;
+    renderUsageBar();
   }
 
   function syncAudioPlayerOffset() {
@@ -1909,6 +2059,9 @@ Debes seguir estas reglas de forma estricta:
         pdfAdjunto,
         textoCitado: citaParaEnviar,
         systemInstruction,
+        onUsage: ({ model, totalTokens }) => {
+          recordDailyUsage(model, totalTokens, false);
+        },
         onFallback: (modeloAlternativo) => {
           ctx.loadingLabel = tr.loadingFallback(modeloAlternativo);
           renderMessages();
