@@ -754,10 +754,20 @@ Debes seguir estas reglas de forma estricta:
     const temas = [];
     const seen = new Set();
 
+    const getTemaHtmlPath = (item) => {
+      if (!item) return "";
+      if (item.htmlPath) return item.htmlPath;
+      if (item.solutionPath && /\.html?$/i.test(String(item.solutionPath).trim())) {
+        return item.solutionPath;
+      }
+      return "";
+    };
+
     const addItem = (item, bloque) => {
-      if (item && item.htmlPath && !seen.has(item.htmlPath)) {
-        seen.add(item.htmlPath);
-        temas.push({ ...item, _bloque: bloque });
+      const htmlUrl = getTemaHtmlPath(item);
+      if (htmlUrl && !seen.has(htmlUrl)) {
+        seen.add(htmlUrl);
+        temas.push({ ...item, htmlPath: htmlUrl, _bloque: bloque });
       }
     };
 
@@ -829,6 +839,18 @@ Debes seguir estas reglas de forma estricta:
 
     const addPdf = (item, bloque, grupoTitle) => {
       if (!item || item.htmlPath) return; // Si ya tiene HTML, priorizamos el HTML
+      if (item.solutionPath && /\.html?$/i.test(String(item.solutionPath).trim())) {
+        if (item.statementPath && item.statementPath.toLowerCase().endsWith(".pdf") && !seen.has(item.statementPath)) {
+          seen.add(item.statementPath);
+          pdfs.push({
+            ...item,
+            solutionPath: undefined,
+            _bloque: bloque,
+            _grupo: typeof grupoTitle === "object" ? `${grupoTitle?.ca || ""} ${grupoTitle?.es || ""}` : grupoTitle || "",
+          });
+        }
+        return;
+      }
       const url = item.solutionPath || item.pdfPath || item.statementPath;
       if (!url || !url.toLowerCase().endsWith(".pdf") || seen.has(url)) return;
       seen.add(url);
@@ -940,11 +962,14 @@ Debes seguir estas reglas de forma estricta:
   }
 
   async function textoDeTema(tema) {
-    if (!tema || !tema.htmlPath) return "";
-    if (textCache.has(tema.htmlPath)) {
-      return textCache.get(tema.htmlPath);
+    const htmlUrl =
+      tema?.htmlPath ||
+      (tema?.solutionPath && /\.html?$/i.test(String(tema.solutionPath).trim()) ? tema.solutionPath : "");
+    if (!htmlUrl) return "";
+    if (textCache.has(htmlUrl)) {
+      return textCache.get(htmlUrl);
     }
-    const r = await fetch(tema.htmlPath);
+    const r = await fetch(htmlUrl);
     if (!r.ok) return "";
     const html = await r.text();
     const doc = new DOMParser().parseFromString(html, "text/html");
@@ -954,7 +979,7 @@ Debes seguir estas reglas de forma estricta:
       .replace(/[ \t]+/g, " ")
       .trim()
       .slice(0, MAX_CONTEXT_CHARS);
-    textCache.set(tema.htmlPath, text);
+    textCache.set(htmlUrl, text);
     return text;
   }
 
@@ -2573,9 +2598,10 @@ Debes seguir estas reglas de forma estricta:
 
     if (ctx.temaAbierto) {
       temasSeleccionados.push(ctx.temaAbierto);
+      const openPath = ctx.temaAbierto.htmlPath || ctx.temaAbierto.solutionPath || "";
       // Si la pregunta menciona otro HTML distinto con coincidencia clara, añadirlo como apoyo
       const extra = elegirTemas(
-        todosHtml.filter((t) => t.htmlPath !== ctx.temaAbierto.htmlPath),
+        todosHtml.filter((t) => (t.htmlPath || t.solutionPath || "") !== openPath),
         queryParaTema,
         1,
         3

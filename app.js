@@ -886,6 +886,17 @@
     }
   }
 
+  function isHtmlPath(path) {
+    return /\.html?$/i.test(String(path || "").trim());
+  }
+
+  function getItemWebPath(item) {
+    if (!item) return "";
+    if (item.htmlPath) return item.htmlPath;
+    if (isHtmlPath(item.solutionPath)) return item.solutionPath;
+    return "";
+  }
+
   function buildNoteRouteHash(subjectId, blockId, htmlPath) {
     const sId = encodeURIComponent(subjectId || "");
     const bId = encodeURIComponent(blockId || "teoria");
@@ -901,13 +912,14 @@
 
     const pushItems = (items, groupLabel) => {
       for (const item of items || []) {
-        if (!item.htmlPath || seen.has(item.htmlPath)) continue;
-        seen.add(item.htmlPath);
+        const webPath = getItemWebPath(item);
+        if (!webPath || seen.has(webPath)) continue;
+        seen.add(webPath);
         out.push({
           item,
           blockId,
           groupLabel: groupLabel || "",
-          routeHash: buildNoteRouteHash(subj.id, blockId, item.htmlPath),
+          routeHash: buildNoteRouteHash(subj.id, blockId, webPath),
         });
       }
     };
@@ -940,11 +952,10 @@
 
     for (const bId of orderedBlockIds) {
       const notes = getBlockHtmlNotes(subj, bId);
-      const idx = notes.findIndex(
-        (n) =>
-          n.item.htmlPath === notePath ||
-          normalizeNotePath(n.item.htmlPath) === targetNorm
-      );
+      const idx = notes.findIndex((n) => {
+        const webPath = getItemWebPath(n.item);
+        return webPath === notePath || normalizeNotePath(webPath) === targetNorm;
+      });
       if (idx !== -1) {
         return {
           blockId: bId,
@@ -1276,6 +1287,7 @@
     const tr = t();
     const isAudio = item.kind === "audio";
     const hasHtml = Boolean(item.htmlPath);
+    const hasHtmlSolution = !hasHtml && isHtmlPath(item.solutionPath);
     const hasPdf = Boolean(item.pdfPath);
     const hasStatement = Boolean(item.statementPath);
     const hasSolution = Boolean(item.solutionPath);
@@ -1286,7 +1298,7 @@
     if (isAudio) {
       typeClass = "type-audio";
       typeIcon = ACTION_ICONS.audio.replace('class="btn-icon"', "");
-    } else if (hasHtml) {
+    } else if (hasHtml || hasHtmlSolution) {
       typeClass = "type-web";
       typeIcon = TYPE_ICONS.web;
     } else if (hasStatement && hasSolution) {
@@ -1303,6 +1315,11 @@
     } else if (hasHtml && hasPdf) {
       badges.push(`<span class="badge badge-format-dual">Web + PDF</span>`);
     } else if (hasHtml) {
+      badges.push(`<span class="badge badge-format-dual">Web</span>`);
+    } else if (hasStatement && hasHtmlSolution) {
+      badges.push(`<span class="badge badge-format-dual">Web</span>`);
+      badges.push(`<span class="badge badge-tag-resueltos">${escapeHtml(tr.badgePairedExam)}</span>`);
+    } else if (hasHtmlSolution) {
       badges.push(`<span class="badge badge-format-dual">Web</span>`);
     } else if (hasStatement && hasSolution) {
       badges.push(`<span class="badge badge-tag-resueltos">${escapeHtml(tr.badgePairedExam)}</span>`);
@@ -1340,6 +1357,27 @@
         </button>
         <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.filePath || "")}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
           ${ACTION_ICONS.download}
+        </a>
+      `;
+    } else if (hasStatement && hasHtmlSolution) {
+      const rowSubjId = extraContext?.subjectId || state.activeSubjectId;
+      const rowBlockId = extraContext?.blockId || state.activeBlockId || "examenes";
+      const readHref = buildNoteRouteHash(rowSubjId, rowBlockId, item.solutionPath);
+      actionsHtml = `
+        <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
+          ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
+        </a>
+        <a class="btn-resource btn-secondary" href="${escapeHtml(item.statementPath)}" target="_blank" rel="noopener">
+          ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnStatement)}</span>
+        </a>
+      `;
+    } else if (hasHtmlSolution && !hasStatement) {
+      const rowSubjId = extraContext?.subjectId || state.activeSubjectId;
+      const rowBlockId = extraContext?.blockId || state.activeBlockId || "examenes";
+      const readHref = buildNoteRouteHash(rowSubjId, rowBlockId, item.solutionPath);
+      actionsHtml = `
+        <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
+          ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
         </a>
       `;
     } else if (hasStatement && hasSolution) {
@@ -2185,10 +2223,17 @@
         </button>
       `
       : "";
+    const webPath = getItemWebPath(item);
     const pdfBtnHtml = item.pdfPath
       ? `
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.pdfPath)}" download title="${escapeHtml(tr.btnDownloadPdf)}">
           ${ACTION_ICONS.download}<span>${escapeHtml(tr.btnDownloadPdf)}</span>
+        </a>
+      `
+      : item.statementPath
+      ? `
+        <a class="btn-resource btn-secondary" href="${escapeHtml(item.statementPath)}" target="_blank" rel="noopener" title="${escapeHtml(tr.btnStatement)}">
+          ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnStatement)}</span>
         </a>
       `
       : "";
@@ -2242,7 +2287,7 @@
             </button>
             <a
               class="btn-resource btn-secondary btn-icon-only"
-              href="${escapeHtml(item.htmlPath)}"
+              href="${escapeHtml(webPath)}"
               target="_blank"
               rel="noopener"
               title="${escapeHtml(tr.readerOpenNewTab)}"
@@ -2257,7 +2302,7 @@
           <iframe
             id="noteReaderFrame"
             class="reader-iframe"
-            src="${escapeHtml(item.htmlPath)}"
+            src="${escapeHtml(webPath)}"
             title="${escapeHtml(item.title)}"
           ></iframe>
         </div>

@@ -1146,9 +1146,13 @@ def scan_subject(subject_cfg: dict) -> dict:
                     loose_theory_audios.append(aud_item)
                     continue
 
+                lang_html = html_file
+                if lang_html is None and solution_file is not None and solution_file.suffix.lower() in (".html", ".htm"):
+                    lang_html = solution_file
+
                 item: dict = {
                     "title": humanize_title(raw_stem),
-                    "lang": detect_resource_language(html_file, raw_stem, inner_dirs),
+                    "lang": detect_resource_language(lang_html, raw_stem, inner_dirs),
                 }
                 if is_formula_sheet(raw_stem):
                     item["isFormulaSheet"] = True
@@ -1173,6 +1177,11 @@ def scan_subject(subject_cfg: dict) -> dict:
                     elif solution_file is not None:
                         item["solutionPath"] = encode_rel_url(solution_file)
                         item["tag"] = "resueltos"
+                    if solution_file is not None and solution_file.suffix.lower() in (".html", ".htm"):
+                        keywords = extract_html_keywords(solution_file)
+                        if keywords:
+                            item["keywords"] = keywords
+                        stats["html"] += 1
                 else:
                     tag = detect_kind_tag(b_id, rel_context, raw_stem)
                     if tag:
