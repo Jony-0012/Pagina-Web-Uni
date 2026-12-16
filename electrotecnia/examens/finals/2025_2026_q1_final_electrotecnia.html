@@ -8,65 +8,22 @@
   <script defer src="../../../assets/apuntes.js"></script>
   <style>
     .sol-global-btn {
-      width: 100%;
-      margin-top: 8px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--accent, #d97706);
-      background: var(--accent, #d97706);
-      color: #fff;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
+      width: 100%; margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+      border: 1px solid var(--accent, #d97706); background: var(--accent, #d97706);
+      color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; transition: opacity 0.15s ease;
     }
     .sol-global-btn:hover { opacity: 0.9; }
-    .figure-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin: 14px 0;
-    }
-    .svg-figure {
-      background: #fff;
-      border: 1px solid var(--border, #e2e8f0);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-      color: #0f172a;
-    }
-    .svg-figure figcaption {
-      margin-top: 6px;
-      font-size: 12px;
-      color: #475569;
-      font-weight: 600;
-    }
-    .svg-figure svg {
-      max-width: 100%;
-      height: auto;
-    }
-    .options-list {
-      list-style: none;
-      padding-left: 0;
-      margin: 8px 0;
-    }
-    .options-list li {
-      margin: 4px 0;
-    }
-    .mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin: 6px 0;
-    }
-    .mini-table th, .mini-table td {
-      border: 1px solid #cbd5e1;
-      padding: 5px 8px;
-      text-align: left;
-    }
-    .mini-table th {
-      background: #f8fafc;
-    }
+    .figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0; }
+    .orig-figure { background: #fff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 10px; margin: 12px 0; text-align: center; color: #0f172a; }
+    .orig-figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .orig-figure figcaption { margin-top: 6px; font-size: 12px; color: #475569; font-weight: 600; }
+    .phase-block { margin: 8px 0; padding: 9px 12px; border-radius: 8px; border-left: 3px solid #2563eb; background: rgba(37, 99, 235, 0.05); }
+    .phase-block.buscar { border-left-color: #7c3aed; background: rgba(124, 58, 237, 0.05); }
+    .phase-block.resolver { border-left-color: #059669; background: rgba(5, 150, 105, 0.05); }
+    .phase-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; color: #1e293b; }
+    html[data-theme="dark"] .phase-title { color: #e2e8f0; }
+    .options-list { list-style: none; padding-left: 0; margin: 8px 0; }
+    .options-list li { margin: 4px 0; }
   </style>
 </head>
 <body data-asignatura="electrotecnia">
@@ -76,7 +33,7 @@
     <div class="sidebar-brand">
       <span class="tag">ELEC · EXAMEN FINAL</span>
       <h2>Examen Final<br/>2025-2026 Q1</h2>
-      <p>19/01/2026 · Enunciat original + Solució desplegable</p>
+      <p>19/01/2026 · Enunciat original + Solució detallada</p>
     </div>
 
     <ul class="toc-list">
@@ -85,7 +42,6 @@
       <li><a href="#problema-1">Problema 1 — Matriu Y i parc eòlic</a></li>
       <li><a href="#problema-2">Problema 2 — Dos motors d'inducció</a></li>
       <li><a href="#problema-3">Problema 3 — Xarxa 9 busos (pu)</a></li>
-      <li><a href="#practiques">Examen de Pràctiques (P1–P2)</a></li>
     </ul>
 
     <div class="toc-actions">
@@ -106,563 +62,265 @@
         <div class="exam-info-bar">
           <div class="exam-info-item"><strong>Convocatòria</strong>19 de gener de 2026 (Q1)</div>
           <div class="exam-info-item"><strong>Durada</strong>3h 30min</div>
-          <div class="exam-info-item"><strong>Estructura</strong>20 Test (4p) + 3 Problemes (6p) + Pràctiques</div>
+          <div class="exam-info-item"><strong>Estructura</strong>20 Test (4p) + 3 Problemes (6p)</div>
           <div class="exam-info-item"><strong>Puntuació test</strong>+0,2p encert / −0,05p error</div>
         </div>
       </header>
 
-      <!-- ============================================================
-           FIGURES DEL TEST (FIG. 1 A 8)
-           ============================================================ -->
+      <!-- FIGURES DEL TEST -->
       <section id="figures-test" class="problem-card">
-        <div class="problem-header">
-          <span class="problem-badge">Referència</span>
-          <h3>Figures corresponents a les preguntes test (P1–P20)</h3>
-        </div>
-
+        <div class="problem-header"><span class="problem-badge">Referència</span><h3>Figures corresponents a les preguntes test (Fig. 1–8)</h3></div>
         <div class="figure-grid">
-          <!-- Figura 1: Taula 1 -->
-          <figure class="svg-figure">
-            <table class="mini-table">
-              <thead><tr><th>Càrrega</th><th>Potència</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>$20\text{ kW},\ 10\text{ kvar}$</td></tr>
-                <tr><td>2</td><td>$10\text{ kW},\ \cos\varphi = 0{,}9\text{(i)}$</td></tr>
-                <tr><td>3</td><td>$15\text{ kVA},\ \cos\varphi = 1$</td></tr>
-              </tbody>
-            </table>
-            <figcaption>Figura 1 (Taula 1)</figcaption>
-          </figure>
-
-          <!-- Figura 2 -->
-          <figure class="svg-figure">
-            <svg viewBox="0 0 220 95" width="220" height="95" aria-label="Figura 2">
-              <circle cx="42" cy="52" r="12" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="42" y="56" text-anchor="middle" font-size="13">~</text>
-              <text x="20" y="56" font-size="10">Uₜₕ</text>
-              <text x="42" y="36" text-anchor="middle" font-size="10">+</text>
-              <line x1="42" y1="40" x2="42" y2="18" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="42" y1="18" x2="68" y2="18" stroke="#0f172a" stroke-width="1.4"/>
-              <path d="M68,18 Q73,10 78,18 Q83,10 88,18 Q93,10 98,18" fill="none" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="83" y="10" text-anchor="middle" font-size="10">Xₜₕ</text>
-              <line x1="98" y1="18" x2="128" y2="18" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="112" y="12" font-size="10" fill="#0369a1">I →</text>
-              <line x1="42" y1="64" x2="42" y2="82" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="42" y1="82" x2="128" y2="82" stroke="#0f172a" stroke-width="1.4"/>
-              <rect x="128" y="12" width="76" height="74" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="166" y="45" text-anchor="middle" font-size="11">Càrrega</text>
-              <text x="166" y="61" text-anchor="middle" font-size="11">P, Q</text>
-            </svg>
-            <figcaption>Figura 2</figcaption>
-          </figure>
-
-          <!-- Figura 3 -->
-          <figure class="svg-figure">
-            <svg viewBox="0 0 220 100" width="220" height="100" aria-label="Figura 3">
-              <circle cx="35" cy="54" r="12" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="35" y="58" text-anchor="middle" font-size="12">↑</text>
-              <text x="16" y="58" font-size="10" fill="#0369a1">Iₛ</text>
-              <line x1="35" y1="42" x2="35" y2="18" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="35" y1="18" x2="55" y2="18" stroke="#0f172a" stroke-width="1.4"/>
-              <path d="M55,18 Q60,10 65,18 Q70,10 75,18 Q80,10 85,18" fill="none" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="70" y="10" text-anchor="middle" font-size="10">X_L</text>
-              <line x1="85" y1="18" x2="132" y2="18" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="132" y1="10" x2="132" y2="26" stroke="#0f172a" stroke-width="1.6"/>
-              <line x1="138" y1="10" x2="138" y2="26" stroke="#0f172a" stroke-width="1.6"/>
-              <text x="135" y="8" text-anchor="middle" font-size="10">X_C</text>
-              <line x1="138" y1="18" x2="178" y2="18" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="102" y1="18" x2="102" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-              <rect x="96" y="42" width="12" height="24" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="82" y="58" font-size="10">R₁</text>
-              <line x1="178" y1="18" x2="178" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-              <rect x="172" y="42" width="12" height="24" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="190" y="58" font-size="10">R₂</text>
-              <text x="150" y="58" font-size="10" fill="#0369a1">U_R2</text>
-              <line x1="35" y1="66" x2="35" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="35" y1="86" x2="178" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-            </svg>
-            <figcaption>Figura 3</figcaption>
-          </figure>
-
-          <!-- Figura 4 -->
-          <figure class="svg-figure">
-            <svg viewBox="0 0 210 100" width="210" height="100" aria-label="Figura 4">
-              <line x1="25" y1="20" x2="55" y2="20" stroke="#0f172a" stroke-width="1.4"/>
-              <path d="M55,20 Q60,12 65,20 Q70,12 75,20 Q80,12 85,20" fill="none" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="70" y="11" text-anchor="middle" font-size="10">L</text>
-              <text x="36" y="13" font-size="10" fill="#0369a1">i(t) →</text>
-              <line x1="85" y1="20" x2="128" y2="20" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="128" y1="12" x2="128" y2="28" stroke="#0f172a" stroke-width="1.6"/>
-              <line x1="134" y1="12" x2="134" y2="28" stroke="#0f172a" stroke-width="1.6"/>
-              <text x="131" y="9" text-anchor="middle" font-size="10">C</text>
-              <line x1="134" y1="20" x2="165" y2="20" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="25" y1="20" x2="25" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-              <rect x="19" y="42" width="12" height="24" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="8" y="58" font-size="10">R</text>
-              <line x1="100" y1="20" x2="100" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-              <circle cx="100" cy="54" r="11" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="100" y="58" text-anchor="middle" font-size="12">↑</text>
-              <text x="115" y="58" font-size="10">iₛ(t)</text>
-              <line x1="165" y1="20" x2="165" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-              <circle cx="165" cy="54" r="11" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="165" y="52" text-anchor="middle" font-size="10">+</text>
-              <text x="165" y="61" text-anchor="middle" font-size="10">−</text>
-              <text x="180" y="58" font-size="10">uₛ(t)</text>
-              <line x1="25" y1="86" x2="165" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-            </svg>
-            <figcaption>Figura 4</figcaption>
-          </figure>
-
-          <!-- Figura 5 -->
-          <figure class="svg-figure">
-            <svg viewBox="0 0 215 100" width="215" height="100" aria-label="Figura 5">
-              <line x1="28" y1="20" x2="55" y2="20" stroke="#0f172a" stroke-width="1.4"/>
-              <path d="M55,20 Q60,12 65,20 Q70,12 75,20 Q80,12 85,20" fill="none" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="70" y="11" text-anchor="middle" font-size="10">X_L</text>
-              <line x1="85" y1="20" x2="128" y2="20" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="128" y1="12" x2="128" y2="28" stroke="#0f172a" stroke-width="1.6"/>
-              <line x1="134" y1="12" x2="134" y2="28" stroke="#0f172a" stroke-width="1.6"/>
-              <text x="131" y="9" text-anchor="middle" font-size="10">X_C</text>
-              <line x1="134" y1="20" x2="168" y2="20" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="28" y1="20" x2="28" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-              <rect x="22" y="42" width="12" height="24" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="10" y="58" font-size="10">R</text>
-              <line x1="100" y1="20" x2="100" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-              <circle cx="100" cy="54" r="11" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="100" y="58" text-anchor="middle" font-size="12">~</text>
-              <text x="114" y="58" font-size="10">Uₛ₁</text>
-              <line x1="168" y1="20" x2="168" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-              <circle cx="168" cy="54" r="11" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="168" y="58" text-anchor="middle" font-size="12">~</text>
-              <text x="174" y="36" font-size="10" fill="#0369a1">Iₛ₂ ↓</text>
-              <text x="183" y="58" font-size="10">Uₛ₂</text>
-              <line x1="28" y1="86" x2="168" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-            </svg>
-            <figcaption>Figura 5</figcaption>
-          </figure>
-
-          <!-- Figura 6 -->
-          <figure class="svg-figure">
-            <svg viewBox="0 0 240 90" width="240" height="90" aria-label="Figura 6">
-              <!-- Estrella X1 -->
-              <line x1="25" y1="15" x2="25" y2="62" stroke="#0f172a" stroke-width="1.3"/>
-              <line x1="55" y1="15" x2="55" y2="62" stroke="#0f172a" stroke-width="1.3"/>
-              <line x1="85" y1="15" x2="85" y2="62" stroke="#0f172a" stroke-width="1.3"/>
-              <line x1="25" y1="62" x2="85" y2="62" stroke="#0f172a" stroke-width="1.3"/>
-              <rect x="19" y="34" width="12" height="8" fill="#fff"/>
-              <line x1="17" y1="35" x2="33" y2="35" stroke="#0f172a" stroke-width="1.5"/>
-              <line x1="17" y1="41" x2="33" y2="41" stroke="#0f172a" stroke-width="1.5"/>
-              <rect x="49" y="34" width="12" height="8" fill="#fff"/>
-              <line x1="47" y1="35" x2="63" y2="35" stroke="#0f172a" stroke-width="1.5"/>
-              <line x1="47" y1="41" x2="63" y2="41" stroke="#0f172a" stroke-width="1.5"/>
-              <rect x="79" y="34" width="12" height="8" fill="#fff"/>
-              <line x1="77" y1="35" x2="93" y2="35" stroke="#0f172a" stroke-width="1.5"/>
-              <line x1="77" y1="41" x2="93" y2="41" stroke="#0f172a" stroke-width="1.5"/>
-              <text x="55" y="76" text-anchor="middle" font-size="10">O (estrella X₁)</text>
-              <!-- Triangle X2 -->
-              <line x1="135" y1="15" x2="135" y2="62" stroke="#0f172a" stroke-width="1.3"/>
-              <line x1="175" y1="15" x2="175" y2="62" stroke="#0f172a" stroke-width="1.3"/>
-              <line x1="215" y1="15" x2="215" y2="62" stroke="#0f172a" stroke-width="1.3"/>
-              <line x1="135" y1="38" x2="215" y2="38" stroke="#0f172a" stroke-width="1.3"/>
-              <line x1="135" y1="62" x2="215" y2="62" stroke="#0f172a" stroke-width="1.3"/>
-              <text x="175" y="76" text-anchor="middle" font-size="10">Triangle X₂</text>
-            </svg>
-            <figcaption>Figura 6: Bateries X₁ (Y) i X₂ (Δ)</figcaption>
-          </figure>
-
-          <!-- Figura 7 -->
-          <figure class="svg-figure">
-            <svg viewBox="0 0 210 95" width="210" height="95" aria-label="Figura 7">
-              <line x1="30" y1="22" x2="180" y2="22" stroke="#0284c7" stroke-width="1.8"/>
-              <polygon points="180,22 172,18 172,26" fill="#0284c7"/>
-              <text x="105" y="14" text-anchor="middle" font-size="10">U (230 V)</text>
-              <line x1="30" y1="22" x2="145" y2="46" stroke="#0284c7" stroke-width="1.6"/>
-              <text x="122" y="37" font-size="10">I_T (16,26°)</text>
-              <line x1="30" y1="22" x2="145" y2="82" stroke="#0284c7" stroke-width="1.6"/>
-              <text x="58" y="76" font-size="10">I_M (10 A, 36,87°)</text>
-              <line x1="145" y1="82" x2="145" y2="46" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="3 2"/>
-              <text x="152" y="68" font-size="10">I_C</text>
-            </svg>
-            <figcaption>Figura 7: Diagrama fasorial (fase A)</figcaption>
-          </figure>
-
-          <!-- Figura 8 -->
-          <figure class="svg-figure">
-            <svg viewBox="0 0 250 75" width="250" height="75" aria-label="Figura 8">
-              <circle cx="20" cy="40" r="10" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="20" y="44" text-anchor="middle" font-size="11">~</text>
-              <text x="20" y="25" text-anchor="middle" font-size="9">U₁</text>
-              <line x1="30" y1="40" x2="50" y2="40" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="50" y1="28" x2="50" y2="52" stroke="#0f172a" stroke-width="2.2"/>
-              <text x="50" y="22" text-anchor="middle" font-size="9" fill="#0369a1">1</text>
-              <circle cx="72" cy="40" r="8" fill="none" stroke="#0f172a" stroke-width="1.3"/>
-              <circle cx="82" cy="40" r="8" fill="none" stroke="#0f172a" stroke-width="1.3"/>
-              <text x="77" y="18" text-anchor="middle" font-size="8.5">22/6 kV · 10 MVA</text>
-              <line x1="50" y1="40" x2="64" y2="40" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="90" y1="40" x2="104" y2="40" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="104" y1="28" x2="104" y2="52" stroke="#0f172a" stroke-width="2.2"/>
-              <text x="104" y="22" text-anchor="middle" font-size="9" fill="#0369a1">2</text>
-              <line x1="104" y1="40" x2="146" y2="40" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="146" y1="28" x2="146" y2="52" stroke="#0f172a" stroke-width="2.2"/>
-              <text x="146" y="22" text-anchor="middle" font-size="9" fill="#0369a1">3</text>
-              <circle cx="168" cy="40" r="8" fill="none" stroke="#0f172a" stroke-width="1.3"/>
-              <circle cx="178" cy="40" r="8" fill="none" stroke="#0f172a" stroke-width="1.3"/>
-              <text x="173" y="18" text-anchor="middle" font-size="8.5">8/0,4 kV · 6 MVA</text>
-              <line x1="146" y1="40" x2="160" y2="40" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="186" y1="40" x2="200" y2="40" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="200" y1="28" x2="200" y2="52" stroke="#0f172a" stroke-width="2.2"/>
-              <text x="200" y="22" text-anchor="middle" font-size="9" fill="#0369a1">4</text>
-              <line x1="200" y1="40" x2="225" y2="40" stroke="#0f172a" stroke-width="1.4"/>
-              <line x1="225" y1="28" x2="225" y2="52" stroke="#0f172a" stroke-width="2.2"/>
-              <text x="225" y="22" text-anchor="middle" font-size="9" fill="#0369a1">5</text>
-              <line x1="225" y1="40" x2="240" y2="40" stroke="#0f172a" stroke-width="1.4"/>
-              <text x="242" y="44" font-size="9">S₅</text>
-            </svg>
-            <figcaption>Figura 8: Xarxa de distribució (5 busos)</figcaption>
-          </figure>
+          <figure class="orig-figure"><img src="./img/2025_2026_q1/fig1.png" alt="Figura 1 (Taula 1)" loading="lazy" /><figcaption>Figura 1 (Taula 1)</figcaption></figure>
+          <figure class="orig-figure"><img src="./img/2025_2026_q1/fig2.png" alt="Figura 2" loading="lazy" /><figcaption>Figura 2</figcaption></figure>
+          <figure class="orig-figure"><img src="./img/2025_2026_q1/fig3.png" alt="Figura 3" loading="lazy" /><figcaption>Figura 3</figcaption></figure>
+          <figure class="orig-figure"><img src="./img/2025_2026_q1/fig4.png" alt="Figura 4" loading="lazy" /><figcaption>Figura 4</figcaption></figure>
+          <figure class="orig-figure"><img src="./img/2025_2026_q1/fig5.png" alt="Figura 5" loading="lazy" /><figcaption>Figura 5</figcaption></figure>
+          <figure class="orig-figure"><img src="./img/2025_2026_q1/fig6.png" alt="Figura 6" loading="lazy" /><figcaption>Figura 6</figcaption></figure>
+          <figure class="orig-figure"><img src="./img/2025_2026_q1/fig7.png" alt="Figura 7" loading="lazy" /><figcaption>Figura 7</figcaption></figure>
+          <figure class="orig-figure"><img src="./img/2025_2026_q1/fig8.png" alt="Figura 8" loading="lazy" /><figcaption>Figura 8</figcaption></figure>
         </div>
       </section>
 
-      <!-- ============================================================
-           PART I — PREGUNTES TEST (P1 a P20)
-           ============================================================ -->
+      <!-- PART I — TEST -->
       <h2 id="part-test">Part I — Preguntes Test (4p)</h2>
 
       <section id="p1" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P1</span><h3>Generador de contínua amb rendiment 95%</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Una càrrega alimentada a $300\text{ V}$ per un generador de contínua de rendiment del $95\%$ consumeix un corrent de $10\text{ A}$. Quina potència mecànica s'ha de subministrar a l'eix del generador?</p>
-          <ul class="options-list"><li><strong>a)</strong> $2105{,}3\text{ W}$ &nbsp; <strong>b)</strong> $3157{,}9\text{ W}$ &nbsp; <strong>c)</strong> $4210{,}5\text{ W}$ &nbsp; <strong>d)</strong> $5333{,}3\text{ W}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P1</summary><div class="solution-body">$$P_{\text{elèc}} = 300\cdot 10 = 3000\text{ W} \implies P_{\text{mec}} = \frac{3000}{0{,}95} = 3157{,}9\text{ W}$$<div class="final-answer"><strong>Opció correcta: b)</strong> $3157{,}9\text{ W}$</div></div></details>
+        <div class="statement"><p>Una càrrega alimentada a $300\text{ V}$ per un generador de contínua de rendiment del $95\%$ consumeix un corrent de $10\text{ A}$. Quina potència mecànica s'ha de subministrar a l'eix del generador?</p><ul class="options-list"><li><strong>a)</strong> $2105{,}3\text{ W}$ &nbsp; <strong>b)</strong> $3157{,}9\text{ W}$ &nbsp; <strong>c)</strong> $4210{,}5\text{ W}$ &nbsp; <strong>d)</strong> $5333{,}3\text{ W}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P1</summary><div class="solution-body">
+          <div class="phase-block"><div class="phase-title">1. IDENTIFICAR</div><p>Tensión en bornes $U=300\text{ V}$ (CC), corriente $I=10\text{ A}$, rendimiento $\eta=0{,}95$. Incógnita: $P_{\text{mec}}$.</p></div>
+          <div class="phase-block buscar"><div class="phase-title">2. BUSCAR</div><p>$\eta = \frac{P_{\text{eléc}}}{P_{\text{mec}}} = \frac{UI}{P_{\text{mec}}} \implies P_{\text{mec}} = \frac{UI}{\eta}$.</p></div>
+          <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div><p>$P_{\text{eléc}} = 300\cdot 10 = 3000\text{ W}$, $P_{\text{mec}} = \frac{3000}{0{,}95} = 3157{,}89\text{ W} \approx 3157{,}9\text{ W}$. <strong>Distractores:</strong> a) multiplicar por $\eta$ daría $2850\text{ W}$ ($2105{,}3 = 2000/0{,}95$).</p><div class="final-answer"><strong>Opción correcta: b)</strong> $3157{,}9\text{ W}$</div></div>
+        </div></details>
       </section>
 
       <section id="p2" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P2</span><h3>Condensador i bobina en paral·lel</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>El corrent consumit per un condensador i una bobina connectats en paral·lel i alimentats per una font de tensió de $60\text{ Hz}$ són $I_C = 10\text{ A}$ i $I_L = 5\text{ A}$, respectivament. Determina el corrent total consumit pel conjunt.</p>
-          <ul class="options-list"><li><strong>a)</strong> $5\text{ A}$ &nbsp; <strong>b)</strong> $11{,}18\text{ A}$ &nbsp; <strong>c)</strong> $15\text{ A}$ &nbsp; <strong>d)</strong> No es pot calcular amb aquestes dades.</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P2</summary><div class="solution-body">$$\underline{I}_T = jI_C - jI_L = j10 - j5 = j5\text{ A} \implies I_T = 5\text{ A}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $5\text{ A}$</div></div></details>
+        <div class="statement"><p>El corrent consumit per un condensador i una bobina connectats en paral·lel i alimentats per una font de tensió de $60\text{ Hz}$ són $I_C = 10\text{ A}$ i $I_L = 5\text{ A}$, respectivament. Determina el corrent total consumit pel conjunt.</p><ul class="options-list"><li><strong>a)</strong> $5\text{ A}$ &nbsp; <strong>b)</strong> $11{,}18\text{ A}$ &nbsp; <strong>c)</strong> $15\text{ A}$ &nbsp; <strong>d)</strong> No es pot calcular amb aquestes dades.</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P2</summary><div class="solution-body">
+          <div class="phase-block buscar"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR</div><p>Con $\underline{U} = U\angle 0^\circ$, $\underline{I}_C = jI_C$ (adelanta $90^\circ$) e $\underline{I}_L = -jI_L$ (atrasa $90^\circ$). Por LKC: $\underline{I}_T = j(I_C - I_L)$.</p></div>
+          <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div><p>$\underline{I}_T = j10 - j5 = j5\text{ A} \implies I_T = 5\text{ A}$. <strong>Distractores:</strong> b) $\sqrt{10^2+5^2}=11{,}18\text{ A}$ (falso, están en oposición de $180^\circ$); c) suma escalar $10+5=15\text{ A}$.</p><div class="final-answer"><strong>Opción correcta: a)</strong> $5\text{ A}$</div></div>
+        </div></details>
       </section>
 
       <section id="p3" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P3</span><h3>Factor de potència efectiu (3 fils)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Una càrrega trifàsica de tres fils connectada a una xarxa simètrica de $400\text{ V}$ consumeix $4{,}9\text{ kW}$ amb uns corrents per fase de $6{,}3\text{ A}$, $8{,}7\text{ A}$ i $7{,}1\text{ A}$. Determina el factor de potència efectiu.</p>
-          <ul class="options-list"><li><strong>a)</strong> $0{,}8736$ &nbsp; <strong>b)</strong> $0{,}9172$ &nbsp; <strong>c)</strong> $0{,}9514$ &nbsp; <strong>d)</strong> No es pot calcular amb les dades facilitades.</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P3</summary><div class="solution-body">$$I_e = \sqrt{\frac{6{,}3^2 + 8{,}7^2 + 7{,}1^2}{3}} = 7{,}4339\text{ A}, \quad S_e = \sqrt{3}\cdot 400\cdot 7{,}4339 = 5150{,}25\text{ VA}$$ $$\text{PF}_e = \frac{4900}{5150{,}25} = 0{,}9514$$<div class="final-answer"><strong>Opció correcta: c)</strong> $0{,}9514$</div></div></details>
+        <div class="statement"><p>Una càrrega trifàsica de tres fils connectada a una xarxa simètrica de $400\text{ V}$ consumeix $4{,}9\text{ kW}$ amb uns corrents per fase de $6{,}3\text{ A}$, $8{,}7\text{ A}$ i $7{,}1\text{ A}$. Determina el factor de potència efectiu.</p><ul class="options-list"><li><strong>a)</strong> $0{,}8736$ &nbsp; <strong>b)</strong> $0{,}9172$ &nbsp; <strong>c)</strong> $0{,}9514$ &nbsp; <strong>d)</strong> No es pot calcular amb les dades facilitades.</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P3</summary><div class="solution-body">
+          <div class="phase-block buscar"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR</div><p>Sistema de 3 hilos ($I_N = 0$): $I_e = \sqrt{\frac{I_a^2+I_b^2+I_c^2}{3}}$, $S_e = \sqrt{3}U I_e$, $\text{PF}_e = P/S_e$.</p></div>
+          <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div><p>$I_e = \sqrt{\frac{6{,}3^2+8{,}7^2+7{,}1^2}{3}} = \sqrt{\frac{165{,}79}{3}} = 7{,}4339\text{ A}$, $S_e = \sqrt{3}\cdot 400\cdot 7{,}4339 = 5150{,}25\text{ VA}$, $\text{PF}_e = \frac{4900}{5150{,}25} = 0{,}9514$.</p><div class="final-answer"><strong>Opción correcta: c)</strong> $0{,}9514$</div></div>
+        </div></details>
       </section>
 
       <section id="p4" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P4</span><h3>Circuit de la Figura 5 ($\underline{I}_{s2}$)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Donat el circuit de la Figura 5, quina de les següents afirmacions és correcta?</p>
-          <ul class="options-list"><li><strong>a)</strong> El corrent $\underline{I}_{s2}$ no depèn de $R$. &nbsp; <strong>b)</strong> No depèn de $C$. &nbsp; <strong>c)</strong> Només depèn de $\underline{U}_{s2}$. &nbsp; <strong>d)</strong> Cap de les anteriors.</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P4</summary><div class="solution-body">$$\underline{I}_{s2} = \frac{\underline{U}_{s1} - \underline{U}_{s2}}{-jX_C} = j\omega C(\underline{U}_{s1} - \underline{U}_{s2})$$<p>Depèn només de $\underline{U}_{s1}$, $\underline{U}_{s2}$ i $C$, no de $R$.</p><div class="final-answer"><strong>Opció correcta: a)</strong> El corrent $\underline{I}_{s2}$ no depèn de $R$.</div></div></details>
+        <div class="statement"><p>Donat el circuit de la Figura 5, quina de les següents afirmacions és correcta?</p><ul class="options-list"><li><strong>a)</strong> El corrent $\underline{I}_{s2}$ no depèn de $R$. &nbsp; <strong>b)</strong> No depèn de $C$. &nbsp; <strong>c)</strong> Només depèn de $\underline{U}_{s2}$. &nbsp; <strong>d)</strong> Cap de les anteriors.</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P4</summary><div class="solution-body">
+          <div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>La fuente $\underline{U}_{s1}$ fija directamente el potencial entre $X_L$ y $X_C$, y $\underline{U}_{s2}$ el del nudo derecho. Por ley de Ohm en la rama capacitiva: $\underline{I}_{s2} = \frac{\underline{U}_{s1}-\underline{U}_{s2}}{-jX_C} = j\omega C(\underline{U}_{s1}-\underline{U}_{s2})$. Depende de $\underline{U}_{s1}$, $\underline{U}_{s2}$ y $C$, pero no de $R$ ni de $X_L$.</p><div class="final-answer"><strong>Opción correcta: a)</strong></div></div>
+        </div></details>
       </section>
 
       <section id="p5" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P5</span><h3>Assaig de curtcircuit d'un transformador</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Un transformador trifàsic té: $200\text{ kVA}$, $11\text{ kV}/400\text{ V}$, $W_{cc} = 3\text{ kW}$, $u_{cc} = 8\%$, $W_0 = 2\text{ kW}$ i $i_0 = 5\%$. La tensió aplicada durant l'assaig de curtcircuit en condicions nominals serà:</p>
-          <ul class="options-list"><li><strong>a)</strong> $880\text{ V}$ &nbsp; <strong>b)</strong> $962{,}5\text{ V}$ &nbsp; <strong>c)</strong> $1100\text{ V}$ &nbsp; <strong>d)</strong> $11\,000\text{ V}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P5</summary><div class="solution-body">$$U_{cc} = \varepsilon_{cc} U_{1n} = 0{,}08 \cdot 11\,000 = 880\text{ V}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $880\text{ V}$</div></div></details>
+        <div class="statement"><p>Un transformador trifàsic té: $200\text{ kVA}$, $11\text{ kV}/400\text{ V}$, $W_{cc} = 3\text{ kW}$, $u_{cc} = 8\%$, $W_0 = 2\text{ kW}$ i $i_0 = 5\%$. La tensió aplicada durant l'assaig de curtcircuit en condicions nominals serà:</p><ul class="options-list"><li><strong>a)</strong> $880\text{ V}$ &nbsp; <strong>b)</strong> $962{,}5\text{ V}$ &nbsp; <strong>c)</strong> $1100\text{ V}$ &nbsp; <strong>d)</strong> $11\,000\text{ V}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P5</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>$U_{cc} = \varepsilon_{cc}U_{1n} = 0{,}08\cdot 11\,000 = 880\text{ V}$.</p><div class="final-answer"><strong>Opción correcta: a)</strong> $880\text{ V}$</div></div></div></details>
       </section>
 
       <section id="p6" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P6</span><h3>Corrent mínim amb compensació (Taula 1)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Les càrregues connectades a una instal·lació monofàsica de $230\text{ V},\ 50\text{ Hz}$ es detallen a la Taula 1. Si es millora el factor de potència, quin és el corrent mínim que pot consumir la instal·lació?</p>
-          <ul class="options-list"><li><strong>a)</strong> $163{,}91\text{ A}$ &nbsp; <strong>b)</strong> $195{,}65\text{ A}$ &nbsp; <strong>c)</strong> $207{,}83\text{ A}$ &nbsp; <strong>d)</strong> $213{,}24\text{ A}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P6</summary><div class="solution-body">$$P_T = 20 + 10 + 15\cdot 1 = 45\text{ kW} \implies I_{\text{mín}} = \frac{P_T}{U} = \frac{45\,000}{230} = 195{,}65\text{ A}\ (\text{a }\cos\varphi=1)$$<div class="final-answer"><strong>Opció correcta: b)</strong> $195{,}65\text{ A}$</div></div></details>
+        <div class="statement"><p>Les càrregues connectades a una instal·lació monofàsica de $230\text{ V},\ 50\text{ Hz}$ es detallen a la Taula 1. Si es millora el factor de potència, quin és el corrent mínim que pot consumir la instal·lació?</p><ul class="options-list"><li><strong>a)</strong> $163{,}91\text{ A}$ &nbsp; <strong>b)</strong> $195{,}65\text{ A}$ &nbsp; <strong>c)</strong> $207{,}83\text{ A}$ &nbsp; <strong>d)</strong> $213{,}24\text{ A}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P6</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>Por Boucherot: $P_T = 20 + 10 + 15\cdot 1 = 45\text{ kW}$. La corriente $I = \frac{P_T}{U\cos\varphi}$ es mínima cuando $\cos\varphi = 1$: $I_{\text{mín}} = \frac{45\,000}{230} = 195{,}65\text{ A}$.</p><div class="final-answer"><strong>Opción correcta: b)</strong> $195{,}65\text{ A}$</div></div></div></details>
       </section>
 
       <section id="p7" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P7</span><h3>Superposició CC + CA (Figura 4)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Considera el circuit de la Figura 4, on $R=10\ \Omega$, $L=100\text{ mH}$, $C=100\ \mu\text{F}$, $u_s(t) = 5\text{ V}$ i $i_s = 3\cos(50t)\text{ A}$. En estat estacionari, el corrent $i(t)$ té:</p>
-          <ul class="options-list"><li><strong>a)</strong> només component contínua. &nbsp; <strong>b)</strong> només component de $50\text{ rad/s}$. &nbsp; <strong>c)</strong> component contínua i de $50\text{ rad/s}$. &nbsp; <strong>d)</strong> No es pot calcular.</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P7</summary><div class="solution-body"><p>En CC estacionària el condensador $C$ és un circuit obert i bloqueja el pas de corrent continu de $u_s(t)$ cap a $R$–$L$. Només hi circula la component de $50\text{ rad/s}$ deguda a $i_s(t)$.</p><div class="final-answer"><strong>Opció correcta: b)</strong> només component de $50\text{ rad/s}$.</div></div></details>
+        <div class="statement"><p>Considera el circuit de la Figura 4, on $R=10\ \Omega$, $L=100\text{ mH}$, $C=100\ \mu\text{F}$, $u_s(t) = 5\text{ V}$ i $i_s = 3\cos(50t)\text{ A}$. En estat estacionari, el corrent $i(t)$ té:</p><ul class="options-list"><li><strong>a)</strong> només component contínua. &nbsp; <strong>b)</strong> només component de $50\text{ rad/s}$. &nbsp; <strong>c)</strong> component contínua i de $50\text{ rad/s}$. &nbsp; <strong>d)</strong> No es pot calcular.</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P7</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>Por superposición: en CC ($u_s=5\text{ V},\ i_s=0$), $C$ es circuito abierto y aísla a $u_s$ de la malla $R\text{–}L$, luego $i_{\text{CC}}(t)=0$. En CA ($\omega=50\text{ rad/s}$), $C$ tiene reactancia $X_C = 200\ \Omega$ y $i_s$ se reparte entre $R\text{–}L$ y $C$.</p><div class="final-answer"><strong>Opción correcta: b)</strong> només component de $50\text{ rad/s}$.</div></div></div></details>
       </section>
 
       <section id="p8" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P8</span><h3>Divisor de corrent (Figura 3)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Donat el circuit de la Figura 3, on $R_1=2\ \Omega$, $R_2=1\ \Omega$, $X_L=3\ \Omega$, $X_C=3\ \Omega$ i $\underline{I}_s = 4\angle -45^\circ\text{ A}$. Quin és el valor eficaç de $\underline{U}_{R2}$?</p>
-          <ul class="options-list"><li><strong>a)</strong> $0{,}94\text{ V}$ &nbsp; <strong>b)</strong> $1{,}89\text{ V}$ &nbsp; <strong>c)</strong> $2{,}45\text{ V}$ &nbsp; <strong>d)</strong> $3{,}77\text{ V}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P8</summary><div class="solution-body">$$\underline{I}_{R2} = 4\angle -45^\circ \cdot \frac{2}{2 + 1 - j3} = \frac{8}{3\sqrt{2}}\angle 0^\circ = 1{,}8856\text{ A} \implies |\underline{U}_{R2}| = 1\cdot 1{,}8856 = 1{,}89\text{ V}$$<div class="final-answer"><strong>Opció correcta: b)</strong> $1{,}89\text{ V}$</div></div></details>
+        <div class="statement"><p>Donat el circuit de la Figura 3, on $R_1=2\ \Omega$, $R_2=1\ \Omega$, $X_L=3\ \Omega$, $X_C=3\ \Omega$ i $\underline{I}_s = 4\angle -45^\circ\text{ A}$. Quin és el valor eficaç de $\underline{U}_{R2}$?</p><ul class="options-list"><li><strong>a)</strong> $0{,}94\text{ V}$ &nbsp; <strong>b)</strong> $1{,}89\text{ V}$ &nbsp; <strong>c)</strong> $2{,}45\text{ V}$ &nbsp; <strong>d)</strong> $3{,}77\text{ V}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P8</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>La fuente $\underline{I}_s$ impone la corriente entrante al nudo superior (independientemente de $X_L$). Por divisor de corriente: $\underline{I}_{R2} = 4\angle -45^\circ \cdot \frac{2}{2+1-j3} = \frac{8}{3\sqrt{2}}\angle 0^\circ = 1{,}8856\text{ A} \implies |\underline{U}_{R2}| = 1\cdot 1{,}8856 = 1{,}89\text{ V}$.</p><div class="final-answer"><strong>Opción correcta: b)</strong> $1{,}89\text{ V}$</div></div></div></details>
       </section>
 
       <section id="p9" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P9</span><h3>Tensió base al bus 5 (Figura 8)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Considera la xarxa de distribució de la Figura 8. Si s'agafa $S_b = 10\text{ MVA}$ i $U_{b1} = 20\text{ kV}$, quina és la tensió base al bus 5?</p>
-          <ul class="options-list"><li><strong>a)</strong> $272{,}73\text{ V}$ &nbsp; <strong>b)</strong> $363{,}64\text{ V}$ &nbsp; <strong>c)</strong> $400{,}00\text{ V}$ &nbsp; <strong>d)</strong> $423{,}51\text{ V}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P9</summary><div class="solution-body">$$U_{b5} = 20\text{ kV} \cdot \frac{6}{22} \cdot \frac{0{,}4}{8} = 0{,}27273\text{ kV} = 272{,}73\text{ V}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $272{,}73\text{ V}$</div></div></details>
+        <div class="statement"><p>Considera la xarxa de distribució de la Figura 8. Si s'agafa $S_b = 10\text{ MVA}$ i $U_{b1} = 20\text{ kV}$, quina és la tensió base al bus 5?</p><ul class="options-list"><li><strong>a)</strong> $272{,}73\text{ V}$ &nbsp; <strong>b)</strong> $363{,}64\text{ V}$ &nbsp; <strong>c)</strong> $400{,}00\text{ V}$ &nbsp; <strong>d)</strong> $423{,}51\text{ V}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P9</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>$U_{b2}=U_{b3}=20\cdot\frac{6}{22}=5{,}4545\text{ kV}$, $U_{b5}=5{,}4545\cdot\frac{0{,}4}{8}=0{,}27273\text{ kV}=272{,}73\text{ V}$.</p><div class="final-answer"><strong>Opción correcta: a)</strong> $272{,}73\text{ V}$</div></div></div></details>
       </section>
 
       <section id="p10" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P10</span><h3>Desplaçament de neutre (Millman)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Es connecta una càrrega trifàsica en estrella sense neutre amb tres resistències de $5\ \Omega$, $10\ \Omega$ i $15\ \Omega$ a una xarxa simètrica de $400\text{ V}$. Quin serà el potencial del punt mig respecte el neutre de la xarxa?</p>
-          <ul class="options-list"><li><strong>a)</strong> $0\text{ V}$ &nbsp; <strong>b)</strong> $14{,}25\text{ V}$ &nbsp; <strong>c)</strong> $32{,}36\text{ V}$ &nbsp; <strong>d)</strong> $75{,}69\text{ V}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P10</summary><div class="solution-body">$$\underline{V}_{On} = \frac{230{,}94\left(\frac{1\angle 0^\circ}{5} + \frac{1\angle -120^\circ}{10} + \frac{1\angle 120^\circ}{15}\right)}{\frac{1}{5}+\frac{1}{10}+\frac{1}{15}} = 73{,}48 - j18{,}18\text{ V} \implies |\underline{V}_{On}| = 75{,}69\text{ V}$$<div class="final-answer"><strong>Opció correcta: d)</strong> $75{,}69\text{ V}$</div></div></details>
+        <div class="statement"><p>Es connecta una càrrega trifàsica en estrella sense neutre amb tres resistències de $5\ \Omega$, $10\ \Omega$ i $15\ \Omega$ a una xarxa simètrica de $400\text{ V}$. Quin serà el potencial del punt mig respecte el neutre de la xarxa?</p><ul class="options-list"><li><strong>a)</strong> $0\text{ V}$ &nbsp; <strong>b)</strong> $14{,}25\text{ V}$ &nbsp; <strong>c)</strong> $32{,}36\text{ V}$ &nbsp; <strong>d)</strong> $75{,}69\text{ V}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P10</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>Por Millman ($V_f=230{,}94\text{ V}$): $\underline{V}_{On} = \frac{230{,}94(0{,}2 + 0{,}1\angle -120^\circ + \frac{1}{15}\angle 120^\circ)}{\frac{1}{5}+\frac{1}{10}+\frac{1}{15}} = \frac{26{,}943-j6{,}667}{0{,}36667} = 73{,}48 - j18{,}18\text{ V} \implies |\underline{V}_{On}| = 75{,}69\text{ V}$.</p><div class="final-answer"><strong>Opción correcta: d)</strong> $75{,}69\text{ V}$</div></div></div></details>
       </section>
 
       <section id="p11" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P11</span><h3>Concepte de factor de potència</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Quina de les següents afirmacions és correcta?</p>
-          <ul class="options-list">
-            <li><strong>a)</strong> L'eficiència i el factor de potència d'un dispositiu són el mateix.</li>
-            <li><strong>b)</strong> En sistemes trifàsics desequilibrats, si el dispositiu és purament resistiu el factor de potència és unitari.</li>
-            <li><strong>c)</strong> El factor de potència és un valor que varia entre $0$ i $1$.</li>
-            <li><strong>d)</strong> El factor de potència d'una bobina i un condensador ideals és el mateix, però canviat de signe.</li>
-          </ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P11</summary><div class="solution-body"><p>Per definició $\text{PF} = P/S_e \in [0,1]$. En trifàsica desequilibrada purament resistiva $P &lt; S_e$ (per tant $\text{PF} &lt; 1$), i en bobina/condensador ideals $\text{PF} = 0$.</p><div class="final-answer"><strong>Opció correcta: c)</strong></div></div></details>
+        <div class="statement"><p>Quina de les següents afirmacions és correcta?</p><ul class="options-list"><li><strong>a)</strong> L'eficiència i el factor de potència d'un dispositiu són el mateix.</li><li><strong>b)</strong> En sistemes trifàsics desequilibrats, si el dispositiu és purament resistiu el factor de potència és unitari.</li><li><strong>c)</strong> El factor de potència és un valor que varia entre $0$ i $1$.</li><li><strong>d)</strong> El factor de potència d'una bobina i un condensador ideals és el mateix, però canviat de signe.</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P11</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>a) Falsa ($\eta = P_{\text{útil}}/P_{\text{abs}}$ vs $\text{PF}=P/S_e$); b) Falsa (en trifásica desequilibrada puramente resistiva $P &lt; S_e \implies \text{PF}&lt;1$); c) Verdadera ($\text{PF} \in [0,1]$); d) Falsa (ambos tienen $\cos\varphi=0$).</p><div class="final-answer"><strong>Opción correcta: c)</strong></div></div></div></details>
       </section>
 
       <section id="p12" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P12</span><h3>Bateries de condensadors (Figura 6)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>La potència reactiva de les bateries de condensadors de la Figura 6 ($U=400\text{ V}$, $X_1=40\ \Omega$, $X_2=100\ \Omega$) és:</p>
-          <ul class="options-list"><li><strong>a)</strong> $Q_1=12,\ Q_2=1{,}6\text{ kvar}$ &nbsp; <strong>b)</strong> $Q_1=4{,}8,\ Q_2=4\text{ kvar}$ &nbsp; <strong>c)</strong> $Q_1=1{,}6,\ Q_2=12\text{ kvar}$ &nbsp; <strong>d)</strong> $Q_1=4,\ Q_2=4{,}8\text{ kvar}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P12</summary><div class="solution-body">$$Q_1 = \frac{U^2}{X_1} = \frac{400^2}{40} = 4\text{ kvar}, \qquad Q_2 = 3\frac{U^2}{X_2} = 3\cdot\frac{400^2}{100} = 4{,}8\text{ kvar}$$<div class="final-answer"><strong>Opció correcta: d)</strong> $Q_1 = 4\text{ kvar},\ Q_2 = 4{,}8\text{ kvar}$</div></div></details>
+        <div class="statement"><p>La potència reactiva de les bateries de condensadors de la Figura 6 ($U=400\text{ V}$, $X_1=40\ \Omega$, $X_2=100\ \Omega$) és:</p><ul class="options-list"><li><strong>a)</strong> $Q_1=12,\ Q_2=1{,}6\text{ kvar}$ &nbsp; <strong>b)</strong> $Q_1=4{,}8,\ Q_2=4\text{ kvar}$ &nbsp; <strong>c)</strong> $Q_1=1{,}6,\ Q_2=12\text{ kvar}$ &nbsp; <strong>d)</strong> $Q_1=4,\ Q_2=4{,}8\text{ kvar}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P12</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>$Q_1 = 3\frac{(U/\sqrt{3})^2}{X_1} = \frac{400^2}{40} = 4\text{ kvar}$; $Q_2 = 3\frac{U^2}{X_2} = 3\cdot\frac{400^2}{100} = 4{,}8\text{ kvar}$.</p><div class="final-answer"><strong>Opción correcta: d)</strong> $Q_1 = 4\text{ kvar},\ Q_2 = 4{,}8\text{ kvar}$</div></div></div></details>
       </section>
 
       <section id="p13" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P13</span><h3>Càlcul de reactància $X_{\text{th}}$ (Figura 2)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Del sistema de la Figura 2 es coneix que la càrrega consumeix $5\text{ kW},\ 1\text{ kvar}$, $U_{\text{th}} = 230\text{ V}$ i $I = 23\text{ A}$. Troba el valor de $X_{\text{th}}$.</p>
-          <ul class="options-list"><li><strong>a)</strong> $0{,}26\ \Omega$ &nbsp; <strong>b)</strong> $0{,}83\ \Omega$ &nbsp; <strong>c)</strong> $0{,}97\ \Omega$ &nbsp; <strong>d)</strong> $1{,}38\ \Omega$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P13</summary><div class="solution-body">$$S = \sqrt{5000^2+1000^2} = 5099{,}02\text{ VA} \implies V = \frac{S}{23} = 221{,}696\text{ V}, \quad \underline{I} = 22{,}553 - j4{,}511\text{ A}$$ $$|221{,}696 + jX_{\text{th}}\underline{I}|^2 = 230^2 \implies 529 X_{\text{th}}^2 + 2000 X_{\text{th}} - 3750{,}6 = 0 \implies X_{\text{th}} = 1{,}38\ \Omega$$<div class="final-answer"><strong>Opció correcta: d)</strong> $1{,}38\ \Omega$</div></div></details>
+        <div class="statement"><p>Del sistema de la Figura 2 es coneix que la càrrega consumeix $5\text{ kW},\ 1\text{ kvar}$, $U_{\text{th}} = 230\text{ V}$ i $I = 23\text{ A}$. Troba el valor de $X_{\text{th}}$.</p><ul class="options-list"><li><strong>a)</strong> $0{,}26\ \Omega$ &nbsp; <strong>b)</strong> $0{,}83\ \Omega$ &nbsp; <strong>c)</strong> $0{,}97\ \Omega$ &nbsp; <strong>d)</strong> $1{,}38\ \Omega$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P13</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>$S = \sqrt{5000^2+1000^2} = 5099{,}02\text{ VA} \implies V = 5099{,}02/23 = 221{,}696\text{ V}$, $\underline{I} = \frac{5000-j1000}{221{,}696} = 22{,}5534 - j4{,}5107\text{ A}$. Imponiendo $|221{,}696 + jX_{\text{th}}\underline{I}|^2 = 230^2$ se obtiene $529 X_{\text{th}}^2 + 2000 X_{\text{th}} - 3750{,}6 = 0 \implies X_{\text{th}} = 1{,}375\ \Omega \approx 1{,}38\ \Omega$.</p><div class="final-answer"><strong>Opción correcta: d)</strong> $1{,}38\ \Omega$</div></div></div></details>
       </section>
 
       <section id="p14" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P14</span><h3>Potència activa total (Taula 1)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Les càrregues connectades a una instal·lació monofàsica de $230\text{ V},\ 50\text{ Hz}$ es detallen a la Taula 1. Quina és la potència activa total consumida?</p>
-          <ul class="options-list"><li><strong>a)</strong> $30\text{ kW}$ &nbsp; <strong>b)</strong> $35\text{ kW}$ &nbsp; <strong>c)</strong> $40\text{ kW}$ &nbsp; <strong>d)</strong> $45\text{ kW}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P14</summary><div class="solution-body">$$P_T = 20 + 10 + 15\cdot 1 = 45\text{ kW}$$<div class="final-answer"><strong>Opció correcta: d)</strong> $45\text{ kW}$</div></div></details>
+        <div class="statement"><p>Les càrregues connectades a una instal·lació monofàsica de $230\text{ V},\ 50\text{ Hz}$ es detallen a la Taula 1. Quina és la potència activa total consumida?</p><ul class="options-list"><li><strong>a)</strong> $30\text{ kW}$ &nbsp; <strong>b)</strong> $35\text{ kW}$ &nbsp; <strong>c)</strong> $40\text{ kW}$ &nbsp; <strong>d)</strong> $45\text{ kW}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P14</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>Por Boucherot: $P_T = 20 + 10 + 15\cdot 1 = 45\text{ kW}$.</p><div class="final-answer"><strong>Opción correcta: d)</strong> $45\text{ kW}$</div></div></div></details>
       </section>
 
       <section id="p15" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P15</span><h3>Triangle de tensions desequilibrat</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>En una xarxa trifàsica es mesura la tensió entre les fases A–B i B–C, i s'obtenen $407{,}60\text{ V}$ i $398{,}22\text{ V}$ amb un desfasament entre elles de $124^\circ$. Quina serà la tensió entre les fases C–A?</p>
-          <ul class="options-list"><li><strong>a)</strong> $264{,}72\text{ V}$ &nbsp; <strong>b)</strong> $378{,}40\text{ V}$ &nbsp; <strong>c)</strong> $425{,}38\text{ V}$ &nbsp; <strong>d)</strong> No es pot calcular.</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P15</summary><div class="solution-body">$$U_{CA} = |\underline{U}_{AB} + \underline{U}_{BC}| = \sqrt{407{,}60^2 + 398{,}22^2 + 2\cdot 407{,}60\cdot 398{,}22\cos(124^\circ)} = 378{,}40\text{ V}$$<div class="final-answer"><strong>Opció correcta: b)</strong> $378{,}40\text{ V}$</div></div></details>
+        <div class="statement"><p>En una xarxa trifàsica es mesura la tensió entre les fases A–B i B–C, i s'obtenen $407{,}60\text{ V}$ i $398{,}22\text{ V}$ amb un desfasament entre elles de $124^\circ$. Quina serà la tensió entre les fases C–A?</p><ul class="options-list"><li><strong>a)</strong> $264{,}72\text{ V}$ &nbsp; <strong>b)</strong> $378{,}40\text{ V}$ &nbsp; <strong>c)</strong> $425{,}38\text{ V}$ &nbsp; <strong>d)</strong> No es pot calcular.</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P15</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>Por LKT ($\underline{U}_{AB}+\underline{U}_{BC}+\underline{U}_{CA}=0$): $U_{CA} = \sqrt{407{,}60^2 + 398{,}22^2 + 2(407{,}60)(398{,}22)\cos(124^\circ)} = 378{,}40\text{ V}$.</p><div class="final-answer"><strong>Opción correcta: b)</strong> $378{,}40\text{ V}$</div></div></div></details>
       </section>
 
       <section id="p16" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P16</span><h3>Compensació d'un motor (Figura 7)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>En una instal·lació trifàsica equilibrada es compensa un motor amb una bateria de condensadors (diagrama fasorial de la fase A a la Figura 7). Determina el corrent total consumit per la fase C.</p>
-          <ul class="options-list"><li><strong>a)</strong> $8{,}33\text{ A}$ &nbsp; <strong>b)</strong> $12{,}50\text{ A}$ &nbsp; <strong>c)</strong> $16{,}67\text{ A}$ &nbsp; <strong>d)</strong> $20{,}83\text{ A}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P16</summary><div class="solution-body">$$I_T \cos(16{,}26^\circ) = I_M \cos(36{,}87^\circ) \implies I_{T,C} = I_T = \frac{10\cdot 0{,}80}{0{,}96} = 8{,}33\text{ A}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $8{,}33\text{ A}$</div></div></details>
+        <div class="statement"><p>En una instal·lació trifàsica equilibrada es compensa un motor amb una bateria de condensadors (diagrama fasorial de la fase A a la Figura 7). Determina el corrent total consumit per la fase C.</p><ul class="options-list"><li><strong>a)</strong> $8{,}33\text{ A}$ &nbsp; <strong>b)</strong> $12{,}50\text{ A}$ &nbsp; <strong>c)</strong> $16{,}67\text{ A}$ &nbsp; <strong>d)</strong> $20{,}83\text{ A}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P16</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>La componente activa de corriente no varía tras compensar: $I_T\cos(16{,}26^\circ) = I_M\cos(36{,}87^\circ) \implies I_{T,C} = I_T = \frac{10\cdot 0{,}80}{0{,}96} = 8{,}33\text{ A}$.</p><div class="final-answer"><strong>Opción correcta: a)</strong> $8{,}33\text{ A}$</div></div></div></details>
       </section>
 
       <section id="p17" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P17</span><h3>Potència útil d'una càrrega monofàsica</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Una càrrega monofàsica connectada a una xarxa de $230\text{ V}$ consumeix $11{,}2\text{ A}$ amb un factor de potència de $0{,}87$ i un rendiment del $95\%$. Quina és la potència útil?</p>
-          <ul class="options-list"><li><strong>a)</strong> $2{,}13\text{ kW}$ &nbsp; <strong>b)</strong> $2{,}24\text{ kW}$ &nbsp; <strong>c)</strong> $2{,}45\text{ kW}$ &nbsp; <strong>d)</strong> $2{,}58\text{ kW}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P17</summary><div class="solution-body">$$P_u = \eta U I \cos\varphi = 0{,}95 \cdot 230 \cdot 11{,}2 \cdot 0{,}87 = 2129{,}1\text{ W} = 2{,}13\text{ kW}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $2{,}13\text{ kW}$</div></div></details>
+        <div class="statement"><p>Una càrrega monofàsica connectada a una xarxa de $230\text{ V}$ consumeix $11{,}2\text{ A}$ amb un factor de potència de $0{,}87$ i un rendiment del $95\%$. Quina és la potència útil?</p><ul class="options-list"><li><strong>a)</strong> $2{,}13\text{ kW}$ &nbsp; <strong>b)</strong> $2{,}24\text{ kW}$ &nbsp; <strong>c)</strong> $2{,}45\text{ kW}$ &nbsp; <strong>d)</strong> $2{,}58\text{ kW}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P17</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>$P_{\text{abs}} = 230\cdot 11{,}2\cdot 0{,}87 = 2{,}241\text{ kW}$, $P_u = 0{,}95\cdot 2{,}241 = 2{,}13\text{ kW}$.</p><div class="final-answer"><strong>Opción correcta: a)</strong> $2{,}13\text{ kW}$</div></div></div></details>
       </section>
 
       <section id="p18" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P18</span><h3>Valor eficaç d'una tensió amb harmònics</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Donada $u(t) = 10\cos(100\pi t) + 3\cos(300\pi t) + 0{,}5\cos(700\pi t)\text{ V}$, quin és el valor eficaç?</p>
-          <ul class="options-list"><li><strong>a)</strong> $7{,}07\text{ V}$ &nbsp; <strong>b)</strong> $7{,}39\text{ V}$ &nbsp; <strong>c)</strong> $10{,}45\text{ V}$ &nbsp; <strong>d)</strong> $13{,}50\text{ V}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P18</summary><div class="solution-body">$$U_{\text{rms}} = \sqrt{\frac{10^2 + 3^2 + 0{,}5^2}{2}} = \sqrt{54{,}625} = 7{,}39\text{ V}$$<div class="final-answer"><strong>Opció correcta: b)</strong> $7{,}39\text{ V}$</div></div></details>
+        <div class="statement"><p>Donada $u(t) = 10\cos(100\pi t) + 3\cos(300\pi t) + 0{,}5\cos(700\pi t)\text{ V}$, quin és el valor eficaç?</p><ul class="options-list"><li><strong>a)</strong> $7{,}07\text{ V}$ &nbsp; <strong>b)</strong> $7{,}39\text{ V}$ &nbsp; <strong>c)</strong> $10{,}45\text{ V}$ &nbsp; <strong>d)</strong> $13{,}50\text{ V}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P18</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>$U_{\text{rms}} = \sqrt{\frac{10^2 + 3^2 + 0{,}5^2}{2}} = \sqrt{54{,}625} = 7{,}39\text{ V}$.</p><div class="final-answer"><strong>Opción correcta: b)</strong> $7{,}39\text{ V}$</div></div></div></details>
       </section>
 
       <section id="p19" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P19</span><h3>Contingut harmònic total (THD)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Donat $i(t) = 10\cos(100\pi t) + 3\cos(300\pi t) + 0{,}5\cos(700\pi t)\text{ A}$, quin és el THD del corrent?</p>
-          <ul class="options-list"><li><strong>a)</strong> $30{,}41\%$ &nbsp; <strong>b)</strong> $35{,}00\%$ &nbsp; <strong>c)</strong> $104{,}52\%$ &nbsp; <strong>d)</strong> $135{,}00\%$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P19</summary><div class="solution-body">$$\text{THD}_I = \frac{\sqrt{3^2 + 0{,}5^2}}{10}\cdot 100\% = 30{,}41\%$$<div class="final-answer"><strong>Opció correcta: a)</strong> $30{,}41\%$</div></div></details>
+        <div class="statement"><p>Donat $i(t) = 10\cos(100\pi t) + 3\cos(300\pi t) + 0{,}5\cos(700\pi t)\text{ A}$, quin és el THD del corrent?</p><ul class="options-list"><li><strong>a)</strong> $30{,}41\%$ &nbsp; <strong>b)</strong> $35{,}00\%$ &nbsp; <strong>c)</strong> $104{,}52\%$ &nbsp; <strong>d)</strong> $135{,}00\%$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P19</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>$\text{THD}_I = \frac{\sqrt{3^2+0{,}5^2}}{10}\cdot 100\% = 30{,}41\%$.</p><div class="final-answer"><strong>Opción correcta: a)</strong> $30{,}41\%$</div></div></div></details>
       </section>
 
       <section id="p20" class="problem-card">
         <div class="problem-header"><span class="problem-badge">Test P20</span><h3>Corrent base al bus 2 (Figura 8)</h3><span class="problem-points">0,2 p.</span></div>
-        <div class="statement">
-          <p>Considera la xarxa de la Figura 8. Amb $S_b = 8\text{ MVA}$ i $U_{b1} = 22\text{ kV}$, quin és el corrent base al bus 2?</p>
-          <ul class="options-list"><li><strong>a)</strong> $769{,}80\text{ A}$ &nbsp; <strong>b)</strong> $962{,}25\text{ A}$ &nbsp; <strong>c)</strong> $1333{,}33\text{ A}$ &nbsp; <strong>d)</strong> $1666{,}67\text{ A}$</li></ul>
-        </div>
-        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P20</summary><div class="solution-body">$$U_{b2} = 6\text{ kV} \implies I_{b2} = \frac{8\cdot 10^6}{\sqrt{3}\cdot 6000} = 769{,}80\text{ A}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $769{,}80\text{ A}$</div></div></details>
+        <div class="statement"><p>Considera la xarxa de la Figura 8. Amb $S_b = 8\text{ MVA}$ i $U_{b1} = 22\text{ kV}$, quin és el corrent base al bus 2?</p><ul class="options-list"><li><strong>a)</strong> $769{,}80\text{ A}$ &nbsp; <strong>b)</strong> $962{,}25\text{ A}$ &nbsp; <strong>c)</strong> $1333{,}33\text{ A}$ &nbsp; <strong>d)</strong> $1666{,}67\text{ A}$</li></ul></div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P20</summary><div class="solution-body"><div class="phase-block resolver"><div class="phase-title">1–3. IDENTIFICAR, BUSCAR i RESOLVER</div><p>$U_{b2} = 22\cdot\frac{6}{22} = 6\text{ kV}$, $I_{b2} = \frac{8\times 10^6}{\sqrt{3}\cdot 6000} = 769{,}80\text{ A}$.</p><div class="final-answer"><strong>Opción correcta: a)</strong> $769{,}80\text{ A}$</div></div></div></details>
       </section>
 
-      <!-- ============================================================
-           PART II — PROBLEMES
-           ============================================================ -->
+      <!-- PART II — PROBLEMES -->
       <h2>Part II — Problemes (6p)</h2>
 
       <!-- PROBLEMA 1 -->
       <section id="problema-1" class="problem-card">
-        <div class="problem-header">
-          <span class="problem-badge">Problema 1</span>
-          <h3>Xarxa de 4 barres en pu: matriu $\mathbf{Y}$, Thévenin i parc eòlic</h3>
-          <span class="problem-points">2,0 p.</span>
-        </div>
+        <div class="problem-header"><span class="problem-badge">Problema 1</span><h3>Xarxa de 4 barres en pu: matriu $\mathbf{Y}$, Thévenin i parc eòlic</h3><span class="problem-points">2,0 p.</span></div>
         <div class="statement">
-          <p>Sistema de 4 barres (Figura 9a): generador a barra 1 ($\underline{u}_1 = 1\angle 0^\circ\text{ pu},\ \underline{z}_1 = j0{,}1111\text{ pu}$), generador a barra 3 ($\underline{u}_3 = 1{,}05\angle 10^\circ\text{ pu},\ \underline{z}_3 = j0{,}1333\text{ pu}$), consums a barres 2 i 4 ($\underline{i}_2 = 0{,}5\angle -40^\circ\text{ pu},\ \underline{i}_4 = 0{,}8\angle -60^\circ\text{ pu}$), i línies $\underline{z}_{12} = j0{,}1667$, $\underline{z}_{14} = j0{,}1250$, $\underline{z}_{23} = j0{,}1250$, $\underline{z}_{34a} = j0{,}3030$, $\underline{z}_{34b} = j0{,}2083\text{ pu}$.</p>
+          <figure class="orig-figure">
+            <img src="./img/2025_2026_q1/fig9.png" alt="Figura 9: Sistema elèctric de transport original i model del parc eòlic" loading="lazy" />
+            <figcaption>Figura 9</figcaption>
+          </figure>
+          <p>Un operador de la xarxa elèctrica està planejant instal·lar un nou parc eòlic al sistema elèctric de la Figura 9(a):</p>
+          <ul>
+            <li>Generador barra 1: $\underline{u}_1 = 1\angle 0^\circ\text{ pu},\ \underline{z}_1 = j0{,}1111\text{ pu}$; Generador barra 3: $\underline{u}_3 = 1{,}05\angle 10^\circ\text{ pu},\ \underline{z}_3 = j0{,}1333\text{ pu}$.</li>
+            <li>Consums barres 2 i 4: $\underline{i}_2 = 0{,}5\angle -40^\circ\text{ pu},\ \underline{i}_4 = 0{,}8\angle -60^\circ\text{ pu}$.</li>
+            <li>Línies: $\underline{z}_{12} = j0{,}1667$, $\underline{z}_{14} = j0{,}1250$, $\underline{z}_{23} = j0{,}1250$, $\underline{z}_{34a} = j0{,}3030$, $\underline{z}_{34b} = j0{,}2083\text{ pu}$.</li>
+          </ul>
           <ol type="a">
             <li>Escriu analíticament i calcula numèricament la matriu d'admitàncies $\mathbf{Y}$. (0,5p.)</li>
-            <li>Donada $\mathbf{Z} = \mathbf{Y}^{-1}$, calcula la tensió a cada barra i indica la més baixa. (0,5p.)</li>
+            <li>Donada $\mathbf{Z} = \mathbf{Y}^{-1} = j\begin{pmatrix} 0{,}0785 & 0{,}0560 & 0{,}0391 & 0{,}0587 \\ 0{,}0560 & 0{,}1332 & 0{,}0661 & 0{,}0611 \\ 0{,}0391 & 0{,}0661 & 0{,}0864 & 0{,}0629 \\ 0{,}0587 & 0{,}0611 & 0{,}0629 & 0{,}1229 \end{pmatrix}$, calcula la tensió a cada barra i indica la més baixa. (0,5p.)</li>
             <li>Calcula l'equivalent de Thévenin vist des de la barra amb tensió més baixa. (0,5p.)</li>
-            <li>Es connecta un parc eòlic ($\underline{z}_x = j0{,}2\text{ pu}$) a la barra més baixa injectant $\underline{s}_x = 0{,}5 + j0{,}5\text{ pu}$ darrere de $\underline{z}_x$: calcula la nova tensió d'aquesta barra. (0,5p.)</li>
+            <li>Es connecta el parc eòlic ($\underline{z}_x = j0{,}2\text{ pu}$, $\underline{s}_x = 0{,}5 + j0{,}5\text{ pu}$) a la barra més baixa: calcula la nova tensió de la barra de connexió. (0,5p.)</li>
           </ol>
         </div>
         <details class="solution-toggle">
           <summary>Mostrar / Ocultar solució — Problema 1</summary>
           <div class="solution-body">
-            <p><strong>a)</strong> $\frac{1}{z_1}=-j9$, $\frac{1}{z_3}=-j7{,}5$, $\frac{1}{z_{12}}=-j6$, $\frac{1}{z_{14}}=\frac{1}{z_{23}}=-j8$, $\frac{1}{z_{34a}}+\frac{1}{z_{34b}}=-j8{,}10\text{ pu}$:</p>
-            $$\mathbf{Y} = j\begin{pmatrix} -22{,}99 & 5{,}99 & 0 & 8 \\ 5{,}99 & -13{,}99 & 8 & 0 \\ 0 & 8 & -23{,}60 & 8{,}10 \\ 8 & 0 & 8{,}10 & -16{,}10 \end{pmatrix}\text{ pu}$$
-            <p><strong>b)</strong> $\underline{\mathbf{i}}_{\text{iny}} = \big[-j9,\ -0{,}3830+j0{,}3214,\ 1{,}3678-j7{,}7573,\ -0{,}4000+j0{,}6928\big]^T$. Multiplicant $\mathbf{u}=\mathbf{Z}\,\underline{\mathbf{i}}_{\text{iny}}$:</p>
-            $$u_1 = 0{,}9514,\quad u_2 = 0{,}9319,\quad u_3 = 0{,}9596,\quad u_4 = 0{,}9114\text{ pu (mínima a la barra 4)}$$
-            <p><strong>c)</strong> $\underline{u}_{\text{th}4} = 0{,}9114\angle 0{,}85^\circ\text{ pu}$, $\underline{z}_{\text{th}4} = Z_{44} = j0{,}1229\text{ pu}$.</p>
-            <p><strong>d)</strong> Amb $\underline{z}_{\text{tot}} = j(0{,}1229+0{,}2) = j0{,}3229\text{ pu}$, iterant $\underline{u}_x = \underline{u}_{\text{th}4} + j0{,}3229(\underline{s}_x/\underline{u}_x)^*$ convergeix a $\underline{u}_x = 1{,}0521\angle 10{,}56^\circ\text{ pu},\ \underline{i}_x = 0{,}5511 - j0{,}3762\text{ pu}$:</p>
-            $$\underline{u}_4 = \underline{u}_{\text{th}4} + j0{,}1229\,\underline{i}_x = 0{,}9576 + j0{,}0677 \implies u_4 = 0{,}9615\text{ pu}$$
+            <div class="phase-block"><div class="phase-title">1. IDENTIFICAR</div><p>Red en pu de 4 barras. Generadores equivalentes de Norton: $\underline{i}_{g1}=\underline{u}_1/\underline{z}_1$ en paralelo con $\underline{z}_1$ (barra 1), e $\underline{i}_{g3}=\underline{u}_3/\underline{z}_3$ en paralelo con $\underline{z}_3$ (barra 3). Consumos como inyecciones negativas: $-\underline{i}_2$ y $-\underline{i}_4$.</p></div>
+            <div class="phase-block buscar"><div class="phase-title">2. BUSCAR</div><p>En $\mathbf{Y}$, $Y_{kk}$ suma todas las admitancias conectadas al nudo $k$ (incluidas $\underline{y}_1$ y $\underline{y}_3$ a tierra) y $Y_{km} = -\sum \underline{y}_{km}$. Luego $\mathbf{u} = \mathbf{Z}\mathbf{i}_{\text{iny}}$, $\underline{u}_{\text{th}4}=\underline{u}_4$, $\underline{z}_{\text{th}4}=Z_{44}$, y para el parque detrás de $\underline{z}_x$: $\underline{u}_x = \underline{u}_{\text{th}4} + (\underline{z}_{\text{th}4}+\underline{z}_x)(\underline{s}_x/\underline{u}_x)^*$ y $\underline{u}_4 = \underline{u}_{\text{th}4} + \underline{z}_{\text{th}4}\underline{i}_x$.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div>
+              <p><strong>a)</strong> Matriz analítica y numérica ($\frac{1}{\underline{z}_1}=-j9$, $\frac{1}{\underline{z}_3}=-j7{,}5$, $\frac{1}{\underline{z}_{12}}=-j6$, $\frac{1}{\underline{z}_{14}}=\frac{1}{\underline{z}_{23}}=-j8$, $\frac{1}{\underline{z}_{34a}}+\frac{1}{\underline{z}_{34b}}=-j8{,}10$):</p>
+              $$\mathbf{Y} = \begin{pmatrix} \frac{1}{\underline{z}_1}+\frac{1}{\underline{z}_{12}}+\frac{1}{\underline{z}_{14}} & -\frac{1}{\underline{z}_{12}} & 0 & -\frac{1}{\underline{z}_{14}} \\ -\frac{1}{\underline{z}_{12}} & \frac{1}{\underline{z}_{12}}+\frac{1}{\underline{z}_{23}} & -\frac{1}{\underline{z}_{23}} & 0 \\ 0 & -\frac{1}{\underline{z}_{23}} & \frac{1}{\underline{z}_{23}}+\frac{1}{\underline{z}_{34a}}+\frac{1}{\underline{z}_{34b}}+\frac{1}{\underline{z}_3} & -\frac{1}{\underline{z}_{34a}}-\frac{1}{\underline{z}_{34b}} \\ -\frac{1}{\underline{z}_{14}} & 0 & -\frac{1}{\underline{z}_{34a}}-\frac{1}{\underline{z}_{34b}} & \frac{1}{\underline{z}_{14}}+\frac{1}{\underline{z}_{34a}}+\frac{1}{\underline{z}_{34b}} \end{pmatrix} = j\begin{pmatrix} -22{,}99 & 5{,}99 & 0 & 8 \\ 5{,}99 & -13{,}99 & 8 & 0 \\ 0 & 8 & -23{,}60 & 8{,}10 \\ 8 & 0 & 8{,}10 & -16{,}10 \end{pmatrix}\text{ pu}$$
+              <p><strong>b)</strong> $\mathbf{i}_{\text{iny}} = [-j9{,}0009,\ -0{,}3830+j0{,}3214,\ 1{,}3678-j7{,}7573,\ -0{,}4000+j0{,}6928]^T$. Multiplicando $\mathbf{u}=\mathbf{Z}\mathbf{i}_{\text{iny}}$:</p>
+              $$u_1 = 0{,}9514\text{ pu},\quad u_2 = 0{,}9319\text{ pu},\quad u_3 = 0{,}9596\text{ pu},\quad u_4 = 0{,}9114\text{ pu (mínima en la barra 4)}$$
+              <p><strong>c)</strong> $\underline{u}_{\text{th}4} = 0{,}9114\angle 0{,}85^\circ\text{ pu}$, $\underline{z}_{\text{th}4} = Z_{44} = j0{,}1229\text{ pu}$.</p>
+              <p><strong>d)</strong> Con $\underline{z}_{\text{tot}} = j0{,}3229\text{ pu}$, iterando $\underline{u}_x^{(k+1)} = 0{,}9114 + j0{,}3229(\underline{s}_x/\underline{u}_x^{(k)})^*$ desde $\underline{u}_x^{(0)}=0{,}9114\angle 0^\circ$ converge a $\underline{u}_x = 1{,}0521\angle 10{,}56^\circ\text{ pu}$ y $\underline{i}_x = 0{,}5511 - j0{,}3762\text{ pu}$:</p>
+              $$\underline{u}_4 = 0{,}9114 + j0{,}1229(0{,}5511 - j0{,}3762) = 0{,}9576 + j0{,}0677\text{ pu} \implies u_4 = 0{,}9615\text{ pu}$$
+            </div>
           </div>
         </details>
       </section>
 
       <!-- PROBLEMA 2 -->
       <section id="problema-2" class="problem-card">
-        <div class="problem-header">
-          <span class="problem-badge">Problema 2</span>
-          <h3>Arrencada i règim nominal de dos motors d'inducció</h3>
-          <span class="problem-points">2,0 p.</span>
-        </div>
+        <div class="problem-header"><span class="problem-badge">Problema 2</span><h3>Arrencada i règim nominal de dos motors d'inducció</h3><span class="problem-points">2,0 p.</span></div>
         <div class="statement">
-          <p>Una xarxa trifàsica ($400\text{ V}$, $50\text{ Hz}$) alimenta dos motors en paral·lel: $M_1$ en estrella ($\underline{Z}_{1,\text{arr}} = 0{,}75 + j4\ \Omega/\text{fase}$) i $M_2$ en triangle ($\underline{Z}_{2,\Delta,\text{arr}} = 0{,}9 + j4{,}5\ \Omega/\text{fase}$, i en nominal $\underline{S}_2 = 20 + j8\text{ kVA}$).</p>
+          <figure class="orig-figure">
+            <img src="./img/2025_2026_q1/fig10.png" alt="Figura 10: Instal·lació trifàsica amb dos motors d'inducció" loading="lazy" />
+            <figcaption>Figura 10</figcaption>
+          </figure>
+          <p>Una xarxa trifàsica ($400\text{ V},\ 50\text{ Hz}$) alimenta dos motors (Fig. 10): $M_1$ en estrella ($\underline{Z}_1=0{,}75+j4\ \Omega/\text{fase}$ a l'arrencada) i $M_2$ en triangle ($\underline{Z}_2=0{,}9+j4{,}5\ \Omega$ entre fases a l'arrencada, i $\underline{S}_2=20+j8\text{ kVA}$ en nominal).</p>
           <ol type="a">
-            <li>Arrencada simultània a $U = 380\text{ V}$: calcula $\cos\varphi_1, \cos\varphi_2, I_1, I_2, I_T$. (0,5p.)</li>
-            <li>Arrencada de $M_1$ amb $M_2$ en nominal a $U = 380\text{ V}$: calcula $I_2, \cos\varphi_2, I_T$. (0,5p.)</li>
-            <li>Xarxa no ideal ($U_0 = 380\text{ V}$, $S_{cc} = 1\text{ MVA}$): calcula $I_1, I_2, I_T$ a l'arrencada simultània. (0,5p.)</li>
-            <li>Xarxa no ideal ($U_0 = 380\text{ V}$, $X_g = 0{,}16\ \Omega/\text{fase}$): troba $I_2$ si s'engega $M_1$ amb $M_2$ en nominal. (0,5p.)</li>
+            <li>Arrencada simultània a $380\text{ V}$: $\cos\varphi_1,\ \cos\varphi_2,\ I_1,\ I_2,\ I_T$. (0,5p.)</li>
+            <li>Arrencada de $M_1$ amb $M_2$ en nominal a $380\text{ V}$: $I_2,\ \cos\varphi_2,\ I_T$. (0,5p.)</li>
+            <li>Xarxa no ideal ($U_0=380\text{ V},\ S_{cc}=1\text{ MVA}$): $I_1,\ I_2,\ I_T$ a l'arrencada simultània. (0,5p.)</li>
+            <li>Xarxa no ideal ($U_0=380\text{ V},\ X_g=0{,}16\ \Omega/\text{fase}$): troba $I_2$ si s'engega $M_1$ amb $M_2$ en nominal. (0,5p.)</li>
           </ol>
         </div>
         <details class="solution-toggle">
           <summary>Mostrar / Ocultar solució — Problema 2</summary>
           <div class="solution-body">
-            <p>Estrella equivalent de $M_2$: $\underline{Z}_{2,Y} = \underline{Z}_{2,\Delta}/3 = 0{,}3 + j1{,}5\ \Omega$. Amb $V_f = 380/\sqrt{3} = 219{,}393\text{ V}$:</p>
-            <p><strong>a)</strong> $\cos\varphi_1 = 0{,}184,\ I_1 = 53{,}91\text{ A}$ ($9{,}93 - j52{,}99$); $\cos\varphi_2 = 0{,}196,\ I_2 = 143{,}42\text{ A}$ ($28{,}13 - j140{,}64$); $I_T = 197{,}3\text{ A}$.</p>
-            <p><strong>b)</strong> $\cos\varphi_2 = \frac{20}{\sqrt{20^2+8^2}} = 0{,}928$, $\underline{I}_2 = \left(\frac{20\,000+j8000}{3\cdot 219{,}393}\right)^* = 30{,}39 - j12{,}15\text{ A} \implies I_2 = 32{,}73\text{ A}$, $I_T = 76{,}61\text{ A}$.</p>
-            <p><strong>c)</strong> $X_g = \frac{380^2}{10^6} = 0{,}1444\ \Omega$, $\underline{Z}_{\text{par}} = \underline{Z}_1 \parallel \underline{Z}_{2,Y} = 0{,}2145 + j1{,}0909\ \Omega \implies I_T = 174{,}98\text{ A}$, $U_{\text{bus}} = 336{,}96\text{ V}$, $I_1 = 47{,}80\text{ A}$, $I_2 = 127{,}18\text{ A}$.</p>
-            <p><strong>d)</strong> Thévenin vist per $M_2$: $\underline{V}_{\text{th}} = 211{,}23\angle -0{,}40^\circ\text{ V}$, $\underline{Z}_{\text{th}} = 0{,}0011 + j0{,}1540\ \Omega$. Iterant $\underline{V}_{\text{bus}} = \underline{V}_{\text{th}} - \underline{Z}_{\text{th}}(\underline{S}_2/(3\underline{V}_{\text{bus}}))^*$ convergeix a $I_2 = 34{,}33\text{ A}$.</p>
+            <div class="phase-block buscar"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR</div><p>Convertimos $\Delta$ de $M_2$ a estrella equivalente: $\underline{Z}_{2,Y} = \underline{Z}_2/3 = 0{,}3+j1{,}5\ \Omega$. Con $V_{\text{fase}}=380/\sqrt{3}=219{,}393\text{ V}$.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div>
+              <p><strong>a)</strong> $\underline{Z}_1 = 4{,}0697\angle 79{,}38^\circ\ \Omega \implies \cos\varphi_1 = 0{,}184,\ \underline{I}_1 = 53{,}91\angle -79{,}38^\circ = 9{,}93 - j52{,}99\text{ A}$ ($I_1=53{,}91\text{ A}$). $\underline{Z}_{2,Y} = 1{,}5297\angle 78{,}69^\circ\ \Omega \implies \cos\varphi_2 = 0{,}196,\ \underline{I}_2 = 143{,}42\angle -78{,}69^\circ = 28{,}13 - j140{,}64\text{ A}$ ($I_2=143{,}42\text{ A}$). $\underline{I}_T = 38{,}06 - j193{,}62\text{ A} \implies I_T = 197{,}3\text{ A}$.</p>
+              <p><strong>b)</strong> $\cos\varphi_2 = \frac{20}{\sqrt{20^2+8^2}} = 0{,}928$, $\underline{I}_2 = \left(\frac{20\,000+j8000}{3\cdot 219{,}393}\right)^* = 30{,}39 - j12{,}15\text{ A}$ ($I_2 = 32{,}73\text{ A}$), $\underline{I}_T = 40{,}32 - j65{,}14\text{ A} \implies I_T = 76{,}61\text{ A}$.</p>
+              <p><strong>c)</strong> $X_g = \frac{380^2}{10^6} = 0{,}1444\ \Omega$, $\underline{Z}_{\text{par}} = \underline{Z}_1 \parallel \underline{Z}_{2,Y} = 0{,}2145 + j1{,}0909\ \Omega \implies \underline{I}_T = \frac{219{,}393}{0{,}2145+j1{,}2353} = 174{,}98\angle -80{,}15^\circ\text{ A}$. $U_{\text{bus}} = 336{,}96\text{ V} \implies I_1 = 47{,}80\text{ A},\ I_2 = 127{,}18\text{ A}$.</p>
+              <p><strong>d)</strong> Thévenin visto por $M_2$: $\underline{V}_{\text{th}} = 219{,}393\frac{0{,}75+j4}{0{,}75+j4{,}16} = 211{,}23\angle -0{,}40^\circ\text{ V}$, $\underline{Z}_{\text{th}} = \frac{j0{,}16(0{,}75+j4)}{0{,}75+j4{,}16} = 0{,}0011+j0{,}1540\ \Omega$. Iterando $\underline{V}_{\text{bus}} = \underline{V}_{\text{th}} - \underline{Z}_{\text{th}}(\underline{S}_2/(3\underline{V}_{\text{bus}}))^*$ converge a $\underline{V}_{\text{bus}} = 209{,}17\angle -1{,}73^\circ\text{ V}$ y $I_2 = 34{,}33\text{ A}$.</p>
+            </div>
           </div>
         </details>
       </section>
 
       <!-- PROBLEMA 3 -->
       <section id="problema-3" class="problem-card">
-        <div class="problem-header">
-          <span class="problem-badge">Problema 3</span>
-          <h3>Xarxa de 9 busos en pu ($S_b = 800\text{ kVA}$)</h3>
-          <span class="problem-points">2,0 p.</span>
-        </div>
+        <div class="problem-header"><span class="problem-badge">Problema 3</span><h3>Xarxa de 9 busos en pu ($S_b = 800\text{ kVA}$)</h3><span class="problem-points">2,0 p.</span></div>
         <div class="statement">
-          <p>Xarxa amb TR A ($33/6\text{ kV},\ 800\text{ kVA},\ \varepsilon_{cc}=0{,}12$), TR B ($6/0{,}4\text{ kV},\ 400\text{ kVA},\ \varepsilon_{cc}=0{,}08$), TR C ($6/0{,}4\text{ kV},\ 200\text{ kVA},\ \varepsilon_{cc}=0{,}08$), $\underline{Z}_{23} = 0{,}45+j1{,}8\ \Omega$, $\underline{Z}_{26} = 0{,}9+j2{,}7\ \Omega$.</p>
+          <figure class="orig-figure">
+            <img src="./img/2025_2026_q1/fig11.png" alt="Figura 11: Xarxa de transport" loading="lazy" />
+            <figcaption>Figura 11</figcaption>
+          </figure>
+          <p>Paràmetres ($S_b = 800\text{ kVA}$): TR A ($33/6\text{ kV},\ 800\text{ kVA},\ \varepsilon_{cc}=0{,}12$), TR B ($6/0{,}4\text{ kV},\ 400\text{ kVA},\ \varepsilon_{cc}=0{,}08$), TR C ($6/0{,}4\text{ kV},\ 200\text{ kVA},\ \varepsilon_{cc}=0{,}08$), $\underline{Z}_{23}=0{,}45+j1{,}8\ \Omega$, $\underline{Z}_{26}=0{,}9+j2{,}7\ \Omega$, $\underline{Z}_{45}=\underline{Z}_{78}\approx 0$.</p>
           <ol type="a">
-            <li>Amb E tancat (F, G oberts): si $U_5 = 390\text{ V}$ i es consumeix $300\text{ kW}$, $\cos\varphi=0{,}8\text{(i)}$, calcula $U_2$. (0,5p.)</li>
-            <li>Si $U_0 = 6\text{ kV}$ i la càrrega 5 és $250\text{ kW} + j100\text{ kvar}$, calcula $U_5$. (0,5p.)</li>
-            <li>Es tanca G (condicions de a) al bus 5) i $\underline{I}_8 = 280\angle -30^\circ\text{ A}$: calcula $U_8$ i els índexs de càrrega $c_B, c_C$. (0,5p.)</li>
-            <li>Amb F tancat (E, G oberts), $U_1 = 33\text{ kV}$ i curtcircuit al bus 5: troba $I_1, I_2, I_5$. (0,5p.)</li>
+            <li>Amb E tancat (F, G oberts): calcular $U_2$ si $U_5=390\text{ V}$ i es consumeix $300\text{ kW},\ \cos\varphi=0{,}8\text{(i)}$. (0,5p.)</li>
+            <li>Calcular $U_5$ si $U_0=6\text{ kV}$ i el consum al bus 5 és $250\text{ kW}$ i $100\text{ kvar}$. (0,5p.)</li>
+            <li>Respecte a), es tanca G i $\underline{I}_8 = 280\angle -30^\circ\text{ A}$ (respecte $U_5$): calcular $U_8$ i els índexs de càrrega $c_B, c_C$. (0,5p.)</li>
+            <li>Es tanca F (E i G oberts) i curtcircuit al bus 5 amb $U_1=33\text{ kV}$: troba $I_1, I_2, I_5$. (0,5p.)</li>
           </ol>
         </div>
         <details class="solution-toggle">
           <summary>Mostrar / Ocultar solució — Problema 3</summary>
           <div class="solution-body">
-            <p><strong>Bases ($S_b = 800\text{ kVA}$):</strong> $I_{b1}=13{,}996\text{ A}$, $Z_{b2}=45\ \Omega,\ I_{b2}=76{,}980\text{ A}$, $I_{b5}=1154{,}70\text{ A}$. En pu: $\underline{z}_A = j0{,}12$, $\underline{z}_B = j0{,}16$, $\underline{z}_C = j0{,}32$, $\underline{z}_{23} = 0{,}01+j0{,}04$, $\underline{z}_{26} = 0{,}02+j0{,}06$.</p>
-            <p><strong>a)</strong> $\underline{u}_5 = 0{,}975\angle 0^\circ$, $\underline{i}_5 = 0{,}4808\angle -36{,}87^\circ\text{ pu} \implies \underline{u}_2 = 1{,}0392\angle 4{,}09^\circ\text{ pu} \implies U_2 = 6{,}235\text{ kV}$.</p>
-            <p><strong>b)</strong> Iterant $\underline{u}_5 = 1 - (0{,}01+j0{,}20)\left(\frac{0{,}3125+j0{,}125}{\underline{u}_5}\right)^* \implies u_5 = 0{,}9690\text{ pu} \implies U_5 = 387{,}59\text{ V}$.</p>
-            <p><strong>c)</strong> $\underline{i}_8 = 0{,}2425\angle -30^\circ\text{ pu} \implies U_8 = 394{,}51\text{ V}$; $c_B = 0{,}9615$, $c_C = 0{,}9699$.</p>
-            <p><strong>d)</strong> $\underline{z}_{cc} = 0{,}01 + j0{,}32\text{ pu} \implies i_{cc} = 3{,}1235\text{ pu} \implies I_1 = 43{,}72\text{ A},\ I_2 = 240{,}45\text{ A},\ I_5 = 3606{,}68\text{ A}$.</p>
-          </div>
-        </details>
-      </section>
-
-      <!-- ============================================================
-           PRÀCTIQUES
-           ============================================================ -->
-      <h2 id="practiques">Electrotècnia (Pràctiques)</h2>
-
-      <section id="prac-1" class="problem-card">
-        <div class="problem-header"><span class="problem-badge">Pràctiques P1</span><h3>Errors al model Matlab Simscape (Figura 12)</h3><span class="problem-points">5,0 p.</span></div>
-        <div class="statement">
-          <p>Es vol simular amb Matlab Simscape el circuit per l'estimació de paràmetres de l'acoblament magnètic (<a href="./2025-2026%20Q1%20Final%20Electrotecnia.pdf#page=7" target="_blank" rel="noopener">Figura 12 al PDF original</a>). Enumera els errors en el model que impedeixen obtenir els resultats correctes i explica'n la correcció.</p>
-        </div>
-        <details class="solution-toggle">
-          <summary>Mostrar / Ocultar solució — Pràctiques P1</summary>
-          <div class="solution-body">
-            <ul>
-              <li>Falta incloure el bloc de referència de potencials <strong>Electrical Reference</strong>.</li>
-              <li>El voltímetre entre $A_1$ i $B_1$ i el bloc <em>GoTo</em> <code>[U1]</code> no estan connectats perquè els falta el convertidor <strong>PS-Simulink Converter</strong>.</li>
-              <li>Com que la font és a $50\text{ Hz}$, el primer bloc RMS té $60\text{ Hz}$ de freqüència base i cal posar-hi $50\text{ Hz}$.</li>
-              <li>El segon bloc RMS té seleccionat l'harmònic <code>[0]</code> (component contínua); cal seleccionar l'harmònic <code>[1]</code> (fonamental a $50\text{ Hz}$).</li>
-            </ul>
-          </div>
-        </details>
-      </section>
-
-      <section id="prac-2" class="problem-card">
-        <div class="problem-header"><span class="problem-badge">Pràctiques P2</span><h3>Muntatge de laboratori: circuit simetritzador de Steinmetz</h3><span class="problem-points">5,0 p.</span></div>
-        <div class="statement">
-          <p>Es vol fer al laboratori el muntatge del circuit simetritzador de Steinmetz amb una resistència, una bobina i un condensador, i verificar que els tres corrents consumits són iguals (en mòdul). Dibuixa l'esquema elèctric indicant els elements de mesura necessaris.</p>
-        </div>
-        <details class="solution-toggle">
-          <summary>Mostrar / Ocultar solució — Pràctiques P2</summary>
-          <div class="solution-body">
-            <figure class="svg-figure">
-              <svg viewBox="0 0 360 120" width="360" height="120" aria-label="Esquema Steinmetz amb amperímetres">
-                <text x="10" y="24" font-size="11" font-weight="bold">L1</text>
-                <line x1="30" y1="20" x2="145" y2="20" stroke="#0f172a" stroke-width="1.5"/>
-                <circle cx="75" cy="20" r="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="75" y="24" text-anchor="middle" font-size="10" font-weight="bold">A₁</text>
-                <text x="10" y="64" font-size="11" font-weight="bold">L2</text>
-                <line x1="30" y1="60" x2="145" y2="60" stroke="#0f172a" stroke-width="1.5"/>
-                <circle cx="75" cy="60" r="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="75" y="64" text-anchor="middle" font-size="10" font-weight="bold">A₂</text>
-                <text x="10" y="104" font-size="11" font-weight="bold">L3</text>
-                <line x1="30" y1="100" x2="145" y2="100" stroke="#0f172a" stroke-width="1.5"/>
-                <circle cx="75" cy="100" r="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="75" y="104" text-anchor="middle" font-size="10" font-weight="bold">A₃</text>
-                <!-- Triangle R, L, C -->
-                <line x1="145" y1="20" x2="235" y2="20" stroke="#0f172a" stroke-width="1.4"/>
-                <line x1="235" y1="20" x2="235" y2="60" stroke="#0f172a" stroke-width="1.4"/>
-                <rect x="229" y="30" width="12" height="20" fill="#fff" stroke="#0f172a" stroke-width="1.4"/><text x="247" y="44" font-size="10">R</text>
-                <line x1="145" y1="60" x2="235" y2="60" stroke="#0f172a" stroke-width="1.4"/>
-                <line x1="235" y1="60" x2="235" y2="100" stroke="#0f172a" stroke-width="1.4"/>
-                <path d="M235,68 Q243,73 235,78 Q243,83 235,88 Q243,93 235,98" fill="none" stroke="#0f172a" stroke-width="1.4"/><text x="247" y="86" font-size="10">L</text>
-                <line x1="145" y1="100" x2="235" y2="100" stroke="#0f172a" stroke-width="1.4"/>
-                <line x1="185" y1="20" x2="185" y2="100" stroke="#0f172a" stroke-width="1.4"/>
-                <rect x="179" y="54" width="12" height="10" fill="#fff"/>
-                <line x1="175" y1="56" x2="195" y2="56" stroke="#0f172a" stroke-width="1.6"/>
-                <line x1="175" y1="62" x2="195" y2="62" stroke="#0f172a" stroke-width="1.6"/>
-                <text x="198" y="63" font-size="10">C</text>
-              </svg>
-              <figcaption>Circuit Steinmetz en triangle amb 3 amperímetres de línia ($A_1, A_2, A_3$)</figcaption>
-            </figure>
-            <p>També es pot consultar l'esquema manuscrit original al <a href="./2025-2026%20Q1%20Final%20Electrotecnia.pdf#page=10" target="_blank" rel="noopener">PDF (pàg. 10)</a>.</p>
+            <div class="phase-block"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR — Bases e impedancias pu</div>
+              <p>$I_{b1}=13{,}996\text{ A}$; Zona 2 ($6\text{ kV}$): $Z_{b2}=45{,}0\ \Omega,\ I_{b2}=76{,}980\text{ A}$; Zona 3 ($400\text{ V}$): $I_{b5}=1154{,}70\text{ A}$. $\underline{z}_A=j0{,}12$, $\underline{z}_B=j0{,}16$, $\underline{z}_C=j0{,}32$, $\underline{z}_{23}=0{,}01+j0{,}04$, $\underline{z}_{26}=0{,}02+j0{,}06\text{ pu}$.</p>
+            </div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div>
+              <p><strong>a)</strong></p><figure class="orig-figure"><img src="./img/2025_2026_q1/sol_p3a.png" alt="Circuit pu apartat a" loading="lazy" /></figure>
+              <p>$\underline{u}_5 = 0{,}975\angle 0^\circ$, $\underline{s}_5 = 0{,}375+j0{,}28125\text{ pu} \implies \underline{i}_5 = 0{,}3846 - j0{,}2885 = 0{,}4808\angle -36{,}87^\circ\text{ pu}$. $\underline{u}_2 = 0{,}975 + (0{,}01+j0{,}20)(0{,}3846-j0{,}2885) = 1{,}0392\angle 4{,}09^\circ\text{ pu} \implies U_2 = 6{,}235\text{ kV}$.</p>
+              <p><strong>b)</strong></p><figure class="orig-figure"><img src="./img/2025_2026_q1/sol_p3b.png" alt="Circuit pu apartat b" loading="lazy" /></figure>
+              <p>Iterando $\underline{u}_5 = 1 - (0{,}01+j0{,}20)\left(\frac{0{,}3125+j0{,}125}{\underline{u}_5}\right)^*$ converge a $\underline{u}_5 = 0{,}9690\angle -3{,}62^\circ\text{ pu} \implies U_5 = 387{,}59\text{ V}$.</p>
+              <p><strong>c)</strong></p><figure class="orig-figure"><img src="./img/2025_2026_q1/sol_p3c.png" alt="Circuit pu apartat c" loading="lazy" /></figure>
+              <p>$\underline{i}_8 = \frac{280\angle -30^\circ}{1154{,}70} = 0{,}2100 - j0{,}1212\text{ pu} \implies \underline{u}_8 = (1{,}0365+j0{,}0740) - (0{,}02+j0{,}38)\underline{i}_8 = 0{,}9863-j0{,}0033\text{ pu} \implies U_8 = 394{,}51\text{ V}$. Índices: $c_B = \frac{0{,}4808\cdot 1154{,}70}{577{,}35} = 0{,}9615$, $c_C = \frac{280}{288{,}68} = 0{,}9699$.</p>
+              <p><strong>d)</strong></p><figure class="orig-figure"><img src="./img/2025_2026_q1/sol_p3d.png" alt="Circuit pu apartat d" loading="lazy" /></figure>
+              <p>$\underline{z}_{cc} = 0{,}01 + j0{,}32\text{ pu} \implies i_{cc} = \frac{1}{0{,}32016} = 3{,}1235\text{ pu} \implies I_1 = 43{,}72\text{ A},\ I_2 = 240{,}45\text{ A},\ I_5 = 3606{,}68\text{ A}$.</p>
+            </div>
           </div>
         </details>
       </section>
@@ -670,7 +328,6 @@
     </article>
   </main>
 </div>
-
 <script>
   (function () {
     const btn = document.getElementById("toggleAllSolBtn");
@@ -678,9 +335,7 @@
     let allOpen = false;
     btn.addEventListener("click", function () {
       allOpen = !allOpen;
-      document.querySelectorAll("details.solution-toggle").forEach(function (d) {
-        d.open = allOpen;
-      });
+      document.querySelectorAll("details.solution-toggle").forEach(function (d) { d.open = allOpen; });
       btn.textContent = allOpen ? "🙈 Ocultar totes les solucions" : "👁️ Mostrar totes les solucions";
     });
   })();
