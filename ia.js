@@ -13,6 +13,9 @@
 
   const STORAGE_API_KEY = "geminiApiKey";
   const STORAGE_MODEL_KEY = "geminiModel";
+  const STORAGE_WIDTH_KEY = "tutorIaPanelWidth";
+  const DEFAULT_PANEL_WIDTH = 420;
+  const MIN_PANEL_WIDTH = 320;
   const DEFAULT_MODEL = "gemini-4-hydrogen";
   const FALLBACK_CHAIN = [
     "gemini-3.8-flash",
@@ -84,7 +87,8 @@ Debes seguir estas reglas de forma estricta:
       fabLabel: "Tutor IA",
       fabAria: "Obrir el Tutor IA",
       panelTitle: "Tutor IA",
-      settingsBtnTitle: "Configurar clau API i model de Gemini",
+      settingsBtnTitle: "Configurar clau API de Gemini",
+      resizeHandleAria: "Canviar l'amplada del panell del Tutor IA",
       clearChatTitle: "Netejar conversa",
       closeBtnTitle: "Tancar",
       statusConfigured: "Clau configurada",
@@ -147,7 +151,8 @@ Debes seguir estas reglas de forma estricta:
       fabLabel: "Tutor IA",
       fabAria: "Abrir el Tutor IA",
       panelTitle: "Tutor IA",
-      settingsBtnTitle: "Configurar clave API y modelo de Gemini",
+      settingsBtnTitle: "Configurar clave API de Gemini",
+      resizeHandleAria: "Cambiar el ancho del panel del Tutor IA",
       clearChatTitle: "Limpiar conversación",
       closeBtnTitle: "Cerrar",
       statusConfigured: "Clave configurada",
@@ -241,6 +246,32 @@ Debes seguir estas reglas de forma estricta:
     } catch (_) {
       return false;
     }
+  }
+
+  function getSavedPanelWidth() {
+    try {
+      const raw = parseInt(localStorage.getItem(STORAGE_WIDTH_KEY) || "", 10);
+      if (Number.isFinite(raw) && raw >= MIN_PANEL_WIDTH) {
+        return raw;
+      }
+    } catch (_) {
+      // Ignorar
+    }
+    return DEFAULT_PANEL_WIDTH;
+  }
+
+  function applyPanelWidth(px, persist = false) {
+    const maxW = Math.max(MIN_PANEL_WIDTH, Math.round(window.innerWidth * 0.65));
+    const clamped = Math.max(MIN_PANEL_WIDTH, Math.min(Math.round(px), maxW));
+    document.documentElement.style.setProperty("--ia-panel-width", `${clamped}px`);
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_WIDTH_KEY, String(clamped));
+      } catch (_) {
+        // Ignorar
+      }
+    }
+    return clamped;
   }
 
   function getSelectedModel() {
@@ -795,6 +826,7 @@ Debes seguir estas reglas de forma estricta:
       </button>
 
       <aside id="tutorIaPanel" class="tutor-ia-panel" role="dialog" aria-modal="false" aria-labelledby="tutorIaTitle" hidden>
+        <div id="tutorIaResizeHandle" class="tutor-ia-resize-handle" role="separator" aria-orientation="vertical"></div>
         <div class="tutor-ia-header">
           <div class="tutor-ia-header-main">
             <span class="tutor-ia-header-icon" aria-hidden="true">
@@ -812,9 +844,12 @@ Debes seguir estas reglas de forma estricta:
             </div>
           </div>
           <div class="tutor-ia-header-actions">
-            <button type="button" id="tutorIaSettingsBtn" class="tutor-ia-icon-btn tutor-ia-key-pill" aria-expanded="false">
+            <button type="button" id="tutorIaSettingsBtn" class="tutor-ia-icon-btn tutor-ia-settings-btn" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
               <span class="tutor-ia-status-dot" id="tutorIaStatusDot" aria-hidden="true"></span>
-              <span id="tutorIaStatusLabel"></span>
             </button>
             <button type="button" id="tutorIaClearBtn" class="tutor-ia-icon-btn" aria-label="Clear">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -845,18 +880,17 @@ Debes seguir estas reglas de forma estricta:
             <button type="button" id="tutorIaDeleteKeyBtn" class="tutor-ia-btn tutor-ia-btn-danger"></button>
           </div>
           <p id="tutorIaKeyFeedback" class="tutor-ia-key-feedback" hidden></p>
-
-          <div class="tutor-ia-model-row">
-            <label for="ia-modelo" id="tutorIaModelLabel" class="tutor-ia-model-label"></label>
-            <select id="ia-modelo" class="tutor-ia-model-select"></select>
-          </div>
-
           <p id="tutorIaKeyNotice" class="tutor-ia-key-notice"></p>
         </section>
 
         <div id="tutorIaMessages" class="tutor-ia-messages" role="log" aria-live="polite"></div>
 
         <div class="tutor-ia-composer">
+          <div id="tutorIaModelBar" class="tutor-ia-model-bar" hidden>
+            <label for="ia-modelo" id="tutorIaModelLabel" class="tutor-ia-model-inline-label"></label>
+            <select id="ia-modelo" class="tutor-ia-model-select"></select>
+          </div>
+
           <div id="ia-cita-preview" class="tutor-ia-quote-preview" hidden>
             <div class="tutor-ia-quote-body">
               <span id="tutorIaQuotePrefix" class="tutor-ia-quote-prefix"></span>
@@ -909,10 +943,67 @@ Debes seguir estas reglas de forma estricta:
     fabEl = document.getElementById("tutorIaFab");
     panelEl = document.getElementById("tutorIaPanel");
 
+    applyPanelWidth(getSavedPanelWidth(), false);
     bindPanelEvents();
+    bindResizeEvents();
     bindSelectionEvents();
     syncAudioPlayerOffset();
     updateUI();
+  }
+
+  function bindResizeEvents() {
+    const handle = document.getElementById("tutorIaResizeHandle");
+    if (!handle) return;
+
+    let dragging = false;
+
+    const onMove = (e) => {
+      if (!dragging) return;
+      const clientX = e.clientX ?? (e.touches && e.touches[0]?.clientX);
+      if (typeof clientX !== "number") return;
+      const nextWidth = window.innerWidth - clientX;
+      applyPanelWidth(nextWidth, false);
+    };
+
+    const onUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove("is-resizing-ia");
+      handle.classList.remove("is-dragging");
+      const current = parseInt(
+        getComputedStyle(document.documentElement).getPropertyValue("--ia-panel-width"),
+        10
+      );
+      if (Number.isFinite(current)) {
+        applyPanelWidth(current, true);
+      }
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+
+    handle.addEventListener("pointerdown", (e) => {
+      if (window.innerWidth <= 680) return;
+      e.preventDefault();
+      dragging = true;
+      document.body.classList.add("is-resizing-ia");
+      handle.classList.add("is-dragging");
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 680) {
+        const current = parseInt(
+          getComputedStyle(document.documentElement).getPropertyValue("--ia-panel-width"),
+          10
+        );
+        if (Number.isFinite(current)) {
+          applyPanelWidth(current, false);
+        }
+      }
+    });
   }
 
   function bindPanelEvents() {
@@ -1336,13 +1427,19 @@ Debes seguir estas reglas de forma estricta:
 
     const dot = document.getElementById("tutorIaStatusDot");
     const fabDot = document.getElementById("tutorIaFabDot");
-    const label = document.getElementById("tutorIaStatusLabel");
+    const settingsBtn = document.getElementById("tutorIaSettingsBtn");
     const delBtn = document.getElementById("tutorIaDeleteKeyBtn");
+    const modelBar = document.getElementById("tutorIaModelBar");
 
     if (dot) dot.classList.toggle("is-ok", hasKey);
     if (fabDot) fabDot.classList.toggle("is-ok", hasKey);
-    if (label) label.textContent = hasKey ? tr.statusConfigured : tr.statusMissing;
+    if (settingsBtn) {
+      const statusText = hasKey ? tr.statusConfigured : tr.statusMissing;
+      settingsBtn.title = `${tr.settingsBtnTitle} (${statusText})`;
+      settingsBtn.setAttribute("aria-label", `${tr.settingsBtnTitle} (${statusText})`);
+    }
     if (delBtn) delBtn.disabled = !hasKey;
+    if (modelBar) modelBar.hidden = !hasKey;
   }
 
   function renderSettingsState() {
@@ -1491,7 +1588,11 @@ Debes seguir estas reglas de forma estricta:
     document.getElementById("tutorIaFabLabel").textContent = tr.fabLabel;
     fabEl.setAttribute("aria-label", tr.fabAria);
     document.getElementById("tutorIaTitle").textContent = tr.panelTitle;
-    document.getElementById("tutorIaSettingsBtn").title = tr.settingsBtnTitle;
+    const resizeHandle = document.getElementById("tutorIaResizeHandle");
+    if (resizeHandle) {
+      resizeHandle.setAttribute("aria-label", tr.resizeHandleAria);
+      resizeHandle.title = tr.resizeHandleAria;
+    }
     document.getElementById("tutorIaClearBtn").title = tr.clearChatTitle;
     document.getElementById("tutorIaClearBtn").setAttribute("aria-label", tr.clearChatTitle);
     document.getElementById("tutorIaCloseBtn").title = tr.closeBtnTitle;
@@ -1626,9 +1727,11 @@ Debes seguir estas reglas de forma estricta:
       ctx.settingsOpen = true;
     }
     panelEl.hidden = false;
+    document.body.classList.add("has-tutor-ia-open");
     fabEl.setAttribute("aria-expanded", "true");
     fabEl.classList.add("is-open");
     renderSettingsState();
+    renderKeyStatus();
     renderMessages();
     if (!getApiKey()) {
       document.getElementById("tutorIaKeyInput")?.focus();
@@ -1641,6 +1744,7 @@ Debes seguir estas reglas de forma estricta:
     if (!mounted) return;
     ctx.isOpen = false;
     panelEl.hidden = true;
+    document.body.classList.remove("has-tutor-ia-open");
     fabEl.setAttribute("aria-expanded", "false");
     fabEl.classList.remove("is-open");
   }

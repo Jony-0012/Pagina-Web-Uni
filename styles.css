@@ -3568,3 +3568,184 @@ body.is-reader-active .site-footer {
   background: color-mix(in srgb, var(--subject-accent) 20%, #0f172a);
   border-color: color-mix(in srgb, var(--subject-accent) 38%, transparent);
 }
+
+
+/* ==========================================================================
+   TUTOR IA — PANEL LATERAL REDIMENSIONABLE, DESPLAZAMIENTO Y MODELO INLINE
+   ========================================================================== */
+:root {
+  --ia-panel-width: 420px;
+}
+
+/* Al abrir el chat en escritorio, desplazar/encoger el documento a la izquierda */
+body.has-tutor-ia-open {
+  padding-right: var(--ia-panel-width);
+  transition: padding-right 0.18s ease;
+}
+
+body.is-resizing-ia {
+  transition: none;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+body.is-resizing-ia .reader-iframe {
+  pointer-events: none;
+}
+
+body.has-tutor-ia-open .floating-audio-player {
+  right: var(--ia-panel-width);
+}
+
+body.has-tutor-ia-open .tutor-ia-fab {
+  display: none;
+}
+
+/* Panel acoplado al lateral derecho */
+.tutor-ia-panel {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--ia-panel-width);
+  max-width: 65vw;
+  min-width: 320px;
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  box-shadow: -8px 0 28px rgba(15, 23, 42, 0.08);
+  animation: tutorIaSlideIn 0.18s ease;
+}
+
+@keyframes tutorIaSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Tirador de redimensionado en el borde izquierdo */
+.tutor-ia-resize-handle {
+  position: absolute;
+  top: 0;
+  left: -3px;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+  z-index: 20;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.tutor-ia-resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 40px;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.tutor-ia-resize-handle:hover::after,
+.tutor-ia-resize-handle.is-dragging::after {
+  background: var(--subject-accent);
+}
+
+.tutor-ia-resize-handle:hover,
+.tutor-ia-resize-handle.is-dragging {
+  background: color-mix(in srgb, var(--subject-accent) 12%, transparent);
+}
+
+/* Botón limpio de ajustes (engranaje + punto de estado) */
+.tutor-ia-settings-btn {
+  position: relative;
+  width: 32px;
+  padding: 0;
+}
+
+.tutor-ia-settings-btn .tutor-ia-status-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--bg-card);
+}
+
+/* Barra compacta de selector de modelo en la interfaz de conversación */
+.tutor-ia-model-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.75rem 0;
+}
+
+.tutor-ia-model-bar[hidden] {
+  display: none;
+}
+
+.tutor-ia-model-inline-label {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tutor-ia-model-bar .tutor-ia-model-select {
+  height: 28px;
+  padding: 0 0.5rem;
+  font-size: 0.74rem;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  border-color: var(--border);
+}
+
+.tutor-ia-model-bar .tutor-ia-model-select:hover,
+.tutor-ia-model-bar .tutor-ia-model-select:focus {
+  background: var(--bg-card);
+  border-color: var(--subject-accent);
+}
+
+/* Permitir también ajustar manualmente la altura de la cajita de texto */
+.tutor-ia-textarea {
+  resize: vertical;
+  max-height: 220px;
+}
+
+[data-theme="dark"] .tutor-ia-panel {
+  box-shadow: -10px 0 32px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 680px) {
+  body.has-tutor-ia-open {
+    padding-right: 0;
+  }
+
+  body.has-tutor-ia-open .floating-audio-player {
+    right: 0;
+  }
+
+  .tutor-ia-panel {
+    inset: 0;
+    width: 100vw;
+    min-width: 0;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border-left: 0;
+  }
+
+  .tutor-ia-resize-handle {
+    display: none;
+  }
+}
