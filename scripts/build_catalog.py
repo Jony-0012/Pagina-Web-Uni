@@ -989,7 +989,11 @@ def scan_subject(subject_cfg: dict) -> dict:
                     }
                     folder_bucket[exam_key] = entry
 
-                if is_sol:
+                if ext in (".html", ".htm") and not is_sol:
+                    entry["html_file"] = fpath
+                    if not entry["statement_file"]:
+                        entry["raw_stem"] = raw_stem
+                elif is_sol:
                     entry["solution_file"] = fpath
                 else:
                     entry["statement_file"] = fpath
@@ -1149,7 +1153,16 @@ def scan_subject(subject_cfg: dict) -> dict:
                 if is_formula_sheet(raw_stem):
                     item["isFormulaSheet"] = True
 
-                if statement_file is not None or solution_file is not None:
+                if b_id == "examenes" and html_file is not None:
+                    item["htmlPath"] = encode_rel_url(html_file)
+                    keywords = extract_html_keywords(html_file)
+                    if keywords:
+                        item["keywords"] = keywords
+                    stats["html"] += 1
+                    if statement_file is not None:
+                        item["pdfPath"] = encode_rel_url(statement_file)
+                    item["tag"] = "resueltos"
+                elif statement_file is not None or solution_file is not None:
                     if statement_file is not None and solution_file is not None:
                         item["statementPath"] = encode_rel_url(statement_file)
                         item["solutionPath"] = encode_rel_url(solution_file)

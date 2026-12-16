@@ -3,6 +3,7 @@
 import base64
 import binascii
 import json
+import re
 import secrets
 import shutil
 import subprocess
@@ -21,6 +22,9 @@ TIMEOUT = 120
 AGY = shutil.which("agy")
 CLAUDE = shutil.which("claude")
 LOCK = threading.Lock()
+MODELO_RE = re.compile(r"^[a-zA-Z0-9._:/\-\[\]]{1,100}$")
+_MODELOS_AGY_CACHE = None
+_MODELOS_LOCK = threading.Lock()
 
 FICHERO_TOKEN = Path.home() / ".apunts-ia-token"
 if FICHERO_TOKEN.exists():
@@ -50,6 +54,56 @@ def parsear_salida_cli(motor, stdout):
     if datos.get("status") != "SUCCESS":
         raise RuntimeError(f"agy: {datos.get('status')}")
     return datos.get("response", ""), datos.get("duration_seconds")
+
+
+def listar_modelos_agy():
+    """Consulta `agy models` una vez y cachea los IDs de modelo detectados."""
+    global _MODELOS_AGY_CACHE
+    if not AGY:
+        return []
+    with _MODELOS_LOCK:
+        if _MODELOS_AGY_CACHE is not None:
+            return list(_MODELOS_AGY_CACHE)
+
+        encontrados = []
+        # 1) Intentar salida JSON si esta versión de agy la soporta
+        try:
+            r = subprocess.run(
+                [AGY, "models", "--output-format", "json"],
+                capture_output=True, text=True, encoding="utf-8", timeout=8,
+            )
+            if r.returncode == 0 and r.stdout.strip():
+                datos = json.loads(r.stdout)
+                items = datos if isinstance(datos, list) else datos.get("models", [])
+                for item in items:
+                    if isinstance(item, str):
+                        encontrados.append(item.strip())
+                    elif isinstance(item, dict):
+                        mid = item.get("id") or item.get("name") or item.get("model")
+                        if isinstance(mid, str) and mid.strip():
+                            encontrados.append(mid.strip())
+        except Exception:
+            pass
+
+        # 2) Fallback: salida en texto plano de `agy models`
+        if not encontrados:
+            try:
+                r = subprocess.run(
+                    [AGY, "models"],
+                    capture_output=True, text=True, encoding="utf-8", timeout=8,
+                )
+                if r.returncode == 0 and r.stdout:
+                    vistos = set()
+                    for linea in r.stdout.splitlines():
+                        for tok in re.findall(r"\b(?:gemini|claude|gpt|o[1-9]|opus|sonnet|haiku)[a-zA-Z0-9._:/\-]*\b", linea, re.IGNORECASE):
+                            if tok not in vistos and MODELO_RE.match(tok):
+                                vistos.add(tok)
+                                encontrados.append(tok)
+            except Exception:
+                pass
+
+        _MODELOS_AGY_CACHE = encontrados
+        return list(_MODELOS_AGY_CACHE)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -90,6 +144,10 @@ class Handler(BaseHTTPRequestHandler):
                 "agy": bool(AGY),
                 "claude": bool(CLAUDE),
             },
+            "modelos": {
+                "agy": listar_modelos_agy(),
+                "claude": ["sonnet", "opus", "haiku"],
+            },
         })
 
     def do_POST(self):
@@ -107,6 +165,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(400, {"error": "JSON no válido"})
 
         motor = datos.get("motor", "agy")
+        modelo = str(datos.get("modelo") or "").strip()
+        if modelo == "default":
+            modelo = ""
         pregunta = str(datos.get("pregunta", "")).strip()[:MAX_PREGUNTA]
         contexto = str(datos.get("contexto", ""))[:MAX_CONTEXTO]
         instrucciones_extra = str(datos.get("systemInstruction", ""))[:20_000]
@@ -114,6 +175,8 @@ class Handler(BaseHTTPRequestHandler):
 
         if motor not in ("agy", "claude"):
             return self._json(400, {"error": "motor no soportado"})
+        if modelo and not MODELO_RE.match(modelo):
+            return self._json(400, {"error": "modelo no válido"})
         if not pregunta:
             return self._json(400, {"error": "pregunta vacía"})
         if motor == "claude" and not CLAUDE:
@@ -143,6 +206,8 @@ class Handler(BaseHTTPRequestHandler):
                     "--output-format", "json",
                     "--tools", "Read",
                 ]
+                if modelo:
+                    cmd.extend(["--model", modelo])
             else:
                 cmd = [
                     AGY, "-p", INSTRUCCIONES_BASE,
@@ -150,6 +215,8 @@ class Handler(BaseHTTPRequestHandler):
                     "--sandbox",
                     "--print-timeout", f"{TIMEOUT}s",
                 ]
+                if modelo:
+                    cmd.extend(["--model", modelo])
 
             try:
                 r = subprocess.run(

@@ -13,6 +13,8 @@
 
   const STORAGE_API_KEY = "geminiApiKey";
   const STORAGE_MODEL_KEY = "geminiModel";
+  const STORAGE_MODEL_AGY_KEY = "iaModelAgy";
+  const STORAGE_MODEL_CLAUDE_KEY = "iaModelClaude";
   const STORAGE_PROVIDER_KEY = "iaProvider";
   const STORAGE_LOCAL_TOKEN_KEY = "iaLocalToken";
   const STORAGE_WIDTH_KEY = "tutorIaPanelWidth";
@@ -86,6 +88,63 @@
   ];
   const MODELOS_VALIDOS = GEMINI_MODELS.map((m) => m.id);
 
+  const AGY_FALLBACK_MODELS = [
+    {
+      id: "default",
+      label: {
+        ca: "Per defecte (agy)",
+        es: "Por defecto (agy)",
+      },
+    },
+    {
+      id: "gemini-4-hydrogen",
+      label: { ca: "Gemini 4 Hydrogen", es: "Gemini 4 Hydrogen" },
+    },
+    {
+      id: "gemini-4-neon",
+      label: { ca: "Gemini 4 Neon", es: "Gemini 4 Neon" },
+    },
+    {
+      id: "gemini-4-carbon",
+      label: { ca: "Gemini 4 Carbon", es: "Gemini 4 Carbon" },
+    },
+    {
+      id: "gemini-3.8-flash",
+      label: { ca: "Gemini 3.8 Flash", es: "Gemini 3.8 Flash" },
+    },
+  ];
+
+  const CLAUDE_DEFAULT_MODELS = [
+    {
+      id: "default",
+      label: {
+        ca: "Per defecte (claude)",
+        es: "Por defecto (claude)",
+      },
+    },
+    {
+      id: "sonnet",
+      label: {
+        ca: "Claude Sonnet (Equilibrat)",
+        es: "Claude Sonnet (Equilibrado)",
+      },
+    },
+    {
+      id: "opus",
+      label: {
+        ca: "Claude Opus (Raonament màxim)",
+        es: "Claude Opus (Razonamiento máximo)",
+      },
+    },
+    {
+      id: "haiku",
+      label: {
+        ca: "Claude Haiku (Ràpid)",
+        es: "Claude Haiku (Rápido)",
+      },
+    },
+  ];
+
   const REGLAS_BASE_APUNTES = `
 Eres un tutor universitario de ingeniería industrial (ETSEIB, UPC).
 Debes seguir estas reglas de forma estricta:
@@ -150,6 +209,8 @@ Debes seguir estas reglas de forma estricta:
       keyDeletedFeedback: "Clau esborrada del navegador.",
       keyEmptyFeedback: "Introdueix una clau vàlida abans de guardar.",
       modelLabel: "Model de Gemini",
+      modelLabelAgy: "Model (agy)",
+      modelLabelClaude: "Model (Claude)",
       usageLabel: "Ús diari:",
       usageTooltip: (model, reqs, limit, pctStr, tokensStr) =>
         `Ús diari estimat (${model}): ${reqs} / ${limit} consultes (${pctStr}) · ${tokensStr} tokens. Clic per veure la quota oficial a Google AI Studio.`,
@@ -246,6 +307,8 @@ Debes seguir estas reglas de forma estricta:
       keyDeletedFeedback: "Clave borrada del navegador.",
       keyEmptyFeedback: "Introduce una clave válida antes de guardar.",
       modelLabel: "Modelo de Gemini",
+      modelLabelAgy: "Modelo (agy)",
+      modelLabelClaude: "Modelo (Claude)",
       usageLabel: "Uso diario:",
       usageTooltip: (model, reqs, limit, pctStr, tokensStr) =>
         `Uso diario estimado (${model}): ${reqs} / ${limit} consultas (${pctStr}) · ${tokensStr} tokens. Clic para ver la cuota oficial en Google AI Studio.`,
@@ -522,6 +585,73 @@ Debes seguir estas reglas de forma estricta:
       // Ignorar
     }
     return valid;
+  }
+
+  function getLocalModelStorageKey(provider = ctx.provider) {
+    return provider === "local-claude" ? STORAGE_MODEL_CLAUDE_KEY : STORAGE_MODEL_AGY_KEY;
+  }
+
+  function getSelectedLocalModel(provider = ctx.provider) {
+    try {
+      const saved = (localStorage.getItem(getLocalModelStorageKey(provider)) || "").trim();
+      if (saved) return saved;
+    } catch (_) {
+      // Ignorar
+    }
+    return "default";
+  }
+
+  function setSelectedLocalModel(modelId, provider = ctx.provider) {
+    const clean = String(modelId || "").trim() || "default";
+    try {
+      localStorage.setItem(getLocalModelStorageKey(provider), clean);
+    } catch (_) {
+      // Ignorar
+    }
+    return clean;
+  }
+
+  function getModelsForCurrentProvider() {
+    if (ctx.provider === "local-claude") {
+      const base = [...CLAUDE_DEFAULT_MODELS];
+      const extras = ctx.localStatus?.modelos?.claude;
+      if (Array.isArray(extras)) {
+        const vistos = new Set(base.map((m) => m.id));
+        for (const id of extras) {
+          if (typeof id === "string" && id.trim() && !vistos.has(id.trim())) {
+            vistos.add(id.trim());
+            base.push({ id: id.trim(), label: { ca: id.trim(), es: id.trim() } });
+          }
+        }
+      }
+      return base;
+    }
+
+    if (ctx.provider === "local-agy") {
+      const detected = ctx.localStatus?.modelos?.agy;
+      if (Array.isArray(detected) && detected.length > 0) {
+        const defaultOpt = AGY_FALLBACK_MODELS[0];
+        const vistos = new Set(["default"]);
+        const list = [defaultOpt];
+        for (const id of detected) {
+          if (typeof id === "string" && id.trim() && !vistos.has(id.trim())) {
+            vistos.add(id.trim());
+            list.push({ id: id.trim(), label: { ca: id.trim(), es: id.trim() } });
+          }
+        }
+        return list;
+      }
+      return AGY_FALLBACK_MODELS;
+    }
+
+    return GEMINI_MODELS;
+  }
+
+  function getActiveModelId() {
+    if (isLocalProvider()) {
+      return getSelectedLocalModel(ctx.provider);
+    }
+    return ctx.model;
   }
 
   /* =========================================================================
@@ -1081,6 +1211,7 @@ Debes seguir estas reglas de forma estricta:
 
   async function preguntarPuenteLocal({
     motor,
+    modelo,
     pregunta,
     contexto,
     systemInstruction,
@@ -1088,6 +1219,7 @@ Debes seguir estas reglas de forma estricta:
     textoCitado,
   }) {
     const token = getLocalToken();
+    const modeloEnviar = modelo && modelo !== "default" ? modelo : "";
     const preguntaFinal = textoCitado
       ? `FRAGMENTO SELECCIONADO POR EL ESTUDIANTE:\n"""\n${textoCitado}\n"""\n\nPREGUNTA:\n${pregunta}`
       : pregunta;
@@ -1102,6 +1234,7 @@ Debes seguir estas reglas de forma estricta:
         },
         body: JSON.stringify({
           motor, // "agy" o "claude"
+          modelo: modeloEnviar,
           pregunta: preguntaFinal,
           contexto,
           systemInstruction,
@@ -1557,6 +1690,7 @@ Debes seguir estas reglas de forma estricta:
     document.getElementById("tutorIaProviderSelect").addEventListener("change", (e) => {
       ctx.provider = setProvider(e.target.value);
       renderProviderSettings();
+      renderModelSelect();
       renderKeyStatus();
       renderMessages();
       if (isLocalProvider()) {
@@ -1595,8 +1729,12 @@ Debes seguir estas reglas de forma estricta:
     });
 
     document.getElementById("ia-modelo").addEventListener("change", (e) => {
-      ctx.model = setSelectedModel(e.target.value);
-      renderUsageBar();
+      if (isLocalProvider()) {
+        setSelectedLocalModel(e.target.value, ctx.provider);
+      } else {
+        ctx.model = setSelectedModel(e.target.value);
+        renderUsageBar();
+      }
     });
 
     const attachBtn = document.getElementById("tutorIaAttachBtn");
@@ -1961,17 +2099,44 @@ Debes seguir estas reglas de forma estricta:
   function renderModelSelect() {
     const select = document.getElementById("ia-modelo");
     const label = document.getElementById("tutorIaModelLabel");
+    const meter = document.getElementById("tutorIaUsageMeter");
     if (!select) return;
-    if (label) label.textContent = ui().modelLabel;
 
-    select.innerHTML = GEMINI_MODELS.map(
-      (m) =>
-        `<option value="${escapeHtml(m.id)}" ${m.id === ctx.model ? "selected" : ""}>${escapeHtml(
-          m.label[ctx.lang] || m.label.es
-        )}</option>`
-    ).join("");
-    select.value = ctx.model;
-    renderUsageBar();
+    const tr = ui();
+    const local = isLocalProvider();
+    if (label) {
+      if (ctx.provider === "local-claude") label.textContent = tr.modelLabelClaude;
+      else if (ctx.provider === "local-agy") label.textContent = tr.modelLabelAgy;
+      else label.textContent = tr.modelLabel;
+    }
+
+    const modelos = getModelsForCurrentProvider();
+    let activo = getActiveModelId();
+    const ids = modelos.map((m) => m.id);
+    if (!ids.includes(activo)) {
+      if (local && activo !== "default") {
+        modelos.push({ id: activo, label: { ca: activo, es: activo } });
+      } else {
+        activo = ids[0] || DEFAULT_MODEL;
+      }
+    }
+
+    select.innerHTML = modelos
+      .map(
+        (m) =>
+          `<option value="${escapeHtml(m.id)}" ${m.id === activo ? "selected" : ""}>${escapeHtml(
+            m.label[ctx.lang] || m.label.es || m.id
+          )}</option>`
+      )
+      .join("");
+    select.value = activo;
+
+    if (meter) {
+      meter.hidden = local;
+    }
+    if (!local) {
+      renderUsageBar();
+    }
   }
 
   function syncAudioPlayerOffset() {
@@ -2040,6 +2205,7 @@ Debes seguir estas reglas de forma estricta:
     showLocalFeedback(tr.localTokenSavedFeedback, false);
     renderKeyStatus();
     renderMessages();
+    refreshLocalBridgeStatus();
     setTimeout(() => {
       ctx.settingsOpen = false;
       renderSettingsState();
@@ -2064,6 +2230,9 @@ Debes seguir estas reglas de forma estricta:
     ctx.localStatusChecking = false;
     ctx.localStatus = res && res.ok ? res : null;
     renderLocalBridgeStatus();
+    if (isLocalProvider()) {
+      renderModelSelect();
+    }
   }
 
   function renderLocalBridgeStatus() {
@@ -2137,7 +2306,6 @@ Debes seguir estas reglas de forma estricta:
   function renderKeyStatus() {
     const tr = ui();
     const configured = isProviderConfigured();
-    const local = isLocalProvider();
     const hasKey = Boolean(getApiKey());
     const hasLocalToken = Boolean(getLocalToken());
 
@@ -2157,7 +2325,7 @@ Debes seguir estas reglas de forma estricta:
     }
     if (delBtn) delBtn.disabled = !hasKey;
     if (delLocalBtn) delLocalBtn.disabled = !hasLocalToken;
-    if (modelBar) modelBar.hidden = local || !hasKey;
+    if (modelBar) modelBar.hidden = !configured;
   }
 
   function renderSettingsState() {
@@ -2369,6 +2537,7 @@ Debes seguir estas reglas de forma estricta:
     const pregunta = rawPregunta || tr.defaultImagePrompt;
     const usandoPuenteLocal = isLocalProvider();
     const motorLocal = getLocalMotor();
+    const modeloLocal = usandoPuenteLocal ? getSelectedLocalModel(ctx.provider) : "";
 
     const clave = usandoPuenteLocal ? getLocalToken() : getApiKey();
     if (!clave) {
@@ -2431,9 +2600,11 @@ Debes seguir estas reglas de forma estricta:
 
     ctx.isLoading = true;
     if (usandoPuenteLocal) {
+      const motorDesc =
+        modeloLocal && modeloLocal !== "default" ? `${motorLocal} · ${modeloLocal}` : motorLocal;
       ctx.loadingLabel = nombresFuentes.length
-        ? tr.loadingLocalWithTopic(motorLocal, nombresFuentes.join(" + "))
-        : tr.loadingLocalGeneral(motorLocal);
+        ? tr.loadingLocalWithTopic(motorDesc, nombresFuentes.join(" + "))
+        : tr.loadingLocalGeneral(motorDesc);
     } else {
       ctx.loadingLabel = nombresFuentes.length
         ? tr.loadingWithTopic(nombresFuentes.join(" + "))
@@ -2464,6 +2635,7 @@ Debes seguir estas reglas de forma estricta:
       if (usandoPuenteLocal) {
         respuesta = await preguntarPuenteLocal({
           motor: motorLocal,
+          modelo: modeloLocal,
           pregunta,
           contexto,
           systemInstruction,
@@ -2523,9 +2695,10 @@ Debes seguir estas reglas de forma estricta:
     fabEl.setAttribute("aria-expanded", "true");
     fabEl.classList.add("is-open");
     renderSettingsState();
+    renderModelSelect();
     renderKeyStatus();
     renderMessages();
-    if (ctx.settingsOpen && isLocalProvider()) {
+    if (isLocalProvider() && (ctx.settingsOpen || (!ctx.localStatus && !ctx.localStatusChecking))) {
       refreshLocalBridgeStatus();
     }
     if (!configured) {
@@ -2593,6 +2766,8 @@ Debes seguir estas reglas de forma estricta:
     clearLocalToken,
     getSelectedModel,
     setSelectedModel,
+    getSelectedLocalModel,
+    setSelectedLocalModel,
     obtenerSkillAsignatura,
     indiceTemasAsignatura,
     construirSystemInstruction,

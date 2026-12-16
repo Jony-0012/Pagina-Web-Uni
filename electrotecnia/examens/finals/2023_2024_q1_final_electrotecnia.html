@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Final 2023-2024 Q1 (12/01/2024) — Electrotècnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+  <style>
+    .sol-global-btn {
+      width: 100%; margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+      border: 1px solid var(--accent, #d97706); background: var(--accent, #d97706);
+      color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; transition: opacity 0.15s ease;
+    }
+    .sol-global-btn:hover { opacity: 0.9; }
+    .figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .svg-figure { background: #fff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 10px; text-align: center; color: #0f172a; }
+    .svg-figure figcaption { margin-top: 6px; font-size: 12px; color: #475569; font-weight: 600; }
+    .options-list { list-style: none; padding-left: 0; margin: 8px 0; }
+    .options-list li { margin: 4px 0; }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+    .mini-table th, .mini-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; }
+    .mini-table th { background: #f8fafc; }
+  </style>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELEC · EXAMEN FINAL</span>
+      <h2>Examen Final<br/>2023-2024 Q1</h2>
+      <p>12/01/2024 · Enunciat original + Solució desplegable</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#figures-test">Figures Test (Fig. 1a–1g)</a></li>
+      <li><a href="#part-test">Part I — Preguntes Test (P1–P20)</a></li>
+      <li><a href="#problema-1">Problema 1 — Motor asíncron trifàsic</a></li>
+      <li><a href="#problema-2">Problema 2 — Trifàsica (Y + Δ + monof.)</a></li>
+      <li><a href="#problema-3">Problema 3 — Xarxa de distribució (pu)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button type="button" class="sol-global-btn" id="toggleAllSolBtn">👁️ Mostrar totes les solucions</button>
+      <button type="button" class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotècnia · Examen Final</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Examen Final — 2023-2024 Q1 (12/01/2024)</h1>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatòria</strong>12 de gener de 2024 (Q1)</div>
+          <div class="exam-info-item"><strong>Durada</strong>3h 30min</div>
+          <div class="exam-info-item"><strong>Estructura</strong>20 Test (4p) + 3 Problemes (6p)</div>
+          <div class="exam-info-item"><strong>Puntuació test</strong>+0,2p encert / −0,05p error</div>
+        </div>
+      </header>
+
+      <!-- FIGURES DEL TEST -->
+      <section id="figures-test" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Referència</span>
+          <h3>Figures corresponents a les preguntes test (Fig. 1a–1g)</h3>
+        </div>
+        <div class="figure-grid">
+          <figure class="svg-figure">
+            <table class="mini-table">
+              <thead><tr><th>Càrrega</th><th>Potència</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>$10\text{ kW},\ \cos\varphi = 0{,}95\text{(i)}$</td></tr>
+                <tr><td>2</td><td>$6\text{ kW},\ 2\text{ kvar}$</td></tr>
+                <tr><td>3</td><td>$6\text{ kVA},\ \cos\varphi = 0{,}90\text{(i)}$</td></tr>
+              </tbody>
+            </table>
+            <figcaption>(a) Taula 1a</figcaption>
+          </figure>
+          <figure class="svg-figure">
+            <p style="font-size:12px;margin:4px 0;text-align:left;">
+              <strong>(b)</strong> Estrella $R_A, R_B, R_C$ sense neutre ($400\text{ V},\ 50\text{ Hz}$).<br/>
+              <strong>(c)</strong> Bus $1 \to 2$ ($\underline{Z}_{12}=0{,}5+j1{,}5$) i $1 \to 3$ ($\underline{Z}_{13}=0{,}25+j1{,}25$), $U_g=400\text{ V},\ S_g=1\text{ MVA}$.<br/>
+              <strong>(d)</strong> $T=20\text{ ms}$: $v$ ($100\text{ V}$, màx. $1{,}67\text{ ms}$), $i$ ($50\text{ A}$, màx. $3{,}33\text{ ms}$).
+            </p>
+            <figcaption>(b), (c), (d)</figcaption>
+          </figure>
+          <figure class="svg-figure">
+            <p style="font-size:12px;margin:4px 0;text-align:left;">
+              <strong>(e)</strong> Ona triangular $u_C(t)$ de $0$ a $100\text{ V}$ en $2\text{ ms}$ (pendent $\pm 50\text{ V/ms}$).<br/>
+              <strong>(f)</strong> Font $\underline{I}_s$ en sèrie amb $\underline{Z}$ ($\underline{U}_Z$) i font controlada $\underline{U}_{cs}$.<br/>
+              <strong>(g)</strong> Condensador $X_C$ amb polaritat $+$ a la dreta i corrent $\underline{I}$ sortint per $+$.
+            </p>
+            <figcaption>(e), (f), (g)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- PART I — TEST -->
+      <h2 id="part-test">Part I — Preguntes Test (4p)</h2>
+
+      <section id="p1" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P1</span><h3>Tensió al bus 3 (Figura 1c)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Xarxa de la Figura 1c amb $\underline{I}_2=125\angle -15^\circ\text{ A}$ i $\underline{I}_3=0\text{ A}$. Quina és la tensió al bus 3?</p>
+          <ul class="options-list"><li><strong>a)</strong> $392{,}46\text{ V}$ &nbsp; <strong>b)</strong> $395{,}30\text{ V}$ &nbsp; <strong>c)</strong> $400\text{ V}$ &nbsp; <strong>d)</strong> Cap de les anteriors.</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P1</summary><div class="solution-body">$$Z_g = \frac{400^2}{10^6} = 0{,}16\ \Omega, \quad \underline{U}_{3,f} = 230{,}94 - j0{,}16(125\angle -15^\circ) \implies U_3 = 392{,}46\text{ V}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $392{,}46\text{ V}$</div></div></details>
+      </section>
+
+      <section id="p2" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P2</span><h3>Corrent al secundari d'un transformador</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Transformador trifàsic $20/3\text{ kV}$, $2\text{ MVA}$ amb índex de càrrega del $96\%$. Corrent al secundari?</p>
+          <ul class="options-list"><li><strong>a)</strong> $369{,}50\text{ A}$ &nbsp; <strong>b)</strong> $69{,}28\text{ A}$ &nbsp; <strong>c)</strong> $640\text{ A}$ &nbsp; <strong>d)</strong> $461{,}88\text{ A}$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P2</summary><div class="solution-body">$$I_2 = 0{,}96\cdot\frac{2\cdot 10^6}{\sqrt{3}\cdot 3000} = 369{,}50\text{ A}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $369{,}50\text{ A}$</div></div></details>
+      </section>
+
+      <section id="p3" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P3</span><h3>Potència instantània (Figura 1d)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>A la Figura 1d ($\varphi = 30^\circ \neq 0$), si es representés la potència instantània:</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> Apareixerien 4 períodes. &nbsp; <strong>b)</strong> Prendrà valors positius i negatius.</li>
+            <li><strong>c)</strong> Valor eficaç de $5000/\sqrt{2}\text{ W}$. &nbsp; <strong>d)</strong> Cap de les anteriors.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P3</summary><div class="solution-body"><div class="final-answer"><strong>Opció correcta: b)</strong></div></div></details>
+      </section>
+
+      <section id="p4" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P4</span><h3>Estrella desequilibrada (Figura 1b)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>A la Figura 1b amb $R_A=10\ \Omega,\ R_B=5\ \Omega,\ R_C=15\ \Omega$. Valor del corrent $I_A$?</p>
+          <ul class="options-list"><li><strong>a)</strong> $26{,}22\text{ A}$ &nbsp; <strong>b)</strong> $23{,}09\text{ A}$ &nbsp; <strong>c)</strong> $40\text{ A}$ &nbsp; <strong>d)</strong> Cap de les anteriors.</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P4</summary><div class="solution-body"><p>Per Millman: $\underline{U}_{O'N} = -20{,}99 - j72{,}73\text{ V} \implies \underline{I}_A = 25{,}19+j7{,}27\text{ A} \implies I_A = 26{,}22\text{ A}$.</p><div class="final-answer"><strong>Opció correcta: a)</strong> $26{,}22\text{ A}$</div></div></details>
+      </section>
+
+      <section id="p5" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P5</span><h3>Compensació monofàsica ($230\text{ V}$)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Càrrega monofàsica a $230\text{ V},\ 50\text{ Hz}$ de $1\text{ kW}$, $\cos\varphi=0{,}8\text{(i)}$. Capacitat per tenir $\text{FP}=1$?</p>
+          <ul class="options-list"><li><strong>a)</strong> $81{,}68\ \mu\text{F}$ &nbsp; <strong>b)</strong> $70{,}33\ \mu\text{F}$ &nbsp; <strong>c)</strong> $45{,}13\ \mu\text{F}$ &nbsp; <strong>d)</strong> Cap de les anteriors.</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P5</summary><div class="solution-body">$$C = \frac{1000\cdot 0{,}75}{100\pi\cdot 230^2} = 45{,}13\ \mu\text{F}$$<div class="final-answer"><strong>Opció correcta: c)</strong> $45{,}13\ \mu\text{F}$</div></div></details>
+      </section>
+
+      <section id="p6" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P6</span><h3>Consum de corrent (Taula 1a a $400\text{ V}$)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>La instal·lació trifàsica de la Taula 1a connectada a $400\text{ V},\ 50\text{ Hz}$. Quin és el consum de corrent?</p>
+          <ul class="options-list"><li><strong>a)</strong> $32{,}93\text{ A}$ &nbsp; <strong>b)</strong> $33{,}21\text{ A}$ &nbsp; <strong>c)</strong> $37{,}35\text{ A}$ &nbsp; <strong>d)</strong> $35{,}78\text{ A}$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P6</summary><div class="solution-body">$$P_{\text{tot}}=21{,}40\text{ kW},\ Q_{\text{tot}}=7{,}902\text{ kvar} \implies S_{\text{tot}}=22{,}812\text{ kVA} \implies I = \frac{22\,812}{\sqrt{3}\cdot 400} = 32{,}93\text{ A}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $32{,}93\text{ A}$</div></div></details>
+      </section>
+
+      <section id="p7" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P7</span><h3>Corrent per una bobina amb dos harmònics</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Corrent per una bobina de $1\text{ mH}$ alimentada amb $u(t)=\cos(100\pi t)+2\cos(200\pi t)\text{ V}$?</p>
+          <ul class="options-list"><li><strong>a)</strong> $0{,}94\cos(100\pi t-\frac{\pi}{2})$ &nbsp; <strong>b)</strong> $3{,}77\cos(200\pi t-\frac{\pi}{2})$ &nbsp; <strong>c)</strong> $4{,}21\cos(100\pi t-\frac{\pi}{2})$ &nbsp; <strong>d)</strong> Cap de les anteriors.</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P7</summary><div class="solution-body"><p>Per superposició han d'aparèixer dues freqüències ($100\pi$ i $200\pi$).</p><div class="final-answer"><strong>Opció correcta: d)</strong> Cap de les anteriors.</div></div></details>
+      </section>
+
+      <section id="p8" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P8</span><h3>Autonomia de càrrega d'un vehicle elèctric</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Consum $166\text{ Wh/km}$, carregador de $3{,}45\text{ kW}$ treballant al $90\%$. Autonomia per hora?</p>
+          <ul class="options-list"><li><strong>a)</strong> $17{,}23\text{ km}$ &nbsp; <strong>b)</strong> $18{,}70\text{ km}$ &nbsp; <strong>c)</strong> $21{,}35\text{ km}$ &nbsp; <strong>d)</strong> $23{,}20\text{ km}$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P8</summary><div class="solution-body">$$\Delta d = \frac{0{,}90\cdot 3450}{166} = 18{,}70\text{ km}$$<div class="final-answer"><strong>Opció correcta: b)</strong> $18{,}70\text{ km}$</div></div></details>
+      </section>
+
+      <section id="p9" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P9</span><h3>Relació tensió-corrent al condensador (Figura 1g)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>A la Figura 1g (criteri actiu: $\underline{I}$ surt pel terminal $+$ de $\underline{U}$), quina relació es compleix?</p>
+          <ul class="options-list"><li><strong>a)</strong> $\underline{U}=-jX_C\underline{I}$ &nbsp; <strong>b)</strong> $\underline{U}=jX_C\underline{I}$ &nbsp; <strong>c)</strong> $\underline{I}=-jX_C\underline{U}$ &nbsp; <strong>d)</strong> $\underline{I}=-jX_C\underline{U}$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P9</summary><div class="solution-body"><div class="final-answer"><strong>Opció correcta: b)</strong> $\underline{U} = jX_C\underline{I}$</div></div></details>
+      </section>
+
+      <section id="p10" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P10</span><h3>Potència màxima d'un carregador USB-C</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Sortides DC: $20{,}3\text{ V}/3{,}3\text{ A}$, $15\text{ V}/3\text{ A}$, $9\text{ V}/3\text{ A}$, $5{,}2\text{ V}/3\text{ A}$. Potència màxima de càrrega?</p>
+          <ul class="options-list"><li><strong>a)</strong> $396\text{ W}$ &nbsp; <strong>b)</strong> $165\text{ W}$ &nbsp; <strong>c)</strong> $67\text{ W}$ &nbsp; <strong>d)</strong> $15{,}6\text{ W}$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P10</summary><div class="solution-body">$$P_{\text{màx}} = 20{,}3 \cdot 3{,}3 = 66{,}99\text{ W} \approx 67\text{ W}$$<div class="final-answer"><strong>Opció correcta: c)</strong> $67\text{ W}$</div></div></details>
+      </section>
+
+      <section id="p11" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P11</span><h3>Font no ideal en RPS</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Una font no ideal... (senyala la resposta correcta):</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> Pot subministrar potència infinita. &nbsp; <strong>b)</strong> Es caracteritza per $P_{\text{màx}}$.</li>
+            <li><strong>c)</strong> La $P_{\text{màx}}$ que pot subministrar és funció de $\underline{Z}_{\text{th}}$. &nbsp; <strong>d)</strong> Font de corrent en sèrie amb impedància.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P11</summary><div class="solution-body"><div class="final-answer"><strong>Opció correcta: c)</strong></div></div></details>
+      </section>
+
+      <section id="p12" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P12</span><h3>Canvi de resistència i tensió</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Càrrega resistiva consumeix $P$. Quin valor consumeix una altra de doble resistència al doble de tensió?</p>
+          <ul class="options-list"><li><strong>a)</strong> $2P$ &nbsp; <strong>b)</strong> $1{,}5P$ &nbsp; <strong>c)</strong> $0{,}5P$ &nbsp; <strong>d)</strong> $P$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P12</summary><div class="solution-body">$$P' = \frac{(2U)^2}{2R} = 2\frac{U^2}{R} = 2P$$<div class="final-answer"><strong>Opció correcta: a)</strong> $2P$</div></div></details>
+      </section>
+
+      <section id="p13" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P13</span><h3>$\varepsilon_{cc}$ d'un transformador monofàsic</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Transformador $120/70\text{ V},\ 500\text{ VA}$ amb $\underline{Z}_{cc1}=1{,}008+j0{,}432\ \Omega$. Valor de $\varepsilon_{cc}$?</p>
+          <ul class="options-list"><li><strong>a)</strong> $11{,}2\%$ &nbsp; <strong>b)</strong> $6{,}6\%$ &nbsp; <strong>c)</strong> $3{,}8\%$ &nbsp; <strong>d)</strong> $2{,}2\%$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P13</summary><div class="solution-body">$$Z_{b1} = \frac{120^2}{500} = 28{,}8\ \Omega, \quad |\underline{Z}_{cc1}| = 1{,}0967\ \Omega \implies \varepsilon_{cc} = \frac{1{,}0967}{28{,}8}\cdot 100\% = 3{,}81\%$$<div class="final-answer"><strong>Opció correcta: c)</strong> $3{,}8\%$</div></div></details>
+      </section>
+
+      <section id="p14" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P14</span><h3>Corrent en condensador (Figura 1e)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Tensió triangular de la Figura 1e ($0$ a $100\text{ V}$ en $2\text{ ms}$) en un condensador de $60\ \mu\text{F}$. Valor eficaç de $i_c$?</p>
+          <ul class="options-list"><li><strong>a)</strong> $3\cdot 10^{-4}\text{ A}$ &nbsp; <strong>b)</strong> $3\text{ A}$ &nbsp; <strong>c)</strong> $50\text{ A}$ &nbsp; <strong>d)</strong> Cap de les anteriors.</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P14</summary><div class="solution-body">$$I_c = C\left|\frac{du_c}{dt}\right| = 60\cdot 10^{-6}\cdot\frac{100}{2\cdot 10^{-3}} = 3\text{ A}$$<div class="final-answer"><strong>Opció correcta: b)</strong> $I_c = 3\text{ A}$</div></div></details>
+      </section>
+
+      <section id="p15" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P15</span><h3>Estrella equilibrada (Figura 1b)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>A la Figura 1b amb $R_A=R_B=R_C=10\ \Omega$, quin és el valor de $I_C$?</p>
+          <ul class="options-list"><li><strong>a)</strong> $26{,}67\text{ A}$ &nbsp; <strong>b)</strong> $23{,}09\text{ A}$ &nbsp; <strong>c)</strong> $15{,}40\text{ A}$ &nbsp; <strong>d)</strong> Cap de les anteriors.</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P15</summary><div class="solution-body">$$I_C = \frac{400}{\sqrt{3}\cdot 10} = 23{,}09\text{ A}$$<div class="final-answer"><strong>Opció correcta: b)</strong> $23{,}09\text{ A}$</div></div></details>
+      </section>
+
+      <section id="p16" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P16</span><h3>Corrent de xarxa (Figura 1c)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Figura 1c amb $\underline{I}_2=125\angle -5^\circ\text{ A}$ i $\underline{I}_3=75\angle -35^\circ\text{ A}$. Corrent subministrat per la xarxa?</p>
+          <ul class="options-list"><li><strong>a)</strong> $200\text{ A}$ &nbsp; <strong>b)</strong> $197{,}53\text{ A}$ &nbsp; <strong>c)</strong> $193{,}61\text{ A}$ &nbsp; <strong>d)</strong> Cap de les anteriors.</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P16</summary><div class="solution-body">$$|\underline{I}_2 + \underline{I}_3| = |185{,}96 - j53{,}91| = 193{,}61\text{ A}$$<div class="final-answer"><strong>Opció correcta: c)</strong> $193{,}61\text{ A}$</div></div></details>
+      </section>
+
+      <section id="p17" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P17</span><h3>Corrent nominal del secundari a $60\text{ Hz}$</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Transformador $6/0{,}4\text{ kV}$, $250\text{ MVA}$, $50\text{ Hz}$ instal·lat a $60\text{ Hz}$. Corrent nominal del secundari?</p>
+          <ul class="options-list"><li><strong>a)</strong> $360{,}84\text{ kA}$ &nbsp; <strong>b)</strong> $625\text{ kA}$ &nbsp; <strong>c)</strong> $300{,}70\text{ kA}$ &nbsp; <strong>d)</strong> $433{,}01\text{ kA}$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P17</summary><div class="solution-body">$$I_{2n} = \frac{250\cdot 10^6}{\sqrt{3}\cdot 400} = 360{,}84\text{ kA}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $360{,}84\text{ kA}$</div></div></details>
+      </section>
+
+      <section id="p18" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P18</span><h3>Font controlada $\underline{U}_{cs}$ (Figura 1f)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Figura 1f: $\underline{I}_s=2\angle 0^\circ\text{ A}$, $\underline{Z}=3+j2\ \Omega$, $\underline{U}_{cs}=3\underline{U}_Z$. Valor de $\underline{U}_{cs}$?</p>
+          <ul class="options-list"><li><strong>a)</strong> $21{,}63\angle 33{,}69^\circ\text{ V}$ &nbsp; <strong>b)</strong> $24{,}16\angle 12{,}45^\circ\text{ V}$ &nbsp; <strong>c)</strong> $22{,}29\angle 17{,}86^\circ\text{ V}$ &nbsp; <strong>d)</strong> $23{,}86\angle 23{,}12^\circ\text{ V}$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P18</summary><div class="solution-body">$$\underline{U}_{cs} = 3(3+j2)\cdot 2 = 18 + j12 = 21{,}63\angle 33{,}69^\circ\text{ V}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $21{,}63\angle 33{,}69^\circ\text{ V}$</div></div></details>
+      </section>
+
+      <section id="p19" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P19</span><h3>Impedància en triangle de la càrrega 2 (Taula 1a)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Càrrega 2 ($6\text{ kW},\ 2\text{ kvar}$) a $400\text{ V}$. Impedància equivalent en triangle?</p>
+          <ul class="options-list"><li><strong>a)</strong> $8+j24\ \Omega$ &nbsp; <strong>b)</strong> $72+j24\ \Omega$ &nbsp; <strong>c)</strong> $24+j72\ \Omega$ &nbsp; <strong>d)</strong> $24+j8\ \Omega$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P19</summary><div class="solution-body">$$\underline{Z}_\Delta = \frac{3\cdot 400^2}{6000 - j2000} = 72 + j24\ \Omega$$<div class="final-answer"><strong>Opció correcta: b)</strong> $72+j24\ \Omega$</div></div></details>
+      </section>
+
+      <section id="p20" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Test P20</span><h3>Potència activa total (Taula 1a)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Consum de potència activa de la Taula 1a?</p>
+          <ul class="options-list"><li><strong>a)</strong> $21{,}4\text{ kW}$ &nbsp; <strong>b)</strong> $22\text{ kW}$ &nbsp; <strong>c)</strong> $24{,}1\text{ kW}$ &nbsp; <strong>d)</strong> $23\text{ kW}$</li></ul>
+        </div>
+        <details class="solution-toggle"><summary>Mostrar / Ocultar solució — P20</summary><div class="solution-body">$$P_{\text{tot}} = 10 + 6 + 6\cdot 0{,}90 = 21{,}4\text{ kW}$$<div class="final-answer"><strong>Opció correcta: a)</strong> $21{,}4\text{ kW}$</div></div></details>
+      </section>
+
+      <!-- PART II — PROBLEMES -->
+      <h2>Part II — Problemes (6p)</h2>
+
+      <section id="problema-1" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Problema 1</span><h3>Motor asíncron trifàsic (circuit equivalent per fase)</h3><span class="problem-points">2,0 p.</span></div>
+        <div class="statement">
+          <p>Motor d'un parell de pols ($400\text{ V},\ 50\text{ Hz},\ n_s=3000\text{ rpm}$) amb $R_s=R_r=0{,}4\ \Omega$, $X_s=X_r=2\ \Omega$, $X_m=100\ \Omega$, $R_c = R_r\frac{1-s}{s}$.</p>
+          <ol type="a">
+            <li>Corrent consumit i factor de potència a $2970\text{ rpm}$. (0,5p.)</li>
+            <li>Si $\underline{I}_s=6\angle -25^\circ\text{ A}$, reactància dels condensadors en paral·lel per $\text{FP}=1$. (0,5p.)</li>
+            <li>Circuit equivalent Thévenin vist des de $R_c$. (0,5p.)</li>
+            <li>Amb $E_{\text{th}}=226\text{ V},\ \underline{Z}_{\text{th}}=0{,}8+j4\ \Omega$, velocitat si $R_c$ consumeix $1\text{ kW}$ (per fase). (0,5p.)</li>
+          </ol>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Problema 1</summary>
+          <div class="solution-body">
+            <p><strong>a)</strong> $s=0{,}01,\ R_c=39{,}60\ \Omega \implies \underline{Z}_{\text{eq}} = 33{,}67+j16{,}76\ \Omega \implies I_s = 6{,}113\text{ A},\ \cos\varphi = 0{,}893$.</p>
+            <p><strong>b)</strong> $I_c = -\text{Im}(6\angle -25^\circ) = 2{,}536\text{ A} \implies X_c = \frac{230{,}94}{2{,}536} = 91{,}075\ \Omega$.</p>
+            <p><strong>c)</strong> $\underline{E}_{\text{th}} = 226{,}41\angle 0{,}22^\circ\text{ V}$, $\underline{Z}_{\text{th}} = 0{,}78 + j3{,}96\ \Omega$.</p>
+            <p><strong>d)</strong> $R_c = 49{,}137\ \Omega \implies s = 0{,}00807 \implies n = 2975{,}8\text{ rpm}$.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="problema-2" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Problema 2</span><h3>Instal·lació trifàsica ($400\text{ V}$): estrella, triangle i motor monofàsic</h3><span class="problem-points">2,0 p.</span></div>
+        <div class="statement">
+          <p>Xarxa $400\text{ V},\ 50\text{ Hz}$ amb: estrella 3 fils ($S_1$: $\underline{Z}_A=10$, $\underline{Z}_B=10-j10$, $\underline{Z}_C=5+j10\ \Omega$), triangle ($S_2$: $\underline{Z}_{AB}=10$, $\underline{Z}_{BC}=j5\ \Omega$, $\underline{Z}_{CA}$) i motor monofàsic entre A i C ($S_3$: $\eta=82\%$, $P_{\text{mec}}=10\text{ kW}$, $\cos\varphi=0{,}8\text{(i)}$).</p>
+          <ol type="a">
+            <li>Esquema elèctric de la instal·lació. (0,5p.)</li>
+            <li>Només $S_2$: valor de $\underline{Z}_{CA}$ perquè els corrents siguin simètrics i el seu mòdul. (0,5p.)</li>
+            <li>Amb $S_1,S_2,S_3$ tancats i $\underline{Z}_{CA}=-j5\ \Omega$: corrents de línia. (0,5p.)</li>
+            <li>Potència activa, potència aparent efectiva i factor de potència efectiu. (0,5p.)</li>
+          </ol>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Problema 2</summary>
+          <div class="solution-body">
+            <p><strong>b)</strong> $\underline{Y}_{CA} = 0{,}2232 - j0{,}1866\text{ S} \implies \underline{Z}_{CA} = 2{,}64 + j2{,}20\ \Omega$, mòdul $I = 116{,}37\text{ A}$.</p>
+            <p><strong>c)</strong> $\underline{I}_A = 92{,}95+j50{,}35\text{ A}\ (105{,}71\text{ A})$, $\underline{I}_B = -118{,}35-j47{,}60\text{ A}\ (127{,}56\text{ A})$, $\underline{I}_C = 25{,}40-j2{,}75\text{ A}\ (25{,}55\text{ A})$.</p>
+            <p><strong>d)</strong> $P = 41{,}17\text{ kW}$, $I_e = 96{,}78\text{ A}$, $S_e = 67{,}05\text{ kVA} \implies \text{PF}_e = 0{,}614$.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="problema-3" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Problema 3</span><h3>Xarxa de distribució en pu i regulació de preses</h3><span class="problem-points">2,0 p.</span></div>
+        <div class="statement">
+          <p>Transformador $35/0{,}4\text{ kV}$, $10\text{ MVA}$, $\varepsilon_{cc}=7\%$, $W_{cc}=51{,}2\text{ kW}$, $i_o=1\%$, $W_o=12{,}8\text{ kW}$. Càrrega 3: $8\text{ MW},\ \cos 0{,}8\text{(i)}$; Càrrega 4: $5{,}6\text{ MW},\ \cos 0{,}96\text{(i)}$. Impedàncies en pu: $\underline{z}_{33}=0{,}075+j0{,}150$, $\underline{z}_{34}=0{,}0281+j0{,}0562$, $\underline{z}_{44}=0{,}034+j0{,}068$.</p>
+          <ol type="a">
+            <li>Caigudes de tensió 1–3 i 1–4. (0,5p.)</li>
+            <li>Potència aparent i índex de càrrega del transformador. (0,5p.)</li>
+            <li>Sense càrrega 4: impedància equivalent vista per 3, corrent al secundari amb tensió nominal al bus 3 i rendiment total. (0,5p.)</li>
+            <li>Sense càrrega 3 i $U_1=35{,}7\text{ kV}$: relació $U_{n1}/0{,}4\text{ kV}$ ($\pm 10\%$) per tenir tensió nominal a la càrrega 4. (0,5p.)</li>
+          </ol>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Problema 3</summary>
+          <div class="solution-body">
+            <p><strong>a)</strong> $\underline{v}_3 = 0{,}8256-j0{,}0976\text{ pu} \implies \Delta_{13} = 16{,}86\%$; $\underline{v}_4 = 0{,}9139-j0{,}0577\text{ pu} \implies \Delta_{14} = 8{,}43\%$.</p>
+            <p><strong>b)</strong> $S_{\text{tr}} = 15{,}60\text{ MVA}$, $c = 155{,}96\%$ (sobrecàrrega inadmissible).</p>
+            <p><strong>c)</strong> $\underline{z}_{\text{eq}} = 0{,}0801 + j0{,}2198\text{ pu}$, $I_{\text{tr}} = 14{,}43\text{ kA}$, $\eta = \frac{8000}{8000+814{,}0} = 90{,}76\%$.</p>
+            <p><strong>d)</strong> $|\underline{v}_{1,\text{req}}| = 1{,}0468\text{ pu} \implies U_{n1} = \frac{35{,}7}{1{,}0468} = 34{,}10\text{ kV}$ ($-2{,}56\%$, dins de $\pm 10\%$).</p>
+          </div>
+        </details>
+      </section>
+
+    </article>
+  </main>
+</div>
+<script>
+  (function () {
+    const btn = document.getElementById("toggleAllSolBtn");
+    if (!btn) return;
+    let allOpen = false;
+    btn.addEventListener("click", function () {
+      allOpen = !allOpen;
+      document.querySelectorAll("details.solution-toggle").forEach(function (d) { d.open = allOpen; });
+      btn.textContent = allOpen ? "🙈 Ocultar totes les solucions" : "👁️ Mostrar totes les solucions";
+    });
+  })();
+</script>
+</body>
+</html>
