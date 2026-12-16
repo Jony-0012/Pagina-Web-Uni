@@ -300,7 +300,7 @@
       var toggleBtn = document.createElement("button");
       toggleBtn.type = "button";
       toggleBtn.className = "toc-secondary-btn";
-      var allOpen = false;
+      var allOpen = Array.prototype.some.call(toggleables, function (d) { return d.open; });
       function updateLabel() {
         toggleBtn.textContent = allOpen
           ? (isCat ? "Ocultar solucions" : "Ocultar soluciones")

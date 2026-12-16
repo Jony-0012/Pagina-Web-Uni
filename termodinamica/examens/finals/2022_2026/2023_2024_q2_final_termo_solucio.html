@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Final 2023-2024 Q2 (12/06/2024) — Termodinámica · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TERMODINÁMICA · EXAMEN FINAL</span>
+      <h2>Final 2023-2024 Q2<br/>(Permutación A)</h2>
+      <p>12/06/2024 · Enunciado original + Solución verificada</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen-oficial">Tabla resumen oficial</a></li>
+      <li><a href="#prob-1">Problema 1 — Olla a presión</a></li>
+      <li><a href="#prob-1-sol">↳ Solución Problema 1</a></li>
+      <li><a href="#prob-2">Problema 2 — Gas reg. + ORC amoníaco</a></li>
+      <li><a href="#prob-2-sol">↳ Solución Problema 2</a></li>
+      <li><a href="#prob-3">Problema 3 — Frigorífica NH₃ + Torre</a></li>
+      <li><a href="#prob-3-sol">↳ Solución Problema 3</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button type="button" class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Termodinámica 240052 · Examen Final Resuelto</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Termodinámica Técnica — Final 2023–2024 Q2 (Perm. A)</h1>
+        <p>Prueba del 12/06/2024 (Asignatura 240052). Resolución completa, pedagógica y verificada con <code>Taules_2015-2016.pdf</code>.</p>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatoria</strong>Final Q2 (12/06/2024)</div>
+          <div class="exam-info-item"><strong>Asignatura</strong>Termodinámica (240052)</div>
+          <div class="exam-info-item"><strong>Duración</strong>1 h por problema</div>
+          <div class="exam-info-item"><strong>Estructura</strong>3 Problemas (10 puntos c/u)</div>
+        </div>
+      </header>
+
+      <section id="resumen-oficial" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Resumen</span>
+          <h3>Soluciones oficiales verificadas y criterio de signos</h3>
+        </div>
+        <div class="box-physics">
+          <strong>Criterio de signos ETSEIB (Primer Principio):</strong> $\dot{Q}+\dot{W}=\Delta\dot{H}$ (flujo estacionario) y $Q+W=\Delta U+m_{\text{sal}}h_{\text{sal}}-m_{\text{ent}}h_{\text{ent}}$ (transitorio). Por tanto, el trabajo <strong>aportado</strong> (bomba, compresor, resistencia eléctrica) es <strong>positivo</strong> ($W \gt 0$) y el trabajo <strong>producido</strong> (turbina) es <strong>negativo</strong> ($W \lt 0$).
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Mostrar / Ocultar tabla resumen de soluciones oficiales</summary>
+          <div class="solution-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Problema</th>
+                  <th>Bloque / Tema</th>
+                  <th>Puntuación</th>
+                  <th>Solución oficial verificada</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Prob. 1</strong></td>
+                  <td>Olla a presión: sistema abierto transitorio, trabajo perdido y enfriamiento</td>
+                  <td>10 p.</td>
+                  <td>$x_1 = 0{,}0009071$; $m_{\text{queda}} = 1{,}498\text{ kg}$; $W_p = 697{,}9\text{ kJ}$; $W_{p2} = 105{,}5\text{ kJ}$; $t_{23} = 49{,}51\text{ min}$; $Q_{34} = -186{,}2\text{ kJ}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Prob. 2</strong></td>
+                  <td>Ciclo combinado Gas regenerativo + ORC de amoníaco + Combustión de propano</td>
+                  <td>10 p.</td>
+                  <td>$\dot{m}_{\text{gas}} = 7{,}913\text{ kg/s}$; $\dot{m}_{\text{NH}_3} = 1{,}31\text{ kg/s}$; $\eta_{\text{gas}} = 44{,}88\%$; $\eta_{\text{comb}} = 50{,}62\%$; $T_{10} = 102{,}7^\circ\text{C}$; $\dot{Q}_{\text{cond}} = -1710\text{ kW}$; $\text{exceso} = 329{,}2\%$; $\dot{m}_{\text{comb}} = 0{,}1184\text{ kg/s}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Prob. 3</strong></td>
+                  <td>Instalación frigorífica de amoníaco (2 evaporadores, 2 compresores) + Torre de refrigeración</td>
+                  <td>10 p.</td>
+                  <td>Tabla y $P\text{-}h$ ($1\text{–}12$); $\text{COP} = 2{,}572$; $\dot{m}_{\text{refrig}} = 0{,}7491\text{ kg/s}$; $T_b = 23{,}84^\circ\text{C}$; $\dot{m}_{\text{evap}} = 0{,}01674\text{ kg/s}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 1
+           ============================================================ -->
+      <section id="prob-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Problema 1</span>
+          <h3>Olla a presión: vaciado transitorio, trabajo perdido y enfriamiento</h3>
+          <span class="problem-points">10 puntos</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original literal (Prueba 12/06/2024 — Permutación A)</div>
+          <p>1. Una olla a pressió de $4\text{ L}$, treballa a la pressió constant de $150\text{ kPa}$, gràcies a una vàlvula d’escapament que té a la part superior. Inicialment, abans que s’obri la vàlvula, l’aigua líquida ocupa la meitat del volum de l’olla i l’altra meitat del volum és ocupat pel vapor (estat 1). Es col·loca l’olla a sobre d’una unitat calefactora elèctrica que consumeix $750\text{ W}$ i es manté funcionant durant $20\text{ min}$ (estat 2). La temperatura exterior és de $25^\circ\text{C}$. Determineu:</p>
+          <ol>
+            <li>El títol de l’estat $[1]$. <strong>[1 punt]</strong></li>
+            <li>La quantitat d’aigua que ha quedat a l’olla. <strong>[2 punts]</strong></li>
+            <li>El treball perdut fins aquest moment. <strong>[2 punts]</strong></li>
+            <li>El treball perdut fins aquest moment si enlloc d’una unitat calefactora s’hagués fet servir una font de calor a $180^\circ\text{C}$. <strong>[1 punt]</strong></li>
+          </ol>
+          <p>Tot seguit s’encén de nou la unitat calefactora fins que ha sortit $1\text{ kg}$ més de vapor (estat 3). Determineu:</p>
+          <ol start="5">
+            <li>El temps que haurà estat encesa la unitat calefactora. <strong>[2 punts]</strong></li>
+          </ol>
+          <p>Finalment amb la unitat calefactora apagada es deixa que l’olla es refredi fins assumir la temperatura de l’entorn (estat 4). Determineu:</p>
+          <ol start="6">
+            <li>La calor que s’ha perdut per les parets de l’olla. <strong>[2 punts]</strong></li>
+          </ol>
+
+          <figure>
+            <svg viewBox="0 0 420 185" width="100%" style="max-width:360px;display:block;margin:0 auto;" aria-label="Esquema olla a presión con válvula de seguridad y válvula de escape">
+              <defs>
+                <marker id="arr24Q2P1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                </marker>
+              </defs>
+              <rect x="145" y="65" width="130" height="92" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+              <rect x="148" y="112" width="124" height="42" fill="#dbeafe"/>
+              <line x1="145" y1="65" x2="275" y2="65" stroke="#1e293b" stroke-width="4"/>
+              <text x="210" y="94" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Vapor (50% vol.)</text>
+              <text x="210" y="138" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">Líquid (50% vol.)</text>
+              <!-- Válvulas arriba -->
+              <rect x="172" y="54" width="16" height="11" fill="#dc2626"/>
+              <text x="128" y="42" text-anchor="end" font-size="10.5" font-weight="600" fill="#7c3aed">Vàlvula de seguretat</text>
+              <line x1="132" y1="45" x2="174" y2="57" stroke="#7c3aed" stroke-width="1.4"/>
+              <line x1="210" y1="65" x2="210" y2="34" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arr24Q2P1)"/>
+              <text x="224" y="22" font-size="10.5" font-weight="600" fill="#7c3aed">Vàlvula d'escapament (150 kPa)</text>
+              <!-- Calefactor abajo -->
+              <line x1="150" y1="168" x2="270" y2="168" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4"/>
+              <text x="210" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Unitat calefactora elèctrica (750 W)</text>
+            </svg>
+            <figcaption>Esquema de la olla a presión de 4 L a 150 kPa.</figcaption>
+          </figure>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Mostrar / Ocultar solución — Problema 1</summary>
+          <div id="prob-1-sol" class="solution-body">
+            <div class="block-label">Resolución paso a paso — Problema 1</div>
+
+            <h4>1. Planteamiento, esquema e hipótesis de modelado (ETSEIB)</h4>
+            <ul>
+              <li><strong>Volumen de control:</strong> interior rígido de la olla ($V = 4\text{ L} = 0{,}004\text{ m}^3$), ocupado por agua real (<strong>Bloque B1</strong> de <code>Taules_2015-2016.pdf</code>).</li>
+              <li><strong>Procesos $1 \to 2$ y $2 \to 3$ (sistemas abiertos transitorios):</strong> mientras actúa la calefacción eléctrica ($W \gt 0$, sin pérdidas térmicas por paredes, $Q = 0$), la válvula superior mantiene $P = 150\text{ kPa}$ constante y deja escapar <strong>únicamente vapor saturado</strong> a $150\text{ kPa}$ ($h_s = h_v$, $s_s = s_v$).</li>
+              <li><strong>Apartado 4 (fuente térmica):</strong> la misma energía $E = 900\text{ kJ}$ entra ahora como calor desde un foco a $T_F = 180^\circ\text{C} \approx 453\text{ K}$, lo que reduce la entropía generada del universo en $E/T_F$.</li>
+              <li><strong>Proceso $3 \to 4$ (sistema cerrado isócoro):</strong> al apagar la resistencia y enfriarse el agua, la presión cae por debajo de $150\text{ kPa}$, la válvula permanece cerrada ($m_4 = m_3$, $v_4 = v_3$, $W_{34} = 0$) y el contenido alcanza equilibrio térmico con el ambiente ($T_4 = T_0 = 25^\circ\text{C}$).</li>
+            </ul>
+
+            <h4>2. Tabla completa de estados termodinámicos y uso de <code>Taules_2015-2016.pdf</code></h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>$P$ (kPa)</th>
+                  <th>$T$ ($^\circ\text{C}$)</th>
+                  <th>$v$ ($\text{m}^3/\text{kg}$)</th>
+                  <th>$x$</th>
+                  <th>$m$ (kg)</th>
+                  <th>$u$ (kJ/kg)</th>
+                  <th>$s$ (kJ/kg·K)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1 (inicial)</strong></td><td>150</td><td>111,4</td><td>0,002103</td><td>0,0009071</td><td>1,902</td><td>468,8</td><td>1,439</td></tr>
+                <tr><td><strong>2 (tras 20 min)</strong></td><td>150</td><td>111,4</td><td>0,002671</td><td>0,001397</td><td>1,498</td><td>469,8</td><td>1,442</td></tr>
+                <tr><td><strong>3 (tras $-1\text{ kg}$ vap.)</strong></td><td>150</td><td>111,4</td><td>0,008038</td><td>0,006031</td><td>0,4976</td><td>479,3</td><td>—</td></tr>
+                <tr><td><strong>4 (enfriado a $T_0$)</strong></td><td>3,17</td><td>25,0</td><td>0,008038</td><td>0,0001623</td><td>0,4976</td><td>105,2</td><td>—</td></tr>
+                <tr><td><strong>$s$ (vapor saliente)</strong></td><td>150</td><td>111,4</td><td>1,159</td><td>1</td><td>—</td><td>$h_s = 2693$</td><td>7,223</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Cómo se fija cada estado con <code>Taules_2015-2016.pdf</code> (Bloque B1 — Agua saturada):</strong></p>
+            <ul>
+              <li><strong>Saturación a $P = 150\text{ kPa} = 0{,}15\text{ MPa}$ ($T_{\text{sat}} = 111{,}37^\circ\text{C}$):</strong> de la tabla B1 de presiones se leen $v_l = 0{,}001053\text{ m}^3/\text{kg}$, $v_v = 1{,}159\text{ m}^3/\text{kg}$, $u_l = 466{,}9\text{ kJ/kg}$, $u_v = 2519{,}2\text{ kJ/kg}$, $h_s = h_v = 2693\text{ kJ/kg}$, $s_l = 1{,}4336\text{ kJ/(kg}\cdot\text{K)}$ y $s_s = s_v = 7{,}223\text{ kJ/(kg}\cdot\text{K)}$.</li>
+              <li><strong>Estados 1, 2 y 3 (mezclas a $150\text{ kPa}$):</strong> para cualquier título $x_i$, $v_i = v_l + x_i(v_v - v_l)$, $u_i = u_l + x_i(u_v - u_l)$ y $s_i = s_l + x_i(s_v - s_l)$.</li>
+              <li><strong>Estado 4 ($T_4 = 25^\circ\text{C}, v_4 = v_3 = 0{,}008038\text{ m}^3/\text{kg}$):</strong> de la tabla B1 de temperaturas a $25^\circ\text{C}$ se lee $P_4 = P_{\text{sat}} = 3{,}17\text{ kPa}$, $v_l = 0{,}001003\text{ m}^3/\text{kg}$, $v_v = 43{,}36\text{ m}^3/\text{kg}$, $u_l = 104{,}8\text{ kJ/kg}$, $u_v = 2409{,}1\text{ kJ/kg}$. Como $v_l \lt v_4 \lt v_v$, sigue siendo mezcla líquido–vapor.</li>
+            </ul>
+
+            <h4>3. Desarrollo apartado por apartado y verificación</h4>
+            <p><strong>Apartado 1) Título del estado $[1]$ ($x_1$):</strong><br/>
+            Inicialmente el líquido y el vapor ocupan cada uno la mitad del volumen: $V_{1l} = V_{1v} = 0{,}5 \cdot 0{,}004 = 0{,}002\text{ m}^3$.</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              m_{1l} &= \frac{V_{1l}}{v_l} = \frac{0{,}002\text{ m}^3}{0{,}001053\text{ m}^3/\text{kg}} = 1{,}900\text{ kg}, \qquad m_{1v} = \frac{V_{1v}}{v_v} = \frac{0{,}002\text{ m}^3}{1{,}159\text{ m}^3/\text{kg}} = 0{,}001725\text{ kg}, \\
+              m_1 &= m_{1l} + m_{1v} = 1{,}902\text{ kg}, \qquad x_1 = \frac{m_{1v}}{m_1} = \frac{0{,}001725}{1{,}902} = \mathbf{0{,}0009071}.
+              \end{aligned}$$
+            </div>
+            <p>Con $x_1$ calculamos $u_1 = 466{,}9 + 0{,}0009071\,(2519{,}2 - 466{,}9) = 468{,}8\text{ kJ/kg}$ y $s_1 = 1{,}4336 + 0{,}0009071\,(7{,}223 - 1{,}4336) = 1{,}439\text{ kJ/(kg}\cdot\text{K)}$.</p>
+
+            <p><strong>Apartado 2) Cantidad de agua que queda en la olla en el estado 2 ($m_2$):</strong><br/>
+            Energía eléctrica suministrada durante $t = 20\text{ min}$:</p>
+            <div class="eq-card">
+              $$E = \dot{W}\cdot t = 0{,}750\text{ kW}\cdot (20\cdot 60)\text{ s} = 900\text{ kJ}.$$
+            </div>
+            <p>Balance de energía del sistema abierto transitorio ($1 \to 2$, con $m_s = m_1 - m_2$):</p>
+            <div class="eq-card">
+              $$E = (m_2 u_2 - m_1 u_1) + (m_1 - m_2)h_s \implies m_2(h_s - u_2) = m_1(h_s - u_1) - E.$$
+            </div>
+            <p>Sustituyendo $m_2 = V/v_2 = V/[v_l + x_2(v_v - v_l)]$ y $u_2 = u_l + x_2(u_v - u_l)$, resulta una ecuación lineal en $x_2$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              m_1(h_s - u_1) - E &= 1{,}902\,(2693 - 468{,}8) - 900 = 3330{,}4\text{ kJ}, \\
+              0{,}004\left[(2693 - 466{,}9) - 2052{,}3\,x_2\right] &= 3330{,}4\left[0{,}001053 + 1{,}1579\,x_2\right] \implies x_2 = 0{,}001397.
+              \end{aligned}$$
+            </div>
+            <p>De aquí obtenemos las propiedades del estado 2 y la masa restante:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              v_2 &= 0{,}001053 + 0{,}001397\,(1{,}159 - 0{,}001053) = 0{,}002671\text{ m}^3/\text{kg}, \\
+              m_2 &= \frac{V}{v_2} = \frac{0{,}004\text{ m}^3}{0{,}002671\text{ m}^3/\text{kg}} = \mathbf{1{,}498\text{ kg}} \quad (m_s = m_1 - m_2 = 0{,}4039\text{ kg}), \\
+              u_2 &= 466{,}9 + 0{,}001397\,(2052{,}3) = 469{,}8\text{ kJ/kg}, \qquad s_2 = 1{,}4336 + 0{,}001397\,(5{,}7894) = 1{,}442\text{ kJ/(kg}\cdot\text{K)}.
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartado 3) Trabajo perdido hasta el estado 2 (con unidad calefactora eléctrica):</strong><br/>
+            Como la energía entra en forma de trabajo eléctrico puro (sin transferencia de calor desde ningún foco), el balance de entropía del universo para el sistema abierto transitorio es:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \Delta S_{\text{uni}} &= (m_2 s_2 - m_1 s_1) + m_s s_s = (1{,}498 \cdot 1{,}442 - 1{,}902 \cdot 1{,}439) + 0{,}4039 \cdot 7{,}223 = 2{,}341\text{ kJ/K}, \\
+              W_p &= T_0\,\Delta S_{\text{uni}} = 298{,}15\text{ K}\cdot 2{,}341\text{ kJ/K} = \mathbf{697{,}9\text{ kJ}}.
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartado 4) Trabajo perdido si se hubiese usado una fuente térmica a $T_F = 180^\circ\text{C} \approx 453\text{ K}$:</strong><br/>
+            Al entrar los $900\text{ kJ}$ como calor desde la fuente a $T_F$, esta reduce su entropía en $-E/T_F$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \Delta S_{\text{uni},2} &= (m_2 s_2 - m_1 s_1) + m_s s_s - \frac{E}{T_F} = 2{,}341 - \frac{900\text{ kJ}}{453\text{ K}} = 0{,}354\text{ kJ/K}, \\
+              W_{p2} &= T_0\,\Delta S_{\text{uni},2} = 298{,}15\text{ K}\cdot 0{,}354\text{ kJ/K} = \mathbf{105{,}5\text{ kJ}}.
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartado 5) Tiempo de encendido adicional hasta que sale $m_{s,23} = 1\text{ kg}$ más de vapor ($2 \to 3$):</strong><br/>
+            La masa final en la olla es $m_3 = m_2 - m_{s,23} = 1{,}4976 - 1 = 0{,}4976\text{ kg}$, lo que fija directamente el volumen específico y el estado 3 a $150\text{ kPa}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              v_3 &= \frac{V}{m_3} = \frac{0{,}004}{0{,}4976} = 0{,}008038\text{ m}^3/\text{kg} \implies x_3 = \frac{0{,}008038 - 0{,}001053}{1{,}159 - 0{,}001053} = 0{,}006031, \\
+              u_3 &= 466{,}9 + 0{,}006031\,(2519{,}2 - 466{,}9) = 479{,}3\text{ kJ/kg}.
+              \end{aligned}$$
+            </div>
+            <p>Aplicamos el Primer Principio transitorio entre 2 y 3:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \dot{W}\,t_{23} &= (m_3 u_3 - m_2 u_2) + m_{s,23} h_s = (0{,}4976 \cdot 479{,}3 - 1{,}4976 \cdot 469{,}8) + 1 \cdot 2693 = 2228\text{ kJ}, \\
+              t_{23} &= \frac{2228\text{ kJ}}{0{,}750\text{ kW} \cdot 60\text{ s/min}} = \mathbf{49{,}51\text{ min}}.
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartado 6) Calor perdido por las paredes al enfriarse hasta $T_4 = 25^\circ\text{C}$ ($3 \to 4$, sistema cerrado):</strong><br/>
+            Con $v_4 = v_3 = 0{,}008038\text{ m}^3/\text{kg}$ y propiedades de saturación a $25^\circ\text{C}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              x_4 &= \frac{v_4 - v_l(25^\circ\text{C})}{v_v(25^\circ\text{C}) - v_l(25^\circ\text{C})} = \frac{0{,}008038 - 0{,}001003}{43{,}36 - 0{,}001003} = 0{,}0001623, \\
+              u_4 &= 104{,}8 + 0{,}0001623\,(2409{,}1 - 104{,}8) = 105{,}2\text{ kJ/kg}, \\
+              Q_{34} &= m_3\,(u_4 - u_3) = 0{,}4976\text{ kg}\cdot(105{,}2 - 479{,}3)\text{ kJ/kg} = \mathbf{-186{,}2\text{ kJ}}.
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Verificación oficial Prob. 1:</strong> (1) $x_1 = 0{,}0009071$; (2) $m_{\text{queda}} = 1{,}498\text{ kg}$; (3) $W_p = 697{,}9\text{ kJ}$; (4) $W_{p2} = 105{,}5\text{ kJ}$; (5) $t_{23} = 49{,}51\text{ min}$; (6) $Q_{34} = -186{,}2\text{ kJ}$ ✓
+            </div>
+
+            <div class="box-exam">
+              <strong>[OJO EN EL EXAMEN] — Criterio de signos y trampas típicas</strong>
+              <ul>
+                <li><strong>Resistencia eléctrica vs. foco térmico:</strong> la resistencia aporta <strong>trabajo eléctrico</strong> (exergía pura, sin término $-E/T_F$ en $\Delta S_{\text{uni}}$), lo que destruye casi 7 veces más exergía ($697{,}9\text{ kJ}$) que calentar con una fuente a $180^\circ\text{C}$ ($105{,}5\text{ kJ}$).</li>
+                <li><strong>¡NO uses $h$ en el enfriamiento $3 \to 4$!</strong> Al apagarse la resistencia, la olla pasa a ser un <strong>sistema cerrado a volumen constante</strong> ($W = 0 \implies Q_{34} = \Delta U = m_3(u_4 - u_3)$, NO $\Delta H$). Además, la presión final cae hasta $3{,}17\text{ kPa}$ (vacío parcial).</li>
+                <li><strong>Temperatura del foco en Kelvin:</strong> el solucionario oficial redondea $T_F = 180 + 273 = 453\text{ K}$ (usando $453{,}15\text{ K}$ da $W_{p2} = 105{,}7\text{ kJ}$, diferencia $\lt 0{,}2\%$).</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 2
+           ============================================================ -->
+      <section id="prob-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Problema 2</span>
+          <h3>Ciclo combinado Gas regenerativo + ORC de amoníaco + Combustión</h3>
+          <span class="problem-points">10 puntos</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original literal (Prueba 12/06/2024 — Permutación A)</div>
+          <p>2. Una indústria disposa originalment d’un cicle de turbina de gas regeneratiu (procés 1-2-3-4-5-6 al diagrama) capaç de produir $2000\text{ kW}$ de treball útil. Per tal de millorar la capacitat i el rendiment de la instal·lació, es vol dissenyar un cicle combinat aprofitant l’energia residual dels gasos d’escapament (6) per generar el vapor en un cicle de Rankine orgànic (procés 8-9-10-11-12-13 al diagrama) fent servir amoníac com a fluid de treball.</p>
+
+          <figure>
+            <svg viewBox="0 0 600 240" width="100%" style="max-width:540px;display:block;margin:0 auto;" aria-label="Esquema ciclo combinado turbina de gas regenerativa y ORC de amoníaco">
+              <defs>
+                <marker id="arr24Q2P2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                </marker>
+              </defs>
+              <!-- Ciclo de gas izquierda -->
+              <rect x="85" y="16" width="85" height="32" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+              <text x="127" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c">Cambra comb.</text>
+              <text x="127" y="10" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Q̇H</text>
+              <rect x="190" y="14" width="70" height="46" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+              <text x="225" y="41" text-anchor="middle" font-size="10.5" font-weight="700">Regenerador</text>
+              <rect x="55" y="132" width="60" height="34" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+              <text x="85" y="153" text-anchor="middle" font-size="11" font-weight="700">Turb. gas</text>
+              <rect x="160" y="132" width="65" height="34" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+              <text x="192" y="153" text-anchor="middle" font-size="11" font-weight="700">Comp. gas</text>
+              <line x1="115" y1="149" x2="160" y2="149" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 2"/>
+              <line x1="55" y1="149" x2="22" y2="149" stroke="#dc2626" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="35" y="138" font-size="10.5" font-weight="700" fill="#dc2626">Ẇnet,gas</text>
+              <line x1="255" y1="149" x2="225" y2="149" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="242" y="164" font-size="11" font-weight="700">1</text>
+              <path d="M 192 132 L 192 50 L 190 50" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="202" y="95" font-size="11" font-weight="700">2</text>
+              <line x1="190" y1="32" x2="170" y2="32" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="180" y="25" font-size="11" font-weight="700">3</text>
+              <path d="M 85 32 L 72 32 L 72 132" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="62" y="85" font-size="11" font-weight="700">4</text>
+              <path d="M 102 132 L 102 82 L 225 82 L 225 60" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="115" y="76" font-size="11" font-weight="700">5</text>
+              <!-- Generador de vapor -->
+              <line x1="260" y1="37" x2="310" y2="37" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="285" y="29" font-size="11" font-weight="700">6</text>
+              <rect x="310" y="18" width="75" height="62" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="347" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Gen. vapor</text>
+              <text x="347" y="60" text-anchor="middle" font-size="10" fill="#92400e">(6 → 7)</text>
+              <line x1="385" y1="37" x2="430" y2="37" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="415" y="29" font-size="11" font-weight="700">7 (360 K)</text>
+              <!-- ORC amoníaco derecha -->
+              <path d="M 385 65 L 490 65 L 490 88" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="440" y="58" font-size="11" font-weight="700">8</text>
+              <rect x="458" y="88" width="65" height="34" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+              <text x="490" y="109" text-anchor="middle" font-size="10.5" font-weight="700">Turb. NH₃</text>
+              <line x1="523" y1="105" x2="565" y2="105" stroke="#dc2626" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="552" y="95" font-size="10.5" font-weight="700" fill="#dc2626">Ẇt,vap</text>
+              <rect x="395" y="138" width="75" height="36" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+              <text x="432" y="160" text-anchor="middle" font-size="10.5" font-weight="700">Reg. ORC</text>
+              <path d="M 490 122 L 490 148 L 470 148" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="498" y="140" font-size="11" font-weight="700">9</text>
+              <rect x="395" y="192" width="75" height="32" rx="4" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+              <text x="432" y="212" text-anchor="middle" font-size="10.5" font-weight="700">Cond. Q̇cond</text>
+              <line x1="432" y1="174" x2="432" y2="192" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="444" y="186" font-size="11" font-weight="700">10</text>
+              <line x1="395" y1="208" x2="345" y2="208" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="372" y="222" font-size="11" font-weight="700">11</text>
+              <circle cx="332" cy="208" r="12" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="332" y="212" text-anchor="middle" font-size="9.5" font-weight="700">B</text>
+              <path d="M 332 196 L 332 156 L 395 156" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="358" y="149" font-size="11" font-weight="700">12</text>
+              <path d="M 395 144 L 347 144 L 347 80" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P2)"/>
+              <text x="358" y="114" font-size="11" font-weight="700">13</text>
+            </svg>
+            <figcaption>Esquema del ciclo combinado: turbina de gas regenerativa (1–7) y ORC de amoníaco regenerativo (8–13).</figcaption>
+          </figure>
+
+          <p>La turbina de gas fa servir aire (1) a $P_1 = 1\text{ bar}$ i $T_1 = 298\text{ K}$ que es comprimeix a $7\text{ bar}$ (2) amb un rendiment isentròpic del $90\%$. L’aire es preescalfa a un regenerador (3) abans d’entrar a la cambra de combustió, d’on surt a $1300\text{ K}$ (4) i s’expandeix a una turbina fins a $1\text{ bar}$ amb un rendiment isentròpic del $90\%$ (5), abans d’entrar al regenerador, on es refreda (6) per preescalfar l’aire abans d’entrar a la cambra de combustió. El rendiment del regenerador és del $75\%$. Els gasos es refreden fins a $T_7 = 360\text{ K}$ (7) en un bescanviador de calor que serveix per vaporitzar amoníac a $P_8 = 40\text{ bar}$ i $T_8 = 250^\circ\text{C}$ (8). L’amoníac s’expandeix a $P_9 = 14\text{ bar}$ amb un rendiment isentròpic del $85\%$ (9), es refreda a un regenerador (10) i finalment condensa fins a líquid saturat (11). El líquid es bombeja fins a $P_{12} = 40\text{ bar}$ amb un treball negligible (12) i es preescalfa al regenerador fins a $65^\circ\text{C}$ (13) abans d’entrar al vaporitzador. Podeu assumir que pel circuit de la turbina de gas circula un flux màssic d’aire constant que es comporta idealment, amb $c_P = 1\text{ kJ/kgK}$ i $k = 1{,}4$. Determineu:</p>
+          <ol>
+            <li>Els fluxos màssics d’aire i amoníac (en $\text{kg/s}$) que circulen per la instal·lació. <strong>[3 punts]</strong></li>
+            <li>El rendiment del cicle original i el del cicle combinat ($\%$). <strong>[2 punts]</strong></li>
+            <li>La temperatura de l’amoníac a la sortida del regenerador (10) i la calor eliminada al condensador (en $\text{kW}$). <strong>[1 punt]</strong></li>
+            <li>Analitzeu amb més detall el procés de combustió. Assumint que a la cambra de combustió es crema propà injectat a temperatura ambient, determineu l’excés d’aire necessari ($\%$) i el flux màssic de combustible utilitzat ($\text{kg/s}$). <strong>[4 punts]</strong></li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Mostrar / Ocultar solución — Problema 2</summary>
+          <div id="prob-2-sol" class="solution-body">
+            <div class="block-label">Resolución paso a paso — Problema 2</div>
+
+            <h4>1. Planteamiento, esquema e hipótesis de modelado (ETSEIB)</h4>
+            <ul>
+              <li><strong>Ciclo de turbina de gas regenerativo (1–7):</strong> régimen permanente, aire estándar frío ($c_p = 1\text{ kJ/(kg}\cdot\text{K)}$, $k = 1{,}4$), caudal másico constante $\dot{m}_{\text{gas}}$, sin pérdidas de carga en regenerador, cámara de combustión ni recuperador.</li>
+              <li><strong>Ciclo ORC de amoníaco regenerativo (8–13):</strong> amoníaco real (R-717, <strong>Bloque B4</strong> de <code>Taules_2015-2016.pdf</code>); trabajo de bomba despreciable ($h_{12} = h_{11}$); regenerador interno adiabático ($h_9 - h_{10} = h_{13} - h_{12}$).</li>
+              <li><strong>Combustión en cámara adiabática (apartado 4):</strong> combustión completa de $1\text{ mol}$ de propano ($\text{C}_3\text{H}_8$) inyectado a $T_{\text{amb}} = 25^\circ\text{C}$ ($\Delta h_{\text{C}_3\text{H}_8} = 0$) con aire seco ($1\text{ mol O}_2 + 3{,}76\text{ mol N}_2$) precalentado a $T_3 = 736{,}8\text{ K}$; productos a $T_4 = 1300\text{ K}$ con $\text{H}_2\text{O}(g)$. Propiedades de <strong>Bloque A</strong> y <strong>Tabla E6</strong>.</li>
+            </ul>
+
+            <h4>2. Tabla completa de estados termodinámicos y uso de <code>Taules_2015-2016.pdf</code></h4>
+            <p><strong>Ciclo de turbina de gas (aire ideal, $c_p = 1\text{ kJ/(kg}\cdot\text{K)}$, $k = 1{,}4$, $(k-1)/k = 0{,}28571$):</strong></p>
+            <table>
+              <thead>
+                <tr><th>Estado</th><th>1</th><th>2s</th><th>2</th><th>3</th><th>4</th><th>5s</th><th>5</th><th>6</th><th>7</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>$P$ (kPa)</strong></td><td>100</td><td>700</td><td>700</td><td>700</td><td>700</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+                <tr><td><strong>$T$ (K)</strong></td><td>298,0</td><td>519,6</td><td>544,2</td><td>736,8</td><td>1300,0</td><td>745,6</td><td>801,0</td><td>608,4</td><td>360,0</td></tr>
+              </tbody>
+            </table>
+
+            <p><strong>Ciclo ORC de amoníaco (R-717, Bloque B4 de <code>Taules_2015-2016.pdf</code>):</strong></p>
+            <table>
+              <thead>
+                <tr><th>Estado</th><th>8</th><th>9s</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>$P$ (kPa)</strong></td><td>4000</td><td>1400</td><td>1400</td><td>1400</td><td>1400</td><td>4000</td><td>4000</td></tr>
+                <tr><td><strong>$T$ ($^\circ\text{C}$)</strong></td><td>250,0</td><td>—</td><td>160,4</td><td>102,7</td><td>36,3</td><td>36,3</td><td>65,0</td></tr>
+                <tr><td><strong>$h$ (kJ/kg)</strong></td><td>2018</td><td>1789</td><td>1823</td><td>1677</td><td>372,1</td><td>372,1</td><td>517,7</td></tr>
+                <tr><td><strong>$s$ (kJ/kg·K)</strong></td><td>6,029</td><td>6,029</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td><strong>Fase</strong></td><td>vap. recal.</td><td>vap. recal.</td><td>vap. recal.</td><td>vap. recal.</td><td>líq. sat. ($x=0$)</td><td>líq. comp.</td><td>líq. comp.</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Uso de tablas B4 (Amoníaco):</strong> Estado 8 leído en vapor recalentado a $4{,}0\text{ MPa}$ y $250^\circ\text{C}$; Estado 9s interpolado en vapor recalentado a $1{,}4\text{ MPa}$ con $s_{9s} = s_8$; Estado 11 en saturación a $1{,}4\text{ MPa}$ ($x = 0$); Estado 13 aproximado como líquido saturado a $65^\circ\text{C}$; Estado 10 interpolado en vapor recalentado a $1{,}4\text{ MPa}$ con $h_{10}$. <em>(Nota: las entalpías mostradas corresponden al origen por defecto del solucionario oficial; en Bloque B4 IIR están desplazadas una constante, pero todas las diferencias $\Delta h$ son idénticas.)</em></p>
+
+            <h4>3. Desarrollo apartado por apartado y verificación</h4>
+            <p><strong>Apartado 1) Flujos másicos de aire ($\dot{m}_{\text{gas}}$) y de amoníaco ($\dot{m}_{\text{NH}_3}$):</strong><br/>
+            Fijamos primero las temperaturas del ciclo de gas:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              T_{2s} &= 298\left(\frac{700}{100}\right)^{0{,}28571} = 519{,}6\text{ K} \implies T_2 = 298 + \frac{519{,}6 - 298}{0{,}90} = 544{,}2\text{ K}, \\
+              T_{5s} &= 1300\left(\frac{100}{700}\right)^{0{,}28571} = 745{,}6\text{ K} \implies T_5 = 1300 + 0{,}90\,(745{,}6 - 1300) = 801{,}0\text{ K}.
+              \end{aligned}$$
+            </div>
+            <p>Del rendimiento del regenerador ($\eta_{\text{reg}} = 0{,}75$) y su balance adiabático ($T_3 - T_2 = T_5 - T_6$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              T_3 &= T_2 + \eta_{\text{reg}}(T_5 - T_2) = 544{,}2 + 0{,}75\,(801{,}0 - 544{,}2) = 736{,}8\text{ K}, \\
+              T_6 &= T_5 - (T_3 - T_2) = 801{,}0 - 192{,}6 = 608{,}4\text{ K}.
+              \end{aligned}$$
+            </div>
+            <p>Trabajos específicos del ciclo de gas y caudal de aire para $\dot{W}_{\text{net,orig}} = -2000\text{ kW}$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              w_{\text{comp}} &= c_p(T_2 - T_1) = 1 \cdot (544{,}2 - 298) = +246{,}2\text{ kJ/kg}, \\
+              w_{\text{turb}} &= c_p(T_5 - T_4) = 1 \cdot (801{,}0 - 1300) = -499{,}0\text{ kJ/kg}, \\
+              w_{\text{net,gas}} &= 246{,}2 - 499{,}0 = -252{,}8\text{ kJ/kg} \implies \dot{m}_{\text{gas}} = \frac{\dot{W}_{\text{net,orig}}}{w_{\text{net,gas}}} = \frac{-2000\text{ kW}}{-252{,}8\text{ kJ/kg}} = \mathbf{7{,}913\text{ kg/s}}.
+              \end{aligned}$$
+            </div>
+            <p>Balance de energía en el generador de vapor (recuperador $6 \to 7$ frente a $13 \to 8$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \dot{Q}_{\text{gen,vap}} &= \dot{m}_{\text{gas}}\,c_p\,(T_6 - T_7) = 7{,}913 \cdot 1 \cdot (608{,}4 - 360{,}0) = 1966\text{ kW}, \\
+              \dot{m}_{\text{NH}_3} &= \frac{\dot{Q}_{\text{gen,vap}}}{h_8 - h_{13}} = \frac{1966\text{ kW}}{(2018 - 517{,}7)\text{ kJ/kg}} = \mathbf{1{,}31\text{ kg/s}}.
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartado 2) Rendimiento del ciclo original ($\eta_{\text{gas}}$) y del ciclo combinado ($\eta_{\text{comb}}$):</strong><br/>
+            Calor aportado en la cámara de combustión:</p>
+            <div class="eq-card">
+              $$q_{\text{comb}} = c_p(T_4 - T_3) = 1\cdot(1300 - 736{,}8) = 563{,}2\text{ kJ/kg}, \qquad \dot{Q}_{\text{comb}} = \dot{m}_{\text{gas}}\,q_{\text{comb}} = 7{,}913 \cdot 563{,}2 = 4456\text{ kW}.$$
+            </div>
+            <p>En la turbina de amoníaco ($\eta_{t,\text{NH}_3} = 0{,}85$):</p>
+            <div class="eq-card">
+              $$h_9 = h_8 + 0{,}85\,(h_{9s} - h_8) = 2018 + 0{,}85\,(1789 - 2018) = 1823\text{ kJ/kg} \implies w_{\text{net,NH}_3} = h_9 - h_8 = -195{,}3\text{ kJ/kg}.$$
+            </div>
+            <p>Potencia neta combinada y rendimientos:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \dot{W}_{\text{net}} &= \dot{W}_{\text{net,orig}} + \dot{m}_{\text{NH}_3}\,w_{\text{net,NH}_3} = -2000 + 1{,}31(-195{,}3) = -2256\text{ kW}, \\
+              \eta_{\text{gas}} &= \frac{|w_{\text{net,gas}}|}{q_{\text{comb}}} = \frac{252{,}8}{563{,}2} = 0{,}4488 = \mathbf{44{,}88\%}, \qquad \eta_{\text{comb}} = \frac{|\dot{W}_{\text{net}}|}{\dot{Q}_{\text{comb}}} = \frac{2256}{4456} = 0{,}5062 = \mathbf{50{,}62\%}.
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartado 3) Temperatura $T_{10}$ a la salida del regenerador y calor eliminado en el condensador ($\dot{Q}_{\text{cond}}$):</strong><br/>
+            Balance adiabático en el regenerador de amoníaco ($h_9 - h_{10} = h_{13} - h_{12}$):</p>
+            <div class="eq-card">
+              $$h_{10} = h_9 - (h_{13} - h_{12}) = 1823 - (517{,}7 - 372{,}1) = 1677\text{ kJ/kg}.$$
+            </div>
+            <p>Entrando en la tabla B4 de amoníaco recalentado a $P_{10} = 1400\text{ kPa}$ con $h_{10} = 1677\text{ kJ/kg}$ se obtiene $\mathbf{T_{10} = 102{,}7^\circ\text{C}}$. El calor cedido en el condensador ($10 \to 11$) es:</p>
+            <div class="eq-card">
+              $$\dot{Q}_{\text{cond}} = \dot{m}_{\text{NH}_3}(h_{11} - h_{10}) = 1{,}31\text{ kg/s}\cdot(372{,}1 - 1677)\text{ kJ/kg} = \mathbf{-1710\text{ kW}}.$$
+            </div>
+
+            <p><strong>Apartado 4) Análisis de la combustión de propano ($\text{C}_3\text{H}_8$): exceso de aire y $\dot{m}_{\text{comb}}$:</strong><br/>
+            Reacción completa con $A_R$ moles de $\text{O}_2$ por mol de $\text{C}_3\text{H}_8$ (aire estequiométrico $A_T = 3 + 8/4 = 5$):</p>
+            <div class="eq-card">
+              $$\text{C}_3\text{H}_8 + A_R\,(\text{O}_2 + 3{,}76\,\text{N}_2) \longrightarrow 3\,\text{CO}_2 + 4\,\text{H}_2\text{O}(g) + (A_R - 5)\,\text{O}_2 + 3{,}76\,A_R\,\text{N}_2.$$
+            </div>
+            <p>De <strong>Tabla E6</strong> ($\text{C}_3\text{H}_8$ gas, $\text{PCI} = 46\,330\text{ kJ/kg}$, $M_{\text{comb}} = 0{,}0441\text{ kg/mol}$):</p>
+            <div class="eq-card">
+              $$\Delta h_{\text{comb}}^\circ = -\text{PCI}\cdot M_{\text{comb}} = -46\,330 \cdot 0{,}0441 = -2043\text{ kJ/mol}.$$
+            </div>
+            <p>De <strong>Bloque A</strong> (entalpías sensibles molares $\bar{h}(T) - \bar{h}(25^\circ\text{C})$, en $\text{kJ/mol}$):</p>
+            <ul>
+              <li>Reactivos a $T_3 = 736{,}8\text{ K}$ ($463{,}7^\circ\text{C}$): $\bar{h}_{\text{O}_2,\text{reac}} = 13{,}75$, $\bar{h}_{\text{N}_2,\text{reac}} = 13{,}09$ (propano a $25^\circ\text{C} \implies \bar{h}_{\text{C}_3\text{H}_8} = 0$).</li>
+              <li>Productos a $T_4 = 1300\text{ K}$ ($1027^\circ\text{C}$): $\bar{h}_{\text{O}_2,\text{prod}} = 33{,}31$, $\bar{h}_{\text{N}_2,\text{prod}} = 31{,}48$, $\bar{h}_{\text{CO}_2,\text{prod}} = 50{,}12$, $\bar{h}_{\text{H}_2\text{O},\text{prod}} = 38{,}99$.</li>
+            </ul>
+            <p>Balance adiabático en la cámara ($\Delta h_{\text{reac}} + \Delta h_{\text{comb}}^\circ + \Delta h_{\text{prod}} = 0$, con $\Delta h_{\text{reac}} = -\sum n_r \bar{h}_r$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \Delta h_{\text{reac}} &= -A_R\,(13{,}75 + 3{,}76 \cdot 13{,}09) = -62{,}97\,A_R\text{ kJ/mol}, \\
+              \Delta h_{\text{prod}} &= (A_R - 5)\cdot 33{,}31 + 3{,}76\,A_R\cdot 31{,}48 + 3\cdot 50{,}12 + 4\cdot 38{,}99 = 151{,}67\,A_R + 139{,}77\text{ kJ/mol}, \\
+              -62{,}97\,A_R &- 2043 + 151{,}67\,A_R + 139{,}77 = 0 \implies A_R = 21{,}46\;\frac{\text{mol O}_2}{\text{mol C}_3\text{H}_8}.
+              \end{aligned}$$
+            </div>
+            <p>Exceso de aire, relación aire–combustible másica ($\text{RAC}$) y caudal de propano:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \text{Exceso de aire} &= \frac{A_R - A_T}{A_T}\cdot 100 = \frac{21{,}46 - 5}{5}\cdot 100 = \mathbf{329{,}2\%}, \\
+              \text{RAC} &= \frac{A_R\,(M_{\text{O}_2} + 3{,}76\,M_{\text{N}_2})}{M_{\text{comb}}} = \frac{21{,}46\,(0{,}032 + 3{,}76 \cdot 0{,}02801)}{0{,}0441} = 66{,}83\;\frac{\text{kg}_{\text{aire}}}{\text{kg}_{\text{comb}}}, \\
+              \dot{m}_{\text{comb}} &= \frac{\dot{m}_{\text{gas}}}{\text{RAC}} = \frac{7{,}913\text{ kg/s}}{66{,}83\text{ kg/kg}} = \mathbf{0{,}1184\text{ kg/s}}.
+              \end{aligned}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Verificación oficial Prob. 2:</strong> (1) $\dot{m}_{\text{gas}} = 7{,}913\text{ kg/s}$, $\dot{m}_{\text{NH}_3} = 1{,}31\text{ kg/s}$; (2) $\eta_{\text{gas}} = 44{,}88\%$, $\eta_{\text{comb}} = 50{,}62\%$; (3) $T_{10} = 102{,}7^\circ\text{C}$, $\dot{Q}_{\text{cond}} = -1710\text{ kW}$; (4) $\text{exceso} = 329{,}2\%$, $\dot{m}_{\text{comb}} = 0{,}1184\text{ kg/s}$ ✓
+            </div>
+
+            <div class="box-exam">
+              <strong>[OJO EN EL EXAMEN] — Criterio de signos y trampas típicas</strong>
+              <ul>
+                <li><strong>¡NO desprecies $\Delta h_{\text{reac}}$ en combustión con regenerador!</strong> El propano entra a $25^\circ\text{C}$ ($\bar{h} = 0$), pero el aire entra muy precalentado a $T_3 = 736{,}8\text{ K}$ ($\Delta h_{\text{reac}} = -1351\text{ kJ/mol}$). Olvidar este término cambia radicalmente el exceso de aire.</li>
+                <li><strong>Signo de $\Delta h_{\text{reac}}$:</strong> en la ecuación $\Delta h_{\text{reac}} + \Delta h_{\text{comb}}^\circ + \Delta h_{\text{prod}} = 0$, enfriar los reactivos de $T_3$ a $25^\circ\text{C}$ tiene signo negativo ($-\sum n_r \bar{h}_r$).</li>
+                <li><strong>Trabajo de bomba despreciable ($h_{12} = h_{11}$):</strong> el rendimiento del ciclo combinado usa el mismo $\dot{Q}_{\text{comb}}$ que el ciclo original, pues el ciclo ORC solo aprovecha el calor residual de los gases de escape ($6 \to 7$).</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============================================================
+           PROBLEMA 3
+           ============================================================ -->
+      <section id="prob-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Problema 3</span>
+          <h3>Instalación frigorífica de amoníaco + Torre de refrigeración</h3>
+          <span class="problem-points">10 puntos</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado original literal (Prueba 12/06/2024 — Permutación A)</div>
+          <p>3. La instal·lació frigorífica de la figura utilitza amoníac (R717) com a refrigerant i consta de dos evaporadors que mantenen diferents temperatures de conservació en dues cambres frigorífiques. Es coneixen les dades següents:</p>
+          <ul>
+            <li><strong>Evaporador 2:</strong> Potència frigorífica de $30\text{ kW}$, temperatura d’evaporació de $-26{,}68^\circ\text{C}$ i a la sortida, vapor saturat.</li>
+            <li><strong>Evaporador 1:</strong> Potència frigorífica de $15\text{ kW}$, temperatura d’evaporació de $-18{,}85^\circ\text{C}$ i a la sortida, vapor saturat. Els evaporadors treballen a pressió constant.</li>
+            <li><strong>Condensador:</strong> Temperatura de condensació de $38{,}7^\circ\text{C}$. A la sortida, el refrigerant té un grau de subrefredament de $5^\circ\text{C}$. El condensador treballa a pressió constant.</li>
+            <li><strong>Dipòsit separador intermedi:</strong> És adiabàtic i treballa a una pressió constant de $400\text{ kPa}$. Les sortides 3 i 7 són vapor saturat i líquid saturat respectivament.</li>
+            <li><strong>Compressors:</strong> Adiabàtics amb un rendiment isentròpic del $80\%$ cadascun.</li>
+            <li><strong>Torre de Refrigeració:</strong> L’aigua de refrigeració entra a $35^\circ\text{C}$ i surt a $15^\circ\text{C}$. L’aire entra a la torre a $101{,}3\text{ kPa}$, temperatura seca de $20^\circ\text{C}$ i una temperatura humida de $16^\circ\text{C}$ i surt amb una humitat relativa del $70\%$. El flux volumètric de l’aire que entra és de $15\,700\text{ m}^3/\text{h}$. A la sortida de la torre, s’introdueix també aigua de reposició igual a la quantitat d’aigua evaporada i a la temperatura de l’estat 13. Suposeu que els treballs del ventilador i de la bomba són negligibles.</li>
+          </ul>
+
+          <figure>
+            <svg viewBox="0 0 600 250" width="100%" style="max-width:540px;display:block;margin:0 auto;" aria-label="Esquema instalación frigorífica de amoníaco con dos evaporadores, dos compresores y torre de refrigeración">
+              <defs>
+                <marker id="arr24Q2P3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                </marker>
+              </defs>
+              <!-- Condensador -->
+              <rect x="135" y="16" width="110" height="28" rx="4" fill="#fff7ed" stroke="#dc2626" stroke-width="2"/>
+              <text x="190" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Condensador</text>
+              <path d="M 135 30 L 65 30 L 65 82" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P3)"/>
+              <text x="98" y="24" font-size="11" font-weight="700">5</text>
+              <text x="52" y="64" text-anchor="end" font-size="10.5">v1 (6)</text>
+              <!-- Depósito separador -->
+              <rect x="95" y="68" width="75" height="44" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+              <text x="132" y="94" text-anchor="middle" font-size="10" font-weight="700">Sep. (400 kPa)</text>
+              <line x1="65" y1="82" x2="95" y2="82" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P3)"/>
+              <line x1="170" y1="82" x2="265" y2="82" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P3)"/>
+              <text x="215" y="75" font-size="11" font-weight="700">3 (vap. sat.)</text>
+              <rect x="265" y="54" width="46" height="32" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+              <text x="288" y="74" text-anchor="middle" font-size="11" font-weight="700">C2</text>
+              <path d="M 288 54 L 288 30 L 245 30" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P3)"/>
+              <text x="275" y="24" font-size="11" font-weight="700">4</text>
+              <!-- Evap 1 y Evap 2 -->
+              <path d="M 110 112 L 110 164 L 155 164" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P3)"/>
+              <text x="98" y="138" text-anchor="end" font-size="10.5">7 → v2 → 8</text>
+              <rect x="155" y="148" width="90" height="28" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="200" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">Evap. 1 (15 kW)</text>
+              <path d="M 110 164 L 110 212 L 155 212" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P3)"/>
+              <text x="98" y="196" text-anchor="end" font-size="10.5">v3 → 9</text>
+              <rect x="155" y="196" width="90" height="28" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="200" y="214" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">Evap. 2 (30 kW)</text>
+              <!-- Mezclador y C1 -->
+              <line x1="245" y1="162" x2="288" y2="162" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="266" y="156" font-size="10.5" font-weight="700">11→v4→12</text>
+              <line x1="245" y1="210" x2="288" y2="210" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="266" y="224" font-size="10.5" font-weight="700">10</text>
+              <circle cx="288" cy="186" r="10" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="288" y1="162" x2="288" y2="176" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="288" y1="210" x2="288" y2="196" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="288" y1="176" x2="288" y2="152" stroke="#1e293b" stroke-width="2"/>
+              <rect x="265" y="114" width="46" height="32" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+              <text x="288" y="134" text-anchor="middle" font-size="11" font-weight="700">C1</text>
+              <path d="M 288 114 L 288 96 L 170 96" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr24Q2P3)"/>
+              <text x="225" y="108" font-size="11" font-weight="700">2</text>
+              <text x="300" y="160" font-size="11" font-weight="700">1</text>
+              <!-- Torre de refrigeración derecha -->
+              <rect x="425" y="65" width="95" height="115" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+              <text x="472" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Torre de</text>
+              <text x="472" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">refrigeració</text>
+              <path d="M 245 24 L 472 24 L 472 65" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr24Q2P3)"/>
+              <text x="360" y="18" font-size="10.5" fill="#dc2626">14 (35°C)</text>
+              <path d="M 472 180 L 472 210 L 350 210 L 350 38 L 245 38" fill="none" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr24Q2P3)"/>
+              <text x="415" y="204" font-size="10.5" fill="#0284c7">13 (15°C) + reposició</text>
+              <line x1="560" y1="150" x2="520" y2="150" stroke="#0284c7" stroke-width="2" marker-end="url(#arr24Q2P3)"/>
+              <text x="565" y="154" font-size="10.5" font-weight="700" fill="#0284c7">Aire a</text>
+              <line x1="472" y1="65" x2="472" y2="42" stroke="#0284c7" stroke-width="2" marker-end="url(#arr24Q2P3)"/>
+              <text x="482" y="54" font-size="10.5" font-weight="700" fill="#0284c7">b (70%)</text>
+            </svg>
+            <figcaption>Esquema de la instalación frigorífica de amoníaco (1–12) y torre de refrigeración (13–14, a→b).</figcaption>
+          </figure>
+
+          <p>Determineu:</p>
+          <ol>
+            <li>La taula de propietats i el diagrama $P\text{-}h$ del cicle de refrigeració. <strong>[4 punts]</strong></li>
+            <li>El coeficient de funcionament de la instal·lació frigorífica. <strong>[2 punts]</strong></li>
+            <li>El cabal de l’aigua de refrigeració que circula pel condensador. <strong>[1 punt]</strong></li>
+            <li>La temperatura de l’aire que surt de la torre i la quantitat d’aigua que s’evapora. <strong>[3 punts]</strong></li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Mostrar / Ocultar solución — Problema 3</summary>
+          <div id="prob-3-sol" class="solution-body">
+            <div class="block-label">Resolución paso a paso — Problema 3</div>
+
+            <h4>1. Planteamiento, esquema e hipótesis de modelado (ETSEIB)</h4>
+            <ul>
+              <li><strong>Ciclo frigorífico de R-717 (Bloque B4, referencia IIR):</strong> régimen permanente con 4 niveles de presión: condensador ($P_{\text{cond}} = P_{\text{sat}}(38{,}7^\circ\text{C}) = 1{,}5\text{ MPa}$), depósito separador ($0{,}4\text{ MPa}$), evaporador 1 ($P_{\text{sat}}(-18{,}85^\circ\text{C}) = 0{,}2\text{ MPa}$) y evaporador 2 ($P_{\text{sat}}(-26{,}68^\circ\text{C}) = 0{,}14\text{ MPa}$).</li>
+              <li><strong>Válvulas de expansión ($v_1, v_2, v_3, v_4$):</strong> adiabáticas isoentálpicas ($h_6 = h_5$, $h_8 = h_9 = h_7$, $h_{12} = h_{11}$). Cámara de mezclado a $0{,}14\text{ MPa}$ y depósito separador adiabáticos.</li>
+              <li><strong>Condensador y torre de refrigeración:</strong> agua líquida con $c = 4{,}18\text{ kJ/(kg}\cdot\text{K)}$; aire húmedo en el <strong>Bloque D9</strong> ($101{,}3\text{ kPa}$). En la torre, el balance energético global desprecia el pequeño término de reposición ($\dot{m}_{\text{evap}} \ll \dot{m}_{\text{refrig}}$), de modo que $\dot{m}_{\text{refrig}}\,c\,(T_{13} - T_{14}) = \dot{m}_{\text{air}}(h_b - h_a)$.</li>
+            </ul>
+
+            <h4>2. Tabla completa de estados termodinámicos y uso de <code>Taules_2015-2016.pdf</code></h4>
+            <p><strong>Apartado 1) Tabla completa de estados del ciclo frigorífico (Amoníaco R-717, Bloque B4 IIR):</strong></p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Est.</th><th>$P$ (MPa)</th><th>$T$ ($^\circ\text{C}$)</th><th>$h$ (kJ/kg)</th><th>$s$ (kJ/kg·K)</th><th>$T_s$ ($^\circ\text{C}$)</th><th>$h_s$ (kJ/kg)</th><th>$x$</th><th>Origen (Bloque B4)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td>0,14</td><td>$-23{,}54$</td><td>1435,71</td><td>6,040</td><td>—</td><td>—</td><td>vap. rec.</td><td>Balance mezclador ($P_1 = P_{10}$)</td></tr>
+                <tr><td><strong>2</strong></td><td>0,40</td><td>60,48</td><td>1611,11</td><td>6,148</td><td>45,38</td><td>1576</td><td>vap. rec.</td><td>B4 ($0{,}4\text{ MPa}, s_{2s} = s_1$), $\eta_{C1} = 0{,}8$</td></tr>
+                <tr><td><strong>3</strong></td><td>0,40</td><td>$-1{,}891$</td><td>1460,28</td><td>5,646</td><td>—</td><td>—</td><td>1</td><td>B4 saturación ($0{,}4\text{ MPa}$, vap. sat.)</td></tr>
+                <tr><td><strong>4</strong></td><td>1,50</td><td>111,9</td><td>1698,14</td><td>5,773</td><td>93,65</td><td>1651</td><td>vap. rec.</td><td>B4 ($1{,}5\text{ MPa}, s_{4s} = s_3$), $\eta_{C2} = 0{,}8$</td></tr>
+                <tr><td><strong>5</strong></td><td>1,50</td><td>33,7</td><td>359,92</td><td>1,546</td><td>—</td><td>—</td><td>líq. sub.</td><td>Líq. sat. a $T_5 = 38{,}7 - 5 = 33{,}7^\circ\text{C}$</td></tr>
+                <tr><td><strong>6</strong></td><td>0,40</td><td>$-1{,}891$</td><td>359,92</td><td>1,590</td><td>—</td><td>—</td><td>mezcla</td><td>Válvula $v_1$ isoentálpica ($h_6 = h_5$)</td></tr>
+                <tr><td><strong>7</strong></td><td>0,40</td><td>$-1{,}891$</td><td>191,28</td><td>0,9681</td><td>—</td><td>—</td><td>0</td><td>B4 saturación ($0{,}4\text{ MPa}$, líq. sat.)</td></tr>
+                <tr><td><strong>8</strong></td><td>0,20</td><td>$-18{,}85$</td><td>191,28</td><td>0,9790</td><td>—</td><td>—</td><td>mezcla</td><td>Válvula $v_2$ isoentálpica ($h_8 = h_7$)</td></tr>
+                <tr><td><strong>9</strong></td><td>0,14</td><td>$-26{,}68$</td><td>191,28</td><td>0,9913</td><td>—</td><td>—</td><td>mezcla</td><td>Válvula $v_3$ isoentálpica ($h_9 = h_7$)</td></tr>
+                <tr><td><strong>10</strong></td><td>0,14</td><td>$-26{,}68$</td><td>1428,34</td><td>6,010</td><td>—</td><td>—</td><td>1</td><td>B4 saturación ($0{,}14\text{ MPa}$, vap. sat.)</td></tr>
+                <tr><td><strong>11</strong></td><td>0,20</td><td>$-18{,}85$</td><td>1439,36</td><td>5,887</td><td>—</td><td>—</td><td>1</td><td>B4 saturación ($0{,}20\text{ MPa}$, vap. sat.)</td></tr>
+                <tr><td><strong>12</strong></td><td>0,14</td><td>$-21{,}97$</td><td>1439,36</td><td>6,055</td><td>—</td><td>—</td><td>vap. rec.</td><td>Válvula $v_4$ isoentálpica ($h_{12} = h_{11}$)</td></tr>
+              </tbody>
+            </table>
+
+            <h4>3. Desarrollo apartado por apartado y verificación</h4>
+            <p><strong>Apartado 1) Diagrama $P\text{-}h$ del ciclo de refrigeración y flujos másicos de refrigerante:</strong></p>
+            <figure>
+              <svg viewBox="0 0 460 220" width="100%" style="max-width:420px;display:block;margin:0 auto;" aria-label="Diagrama P-h cualitativo del ciclo frigorífico de amoníaco">
+                <defs>
+                  <marker id="arrPh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                  </marker>
+                </defs>
+                <!-- Ejes -->
+                <line x1="45" y1="190" x2="420" y2="190" stroke="#1e293b" stroke-width="2" marker-end="url(#arrPh)"/>
+                <line x1="45" y1="190" x2="45" y2="15" stroke="#1e293b" stroke-width="2" marker-end="url(#arrPh)"/>
+                <text x="410" y="208" text-anchor="end" font-size="11.5" font-weight="700">h (kJ/kg)</text>
+                <text x="15" y="25" font-size="11.5" font-weight="700">log P</text>
+                <!-- Campana de saturación -->
+                <path d="M 75 182 Q 110 70, 175 45 Q 250 70, 295 182" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                <!-- Isobaras -->
+                <line x1="45" y1="52" x2="365" y2="52" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+                <text x="370" y="55" font-size="10" fill="#475569">1,5 MPa</text>
+                <line x1="45" y1="96" x2="365" y2="96" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+                <text x="370" y="99" font-size="10" fill="#475569">0,4 MPa</text>
+                <line x1="45" y1="138" x2="365" y2="138" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+                <text x="370" y="141" font-size="10" fill="#475569">0,2 MPa</text>
+                <line x1="45" y1="166" x2="365" y2="166" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+                <text x="370" y="169" font-size="10" fill="#475569">0,14 MPa</text>
+                <!-- Ciclo -->
+                <polyline points="262,52 105,52 105,96 76,96 76,166 250,166 266,138 266,166 254,166 286,96 244,96 318,52 262,52" fill="none" stroke="#2563eb" stroke-width="2"/>
+                <!-- Puntos -->
+                <circle cx="105" cy="52" r="3.5" fill="#1e293b"/><text x="103" y="45" font-size="10" font-weight="700">5</text>
+                <circle cx="105" cy="96" r="3.5" fill="#1e293b"/><text x="112" y="106" font-size="10" font-weight="700">6</text>
+                <circle cx="76" cy="96" r="3.5" fill="#1e293b"/><text x="66" y="92" font-size="10" font-weight="700">7</text>
+                <circle cx="76" cy="138" r="3.5" fill="#1e293b"/><text x="66" y="135" font-size="10" font-weight="700">8</text>
+                <circle cx="76" cy="166" r="3.5" fill="#1e293b"/><text x="66" y="176" font-size="10" font-weight="700">9</text>
+                <circle cx="250" cy="166" r="3.5" fill="#1e293b"/><text x="242" y="180" font-size="10" font-weight="700">10</text>
+                <circle cx="258" cy="166" r="3.5" fill="#1e293b"/><text x="258" y="180" font-size="10" font-weight="700">1</text>
+                <circle cx="268" cy="166" r="3.5" fill="#1e293b"/><text x="272" y="180" font-size="10" font-weight="700">12</text>
+                <circle cx="266" cy="138" r="3.5" fill="#1e293b"/><text x="274" y="134" font-size="10" font-weight="700">11</text>
+                <circle cx="286" cy="96" r="3.5" fill="#1e293b"/><text x="294" y="93" font-size="10" font-weight="700">2</text>
+                <circle cx="244" cy="96" r="3.5" fill="#1e293b"/><text x="236" y="90" font-size="10" font-weight="700">3</text>
+                <circle cx="318" cy="52" r="3.5" fill="#1e293b"/><text x="323" y="47" font-size="10" font-weight="700">4</text>
+              </svg>
+              <figcaption>Diagrama $P\text{-}h$ cualitativo del ciclo de refrigeración de amoníaco (estados 1–12).</figcaption>
+            </figure>
+
+            <div class="eq-card">
+              $$\begin{aligned}
+              \dot{m}_{\text{evap},1} &= \frac{15}{1439{,}36 - 191{,}28} = 0{,}01202\text{ kg/s}, \\
+              \dot{m}_{\text{evap},2} &= \frac{30}{1428{,}34 - 191{,}28} = 0{,}02425\text{ kg/s}, \\
+              \dot{m} &= \dot{m}_{\text{evap},1} + \dot{m}_{\text{evap},2} = 0{,}03627\text{ kg/s}.
+              \end{aligned}$$
+            </div>
+            <p><strong>Cámara de mezclado (estado 1):</strong> $h_1 = 1435{,}71\text{ kJ/kg}$ ($T_1 = -23{,}54^\circ\text{C}$, $s_1 = 6{,}040$).<br/>
+            <strong>Depósito separador ($\dot{m}_{\text{cond}}$):</strong></p>
+            <div class="eq-card">
+              $$\dot{m}_{\text{cond}}(h_6 - h_3) + \dot{m}(h_2 - h_7) = 0 \implies \dot{m}_{\text{cond}} = 0{,}03627 \cdot \frac{1611{,}11 - 191{,}28}{1460{,}28 - 359{,}92} = 0{,}04680\text{ kg/s}.$$
+            </div>
+
+            <p><strong>Apartado 2) Coeficiente de funcionamiento ($\text{COP}$) de la instalación frigorífica:</strong><br/>
+            Entalpías reales a la salida de los compresores ($\eta_{C1} = \eta_{C2} = 0{,}80$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              h_2 &= h_1 + \frac{h_{2s} - h_1}{0{,}80} = 1435{,}71 + \frac{1576 - 1435{,}71}{0{,}80} = 1611{,}11\text{ kJ/kg}, \\
+              h_4 &= h_3 + \frac{h_{4s} - h_3}{0{,}80} = 1460{,}28 + \frac{1651 - 1460{,}28}{0{,}80} = 1698{,}14\text{ kJ/kg}.
+              \end{aligned}$$
+            </div>
+            <p>Potencias de los compresores y COP global:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \dot{W}_{C1} &= \dot{m}\,(h_2 - h_1) = 0{,}03627\,(1611{,}11 - 1435{,}71) = 6{,}362\text{ kW}, \\
+              \dot{W}_{C2} &= \dot{m}_{\text{cond}}\,(h_4 - h_3) = 0{,}04680\,(1698{,}14 - 1460{,}28) = 11{,}13\text{ kW}, \\
+              \dot{W}_{\text{tot}} &= 6{,}362 + 11{,}13 = 17{,}49\text{ kW} \implies \text{COP} = \frac{\dot{Q}_{\text{evap},1} + \dot{Q}_{\text{evap},2}}{\dot{W}_{\text{tot}}} = \frac{15 + 30}{17{,}49} = \mathbf{2{,}572}.
+              \end{aligned}$$
+            </div>
+
+            <p><strong>Apartado 3) Caudal de agua de refrigeración que circula por el condensador ($\dot{m}_{\text{refrig}}$):</strong><br/>
+            Balance adiabático en el condensador ($\dot{m}_{\text{cond}}(h_4 - h_5) = \dot{m}_{\text{refrig}}\,c\,(T_{13} - T_{14})$):</p>
+            <div class="eq-card">
+              $$\dot{m}_{\text{refrig}} = \frac{0{,}04680\text{ kg/s}\cdot(1698{,}14 - 359{,}92)\text{ kJ/kg}}{4{,}18\text{ kJ/(kg}\cdot\text{K)}\cdot(35 - 15)\text{ K}} = \frac{62{,}63\text{ kW}}{83{,}6\text{ kJ/kg}} = \mathbf{0{,}7491\text{ kg/s}}.$$
+            </div>
+
+            <p><strong>Apartado 4) Temperatura del aire de salida ($T_b$) y agua evaporada ($\dot{m}_{\text{evap}}$) en la torre de refrigeración:</strong><br/>
+            Del <strong>diagrama psicrométrico (Bloque D9, $101{,}3\text{ kPa}$)</strong> en la entrada $a$ ($T_{sa} = 20^\circ\text{C}$, $T_{ha} = 16^\circ\text{C}$):</p>
+            <div class="eq-card">
+              $$h_a = 45{,}10\text{ kJ/kg}_{as}, \qquad \omega_a = 0{,}009859\text{ kg}_v/\text{kg}_{as}, \qquad v_a = 0{,}8548\text{ m}^3/\text{kg}_{as} \quad (\phi_a = 66{,}7\%).$$
+            </div>
+            <p>Caudal másico de aire seco ($\dot{V}_a = 15\,700\text{ m}^3/\text{h} = 4{,}361\text{ m}^3/\text{s}$):</p>
+            <div class="eq-card">
+              $$\dot{m}_{\text{air}} = \frac{\dot{V}_a}{v_a} = \frac{4{,}361\text{ m}^3/\text{s}}{0{,}8548\text{ m}^3/\text{kg}_{as}} = 5{,}102\text{ kg}_{as}/\text{s}.$$
+            </div>
+            <p>Balance de energía en la torre de refrigeración ($\dot{m}_{\text{refrig}}\,c\,(T_{13} - T_{14}) + \dot{m}_{\text{air}}(h_a - h_b) = 0$):</p>
+            <div class="eq-card">
+              $$h_b = h_a + \frac{\dot{m}_{\text{refrig}}\,c\,(T_{13} - T_{14})}{\dot{m}_{\text{air}}} = 45{,}10 + \frac{62{,}63\text{ kW}}{5{,}102\text{ kg}_{as}/\text{s}} = 57{,}38\text{ kJ/kg}_{as}.$$
+            </div>
+            <p>En el <strong>Bloque D9</strong>, intersectando la isoentálpica $h_b = 57{,}38\text{ kJ/kg}_{as}$ con la curva $\phi_b = 70\%$:</p>
+            <div class="eq-card">
+              $$T_b = \mathbf{23{,}84^\circ\text{C}}, \qquad \omega_b = 0{,}01314\text{ kg}_v/\text{kg}_{as}.$$
+            </div>
+            <p>Por balance de masa de agua en el aire húmedo, el caudal de agua evaporada es:</p>
+            <div class="eq-card">
+              $$\dot{m}_{\text{evap}} = \dot{m}_{\text{air}}\,(\omega_b - \omega_a) = 5{,}102\text{ kg}_{as}/\text{s}\cdot(0{,}01314 - 0{,}009859)\text{ kg}_v/\text{kg}_{as} = \mathbf{0{,}01674\text{ kg/s}}.$$
+            </div>
+
+            <div class="final-answer">
+              <strong>Verificación oficial Prob. 3:</strong> (1) Tabla completa y diagrama $P\text{-}h$; (2) $\text{COP} = 2{,}572$; (3) $\dot{m}_{\text{refrig}} = 0{,}7491\text{ kg/s}$; (4) $T_b = 23{,}84^\circ\text{C}$, $\dot{m}_{\text{evap}} = 0{,}01674\text{ kg/s}$ ✓
+            </div>
+
+            <div class="box-exam">
+              <strong>[OJO EN EL EXAMEN] — Criterio de signos y trampas típicas</strong>
+              <ul>
+                <li><strong>Doble caudal en el ciclo frigorífico:</strong> por el compresor $C_1$ circula $\dot{m} = \dot{m}_{\text{evap},1} + \dot{m}_{\text{evap},2} = 0{,}03627\text{ kg/s}$, mientras que por $C_2$ y el condensador circula $\dot{m}_{\text{cond}} = 0{,}04680\text{ kg/s}$ (mayor porque el depósito separador desrecalienta el vapor 2 evaporando parte del líquido 6).</li>
+                <li><strong>Nota sobre el balance de la cámara de mezclado:</strong> en el solucionario EES oficial (pág. 11) los subíndices aparecen intercambiados ($\dot{m}_1 h_{10} + \dot{m}_2 h_{12} \implies h_1 = 1435{,}71\text{ kJ/kg}$); el balance físico exacto ($\dot{m}_1 h_{12} + \dot{m}_2 h_{10}$) da $h_1 = 1431{,}99\text{ kJ/kg}$ (diferencia del $0{,}26\%$, $\text{COP} \approx 2{,}58$).</li>
+                <li><strong>Torre de refrigeración:</strong> el flujo volumétrico de aire húmedo ($15\,700\text{ m}^3/\text{h}$) siempre se divide por el <strong>volumen específico $v_a$ por kg de aire seco</strong> para obtener $\dot{m}_{\text{air}}$ en $\text{kg}_{as}/\text{s}$.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
