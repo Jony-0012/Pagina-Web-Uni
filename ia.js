@@ -1,6 +1,9 @@
 /**
  * Tutor IA con clave API de Gemini (Google AI Studio)
  * - Conexión directa desde el navegador (sin backend)
+ * - Selector de modelo Gemini guardado en localStorage
+ * - Soporte multimodal: capturas pegadas (Ctrl+V) o imágenes adjuntas (redimensionadas a <=1600px)
+ * - Botón flotante al seleccionar texto en los apuntes (incluyendo iframe del lector)
  * - Contexto automático desde catalog.json (tema abierto o búsqueda por palabras clave)
  * - Renderizado seguro: marked + DOMPurify + KaTeX
  * - Llamada a la IA desacoplada en preguntarGemini() para poder añadir puente local en el futuro
@@ -9,8 +12,37 @@
   "use strict";
 
   const STORAGE_API_KEY = "geminiApiKey";
-  const MODELO_GEMINI = "gemini-flash-latest";
+  const STORAGE_MODEL_KEY = "geminiModel";
+  const DEFAULT_MODEL = "gemini-flash-latest";
   const MAX_CONTEXT_CHARS = 200_000;
+  const MAX_IMAGE_DIM = 1600;
+  const MAX_QUOTE_CHARS = 3000;
+  const MIN_SELECTION_CHARS = 5;
+  const MAX_SELECTION_CHARS = 2000;
+
+  const GEMINI_MODELS = [
+    {
+      id: "gemini-flash-latest",
+      label: {
+        ca: "Gemini Flash (Equilibrat, recomanat)",
+        es: "Gemini Flash (Equilibrado, recomendado)",
+      },
+    },
+    {
+      id: "gemini-2.5-flash-lite",
+      label: {
+        ca: "Gemini Flash-Lite (Més ràpid, major quota)",
+        es: "Gemini Flash-Lite (Más rápido, mayor cuota)",
+      },
+    },
+    {
+      id: "gemini-2.5-pro",
+      label: {
+        ca: "Gemini Pro (Raonament complex, menor quota)",
+        es: "Gemini Pro (Razonamiento complejo, menor cuota)",
+      },
+    },
+  ];
 
   const SYSTEM_PROMPT =
     "Eres un tutor de ingeniería industrial (ETSEIB, UPC). Responde basándote en los " +
@@ -24,7 +56,7 @@
       fabLabel: "Tutor IA",
       fabAria: "Obrir el Tutor IA",
       panelTitle: "Tutor IA",
-      settingsBtnTitle: "Configurar clau API de Gemini",
+      settingsBtnTitle: "Configurar clau API i model de Gemini",
       clearChatTitle: "Netejar conversa",
       closeBtnTitle: "Tancar",
       statusConfigured: "Clau configurada",
@@ -41,13 +73,14 @@
       keySavedFeedback: "Clau guardada correctament.",
       keyDeletedFeedback: "Clau esborrada del navegador.",
       keyEmptyFeedback: "Introdueix una clau vàlida abans de guardar.",
+      modelLabel: "Model de Gemini",
       contextTopicPrefix: "Tema obert:",
       contextSubjectPrefix: "Assignatura:",
       contextAutoHint: "cerca automàtica",
       contextNone: "Sense assignatura seleccionada",
       welcomeTitle: "Hola! Soc el teu tutor d'apunts.",
       welcomeBody:
-        "Fes-me qualsevol pregunta sobre l'assignatura o el tema obert. Respondré en català o castellà segons com preguntis, amb fórmules i passos clars.",
+        "Fes-me qualsevol pregunta sobre l'assignatura o el tema obert, enganxa una captura amb Ctrl+V o selecciona text als apunts. Respondré en català o castellà segons com preguntis.",
       noKeyBanner:
         "Per començar, configura la teva clau gratuïta de Gemini a la secció superior.",
       noKeyActionError:
@@ -57,12 +90,20 @@
       basedOnNone: "Sense apunts associats",
       loadingWithTopic: (title) => `Consultant Gemini (${title})…`,
       loadingGeneral: "Consultant Gemini…",
-      inputPlaceholder: "Pregunta sobre els apunts… (Enter per enviar, Shift+Enter per salt de línia)",
+      inputPlaceholder: "Pregunta sobre els apunts o enganxa una captura (Ctrl+V)…",
       sendAria: "Enviar pregunta",
+      attachImageTitle: "Adjuntar imatge o captura",
+      removeImageAria: "Treure imatge adjunta",
+      imageReadyLabel: "Imatge adjunta",
+      defaultImagePrompt: "Explica aquesta imatge o resol el que hi apareix basant-te en els apunts.",
+      imageReadError: "No s'ha pogut llegir la imatge seleccionada.",
+      selectionBtnLabel: "✨ Preguntar a la IA",
+      quotePrefix: "Sobre:",
+      removeQuoteAria: "Descartar fragment seleccionat",
       errInvalidKey:
         "La clau API no és vàlida o no té permisos. Revisa-la a Google AI Studio i torna-la a guardar.",
       errQuota:
-        "S'ha esgotat la quota o el límit de peticions de la teva clau de Gemini. Espera uns segons o revisa els límits a Google AI Studio.",
+        "S'ha esgotat la quota o el límit de peticions de la teva clau de Gemini. Espera uns segons o prova amb Gemini Flash-Lite a la configuració.",
       errNetwork:
         "Error de xarxa en connectar amb l'API de Gemini. Comprova la teva connexió a internet.",
       errGeneric: (msg) => `No s'ha pogut obtenir resposta: ${msg}`,
@@ -72,7 +113,7 @@
       fabLabel: "Tutor IA",
       fabAria: "Abrir el Tutor IA",
       panelTitle: "Tutor IA",
-      settingsBtnTitle: "Configurar clave API de Gemini",
+      settingsBtnTitle: "Configurar clave API y modelo de Gemini",
       clearChatTitle: "Limpiar conversación",
       closeBtnTitle: "Cerrar",
       statusConfigured: "Clave configurada",
@@ -89,13 +130,14 @@
       keySavedFeedback: "Clave guardada correctamente.",
       keyDeletedFeedback: "Clave borrada del navegador.",
       keyEmptyFeedback: "Introduce una clave válida antes de guardar.",
+      modelLabel: "Modelo de Gemini",
       contextTopicPrefix: "Tema abierto:",
       contextSubjectPrefix: "Asignatura:",
       contextAutoHint: "búsqueda automática",
       contextNone: "Sin asignatura seleccionada",
       welcomeTitle: "¡Hola! Soy tu tutor de apuntes.",
       welcomeBody:
-        "Hazme cualquier pregunta sobre la asignatura o el tema abierto. Responderé en catalán o castellano según el idioma de tu pregunta, con fórmulas y pasos claros.",
+        "Hazme cualquier pregunta sobre la asignatura o el tema abierto, pega una captura con Ctrl+V o selecciona texto en los apuntes. Responderé en catalán o castellano según tu pregunta.",
       noKeyBanner:
         "Para empezar, configura tu clave gratuita de Gemini en la sección superior.",
       noKeyActionError:
@@ -105,12 +147,20 @@
       basedOnNone: "Sin apuntes asociados",
       loadingWithTopic: (title) => `Consultando Gemini (${title})…`,
       loadingGeneral: "Consultando Gemini…",
-      inputPlaceholder: "Pregunta sobre los apuntes… (Enter para enviar, Shift+Enter salto de línea)",
+      inputPlaceholder: "Pregunta sobre los apuntes o pega una captura (Ctrl+V)…",
       sendAria: "Enviar pregunta",
+      attachImageTitle: "Adjuntar imagen o captura",
+      removeImageAria: "Quitar imagen adjunta",
+      imageReadyLabel: "Imagen adjunta",
+      defaultImagePrompt: "Explica esta imagen o resuelve lo que aparece basándote en los apuntes.",
+      imageReadError: "No se pudo leer la imagen seleccionada.",
+      selectionBtnLabel: "✨ Preguntar a la IA",
+      quotePrefix: "Sobre:",
+      removeQuoteAria: "Descartar fragmento seleccionado",
       errInvalidKey:
         "La clave API no es válida o no tiene permisos. Revísala en Google AI Studio y vuelve a guardarla.",
       errQuota:
-        "Se ha agotado la cuota o el límite de peticiones de tu clave de Gemini. Espera unos segundos o revisa tus límites en Google AI Studio.",
+        "Se ha agotado la cuota o el límite de peticiones de tu clave de Gemini. Espera unos segundos o prueba con Gemini Flash-Lite en la configuración.",
       errNetwork:
         "Error de red al conectar con la API de Gemini. Comprueba tu conexión a internet.",
       errGeneric: (msg) => `No se pudo obtener respuesta: ${msg}`,
@@ -119,7 +169,7 @@
   };
 
   /* =========================================================================
-     A. GESTIÓN DE LA CLAVE API (localStorage con try/catch)
+     A. GESTIÓN DE LA CLAVE API Y DEL MODELO (localStorage con try/catch)
      ========================================================================= */
 
   function getApiKey() {
@@ -151,6 +201,28 @@
     } catch (_) {
       return false;
     }
+  }
+
+  function getSelectedModel() {
+    try {
+      const saved = (localStorage.getItem(STORAGE_MODEL_KEY) || "").trim();
+      if (saved && GEMINI_MODELS.some((m) => m.id === saved)) {
+        return saved;
+      }
+    } catch (_) {
+      // Ignorar
+    }
+    return DEFAULT_MODEL;
+  }
+
+  function setSelectedModel(modelId) {
+    const valid = GEMINI_MODELS.some((m) => m.id === modelId) ? modelId : DEFAULT_MODEL;
+    try {
+      localStorage.setItem(STORAGE_MODEL_KEY, valid);
+    } catch (_) {
+      // Ignorar
+    }
+    return valid;
   }
 
   /* =========================================================================
@@ -235,12 +307,96 @@
   }
 
   /* =========================================================================
-     C. LLAMADA A LA API DE GEMINI (DESACOPLADA)
+     C. PROCESAMIENTO DE IMÁGENES (FileReader + Canvas <= 1600px)
      ========================================================================= */
 
-  async function preguntarGemini(pregunta, contexto, clave) {
+  function leerYProcesarImagen(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type || !file.type.startsWith("image/")) {
+        reject(new Error("Archivo no es una imagen válida."));
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Error al leer la imagen."));
+      reader.onload = () => {
+        const originalDataUrl = String(reader.result || "");
+        const img = new Image();
+        img.onerror = () => reject(new Error("No se pudo decodificar la imagen."));
+        img.onload = () => {
+          const w = img.naturalWidth || img.width;
+          const h = img.naturalHeight || img.height;
+
+          if (w > MAX_IMAGE_DIM || h > MAX_IMAGE_DIM) {
+            const scale = Math.min(MAX_IMAGE_DIM / w, MAX_IMAGE_DIM / h);
+            const nw = Math.max(1, Math.round(w * scale));
+            const nh = Math.max(1, Math.round(h * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = nw;
+            canvas.height = nh;
+            const c2d = canvas.getContext("2d");
+            if (c2d) {
+              c2d.fillStyle = "#ffffff";
+              c2d.fillRect(0, 0, nw, nh);
+              c2d.drawImage(img, 0, 0, nw, nh);
+              const resizedDataUrl = canvas.toDataURL("image/jpeg", 0.85);
+              const base64 = resizedDataUrl.split(",")[1] || "";
+              resolve({
+                mimeType: "image/jpeg",
+                base64,
+                dataUrl: resizedDataUrl,
+                name: file.name || "captura.jpg",
+              });
+              return;
+            }
+          }
+
+          const match = originalDataUrl.match(/^data:([^;]+);base64,(.+)$/);
+          const mimeType = match ? match[1] : file.type || "image/png";
+          const base64 = match ? match[2] : originalDataUrl.split(",")[1] || "";
+          resolve({
+            mimeType,
+            base64,
+            dataUrl: originalDataUrl,
+            name: file.name || "captura.png",
+          });
+        };
+        img.src = originalDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* =========================================================================
+     D. LLAMADA A LA API DE GEMINI (DESACOPLADA Y MULTIMODAL)
+     ========================================================================= */
+
+  async function preguntarGemini(pregunta, contexto, clave, opciones = {}) {
+    const modelo = opciones.modelo || getSelectedModel();
+    const imagenAdjunta = opciones.imagenAdjunta || null;
+    const textoCitado = opciones.textoCitado || "";
+
+    const bloqueCita = textoCitado
+      ? `\n\nFRAGMENTO SELECCIONADO POR EL ESTUDIANTE:\n"""\n${textoCitado}\n"""`
+      : "";
+
+    const parts = [
+      {
+        text: `APUNTES:\n${contexto || "(Sin apuntes asociados)"}${bloqueCita}\n\nPREGUNTA:\n${pregunta}`,
+      },
+    ];
+
+    if (imagenAdjunta && imagenAdjunta.base64 && imagenAdjunta.mimeType) {
+      parts.push({
+        inlineData: {
+          mimeType: imagenAdjunta.mimeType,
+          data: imagenAdjunta.base64,
+        },
+      });
+    }
+
     const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODELO_GEMINI}:generateContent`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`,
       {
         method: "POST",
         headers: {
@@ -249,16 +405,7 @@
         },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  text: `APUNTES:\n${contexto || "(Sin apuntes asociados)"}\n\nPREGUNTA:\n${pregunta}`,
-                },
-              ],
-            },
-          ],
+          contents: [{ role: "user", parts }],
         }),
       }
     );
@@ -285,7 +432,7 @@
   }
 
   /* =========================================================================
-     D. RENDERIZADO SEGURO DE MARKDOWN + LATEX (marked + DOMPurify + KaTeX)
+     E. RENDERIZADO SEGURO DE MARKDOWN + LATEX (marked + DOMPurify + KaTeX)
      ========================================================================= */
 
   function escapeHtml(str) {
@@ -297,16 +444,10 @@
       .replace(/'/g, "&#39;");
   }
 
-  /**
-   * Protege bloques de matemáticas ($...$ y $$...$$) fuera de bloques de código
-   * antes de pasar el texto por marked, evitando que marked altere guiones bajos (_)
-   * o barras invertidas (\\). El resultado final pasa SIEMPRE por DOMPurify.sanitize.
-   */
   function renderMarkdownSeguro(container, markdownText) {
     const raw = String(markdownText || "");
 
     if (typeof window.marked === "undefined" || typeof window.DOMPurify === "undefined") {
-      // Fallback seguro sin innerHTML sin sanitizar
       container.textContent = raw;
       return;
     }
@@ -314,27 +455,29 @@
     const mathStore = [];
     const codeStore = [];
 
-    // 1. Proteger bloques de código cercados (```...```) y código inline (`...`)
     let protectedText = raw.replace(/```[\s\S]*?```|`[^`\n]+`/g, (match) => {
       const idx = codeStore.push(match) - 1;
       return `@@CODE_BLOCK_${idx}@@`;
     });
 
-    // 2. Proteger LaTeX en bloque ($$...$$) y en línea ($...$)
     protectedText = protectedText.replace(/\$\$[\s\S]+?\$\$/g, (match) => {
       const idx = mathStore.push(match) - 1;
       return `@@MATH_TOKEN_${idx}@@`;
     });
 
-    protectedText = protectedText.replace(/(^|[^\\$])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\$)/g, (match, prefix, inner) => {
-      const idx = mathStore.push(`$${inner}$`) - 1;
-      return `${prefix}@@MATH_TOKEN_${idx}@@`;
-    });
+    protectedText = protectedText.replace(
+      /(^|[^\\$])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\$)/g,
+      (match, prefix, inner) => {
+        const idx = mathStore.push(`$${inner}$`) - 1;
+        return `${prefix}@@MATH_TOKEN_${idx}@@`;
+      }
+    );
 
-    // 3. Restaurar bloques de código para que marked los formatee
-    protectedText = protectedText.replace(/@@CODE_BLOCK_(\d+)@@/g, (_, idx) => codeStore[Number(idx)]);
+    protectedText = protectedText.replace(
+      /@@CODE_BLOCK_(\d+)@@/g,
+      (_, idx) => codeStore[Number(idx)]
+    );
 
-    // 4. Convertir Markdown a HTML
     let parsedHtml = "";
     if (typeof window.marked.parse === "function") {
       parsedHtml = window.marked.parse(protectedText, { breaks: true, gfm: true });
@@ -344,19 +487,16 @@
       parsedHtml = escapeHtml(protectedText);
     }
 
-    // 5. Restaurar expresiones matemáticas escapadas en HTML antes de sanitizar
     parsedHtml = parsedHtml.replace(/@@MATH_TOKEN_(\d+)@@/g, (_, idx) => {
       return escapeHtml(mathStore[Number(idx)]);
     });
 
-    // 6. Sanitizar SIEMPRE con DOMPurify antes de insertar en el DOM
     const cleanHtml = window.DOMPurify.sanitize(parsedHtml, {
       USE_PROFILES: { html: true },
     });
 
     container.innerHTML = cleanHtml;
 
-    // 7. Renderizar fórmulas con KaTeX auto-render
     if (typeof window.renderMathInElement === "function") {
       window.renderMathInElement(container, {
         delimiters: [
@@ -369,7 +509,7 @@
   }
 
   /* =========================================================================
-     E. ESTADO E INTERFAZ DEL PANEL DE CHAT
+     F. ESTADO E INTERFAZ DEL PANEL DE CHAT
      ========================================================================= */
 
   const ctx = {
@@ -379,16 +519,23 @@
     accent: "#2563eb",
     temaAbierto: null,
     lang: "ca",
+    model: getSelectedModel(),
     isOpen: false,
     settingsOpen: false,
     isLoading: false,
-    messages: [], // { role: 'user'|'assistant'|'error', text, topicTitle, noTopic, needsKey }
+    imagenAdjunta: null, // { mimeType, base64, dataUrl, name }
+    textoCitado: "",
+    pendingSelectionText: "",
+    messages: [],
   };
 
   let rootEl = null;
   let fabEl = null;
   let panelEl = null;
+  let selectionBtnEl = null;
   let mounted = false;
+  let selectionTimer = null;
+  const attachedIframes = new WeakSet();
 
   function ui() {
     return UI_STRINGS[ctx.lang] || UI_STRINGS.ca;
@@ -418,7 +565,11 @@
     ) {
       return tr.errQuota;
     }
-    if (err instanceof TypeError || lower.includes("failed to fetch") || lower.includes("networkerror")) {
+    if (
+      err instanceof TypeError ||
+      lower.includes("failed to fetch") ||
+      lower.includes("networkerror")
+    ) {
       return tr.errNetwork;
     }
     return tr.errGeneric(msg || "Error");
@@ -492,34 +643,72 @@
             <button type="button" id="tutorIaDeleteKeyBtn" class="tutor-ia-btn tutor-ia-btn-danger"></button>
           </div>
           <p id="tutorIaKeyFeedback" class="tutor-ia-key-feedback" hidden></p>
+
+          <div class="tutor-ia-model-row">
+            <label for="ia-modelo" id="tutorIaModelLabel" class="tutor-ia-model-label"></label>
+            <select id="ia-modelo" class="tutor-ia-model-select"></select>
+          </div>
+
           <p id="tutorIaKeyNotice" class="tutor-ia-key-notice"></p>
         </section>
 
         <div id="tutorIaMessages" class="tutor-ia-messages" role="log" aria-live="polite"></div>
 
-        <form id="tutorIaForm" class="tutor-ia-form">
-          <textarea
-            id="tutorIaInput"
-            class="tutor-ia-textarea"
-            rows="2"
-            maxlength="4000"
-          ></textarea>
-          <button type="submit" id="tutorIaSendBtn" class="tutor-ia-send-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
-          </button>
-        </form>
+        <div class="tutor-ia-composer">
+          <div id="ia-cita-preview" class="tutor-ia-quote-preview" hidden>
+            <div class="tutor-ia-quote-body">
+              <span id="tutorIaQuotePrefix" class="tutor-ia-quote-prefix"></span>
+              <span id="tutorIaQuoteText" class="tutor-ia-quote-text"></span>
+            </div>
+            <button type="button" id="tutorIaQuoteClearBtn" class="tutor-ia-preview-close" aria-label="Remove quote">×</button>
+          </div>
+
+          <div id="ia-imagen-preview" class="tutor-ia-image-preview" hidden>
+            <img id="tutorIaImageThumb" class="tutor-ia-image-thumb" alt="" />
+            <span id="tutorIaImageLabel" class="tutor-ia-image-label"></span>
+            <button type="button" id="tutorIaImageClearBtn" class="tutor-ia-preview-close" aria-label="Remove image">×</button>
+          </div>
+
+          <form id="tutorIaForm" class="tutor-ia-form">
+            <input type="file" id="ia-imagen-input" accept="image/*" hidden />
+            <button type="button" id="tutorIaAttachBtn" class="tutor-ia-attach-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </button>
+            <textarea
+              id="ia-pregunta"
+              class="tutor-ia-textarea"
+              rows="2"
+              maxlength="4000"
+            ></textarea>
+            <button type="submit" id="tutorIaSendBtn" class="tutor-ia-send-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
       </aside>
     `;
 
     document.body.appendChild(rootEl);
 
+    selectionBtnEl = document.createElement("button");
+    selectionBtnEl.type = "button";
+    selectionBtnEl.id = "ia-btn-seleccion";
+    selectionBtnEl.className = "tutor-ia-selection-btn";
+    selectionBtnEl.hidden = true;
+    document.body.appendChild(selectionBtnEl);
+
     fabEl = document.getElementById("tutorIaFab");
     panelEl = document.getElementById("tutorIaPanel");
 
     bindPanelEvents();
+    bindSelectionEvents();
     syncAudioPlayerOffset();
     updateUI();
   }
@@ -553,8 +742,37 @@
       }
     });
 
+    document.getElementById("ia-modelo").addEventListener("change", (e) => {
+      ctx.model = setSelectedModel(e.target.value);
+    });
+
+    const attachBtn = document.getElementById("tutorIaAttachBtn");
+    const fileInput = document.getElementById("ia-imagen-input");
+    const imageClearBtn = document.getElementById("tutorIaImageClearBtn");
+    const quoteClearBtn = document.getElementById("tutorIaQuoteClearBtn");
+
+    attachBtn.addEventListener("click", () => {
+      if (ctx.isLoading) return;
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      await attachImageFile(file);
+      fileInput.value = "";
+    });
+
+    imageClearBtn.addEventListener("click", () => {
+      clearAttachedImage();
+    });
+
+    quoteClearBtn.addEventListener("click", () => {
+      clearQuote();
+    });
+
     const form = document.getElementById("tutorIaForm");
-    const textarea = document.getElementById("tutorIaInput");
+    const textarea = document.getElementById("ia-pregunta");
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -565,6 +783,21 @@
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
         handleSendQuestion();
+      }
+    });
+
+    textarea.addEventListener("paste", async (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          e.preventDefault();
+          const file = item.getAsFile();
+          if (file) {
+            await attachImageFile(file);
+          }
+          return;
+        }
       }
     });
 
@@ -582,17 +815,272 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && ctx.isOpen) {
-        close();
+      if (e.key === "Escape") {
+        hideSelectionButton();
+        if (ctx.isOpen) {
+          close();
+        }
       }
     });
 
-    // Observar el reproductor flotante de audio para no solaparse
     const audioPlayer = document.getElementById("floatingAudioPlayer");
     if (audioPlayer && typeof MutationObserver !== "undefined") {
       const mo = new MutationObserver(() => syncAudioPlayerOffset());
       mo.observe(audioPlayer, { attributes: true, attributeFilter: ["hidden", "class"] });
     }
+  }
+
+  /* =========================================================================
+     G. SELECCIÓN DE TEXTO EN LOS APUNTES (DOCUMENTO PRINCIPAL + IFRAME)
+     ========================================================================= */
+
+  function isNodeInsideTutorOrInput(node) {
+    if (!node) return false;
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el) return false;
+    if (el.closest("#tutorIaRoot, #ia-btn-seleccion")) return true;
+    const tag = (el.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || el.isContentEditable) return true;
+    return false;
+  }
+
+  function hideSelectionButton() {
+    if (!selectionBtnEl) return;
+    selectionBtnEl.hidden = true;
+    ctx.pendingSelectionText = "";
+  }
+
+  function showSelectionButtonAt(rect, text) {
+    if (!selectionBtnEl) return;
+    ctx.pendingSelectionText = text;
+    selectionBtnEl.textContent = ui().selectionBtnLabel;
+    selectionBtnEl.hidden = false;
+
+    const btnRect = selectionBtnEl.getBoundingClientRect();
+    const btnW = btnRect.width || 168;
+    const btnH = btnRect.height || 36;
+    const margin = 12;
+
+    let left = rect.left + rect.width / 2 - btnW / 2;
+    left = Math.max(margin, Math.min(left, window.innerWidth - btnW - margin));
+
+    let top = rect.top - btnH - 10;
+    if (top < margin) {
+      top = rect.bottom + 10;
+    }
+    top = Math.max(margin, Math.min(top, window.innerHeight - btnH - margin));
+
+    selectionBtnEl.style.left = `${Math.round(left)}px`;
+    selectionBtnEl.style.top = `${Math.round(top)}px`;
+  }
+
+  function evaluateSelectionInWindow(targetWin, iframeEl = null) {
+    if (!targetWin) return;
+    let sel = null;
+    try {
+      sel = targetWin.getSelection();
+    } catch (_) {
+      return;
+    }
+
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+      hideSelectionButton();
+      return;
+    }
+
+    if (!iframeEl) {
+      if (isNodeInsideTutorOrInput(sel.anchorNode) || isNodeInsideTutorOrInput(sel.focusNode)) {
+        hideSelectionButton();
+        return;
+      }
+      // Limitar la selección del documento principal al contenedor de apuntes (#appRoot)
+      const appRoot = document.getElementById("appRoot");
+      if (appRoot && !appRoot.contains(sel.anchorNode)) {
+        hideSelectionButton();
+        return;
+      }
+    }
+
+    const text = sel.toString().trim();
+    if (text.length < MIN_SELECTION_CHARS || text.length > MAX_SELECTION_CHARS) {
+      hideSelectionButton();
+      return;
+    }
+
+    const range = sel.getRangeAt(0);
+    let rect = range.getBoundingClientRect();
+    if (!rect || (rect.width === 0 && rect.height === 0)) {
+      const rects = range.getClientRects();
+      if (rects && rects.length > 0) {
+        rect = rects[0];
+      } else {
+        hideSelectionButton();
+        return;
+      }
+    }
+
+    if (iframeEl) {
+      const frameRect = iframeEl.getBoundingClientRect();
+      rect = {
+        left: frameRect.left + rect.left,
+        right: frameRect.left + rect.right,
+        top: frameRect.top + rect.top,
+        bottom: frameRect.top + rect.bottom,
+        width: rect.width,
+        height: rect.height,
+      };
+    }
+
+    showSelectionButtonAt(rect, text);
+  }
+
+  function scheduleSelectionCheck(targetWin, iframeEl = null) {
+    clearTimeout(selectionTimer);
+    selectionTimer = setTimeout(() => {
+      evaluateSelectionInWindow(targetWin, iframeEl);
+    }, 60);
+  }
+
+  function bindSelectionEvents() {
+    const protectSelectionBtn = (e) => {
+      clearTimeout(selectionTimer);
+      // Evitar perder la selección antes de procesar el clic
+      e.preventDefault();
+    };
+    selectionBtnEl.addEventListener("mousedown", protectSelectionBtn);
+    selectionBtnEl.addEventListener("pointerdown", () => clearTimeout(selectionTimer));
+
+    selectionBtnEl.addEventListener("click", () => {
+      const chosen = (ctx.pendingSelectionText || "").trim();
+      hideSelectionButton();
+      if (!chosen) return;
+
+      ctx.textoCitado = chosen.slice(0, MAX_QUOTE_CHARS);
+      renderQuotePreview();
+      open();
+      document.getElementById("ia-pregunta")?.focus();
+    });
+
+    document.addEventListener("mouseup", (e) => {
+      if (e.target && e.target.closest && e.target.closest("#ia-btn-seleccion")) return;
+      scheduleSelectionCheck(window, null);
+    });
+
+    document.addEventListener("keyup", () => {
+      scheduleSelectionCheck(window, null);
+    });
+
+    document.addEventListener("selectionchange", () => {
+      scheduleSelectionCheck(window, null);
+    });
+
+    document.addEventListener("mousedown", (e) => {
+      if (e.target && e.target.closest && e.target.closest("#ia-btn-seleccion")) return;
+      hideSelectionButton();
+    });
+
+    window.addEventListener("scroll", hideSelectionButton, { passive: true });
+    window.addEventListener("resize", hideSelectionButton, { passive: true });
+  }
+
+  function attachIframe(iframeEl) {
+    if (!iframeEl || attachedIframes.has(iframeEl)) return;
+    try {
+      const win = iframeEl.contentWindow;
+      const doc = iframeEl.contentDocument || win?.document;
+      if (!win || !doc) return;
+
+      attachedIframes.add(iframeEl);
+
+      doc.addEventListener("mouseup", () => scheduleSelectionCheck(win, iframeEl));
+      doc.addEventListener("keyup", () => scheduleSelectionCheck(win, iframeEl));
+      doc.addEventListener("selectionchange", () => scheduleSelectionCheck(win, iframeEl));
+      doc.addEventListener("mousedown", () => hideSelectionButton());
+      win.addEventListener("scroll", hideSelectionButton, { passive: true });
+    } catch (_) {
+      // Ignorar si el iframe no es accesible
+    }
+  }
+
+  /* =========================================================================
+     H. GESTIÓN DE IMAGEN ADJUNTA Y CITA
+     ========================================================================= */
+
+  async function attachImageFile(file) {
+    try {
+      ctx.imagenAdjunta = await leerYProcesarImagen(file);
+      renderImagePreview();
+      document.getElementById("ia-pregunta")?.focus();
+    } catch (_) {
+      ctx.messages.push({
+        role: "error",
+        text: ui().imageReadError,
+      });
+      renderMessages();
+    }
+  }
+
+  function clearAttachedImage() {
+    ctx.imagenAdjunta = null;
+    const fileInput = document.getElementById("ia-imagen-input");
+    if (fileInput) fileInput.value = "";
+    renderImagePreview();
+  }
+
+  function clearQuote() {
+    ctx.textoCitado = "";
+    renderQuotePreview();
+  }
+
+  function renderImagePreview() {
+    const wrap = document.getElementById("ia-imagen-preview");
+    const thumb = document.getElementById("tutorIaImageThumb");
+    const label = document.getElementById("tutorIaImageLabel");
+    if (!wrap || !thumb || !label) return;
+
+    if (ctx.imagenAdjunta) {
+      thumb.src = ctx.imagenAdjunta.dataUrl;
+      thumb.alt = ctx.imagenAdjunta.name || ui().imageReadyLabel;
+      label.textContent = ctx.imagenAdjunta.name || ui().imageReadyLabel;
+      wrap.hidden = false;
+    } else {
+      thumb.removeAttribute("src");
+      label.textContent = "";
+      wrap.hidden = true;
+    }
+  }
+
+  function renderQuotePreview() {
+    const wrap = document.getElementById("ia-cita-preview");
+    const prefix = document.getElementById("tutorIaQuotePrefix");
+    const textEl = document.getElementById("tutorIaQuoteText");
+    if (!wrap || !prefix || !textEl) return;
+
+    if (ctx.textoCitado) {
+      const compact = ctx.textoCitado.replace(/\s+/g, " ").trim();
+      const snippet = compact.length > 140 ? `${compact.slice(0, 140)}…` : compact;
+      prefix.textContent = ui().quotePrefix;
+      textEl.textContent = `«${snippet}»`;
+      wrap.hidden = false;
+    } else {
+      textEl.textContent = "";
+      wrap.hidden = true;
+    }
+  }
+
+  function renderModelSelect() {
+    const select = document.getElementById("ia-modelo");
+    const label = document.getElementById("tutorIaModelLabel");
+    if (!select) return;
+    if (label) label.textContent = ui().modelLabel;
+
+    select.innerHTML = GEMINI_MODELS.map(
+      (m) =>
+        `<option value="${escapeHtml(m.id)}" ${m.id === ctx.model ? "selected" : ""}>${escapeHtml(
+          m.label[ctx.lang] || m.label.es
+        )}</option>`
+    ).join("");
+    select.value = ctx.model;
   }
 
   function syncAudioPlayerOffset() {
@@ -626,7 +1114,7 @@
     setTimeout(() => {
       ctx.settingsOpen = false;
       renderSettingsState();
-      document.getElementById("tutorIaInput")?.focus();
+      document.getElementById("ia-pregunta")?.focus();
     }, 650);
   }
 
@@ -715,7 +1203,27 @@
       if (msg.role === "user") {
         const bubble = document.createElement("div");
         bubble.className = "tutor-ia-bubble";
-        bubble.textContent = msg.text;
+
+        if (msg.quote) {
+          const qBox = document.createElement("div");
+          qBox.className = "tutor-ia-user-quote";
+          const compact = msg.quote.replace(/\s+/g, " ").trim();
+          qBox.textContent = `«${compact.length > 140 ? `${compact.slice(0, 140)}…` : compact}»`;
+          bubble.appendChild(qBox);
+        }
+
+        if (msg.imageDataUrl) {
+          const img = document.createElement("img");
+          img.className = "tutor-ia-user-img";
+          img.src = msg.imageDataUrl;
+          img.alt = tr.imageReadyLabel;
+          bubble.appendChild(img);
+        }
+
+        const txt = document.createElement("div");
+        txt.textContent = msg.text;
+        bubble.appendChild(txt);
+
         item.appendChild(bubble);
       } else if (msg.role === "assistant") {
         const meta = document.createElement("div");
@@ -767,6 +1275,10 @@
     const tr = ui();
 
     rootEl.style.setProperty("--subject-accent", ctx.accent || "#2563eb");
+    if (selectionBtnEl) {
+      selectionBtnEl.style.setProperty("--subject-accent", ctx.accent || "#2563eb");
+      selectionBtnEl.textContent = tr.selectionBtnLabel;
+    }
 
     document.getElementById("tutorIaFabLabel").textContent = tr.fabLabel;
     fabEl.setAttribute("aria-label", tr.fabAria);
@@ -785,24 +1297,38 @@
     document.getElementById("tutorIaDeleteKeyBtn").textContent = tr.btnDeleteKey;
     document.getElementById("tutorIaKeyNotice").innerHTML = tr.keyNotice;
 
-    const inputEl = document.getElementById("tutorIaInput");
+    document.getElementById("tutorIaAttachBtn").title = tr.attachImageTitle;
+    document.getElementById("tutorIaAttachBtn").setAttribute("aria-label", tr.attachImageTitle);
+    document.getElementById("tutorIaImageClearBtn").setAttribute("aria-label", tr.removeImageAria);
+    document.getElementById("tutorIaQuoteClearBtn").setAttribute("aria-label", tr.removeQuoteAria);
+
+    const inputEl = document.getElementById("ia-pregunta");
     inputEl.placeholder = tr.inputPlaceholder;
     document.getElementById("tutorIaSendBtn").setAttribute("aria-label", tr.sendAria);
     document.getElementById("tutorIaSendBtn").disabled = ctx.isLoading;
+    document.getElementById("tutorIaAttachBtn").disabled = ctx.isLoading;
     inputEl.disabled = ctx.isLoading;
 
+    renderModelSelect();
     renderKeyStatus();
     renderSettingsState();
     renderContextBar();
+    renderImagePreview();
+    renderQuotePreview();
     renderMessages();
   }
 
   async function handleSendQuestion() {
     if (ctx.isLoading) return;
     const tr = ui();
-    const textarea = document.getElementById("tutorIaInput");
-    const pregunta = (textarea?.value || "").trim();
-    if (!pregunta) return;
+    const textarea = document.getElementById("ia-pregunta");
+    const rawPregunta = (textarea?.value || "").trim();
+    const imagenParaEnviar = ctx.imagenAdjunta;
+    const citaParaEnviar = ctx.textoCitado;
+
+    if (!rawPregunta && !imagenParaEnviar) return;
+
+    const pregunta = rawPregunta || tr.defaultImagePrompt;
 
     const clave = getApiKey();
     if (!clave) {
@@ -820,11 +1346,17 @@
 
     textarea.value = "";
     textarea.style.height = "auto";
-    ctx.messages.push({ role: "user", text: pregunta });
+    ctx.messages.push({
+      role: "user",
+      text: pregunta,
+      quote: citaParaEnviar || "",
+      imageDataUrl: imagenParaEnviar ? imagenParaEnviar.dataUrl : "",
+    });
 
+    const queryParaTema = citaParaEnviar ? `${pregunta} ${citaParaEnviar}` : pregunta;
     const tema =
       ctx.temaAbierto ??
-      elegirTema(temasConHtml(ctx.catalog, ctx.subjectId), pregunta);
+      elegirTema(temasConHtml(ctx.catalog, ctx.subjectId), queryParaTema);
 
     ctx.isLoading = true;
     ctx.loadingLabel = tema?.title
@@ -832,13 +1364,22 @@
       : tr.loadingGeneral;
 
     const sendBtn = document.getElementById("tutorIaSendBtn");
+    const attachBtn = document.getElementById("tutorIaAttachBtn");
     if (sendBtn) sendBtn.disabled = true;
+    if (attachBtn) attachBtn.disabled = true;
     textarea.disabled = true;
     renderMessages();
 
     try {
       const contexto = tema ? await textoDeTema(tema) : "";
-      const respuesta = await preguntarGemini(pregunta, contexto, clave);
+      const respuesta = await preguntarGemini(pregunta, contexto, clave, {
+        modelo: ctx.model,
+        imagenAdjunta: imagenParaEnviar,
+        textoCitado: citaParaEnviar,
+      });
+      // Limpiar imagen adjunta y cita tras envío exitoso
+      clearAttachedImage();
+      clearQuote();
       ctx.messages.push({
         role: "assistant",
         text: respuesta.trim() || tr.emptyResponse,
@@ -854,6 +1395,7 @@
       ctx.isLoading = false;
       ctx.loadingLabel = "";
       if (sendBtn) sendBtn.disabled = false;
+      if (attachBtn) attachBtn.disabled = false;
       textarea.disabled = false;
       renderMessages();
       textarea.focus();
@@ -874,7 +1416,7 @@
     if (!getApiKey()) {
       document.getElementById("tutorIaKeyInput")?.focus();
     } else {
-      document.getElementById("tutorIaInput")?.focus();
+      document.getElementById("ia-pregunta")?.focus();
     }
   }
 
@@ -902,17 +1444,21 @@
     if ("lang" in next && (next.lang === "ca" || next.lang === "es")) {
       ctx.lang = next.lang;
     }
+    hideSelectionButton();
     updateUI();
   }
 
   window.TutorIA = {
     setContext,
+    attachIframe,
     open,
     close,
     toggle,
     getApiKey,
     setApiKey,
     clearApiKey,
+    getSelectedModel,
+    setSelectedModel,
     preguntarGemini,
     normaliza,
     temasConHtml,

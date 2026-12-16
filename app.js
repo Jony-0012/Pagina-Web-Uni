@@ -2268,6 +2268,9 @@
     if (frame) {
       frame.addEventListener("load", () => {
         syncReaderIframeTheme();
+        if (window.TutorIA && typeof window.TutorIA.attachIframe === "function") {
+          window.TutorIA.attachIframe(frame);
+        }
       });
     }
 

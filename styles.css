@@ -3291,3 +3291,248 @@ body.is-reader-active .site-footer {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   TUTOR IA — SELECTOR DE MODELO, IMÁGENES MULTIMODALES Y SELECCIÓN DE TEXTO
+   ========================================================================== */
+.tutor-ia-model-row {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.tutor-ia-model-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tutor-ia-model-select {
+  width: 100%;
+  height: 34px;
+  padding: 0 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tutor-ia-model-select:focus {
+  outline: none;
+  border-color: var(--subject-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--subject-accent) 16%, transparent);
+}
+
+/* Compositor (cita + vista previa de imagen + formulario) */
+.tutor-ia-composer {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tutor-ia-composer .tutor-ia-form {
+  border-top: 0;
+}
+
+.tutor-ia-quote-preview,
+.tutor-ia-image-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin: 0.55rem 0.75rem 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.tutor-ia-quote-preview[hidden],
+.tutor-ia-image-preview[hidden] {
+  display: none;
+}
+
+.tutor-ia-quote-preview {
+  border-left: 3px solid var(--subject-accent);
+}
+
+.tutor-ia-quote-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  gap: 0.35rem;
+  align-items: baseline;
+  overflow: hidden;
+}
+
+.tutor-ia-quote-prefix {
+  font-weight: 700;
+  color: var(--subject-accent);
+  flex-shrink: 0;
+}
+
+.tutor-ia-quote-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-secondary);
+}
+
+.tutor-ia-image-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  flex-shrink: 0;
+}
+
+.tutor-ia-image-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.tutor-ia-preview-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.tutor-ia-preview-close:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.tutor-ia-attach-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.tutor-ia-attach-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tutor-ia-attach-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--subject-accent);
+  border-color: var(--subject-accent);
+}
+
+.tutor-ia-attach-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Cita e imagen dentro de la burbuja del usuario */
+.tutor-ia-user-quote {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  padding: 0.35rem 0.5rem;
+  margin-bottom: 0.45rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border-left: 2px solid rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.tutor-ia-user-img {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 9px;
+  margin-bottom: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Botón flotante al seleccionar texto en los apuntes */
+.tutor-ia-selection-btn {
+  position: fixed;
+  z-index: 260;
+  height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--subject-accent, #2563eb) 45%, transparent);
+  background: #111827;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform 0.12s ease, background-color 0.14s ease;
+  animation: tutorIaSelPop 0.14s ease;
+}
+
+.tutor-ia-selection-btn[hidden] {
+  display: none;
+}
+
+.tutor-ia-selection-btn:hover {
+  background: var(--subject-accent, #2563eb);
+  transform: translateY(-1px);
+}
+
+@keyframes tutorIaSelPop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-theme="dark"] .tutor-ia-selection-btn {
+  background: var(--subject-accent, #2563eb);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="dark"] .tutor-ia-selection-btn:hover {
+  filter: brightness(1.1);
+}
