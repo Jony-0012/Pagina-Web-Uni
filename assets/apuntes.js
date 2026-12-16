@@ -312,6 +312,12 @@
         toggleables.forEach(function (d) { d.open = allOpen; });
         updateLabel();
       });
+      toggleables.forEach(function (d) {
+        d.addEventListener("toggle", function () {
+          allOpen = Array.prototype.some.call(toggleables, function (item) { return item.open; });
+          updateLabel();
+        });
+      });
       actionsBox.appendChild(toggleBtn);
     }
 
@@ -336,6 +342,18 @@
     // 4. Resaltado de sección activa en la TOC
     var sections = document.querySelectorAll("main section[id], main .problem-card[id]");
     var tocLinks = document.querySelectorAll(".toc-list a[href^='#']");
+    tocLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        var href = link.getAttribute("href");
+        if (!href || href.length < 2) return;
+        var target = document.getElementById(href.slice(1));
+        if (!target) return;
+        var parentDetails = target.closest("details.solution-toggle");
+        if (parentDetails && !parentDetails.open) {
+          parentDetails.open = true;
+        }
+      });
+    });
     if ("IntersectionObserver" in window && sections.length && tocLinks.length) {
       var observer = new IntersectionObserver(
         function (entries) {
