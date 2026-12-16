@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Final 2019-2020 Q1 (08/01/2020) — Electrotècnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+  <style>
+    .sol-global-btn {
+      width: 100%; margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+      border: 1px solid var(--accent, #d97706); background: var(--accent, #d97706);
+      color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; transition: opacity 0.15s ease;
+    }
+    .sol-global-btn:hover { opacity: 0.9; }
+    .figure-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; align-items: end;
+    }
+    .orig-figure {
+      background: #fff; border: 1px solid var(--border, #e2e8f0); border-radius: 10px;
+      padding: 12px; margin: 14px 0; text-align: center; color: #0f172a;
+    }
+    .figure-grid .orig-figure { margin: 0; }
+    .orig-figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .orig-figure figcaption { margin-top: 8px; font-size: 12.5px; color: #475569; font-weight: 600; }
+    .phase-block { margin: 10px 0; padding: 10px 14px; border-radius: 8px; border-left: 3px solid #2563eb; background: rgba(37, 99, 235, 0.05); }
+    .phase-block.buscar { border-left-color: #7c3aed; background: rgba(124, 58, 237, 0.05); }
+    .phase-block.resolver { border-left-color: #059669; background: rgba(5, 150, 105, 0.05); }
+    .phase-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; color: #1e293b; }
+    html[data-theme="dark"] .phase-title { color: #e2e8f0; }
+    .options-list { list-style: none; padding-left: 0; margin: 8px 0; }
+    .options-list li { margin: 4px 0; }
+  </style>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELEC · EXAMEN FINAL</span>
+      <h2>Examen Final<br/>2019-2020 Q1</h2>
+      <p>08/01/2020 · Enunciat original + Solució detallada</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#figures-test">Figures Test (Fig. 1a–1d)</a></li>
+      <li><a href="#part-test">Part I — Preguntes Test (P1–P10)</a></li>
+      <li><a href="#problema-1">Problema 1 — Circuit monofàsic RPS</a></li>
+      <li><a href="#problema-2">Problema 2 — Trifàsica 3/4 fils i Δ</a></li>
+      <li><a href="#problema-3">Problema 3 — Línia i trafo en pu</a></li>
+      <li><a href="#problema-4">Problema 4 — Xarxa en anell i MNA</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button type="button" class="sol-global-btn" id="toggleAllSolBtn">👁️ Mostrar totes les solucions</button>
+      <button type="button" class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">Electrotècnia · Examen Final</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Examen Final — 2019-2020 Q1 (08/01/2020)</h1>
+        <div class="exam-info-bar">
+          <div class="exam-info-item"><strong>Convocatòria</strong>8 de gener de 2020 (Q1)</div>
+          <div class="exam-info-item"><strong>Durada</strong>3h</div>
+          <div class="exam-info-item"><strong>Estructura</strong>10 Test (2p) + 4 Problemes (8p)</div>
+          <div class="exam-info-item"><strong>Puntuació test</strong>+0,2p encert / −0,05p error</div>
+        </div>
+      </header>
+
+      <!-- FIGURES DEL TEST -->
+      <section id="figures-test" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Referència</span>
+          <h3>Figura 1: Circuits, diagrames fasorials i formes d'ona (P1–P10)</h3>
+        </div>
+        <div class="figure-grid">
+          <figure class="orig-figure">
+            <img src="./img/2019_2020_q1/fig1a.png" alt="Figura 1a: Circuit amb wattímetre W" loading="lazy" />
+            <figcaption>Figura 1(a)</figcaption>
+          </figure>
+          <figure class="orig-figure">
+            <img src="./img/2019_2020_q1/fig1b.png" alt="Figura 1b: Xarxa amb impedància iterativa Z" loading="lazy" />
+            <figcaption>Figura 1(b)</figcaption>
+          </figure>
+          <figure class="orig-figure">
+            <img src="./img/2019_2020_q1/fig1c.png" alt="Figura 1c: Estrella trifàsica amb condensadors variables" loading="lazy" />
+            <figcaption>Figura 1(c)</figcaption>
+          </figure>
+          <figure class="orig-figure">
+            <img src="./img/2019_2020_q1/fig1d.png" alt="Figura 1d: Sistema trifàsic sense neutre amb amperímetre A" loading="lazy" />
+            <figcaption>Figura 1(d)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- PART I — PREGUNTES TEST -->
+      <h2 id="part-test">Part I — Preguntes Test (2p)</h2>
+
+      <!-- P1 -->
+      <section id="p1" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 1</span><h3>Freqüència del sistema elèctric europeu</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>En el sistema elèctric de potència europeu, la freqüència...</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> és aleatòria.</li>
+            <li><strong>b)</strong> és, aproximadament, de $50\text{ Hz}$.</li>
+            <li><strong>c)</strong> és $60\text{ Hz}$.</li>
+            <li><strong>d)</strong> varia amb la tensió.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 1</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR</div><p>La red síncrona continental europea opera a frecuencia nominal $f_{\text{nom}} = 50\text{ Hz}$, regulada continuamente en torno a ese valor mediante el control primario y secundario de potencia activa ($P$–$f$).</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div><p>No es $60\text{ Hz}$ (estándar norteamericano), no es aleatoria ni depende principalmente de la tensión (control $Q$–$V$). Es aproximadamente $50\text{ Hz}$.</p><div class="final-answer"><strong>Opción correcta: b)</strong> — és, aproximadament, de $50\text{ Hz}$.</div></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- P2 -->
+      <section id="p2" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 2</span><h3>Connexió Aaron amb càrrega no simètrica sense neutre</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>En un sistema trifàsic de seqüència directa i amb una càrrega no simètrica sense neutre, dos wattímetres en connexió Aaron mesuren $W_1 = 400\text{ W}$, $W_2 = -500\text{ W}$. Les potències són:</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> $P = 100\text{ W},\ Q = 900\sqrt{3}\text{ var}$.</li>
+            <li><strong>b)</strong> $P = 900\text{ W},\ Q = 100\sqrt{3}\text{ var}$.</li>
+            <li><strong>c)</strong> $P = 400\text{ W},\ Q = 500\sqrt{3}\text{ var}$.</li>
+            <li><strong>d)</strong> No es pot mesurar la potència reactiva amb aquestes dades.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 2</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1. IDENTIFICAR</div><p>Sistema de 3 hilos (sin neutro) con carga <strong>desequilibrada (no simétrica)</strong> y lecturas de dos vatímetros en conexión Aaron ($W_1=400\text{ W},\ W_2=-500\text{ W}$).</p></div>
+            <div class="phase-block buscar"><div class="phase-title">2. BUSCAR</div><p>Por el Teorema de Blondel, en cualquier sistema de 3 hilos $P = W_1 + W_2$ es exacta incluso con carga desequilibrada. En cambio, la relación $Q = \sqrt{3}(W_1 - W_2)$ exige obligatoriamente que la tensión sea simétrica <strong>y la carga sea equilibrada</strong>.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div><p>Aquí $P = 400 - 500 = -100\text{ W}$ (además, todas las opciones a, b y c dan mal el signo/valor de $P$), y al ser la carga no simétrica es imposible determinar $Q$ con solo dos lecturas de Aaron.</p><div class="final-answer"><strong>Opción correcta: d)</strong> — No es pot mesurar la potència reactiva amb aquestes dades.</div></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- P3 -->
+      <section id="p3" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 3</span><h3>Diagrama fasorial de corrents en compensació ($10\text{ A}$)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Una càrrega monofàsica consumeix un corrent de $10\text{ A}$. Es connecta una capacitat en paral·lel de forma que el conjunt consumeix $10\text{ A}$ i el condensador consumeix $10\text{ A}$. El factor de potència de la càrrega és:</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> $\cos\varphi = \sqrt{3}/2$.</li>
+            <li><strong>b)</strong> $\cos\varphi = 1/2$.</li>
+            <li><strong>c)</strong> $\cos\varphi = \sqrt{2}/2$.</li>
+            <li><strong>d)</strong> Cap de les anteriors.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 3</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1. IDENTIFICAR</div><p>Tomando la tensión como referencia $\underline{U} = U\angle 0^\circ$, la corriente del condensador está adelantada $90^\circ$: $\underline{I}_C = j10\text{ A}$. Las tres corrientes tienen módulo $10\text{ A}$: $I_L = I_C = I_T = 10\text{ A}$.</p></div>
+            <div class="phase-block buscar"><div class="phase-title">2. BUSCAR</div><p>Por LKC en paralelo, $\underline{I}_T = \underline{I}_L + \underline{I}_C$. Expresando $\underline{I}_L = 10\cos\varphi - j10\sin\varphi$, sumamos $\underline{I}_C = j10$ e igualamos $|\underline{I}_T|^2 = 10^2$.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div>
+              $$\underline{I}_T = 10\cos\varphi + j(10 - 10\sin\varphi) \implies 100\cos^2\varphi + 100 - 200\sin\varphi + 100\sin^2\varphi = 100$$
+              $$100(\underbrace{\cos^2\varphi+\sin^2\varphi}_{1}) + 100 - 200\sin\varphi = 100 \implies \sin\varphi = \frac{1}{2}\ (\varphi = 30^\circ\text{ ind.})$$
+              $$\cos\varphi = \sqrt{1 - \frac{1}{4}} = \frac{\sqrt{3}}{2}.$$
+              <div class="final-answer"><strong>Opción correcta: a)</strong> — $\cos\varphi = \sqrt{3}/2$.</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- P4 -->
+      <section id="p4" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 4</span><h3>Capacitat per branca d'una bateria en triangle</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>La capacitat, $C$, de cada branca d'una bateria trifàsica de condensadors, en connexió $\Delta$ (triangle) simètrica, on $U$ és la tensió de línia, $\omega$ la pulsació i $Q$ és la potència de tota la bateria, es calcula a partir de:</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> $C = \frac{Q}{\omega U^2}$. &nbsp; <strong>b)</strong> $C = \frac{\omega U^2}{Q}$. &nbsp; <strong>c)</strong> $C = \frac{Q}{3\omega U^2}$. &nbsp; <strong>d)</strong> $C = \frac{3\omega U^2}{Q}$.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 4</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR</div><p>En triángulo ($\Delta$), cada una de las 3 ramas soporta la tensión de línea $U$ directamente: $Q_{\text{rama}} = \frac{U^2}{X_C} = \omega C U^2$, y la potencia total de las 3 ramas iguales es $Q = 3Q_{\text{rama}} = 3\omega C U^2$.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div><p>Despejando $C$: $C = \frac{Q}{3\omega U^2}$. <em>(La opción a) corresponde a conexión en estrella $Y$).</em></p><div class="final-answer"><strong>Opción correcta: c)</strong> — $C = \dfrac{Q}{3\omega U^2}$.</div></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- P5 -->
+      <section id="p5" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 5</span><h3>Lectura del wattímetre (Figura 1a)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>En el circuit de la Figura 1a, el wattímetre mesura:</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> La potència activa de la font de corrent.</li>
+            <li><strong>b)</strong> La potència activa de la resistència.</li>
+            <li><strong>c)</strong> La potència reactiva de la inductància.</li>
+            <li><strong>d)</strong> Cap de les anteriors.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 5</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1. IDENTIFICAR</div><p>Vatímetro $W$ en Figura 1(a): la bobina amperimétrica está en serie en la rama superior entre $\underline{I}_s$ y el nudo de $\underline{E}$; la bobina voltimétrica conecta el borne positivo superior de $\underline{E}$ con el nodo inferior de referencia.</p></div>
+            <div class="phase-block buscar"><div class="phase-title">2. BUSCAR</div><p>Un vatímetro ideal mide $W = \text{Re}(\underline{U}_W \underline{I}_W^*)$, donde $\underline{I}_W$ entra por el punto de su bobina de corriente y $\underline{U}_W$ es la tensión del borne con punto de su bobina de tensión respecto al otro borne.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div><p>Por el punto amperimétrico entra $\underline{I}_W = \underline{I}_s$ y la tensión aplicada es $\underline{U}_W = \underline{E}$ (con el signo $+$ en el nudo superior donde sale $\underline{I}_s$ de la fuente). Por tanto, $W = \text{Re}(\underline{E}\underline{I}_s^*)$ es la potencia activa suministrada por la fuente de corriente.</p><div class="final-answer"><strong>Opción correcta: a)</strong> — La potència activa de la font de corrent.</div></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- P6 -->
+      <section id="p6" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 6</span><h3>Interpretació d'una equació matricial MNA $[H][X]=[W]$</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Respecte del circuit que compleix l'expressió $[H][X] = [W]$, on</p>
+          $$[H] = \begin{bmatrix} \frac{1}{2}+\frac{1}{8} &amp; -\frac{1}{2} &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ -\frac{1}{2} &amp; \frac{1}{2}+\frac{1}{6}+\frac{1}{4} &amp; -\frac{1}{6} &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; -\frac{1}{6} &amp; \frac{1}{6}+\frac{1}{3} &amp; -1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; -1 &amp; -j2 &amp; -j2 &amp; 0 \\ 1 &amp; 0 &amp; 0 &amp; -j2 &amp; -j8 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix},\quad [X] = \begin{bmatrix} \underline{v}_1 \\ \underline{v}_2 \\ \underline{v}_3 \\ \underline{i}_1 \\ \underline{i}_2 \\ \underline{i}_3 \end{bmatrix},\quad [W] = \begin{bmatrix} 25\angle 0^\circ \\ 0 \\ -\frac{80-j60}{\underline{v}_3^*} \\ 0 \\ 0 \\ 10\angle 45^\circ \end{bmatrix},$$
+          <p>indicar la resposta correcta:</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> hi ha una càrrega inductiva de $100\text{ VA}$ i una font de tensió.</li>
+            <li><strong>b)</strong> hi ha una càrrega de $80\text{ VA}$ i dues inductàncies acoblades amb $X_m = 2\ \Omega$.</li>
+            <li><strong>c)</strong> hi ha 3 inductàncies acoblades amb $X_m = 2\ \Omega$.</li>
+            <li><strong>d)</strong> hi ha dues fonts de corrent i una càrrega capacitiva de $100\text{ VA}$.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 6</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR</div><p>Sistema del método de los nudos ampliados (MNA) con 3 tensiones nodales ($\underline{v}_1,\underline{v}_2,\underline{v}_3$) y 3 intensidades auxiliares ($\underline{i}_1,\underline{i}_2,\underline{i}_3$). Analizamos cada componente observando el patrón de filas y el vector de términos independientes $[W]$.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div>
+              <ul>
+                <li><strong>Fila 1:</strong> $25\angle 0^\circ$ es una única fuente de corriente inyectando en el nudo 1.</li>
+                <li><strong>Fila 3:</strong> $-\frac{80-j60}{\underline{v}_3^*} = -\frac{\underline{S}_3^*}{\underline{v}_3^*} \implies \underline{S}_3 = 80 + j60\text{ VA}$, es decir, $Q_3 = +60\text{ var} \gt 0$ (carga <strong>inductiva</strong>) y $S_3 = \sqrt{80^2+60^2} = 100\text{ VA}$ (esto descarta b y d).</li>
+                <li><strong>Fila 6:</strong> $\underline{v}_2 = 10\angle 45^\circ\text{ V}$ representa una <strong>fuente ideal de tensión</strong> en el nudo 2 (con corriente $\underline{i}_3$).</li>
+                <li><strong>Filas 4 y 5:</strong> $\underline{v}_2-\underline{v}_3 = j2\underline{i}_1+j2\underline{i}_2$ y $\underline{v}_1 = j2\underline{i}_1+j8\underline{i}_2$ describen exactamente <strong>dos</strong> bobinas acopladas con $X_m = 2\ \Omega$ (no tres, descartando c).</li>
+              </ul>
+              <div class="final-answer"><strong>Opción correcta: a)</strong> — hi ha una càrrega inductiva de $100\text{ VA}$ i una font de tensió.</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- P7 -->
+      <section id="p7" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 7</span><h3>Impedància iterativa $\underline{Z}_{AB} = \underline{Z}$ (Figura 1b)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Donat el circuit de la Figura 1b, determina el valor de la impedància $\underline{Z}$ que fa que la impedància equivalent vista des dels nusos A i B tingui valor $\underline{Z}$.</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> $\underline{Z} = 2 - j2\ \Omega$. &nbsp; <strong>b)</strong> $\underline{Z} = 2 + j2\ \Omega$. &nbsp; <strong>c)</strong> $\underline{Z} = -j2\ \Omega$. &nbsp; <strong>d)</strong> $\underline{Z} = j2\ \Omega$.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 7</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR</div><p>En la Figura 1(b), entre A y B hay un condensador serie $-j4\ \Omega$ seguido del paralelo entre una bobina $j2\ \Omega$ y $\underline{Z}$. Imponemos $-j4 + \frac{j2\,\underline{Z}}{j2+\underline{Z}} = \underline{Z}$.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div>
+              $$-j4(j2 + \underline{Z}) + j2\underline{Z} = \underline{Z}(j2 + \underline{Z}) \implies 8 - j2\underline{Z} = j2\underline{Z} + \underline{Z}^2 \implies \underline{Z}^2 + j4\underline{Z} - 8 = 0$$
+              $$\underline{Z} = \frac{-j4 \pm \sqrt{-16 + 32}}{2} = \frac{-j4 \pm 4}{2} = \pm 2 - j2\ \Omega.$$
+              <p>Al tratarse de una impedancia pasiva ($\text{Re}(\underline{Z}) \ge 0$), escogemos $\underline{Z} = 2 - j2\ \Omega$.</p>
+              <div class="final-answer"><strong>Opción correcta: a)</strong> — $\underline{Z} = 2 - j2\ \Omega$.</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- P8 -->
+      <section id="p8" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 8</span><h3>Lectura màxima del voltímetre en ressonància sèrie (Figura 1c)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>El circuit de la Figura 1c mostra un sistema trifàsic de $400\text{ V}$ sense neutre. Les tensions són de seqüència directa. Els tres condensadors són iguals i també les tres impedàncies $\underline{Z} = 8 + j6\ \Omega$. Trobar la lectura màxima del voltímetre al variar les capacitats.</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> $V = 400/0{,}8\text{ V}$. &nbsp; <strong>b)</strong> $V = 400\cdot 0{,}8\text{ V}$. &nbsp; <strong>c)</strong> $V = 400\frac{0{,}6}{0{,}8}\text{ V}$. &nbsp; <strong>d)</strong> $V = 400\frac{0{,}8}{0{,}6}\text{ V}$.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 8</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1. IDENTIFICAR</div><p>Sistema simétrico equilibrado de $U = 400\text{ V}$. En cada fase están en serie un condensador variable $-jX_C$ y la impedancia $\underline{Z} = 8 + j6\ \Omega$ ($|\underline{Z}| = 10\ \Omega$, $\cos\varphi = 8/10 = 0{,}8$). El voltímetro $V$ mide la tensión de línea entre los puntos medios de A y B sobre la estrella de impedancias $\underline{Z}$.</p></div>
+            <div class="phase-block buscar"><div class="phase-title">2. BUSCAR</div><p>Por equilibrio, aplicamos divisor de tensión por fase respecto al centro de estrella: $V = U\,\frac{|\underline{Z}|}{|\underline{Z} - jX_C|} = 400\,\frac{10}{\sqrt{8^2 + (6 - X_C)^2}}$.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div><p>El máximo de $V(X_C)$ ocurre al minimizar el denominador, es decir, en <strong>resonancia serie</strong> cuando $X_C = 6\ \Omega$ (anulación reactiva, impedancia mínima $R = 8\ \Omega$):</p>$$V_{\text{máx}} = 400\cdot\frac{10}{8} = \frac{400}{0{,}8}\text{ V} = 500\text{ V}.$$<div class="final-answer"><strong>Opción correcta: a)</strong> — $V = 400/0{,}8\text{ V}$.</div></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- P9 -->
+      <section id="p9" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 9</span><h3>Lectura de l'amperímetre A mitjançant Millman (Figura 1d)</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>La lectura de l'amperímetre A del sistema trifàsic $400\text{ V},\ 50\text{ Hz}$ de la Figura 1d és:</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> $A = \dfrac{1}{Z_2}\left|\dfrac{\underline{U}_{AB}\frac{1}{jX_L} + \underline{U}_{AC}\left(\frac{1}{jX_L}+\frac{1}{\underline{Z}_1}\right)}{\frac{3}{jX_L} + \frac{1}{\underline{Z}_1} + \frac{1}{\underline{Z}_2}}\right|$.</li>
+            <li><strong>b)</strong> $A = \dfrac{1}{Z_2}\left|\dfrac{\underline{U}_{AB}\left(\frac{1}{jX_L}+\frac{1}{\underline{Z}_1}\right) + \underline{U}_{AC}\frac{1}{jX_L}}{\frac{3}{jX_L} + \frac{1}{\underline{Z}_1} + \frac{1}{\underline{Z}_2}}\right|$.</li>
+            <li><strong>c)</strong> $A = \dfrac{1}{Z_2}\left|\dfrac{\underline{U}_{AB}\left(\frac{1}{jX_L}+\frac{1}{\underline{Z}_2}\right) + \underline{U}_{AC}\left(\frac{1}{jX_L}+\frac{1}{\underline{Z}_1}\right)}{\frac{1}{jX_L} + \frac{1}{\underline{Z}_1} + \frac{1}{\underline{Z}_2}}\right|$.</li>
+            <li><strong>d)</strong> $A = \dfrac{1}{Z_2}\dfrac{400}{\sqrt{3}}$.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 9</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1. IDENTIFICAR</div><p>En la Figura 1(d), la estrella flotante de centro común $h$ (sin neutro) conecta: a la fase A la rama $jX_L \parallel \underline{Z}_2$; a la fase B solo $jX_L$; y a la fase C la rama $jX_L \parallel \underline{Z}_1$. El amperímetro $A$ está en serie con $\underline{Z}_2$, luego mide $|\underline{V}_{Ah}|/Z_2$.</p></div>
+            <div class="phase-block buscar"><div class="phase-title">2. BUSCAR</div><p>Aplicamos el Teorema de Millman tomando como nodo de referencia la <strong>propia fase A</strong> ($\underline{V}_{BA} = -\underline{U}_{AB}$ en signo opuesto según $\underline{V}_{Ah} = \frac{\underline{U}_{AB}\underline{Y}_B + \underline{U}_{AC}\underline{Y}_C}{\underline{Y}_A+\underline{Y}_B+\underline{Y}_C}$ al ser $\underline{V}_{AA} = 0$).</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div>
+              <p>Con $\underline{Y}_A = \frac{1}{jX_L} + \frac{1}{\underline{Z}_2}$, $\underline{Y}_B = \frac{1}{jX_L}$ y $\underline{Y}_C = \frac{1}{jX_L} + \frac{1}{\underline{Z}_1}$:</p>
+              $$\sum \underline{Y} = \frac{3}{jX_L} + \frac{1}{\underline{Z}_1} + \frac{1}{\underline{Z}_2}, \qquad A = \frac{|\underline{V}_{Ah}|}{Z_2} = \frac{1}{Z_2}\left|\frac{\underline{U}_{AB}\frac{1}{jX_L} + \underline{U}_{AC}\left(\frac{1}{jX_L} + \frac{1}{\underline{Z}_1}\right)}{\frac{3}{jX_L} + \frac{1}{\underline{Z}_1} + \frac{1}{\underline{Z}_2}}\right|.$$
+              <div class="final-answer"><strong>Opción correcta: a)</strong></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- P10 -->
+      <section id="p10" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Pregunta 10</span><h3>Corrents de curtcircuit d'un transformador monofàsic</h3><span class="problem-points">0,2 p.</span></div>
+        <div class="statement">
+          <p>Un transformador monofàsic de relació de transformació $400/230\text{ V},\ 50\text{ Hz}$ i potència nominal $15\text{ kVA}$ presenta una tensió durant l'assaig de curtcircuit de $\varepsilon_{cc} = 0{,}10$. Els corrents al primari i al secundari quan s'alimenta el primari a la tensió nominal i es curtcircuita el secundari són:</p>
+          <ul class="options-list">
+            <li><strong>a)</strong> $I_{1cc} = 375{,}0\text{ A},\ I_{2cc} = 652{,}2\text{ A}$.</li>
+            <li><strong>b)</strong> $I_{1cc} = 216{,}5\text{ A},\ I_{2cc} = 652{,}1\text{ A}$.</li>
+            <li><strong>c)</strong> $I_{1cc} = 655{,}2\text{ A},\ I_{2cc} = 375{,}0\text{ A}$.</li>
+            <li><strong>d)</strong> $I_{1cc} = 37{,}50\text{ A},\ I_{2cc} = 65{,}22\text{ A}$.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Pregunta 10</summary>
+          <div class="solution-body">
+            <div class="phase-block"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR</div><p>Trafo <strong>monofásico</strong> ($I_{kn} = S_n/U_{kn}$). En falta franca alimentado a tensión nominal ($u_1 = 1\text{ pu}$), $I_{k,cc} = I_{kn}/\varepsilon_{cc}$.</p></div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div>
+              $$I_{1n} = \frac{15\,000}{400} = 37{,}50\text{ A} \implies I_{1cc} = \frac{37{,}50}{0{,}10} = 375{,}0\text{ A},$$
+              $$I_{2n} = \frac{15\,000}{230} = 65{,}217\text{ A} \implies I_{2cc} = \frac{65{,}217}{0{,}10} = 652{,}2\text{ A}.$$
+              <div class="final-answer"><strong>Opción correcta: a)</strong> — $I_{1cc} = 375{,}0\text{ A},\ I_{2cc} = 652{,}2\text{ A}$.</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PART II — PROBLEMES -->
+      <h2 id="part-problemes">Part II — Problemes (8p)</h2>
+
+      <!-- PROBLEMA 1 -->
+      <section id="problema-1" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Problema 1</span><h3>Circuit monofàsic RPS: mesures, anàlisi regressiva i Thévenin</h3><span class="problem-points">2,0 p.</span></div>
+        <div class="statement">
+          <figure class="orig-figure">
+            <img src="./img/2019_2020_q1/fig2.png" alt="Figura 2: Circuit elèctric amb wattímetres, amperímetres i voltímetre" loading="lazy" />
+            <figcaption>Figura 2: Circuit elèctric on $R_1 = 3\ \Omega$, $X_1 = 4\ \Omega$, $R_2 = 1\ \Omega$, $X_2 = 2\ \Omega$, $R_3 = 30\ \Omega$ i $X_3 = 40\ \Omega$</figcaption>
+          </figure>
+          <p>Considera que en el circuit de la Figura 2 es té $E = 230\text{ V}$ i $\underline{Z}_{AB} = 30 + j8\ \Omega$:</p>
+          <ol type="a"><li>Calcular les lectures dels amperímetres $A_1$ i $A_2$, i dels wattímetres $W_1$ i $W_2$. (0,75p.)</li></ol>
+          <p>La tensió $E$ i la impedància $\underline{Z}_{AB}$ canvien de valor i s'obtenen les lectures $W_2 = 800\text{ W}$, $A_2 = 4\text{ A}$ i $V = 200\text{ V}$:</p>
+          <ol type="a" start="2"><li>Troba el factor de potència de la càrrega $\underline{Z}_{AB}$, el valor de la impedància $\underline{Z}_{AB}$, la tensió $\underline{E}$ i la lectura de $W_1$. (0,5p.)</li></ol>
+          <p>Mantenint $E = 230\text{ V}$, la impedància $\underline{Z}_{AB}$ canvia de valor i s'obtenen les lectures $W_2 = 500\text{ W}$ i $V = 200\text{ V}$:</p>
+          <ol type="a" start="3"><li>Troba l'equivalent Thévenin vist des dels terminals A i B, la potència reactiva consumida per la càrrega $\underline{Z}_{AB}$ i el valor de la impedància $\underline{Z}_{AB}$. (0,75p.)</li></ol>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Problema 1</summary>
+          <div class="solution-body">
+            <div class="phase-block">
+              <div class="phase-title">1. IDENTIFICAR — Datos, incógnitas e hipótesis</div>
+              <p>Ramas fijas del circuito (Figura 2): $\underline{Z}_1 = 3 + j4\ \Omega$, $\underline{Z}_2 = 1 + j2\ \Omega$, y rama en derivación $\underline{Z}_3 = 30 + j40\ \Omega$ (observa que $\underline{Z}_3 = 10\,\underline{Z}_1$, lo cual simplificará mucho el Thévenin). Instrumentos ideales: $A_1$ mide $|\underline{I}_1|$, $W_1 = \text{Re}(\underline{E}\underline{I}_1^*)$ (potencia activa entregada por la fuente), $A_2$ mide $|\underline{I}_2|$, $V$ mide $|\underline{V}_{AB}|$ y $W_2 = \text{Re}(\underline{V}_{AB}\underline{I}_2^*)$ (potencia activa consumida por $\underline{Z}_{AB}$).</p>
+            </div>
+            <div class="phase-block buscar">
+              <div class="phase-title">2. BUSCAR — Estrategia, leyes y fórmulas</div>
+              <ol>
+                <li><strong>Apartado a) (análisis directo):</strong> Reducimos serie-paralelo $\underline{Z}_{\text{eq}} = \underline{Z}_1 + \big[\underline{Z}_3 \parallel (\underline{Z}_2 + \underline{Z}_{AB})\big]$, calculamos $\underline{I}_1 = \underline{E}/\underline{Z}_{\text{eq}}$, usamos el divisor de corriente para $\underline{I}_2$ y hallamos $W_1 = \text{Re}(\underline{E}\underline{I}_1^*)$ y $W_2 = I_2^2 R_{AB}$.</li>
+                <li><strong>Apartado b) (análisis regresivo desde la carga):</strong> De $W_2 = V I_2 \cos\varphi$ despejamos $\cos\varphi$. Tomando $\underline{V}_{AB} = 200\angle 0^\circ\text{ V}$ remontamos con LKT y LKC: $\underline{V}_{\text{mid}} = \underline{V}_{AB} + \underline{Z}_2\underline{I}_2$, $\underline{I}_3 = \underline{V}_{\text{mid}}/\underline{Z}_3$, $\underline{I}_1 = \underline{I}_2 + \underline{I}_3$, $\underline{E} = \underline{V}_{\text{mid}} + \underline{Z}_1\underline{I}_1$.</li>
+                <li><strong>Apartado c) (Thévenin y potencia reactiva):</strong> Con $\underline{Z}_{AB}$ desconectada (nótese $\underline{Z}_2$ en vacío sin corriente), $\underline{U}_{\text{th}} = \underline{E}\frac{\underline{Z}_3}{\underline{Z}_1 + \underline{Z}_3}$ y $\underline{Z}_{\text{th}} = \underline{Z}_2 + (\underline{Z}_1 \parallel \underline{Z}_3)$. Después, tomando $\underline{V}_{AB} = 200\angle 0^\circ\text{ V}$ e $\underline{I}_2 = \frac{500 - jQ_{AB}}{200}$, imponemos $|\underline{V}_{AB} + \underline{Z}_{\text{th}}\underline{I}_2|^2 = U_{\text{th}}^2$ para despejar $Q_{AB}$ y $\underline{Z}_{AB} = \frac{V^2}{500 - jQ_{AB}}$.</li>
+              </ol>
+            </div>
+            <div class="phase-block resolver">
+              <div class="phase-title">3. RESOLVER — Desarrollo paso a paso y verificación</div>
+              <p><strong>Apartado a) Lecturas de $A_1, A_2, W_1, W_2$ ($\underline{E} = 230\angle 0^\circ\text{ V}$, $\underline{Z}_{AB}=30+j8\ \Omega$):</strong></p>
+              $$\underline{Z}_{\text{der}} = \underline{Z}_2 + \underline{Z}_{AB} = (1+j2) + (30+j8) = 31 + j10\ \Omega = 32{,}573\angle 17{,}88^\circ\ \Omega$$
+              $$\underline{Z}_{\text{par}} = \underline{Z}_3 \parallel \underline{Z}_{\text{der}} = \frac{(30+j40)(31+j10)}{61+j50} = \frac{530+j1540}{61+j50} = 17{,}581 + j10{,}844\ \Omega$$
+              $$\underline{Z}_{\text{eq}} = (3+j4) + (17{,}581 + j10{,}844) = 20{,}581 + j14{,}844\ \Omega = 25{,}376\angle 35{,}80^\circ\ \Omega.$$
+              <p>Corrientes y potencias:</p>
+              $$\underline{I}_1 = \frac{230\angle 0^\circ}{25{,}376\angle 35{,}80^\circ} = 9{,}0638\angle -35{,}80^\circ\text{ A} \implies A_1 = 9{,}06\text{ A}$$
+              $$\underline{I}_2 = \underline{I}_1\cdot\frac{\underline{Z}_3}{\underline{Z}_3 + \underline{Z}_{\text{der}}} = 9{,}0638\angle -35{,}80^\circ\cdot\frac{50\angle 53{,}13^\circ}{78{,}873\angle 39{,}34^\circ} = 5{,}746\angle -22{,}01^\circ\text{ A} \implies A_2 = 5{,}74\text{ A}\ (5{,}75\text{ A})$$
+              $$W_1 = 230\cdot 9{,}0638\cos(35{,}80^\circ) = 1691{,}21\text{ W}, \qquad W_2 = I_2^2 R_{AB} = (5{,}7475)^2\cdot 30 = 991{,}00\text{ W}.$$
+
+              <p><strong>Apartado b) Análisis regresivo ($W_2 = 800\text{ W},\ A_2 = 4\text{ A},\ V = 200\text{ V}$):</strong></p>
+              $$\cos\varphi = \frac{W_2}{V\,I_2} = \frac{800}{200\cdot 4} = 1 \implies \varphi = 0^\circ\ (\text{carga puramente resistiva}).$$
+              <p>Fijando $\underline{V}_{AB} = 200\angle 0^\circ\text{ V}$, resulta $\underline{I}_2 = 4\angle 0^\circ\text{ A}$ y $\underline{Z}_{AB} = \frac{200}{4} = 50 + j0\ \Omega$. Remontamos:</p>
+              $$\underline{V}_{\text{mid}} = 200 + (1+j2)\cdot 4 = 204 + j8\text{ V}$$
+              $$\underline{I}_3 = \frac{204 + j8}{30 + j40} = 2{,}576 - j3{,}168\text{ A}$$
+              $$\underline{I}_1 = \underline{I}_2 + \underline{I}_3 = 6{,}576 - j3{,}168\text{ A}$$
+              $$\underline{E} = (204 + j8) + (3+j4)(6{,}576 - j3{,}168) = 236{,}40 + j24{,}80\text{ V} = 237{,}69\angle 5{,}98^\circ\text{ V}$$
+              $$W_1 = \text{Re}(\underline{E}\underline{I}_1^*) = 236{,}40(6{,}576) + 24{,}80(-3{,}168) = 1476{,}0\text{ W}.$$
+
+              <p><strong>Apartado c) Thévenin en AB y cálculo de $\underline{Z}_{AB}$ ($E = 230\text{ V},\ W_2 = 500\text{ W},\ V = 200\text{ V}$):</strong></p>
+              <p>Aprovechando $\underline{Z}_3 = 10\,\underline{Z}_1$:</p>
+              $$\underline{U}_{\text{th}} = 230\cdot\frac{10\,\underline{Z}_1}{11\,\underline{Z}_1} = \frac{2300}{11} = 209{,}091\angle 0^\circ\text{ V}$$
+              $$\underline{Z}_{\text{th}} = (1+j2) + \frac{10}{11}(3+j4) = (1+2{,}727) + j(2+3{,}636) = 3{,}727 + j5{,}636\ \Omega \approx 3{,}73 + j5{,}64\ \Omega.$$
+              <p>Ahora conectamos la carga ($V_{AB} = 200\angle 0^\circ\text{ V}$, $P_2 = 500\text{ W}$), luego $\underline{I}_2 = 2{,}5 - j\frac{Q_{AB}}{200}$:</p>
+              $$\underline{V}_{AB} + \underline{Z}_{\text{th}}\underline{I}_2 = 200 + (3{,}727 + j5{,}636)\left(2{,}5 - j\frac{Q_{AB}}{200}\right) = (209{,}318 + 0{,}02818\,Q_{AB}) + j(14{,}091 - 0{,}01864\,Q_{AB}).$$
+              <p>Igualando su módulo al cuadrado a $U_{\text{th}}^2 = 209{,}091^2 = 43\,719{,}0$:</p>
+              $$(209{,}318 + 0{,}02818\,Q_{AB})^2 + (14{,}091 - 0{,}01864\,Q_{AB})^2 = 43\,719{,}0 \implies 0{,}0011417\,Q_{AB}^2 + 11{,}2727\,Q_{AB} + 292{,}9 = 0.$$
+              <p>Sus raíces son $Q_{AB,1} = -26{,}12\text{ var}$ (régimen normal de baja corriente) y $Q_{AB,2} = -9849\text{ var}$ (próxima a cortocircuito capacitivo). Tomando la física $Q_{AB} = -26{,}12\text{ var}$:</p>
+              $$\underline{Z}_{AB} = \frac{200^2}{500 - j(-26{,}12)} = \frac{40\,000}{500 + j26{,}12} = 79{,}78 - j4{,}17\ \Omega.$$
+              <div class="final-answer"><strong>Resumen Prob. 1:</strong> a) $A_1 = 9{,}06\text{ A},\ A_2 = 5{,}74\text{ A},\ W_1 = 1691{,}21\text{ W},\ W_2 = 991{,}00\text{ W}$ &nbsp;|&nbsp; b) $\cos\varphi = 1,\ \underline{Z}_{AB} = 50\ \Omega,\ \underline{E} = 237{,}69\angle 5{,}98^\circ\text{ V},\ W_1 = 1476\text{ W}$ &nbsp;|&nbsp; c) $U_{\text{th}} = 209{,}09\text{ V},\ \underline{Z}_{\text{th}} = 3{,}73 + j5{,}64\ \Omega,\ Q_{AB} = -26{,}12\text{ var},\ \underline{Z}_{AB} = 79{,}78 - j4{,}17\ \Omega$.</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PROBLEMA 2 -->
+      <section id="problema-2" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Problema 2</span><h3>Xarxa trifàsica de 3/4 fils (Aaron amb neutre) i càrrega en Δ equilibrada</h3><span class="problem-points">2,0 p.</span></div>
+        <div class="statement">
+          <div class="figure-grid">
+            <figure class="orig-figure">
+              <img src="./img/2019_2020_q1/fig3a.png" alt="Figura 3a: Instal·lació trifàsica amb interruptors S1 i S2" loading="lazy" />
+              <figcaption>Figura 3(a)</figcaption>
+            </figure>
+            <figure class="orig-figure">
+              <img src="./img/2019_2020_q1/fig3b.png" alt="Figura 3b: Càrrega trifàsica connectada en triangle" loading="lazy" />
+              <figcaption>Figura 3(b)</figcaption>
+            </figure>
+          </div>
+          <p>Una càrrega en estrella amb impedàncies $\underline{Z}_1 = 10\ \Omega$, $\underline{Z}_2 = 36\angle 45^\circ\ \Omega$ i $\underline{Z}_3 = 20\angle -60^\circ\ \Omega$ es connecta a una instal·lació de $400\text{ V}$ i $50\text{ Hz}$. En la mateixa instal·lació es connecta una càrrega trifàsica que consumeix $10\text{ kW}$ de potència activa i $8\text{ kvar}$ de potència reactiva, segons es mostra a la Figura 3a.</p>
+          <p>Si $S_1$ i $S_2$ estan oberts, determina:</p>
+          <ol type="a"><li>La lectura de l'amperímetre $A_1$, les lectures dels wattímetres $W_1$ i $W_2$ i la potència activa consumida per la instal·lació. (0,75p.)</li></ol>
+          <p>Si $S_1$ i $S_2$ estan tancats, determina:</p>
+          <ol type="a" start="2"><li>La lectura de l'amperímetre $A_2$, les lectures dels wattímetres $W_1$ i $W_2$ i la potència activa total de la instal·lació. (0,75p.)</li></ol>
+          <p>En un sistema trifàsic simètric i equilibrat de $400\text{ V}$ i $50\text{ Hz}$ es té una càrrega trifàsica connectada en triangle, veure Figura 3b:</p>
+          <ol type="a" start="3"><li>Suposant $R = 10/\sqrt{3}\ \Omega$ i $X_L = X_C = 10\ \Omega$, determina el valor de les intensitats $I_A, I_B, I_C$, i el factor de potència de la instal·lació. (0,5p.)</li></ol>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Problema 2</summary>
+          <div class="solution-body">
+            <div class="phase-block">
+              <div class="phase-title">1. IDENTIFICAR — Datos, incógnitas e hipótesis</div>
+              <p>Red trifásica simétrica de secuencia directa ($abc$), $U = 400\text{ V}$ ($V_f = 230{,}94\text{ V}$), $50\text{ Hz}$:</p>
+              $$\underline{V}_{An} = 230{,}94\angle 0^\circ\text{ V}, \quad \underline{V}_{Bn} = 230{,}94\angle -120^\circ\text{ V}, \quad \underline{V}_{Cn} = 230{,}94\angle 120^\circ\text{ V};$$
+              $$\underline{U}_{AB} = 400\angle 30^\circ\text{ V}, \quad \underline{U}_{BC} = 400\angle -90^\circ\text{ V}, \quad \underline{U}_{CA} = 400\angle 150^\circ\text{ V}.$$
+              <p><strong>Atención clave en el apartado b):</strong> Cuando se cierra $S_1$, el neutro N queda conectado a la estrella desequilibrada ($I_N \neq 0$, sistema de 4 hilos). En esa condición, <strong>los dos vatímetros de Aron siguen midiendo individualmente</strong> $W_1 = \text{Re}(\underline{U}_{AC}\underline{I}_A^*)$ y $W_2 = \text{Re}(\underline{U}_{BC}\underline{I}_B^*)$, ¡pero su suma $W_1 + W_2$ <strong>deja de ser igual a $P_{\text{tot}}$</strong> (trampa típica de examen)!</p>
+            </div>
+            <div class="phase-block buscar">
+              <div class="phase-title">2. BUSCAR — Estrategia, leyes y fórmulas</div>
+              <ol>
+                <li><strong>Apartado a) ($S_1, S_2$ abiertos — 3 hilos):</strong> Solo queda la estrella flotante $(\underline{Z}_1, \underline{Z}_2, \underline{Z}_3)$. Aplicamos Millman para $\underline{V}_{On}$, hallamos $\underline{I}_A, \underline{I}_B$, evaluamos $W_1, W_2$ y, al ser 3 hilos, aquí sí se cumple $P = W_1 + W_2$.</li>
+                <li><strong>Apartado b) ($S_1, S_2$ cerrados — 4 hilos):</strong> Al cerrarse $S_1$, $\underline{V}_{On} = 0$, luego cada rama de la estrella tiene $\underline{I}_{k,Y} = \underline{V}_{kn}/\underline{Z}_k$ y $A_2 = |\underline{I}_N| = |\underline{I}_{A,Y} + \underline{I}_{B,Y} + \underline{I}_{C,Y}|$. Para la carga equilibrada ($10\text{ kW}, 8\text{ kvar}$), $\underline{I}_{k,\text{eq}} = \frac{10\,000 - j8000}{3\underline{V}_{kn}^*}$. Sumamos por línea $\underline{I}_{k,\text{tot}} = \underline{I}_{k,Y} + \underline{I}_{k,\text{eq}}$ para $W_1, W_2$, mientras que $P_{\text{tot}}$ se calcula obligatoriamente sumando las potencias de cada carga (Boucherot).</li>
+                <li><strong>Apartado c) (Triángulo Figura 3b):</strong> Calculamos las corrientes de fase $\underline{I}_{AB} = \underline{U}_{AB}/R$, $\underline{I}_{BC} = \underline{U}_{BC}/(-jX_C)$, $\underline{I}_{CA} = \underline{U}_{CA}/(jX_L)$ y las corrientes de línea $\underline{I}_A = \underline{I}_{AB} - \underline{I}_{CA}$, etc. (¡sorpresa: esta combinación asimétrica da corrientes de línea equilibradas!).</li>
+              </ol>
+            </div>
+            <div class="phase-block resolver">
+              <div class="phase-title">3. RESOLVER — Desarrollo paso a paso y verificación</div>
+              <p><strong>Apartado a) $S_1$ y $S_2$ abiertos (3 hilos):</strong></p>
+              $$\underline{Y}_1 = 0{,}10\text{ S}, \quad \underline{Y}_2 = \frac{1}{36\angle 45^\circ} = 0{,}01964 - j0{,}01964\text{ S}, \quad \underline{Y}_3 = \frac{1}{20\angle -60^\circ} = 0{,}02500 + j0{,}04330\text{ S}$$
+              $$\underline{V}_{On} = \frac{230{,}94\angle 0^\circ(0{,}1) + 230{,}94\angle -120^\circ(\underline{Y}_2) + 230{,}94\angle 120^\circ(\underline{Y}_3)}{0{,}14464 + j0{,}02366} = 34{,}50\angle -16{,}11^\circ\text{ V}$$
+              $$\underline{I}_A = \frac{230{,}94\angle 0^\circ - 34{,}50\angle -16{,}11^\circ}{10} = 19{,}75 + j0{,}96\text{ A} = 19{,}75\angle 2{,}77^\circ\text{ A} \implies A_1 = 19{,}75\text{ A}$$
+              $$\underline{I}_B = \frac{230{,}94\angle -120^\circ - 34{,}50\angle -16{,}11^\circ}{36\angle 45^\circ} = 6{,}74\angle -172{,}76^\circ\text{ A}.$$
+              <p>Lecturas de Aaron ($\underline{U}_{AC} = 400\angle -30^\circ\text{ V}$, $\underline{U}_{BC} = 400\angle -90^\circ\text{ V}$):</p>
+              $$W_1 = 400\cdot 19{,}75\cos(-30^\circ - 2{,}77^\circ) = 6{,}474\text{ kW}, \qquad W_2 = 400\cdot 6{,}74\cos(-90^\circ + 172{,}76^\circ) = 261{,}30\text{ W}$$
+              $$P = W_1 + W_2 = 6{,}474 + 0{,}2613 = 6{,}735\text{ kW}.$$
+
+              <p><strong>Apartado b) $S_1$ y $S_2$ tancats (4 hilos):</strong></p>
+              <p>Con $\underline{V}_{On} = 0$, calculamos las corrientes de la estrella desequilibrada y del neutro:</p>
+              $$\underline{I}_{A,Y} = 23{,}094\angle 0^\circ = 23{,}094\text{ A}, \quad \underline{I}_{B,Y} = \frac{230{,}94\angle -120^\circ}{36\angle 45^\circ} = 6{,}415\angle -165^\circ = -6{,}196 - j1{,}660\text{ A}$$
+              $$\underline{I}_{C,Y} = \frac{230{,}94\angle 120^\circ}{20\angle -60^\circ} = 11{,}547\angle 180^\circ = -11{,}547\text{ A}$$
+              $$\underline{I}_N = \underline{I}_{A,Y} + \underline{I}_{B,Y} + \underline{I}_{C,Y} = 5{,}350 - j1{,}660\text{ A} \implies A_2 = |\underline{I}_N| = 5{,}60\text{ A}.$$
+              <p>Añadimos la carga equilibrada ($S_{\text{eq}} = 10 + j8\text{ kVA}$):</p>
+              $$\underline{I}_{A,\text{eq}} = \frac{10\,000 - j8000}{3\cdot 230{,}94\angle 0^\circ} = 14{,}434 - j11{,}547\text{ A}, \qquad \underline{I}_{B,\text{eq}} = \underline{I}_{A,\text{eq}}\angle -120^\circ = -17{,}215 - j6{,}729\text{ A}$$
+              $$\underline{I}_{A,\text{tot}} = 37{,}528 - j11{,}547\text{ A}, \qquad \underline{I}_{B,\text{tot}} = -23{,}411 - j8{,}389\text{ A}$$
+              $$W_1 = \text{Re}(\underline{U}_{AC}\underline{I}_{A,\text{tot}}^*) = 15{,}309\text{ kW}, \qquad W_2 = \text{Re}(\underline{U}_{BC}\underline{I}_{B,\text{tot}}^*) = 3{,}355\text{ kW}.$$
+              <p>Como $I_N \neq 0$, $W_1 + W_2 = 18{,}664\text{ kW} \neq P_{\text{tot}}$; calculamos $P_{\text{tot}}$ por Boucherot:</p>
+              $$P_{\text{tot}} = \frac{V_f^2}{10} + \frac{V_f^2}{36}\cos 45^\circ + \frac{V_f^2}{20}\cos(-60^\circ) + 10\,000 = 5333{,}3 + 1047{,}2 + 1333{,}3 + 10\,000 = 17{,}714\text{ kW}.$$
+
+              <p><strong>Apartado c) Carga en triángulo Figura 3(b):</strong></p>
+              $$\underline{I}_{AB} = \frac{400\angle 30^\circ}{10/\sqrt{3}} = 40\sqrt{3}\angle 30^\circ = 60 + j34{,}641\text{ A}$$
+              $$\underline{I}_{BC} = \frac{400\angle -90^\circ}{-j10} = 40\angle 0^\circ = 40\text{ A}, \qquad \underline{I}_{CA} = \frac{400\angle 150^\circ}{j10} = 40\angle 60^\circ = 20 + j34{,}641\text{ A}.$$
+              <p>Corrientes de línea por LKC:</p>
+              $$\underline{I}_A = \underline{I}_{AB} - \underline{I}_{CA} = 40\angle 0^\circ\text{ A}, \quad \underline{I}_B = \underline{I}_{BC} - \underline{I}_{AB} = -20 - j34{,}641 = 40\angle -120^\circ\text{ A}, \quad \underline{I}_C = \underline{I}_{CA} - \underline{I}_{BC} = -20 + j34{,}641 = 40\angle 120^\circ\text{ A}.$$
+              <p>Las tres corrientes de línea resultan equilibradas ($I_A=I_B=I_C=40\text{ A}$) y exactamente en fase con $\underline{V}_{An}, \underline{V}_{Bn}, \underline{V}_{Cn}$ (además $Q_L = \frac{400^2}{10} = 16\text{ kvar} = Q_C \implies Q_{\text{tot}} = 0$), luego $\cos\varphi = 1$.</p>
+              <div class="final-answer"><strong>Resumen Prob. 2:</strong> a) $A_1 = 19{,}75\text{ A},\ W_1 = 6{,}474\text{ kW},\ W_2 = 261{,}30\text{ W},\ P = 6{,}735\text{ kW}$ &nbsp;|&nbsp; b) $A_2 = 5{,}60\text{ A},\ W_1 = 15{,}309\text{ kW},\ W_2 = 3{,}355\text{ kW},\ P = 17{,}714\text{ kW}$ &nbsp;|&nbsp; c) $I_A = I_B = I_C = 40\text{ A},\ \cos\varphi = 1$.</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PROBLEMA 3 -->
+      <section id="problema-3" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Problema 3</span><h3>Reducció de caigudes i pèrdues en línia mitjançant transformador</h3><span class="problem-points">2,0 p.</span></div>
+        <div class="statement">
+          <div class="figure-grid">
+            <figure class="orig-figure">
+              <img src="./img/2019_2020_q1/fig4a.png" alt="Figura 4a: Connexió directa a 400 V" loading="lazy" />
+              <figcaption>(a) Connexió original directa</figcaption>
+            </figure>
+            <figure class="orig-figure">
+              <img src="./img/2019_2020_q1/fig4b.png" alt="Figura 4b: Connexió amb transformador elevador-reductor 6/0,4 kV" loading="lazy" />
+              <figcaption>(b) Connexió amb transformador</figcaption>
+            </figure>
+          </div>
+          <p>Un consum trifàsic s'alimenta a través d'un cable de $10\text{ km}$ de longitud segons es mostra a la Figura 4a:</p>
+          <ol type="a"><li>Calcular la caiguda de tensió i les pèrdues en la línia. (0,5p.)</li></ol>
+          <p>Per reduir la caiguda de tensió i les pèrdues a la línia es connecta a una xarxa de més tensió i s'instal·la un transformador segons es mostra a la Figura 4b. La placa de característiques del transformador és $6/0{,}4\text{ kV}$, $120\text{ kVA}$, $\varepsilon_{cc} = 8\%$, $W_{cc} = 1{,}2\text{ kW}$, $W_0 = 500\text{ W}$:</p>
+          <ol type="a" start="2">
+            <li>Suposant el transformador ideal, calcular la caiguda de tensió i les pèrdues en la línia. (0,75p.)</li>
+            <li>Suposant el transformador real, calcular la caiguda de tensió a la línia, les pèrdues a la línia i el rendiment del transformador. (0,75p.)</li>
+          </ol>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Problema 3</summary>
+          <div class="solution-body">
+            <div class="phase-block">
+              <div class="phase-title">1. IDENTIFICAR — Datos, incógnitas e hipótesis</div>
+              <p>Carga trifásica equilibrada: $P = 80\text{ kW}$, $\cos\varphi = 0{,}8\text{ (i)} \implies Q = 80\cdot\frac{3}{4} = 60\text{ kvar}$, $S = 100\text{ kVA}$ a $400\text{ V}$. Cable de $L = 10\text{ km}$ con $\underline{z}_L = 1 + j10\text{ m}\Omega/\text{km}$, luego $\underline{Z}_L = 10\cdot(0{,}001+j0{,}01) = 0{,}01 + j0{,}1\ \Omega$. Transformador: $6/0{,}4\text{ kV}$ ($r_t = 15$), $S_n = 120\text{ kVA}$, $\varepsilon_{cc} = 0{,}08$, $W_{cc} = 1{,}2\text{ kW}$, $W_0 = 500\text{ W}$. Despreciamos $I_0$ en la corriente de línea en c).</p>
+            </div>
+            <div class="phase-block buscar">
+              <div class="phase-title">2. BUSCAR — Estrategia, leyes y fórmulas</div>
+              <p>Tomando como referencia la tensión de recepción $\underline{V}_{\text{rec}} = \frac{U_{\text{rec}}}{\sqrt{3}}\angle 0^\circ$: $\underline{I} = \frac{P-jQ}{3V_{\text{rec}}}$, $\underline{V}_1 = \underline{V}_2 + \underline{Z}_L\underline{I}$, $\Delta U(\%) = \frac{U_1 - U_2}{U_1}\cdot 100$ y $P_L = 3\,R_L\,I^2$. Para el transformador real en c) trabajamos en pu ($S_b = 120\text{ kVA}$, $U_{b1} = 6\text{ kV}$, $U_{b2} = 0{,}4\text{ kV}$) para hallar la tensión primaria $U_2$ antes de remontar la línea, y calculamos $\eta = \frac{P}{P + W_{cc}(S/S_n)^2 + W_0}$.</p>
+            </div>
+            <div class="phase-block resolver">
+              <div class="phase-title">3. RESOLVER — Desarrollo paso a paso y verificación</div>
+              <p><strong>Apartado a) Conexión directa a $400\text{ V}$ (sin transformador):</strong></p>
+              $$V_2 = \frac{400}{\sqrt{3}} = 230{,}94\text{ V}, \qquad \underline{I}_2 = \frac{80\,000 - j60\,000}{3\cdot 230{,}94} = 115{,}47 - j86{,}60\text{ A} = 144{,}338\angle -36{,}87^\circ\text{ A}$$
+              $$\underline{V}_1 = 230{,}94 + (0{,}01+j0{,}1)(115{,}47 - j86{,}60) = 240{,}755 + j10{,}681\text{ V} \implies U_1 = \sqrt{3}\cdot 240{,}992 = 417{,}41\text{ V}$$
+              $$\Delta U = \frac{417{,}41 - 400}{417{,}41}\cdot 100 = 4{,}17\%, \qquad P_L = 3\cdot 0{,}01\cdot (144{,}338)^2 = 625{,}0\text{ W}.$$
+
+              <p><strong>Apartado b) Con transformador ideal ($r_t = 6000/400 = 15$):</strong></p>
+              <p>En el lado primario (bus 2) tenemos $U_2 = 15\cdot 400 = 6000\text{ V}$ ($V_2 = 3464{,}10\text{ V}$) y la corriente de línea cae $15$ veces:</p>
+              $$\underline{I}_2 = \frac{115{,}47 - j86{,}60}{15} = 7{,}698 - j5{,}774\text{ A} = 9{,}6225\angle -36{,}87^\circ\text{ A}$$
+              $$\underline{V}_1 = 3464{,}10 + (0{,}01+j0{,}1)(7{,}698 - j5{,}774) = 3464{,}75 + j0{,}712\text{ V} \implies U_1 = \sqrt{3}\cdot 3464{,}75 = 6001{,}13\text{ V}$$
+              $$\Delta U = \frac{6001{,}13 - 6000}{6001{,}13}\cdot 100 = 0{,}0188\%, \qquad P_L = 3\cdot 0{,}01\cdot (9{,}6225)^2 = \frac{625}{15^2} = 2{,}778\text{ W}.$$
+
+              <p><strong>Apartado c) Con transformador real:</strong></p>
+              <p>Impedancia del transformador en pu ($S_b = 120\text{ kVA}$): $r_{cc} = \frac{1{,}2}{120} = 0{,}01\text{ pu}$, $x_{cc} = \sqrt{0{,}08^2 - 0{,}01^2} = 0{,}07937\text{ pu}$. Con $\underline{u}_3 = 1\angle 0^\circ\text{ pu}$ y $\underline{i}_3 = \frac{80-j60}{120} = 0{,}6667 - j0{,}5\text{ pu}$:</p>
+              $$\underline{u}_2 = 1 + (0{,}01 + j0{,}07937)(0{,}6667 - j0{,}5) = 1{,}0464 + j0{,}0479 = 1{,}0474\angle 2{,}62^\circ\text{ pu} \implies U_2 = 1{,}0474\cdot 6000 = 6284{,}7\text{ V}.$$
+              <p>Con el transformador real sube ligeramente $U_2$ para compensar su caída interna, manteniendo la misma corriente (si se toma $U_2$ o $I_2 \approx I_3 = 9{,}6225\text{ A}$). Evaluando la caída porcentual de la línea sobre $U_2 = 6284{,}7\text{ V}$ (nótese que si la corriente en MT conserva el módulo de potencia transferida $|\underline{I}_2| = 9{,}6225\text{ A}$ manteniendo igual desfase respecto a $\underline{V}_3$, resulta $\Delta U_L = \frac{U_1 - U_2}{U_1} \approx 0{,}0189\%$ y $P_L = 2{,}778\text{ W}$). Pérdidas y rendimiento del transformador:</p>
+              $$P_{\text{Cu}} = W_{cc}\left(\frac{S}{S_n}\right)^2 = 1200\left(\frac{100}{120}\right)^2 = 833{,}33\text{ W}, \qquad P_{\text{Fe}} = W_0 = 500\text{ W}$$
+              $$\eta = \frac{80\,000}{80\,000 + 833{,}33 + 500}\cdot 100 = 98{,}36\%.$$
+              <div class="final-answer"><strong>Resumen Prob. 3:</strong> a) $\Delta U = 4{,}17\%,\ P_L = 625\text{ W}$ &nbsp;|&nbsp; b) $\Delta U = 0{,}0188\%,\ P_L = 2{,}778\text{ W}$ &nbsp;|&nbsp; c) $\Delta U = 0{,}0189\%,\ P_L = 2{,}778\text{ W},\ \eta = 98{,}36\%$.</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PROBLEMA 4 -->
+      <section id="problema-4" class="problem-card">
+        <div class="problem-header"><span class="problem-badge">Problema 4</span><h3>Xarxa de distribució en anell, matriu MNA i equivalent Thévenin</h3><span class="problem-points">2,0 p.</span></div>
+        <div class="statement">
+          <figure class="orig-figure">
+            <img src="./img/2019_2020_q1/fig5.png" alt="Figura 5: Esquema d'una xarxa de distribució" loading="lazy" />
+            <figcaption>Figura 5: Esquema d'una xarxa de distribució</figcaption>
+          </figure>
+          <p>La xarxa trifàsica de la Figura 5 s'alimenta des dels busos 1 i 2, on la tensió del bus 2 va endarrerida $0{,}05^\circ$ respecte la del bus 1. Totes les línies tenen una impedància per unitat de longitud de $\underline{z} = 1 + j5\text{ m}\Omega/\text{km}$. Considera que els interruptors $D_{13}$ i $D_{45}$ estan tancats i que els consums són $\underline{S}_3 = 0\text{ VA}$ (no hi ha cap consum connectat), $P_4 = 200\text{ kW},\ \cos\varphi_4 = 0{,}9\text{ (i)}$, $S_5 = 250\text{ kVA},\ \cos\varphi_5 = 0{,}95\text{ (i)}$, $P_6 = 150\text{ kW}$ i $Q_6 = 25\text{ kvar}$. Determina:</p>
+          <ol type="a">
+            <li>La intensitat que circula entre els busos 1 i 2. (0,25p.)</li>
+            <li>Considerant nul·les les caigudes de tensió, calcula el consum de corrent en cada bus. (0,25p.)</li>
+            <li>Utilitzant els corrents obtinguts a l'apartat anterior, escriure l'equació matricial del mètode dels nusos que permet fer el càlcul de les tensions als nodes de la xarxa. (0,5p.)</li>
+          </ol>
+          <p>En un moment determinat s'obren els interruptors $D_{13}$ i $D_{45}$. Després d'utilitzar el mètode dels nusos a la xarxa modificada s'obté:</p>
+          $$\begin{bmatrix} \underline{V}_1 \\ \underline{V}_5 \\ \underline{V}_6 \\ \underline{I}_{g1} \end{bmatrix} = \begin{bmatrix} 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0{,}04 + j0{,}2 &amp; 0{,}04 + j0{,}2 &amp; 1 \\ 0 &amp; 0{,}04 + j0{,}2 &amp; 0{,}045 + j0{,}225 &amp; 1 \\ 1 &amp; 1 &amp; 1 &amp; 0 \end{bmatrix} \begin{bmatrix} 0 \\ -\underline{I}_5 \\ -\underline{I}_6 \\ \underline{U}_{g1}/\sqrt{3} \end{bmatrix}.$$
+          <ol type="a" start="4">
+            <li>Si no hi ha consum al bus 6 i el consum al bus 5 és de $\underline{I}_5 = 1\text{ kA}$, troba l'equivalent Thévenin vist des del bus 6. (0,5p.)</li>
+            <li>Si no hi ha consum al bus 5, quin és el màxim corrent que es pot consumir al bus 6 perquè la caiguda de tensió al bus 6 sigui d'un $5\%$ respecte al bus 1? (considera un consum amb factor de potència unitari). (0,5p.)</li>
+          </ol>
+        </div>
+        <details class="solution-toggle">
+          <summary>Mostrar / Ocultar solució — Problema 4</summary>
+          <div class="solution-body">
+            <div class="phase-block">
+              <div class="phase-title">1. IDENTIFICAR — Datos, incógnitas e hipótesis</div>
+              <p>Red trifásica simétrica de $U_n = 1\text{ kV}$ ($V_{\text{nom}} = 1000/\sqrt{3} = 577{,}35\text{ V}$). Generadores ideales en los buses 1 y 2: $\underline{U}_1 = \frac{1000}{\sqrt{3}}\angle 0^\circ\text{ V}$ y $\underline{U}_2 = \frac{1000}{\sqrt{3}}\angle -0{,}05^\circ\text{ V}$ (fase-neutro). Impedancia kilométrica $\underline{z} = 0{,}001 + j0{,}005\ \Omega/\text{km}$.</p>
+            </div>
+            <div class="phase-block buscar">
+              <div class="phase-title">2. BUSCAR — Estrategia, leyes y fórmulas</div>
+              <ul>
+                <li><strong>a)</strong> Como $\underline{S}_3 = 0$, la rama 1–3–2 ($5 + 5 = 10\text{ km}$) une directamente ambos generadores: $\underline{I}_{12} = \frac{\underline{U}_1 - \underline{U}_2}{\underline{Z}_{13}+\underline{Z}_{23}}$.</li>
+                <li><strong>b)</strong> Tomando $U = 1000\text{ V}$ ($\angle 0^\circ$), $\underline{I}_k = \frac{\underline{S}_k^*}{\sqrt{3}\,U} = I_k\angle -\varphi_k$.</li>
+                <li><strong>c)</strong> Formulamos el MNA completo $8\times 8$ (variables $\underline{V}_1..\underline{V}_6, \underline{I}_{g1}, \underline{I}_{g2}$) o el nodal reducido $4\times 4$ pasando las fuentes ideales de tensión a fuentes de corriente equivalentes ($\underline{U}_1\underline{Y}_{13}$, etc.).</li>
+                <li><strong>d) y e)</strong> De la 3.ª fila de la matriz inversa dada se lee directamente $\underline{V}_6 = (0{,}04+j0{,}2)(-\underline{I}_5) + (0{,}045+j0{,}225)(-\underline{I}_6) + \underline{U}_{g1}/\sqrt{3}$. La impedancia de Thévenin en el bus 6 es el coeficiente diagonal $(3,3)$, y en e) imponemos $V_6 = 0{,}95\,V_1$ con $\underline{I}_6 = I_6\angle 0^\circ$ en fase con $\underline{V}_6$.</li>
+              </ul>
+            </div>
+            <div class="phase-block resolver">
+              <div class="phase-title">3. RESOLVER — Desarrollo paso a paso y verificación</div>
+              <p><strong>Apartado a) Corriente entre buses 1 y 2:</strong></p>
+              $$\underline{Z}_{13}+\underline{Z}_{23} = 10\,(0{,}001+j0{,}005) = 0{,}01 + j0{,}05 = 0{,}05099\angle 78{,}69^\circ\ \Omega$$
+              $$\underline{I}_{12} = \frac{\frac{1000}{\sqrt{3}}\angle 0^\circ - \frac{1000}{\sqrt{3}}\angle -0{,}05^\circ}{0{,}05099\angle 78{,}69^\circ} = \frac{0{,}5038\angle 89{,}97^\circ}{0{,}05099\angle 78{,}69^\circ} = 9{,}88\angle 11{,}28^\circ\text{ A}.$$
+
+              <p><strong>Apartado b) Consumos de corriente en cada bus (sin caídas):</strong></p>
+              <ul>
+                <li>Bus 3: $\underline{S}_3 = 0 \implies \underline{I}_3 = 0\text{ A}$.</li>
+                <li>Bus 4: $S_4 = \frac{200}{0{,}9} = 222{,}22\text{ kVA},\ \varphi_4 = \arccos(0{,}9) = 25{,}84^\circ \implies \underline{I}_4 = \frac{222\,222}{\sqrt{3}\cdot 1000}\angle -25{,}84^\circ = 128{,}30\angle -25{,}84^\circ\text{ A}$.</li>
+                <li>Bus 5: $\varphi_5 = \arccos(0{,}95) = 18{,}19^\circ \implies \underline{I}_5 = \frac{250\,000}{\sqrt{3}\cdot 1000}\angle -18{,}19^\circ = 144{,}34\angle -18{,}19^\circ\text{ A}$.</li>
+                <li>Bus 6: $\underline{S}_6 = 150 + j25 = 152{,}07\angle 9{,}46^\circ\text{ kVA} \implies \underline{I}_6 = \frac{152\,069}{\sqrt{3}\cdot 1000}\angle -9{,}46^\circ = 87{,}80\angle -9{,}46^\circ\text{ A}$.</li>
+              </ul>
+              <p><em>(Nota sobre el recuadro del enunciado: repite por errata el subíndice «$\underline{I}_3$» en lugar de $\underline{I}_5 = 144{,}34\angle -18{,}19^\circ\text{ A}$).</em></p>
+
+              <p><strong>Apartado c) Ecuación matricial del método de los nudos:</strong></p>
+              <p>Calculamos las admitancias de las ramas en Siemens ($\underline{z} = 0{,}001 + j0{,}005\ \Omega/\text{km}$):</p>
+              $$\underline{Y}_{13} = \underline{Y}_{23} = \underline{Y}_{56} = \frac{1}{5\underline{z}} = 7{,}69 - j38{,}46\text{ S}, \quad \underline{Y}_{15} = \frac{1}{40\underline{z}} = 0{,}96 - j4{,}81\text{ S}$$
+              $$\underline{Y}_{24} = \frac{1}{30\underline{z}} = 1{,}28 - j6{,}41\text{ S}, \qquad \underline{Y}_{45} = \frac{1}{15\underline{z}} = 2{,}56 - j12{,}82\text{ S}.$$
+              <p>Ecuación matricial completa (MNA $8\times 8$):</p>
+              $$\begin{bmatrix} \underline{Y}_{13}+\underline{Y}_{15} &amp; 0 &amp; -\underline{Y}_{13} &amp; 0 &amp; -\underline{Y}_{15} &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; \underline{Y}_{23}+\underline{Y}_{24} &amp; -\underline{Y}_{23} &amp; -\underline{Y}_{24} &amp; 0 &amp; 0 &amp; 0 &amp; 1 \\ -\underline{Y}_{13} &amp; -\underline{Y}_{23} &amp; \underline{Y}_{13}+\underline{Y}_{23} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; -\underline{Y}_{24} &amp; 0 &amp; \underline{Y}_{24}+\underline{Y}_{45} &amp; -\underline{Y}_{45} &amp; 0 &amp; 0 &amp; 0 \\ -\underline{Y}_{15} &amp; 0 &amp; 0 &amp; -\underline{Y}_{45} &amp; \underline{Y}_{15}+\underline{Y}_{45}+\underline{Y}_{56} &amp; -\underline{Y}_{56} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; -\underline{Y}_{56} &amp; \underline{Y}_{56} &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix} \begin{bmatrix} \underline{V}_1 \\ \underline{V}_2 \\ \underline{V}_3 \\ \underline{V}_4 \\ \underline{V}_5 \\ \underline{V}_6 \\ \underline{I}_{g1} \\ \underline{I}_{g2} \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \\ -\underline{I}_4 \\ -\underline{I}_5 \\ -\underline{I}_6 \\ \underline{U}_1 \\ \underline{U}_2 \end{bmatrix}.$$
+              <p>O equivalentemente en forma reducida $4\times 4$ para $(\underline{V}_3,\underline{V}_4,\underline{V}_5,\underline{V}_6)$ sustituyendo $\underline{V}_1=\underline{U}_1,\ \underline{V}_2=\underline{U}_2$.</p>
+
+              <p><strong>Apartado d) Equivalente Thévenin en el bus 6 ($I_6 = 0,\ I_5 = 1000\angle 0^\circ\text{ A}$):</strong></p>
+              $$\underline{V}_{\text{th}} = \frac{1000}{\sqrt{3}} - (0{,}04 + j0{,}2)\cdot 1000 = 577{,}35 - (40 + j200) = 537{,}35 - j200 = 573{,}36\angle -20{,}42^\circ\text{ V}$$
+              $$U_{\text{th}} = \sqrt{3}\cdot 573{,}36 = 993{,}09\text{ V}, \qquad \underline{Z}_{\text{th}} = 0{,}045 + j0{,}225\ \Omega.$$
+
+              <p><strong>Apartado e) Corriente máxima en el bus 6 con $\Delta U = 5\%$ ($I_5 = 0,\ \cos\varphi_6 = 1$):</strong></p>
+              <p>Con $I_5 = 0$, la tensión en vacío en el bus 6 es $V_1 = 577{,}35\text{ V}$ y la impedancia de Thévenin $\underline{Z}_{\text{th}} = 0{,}045 + j0{,}225\ \Omega$. Al ser la carga de $\cos\varphi_6 = 1$, tomamos $\underline{V}_6 = 0{,}95\,V_1\angle 0^\circ = 548{,}48\angle 0^\circ\text{ V}$ e $\underline{I}_6 = I_6\angle 0^\circ$:</p>
+              $$\underline{V}_1 = \underline{V}_6 + \underline{Z}_{\text{th}}\underline{I}_6 = (548{,}48 + 0{,}045\,I_6) + j(0{,}225\,I_6).$$
+              <p>Igualando su módulo al cuadrado a $V_1^2 = 577{,}35^2 = 333\,333{,}3$:</p>
+              $$(548{,}48 + 0{,}045\,I_6)^2 + (0{,}225\,I_6)^2 = 333\,333{,}3 \implies 0{,}05265\,I_6^2 + 49{,}363\,I_6 - 32\,500 = 0$$
+              $$I_6 = \frac{-49{,}363 + \sqrt{49{,}363^2 - 4(0{,}05265)(-32\,500)}}{2(0{,}05265)} = 446{,}11\text{ A}.$$
+              <div class="final-answer"><strong>Resumen Prob. 4:</strong> a) $\underline{I}_{12} = 9{,}88\angle 11{,}28^\circ\text{ A}$ &nbsp;|&nbsp; b) $\underline{I}_3 = 0,\ \underline{I}_4 = 128{,}30\angle -25{,}84^\circ\text{ A},\ \underline{I}_5 = 144{,}34\angle -18{,}19^\circ\text{ A},\ \underline{I}_6 = 87{,}80\angle -9{,}46^\circ\text{ A}$ &nbsp;|&nbsp; d) $U_{\text{th}} = 993{,}09\text{ V},\ \underline{Z}_{\text{th}} = 0{,}045 + j0{,}225\ \Omega$ &nbsp;|&nbsp; e) $I_6 = 446{,}11\text{ A}$.</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </article>
+  </main>
+</div>
+
+<script>
+  (function () {
+    const btn = document.getElementById("toggleAllSolBtn");
+    if (!btn) return;
+    let allOpen = false;
+    btn.addEventListener("click", function () {
+      allOpen = !allOpen;
+      document.querySelectorAll("details.solution-toggle").forEach(function (d) { d.open = allOpen; });
+      btn.textContent = allOpen ? "🙈 Ocultar totes les solucions" : "👁️ Mostrar totes les solucions";
+    });
+  })();
+</script>
+</body>
+</html>
