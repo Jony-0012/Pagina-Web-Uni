@@ -13,8 +13,13 @@
 
   const STORAGE_API_KEY = "geminiApiKey";
   const STORAGE_MODEL_KEY = "geminiModel";
+  const STORAGE_PROVIDER_KEY = "iaProvider";
+  const STORAGE_LOCAL_TOKEN_KEY = "iaLocalToken";
   const STORAGE_WIDTH_KEY = "tutorIaPanelWidth";
   const STORAGE_USAGE_KEY = "tutorIaDailyUsage";
+  const PUENTE_URL = "http://127.0.0.1:8765";
+  const DEFAULT_PROVIDER = "gemini-api";
+  const PROVIDERS_VALIDOS = ["gemini-api", "local-agy", "local-claude"];
   const DEFAULT_PANEL_WIDTH = 420;
   const MIN_PANEL_WIDTH = 320;
   const DEFAULT_MODEL = "gemini-4-hydrogen";
@@ -104,6 +109,34 @@ Debes seguir estas reglas de forma estricta:
       closeBtnTitle: "Tancar",
       statusConfigured: "Clau configurada",
       statusMissing: "Sense configurar",
+      providerLabel: "Mode de connexió",
+      providerGemini: "API directa de Gemini (Google AI Studio)",
+      providerAgy: "Puente local: Antigravity CLI (agy)",
+      providerClaude: "Puente local: Claude Code CLI (claude)",
+      localSectionTitle: "Puente local (puente_ia.py)",
+      localDownloadLabel: "Descarregar puente_ia.py ↓",
+      localStatusChecking: "Comprovant puente_ia.py…",
+      localStatusOffline: "Puente local apagat o no accessible (127.0.0.1:8765)",
+      localStatusRefresh: "Comprovar",
+      localTokenPlaceholder: "Enganxa aquí el token de puente_ia.py",
+      localTokenSavedFeedback: "Token local guardat correctament.",
+      localTokenDeletedFeedback: "Token local esborrat del navegador.",
+      localTokenEmptyFeedback: "Introdueix un token vàlid abans de guardar.",
+      localGuideHtml:
+        "1. Tingues instal·lat Python 3.10+ i el CLI escollit (<code>agy login</code> o <code>claude</code>).<br>" +
+        "2. Executa <code>python puente_ia.py</code> en una terminal.<br>" +
+        "3. Enganxa el token mostrat a la consola aquí dalt.<br>" +
+        "4. Accepta el permís d'<b>accés a la xarxa local</b> si el navegador ho demana.",
+      noLocalTokenBanner:
+        "Per usar el puente local, executa puente_ia.py al teu ordinador i enganxa el token a la configuració.",
+      noLocalTokenActionError:
+        "Falta el token del puente local. Executa puente_ia.py i enganxa el token a la configuració superior.",
+      errLocalAuth:
+        "El token local és incorrecte. Copia el token que mostra puente_ia.py a la terminal i guarda'l a la configuració.",
+      errLocalOffline:
+        "No s'ha pogut connectar amb puente_ia.py a 127.0.0.1:8765. Comprova que estigui en execució i que hagis acceptat el permís de xarxa local.",
+      loadingLocalWithTopic: (motor, title) => `Consultant ${motor} local (${title})…`,
+      loadingLocalGeneral: (motor) => `Consultant ${motor} local…`,
       keySectionTitle: "Clau API de Gemini (Google AI Studio)",
       keyInstructions:
         "1. Obre Google AI Studio i crea una clau gratuïta.<br>2. Enganxa-la aquí sota i prem «Guardar».",
@@ -172,6 +205,34 @@ Debes seguir estas reglas de forma estricta:
       closeBtnTitle: "Cerrar",
       statusConfigured: "Clave configurada",
       statusMissing: "Sin configurar",
+      providerLabel: "Modo de conexión",
+      providerGemini: "API directa de Gemini (Google AI Studio)",
+      providerAgy: "Puente local: Antigravity CLI (agy)",
+      providerClaude: "Puente local: Claude Code CLI (claude)",
+      localSectionTitle: "Puente local (puente_ia.py)",
+      localDownloadLabel: "Descargar puente_ia.py ↓",
+      localStatusChecking: "Comprobando puente_ia.py…",
+      localStatusOffline: "Puente local apagado o inaccesible (127.0.0.1:8765)",
+      localStatusRefresh: "Comprobar",
+      localTokenPlaceholder: "Pega aquí el token de puente_ia.py",
+      localTokenSavedFeedback: "Token local guardado correctamente.",
+      localTokenDeletedFeedback: "Token local borrado del navegador.",
+      localTokenEmptyFeedback: "Introduce un token válido antes de guardar.",
+      localGuideHtml:
+        "1. Tener instalado Python 3.10+ y el CLI elegido (<code>agy login</code> o <code>claude</code>).<br>" +
+        "2. Ejecutar <code>python puente_ia.py</code> en una terminal.<br>" +
+        "3. Pegar el token mostrado en consola arriba.<br>" +
+        "4. Aceptar el permiso de <b>acceso a la red local</b> si el navegador lo solicita.",
+      noLocalTokenBanner:
+        "Para usar el puente local, ejecuta puente_ia.py en tu ordenador y pega el token en la configuración.",
+      noLocalTokenActionError:
+        "Falta el token del puente local. Ejecuta puente_ia.py y pega el token en la configuración superior.",
+      errLocalAuth:
+        "El token local es incorrecto. Copia el token que imprime puente_ia.py en la terminal y guárdalo en la configuración.",
+      errLocalOffline:
+        "No se pudo conectar con puente_ia.py en 127.0.0.1:8765. Comprueba que esté en ejecución y que hayas aceptado el permiso de red local.",
+      loadingLocalWithTopic: (motor, title) => `Consultando ${motor} local (${title})…`,
+      loadingLocalGeneral: (motor) => `Consultando ${motor} local…`,
       keySectionTitle: "Clave API de Gemini (Google AI Studio)",
       keyInstructions:
         "1. Abre Google AI Studio y crea una clave gratuita.<br>2. Pégala abajo y pulsa «Guardar».",
@@ -265,6 +326,74 @@ Debes seguir estas reglas de forma estricta:
     } catch (_) {
       return false;
     }
+  }
+
+  function getProvider() {
+    try {
+      const saved = (localStorage.getItem(STORAGE_PROVIDER_KEY) || "").trim();
+      if (saved && PROVIDERS_VALIDOS.includes(saved)) {
+        return saved;
+      }
+    } catch (_) {
+      // Ignorar
+    }
+    return DEFAULT_PROVIDER;
+  }
+
+  function setProvider(provider) {
+    const valid = PROVIDERS_VALIDOS.includes(provider) ? provider : DEFAULT_PROVIDER;
+    try {
+      localStorage.setItem(STORAGE_PROVIDER_KEY, valid);
+    } catch (_) {
+      // Ignorar
+    }
+    return valid;
+  }
+
+  function isLocalProvider(provider = ctx.provider) {
+    return provider === "local-agy" || provider === "local-claude";
+  }
+
+  function getLocalMotor(provider = ctx.provider) {
+    return provider === "local-claude" ? "claude" : "agy";
+  }
+
+  function getLocalToken() {
+    try {
+      return (localStorage.getItem(STORAGE_LOCAL_TOKEN_KEY) || "").trim();
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function setLocalToken(token) {
+    const clean = String(token || "").trim();
+    try {
+      if (clean) {
+        localStorage.setItem(STORAGE_LOCAL_TOKEN_KEY, clean);
+      } else {
+        localStorage.removeItem(STORAGE_LOCAL_TOKEN_KEY);
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function clearLocalToken() {
+    try {
+      localStorage.removeItem(STORAGE_LOCAL_TOKEN_KEY);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isProviderConfigured() {
+    if (isLocalProvider()) {
+      return Boolean(getLocalToken());
+    }
+    return Boolean(getApiKey());
   }
 
   function getSavedPanelWidth() {
@@ -940,6 +1069,69 @@ Debes seguir estas reglas de forma estricta:
     throw ultimoError || new Error("No se pudo conectar con Gemini.");
   }
 
+  async function estadoPuenteLocal() {
+    try {
+      const r = await fetch(`${PUENTE_URL}/estado`, { cache: "no-store" });
+      if (!r.ok) return null;
+      return await r.json(); // { ok: true, motores: { agy: bool, claude: bool } }
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function preguntarPuenteLocal({
+    motor,
+    pregunta,
+    contexto,
+    systemInstruction,
+    imagenAdjunta,
+    textoCitado,
+  }) {
+    const token = getLocalToken();
+    const preguntaFinal = textoCitado
+      ? `FRAGMENTO SELECCIONADO POR EL ESTUDIANTE:\n"""\n${textoCitado}\n"""\n\nPREGUNTA:\n${pregunta}`
+      : pregunta;
+
+    let r;
+    try {
+      r = await fetch(`${PUENTE_URL}/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Token": token,
+        },
+        body: JSON.stringify({
+          motor, // "agy" o "claude"
+          pregunta: preguntaFinal,
+          contexto,
+          systemInstruction,
+          imagenBase64: imagenAdjunta?.base64 ?? null,
+        }),
+      });
+    } catch (netErr) {
+      const err = new Error("LOCAL_BRIDGE_OFFLINE");
+      err.isLocalBridge = true;
+      err.isNetwork = true;
+      err.cause = netErr;
+      throw err;
+    }
+
+    let datos = null;
+    try {
+      datos = await r.json();
+    } catch (_) {
+      datos = null;
+    }
+
+    if (!r.ok) {
+      const err = new Error(datos?.error ?? `Error puente HTTP ${r.status}`);
+      err.status = r.status;
+      err.isLocalBridge = true;
+      throw err;
+    }
+    return datos?.respuesta ?? "";
+  }
+
   /* =========================================================================
      E. RENDERIZADO SEGURO DE MARKDOWN + LATEX (marked + DOMPurify + KaTeX)
      ========================================================================= */
@@ -1028,7 +1220,10 @@ Debes seguir estas reglas de forma estricta:
     accent: "#2563eb",
     temaAbierto: null,
     lang: "ca",
+    provider: getProvider(),
     model: getSelectedModel(),
+    localStatus: null, // null = no comprobado / offline, o { ok, motores: { agy, claude } }
+    localStatusChecking: false,
     isOpen: false,
     settingsOpen: false,
     isLoading: false,
@@ -1052,6 +1247,15 @@ Debes seguir estas reglas de forma estricta:
 
   function formatApiError(err) {
     const tr = ui();
+    if (err?.isLocalBridge) {
+      if (err.status === 401) {
+        return tr.errLocalAuth;
+      }
+      if (err.isNetwork || err instanceof TypeError) {
+        return tr.errLocalOffline;
+      }
+      return tr.errGeneric(err.message || "Error puente local");
+    }
     if (err?.isTimeout) {
       return tr.errTimeout;
     }
@@ -1158,18 +1362,43 @@ Debes seguir estas reglas de forma estricta:
         </div>
 
         <section id="tutorIaSettings" class="tutor-ia-settings" hidden>
-          <div class="tutor-ia-settings-head">
-            <strong id="tutorIaKeySectionTitle"></strong>
-            <a id="tutorIaKeyLink" class="tutor-ia-ext-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer"></a>
+          <div class="tutor-ia-provider-row">
+            <label for="tutorIaProviderSelect" id="tutorIaProviderLabel" class="tutor-ia-provider-label"></label>
+            <select id="tutorIaProviderSelect" class="tutor-ia-provider-select"></select>
           </div>
-          <p id="tutorIaKeyInstructions" class="tutor-ia-instructions"></p>
-          <div class="tutor-ia-key-form">
-            <input type="password" id="tutorIaKeyInput" class="tutor-ia-key-input" autocomplete="off" spellcheck="false" />
-            <button type="button" id="tutorIaSaveKeyBtn" class="tutor-ia-btn tutor-ia-btn-primary"></button>
-            <button type="button" id="tutorIaDeleteKeyBtn" class="tutor-ia-btn tutor-ia-btn-danger"></button>
+
+          <div id="tutorIaGeminiSettings" class="tutor-ia-provider-pane">
+            <div class="tutor-ia-settings-head">
+              <strong id="tutorIaKeySectionTitle"></strong>
+              <a id="tutorIaKeyLink" class="tutor-ia-ext-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <p id="tutorIaKeyInstructions" class="tutor-ia-instructions"></p>
+            <div class="tutor-ia-key-form">
+              <input type="password" id="tutorIaKeyInput" class="tutor-ia-key-input" autocomplete="off" spellcheck="false" />
+              <button type="button" id="tutorIaSaveKeyBtn" class="tutor-ia-btn tutor-ia-btn-primary"></button>
+              <button type="button" id="tutorIaDeleteKeyBtn" class="tutor-ia-btn tutor-ia-btn-danger"></button>
+            </div>
+            <p id="tutorIaKeyFeedback" class="tutor-ia-key-feedback" hidden></p>
+            <p id="tutorIaKeyNotice" class="tutor-ia-key-notice"></p>
           </div>
-          <p id="tutorIaKeyFeedback" class="tutor-ia-key-feedback" hidden></p>
-          <p id="tutorIaKeyNotice" class="tutor-ia-key-notice"></p>
+
+          <div id="tutorIaLocalSettings" class="tutor-ia-provider-pane" hidden>
+            <div class="tutor-ia-settings-head">
+              <strong id="tutorIaLocalSectionTitle"></strong>
+              <a id="tutorIaLocalDownloadLink" class="tutor-ia-ext-link" href="puente_ia.py" download="puente_ia.py"></a>
+            </div>
+            <div class="tutor-ia-local-status-row">
+              <span id="tutorIaLocalStatusPill" class="tutor-ia-local-status-pill"></span>
+              <button type="button" id="tutorIaLocalRefreshBtn" class="tutor-ia-btn tutor-ia-btn-sm"></button>
+            </div>
+            <div class="tutor-ia-key-form">
+              <input type="password" id="tutorIaLocalTokenInput" class="tutor-ia-key-input" autocomplete="off" spellcheck="false" />
+              <button type="button" id="tutorIaSaveLocalTokenBtn" class="tutor-ia-btn tutor-ia-btn-primary"></button>
+              <button type="button" id="tutorIaDeleteLocalTokenBtn" class="tutor-ia-btn tutor-ia-btn-danger"></button>
+            </div>
+            <p id="tutorIaLocalFeedback" class="tutor-ia-key-feedback" hidden></p>
+            <p id="tutorIaLocalGuide" class="tutor-ia-instructions tutor-ia-local-guide"></p>
+          </div>
         </section>
 
         <div id="tutorIaMessages" class="tutor-ia-messages" role="log" aria-live="polite"></div>
@@ -1316,7 +1545,36 @@ Debes seguir estas reglas de forma estricta:
       ctx.settingsOpen = !ctx.settingsOpen;
       renderSettingsState();
       if (ctx.settingsOpen) {
-        document.getElementById("tutorIaKeyInput").focus();
+        if (isLocalProvider()) {
+          refreshLocalBridgeStatus();
+          document.getElementById("tutorIaLocalTokenInput")?.focus();
+        } else {
+          document.getElementById("tutorIaKeyInput")?.focus();
+        }
+      }
+    });
+
+    document.getElementById("tutorIaProviderSelect").addEventListener("change", (e) => {
+      ctx.provider = setProvider(e.target.value);
+      renderProviderSettings();
+      renderKeyStatus();
+      renderMessages();
+      if (isLocalProvider()) {
+        refreshLocalBridgeStatus();
+      }
+    });
+
+    document.getElementById("tutorIaLocalRefreshBtn").addEventListener("click", () => {
+      refreshLocalBridgeStatus();
+    });
+
+    document.getElementById("tutorIaSaveLocalTokenBtn").addEventListener("click", handleSaveLocalToken);
+    document.getElementById("tutorIaDeleteLocalTokenBtn").addEventListener("click", handleDeleteLocalToken);
+
+    document.getElementById("tutorIaLocalTokenInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleSaveLocalToken();
       }
     });
 
@@ -1405,7 +1663,12 @@ Debes seguir estas reglas de forma estricta:
       if (e.target.closest("[data-open-ia-settings]")) {
         ctx.settingsOpen = true;
         renderSettingsState();
-        document.getElementById("tutorIaKeyInput").focus();
+        if (isLocalProvider()) {
+          refreshLocalBridgeStatus();
+          document.getElementById("tutorIaLocalTokenInput")?.focus();
+        } else {
+          document.getElementById("tutorIaKeyInput")?.focus();
+        }
       }
     });
 
@@ -1756,25 +2019,145 @@ Debes seguir estas reglas de forma estricta:
     renderMessages();
   }
 
+  function showLocalFeedback(text, isError = false) {
+    const el = document.getElementById("tutorIaLocalFeedback");
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle("is-error", Boolean(isError));
+    el.hidden = false;
+  }
+
+  function handleSaveLocalToken() {
+    const tr = ui();
+    const input = document.getElementById("tutorIaLocalTokenInput");
+    const val = (input?.value || "").trim();
+    if (!val) {
+      showLocalFeedback(tr.localTokenEmptyFeedback, true);
+      return;
+    }
+    setLocalToken(val);
+    input.value = "";
+    showLocalFeedback(tr.localTokenSavedFeedback, false);
+    renderKeyStatus();
+    renderMessages();
+    setTimeout(() => {
+      ctx.settingsOpen = false;
+      renderSettingsState();
+      document.getElementById("ia-pregunta")?.focus();
+    }, 650);
+  }
+
+  function handleDeleteLocalToken() {
+    const tr = ui();
+    clearLocalToken();
+    const input = document.getElementById("tutorIaLocalTokenInput");
+    if (input) input.value = "";
+    showLocalFeedback(tr.localTokenDeletedFeedback, false);
+    renderKeyStatus();
+    renderMessages();
+  }
+
+  async function refreshLocalBridgeStatus() {
+    ctx.localStatusChecking = true;
+    renderLocalBridgeStatus();
+    const res = await estadoPuenteLocal();
+    ctx.localStatusChecking = false;
+    ctx.localStatus = res && res.ok ? res : null;
+    renderLocalBridgeStatus();
+  }
+
+  function renderLocalBridgeStatus() {
+    const pill = document.getElementById("tutorIaLocalStatusPill");
+    if (!pill) return;
+    const tr = ui();
+
+    pill.classList.remove("is-online", "is-offline", "is-warn");
+
+    if (ctx.localStatusChecking) {
+      pill.textContent = tr.localStatusChecking;
+      return;
+    }
+
+    if (!ctx.localStatus || !ctx.localStatus.ok) {
+      pill.classList.add("is-offline");
+      pill.textContent = tr.localStatusOffline;
+      return;
+    }
+
+    const motores = ctx.localStatus.motores || {};
+    const agyOk = Boolean(motores.agy || ctx.localStatus.agy);
+    const claudeOk = Boolean(motores.claude);
+    const activos = [];
+    if (agyOk) activos.push("agy");
+    if (claudeOk) activos.push("claude");
+
+    const motorActual = getLocalMotor();
+    const motorActualOk = motorActual === "claude" ? claudeOk : agyOk;
+
+    if (activos.length === 0) {
+      pill.classList.add("is-warn");
+      pill.textContent = "puente_ia.py OK · sin CLI detectado (agy/claude)";
+    } else if (!motorActualOk) {
+      pill.classList.add("is-warn");
+      pill.textContent = `puente_ia.py OK · activo: ${activos.join(", ")} (${motorActual} no detectado)`;
+    } else {
+      pill.classList.add("is-online");
+      pill.textContent = `puente_ia.py OK · CLI activo: ${activos.join(" + ")}`;
+    }
+  }
+
+  function renderProviderSettings() {
+    const select = document.getElementById("tutorIaProviderSelect");
+    const geminiPane = document.getElementById("tutorIaGeminiSettings");
+    const localPane = document.getElementById("tutorIaLocalSettings");
+    const tr = ui();
+
+    if (select) {
+      select.innerHTML = [
+        { id: "gemini-api", label: tr.providerGemini },
+        { id: "local-agy", label: tr.providerAgy },
+        { id: "local-claude", label: tr.providerClaude },
+      ]
+        .map(
+          (p) =>
+            `<option value="${escapeHtml(p.id)}" ${p.id === ctx.provider ? "selected" : ""}>${escapeHtml(
+              p.label
+            )}</option>`
+        )
+        .join("");
+      select.value = ctx.provider;
+    }
+
+    const local = isLocalProvider();
+    if (geminiPane) geminiPane.hidden = local;
+    if (localPane) localPane.hidden = !local;
+    renderLocalBridgeStatus();
+  }
+
   function renderKeyStatus() {
     const tr = ui();
+    const configured = isProviderConfigured();
+    const local = isLocalProvider();
     const hasKey = Boolean(getApiKey());
+    const hasLocalToken = Boolean(getLocalToken());
 
     const dot = document.getElementById("tutorIaStatusDot");
     const fabDot = document.getElementById("tutorIaFabDot");
     const settingsBtn = document.getElementById("tutorIaSettingsBtn");
     const delBtn = document.getElementById("tutorIaDeleteKeyBtn");
+    const delLocalBtn = document.getElementById("tutorIaDeleteLocalTokenBtn");
     const modelBar = document.getElementById("tutorIaModelBar");
 
-    if (dot) dot.classList.toggle("is-ok", hasKey);
-    if (fabDot) fabDot.classList.toggle("is-ok", hasKey);
+    if (dot) dot.classList.toggle("is-ok", configured);
+    if (fabDot) fabDot.classList.toggle("is-ok", configured);
     if (settingsBtn) {
-      const statusText = hasKey ? tr.statusConfigured : tr.statusMissing;
+      const statusText = configured ? tr.statusConfigured : tr.statusMissing;
       settingsBtn.title = `${tr.settingsBtnTitle} (${statusText})`;
       settingsBtn.setAttribute("aria-label", `${tr.settingsBtnTitle} (${statusText})`);
     }
     if (delBtn) delBtn.disabled = !hasKey;
-    if (modelBar) modelBar.hidden = !hasKey;
+    if (delLocalBtn) delLocalBtn.disabled = !hasLocalToken;
+    if (modelBar) modelBar.hidden = local || !hasKey;
   }
 
   function renderSettingsState() {
@@ -1811,7 +2194,8 @@ Debes seguir estas reglas de forma estricta:
     const container = document.getElementById("tutorIaMessages");
     if (!container) return;
     const tr = ui();
-    const hasKey = Boolean(getApiKey());
+    const configured = isProviderConfigured();
+    const noConfigBanner = isLocalProvider() ? tr.noLocalTokenBanner : tr.noKeyBanner;
 
     container.innerHTML = "";
 
@@ -1822,9 +2206,9 @@ Debes seguir estas reglas de forma estricta:
         <p class="tutor-ia-welcome-title">${escapeHtml(tr.welcomeTitle)}</p>
         <p class="tutor-ia-welcome-body">${escapeHtml(tr.welcomeBody)}</p>
         ${
-          !hasKey
+          !configured
             ? `<div class="tutor-ia-no-key-callout">
-                <span>${escapeHtml(tr.noKeyBanner)}</span>
+                <span>${escapeHtml(noConfigBanner)}</span>
                 <button type="button" class="tutor-ia-btn tutor-ia-btn-primary tutor-ia-btn-sm" data-open-ia-settings="true">
                   ${escapeHtml(tr.btnConfigureNow)}
                 </button>
@@ -1933,6 +2317,7 @@ Debes seguir estas reglas de forma estricta:
     document.getElementById("tutorIaCloseBtn").title = tr.closeBtnTitle;
     document.getElementById("tutorIaCloseBtn").setAttribute("aria-label", tr.closeBtnTitle);
 
+    document.getElementById("tutorIaProviderLabel").textContent = tr.providerLabel;
     document.getElementById("tutorIaKeySectionTitle").textContent = tr.keySectionTitle;
     document.getElementById("tutorIaKeyLink").textContent = tr.keyLinkLabel;
     document.getElementById("tutorIaKeyInstructions").innerHTML = tr.keyInstructions;
@@ -1940,6 +2325,14 @@ Debes seguir estas reglas de forma estricta:
     document.getElementById("tutorIaSaveKeyBtn").textContent = tr.btnSaveKey;
     document.getElementById("tutorIaDeleteKeyBtn").textContent = tr.btnDeleteKey;
     document.getElementById("tutorIaKeyNotice").innerHTML = tr.keyNotice;
+
+    document.getElementById("tutorIaLocalSectionTitle").textContent = tr.localSectionTitle;
+    document.getElementById("tutorIaLocalDownloadLink").textContent = tr.localDownloadLabel;
+    document.getElementById("tutorIaLocalRefreshBtn").textContent = tr.localStatusRefresh;
+    document.getElementById("tutorIaLocalTokenInput").placeholder = tr.localTokenPlaceholder;
+    document.getElementById("tutorIaSaveLocalTokenBtn").textContent = tr.btnSaveKey;
+    document.getElementById("tutorIaDeleteLocalTokenBtn").textContent = tr.btnDeleteKey;
+    document.getElementById("tutorIaLocalGuide").innerHTML = tr.localGuideHtml;
 
     document.getElementById("tutorIaAttachBtn").title = tr.attachImageTitle;
     document.getElementById("tutorIaAttachBtn").setAttribute("aria-label", tr.attachImageTitle);
@@ -1953,6 +2346,7 @@ Debes seguir estas reglas de forma estricta:
     document.getElementById("tutorIaAttachBtn").disabled = ctx.isLoading;
     inputEl.disabled = ctx.isLoading;
 
+    renderProviderSettings();
     renderModelSelect();
     renderKeyStatus();
     renderSettingsState();
@@ -1973,18 +2367,25 @@ Debes seguir estas reglas de forma estricta:
     if (!rawPregunta && !imagenParaEnviar) return;
 
     const pregunta = rawPregunta || tr.defaultImagePrompt;
+    const usandoPuenteLocal = isLocalProvider();
+    const motorLocal = getLocalMotor();
 
-    const clave = getApiKey();
+    const clave = usandoPuenteLocal ? getLocalToken() : getApiKey();
     if (!clave) {
       ctx.settingsOpen = true;
       ctx.messages.push({
         role: "error",
-        text: tr.noKeyActionError,
+        text: usandoPuenteLocal ? tr.noLocalTokenActionError : tr.noKeyActionError,
         needsKey: true,
       });
       renderSettingsState();
       renderMessages();
-      document.getElementById("tutorIaKeyInput")?.focus();
+      if (usandoPuenteLocal) {
+        refreshLocalBridgeStatus();
+        document.getElementById("tutorIaLocalTokenInput")?.focus();
+      } else {
+        document.getElementById("tutorIaKeyInput")?.focus();
+      }
       return;
     }
 
@@ -2029,9 +2430,15 @@ Debes seguir estas reglas de forma estricta:
     ];
 
     ctx.isLoading = true;
-    ctx.loadingLabel = nombresFuentes.length
-      ? tr.loadingWithTopic(nombresFuentes.join(" + "))
-      : tr.loadingGeneral;
+    if (usandoPuenteLocal) {
+      ctx.loadingLabel = nombresFuentes.length
+        ? tr.loadingLocalWithTopic(motorLocal, nombresFuentes.join(" + "))
+        : tr.loadingLocalGeneral(motorLocal);
+    } else {
+      ctx.loadingLabel = nombresFuentes.length
+        ? tr.loadingWithTopic(nombresFuentes.join(" + "))
+        : tr.loadingGeneral;
+    }
 
     const sendBtn = document.getElementById("tutorIaSendBtn");
     const attachBtn = document.getElementById("tutorIaAttachBtn");
@@ -2043,7 +2450,7 @@ Debes seguir estas reglas de forma estricta:
     try {
       const [contexto, pdfAdjunto, systemInstruction] = await Promise.all([
         textosDeTemas(temasSeleccionados),
-        pdfRef ? cargarPdfComoInlineData(pdfRef) : Promise.resolve(null),
+        !usandoPuenteLocal && pdfRef ? cargarPdfComoInlineData(pdfRef) : Promise.resolve(null),
         construirSystemInstruction(ctx.catalog, ctx.subjectId),
       ]);
       renderContextBar();
@@ -2053,20 +2460,32 @@ Debes seguir estas reglas de forma estricta:
         ...(pdfAdjunto ? [`${pdfAdjunto.title} (PDF)`] : []),
       ];
 
-      const respuesta = await preguntarGemini(pregunta, contexto, clave, {
-        modelo: ctx.model,
-        imagenAdjunta: imagenParaEnviar,
-        pdfAdjunto,
-        textoCitado: citaParaEnviar,
-        systemInstruction,
-        onUsage: ({ model, totalTokens }) => {
-          recordDailyUsage(model, totalTokens, false);
-        },
-        onFallback: (modeloAlternativo) => {
-          ctx.loadingLabel = tr.loadingFallback(modeloAlternativo);
-          renderMessages();
-        },
-      });
+      let respuesta;
+      if (usandoPuenteLocal) {
+        respuesta = await preguntarPuenteLocal({
+          motor: motorLocal,
+          pregunta,
+          contexto,
+          systemInstruction,
+          imagenAdjunta: imagenParaEnviar,
+          textoCitado: citaParaEnviar,
+        });
+      } else {
+        respuesta = await preguntarGemini(pregunta, contexto, clave, {
+          modelo: ctx.model,
+          imagenAdjunta: imagenParaEnviar,
+          pdfAdjunto,
+          textoCitado: citaParaEnviar,
+          systemInstruction,
+          onUsage: ({ model, totalTokens }) => {
+            recordDailyUsage(model, totalTokens, false);
+          },
+          onFallback: (modeloAlternativo) => {
+            ctx.loadingLabel = tr.loadingFallback(modeloAlternativo);
+            renderMessages();
+          },
+        });
+      }
       // Limpiar imagen adjunta y cita tras envío exitoso
       clearAttachedImage();
       clearQuote();
@@ -2079,7 +2498,7 @@ Debes seguir estas reglas de forma estricta:
       ctx.messages.push({
         role: "error",
         text: formatApiError(err),
-        needsKey: err?.status === 401 || err?.status === 403,
+        needsKey: err?.status === 401 || err?.status === 403 || Boolean(err?.isLocalBridge && err?.isNetwork),
       });
     } finally {
       ctx.isLoading = false;
@@ -2095,7 +2514,8 @@ Debes seguir estas reglas de forma estricta:
   function open() {
     ensureMounted();
     ctx.isOpen = true;
-    if (!getApiKey()) {
+    const configured = isProviderConfigured();
+    if (!configured) {
       ctx.settingsOpen = true;
     }
     panelEl.hidden = false;
@@ -2105,8 +2525,15 @@ Debes seguir estas reglas de forma estricta:
     renderSettingsState();
     renderKeyStatus();
     renderMessages();
-    if (!getApiKey()) {
-      document.getElementById("tutorIaKeyInput")?.focus();
+    if (ctx.settingsOpen && isLocalProvider()) {
+      refreshLocalBridgeStatus();
+    }
+    if (!configured) {
+      if (isLocalProvider()) {
+        document.getElementById("tutorIaLocalTokenInput")?.focus();
+      } else {
+        document.getElementById("tutorIaKeyInput")?.focus();
+      }
     } else {
       document.getElementById("ia-pregunta")?.focus();
     }
@@ -2159,12 +2586,19 @@ Debes seguir estas reglas de forma estricta:
     getApiKey,
     setApiKey,
     clearApiKey,
+    getProvider,
+    setProvider,
+    getLocalToken,
+    setLocalToken,
+    clearLocalToken,
     getSelectedModel,
     setSelectedModel,
     obtenerSkillAsignatura,
     indiceTemasAsignatura,
     construirSystemInstruction,
     preguntarGemini,
+    estadoPuenteLocal,
+    preguntarPuenteLocal,
     normaliza,
     temasConHtml,
     elegirTema,
