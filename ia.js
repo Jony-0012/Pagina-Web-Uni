@@ -25,7 +25,9 @@
   ];
   const REQUEST_TIMEOUT_FAST_MS = 35_000;
   const REQUEST_TIMEOUT_HEAVY_MS = 60_000;
-  const MAX_CONTEXT_CHARS = 200_000;
+  const MAX_CONTEXT_CHARS = 180_000;
+  const MAX_HTML_DOCS = 2;
+  const MAX_PDF_BYTES = 8 * 1024 * 1024; // 8 MB máximo por PDF inline
   const MAX_IMAGE_DIM = 1600;
   const MAX_QUOTE_CHARS = 3000;
   const MIN_SELECTION_CHARS = 5;
@@ -302,6 +304,7 @@ Debes seguir estas reglas de forma estricta:
      ========================================================================= */
 
   const textCache = new Map();
+  const pdfCache = new Map();
   const cacheSkills = {};
 
   async function obtenerSkillAsignatura(subjectId) {
@@ -377,29 +380,43 @@ Debes seguir estas reglas de forma estricta:
       .replace(/\p{M}/gu, "");
   }
 
+  function extraerPalabrasConsulta(pregunta) {
+    return Array.from(
+      new Set(
+        normaliza(pregunta)
+          .split(/[^a-z0-9]+/)
+          .filter((p) => p.length > 3 || /^t\d+$/.test(p) || /^\d{4}$/.test(p))
+      )
+    );
+  }
+
   function temasConHtml(catalog, subjectId) {
     if (!catalog || !Array.isArray(catalog.subjects)) return [];
-    const asignatura = catalog.subjects.find((s) => s.id === subjectId);
-    if (!asignatura || !asignatura.blocks) return [];
+    const asignaturas = subjectId
+      ? catalog.subjects.filter((s) => s.id === subjectId)
+      : catalog.subjects;
 
     const temas = [];
     const seen = new Set();
 
-    const addItem = (item) => {
+    const addItem = (item, bloque) => {
       if (item && item.htmlPath && !seen.has(item.htmlPath)) {
         seen.add(item.htmlPath);
-        temas.push(item);
+        temas.push({ ...item, _bloque: bloque });
       }
     };
 
-    for (const grupos of Object.values(asignatura.blocks)) {
-      for (const grupo of grupos || []) {
-        for (const item of grupo.items ?? []) {
-          addItem(item);
-        }
-        for (const child of grupo.children ?? []) {
-          for (const item of child.items ?? []) {
-            addItem(item);
+    for (const asignatura of asignaturas) {
+      if (!asignatura || !asignatura.blocks) continue;
+      for (const [bloque, grupos] of Object.entries(asignatura.blocks)) {
+        for (const grupo of grupos || []) {
+          for (const item of grupo.items ?? []) {
+            addItem(item, bloque);
+          }
+          for (const child of grupo.children ?? []) {
+            for (const item of child.items ?? []) {
+              addItem(item, bloque);
+            }
           }
         }
       }
@@ -407,23 +424,164 @@ Debes seguir estas reglas de forma estricta:
     return temas;
   }
 
+  function puntuarRecurso(recurso, palabras) {
+    if (!palabras.length || !recurso) return 0;
+    const texto = normaliza(
+      [
+        recurso.title || "",
+        recurso.context || "",
+        recurso.tag || "",
+        recurso._bloque || "",
+        recurso._grupo || "",
+        ...(recurso.keywords ?? []),
+      ].join(" ")
+    );
+    const tituloNorm = normaliza(recurso.title || "");
+    let puntos = 0;
+    for (const p of palabras) {
+      if (texto.includes(p)) {
+        puntos += tituloNorm.includes(p) ? 2 : 1;
+      }
+    }
+    return puntos;
+  }
+
   function elegirTema(temas, pregunta) {
-    const palabras = normaliza(pregunta)
-      .split(/[^a-z0-9]+/)
-      .filter((p) => p.length > 3);
-    if (!palabras.length || !temas.length) return null;
+    const lista = elegirTemas(temas, pregunta, 1);
+    return lista[0] || null;
+  }
+
+  function elegirTemas(temas, pregunta, limite = MAX_HTML_DOCS, minPuntos = 1) {
+    const palabras = extraerPalabrasConsulta(pregunta);
+    if (!palabras.length || !temas.length) return [];
+
+    return temas
+      .map((tema) => ({ tema, puntos: puntuarRecurso(tema, palabras) }))
+      .filter((x) => x.puntos >= minPuntos)
+      .sort((a, b) => b.puntos - a.puntos)
+      .slice(0, limite)
+      .map((x) => x.tema);
+  }
+
+  function recursosPdf(catalog, subjectId) {
+    if (!catalog || !Array.isArray(catalog.subjects)) return [];
+    const asignaturas = subjectId
+      ? catalog.subjects.filter((s) => s.id === subjectId)
+      : catalog.subjects;
+
+    const pdfs = [];
+    const seen = new Set();
+
+    const addPdf = (item, bloque, grupoTitle) => {
+      if (!item || item.htmlPath) return; // Si ya tiene HTML, priorizamos el HTML
+      const url = item.solutionPath || item.pdfPath || item.statementPath;
+      if (!url || !url.toLowerCase().endsWith(".pdf") || seen.has(url)) return;
+      seen.add(url);
+      pdfs.push({
+        ...item,
+        _bloque: bloque,
+        _grupo: typeof grupoTitle === "object" ? `${grupoTitle?.ca || ""} ${grupoTitle?.es || ""}` : grupoTitle || "",
+      });
+    };
+
+    for (const asignatura of asignaturas) {
+      if (!asignatura || !asignatura.blocks) continue;
+      for (const [bloque, grupos] of Object.entries(asignatura.blocks)) {
+        for (const grupo of grupos || []) {
+          for (const item of grupo.items ?? []) {
+            addPdf(item, bloque, grupo.title);
+          }
+          for (const child of grupo.children ?? []) {
+            for (const item of child.items ?? []) {
+              addPdf(item, bloque, child.title || grupo.title);
+            }
+          }
+        }
+      }
+    }
+    return pdfs;
+  }
+
+  function elegirPdfRelevante(pdfs, pregunta, minPuntos = 3) {
+    const palabras = extraerPalabrasConsulta(pregunta);
+    if (!palabras.length || !pdfs.length) return null;
+
+    const normPreg = normaliza(pregunta);
+    const pideEnunciado = normPreg.includes("enunciat") || normPreg.includes("enunciado");
+    const pidePdfExplicito =
+      normPreg.includes("pdf") ||
+      normPreg.includes("examen") ||
+      normPreg.includes("parcial") ||
+      normPreg.includes("final") ||
+      normPreg.includes("reava") ||
+      normPreg.includes("formulari") ||
+      normPreg.includes("taul") ||
+      normPreg.includes("tabla") ||
+      normPreg.includes("exercici") ||
+      normPreg.includes("ejercici") ||
+      normPreg.includes("professor") ||
+      normPreg.includes("profesor");
+
+    const umbral = pidePdfExplicito ? Math.min(minPuntos, 2) : minPuntos;
 
     let mejor = null;
     let maxPuntos = 0;
-    for (const tema of temas) {
-      const texto = normaliza([tema.title, ...(tema.keywords ?? [])].join(" "));
-      const puntos = palabras.filter((p) => texto.includes(p)).length;
-      if (puntos > maxPuntos) {
+    for (const pdf of pdfs) {
+      let puntos = puntuarRecurso(pdf, palabras);
+      if (pidePdfExplicito && (pdf._bloque === "examenes" || pdf._bloque === "ejercicios" || pdf._bloque === "material_extra")) {
+        puntos += 1;
+      }
+      if (puntos >= umbral && puntos > maxPuntos) {
         maxPuntos = puntos;
-        mejor = tema;
+        mejor = pdf;
       }
     }
-    return mejor;
+
+    if (!mejor) return null;
+
+    const url = pideEnunciado
+      ? mejor.statementPath || mejor.pdfPath || mejor.solutionPath
+      : mejor.solutionPath || mejor.pdfPath || mejor.statementPath;
+
+    return { title: mejor.title, url };
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Error leyendo PDF."));
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        resolve(res.split(",")[1] || "");
+      };
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function cargarPdfComoInlineData(pdfRef) {
+    if (!pdfRef || !pdfRef.url) return null;
+    if (pdfCache.has(pdfRef.url)) {
+      return pdfCache.get(pdfRef.url);
+    }
+    try {
+      const r = await fetch(pdfRef.url);
+      if (!r.ok) {
+        pdfCache.set(pdfRef.url, null);
+        return null;
+      }
+      const blob = await r.blob();
+      if (blob.size === 0 || blob.size > MAX_PDF_BYTES) {
+        pdfCache.set(pdfRef.url, null);
+        return null;
+      }
+      const base64 = await blobToBase64(blob);
+      const data = { mimeType: "application/pdf", base64, title: pdfRef.title };
+      pdfCache.set(pdfRef.url, data);
+      return data;
+    } catch (_) {
+      pdfCache.set(pdfRef.url, null);
+      return null;
+    }
   }
 
   async function textoDeTema(tema) {
@@ -443,6 +601,19 @@ Debes seguir estas reglas de forma estricta:
       .slice(0, MAX_CONTEXT_CHARS);
     textCache.set(tema.htmlPath, text);
     return text;
+  }
+
+  async function textosDeTemas(temas) {
+    if (!temas || !temas.length) return "";
+    const limitePorTema = Math.floor(MAX_CONTEXT_CHARS / temas.length);
+    const bloques = await Promise.all(
+      temas.map(async (tema) => {
+        const txt = await textoDeTema(tema);
+        if (!txt) return "";
+        return `=== ${tema.title || "Apuntes"} ===\n${txt.slice(0, limitePorTema)}`;
+      })
+    );
+    return bloques.filter(Boolean).join("\n\n").slice(0, MAX_CONTEXT_CHARS);
   }
 
   /* =========================================================================
@@ -601,6 +772,7 @@ Debes seguir estas reglas de forma estricta:
   async function preguntarGemini(pregunta, contexto, clave, opciones = {}) {
     const modeloInicial = opciones.modelo || getSelectedModel();
     const imagenAdjunta = opciones.imagenAdjunta || null;
+    const pdfAdjunto = opciones.pdfAdjunto || null;
     const textoCitado = opciones.textoCitado || "";
     const systemInstruction = opciones.systemInstruction || REGLAS_BASE_APUNTES;
 
@@ -608,11 +780,24 @@ Debes seguir estas reglas de forma estricta:
       ? `\n\nFRAGMENTO SELECCIONADO POR EL ESTUDIANTE:\n"""\n${textoCitado}\n"""`
       : "";
 
+    const notaPdf = pdfAdjunto
+      ? `\n\n[También se adjunta el PDF de los apuntes: «${pdfAdjunto.title}». Léelo junto con el texto.]`
+      : "";
+
     const parts = [
       {
-        text: `APUNTES:\n${contexto || "(Sin apuntes asociados)"}${bloqueCita}\n\nPREGUNTA:\n${pregunta}`,
+        text: `APUNTES:\n${contexto || "(Sin apuntes de texto asociados)"}${notaPdf}${bloqueCita}\n\nPREGUNTA:\n${pregunta}`,
       },
     ];
+
+    if (pdfAdjunto && pdfAdjunto.base64 && pdfAdjunto.mimeType) {
+      parts.push({
+        inlineData: {
+          mimeType: pdfAdjunto.mimeType,
+          data: pdfAdjunto.base64,
+        },
+      });
+    }
 
     if (imagenAdjunta && imagenAdjunta.base64 && imagenAdjunta.mimeType) {
       parts.push({
@@ -1663,13 +1848,39 @@ Debes seguir estas reglas de forma estricta:
     });
 
     const queryParaTema = citaParaEnviar ? `${pregunta} ${citaParaEnviar}` : pregunta;
-    const tema =
-      ctx.temaAbierto ??
-      elegirTema(temasConHtml(ctx.catalog, ctx.subjectId), queryParaTema);
+    const todosHtml = temasConHtml(ctx.catalog, ctx.subjectId);
+    const temasSeleccionados = [];
+
+    if (ctx.temaAbierto) {
+      temasSeleccionados.push(ctx.temaAbierto);
+      // Si la pregunta menciona otro HTML distinto con coincidencia clara, añadirlo como apoyo
+      const extra = elegirTemas(
+        todosHtml.filter((t) => t.htmlPath !== ctx.temaAbierto.htmlPath),
+        queryParaTema,
+        1,
+        3
+      );
+      if (extra.length) temasSeleccionados.push(extra[0]);
+    } else {
+      temasSeleccionados.push(...elegirTemas(todosHtml, queryParaTema, MAX_HTML_DOCS, 1));
+    }
+
+    // Buscar también en PDFs sin HTML (exámenes, ejercicios PDF, teoría profesorado, tablas)
+    const pdfsDisponibles = recursosPdf(ctx.catalog, ctx.subjectId);
+    const pdfRef = elegirPdfRelevante(
+      pdfsDisponibles,
+      queryParaTema,
+      temasSeleccionados.length === 0 ? 1 : 3
+    );
+
+    const nombresFuentes = [
+      ...temasSeleccionados.map((t) => t.title).filter(Boolean),
+      ...(pdfRef ? [`${pdfRef.title} (PDF)`] : []),
+    ];
 
     ctx.isLoading = true;
-    ctx.loadingLabel = tema?.title
-      ? tr.loadingWithTopic(tema.title)
+    ctx.loadingLabel = nombresFuentes.length
+      ? tr.loadingWithTopic(nombresFuentes.join(" + "))
       : tr.loadingGeneral;
 
     const sendBtn = document.getElementById("tutorIaSendBtn");
@@ -1680,14 +1891,22 @@ Debes seguir estas reglas de forma estricta:
     renderMessages();
 
     try {
-      const [contexto, systemInstruction] = await Promise.all([
-        tema ? textoDeTema(tema) : Promise.resolve(""),
+      const [contexto, pdfAdjunto, systemInstruction] = await Promise.all([
+        textosDeTemas(temasSeleccionados),
+        pdfRef ? cargarPdfComoInlineData(pdfRef) : Promise.resolve(null),
         construirSystemInstruction(ctx.catalog, ctx.subjectId),
       ]);
       renderContextBar();
+
+      const fuentesEfectivas = [
+        ...temasSeleccionados.map((t) => t.title).filter(Boolean),
+        ...(pdfAdjunto ? [`${pdfAdjunto.title} (PDF)`] : []),
+      ];
+
       const respuesta = await preguntarGemini(pregunta, contexto, clave, {
         modelo: ctx.model,
         imagenAdjunta: imagenParaEnviar,
+        pdfAdjunto,
         textoCitado: citaParaEnviar,
         systemInstruction,
         onFallback: (modeloAlternativo) => {
@@ -1701,7 +1920,7 @@ Debes seguir estas reglas de forma estricta:
       ctx.messages.push({
         role: "assistant",
         text: respuesta.trim() || tr.emptyResponse,
-        topicTitle: tema?.title || null,
+        topicTitle: fuentesEfectivas.length ? fuentesEfectivas.join(" + ") : null,
       });
     } catch (err) {
       ctx.messages.push({
