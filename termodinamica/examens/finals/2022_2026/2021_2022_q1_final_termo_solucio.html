@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Termodinámica 2021-2022 Q1 — Solución</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">Termodinámica · ETSEIB</div>
+      <div class="toc-title">Contenido del examen</div>
+      <nav class="toc">
+        <a href="#resumen-oficial">Resumen oficial de respuestas</a>
+        <a href="#prob-1">Problema 1 · Vaciado de depósito + Turbina</a>
+        <a href="#prob-2">Problema 2 · Brayton cogeneración + CH₄</a>
+        <a href="#prob-3">Problema 3 · R-134a + Climatización</a>
+      </nav>
+      <div class="toc-actions">
+        <button type="button" class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <article class="paper">
+        <header class="doc-header">
+          <div class="kicker">Termodinámica · Examen Final</div>
+          <h1>2021–2022 Q1 · Examen Final (Perm. A)</h1>
+          <p class="subtitle">Prueba del 12/01/2022 (Asignatura 240052) · Solución completa verificada con Taules_2015-2016.pdf</p>
+          <div class="meta-row">
+            <span class="meta-pill">3 problemas (30 puntos)</span>
+            <span class="meta-pill">Tablas: B1 (Agua) · A / E6 (Combustión) · B7 (R-134a) · D9 (Aire húmedo)</span>
+          </div>
+        </header>
+
+        <section id="resumen-oficial">
+          <h2>Resumen oficial y criterio de signos</h2>
+          <div class="box-physics">
+            <strong>Criterio de signos (ETSEIB):</strong> $\dot{Q} + \dot{W} = \Delta \dot{H}$ (flujo estacionario) y $Q + W = \Delta U + m_{\text{sal}} h_{\text{sal}} - m_{\text{ent}} h_{\text{ent}}$ (transitorio). El trabajo <strong>aportado</strong> (compresor, ventilador) es positivo ($W \gt 0$) y el trabajo <strong>producido</strong> (turbina) es negativo ($W \lt 0$).
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar tabla resumen de soluciones oficiales</summary>
+            <div class="solution-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Problema</th>
+                      <th>Tema</th>
+                      <th>Resultados principales</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Problema 1</strong> (10 p)</td>
+                      <td>Vaciado transitorio de depósito de agua + Recalentador + Turbina de vapor</td>
+                      <td>$x_f = 0{,}07323$ · $Q = 520\,423\text{ kJ}$ · $\Delta S_{\text{uni}} = 621{,}9\text{ kJ/K}$ · $Q_E = 44\,649\text{ kJ}$ · $W_p = 9043\text{ kJ}$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Problema 2</strong> (10 p)</td>
+                      <td>Ciclo Brayton con regeneración y cogeneración + Combustión de metano</td>
+                      <td>$\eta_{S,T} = 0{,}9069$ · $\eta_{\text{reg}} = 0{,}5918$ · $\dot{W}_N = -1828\text{ kW}$ · $\dot{Q} = -1663\text{ kW}$ · $\eta_t = 45{,}70\%$ · $\eta_{t,\text{glob}} = 87{,}28\%$ · $\text{exc. aire} = 177\%$ · $\dot{n}_{\text{CH}_4} = 6{,}531\text{ mol/s}$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Problema 3</strong> (10 p)</td>
+                      <td>Ciclo frigorífico R-134a con intercambiador interno + Climatización</td>
+                      <td>$\dot{m}_{\text{ref}} = 1{,}391\text{ kg/s}$ · $\dot{W}_{\text{comp}} = 51{,}54\text{ kW}$ · $\dot{V}_a = 27\,981\text{ m}^3/\text{h}$ · $\dot{m}_{\text{agua}} = 145{,}1\text{ kg/h}$ · $T_c = 14{,}52^\circ\text{C}$, $\text{HR}_c = 79{,}3\%$ · $\text{COP}_{\text{ef}} = 3{,}492$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- PROBLEMA 1 -->
+        <section id="prob-1" class="problem-card">
+          <div class="problem-header">
+            <h2>Problema 1 · Vaciado transitorio de depósito, calentador y turbina</h2>
+            <span class="badge">10 puntos</span>
+          </div>
+
+          <div class="statement">
+            <p><strong>Enunciat original:</strong> A la figura es mostra un dispositiu utilitzat per accionar una turbina adiabàtica. El dipòsit té un volum d'$1\text{ m}^3$ i inicialment conté aigua a $100^\circ\text{C}$, ocupant la fase líquida un $30\%$ del volum total i la resta la fase vapor. El regulador de pressió està ajustat a $1{,}4\text{ MPa}$. Es transmet calor a l'aigua del dipòsit des d'una font tèrmica que es troba a $1000\text{ K}$. Quan la pressió arriba a $1{,}4\text{ MPa}$ s'obre el regulador i el vapor saturat produït al dipòsit s'introdueix a un escalfador on es rescalfa abans d'entrar a la turbina d'on surt a $100\text{ kPa}$ i amb un títol de $0{,}95$. Si es para el dispositiu quan han sortit $200\text{ kg}$ del dipòsit, determineu:</p>
+            <ol>
+              <li>El títol de l'aigua dins del dipòsit al final del procés. [2 punts]</li>
+              <li>La calor transmesa al dipòsit. [2 punts]</li>
+              <li>La variació d'entropia de l'univers del procés de buidat. [2 punts]</li>
+              <li>La calor que cal transferir a l'escalfador per poder produir $90\,000\text{ kJ}$ de treball a la turbina. [2 punts]</li>
+              <li>El treball perdut ($T_0 = 298\text{ K}$) a la turbina en el procés de producció dels $90\,000\text{ kJ}$ de treball. [2 punts]</li>
+            </ol>
+
+            <figure>
+              <svg viewBox="0 0 490 190" width="490" height="190" role="img" aria-label="Depósito de agua caliente alimentando un calentador y turbina adiabática">
+                <defs>
+                  <marker id="arr22q1-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                  </marker>
+                </defs>
+                <!-- Depósito -->
+                <rect x="35" y="25" width="90" height="110" rx="6" fill="#e0f2fe" stroke="#1e293b" stroke-width="2" />
+                <rect x="36" y="100" width="88" height="34" fill="#60a5fa" opacity="0.7" />
+                <text x="80" y="64" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">Vapor (70%)</text>
+                <text x="80" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Líquid (30%)</text>
+                <!-- Fuente térmica -->
+                <rect x="35" y="152" width="110" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+                <text x="90" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">Font T = 1000 K</text>
+                <line x1="80" y1="152" x2="80" y2="135" stroke="#dc2626" stroke-width="2" marker-end="url(#arr22q1-1)" />
+                <text x="66" y="146" font-size="11" font-weight="700" fill="#dc2626">Q</text>
+                <!-- Línea 1 -> Escalfador -> 2 -> Turbina -> 3 -->
+                <line x1="125" y1="48" x2="230" y2="48" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q1-1)" />
+                <circle cx="170" cy="48" r="9" fill="#fff" stroke="#1e293b" stroke-width="1.8" />
+                <text x="170" y="72" text-anchor="middle" font-size="9" fill="#475569">Reg. 1,4 MPa</text>
+                <text x="206" y="40" font-size="11" font-weight="700">1</text>
+                <rect x="230" y="33" width="82" height="30" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+                <text x="271" y="52" text-anchor="middle" font-size="10" font-weight="700">Escalfador</text>
+                <line x1="271" y1="14" x2="271" y2="33" stroke="#dc2626" stroke-width="2" marker-end="url(#arr22q1-1)" />
+                <text x="282" y="24" font-size="10" font-weight="700" fill="#dc2626">Q_E</text>
+                <line x1="312" y1="48" x2="365" y2="48" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q1-1)" />
+                <text x="338" y="40" font-size="11" font-weight="700">2</text>
+                <polygon points="365,30 422,22 422,74 365,66" fill="#ffedd5" stroke="#c2410c" stroke-width="2" />
+                <text x="394" y="52" text-anchor="middle" font-size="10" font-weight="700">Turbina</text>
+                <line x1="422" y1="48" x2="462" y2="48" stroke="#dc2626" stroke-width="2" marker-end="url(#arr22q1-1)" />
+                <text x="444" y="40" font-size="11" font-weight="700" fill="#dc2626">W</text>
+                <line x1="394" y1="70" x2="394" y2="122" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q1-1)" />
+                <text x="404" y="106" font-size="11" font-weight="700">3 (100 kPa)</text>
+              </svg>
+              <figcaption>Figura 1.1: Esquema del depósito presurizado que suministra vapor saturado al calentador y la turbina adiabática.</figcaption>
+            </figure>
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar solución — Problema 1</summary>
+            <div id="prob-1-sol" class="solution-body">
+              <h3>1. Planteamiento y modelo</h3>
+              <ul>
+                <li><strong>Depósito ($V = 1\text{ m}^3$, $W = 0$):</strong> Calentamiento inicial isócoro desde $T_i = 100^\circ\text{C}$ hasta $P_f = 1{,}4\text{ MPa}$; al abrir el regulador solo sale <strong>vapor saturado</strong> a $1{,}4\text{ MPa}$ ($h_1 = h_V(1{,}4\text{ MPa})$ constante durante todo el vaciado). Recibe $Q \gt 0$ desde el foco a $T_F = 1000\text{ K}$.</li>
+                <li><strong>Calentador ($1 \to 2$) y Turbina ($2 \to 3$):</strong> Flujo estacionario procesando $m_s = 200\text{ kg}$ en conjunto, con $W_T = -90\,000\text{ kJ}$.</li>
+              </ul>
+
+              <h3>2. Tabla completa de estados (Tabla B1 · Agua)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$P\text{ (kPa)}$</th>
+                      <th>$T\text{ (}^\circ\text{C)}$</th>
+                      <th>$h\text{ (kJ/kg)}$</th>
+                      <th>$u\text{ (kJ/kg)}$</th>
+                      <th>$s\text{ (kJ/(kg}\cdot\text{K))}$</th>
+                      <th>$v\text{ (m}^3/\text{kg)}$</th>
+                      <th>Fase / $x$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Depósito ($i$)</td><td>$101{,}3$</td><td>$100{,}0$</td><td>—</td><td>$422{,}1$</td><td>$1{,}316$</td><td>—</td><td>Mezcla ($x_i = 0{,}001454$)</td></tr>
+                    <tr><td>Depósito ($f$)</td><td>$1400$</td><td>$195{,}1$</td><td>—</td><td>$957{,}5$</td><td>$2{,}590$</td><td>$0{,}01137$</td><td>Mezcla ($x_f = 0{,}07323$)</td></tr>
+                    <tr><td>$1$ (sal. dep.)</td><td>$1400$</td><td>$195{,}1$</td><td>$2789$</td><td>—</td><td>$6{,}467$</td><td>$0{,}1408$</td><td>Vap. sat. ($x_1 = 1$)</td></tr>
+                    <tr><td>$2$ (ent. turb.)</td><td>$1400$</td><td>$285{,}6$</td><td>$3012$</td><td>—</td><td>$6{,}904$</td><td>—</td><td>Vapor recalentado</td></tr>
+                    <tr><td>$3$ (sal. turb.)</td><td>$100$</td><td>$99{,}6$</td><td>$2562$</td><td>—</td><td>$7{,}056$</td><td>—</td><td>Mezcla ($x_3 = 0{,}95$)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3. Desarrollo y cálculos</h3>
+              <p><strong>1) Título final del agua en el depósito ($x_f$):</strong></p>
+              $$m_{il} = \frac{0{,}3}{0{,}001043} = 287{,}5\text{ kg}, \qquad m_{iv} = \frac{0{,}7}{1{,}672} = 0{,}4187\text{ kg} \implies m_i = 287{,}9\text{ kg}, \quad x_i = 0{,}001454$$
+              $$m_f = m_i - m_s = 287{,}9 - 200 = 87{,}92\text{ kg}, \qquad v_f = \frac{1}{87{,}92} = 0{,}01137\text{ m}^3/\text{kg}$$
+              $$x_f = \frac{0{,}01137 - 0{,}001149}{0{,}1408 - 0{,}001149} = 0{,}07323 \quad (7{,}32\%)$$
+
+              <p><strong>2) Calor transmitido al depósito ($Q$):</strong></p>
+              $$Q = (m_f u_f - m_i u_i) + m_s h_1 = (87{,}92 \cdot 957{,}5 - 287{,}9 \cdot 422{,}1) + 200 \cdot 2789 = 520\,423\text{ kJ}$$
+
+              <p><strong>3) Variación de entropía del universo en el vaciado ($\Delta S_{\text{uni}}$):</strong></p>
+              $$\Delta S_{\text{uni}} = (m_f s_f - m_i s_i) + m_s s_1 - \frac{Q}{T_F} = (87{,}92 \cdot 2{,}590 - 287{,}9 \cdot 1{,}316) + 200 \cdot 6{,}467 - \frac{520\,423}{1000} = 621{,}9\text{ kJ/K}$$
+
+              <p><strong>4) Calor a transferir al calentador ($Q_E$):</strong></p>
+              $$W_T = m_s(h_3 - h_2) \implies h_2 = h_3 - \frac{W_T}{m_s} = 2562 - \frac{-90\,000}{200} = 3012\text{ kJ/kg}$$
+              $$Q_E = m_s(h_2 - h_1) = 200\,(3012 - 2789) = 44\,649\text{ kJ}$$
+
+              <p><strong>5) Trabajo perdido en la turbina ($T_0 = 298\text{ K}$):</strong></p>
+              $$\Delta S_{\text{uni,tur}} = m_s(s_3 - s_2) = 200\,(7{,}056 - 6{,}904) = 30{,}35\text{ kJ/K} \implies W_p = T_0\,\Delta S_{\text{uni,tur}} = 298 \cdot 30{,}35 = 9043\text{ kJ}$$
+
+              <div class="final-answer">
+                <strong>Respuestas Problema 1:</strong><br />
+                1) $x_f = 0{,}07323$ &nbsp;|&nbsp;
+                2) $Q = 520\,423\text{ kJ}$ &nbsp;|&nbsp;
+                3) $\Delta S_{\text{uni}} = 621{,}9\text{ kJ/K}$<br />
+                4) $Q_E = 44\,649\text{ kJ}$ &nbsp;|&nbsp;
+                5) $W_p = 9043\text{ kJ}$
+              </div>
+
+              <div class="box-exam">
+                <strong>OJO EN EL EXAMEN:</strong>
+                <ul>
+                  <li>No confundas $30\%$ en volumen con título inicial $x_i = 0{,}70$: casi toda la masa inicial es líquido ($m_{il} = 287{,}5\text{ kg}$ frente a $0{,}419\text{ kg}$ de vapor $\implies x_i = 0{,}00145$).</li>
+                  <li>En criterio ETSEIB, producir $90\,000\text{ kJ}$ significa $W_T = -90\,000\text{ kJ}$, de forma que $h_2 \gt h_3$.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- PROBLEMA 2 -->
+        <section id="prob-2" class="problem-card">
+          <div class="problem-header">
+            <h2>Problema 2 · Ciclo Brayton con regeneración y cogeneración + Combustión de metano</h2>
+            <span class="badge">10 puntos</span>
+          </div>
+
+          <div class="statement">
+            <p><strong>Enunciat original:</strong> Un cicle de turbina de gas amb regeneració i cogeneració funciona com l'esquema de la figura. Un corrent de $5\text{ kg/s}$ d'aire entra al compressor a $1\text{ bar}$ i $25^\circ\text{C}$ i surt d'ell a $8\text{ bar}$. El rendiment isentròpic del compressor és $0{,}85$. Seguidament l'aire passa per un regenerador del que surt a $800\text{ K}$. De la cambra de combustió els productes de combustió surten a $1600\text{ K}$. A continuació aquests entren en una turbina de la que surten a $1\text{ bar}$ i $677^\circ\text{C}$. Els productes de combustió que surten del regenerador (corrent 6) s'envien a un dispositiu on cedeixen calor que es fa servir per a determinats processos industrials. La temperatura del corrent 7 és $127^\circ\text{C}$. Suposant que el flux de combustible és menyspreable i que en tot el cicle només circula aire amb $c_P^* = 1\text{ kJ/(kg}\cdot\text{K)}$ i $k = 1{,}4$, determineu:</p>
+            <ol>
+              <li>El rendiment isentròpic de la turbina. [1 punt]</li>
+              <li>El rendiment del regenerador. [2 punts]</li>
+              <li>La potència neta produïda. [1 punt]</li>
+              <li>El flux de calor proporcionat als processos industrials. [2 punts]</li>
+              <li>El rendiment tèrmic i el rendiment tèrmic global. [1 punt]</li>
+            </ol>
+            <p>Si a la cambra de combustió adiabàtica el combustible utilitzat és metà i aquest hi entra a una temperatura de $25^\circ\text{C}$, determineu:</p>
+            <ol start="6">
+              <li>El tant per cent d'excés d'aire i el cabal molar de metà introduït. [3 punts]</li>
+            </ol>
+
+            <figure>
+              <svg viewBox="0 0 510 190" width="510" height="190" role="img" aria-label="Esquema de turbina de gas con regenerador y caldera de procesos industriales">
+                <defs>
+                  <marker id="arr22q1-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                  </marker>
+                </defs>
+                <!-- Compresor -->
+                <polygon points="48,110 92,118 92,142 48,150" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+                <text x="70" y="134" text-anchor="middle" font-size="10" font-weight="700">C</text>
+                <line x1="12" y1="130" x2="48" y2="130" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="26" y="122" font-size="11" font-weight="700">1</text>
+                <!-- Regenerador -->
+                <polyline points="92,130 140,130 140,86" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="118" y="122" font-size="11" font-weight="700">2</text>
+                <rect x="122" y="32" width="68" height="54" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+                <text x="156" y="63" text-anchor="middle" font-size="10" font-weight="700">Regenerador</text>
+                <!-- Cámara combustión -->
+                <line x1="190" y1="48" x2="255" y2="48" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="222" y="40" font-size="11" font-weight="700">3</text>
+                <line x1="285" y1="12" x2="285" y2="30" stroke="#dc2626" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="315" y="22" font-size="10" font-weight="700" fill="#dc2626">CH₄(g) (25 °C)</text>
+                <rect x="255" y="30" width="62" height="36" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                <text x="286" y="52" text-anchor="middle" font-size="10" font-weight="700">Combust.</text>
+                <!-- Turbina -->
+                <polyline points="317,48 355,48 355,110" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="336" y="40" font-size="11" font-weight="700">4</text>
+                <polygon points="332,110 378,118 378,142 332,150" fill="#ffedd5" stroke="#c2410c" stroke-width="2" />
+                <text x="355" y="134" text-anchor="middle" font-size="10" font-weight="700">T</text>
+                <line x1="378" y1="130" x2="430" y2="130" stroke="#dc2626" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="414" y="122" font-size="10" font-weight="700" fill="#dc2626">W_N</text>
+                <line x1="92" y1="130" x2="332" y2="130" stroke="#64748b" stroke-width="3" stroke-dasharray="5 3" />
+                <!-- 5 -> regen -> 6 -> procesos -> 7 -->
+                <polyline points="355,150 355,172 172,172 172,86" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="260" y="165" font-size="11" font-weight="700" fill="#c2410c">5</text>
+                <line x1="190" y1="74" x2="412" y2="74" stroke="#c2410c" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="225" y="88" font-size="11" font-weight="700" fill="#c2410c">6</text>
+                <rect x="412" y="56" width="60" height="36" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+                <text x="442" y="78" text-anchor="middle" font-size="9" font-weight="700">Processos</text>
+                <line x1="472" y1="74" x2="504" y2="74" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="488" y="66" font-size="11" font-weight="700">7</text>
+                <line x1="442" y1="92" x2="442" y2="115" stroke="#dc2626" stroke-width="2" marker-end="url(#arr22q1-2)" />
+                <text x="454" y="108" font-size="10" font-weight="700" fill="#dc2626">Q</text>
+              </svg>
+              <figcaption>Figura 2.1: Ciclo Brayton regenerativo con recuperación térmica para procesos industriales ($6 \to 7$).</figcaption>
+            </figure>
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar solución — Problema 2</summary>
+            <div id="prob-2-sol" class="solution-body">
+              <h3>1. Planteamiento y modelo</h3>
+              <ul>
+                <li><strong>Ciclo Brayton (apartados 1–5):</strong> Gas ideal $c_p^* = 1\text{ kJ/(kg}\cdot\text{K)}$, $k = 1{,}4$ ($(k-1)/k = 0{,}28571$), $\dot{m} = 5\text{ kg/s}$ en todo el circuito.</li>
+                <li><strong>Combustión en cámara adiabática (apartado 6):</strong> El aire entra precalentado desde el regenerador a $T_3 = 800\text{ K}$ ($\Delta h_a \lt 0$ al llevarlo a $298\text{ K}$), mientras el $\text{CH}_4$ entra a $298\text{ K}$ ($\Delta h_b = 0$).</li>
+              </ul>
+
+              <h3>2. Tabla completa de estados (Aire ideal y Datos de combustión E6/A)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$1$</th>
+                      <th>$2s$</th>
+                      <th>$2$</th>
+                      <th>$3$</th>
+                      <th>$4$</th>
+                      <th>$5s$</th>
+                      <th>$5$</th>
+                      <th>$6$</th>
+                      <th>$7$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$P\text{ (bar)}$</td><td>$1$</td><td>$8$</td><td>$8$</td><td>$8$</td><td>$8$</td><td>$1$</td><td>$1$</td><td>$1$</td><td>$1$</td></tr>
+                    <tr><td>$T\text{ (K)}$</td><td>$298$</td><td>$539{,}8$</td><td>$582{,}5$</td><td>$800$</td><td>$1600$</td><td>$883{,}3$</td><td>$950$</td><td>$732{,}5$</td><td>$400$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3. Desarrollo y cálculos</h3>
+              <p><strong>1) Rendimiento isentrópico de la turbina ($\eta_{S,T}$):</strong></p>
+              $$T_{5s} = 1600\left(\frac{1}{8}\right)^{0{,}28571} = 883{,}3\text{ K} \implies \eta_{S,T} = \frac{950 - 1600}{883{,}3 - 1600} = 0{,}9069 \quad (90{,}69\%)$$
+
+              <p><strong>2) Rendimiento del regenerador ($\eta_{\text{reg}}$):</strong></p>
+              $$T_{2s} = 298 \cdot 8^{0{,}28571} = 539{,}8\text{ K}, \qquad T_2 = 298 + \frac{539{,}8 - 298}{0{,}85} = 582{,}5\text{ K}$$
+              $$\eta_{\text{reg}} = \frac{T_3 - T_2}{T_5 - T_2} = \frac{800 - 582{,}5}{950 - 582{,}5} = 0{,}5918 \quad (59{,}18\%)$$
+
+              <p><strong>3) Potencia neta producida ($\dot{W}_N$):</strong></p>
+              $$\dot{W}_N = \dot{m}\,c_p^*\big[(T_2 - T_1) + (T_5 - T_4)\big] = 5\big[(582{,}5 - 298) + (950 - 1600)\big] = -1828\text{ kW}$$
+
+              <p><strong>4) Calor cedido a los procesos industriales ($\dot{Q}$):</strong></p>
+              $$T_6 = T_5 - (T_3 - T_2) = 950 - (800 - 582{,}5) = 732{,}5\text{ K}$$
+              $$\dot{Q} = 5 \cdot 1\,(400 - 732{,}5) = -1663\text{ kW}$$
+
+              <p><strong>5) Rendimientos térmicos $\eta_t$ y $\eta_{t,\text{global}}$:</strong></p>
+              $$\dot{Q}_H = 5 \cdot 1\,(1600 - 800) = 4000\text{ kW}$$
+              $$\eta_t = \frac{-\dot{W}_N}{\dot{Q}_H} = \frac{1828}{4000} = 0{,}4570 \ (45{,}70\%), \qquad \eta_{t,\text{global}} = \frac{-\dot{W}_N - \dot{Q}}{\dot{Q}_H} = \frac{1828 + 1663}{4000} = 0{,}8728 \ (87{,}28\%)$$
+
+              <p><strong>6) Exceso de aire y caudal molar de metano ($\text{CH}_4$):</strong></p>
+              $$\text{CH}_4 + x\left(\text{O}_2 + \frac{79}{21}\text{N}_2\right) \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}(g) + (x - 2)\,\text{O}_2 + \frac{79}{21}x\,\text{N}_2$$
+              <p>Con $\Delta h_a$ a $T_3 = 800\text{ K}$ ($\text{O}_2 = 15{,}838$, $\text{N}_2 = 15{,}008\text{ kJ/mol}$), $\text{PCI} = -802{,}55\text{ kJ/mol}$ y productos a $T_4 = 1600\text{ K}$ ($\text{CO}_2 = 67{,}468$, $\text{H}_2\text{O} = 53{,}023$, $\text{O}_2 = 44{,}233$, $\text{N}_2 = 41{,}862\text{ kJ/mol}$):</p>
+              $$\Delta h_a = -\left[x(15{,}838) + \frac{79}{21}x(15{,}008)\right] = -72{,}297\,x\text{ kJ/mol CH}_4$$
+              $$\Delta h_c = (x - 2)(44{,}233) + \frac{79}{21}x(41{,}862) + 67{,}468 + 2(53{,}023) = 201{,}714\,x + 85{,}048\text{ kJ/mol CH}_4$$
+              $$-72{,}297\,x - 802{,}55 + 201{,}714\,x + 85{,}048 = 0 \implies 129{,}417\,x = 717{,}502 \implies x = 5{,}544\text{ mol O}_2/\text{mol CH}_4$$
+              $$\%\,\text{exceso} = \frac{5{,}544 - 2}{2}\cdot 100 = 177\%$$
+              $$\dot{n}_{\text{CH}_4} = 5\frac{\text{kg aire}}{\text{s}} \cdot \frac{1\text{ mol aire}}{0{,}029\text{ kg}} \cdot \frac{0{,}21\text{ mol O}_2}{1\text{ mol aire}} \cdot \frac{1\text{ mol CH}_4}{5{,}544\text{ mol O}_2} = 6{,}531\text{ mol CH}_4/\text{s}$$
+
+              <div class="final-answer">
+                <strong>Respuestas Problema 2:</strong><br />
+                1) $\eta_{S,T} = 0{,}9069$ &nbsp;|&nbsp;
+                2) $\eta_{\text{reg}} = 0{,}5918$ &nbsp;|&nbsp;
+                3) $\dot{W}_N = -1828\text{ kW}$ &nbsp;|&nbsp;
+                4) $\dot{Q} = -1663\text{ kW}$<br />
+                5) $\eta_t = 45{,}70\%$, $\eta_{t,\text{glob}} = 87{,}28\%$ &nbsp;|&nbsp;
+                6) $\text{Exceso} = 177\%$, $\dot{n}_{\text{CH}_4} = 6{,}531\text{ mol/s}$
+              </div>
+
+              <div class="box-exam">
+                <strong>OJO EN EL EXAMEN:</strong> Como el aire entra precalentado a $800\text{ K} \gt 298\text{ K}$, al llevarlo a $298\text{ K}$ en el término $\Delta h_a = -\sum n_R\big(h(T_3) - h^\circ\big)$ el resultado es negativo ($\Delta h_a \lt 0$). Olvidar ese signo menos arruina el cálculo de $x$.
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- PROBLEMA 3 -->
+        <section id="prob-3" class="problem-card">
+          <div class="problem-header">
+            <h2>Problema 3 · Ciclo frigorífico de R-134a con intercambiador interno y climatización</h2>
+            <span class="badge">10 puntos</span>
+          </div>
+
+          <div class="statement">
+            <p><strong>Enunciat original:</strong> Una enginyeria projecta la climatització de les seves oficines tècniques. Es calcula que les necessitats de refrigeració de l'edifici a l'estiu són de $240\text{ kW}$. Es proposa un cicle de refrigeració basat en R134a per cobrir aquesta necessitat. El condensador treballa a la pressió constant d'$1\text{ MPa}$, d'on surt líquid saturat (3) i es subrefreda fins als $25^\circ\text{C}$ (4). El fluid passa per un bescanviador d'on surt a $20^\circ\text{C}$ (5) abans d'entrar a la vàlvula, on s'expandeix fins als $0{,}32\text{ MPa}$ (6). El fluid s'evapora completament fins a vapor saturat (7) i es reescalfa al bescanviador abans d'entrar al compressor (1), que treballa amb un rendiment isentròpic de $0{,}8$. El consum elèctric del compressor és un $20\%$ superior al treball que rep el fluid. Determineu:</p>
+            <ol>
+              <li>La taula de propietats del cicle. [2 punts]</li>
+              <li>El flux màssic de fluid refrigerant que circula pel cicle ($\text{kg/s}$). [1 punt]</li>
+              <li>La potència elèctrica gastada pel compressor ($\text{kW}$). [1 punt]</li>
+            </ol>
+            <p>Per climatitzar l'aire de les oficines, a $26^\circ\text{C}$ i $60\%$ d'humitat relativa ($a$), es deshumidifica per refredament a l'evaporador fins als $11^\circ\text{C}$, s'escalfa fent servir la calor de subrefredament del condensador del cicle $\dot{Q}_{\text{cond},2}$, i retorna impulsat per un ventilador que consumeix $3\text{ kW}$ de potència elèctrica ($c$). Podeu suposar que la pressió en tot moment és igual a $101{,}3\text{ kPa}$. Determineu:</p>
+            <ol start="4">
+              <li>El cabal volumètric d'aire ($\text{m}^3/\text{h}$), mesurat a les condicions d'entrada ($a$). [1 punt]</li>
+              <li>L'aigua eliminada per deshumidificació ($\text{kg/h}$). [1 punt]</li>
+              <li>La temperatura ($^\circ\text{C}$) i la humitat relativa de l'aire retornat a l'oficina ($c$). [2 punts]</li>
+              <li>El $\text{COP}$ efectiu del sistema de climatització, tenint en compte el refredament global de l'aire entre $a$ i $c$ i tots els consums elèctrics, incloent-hi el d'un sistema d'impulsió d'aire que utilitza el condensador i que gasta $5\text{ kW}$. [2 punts]</li>
+            </ol>
+
+            <figure>
+              <svg viewBox="0 0 530 215" width="530" height="215" role="img" aria-label="Ciclo frigorífico R-134a con subenfriamiento y recalentamiento por intercambiador interno acoplado a aire húmedo">
+                <defs>
+                  <marker id="arr22q1-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                  </marker>
+                </defs>
+                <!-- Ciclo R134a izquierdo -->
+                <rect x="68" y="16" width="90" height="30" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8" />
+                <text x="113" y="35" text-anchor="middle" font-size="9" font-weight="700">Cond. 1 (1 MPa)</text>
+                <polyline points="68,31 44,31 44,82" fill="none" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arr22q1-3)" />
+                <text x="54" y="24" font-size="10" font-weight="700">3</text>
+                <rect x="20" y="54" width="48" height="28" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.6" />
+                <text x="44" y="72" text-anchor="middle" font-size="8" font-weight="700">Q_cond,2</text>
+                <line x1="44" y1="82" x2="44" y2="108" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr22q1-3)" />
+                <text x="32" y="98" font-size="10" font-weight="700">4</text>
+                <rect x="34" y="108" width="128" height="34" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.8" />
+                <text x="98" y="129" text-anchor="middle" font-size="9" font-weight="700">Interc. interno</text>
+                <polyline points="44,142 44,190 78,190" fill="none" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr22q1-3)" />
+                <text x="32" y="162" font-size="10" font-weight="700">5→6</text>
+                <rect x="78" y="174" width="84" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" />
+                <text x="120" y="193" text-anchor="middle" font-size="9" font-weight="700">Evap. (240 kW)</text>
+                <polyline points="162,190 190,190 190,125 162,125" fill="none" stroke="#0284c7" stroke-width="1.8" />
+                <text x="196" y="160" font-size="10" font-weight="700">7</text>
+                <polyline points="190,125 215,125 215,31 158,31" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr22q1-3)" />
+                <rect x="196" y="55" width="38" height="32" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" />
+                <text x="215" y="75" text-anchor="middle" font-size="9" font-weight="700">Comp</text>
+                <text x="200" y="108" font-size="10" font-weight="700">1</text>
+                <text x="196" y="24" font-size="10" font-weight="700">2</text>
+
+                <!-- Conducto de aire derecho -->
+                <line x1="275" y1="108" x2="508" y2="108" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr22q1-3)" />
+                <text x="285" y="98" font-size="10" font-weight="700">a (26 °C, 60%)</text>
+                <rect x="315" y="88" width="60" height="38" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" />
+                <text x="345" y="111" text-anchor="middle" font-size="9" font-weight="700">Evap. 11 °C</text>
+                <text x="392" y="98" font-size="10" font-weight="700">b</text>
+                <rect x="410" y="88" width="62" height="38" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+                <text x="441" y="106" text-anchor="middle" font-size="8" font-weight="700">Q_cond,2</text>
+                <text x="441" y="118" text-anchor="middle" font-size="8" font-weight="700">+ 3 kW vent</text>
+                <text x="492" y="98" font-size="10" font-weight="700">c</text>
+              </svg>
+              <figcaption>Figura 3.1: Ciclo frigorífico R-134a con intercambiador interno (izquierda) y climatización de oficinas (derecha).</figcaption>
+            </figure>
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar solución — Problema 3</summary>
+            <div id="prob-3-sol" class="solution-body">
+              <h3>1. Planteamiento y modelo</h3>
+              <ul>
+                <li><strong>Ciclo R-134a (Tabla B7):</strong> válvula isoentálpica ($h_6 = h_5$) e intercambiador interno adiabático ($h_1 - h_7 = h_4 - h_5$). El consumo eléctrico del compresor es $1{,}20$ veces la potencia recibida por el fluido.</li>
+                <li><strong>Aire húmedo (Tabla D9, $101{,}3\text{ kPa}$):</strong> enfriamiento con deshumidificación $a \to b$ ($\dot{Q}_{\text{aire}} = -240\text{ kW}$) seguido de recalentamiento sensible $b \to c$ ($\omega_c = \omega_b$) gracias al calor $|\dot{Q}_{\text{cond},2}|$ más los $3\text{ kW}$ disipados por el ventilador.</li>
+              </ul>
+
+              <h3>2. Tabla completa de estados (Apartado 1)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$P\text{ (kPa)}$</th>
+                      <th>$T\text{ (}^\circ\text{C)}$</th>
+                      <th>$h\text{ (kJ/kg)}$</th>
+                      <th>$s\text{ (kJ/(kg}\cdot\text{K))}$</th>
+                      <th>$x$</th>
+                      <th>$h_s\text{ (kJ/kg)}$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$1$</td><td>$320$</td><td>$10{,}27$</td><td>$407{,}07$</td><td>$1{,}7509$</td><td>vap. rec.</td><td>—</td></tr>
+                    <tr><td>$2$</td><td>$1000$</td><td>$56{,}61$</td><td>$437{,}95$</td><td>$1{,}7698$</td><td>vap. rec.</td><td>$431{,}77$</td></tr>
+                    <tr><td>$3$</td><td>$1000$</td><td>$39{,}39$</td><td>$255{,}47$</td><td>$1{,}1875$</td><td>$0$</td><td>—</td></tr>
+                    <tr><td>$4$</td><td>$1000$</td><td>$25{,}00$</td><td>$234{,}56$</td><td>$1{,}1190$</td><td>líq. sub.</td><td>—</td></tr>
+                    <tr><td>$5$</td><td>$1000$</td><td>$20{,}00$</td><td>$227{,}50$</td><td>$1{,}0952$</td><td>líq. sub.</td><td>—</td></tr>
+                    <tr><td>$6$</td><td>$320$</td><td>$2{,}46$</td><td>$227{,}50$</td><td>$1{,}0998$</td><td>$0{,}123$</td><td>—</td></tr>
+                    <tr><td>$7$</td><td>$320$</td><td>$2{,}46$</td><td>$400{,}02$</td><td>$1{,}7257$</td><td>$1$</td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Aire húmedo ($101{,}3\text{ kPa}$)</th>
+                      <th>$T\text{ (}^\circ\text{C)}$</th>
+                      <th>$\text{HR (\%)}$</th>
+                      <th>$\omega\text{ (kg}_v/\text{kg}_{as})$</th>
+                      <th>$h\text{ (kJ/kg}_{as})$</th>
+                      <th>$v\text{ (m}^3/\text{kg}_{as})$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$a$ (entrada)</td><td>$26{,}0$</td><td>$60\%$</td><td>$0{,}01264$</td><td>$58{,}33$</td><td>$0{,}8647$</td></tr>
+                    <tr><td>$b$ (salida evap.)</td><td>$11{,}0$</td><td>$100\%$</td><td>$0{,}008156$</td><td>$31{,}63$</td><td>—</td></tr>
+                    <tr><td>$c$ (retorno oficina)</td><td>$14{,}52$</td><td>$79{,}3\%$</td><td>$0{,}008156$</td><td>$35{,}20$</td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3. Desarrollo y cálculos</h3>
+              <p><strong>2) Caudal másico de refrigerante ($\dot{m}_{\text{ref}}$):</strong></p>
+              $$\dot{m}_{\text{ref}} = \frac{\dot{Q}_{\text{evap}}}{h_7 - h_6} = \frac{240}{400{,}02 - 227{,}50} = 1{,}391\text{ kg/s}$$
+
+              <p><strong>3) Potencia eléctrica del compresor ($\dot{W}_{\text{comp}}$):</strong></p>
+              $$\dot{W}_{\text{comp}} = \dot{m}_{\text{ref}}(h_2 - h_1)(1 + 0{,}20) = 1{,}391\,(437{,}95 - 407{,}07)\cdot 1{,}20 = 51{,}54\text{ kW}$$
+
+              <p><strong>4) Caudal volumétrico de aire a la entrada ($\dot{V}_a$) y 5) Agua eliminada ($\dot{m}_{\text{agua}}$):</strong></p>
+              $$\dot{m}_{as} = \frac{\dot{Q}_{\text{aire}}}{h_b - h_a} = \frac{-240}{31{,}63 - 58{,}33} = 8{,}989\text{ kg}_{as}/\text{s}$$
+              $$\dot{V}_a = 8{,}989 \cdot 0{,}8647 \cdot 3600 = 27\,981\text{ m}^3/\text{h}$$
+              $$\dot{m}_{\text{agua}} = \dot{m}_{as}(\omega_a - \omega_b)\cdot 3600 = 8{,}989\,(0{,}01264 - 0{,}008156)\cdot 3600 = 145{,}1\text{ kg/h}$$
+
+              <p><strong>6) Temperatura $T_c$ y humedad relativa $\text{HR}_c$ del aire retornado:</strong></p>
+              $$\dot{Q}_{\text{cond},2} = \dot{m}_{\text{ref}}(h_4 - h_3) = 1{,}391\,(234{,}56 - 255{,}47) = -29{,}09\text{ kW}$$
+              $$h_c = h_b + \frac{|\dot{Q}_{\text{cond},2}| + \dot{W}_{\text{vent,evap}}}{\dot{m}_{as}} = 31{,}63 + \frac{29{,}09 + 3}{8{,}989} = 35{,}20\text{ kJ/kg}_{as}$$
+              <p>Con $h_c = 35{,}20\text{ kJ/kg}_{as}$ y $\omega_c = 0{,}008156\text{ kg}_v/\text{kg}_{as}$ en el diagrama psicrométrico: $T_c = 14{,}52^\circ\text{C}$, $\text{HR}_c = 79{,}3\%$.</p>
+
+              <p><strong>7) $\text{COP}$ efectivo del sistema de climatización:</strong></p>
+              $$\dot{Q}_{\text{aire,ef}} = \dot{m}_{as}(h_c - h_a) = 8{,}989\,(35{,}20 - 58{,}33) = -207{,}9\text{ kW}$$
+              $$\dot{W}_{\text{total}} = \dot{W}_{\text{comp}} + \dot{W}_{\text{vent,evap}} + \dot{W}_{\text{vent,cond}} = 51{,}54 + 3 + 5 = 59{,}54\text{ kW}$$
+              $$\text{COP}_{\text{efectiu}} = \frac{|\dot{Q}_{\text{aire,ef}}|}{\dot{W}_{\text{total}}} = \frac{207{,}9}{59{,}54} = 3{,}492$$
+
+              <div class="final-answer">
+                <strong>Respuestas Problema 3:</strong><br />
+                1) Tabla 1–7 completa &nbsp;|&nbsp;
+                2) $\dot{m}_{\text{ref}} = 1{,}391\text{ kg/s}$ &nbsp;|&nbsp;
+                3) $\dot{W}_{\text{comp}} = 51{,}54\text{ kW}$ &nbsp;|&nbsp;
+                4) $\dot{V}_a = 27\,981\text{ m}^3/\text{h}$<br />
+                5) $\dot{m}_{\text{agua}} = 145{,}1\text{ kg/h}$ &nbsp;|&nbsp;
+                6) $T_c = 14{,}52^\circ\text{C}$, $\text{HR}_c = 79{,}3\%$ &nbsp;|&nbsp;
+                7) $\text{COP}_{\text{efectiu}} = 3{,}492$
+              </div>
+
+              <div class="box-exam">
+                <strong>OJO EN EL EXAMEN:</strong>
+                <ul>
+                  <li>Un consumo eléctrico un $20\%$ superior al trabajo del fluido significa multiplicar por $1{,}20$ (no dividir por $0{,}80$).</li>
+                  <li>Incluye los $3\text{ kW}$ del ventilador en el recalentamiento $b \to c$ y toma el enfriamiento global neto ($|\dot{Q}_{\text{aire,ef}}| = 207{,}9\text{ kW}$, no $240\text{ kW}$) al calcular el $\text{COP}$ efectivo.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Termodinámica 2021-2022 Q2 — Solución</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">Termodinámica · ETSEIB</div>
+      <div class="toc-title">Contenido del examen</div>
+      <nav class="toc">
+        <a href="#resumen-oficial">Resumen oficial de respuestas</a>
+        <a href="#prob-1">Problema 1 · Trasvase isotérmico de propano</a>
+        <a href="#prob-2">Problema 2 · Rankine vs. solar + Combustión C</a>
+        <a href="#prob-3">Problema 3 · Bomba de calor aire + Psicrometría</a>
+      </nav>
+      <div class="toc-actions">
+        <button type="button" class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <article class="paper">
+        <header class="doc-header">
+          <div class="kicker">Termodinámica · Examen Final</div>
+          <h1>2021–2022 Q2 · Examen Final (Perm. A)</h1>
+          <p class="subtitle">Prueba del 08/06/2022 (Asignatura 240052) · Solución completa verificada con Taules_2015-2016.pdf</p>
+          <div class="meta-row">
+            <span class="meta-pill">3 problemas (30 puntos)</span>
+            <span class="meta-pill">Tablas: B4 (Propano) · B1 (Agua) · A / E5 (Combustión) · D9 (Aire húmedo)</span>
+          </div>
+        </header>
+
+        <section id="resumen-oficial">
+          <h2>Resumen oficial y criterio de signos</h2>
+          <div class="box-physics">
+            <strong>Criterio de signos (ETSEIB):</strong> $\dot{Q} + \dot{W} = \Delta \dot{H}$ (flujo estacionario) y $Q + W = \Delta U + m_{\text{sal}} h_{\text{sal}} - m_{\text{ent}} h_{\text{ent}}$ (transitorio). El trabajo <strong>aportado</strong> (bomba, compresor) es positivo ($W \gt 0$) y el trabajo <strong>producido</strong> (turbina) es negativo ($W \lt 0$); el calor absorbido es $Q \gt 0$ y el cedido es $Q \lt 0$.
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar tabla resumen de soluciones oficiales</summary>
+            <div class="solution-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Problema</th>
+                      <th>Tema</th>
+                      <th>Resultados principales</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Problema 1</strong> (10 p)</td>
+                      <td>Trasvase isotérmico de propano (vaciado de cisterna y llenado de depósito)</td>
+                      <td>$m_{Ci} = 2292{,}84\text{ kg}$ · $m_{Df} = 473{,}35\text{ kg}$ · $x_{Cf} = 0{,}1771$ · $Q_C = +6390\text{ kJ}$ · $Q_D = -1128\text{ kJ}$ · $\Delta S_{\text{univ}} = 2{,}007\text{ kJ/K}$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Problema 2</strong> (10 p)</td>
+                      <td>Ciclo Rankine: regenerador abierto vs. campo solar + Combustión de carbón</td>
+                      <td>$y = 25{,}4\%$ · $\dot{m} = 648{,}7\text{ kg/s}$ · $\dot{m}_{\text{sol}} = 499{,}6\text{ kg/s}$ · $\dot{Q}_{\text{solar}} = 368{,}6\text{ MW}$ · ahorro carbón $= 341\,724\text{ t/año}$ · $\Delta\text{CO}_2 = 1\,252\,988\text{ t/año}$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Problema 3</strong> (10 p)</td>
+                      <td>Bomba de calor de aire en avión + Psicrometría de cabina (enfriamiento evaporativo)</td>
+                      <td>$\dot{W}_{\text{aux}} = 4273\text{ kW}$ · $y = 0{,}2407$ · $\text{COP}_{\text{BC}} = 1{,}619$ · $T_b = 39{,}16^\circ\text{C}$, $\phi_b = 3{,}48\%$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- PROBLEMA 1 -->
+        <section id="prob-1" class="problem-card">
+          <div class="problem-header">
+            <h2>Problema 1 · Trasvase isotérmico de propano entre cisterna y depósito</h2>
+            <span class="badge">10 puntos</span>
+          </div>
+
+          <div class="statement">
+            <p><strong>Enunciat original:</strong> Una cisterna d'un camió conté propà. El volum de la cisterna és de $20\text{ m}^3$, del qual un $20\%$ és fase líquida i la resta fase vapor. La temperatura del propà a la cisterna és $295\text{ K}$. Una conducció situada a la part inferior permet que el propà en estat líquid surti de la cisterna i s'ompli el dipòsit indicat a la figura. El dipòsit té un volum d'$1\text{ m}^3$ i inicialment conté propà a $0{,}1\text{ MPa}$ i $295\text{ K}$ i al final del procés d'ompliment la fase líquida ocupa un $95\%$ del volum del dipòsit. Tant el procés de buidat de la cisterna com el d'ompliment del dipòsit són isotèrmics. Determineu:</p>
+            <ol>
+              <li>La massa inicial de propà a la cisterna. [1 punt]</li>
+              <li>La massa final de propà al dipòsit. [1 punt]</li>
+              <li>El títol del propà a la cisterna al final del procés. [2 punts]</li>
+              <li>La calor intercanviada per la cisterna. [2 punts]</li>
+              <li>La calor intercanviada pel dipòsit. [2 punts]</li>
+              <li>La variació d'entropia de l'univers de tot el procés considerant que el medi ambient es troba a la mateixa temperatura que la cisterna i el dipòsit. [2 punts]</li>
+            </ol>
+
+            <figure>
+              <svg viewBox="0 0 470 185" width="470" height="185" role="img" aria-label="Esquema de trasvase de propano líquido desde la cisterna al depósito a través de válvula">
+                <defs>
+                  <marker id="arr22q2-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+                  </marker>
+                </defs>
+                <!-- Cisterna (cilindro inclinado esquemático) -->
+                <ellipse cx="62" cy="82" rx="22" ry="38" fill="#dbeafe" stroke="#1e293b" stroke-width="2" />
+                <path d="M 62 44 L 175 44 A 22 38 0 0 1 175 120 L 62 120" fill="#e0f2fe" opacity="0.65" stroke="#1e293b" stroke-width="2" />
+                <text x="118" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Cisterna (20 m³)</text>
+                <text x="118" y="84" text-anchor="middle" font-size="11" fill="#1e3a8a">295 K</text>
+                <!-- Conducción 1 -> válvula -> 2 -> depósito -->
+                <polyline points="175,112 290,112 290,132" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr22q2-1)" />
+                <polygon points="222,103 238,112 222,121" fill="#fff" stroke="#1e293b" stroke-width="1.8" />
+                <polygon points="254,103 238,112 254,121" fill="#fff" stroke="#1e293b" stroke-width="1.8" />
+                <text x="198" y="104" font-size="11" font-weight="700">1</text>
+                <text x="275" y="104" font-size="11" font-weight="700">2</text>
+                <!-- Depósito -->
+                <rect x="275" y="132" width="120" height="44" rx="5" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+                <text x="335" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Dipòsit (1 m³)</text>
+                <text x="335" y="168" text-anchor="middle" font-size="10" fill="#475569">0,1 MPa → 95% líq., 295 K</text>
+              </svg>
+              <figcaption>Figura 1.1: Cisterna conectada por su toma inferior de líquido saturado (1) al depósito receptor (2).</figcaption>
+            </figure>
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar solución — Problema 1</summary>
+            <div id="prob-1-sol" class="solution-body">
+              <h3>1. Planteamiento y modelo</h3>
+              <ul>
+                <li><strong>Sistemas transitorios de volumen rígido ($W = 0$):</strong> La cisterna ($V_C = 20\text{ m}^3$, vaciado) y el depósito ($V_D = 1\text{ m}^3$, llenado) operan ambos a temperatura constante $T = 295\text{ K}$ intercambiando calor con el ambiente ($T_0 = 295\text{ K}$).</li>
+                <li><strong>Corrientes de enlace ($1 \to 2$):</strong> Por la parte inferior de la cisterna solo sale <strong>líquido saturado</strong> a $295\text{ K}$ ($h_1 = h_{ls}(295\text{ K})$), ya que la cisterna permanece en equilibrio líquido–vapor a $295\text{ K}$. La válvula es adiabática e isoentálpica ($h_2 = h_1$).</li>
+                <li><strong>Sistema global cerrado:</strong> $m_{Ci} + m_{Di} = m_{Cf} + m_{Df}$.</li>
+              </ul>
+
+              <h3>2. Tabla completa de estados (Tabla B4 · Propano $\text{C}_3\text{H}_8$)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$T\text{ (K)}$</th>
+                      <th>$P\text{ (MPa)}$</th>
+                      <th>$v\text{ (m}^3/\text{kg)}$</th>
+                      <th>$u\text{ (kJ/kg)}$</th>
+                      <th>$h\text{ (kJ/kg)}$</th>
+                      <th>$s\text{ (kJ/(kg}\cdot\text{K))}$</th>
+                      <th>Fase / $x$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Líq. sat. ($ls$)</td><td>$295$</td><td>$P_{\text{sat}}$</td><td>$2{,}011 \times 10^{-3}$</td><td>$254{,}82$</td><td>$256{,}59$</td><td>$1{,}1964$</td><td>Líq. sat. ($x=0$)</td></tr>
+                    <tr><td>Vap. sat. ($vs$)</td><td>$295$</td><td>$P_{\text{sat}}$</td><td>$0{,}05267$</td><td>$551{,}54$</td><td>—</td><td>$2{,}3530$</td><td>Vap. sat. ($x=1$)</td></tr>
+                    <tr><td>Cisterna ini ($Ci$)</td><td>$295$</td><td>$P_{\text{sat}}$</td><td>—</td><td>$294{,}14$</td><td>—</td><td>$1{,}3496$</td><td>Mezcla ($x_{Ci}=0{,}1325$)</td></tr>
+                    <tr><td>Cisterna fin ($Cf$)</td><td>$295$</td><td>$P_{\text{sat}}$</td><td>$1{,}0981 \times 10^{-2}$</td><td>$307{,}37$</td><td>—</td><td>$1{,}4012$</td><td>Mezcla ($x_{Cf}=0{,}1771$)</td></tr>
+                    <tr><td>Depósito ini ($Di$)</td><td>$295$</td><td>$0{,}10$</td><td>$0{,}54703$</td><td>$570{,}44$</td><td>—</td><td>$2{,}8292$</td><td>Vapor recalentado</td></tr>
+                    <tr><td>Depósito fin ($Df$)</td><td>$295$</td><td>$P_{\text{sat}}$</td><td>—</td><td>$255{,}42$</td><td>—</td><td>$1{,}1987$</td><td>Mezcla ($x_{Df}=2{,}006\times 10^{-3}$)</td></tr>
+                    <tr><td>$1$ y $2$ (corriente)</td><td>$295$</td><td>$P_{\text{sat}} \to P_D$</td><td>—</td><td>—</td><td>$256{,}59$</td><td>—</td><td>$h_2 = h_1 = h_{ls}(295\text{ K})$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3. Desarrollo y cálculos</h3>
+              <p><strong>1) Masa inicial de propano en la cisterna ($m_{Ci}$):</strong></p>
+              $$m_{Ci} = \frac{V_{vCi}}{v_{vs}} + \frac{V_{lCi}}{v_{ls}} = \frac{0{,}8 \cdot 20}{0{,}05267} + \frac{0{,}2 \cdot 20}{2{,}011 \times 10^{-3}} = 303{,}78 + 1989{,}06 = 2292{,}84\text{ kg}$$
+              $$x_{Ci} = \frac{m_{vCi}}{m_{Ci}} = \frac{0{,}8 \cdot 20}{2292{,}84 \cdot 0{,}05267} = 0{,}1325$$
+
+              <p><strong>2) Masa final de propano en el depósito ($m_{Df}$):</strong></p>
+              $$m_{Df} = \frac{V_{vDf}}{v_{vs}} + \frac{V_{lDf}}{v_{ls}} = \frac{0{,}05 \cdot 1}{0{,}05267} + \frac{0{,}95 \cdot 1}{2{,}011 \times 10^{-3}} = 0{,}95 + 472{,}40 = 473{,}35\text{ kg}$$
+              $$x_{Df} = \frac{m_{vDf}}{m_{Df}} = \frac{0{,}05}{473{,}35 \cdot 0{,}05267} = 2{,}006 \times 10^{-3}$$
+
+              <p><strong>3) Título final del propano en la cisterna ($x_{Cf}$):</strong></p>
+              $$m_{Di} = \frac{V_D}{v_{Di}} = \frac{1}{0{,}54703} = 1{,}83\text{ kg}$$
+              $$m_{Cf} = m_{Di} + m_{Ci} - m_{Df} = 1{,}83 + 2292{,}84 - 473{,}35 = 1821{,}32\text{ kg}$$
+              $$v_{Cf} = \frac{20}{1821{,}32} = 1{,}0981 \times 10^{-2}\text{ m}^3/\text{kg} \implies x_{Cf} = \frac{1{,}0981\times 10^{-2} - 2{,}011\times 10^{-3}}{0{,}05267 - 2{,}011\times 10^{-3}} = 0{,}1771$$
+
+              <p><strong>4) Calor intercambiado por la cisterna ($Q_C$):</strong></p>
+              $$u_{Ci} = 0{,}1325(551{,}54) + 0{,}8675(254{,}82) = 294{,}14\text{ kJ/kg}, \qquad u_{Cf} = 0{,}1771(551{,}54) + 0{,}8229(254{,}82) = 307{,}37\text{ kJ/kg}$$
+              $$Q_C = m_{Cf} u_{Cf} - m_{Ci} u_{Ci} - h_1(m_{Cf} - m_{Ci}) = 1821{,}32(307{,}37) - 2292{,}84(294{,}14) - 256{,}59(1821{,}32 - 2292{,}84) = +6390\text{ kJ}$$
+
+              <p><strong>5) Calor intercambiado por el depósito ($Q_D$):</strong></p>
+              $$u_{Df} = 2{,}006\times 10^{-3}(551{,}54) + (1 - 2{,}006\times 10^{-3})(254{,}82) = 255{,}42\text{ kJ/kg}$$
+              $$Q_D = m_{Df} u_{Df} - m_{Di} u_{Di} - h_2(m_{Df} - m_{Di}) = 473{,}35(255{,}42) - 1{,}83(570{,}44) - 256{,}59(473{,}35 - 1{,}83) = -1128\text{ kJ}$$
+
+              <p><strong>6) Variación de entropía del universo ($\Delta S_{\text{univ}}$):</strong></p>
+              $$s_{Ci} = 1{,}3496, \qquad s_{Cf} = 1{,}4012, \qquad s_{Df} = 1{,}1987\text{ kJ/(kg}\cdot\text{K)}$$
+              $$\Delta S_{\text{univ}} = (m_{Cf} s_{Cf} - m_{Ci} s_{Ci}) + (m_{Df} s_{Df} - m_{Di} s_{Di}) - \frac{Q_C + Q_D}{T_0}$$
+              $$\Delta S_{\text{univ}} = 1821{,}32(1{,}4012) - 2292{,}84(1{,}3496) + 473{,}35(1{,}1987) - 1{,}83(2{,}8292) - \frac{6390 - 1128}{295} = 2{,}007\text{ kJ/K}$$
+
+              <div class="final-answer">
+                <strong>Respuestas Problema 1:</strong><br />
+                1) $m_{Ci} = 2292{,}84\text{ kg}$ &nbsp;|&nbsp;
+                2) $m_{Df} = 473{,}35\text{ kg}$ &nbsp;|&nbsp;
+                3) $x_{Cf} = 0{,}1771$<br />
+                4) $Q_C = +6390\text{ kJ}$ &nbsp;|&nbsp;
+                5) $Q_D = -1128\text{ kJ}$ &nbsp;|&nbsp;
+                6) $\Delta S_{\text{univ}} = 2{,}007\text{ kJ/K}$
+              </div>
+
+              <div class="box-exam">
+                <strong>OJO EN EL EXAMEN:</strong>
+                <ul>
+                  <li><strong>Fracción volumétrica $\neq$ título másico:</strong> el $20\%$ inicial en volumen líquido concentra el $86{,}75\%$ de la masa ($x_{Ci} = 0{,}1325$).</li>
+                  <li>Al vaciar líquido por el fondo a $T = \text{cte.}$, el líquido que queda debe evaporarse parcialmente absorbiendo calor ($Q_C \gt 0$), mientras que en el depósito receptor el vapor se condensa cediendo calor ($Q_D \lt 0$).</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- PROBLEMA 2 -->
+        <section id="prob-2" class="problem-card">
+          <div class="problem-header">
+            <h2>Problema 2 · Ciclo Rankine: regenerador abierto vs. campo solar y combustión de carbón</h2>
+            <span class="badge">10 puntos</span>
+          </div>
+
+          <div class="statement">
+            <p><strong>Enunciat original:</strong> En una central tèrmica amb turbina de vapor es volen analitzar dues alternatives per reescalfar l'aigua d'alimentació que surt del condensador i va cap a la caldera (procés 5-7): per vapor extret de la turbina (1a alternativa) o per un camp solar (2a alternativa).</p>
+            <p>El fluid de treball és l'aigua i el combustible és carbó (podeu suposar que és carboni pur grafit amb una entalpia de combustió en condicions estàndard de $-32\,761{,}0\text{ kJ/kg}$). A la caldera es crema carbó grafit ($\text{C}_{(s)}$) amb un $40\%$ d'excés d'aire (estat 10) que entren a $1\text{ bar}$ i $25^\circ\text{C}$. Els productes de la combustió surten a $400\text{ K}$ (estat 12). El vapor d'aigua produït a la caldera surt a $P_2 = 7\text{ MPa}$ i $T_2 = 425^\circ\text{C}$. El vapor s'extreu a $T_3 = 325^\circ\text{C}$ i $P_3 = 2\text{ MPa}$. La pressió al condensador és de $P_4 = 7{,}5\text{ kPa}$. L'etapa de 3 a 4 de la turbina té un rendiment isentròpic del $87\%$. Del condensador surt líquid saturat (estat 5) i del regenerador obert surt líquid saturat (estat 7). L'aigua entra a la caldera a $P_1 = 7\text{ MPa}$ i $T_1 = 225^\circ\text{C}$. No negligiu el treball de les bombes i considereu la bomba B1 isentròpica. Si la potència de la planta en ambdós casos és sempre de $450\text{ MW}$, determineu:</p>
+            <ol>
+              <li>La fracció de vapor extreta ($y$) de la turbina de vapor. [1 punt]</li>
+              <li>El flux màssic de vapor d'aigua que circula per la caldera quan s'utilitza només el regenerador ($\text{kg/s}$) (1a alternativa). [2 punts]</li>
+              <li>El flux màssic de vapor d'aigua que circula per la caldera quan s'utilitza només el camp solar ($\text{kg/s}$) (2a alternativa). [2 punts]</li>
+              <li>El flux de calor que ha de proporcionar el Sol al camp solar ($\text{kW}$). [1 punt]</li>
+              <li>La quantitat de carbó que s'estalvia anualment i la disminució anual de les emissions de $\text{CO}_2$ quan s'utilitza el camp solar en lloc del regenerador ($\text{Tones/any}$). [4 punts]</li>
+            </ol>
+
+            <figure>
+              <svg viewBox="0 0 540 215" width="540" height="215" role="img" aria-label="Comparación esquemática de alternativa 1 con regenerador y alternativa 2 con campo solar">
+                <defs>
+                  <marker id="arr22q2-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                  </marker>
+                </defs>
+                <!-- Lado izquierdo: Regenerador -->
+                <text x="130" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">1.ª alt.: Regenerador (y)</text>
+                <rect x="30" y="34" width="52" height="58" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" />
+                <text x="56" y="67" text-anchor="middle" font-size="10" font-weight="700">Caldera</text>
+                <line x1="82" y1="46" x2="140" y2="46" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q2-2)" />
+                <text x="110" y="39" font-size="10" font-weight="700">2</text>
+                <polygon points="140,34 195,42 195,68 140,76" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8" />
+                <text x="167" y="59" text-anchor="middle" font-size="10" font-weight="700">Turbina</text>
+                <polyline points="168,72 168,118 118,118" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr22q2-2)" />
+                <text x="148" y="112" font-size="10" font-weight="700" fill="#dc2626">3 (y)</text>
+                <rect x="68" y="102" width="50" height="34" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" />
+                <text x="93" y="123" text-anchor="middle" font-size="9" font-weight="700">Reg. ab.</text>
+                <polyline points="188,70 188,165 162,165" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr22q2-2)" />
+                <text x="196" y="128" font-size="10" font-weight="700">4</text>
+                <rect x="110" y="150" width="52" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" />
+                <text x="136" y="169" text-anchor="middle" font-size="9" font-weight="700">Cond.</text>
+                <polyline points="110,165 93,165 93,136" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr22q2-2)" />
+                <text x="72" y="158" font-size="9" font-weight="700">5→6</text>
+                <polyline points="68,118 56,118 56,92" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr22q2-2)" />
+                <text x="42" y="108" font-size="9" font-weight="700">7→1</text>
+
+                <!-- Divisor -->
+                <line x1="265" y1="12" x2="265" y2="202" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4" />
+
+                <!-- Lado derecho: Campo solar -->
+                <text x="405" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">2.ª alt.: Camp solar (y = 0)</text>
+                <rect x="295" y="34" width="52" height="58" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" />
+                <text x="321" y="67" text-anchor="middle" font-size="10" font-weight="700">Caldera</text>
+                <line x1="347" y1="46" x2="415" y2="46" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q2-2)" />
+                <text x="380" y="39" font-size="10" font-weight="700">2</text>
+                <polygon points="415,34 470,42 470,68 415,76" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8" />
+                <text x="442" y="59" text-anchor="middle" font-size="10" font-weight="700">Turbina</text>
+                <polyline points="448,72 448,150 422,150" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr22q2-2)" />
+                <text x="456" y="115" font-size="10" font-weight="700">4</text>
+                <rect x="370" y="135" width="52" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" />
+                <text x="396" y="154" text-anchor="middle" font-size="9" font-weight="700">Cond.</text>
+                <polyline points="370,150 370,180" fill="none" stroke="#1d4ed8" stroke-width="1.8" />
+                <rect x="332" y="168" width="90" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <text x="377" y="187" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">Camp solar (6→7)</text>
+                <polyline points="332,183 321,183 321,92" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr22q2-2)" />
+                <text x="307" y="138" font-size="9" font-weight="700">7→1</text>
+              </svg>
+              <figcaption>Figura 2.1: Comparación entre precalentamiento con extracción de turbina (izquierda) y con campo solar (derecha).</figcaption>
+            </figure>
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar solución — Problema 2</summary>
+            <div id="prob-2-sol" class="solution-body">
+              <h3>1. Planteamiento y modelo</h3>
+              <ul>
+                <li>Los estados $1, 2, 4, 5, 6, 7$ son idénticos en ambas alternativas; en la 2.ª alternativa simplemente no hay extracción ($y = 0$, desaparece $3$) y todo el caudal $\dot{m}_{\text{sol}}$ recorre turbina y bombas.</li>
+                <li>El trabajo de las bombas B1 ($5 \to 6$) y B2 ($7 \to 1$) NO es despreciable ($h_1 - h_7 = 59{,}38\text{ kJ/kg}$).</li>
+                <li>En caldera se quema carbono grafito $\text{C}_{(s)}$ con $40\%$ de exceso de aire ($\text{O}_2 + 3{,}76\,\text{N}_2$); reactivos entran a $25^\circ\text{C}$ y humos salen a $400\text{ K}$.</li>
+              </ul>
+
+              <h3>2. Tabla completa de estados (Tablas B1, A y E5)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$P\text{ (bar)}$</th>
+                      <th>$T\text{ (}^\circ\text{C)}$</th>
+                      <th>$h\text{ (kJ/kg)}$</th>
+                      <th>$s\text{ (kJ/(kg}\cdot\text{K))}$</th>
+                      <th>$x$ / Origen</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$1$</td><td>$70$</td><td>$225{,}00$</td><td>$967{,}88$</td><td>$2{,}5554$</td><td>Líq. comprimido</td></tr>
+                    <tr><td>$2$</td><td>$70$</td><td>$425{,}00$</td><td>$3224{,}78$</td><td>$6{,}5459$</td><td>Vapor recalentado</td></tr>
+                    <tr><td>$3$</td><td>$20$</td><td>$325{,}00$</td><td>$3081{,}46$</td><td>$6{,}8662$</td><td>Vapor recalentado</td></tr>
+                    <tr><td>$4s$</td><td>$0{,}075$</td><td>$40{,}29$</td><td>$2140{,}32$</td><td>$6{,}8662$</td><td>$x_{4s} = 0{,}81996$</td></tr>
+                    <tr><td>$4$</td><td>$0{,}075$</td><td>$40{,}29$</td><td>$2263{,}2$</td><td>$7{,}2570$</td><td>$x_4 = 0{,}87052$</td></tr>
+                    <tr><td>$5$</td><td>$0{,}075$</td><td>$40{,}29$</td><td>$168{,}75$</td><td>$0{,}5763$</td><td>Líq. saturado ($x=0$)</td></tr>
+                    <tr><td>$6$</td><td>$20$</td><td>$40{,}35$</td><td>$170{,}75$</td><td>$0{,}5763$</td><td>$h_5 + v_5(P_6 - P_5)$</td></tr>
+                    <tr><td>$7$</td><td>$20$</td><td>$212{,}38$</td><td>$908{,}50$</td><td>$2{,}4468$</td><td>Líq. saturado ($x=0$)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Especie ($400\text{ K}$)</th>
+                      <th>$\text{CO}_2$</th>
+                      <th>$\text{N}_2$</th>
+                      <th>$\text{O}_2$</th>
+                      <th>$\text{C}_{(s)}$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$\Delta h_f^\circ\text{ (kJ/mol)}$</td><td>$-393{,}522$</td><td>$0$</td><td>$0$</td><td>$0$</td></tr>
+                    <tr><td>$h(400\text{ K}) - h_0\text{ (kJ/mol)}$</td><td>$4{,}000$</td><td>$2{,}970$</td><td>$3{,}027$</td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3. Desarrollo y cálculos</h3>
+              <p><strong>1) Fracción de vapor extraída $y$:</strong></p>
+              $$y h_3 + (1 - y) h_6 = h_7 \implies y = \frac{h_7 - h_6}{h_3 - h_6} = \frac{908{,}50 - 170{,}75}{3081{,}46 - 170{,}75} = 0{,}2534 \approx 25{,}4\%$$
+
+              <p><strong>2) Flujo másico de vapor con regenerador ($\dot{m}$, 1.ª alternativa):</strong></p>
+              $$\dot{W}_T = \dot{m}\big[(h_3 - h_2) + (1 - y)(h_4 - h_3)\big] = \dot{m}\big[(3081{,}46 - 3224{,}78) + 0{,}7466(2263{,}2 - 3081{,}46)\big] = -754{,}6\,\dot{m}\text{ kW}$$
+              $$\dot{W}_B = \dot{m}\big[(1 - y)(h_6 - h_5) + (h_1 - h_7)\big] = \dot{m}\big[0{,}7466(170{,}75 - 168{,}75) + (967{,}88 - 908{,}50)\big] = +60{,}91\,\dot{m}\text{ kW}$$
+              $$(754{,}6 - 60{,}91)\,\dot{m} = 450\,000\text{ kW} \implies \dot{m} = \frac{450\,000}{693{,}7} = 648{,}7\text{ kg/s}$$
+
+              <p><strong>3) Flujo másico de vapor con campo solar ($\dot{m}_{\text{sol}}$, 2.ª alternativa, $y = 0$):</strong></p>
+              $$\dot{W}_{T,\text{sol}} = \dot{m}_{\text{sol}}(2263{,}2 - 3224{,}78) = -962{,}2\,\dot{m}_{\text{sol}}\text{ kW}, \qquad \dot{W}_{B,\text{sol}} = \dot{m}_{\text{sol}}(2{,}00 + 59{,}38) = +61{,}42\,\dot{m}_{\text{sol}}\text{ kW}$$
+              $$(962{,}2 - 61{,}42)\,\dot{m}_{\text{sol}} = 450\,000\text{ kW} \implies \dot{m}_{\text{sol}} = \frac{450\,000}{900{,}7} = 499{,}6\text{ kg/s}$$
+
+              <p><strong>4) Flujo de calor aportado al campo solar ($\dot{Q}_{\text{solar}}$):</strong></p>
+              $$\dot{Q}_{\text{solar}} = \dot{m}_{\text{sol}}(h_7 - h_6) = 499{,}6 \cdot (908{,}50 - 170{,}75) = 368\,580\text{ kW} \approx 368{,}6\text{ MW}$$
+
+              <p><strong>5) Ahorro anual de carbón y reducción anual de emisiones de $\text{CO}_2$:</strong></p>
+              <p>Estequiometría con $40\%$ de exceso de aire:</p>
+              $$\text{C}_{(s)} + 1{,}4(\text{O}_2 + 3{,}76\,\text{N}_2) \longrightarrow \text{CO}_2 + 0{,}4\,\text{O}_2 + 5{,}264\,\text{N}_2$$
+              $$Q_{H,\text{reac}} = (-393{,}522 + 4{,}000) + 0{,}4(3{,}027) + 5{,}264(2{,}970) = -372{,}6571\text{ kJ/mol C}$$
+              <ul>
+                <li><strong>Con regenerador:</strong> $\dot{Q}_{H,1} = 648{,}7(3224{,}78 - 967{,}88) = 1\,464\,051\text{ kW} \implies \dot{n}_{C,1} = 3{,}9287\text{ kmol/s} \implies \dot{m}_{C,1} = 47{,}144\text{ kg/s}$</li>
+                <li><strong>Con campo solar:</strong> $\dot{Q}_{H,2} = 499{,}6(3224{,}78 - 967{,}88) = 1\,127\,547\text{ kW} \implies \dot{n}_{C,2} = 3{,}0257\text{ kmol/s} \implies \dot{m}_{C,2} = 36{,}308\text{ kg/s}$</li>
+              </ul>
+              $$\Delta m_{\text{carbón,anual}} = (47{,}144 - 36{,}308)\text{ kg/s} \cdot 31\,536\,000\text{ s/año} \cdot 10^{-3}\text{ t/kg} = 341\,724{,}1\text{ t/año}$$
+              $$\Delta m_{\text{CO}_2,\text{anual}} = 341\,724{,}1 \cdot \frac{44}{12} = 1\,252\,988{,}4\text{ t CO}_2/\text{año}$$
+
+              <div class="final-answer">
+                <strong>Respuestas Problema 2:</strong><br />
+                1) $y = 25{,}4\%$ &nbsp;|&nbsp;
+                2) $\dot{m} = 648{,}7\text{ kg/s}$ &nbsp;|&nbsp;
+                3) $\dot{m}_{\text{sol}} = 499{,}6\text{ kg/s}$<br />
+                4) $\dot{Q}_{\text{solar}} = 368{,}6\text{ MW}$ &nbsp;|&nbsp;
+                5) Ahorro carbón $= 341\,724{,}1\text{ t/año}$, $\Delta\text{CO}_2 = 1\,252\,988{,}4\text{ t/año}$
+              </div>
+
+              <div class="box-exam">
+                <strong>OJO EN EL EXAMEN:</strong> El enunciado advierte explícitamente de NO despreciar las bombas: en B2 ($7 \to 1$) el salto $h_1 - h_7 = 59{,}38\text{ kJ/kg}$ supone casi un $9\%$ del trabajo neto del ciclo. Ignorarlo altera gravemente $\dot{m}$ y $\dot{m}_{\text{sol}}$.
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- PROBLEMA 3 -->
+        <section id="prob-3" class="problem-card">
+          <div class="problem-header">
+            <h2>Problema 3 · Bomba de calor de aire en avión y psicrometría de cabina</h2>
+            <span class="badge">10 puntos</span>
+          </div>
+
+          <div class="statement">
+            <p><strong>Enunciat original:</strong> A l'esquema es detalla el sistema de condicionament d'aire en un avió. Es fa servir una bomba de calor que utilitza aire com a fluid de treball. Mitjançant la manipulació de dues vàlvules de regulació (no d'estrangulament), part del flux es desvia a un bescanviador per escalfar l'aire humit que ve de la cabina ($\dot{Q}_{H,\text{cab}}$), que es troba a $10^\circ\text{C}$ i una humitat relativa de $20\%$ (estat $a$). Tot seguit, l'aire se humidifica en un procés de refredament evaporatiu i retorna a la cabina a $22^\circ\text{C}$ i un $50\%$ d'humitat relativa (estat $c$). El flux màssic d'aire de la cabina és $5\text{ kg}_{a.s.}/\text{s}$.</p>
+            <p>La calor restant s'intercanvia en un altre bescanviador ($\dot{Q}_{H,\text{res}}$), d'on l'aire surt a $240\text{ K}$ (estat 3) i es barreja amb l'aire provinent del bescanviador de la cabina. D'aquest mesclador, l'aire surt a $280\text{ K}$ (estat 5) i tot seguit entra a la turbina. Com que la potència de la turbina no és suficient per a alimentar el compressor, es fa servir una potència auxiliar ($\dot{W}_{\text{aux}}$). A l'entrada del compressor, l'aire es troba a $1\text{ bar}$ i $220\text{ K}$ (estat 1). La relació de pressions al compressor és de $8$. El flux màssic d'aire que passa pel compressor és $50\text{ kg/s}$. Tant el compressor com la turbina tenen un rendiment isentròpic de $0{,}9$. Suposicions: $c_{p,\text{aire}} = 1\text{ kJ/(kg}\cdot\text{K)}$, $k = 1{,}4$, aire de cabina a $1\text{ bar}$, sense pèrdues de pressió. Es demana:</p>
+            <ol>
+              <li>La potència auxiliar $\dot{W}_{\text{aux}}$. [2 punts]</li>
+              <li>La fracció $y$ extreta per a dur a terme el condicionament d'aire. [4 punts]</li>
+              <li>El $\text{COP}_{\text{BC}}$ del cicle tenint en compte la calor dels dos bescanviadors. [2 punts]</li>
+              <li>La temperatura i la humitat relativa de l'estat $b$. [2 punts]</li>
+            </ol>
+
+            <figure>
+              <svg viewBox="0 0 510 245" width="510" height="245" role="img" aria-label="Esquema del sistema de acondicionamiento de aire de cabina con bomba de calor de aire">
+                <defs>
+                  <marker id="arr22q2-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                  </marker>
+                </defs>
+                <!-- Cabina -->
+                <rect x="275" y="18" width="110" height="36" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2" />
+                <text x="330" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Cabina avión</text>
+                <!-- Circuito aire húmedo a -> b -> c -->
+                <polyline points="330,54 330,86 155,86 155,36 275,36" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arr22q2-3)" />
+                <rect x="130" y="20" width="50" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" />
+                <text x="155" y="38" text-anchor="middle" font-size="9" font-weight="700">Humid.</text>
+                <text x="342" y="75" font-size="10" font-weight="700">a</text>
+                <text x="218" y="80" font-size="10" font-weight="700">b</text>
+                <text x="215" y="30" font-size="10" font-weight="700">c</text>
+                <text x="258" y="102" font-size="10" font-weight="700" fill="#b45309">Q_H,cab</text>
+
+                <!-- Bomba calor Brayton inverso -->
+                <rect x="335" y="198" width="52" height="32" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+                <text x="361" y="218" text-anchor="middle" font-size="10" font-weight="700">Comp.</text>
+                <line x1="425" y1="214" x2="387" y2="214" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr22q2-3)" />
+                <text x="415" y="204" font-size="10" font-weight="700" fill="#dc2626">W_aux</text>
+                <!-- Bifurcación 2 -> y (4) y 1-y (3) -->
+                <polyline points="361,198 361,148 255,148" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q2-3)" />
+                <text x="370" y="176" font-size="10" font-weight="700">2</text>
+                <polyline points="361,148 361,116 140,116 140,148" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arr22q2-3)" />
+                <text x="370" y="132" font-size="10" font-weight="700" fill="#b45309">y</text>
+                <text x="128" y="136" font-size="10" font-weight="700">4</text>
+                <!-- Intercambiador residual -->
+                <rect x="200" y="134" width="60" height="28" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+                <text x="230" y="152" text-anchor="middle" font-size="9" font-weight="700">Q_H,res</text>
+                <line x1="200" y1="148" x2="152" y2="148" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q2-3)" />
+                <text x="176" y="142" font-size="10" font-weight="700">3 (1-y)</text>
+                <!-- Mezclador y Turbina -->
+                <circle cx="140" cy="148" r="8" fill="#f1f5f9" stroke="#334155" stroke-width="2" />
+                <line x1="140" y1="156" x2="140" y2="198" stroke="#1e293b" stroke-width="2" marker-end="url(#arr22q2-3)" />
+                <text x="148" y="182" font-size="10" font-weight="700">5</text>
+                <rect x="114" y="198" width="52" height="32" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="2" />
+                <text x="140" y="218" text-anchor="middle" font-size="10" font-weight="700">Turb.</text>
+                <line x1="166" y1="214" x2="335" y2="214" stroke="#0284c7" stroke-width="2" marker-end="url(#arr22q2-3)" />
+                <text x="250" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">6 → Q_L → 1 (1 bar, 220 K)</text>
+              </svg>
+              <figcaption>Figura 3.1: Esquema del circuito cerrado de aire de la bomba de calor ($1$–$6$) acoplado al acondicionamiento de cabina ($a \to b \to c$).</figcaption>
+            </figure>
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar solución — Problema 3</summary>
+            <div id="prob-3-sol" class="solution-body">
+              <h3>1. Planteamiento y modelo</h3>
+              <ul>
+                <li><strong>Bomba de calor de aire (gas ideal, $c_p = 1\text{ kJ/(kg}\cdot\text{K)}$, $(k-1)/k = 0{,}28571$):</strong> $P_2 = P_3 = P_4 = P_5 = 8\text{ bar}$ y $P_1 = P_6 = 1\text{ bar}$.</li>
+                <li><strong>Aire húmedo ($a \to b \to c$, Bloque D9):</strong> calentamiento sensible $a \to b$ ($\omega_b = \omega_a$) y enfriamiento evaporativo adiabático $b \to c$ ($h_b = h_c$).</li>
+              </ul>
+
+              <h3>2. Tabla completa de estados</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$1$</th>
+                      <th>$2s$</th>
+                      <th>$2$</th>
+                      <th>$3$</th>
+                      <th>$4$</th>
+                      <th>$5$</th>
+                      <th>$6s$</th>
+                      <th>$6$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$P\text{ (bar)}$</td><td>$1$</td><td>$8$</td><td>$8$</td><td>$8$</td><td>$8$</td><td>$8$</td><td>$1$</td><td>$1$</td></tr>
+                    <tr><td>$T\text{ (K)}$</td><td>$220{,}0$</td><td>$398{,}5$</td><td>$418{,}4$</td><td>$240{,}0$</td><td>$406{,}2$</td><td>$280{,}0$</td><td>$154{,}6$</td><td>$167{,}1$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado aire cabina</th>
+                      <th>$T\text{ (}^\circ\text{C)}$</th>
+                      <th>$\phi\text{ (\%)}$</th>
+                      <th>$\omega\text{ (kg}_v/\text{kg}_{as})$</th>
+                      <th>$h\text{ (kJ/kg}_{as})$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$a$ (salida cabina)</td><td>$10{,}0$</td><td>$20{,}0$</td><td>$0{,}001531$</td><td>$13{,}90$</td></tr>
+                    <tr><td>$b$ (tras interc.)</td><td>$39{,}16$</td><td>$3{,}48$</td><td>$0{,}001531$</td><td>$43{,}27$</td></tr>
+                    <tr><td>$c$ (entrada cabina)</td><td>$22{,}0$</td><td>$50{,}0$</td><td>—</td><td>$43{,}27$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3. Desarrollo y cálculos</h3>
+              <p><strong>1) Potencia auxiliar necesaria ($\dot{W}_{\text{aux}}$):</strong></p>
+              $$T_{2s} = 220 \cdot 8^{0{,}4/1{,}4} = 398{,}5\text{ K}, \qquad T_2 = 220 + \frac{398{,}5 - 220}{0{,}9} = 418{,}4\text{ K}$$
+              $$T_{6s} = 280 \cdot 8^{-0{,}4/1{,}4} = 154{,}6\text{ K}, \qquad T_6 = 280 + 0{,}9(154{,}6 - 280) = 167{,}1\text{ K}$$
+              $$\dot{W}_C = 50 \cdot 1\,(418{,}4 - 220) = +9918\text{ kW}, \qquad \dot{W}_T = 50 \cdot 1\,(167{,}1 - 280) = -5644\text{ kW}$$
+              $$\dot{W}_{\text{aux}} = \dot{W}_C + \dot{W}_T = 9918 - 5644 = +4273\text{ kW}$$
+
+              <p><strong>2) Fracción $y$ extraída para acondicionamiento de cabina:</strong></p>
+              $$\dot{Q}_{H,\text{cab}} = \dot{m}_{\text{air}}(h_a - h_c) = 5\,(13{,}90 - 43{,}27) = -146{,}9\text{ kW}$$
+              $$\begin{cases} y(T_4 - T_2) = \dfrac{-146{,}9}{50 \cdot 1} = -2{,}938\text{ K} & \text{(intercambiador cabina)} \\[6pt] y(T_4 - T_3) = T_5 - T_3 = 280 - 240 = 40\text{ K} & \text{(mezclador adiabático)} \end{cases}$$
+              <p>Restando la primera ecuación de la segunda:</p>
+              $$y(T_2 - T_3) = 40 - (-2{,}938) \implies y = \frac{42{,}938}{418{,}4 - 240} = 0{,}2407 \quad (24{,}07\%)$$
+
+              <p><strong>3) $\text{COP}_{\text{BC}}$ del ciclo considerando ambos intercambiadores:</strong></p>
+              $$\dot{Q}_{H,\text{res}} = (1 - 0{,}2407)\cdot 50 \cdot 1\,(240 - 418{,}4) = -6771\text{ kW}$$
+              $$\text{COP}_{\text{BC}} = \frac{|\dot{Q}_{H,\text{cab}} + \dot{Q}_{H,\text{res}}|}{\dot{W}_{\text{aux}}} = \frac{146{,}9 + 6771}{4273} = 1{,}619$$
+
+              <p><strong>4) Temperatura y humedad relativa del estado $b$:</strong></p>
+              $$43{,}27 = 1{,}005\,T_b + 0{,}001531\,(2501 + 1{,}86\,T_b) \implies T_b = 39{,}16^\circ\text{C}$$
+              $$\phi_b = \frac{\omega_b P}{(0{,}622 + \omega_b)\,P_{\text{sat}}(39{,}16^\circ\text{C})} = \frac{0{,}001531 \cdot 100}{(0{,}622 + 0{,}001531) \cdot 7{,}05} = 0{,}03479 \quad (3{,}48\%)$$
+
+              <div class="final-answer">
+                <strong>Respuestas Problema 3:</strong><br />
+                1) $\dot{W}_{\text{aux}} = +4273\text{ kW}$ &nbsp;|&nbsp;
+                2) $y = 0{,}2407$ ($24{,}07\%$) &nbsp;|&nbsp;
+                3) $\text{COP}_{\text{BC}} = 1{,}619$ &nbsp;|&nbsp;
+                4) $T_b = 39{,}16^\circ\text{C}$, $\phi_b = 3{,}48\%$
+              </div>
+
+              <div class="box-exam">
+                <strong>OJO EN EL EXAMEN:</strong>
+                <ul>
+                  <li>El enfriamiento evaporativo adiabático ($b \to c$) conserva la entalpía ($h_b = h_c$), permitiendo calcular $\dot{Q}_{H,\text{cab}}$ antes de conocer $T_b$.</li>
+                  <li>En el $\text{COP}_{\text{BC}}$ se divide por $\dot{W}_{\text{aux}} = \dot{W}_C + \dot{W}_T$ (potencia neta aportada desde el exterior), no solo por $\dot{W}_C$.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
