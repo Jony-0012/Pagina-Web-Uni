@@ -14,8 +14,14 @@
   const STORAGE_API_KEY = "geminiApiKey";
   const STORAGE_MODEL_KEY = "geminiModel";
   const DEFAULT_MODEL = "gemini-4-hydrogen";
-  const FALLBACK_MODEL = "gemini-3.5-flash-lite";
-  const REQUEST_TIMEOUT_MS = 45_000;
+  const FALLBACK_CHAIN = [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite",
+    "gemini-4-hydrogen",
+  ];
+  const REQUEST_TIMEOUT_FAST_MS = 35_000;
+  const REQUEST_TIMEOUT_HEAVY_MS = 60_000;
   const MAX_CONTEXT_CHARS = 200_000;
   const MAX_IMAGE_DIM = 1600;
   const MAX_QUOTE_CHARS = 3000;
@@ -113,9 +119,11 @@ Debes seguir estas reglas de forma estricta:
       basedOnNone: "Sense apunts associats",
       loadingWithTopic: (title) => `Consultant Gemini (${title})…`,
       loadingGeneral: "Consultant Gemini…",
-      loadingFallback: "Servidor saturat, reintentant amb Flash-Lite…",
+      loadingFallback: (modelo) => `Servidor saturat, reintentant amb ${modelo}…`,
       errTimeout:
-        "La petició ha superat el temps màxim (45 s). Comprova la connexió o prova amb Gemini 3.5 Flash-Lite.",
+        "La petició ha superat el temps màxim. Els servidors de Gemini estan molt lents ara mateix; torna-ho a provar en uns segons.",
+      errOverloaded:
+        "Els servidors de Gemini tenen massa demanda en aquest moment (tots els models de suport han retornat 503). Espera 15–30 segons i torna-ho a provar.",
       inputPlaceholder: "Pregunta sobre els apunts o enganxa una captura (Ctrl+V)…",
       sendAria: "Enviar pregunta",
       attachImageTitle: "Adjuntar imatge o captura",
@@ -174,9 +182,11 @@ Debes seguir estas reglas de forma estricta:
       basedOnNone: "Sin apuntes asociados",
       loadingWithTopic: (title) => `Consultando Gemini (${title})…`,
       loadingGeneral: "Consultando Gemini…",
-      loadingFallback: "Servidor saturado, reintentando con Flash-Lite…",
+      loadingFallback: (modelo) => `Servidor saturado, reintentando con ${modelo}…`,
       errTimeout:
-        "La petición superó el tiempo máximo (45 s). Comprueba tu conexión o prueba con Gemini 3.5 Flash-Lite.",
+        "La petición superó el tiempo máximo. Los servidores de Gemini están muy lentos ahora mismo; inténtalo de nuevo en unos segundos.",
+      errOverloaded:
+        "Los servidores de Gemini tienen demasiada demanda ahora mismo (todos los modelos de respaldo devolvieron 503). Espera 15–30 segundos y vuelve a intentarlo.",
       inputPlaceholder: "Pregunta sobre los apuntes o pega una captura (Ctrl+V)…",
       sendAria: "Enviar pregunta",
       attachImageTitle: "Adjuntar imagen o captura",
@@ -394,7 +404,7 @@ Debes seguir estas reglas de forma estricta:
     if (!r.ok) return "";
     const html = await r.text();
     const doc = new DOMParser().parseFromString(html, "text/html");
-    doc.querySelectorAll("script, style, nav, header, footer").forEach((n) => n.remove());
+    doc.querySelectorAll("script, style, nav, header, footer, aside.sidebar, svg").forEach((n) => n.remove());
     const text = (doc.body?.textContent || "")
       .replace(/\s+\n/g, "\n")
       .replace(/[ \t]+/g, " ")
@@ -469,9 +479,30 @@ Debes seguir estas reglas de forma estricta:
      D. LLAMADA A LA API DE GEMINI (DESACOPLADA Y MULTIMODAL)
      ========================================================================= */
 
+  function construirPayloadParaModelo(modelo, systemInstruction, parts) {
+    const payload = {
+      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents: [{ role: "user", parts }],
+    };
+
+    // Gemini 4 usa thinkingLevel="high" por defecto, lo que provoca >45s de latencia.
+    // Ajustamos a "low" en Hydrogen (rápido) y "medium" en Neon/Carbon.
+    if (modelo === "gemini-4-hydrogen") {
+      payload.generationConfig = { thinkingConfig: { thinkingLevel: "low" } };
+    } else if (modelo === "gemini-4-neon" || modelo === "gemini-4-carbon") {
+      payload.generationConfig = { thinkingConfig: { thinkingLevel: "medium" } };
+    }
+
+    return payload;
+  }
+
   async function ejecutarFetchGemini(modelo, clave, payload) {
+    const timeoutMs =
+      modelo === "gemini-4-neon" || modelo === "gemini-4-carbon"
+        ? REQUEST_TIMEOUT_HEAVY_MS
+        : REQUEST_TIMEOUT_FAST_MS;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
 
     try {
       const r = await fetch(
@@ -503,6 +534,7 @@ Debes seguir estas reglas de forma estricta:
 
       return (
         datos?.candidates?.[0]?.content?.parts
+          ?.filter((p) => !p.thought)
           ?.map((p) => p.text || "")
           .join("") ?? ""
       );
@@ -518,15 +550,25 @@ Debes seguir estas reglas de forma estricta:
     }
   }
 
-  function esErrorSaturacion(err) {
+  function esErrorReintentable(err) {
     if (!err) return false;
-    if (err.status === 503) return true;
+    if (err.isTimeout) return true;
+    if (err.status === 503 || err.status === 500 || err.status === 504) return true;
     const msg = String(err.message || "").toLowerCase();
-    return msg.includes("high demand") || msg.includes("overloaded");
+    return (
+      msg.includes("high demand") ||
+      msg.includes("overloaded") ||
+      msg.includes("unavailable") ||
+      msg.includes("temporarily")
+    );
+  }
+
+  function esperarMs(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   async function preguntarGemini(pregunta, contexto, clave, opciones = {}) {
-    const modelo = opciones.modelo || getSelectedModel();
+    const modeloInicial = opciones.modelo || getSelectedModel();
     const imagenAdjunta = opciones.imagenAdjunta || null;
     const textoCitado = opciones.textoCitado || "";
     const systemInstruction = opciones.systemInstruction || REGLAS_BASE_APUNTES;
@@ -550,22 +592,32 @@ Debes seguir estas reglas de forma estricta:
       });
     }
 
-    const payload = {
-      systemInstruction: { parts: [{ text: systemInstruction }] },
-      contents: [{ role: "user", parts }],
-    };
+    const candidatos = [
+      modeloInicial,
+      ...FALLBACK_CHAIN.filter((m) => m !== modeloInicial),
+    ];
 
-    try {
-      return await ejecutarFetchGemini(modelo, clave, payload);
-    } catch (err) {
-      if (esErrorSaturacion(err) && modelo !== FALLBACK_MODEL) {
+    let ultimoError = null;
+    for (let i = 0; i < candidatos.length; i++) {
+      const modelo = candidatos[i];
+      if (i > 0) {
         if (typeof opciones.onFallback === "function") {
-          opciones.onFallback(FALLBACK_MODEL);
+          opciones.onFallback(modelo);
         }
-        return await ejecutarFetchGemini(FALLBACK_MODEL, clave, payload);
+        await esperarMs(800);
       }
-      throw err;
+      try {
+        const payload = construirPayloadParaModelo(modelo, systemInstruction, parts);
+        return await ejecutarFetchGemini(modelo, clave, payload);
+      } catch (err) {
+        ultimoError = err;
+        if (!esErrorReintentable(err)) {
+          throw err;
+        }
+      }
     }
+
+    throw ultimoError || new Error("No se pudo conectar con Gemini.");
   }
 
   /* =========================================================================
@@ -704,6 +756,13 @@ Debes seguir estas reglas de forma estricta:
       lower.includes("rate limit")
     ) {
       return tr.errQuota;
+    }
+    if (
+      status === 503 ||
+      lower.includes("high demand") ||
+      lower.includes("overloaded")
+    ) {
+      return tr.errOverloaded;
     }
     if (
       err instanceof TypeError ||
@@ -1530,8 +1589,8 @@ Debes seguir estas reglas de forma estricta:
         imagenAdjunta: imagenParaEnviar,
         textoCitado: citaParaEnviar,
         systemInstruction,
-        onFallback: () => {
-          ctx.loadingLabel = tr.loadingFallback;
+        onFallback: (modeloAlternativo) => {
+          ctx.loadingLabel = tr.loadingFallback(modeloAlternativo);
           renderMessages();
         },
       });
