@@ -29,6 +29,33 @@ _MODELOS_LOCK = threading.Lock()
 _USO_AGY_CACHE = {"ts": 0.0, "data": None}
 _USO_LOCK = threading.Lock()
 USO_CACHE_SEGUNDOS = 30
+CACHE_CUOTA = {"ts": 0.0, "datos": None}
+CACHE_TTL = 60  # segundos
+
+
+def obtener_cuota_agy(forzar=False):
+    ahora = time.time()
+    if not forzar and CACHE_CUOTA["datos"] and (ahora - CACHE_CUOTA["ts"] < CACHE_TTL):
+        return CACHE_CUOTA["datos"]
+
+    if not AGY:
+        return {"disponible": False, "motivo": "agy no encontrado"}
+
+    try:
+        r = subprocess.run(
+            [AGY, "usage", "--json"],
+            capture_output=True, text=True, encoding="utf-8", timeout=15,
+        )
+        if r.returncode != 0 or not r.stdout.strip():
+            return {"disponible": False, "motivo": (r.stderr or "sin salida").strip()}
+
+        crudo = json.loads(r.stdout)
+        resultado = {"disponible": True, "raw": crudo}
+        CACHE_CUOTA["ts"] = ahora
+        CACHE_CUOTA["datos"] = resultado
+        return resultado
+    except Exception as e:
+        return {"disponible": False, "motivo": str(e)}
 
 FICHERO_TOKEN = Path.home() / ".apunts-ia-token"
 if FICHERO_TOKEN.exists():
@@ -333,7 +360,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         ruta, _, query = self.path.partition("?")
-        if ruta != "/estado" or not self._origen_ok():
+        if not self._origen_ok():
+            return self._json(403, {"error": "origen no permitido"})
+
+        if ruta == "/cuota":
+            if not secrets.compare_digest(self.headers.get("X-Token", ""), TOKEN):
+                return self._json(401, {"error": "token local incorrecto"})
+            return self._json(200, obtener_cuota_agy())
+
+        if ruta != "/estado":
             return self._json(403, {"error": "origen no permitido"})
         forzar = "refresh=1" in query
         self._json(200, {
@@ -350,14 +385,6 @@ class Handler(BaseHTTPRequestHandler):
                 "agy": consultar_uso_agy(forzar=forzar),
             },
         })
-            # Dentro de do_GET(self) en puente_ia.py:
-        if self.path == "/cuota":
-            if not self._origen_ok():
-               return self._json(403, {"error": "origen no permitido"})
-            if not AGY:
-                return self._json(500, {"error": "agy no disponible"})
-            r = subprocess.run([AGY, "usage", "--json"], capture_output=True, text=True, timeout=15)
-            return self._json(200, json.loads(r.stdout))
 
     def do_POST(self):
         if self.path != "/chat" or not self._origen_ok():
@@ -454,6 +481,7 @@ class Handler(BaseHTTPRequestHandler):
             "costeUsd": salida["costeUsd"],
         }
         if motor == "agy":
+            CACHE_CUOTA["ts"] = 0
             payload["uso"] = {"agy": consultar_uso_agy(forzar=True)}
 
         self._json(200, payload)

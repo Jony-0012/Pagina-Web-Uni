@@ -1379,6 +1379,86 @@ Debes seguir estas reglas de forma estricta:
     }
   }
 
+  function _normalizarPctCuota(val) {
+    if (typeof val !== "number" || Number.isNaN(val)) return null;
+    const pct = val > 0 && val <= 1 ? val * 100 : val;
+    return Math.max(0, Math.min(100, Math.round(pct * 10) / 10));
+  }
+
+  function extraerPorcentajeCuotaAgy(raw, modeloId) {
+    if (!raw) return null;
+    const entradas = [];
+    function recorrer(nodo) {
+      if (!nodo || typeof nodo !== "object") return;
+      if (Array.isArray(nodo)) {
+        nodo.forEach(recorrer);
+        return;
+      }
+      const nombre = String(
+        nodo.model || nodo.modelGroup || nodo.group || nodo.name || nodo.label || ""
+      ).trim();
+      const remRaw =
+        nodo.remainingPercent ??
+        nodo.remaining_percent ??
+        nodo.remainingPct ??
+        nodo.percentRemaining ??
+        nodo.remaining;
+      const usedRaw =
+        nodo.usedPercent ??
+        nodo.used_percent ??
+        nodo.usedPct ??
+        nodo.percentUsed ??
+        nodo.used;
+
+      let remPct = _normalizarPctCuota(remRaw);
+      let usedPct = _normalizarPctCuota(usedRaw);
+      if (remPct === null && usedPct !== null) remPct = Math.max(0, 100 - usedPct);
+      if (usedPct === null && remPct !== null) usedPct = Math.max(0, 100 - remPct);
+
+      if (remPct !== null) {
+        entradas.push({ nombre, remPct, usedPct });
+      }
+      Object.values(nodo).forEach((v) => {
+        if (v && typeof v === "object") recorrer(v);
+      });
+    }
+    recorrer(raw);
+    if (!entradas.length) return null;
+
+    const m = String(modeloId || "").toLowerCase();
+    if (m && m !== "default") {
+      const exacta = entradas.find((e) => e.nombre && e.nombre.toLowerCase().includes(m));
+      if (exacta) return exacta;
+    }
+    return entradas.reduce((min, cur) => (cur.remPct < min.remPct ? cur : min), entradas[0]);
+  }
+
+  async function consultarCuotaAgy() {
+    const token = getLocalToken();
+    if (!token) {
+      ctx.agyCuota = { disponible: false, motivo: "sin token" };
+      renderUsageBar();
+      return null;
+    }
+    try {
+      const r = await fetch(`${PUENTE_URL}/cuota`, {
+        headers: { "X-Token": token },
+        cache: "no-store",
+      });
+      if (!r.ok) {
+        ctx.agyCuota = { disponible: false, motivo: `HTTP ${r.status}` };
+        renderUsageBar();
+        return null;
+      }
+      const data = await r.json();
+      ctx.agyCuota = data;
+      renderUsageBar();
+      return data;
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function preguntarPuenteLocal({
     motor,
     modelo,
@@ -2277,11 +2357,37 @@ Debes seguir estas reglas de forma estricta:
       const modeloId = getSelectedLocalModel("local-agy");
       const usageKey = `local-agy:${modeloId}`;
       const stats = getModelUsageStats(usageKey, AGY_DAILY_LIMITS, 250);
-      const cuotaReal = findAgyQuotaMatch(modeloId);
+      const cuotaEndpoint = ctx.agyCuota?.disponible
+        ? extraerPorcentajeCuotaAgy(ctx.agyCuota.raw, modeloId)
+        : null;
+      const cuotaReal = cuotaEndpoint
+        ? {
+            grupo: cuotaEndpoint.nombre || modeloId || "Antigravity",
+            remPct: cuotaEndpoint.remPct,
+            usedPct: cuotaEndpoint.usedPct,
+            restantePct: cuotaEndpoint.remPct,
+            usadoPct: cuotaEndpoint.usedPct,
+            reset: "",
+          }
+        : findAgyQuotaMatch(modeloId);
 
       let usedPct;
       let remPct;
       let tip;
+
+      if (ctx.agyCuota && ctx.agyCuota.disponible === false && !cuotaReal) {
+        usedPct = 0;
+        fill.style.width = "0%";
+        pctEl.textContent = "Cuota: N/D";
+        tip = ctx.agyCuota.motivo
+          ? `Cuota Antigravity no disponible (${ctx.agyCuota.motivo})`
+          : "Cuota Antigravity no disponible";
+        meter.href = "#";
+        meter.removeAttribute("target");
+        meter.title = tip;
+        meter.setAttribute("aria-label", tip);
+        return;
+      }
 
       if (cuotaReal) {
         usedPct = cuotaReal.usadoPct;
@@ -2294,6 +2400,7 @@ Debes seguir estas reglas de forma estricta:
           stats.requests,
           formatCompactTokens(stats.tokens)
         );
+        pctEl.textContent = `Cuota Antigravity: ${Math.round(remPct)} %`;
       } else {
         usedPct = stats.rawPct;
         remPct = Math.max(0, Math.round(100 - usedPct));
@@ -2304,10 +2411,10 @@ Debes seguir estas reglas de forma estricta:
           remPct,
           formatCompactTokens(stats.tokens)
         );
+        pctEl.textContent = tr.usageRemainingShort(Math.round(remPct));
       }
 
       fill.style.width = `${Math.max(usedPct > 0 ? 4 : 0, Math.min(100, usedPct))}%`;
-      pctEl.textContent = tr.usageRemainingShort(Math.round(remPct));
 
       if (usedPct >= 85) {
         meter.classList.add("is-danger");
@@ -2513,6 +2620,9 @@ Debes seguir estas reglas de forma estricta:
     renderLocalBridgeStatus();
     if (isLocalProvider()) {
       renderModelSelect();
+      if (ctx.provider === "local-agy" && ctx.localStatus?.ok) {
+        consultarCuotaAgy();
+      }
     }
   }
 
@@ -2951,6 +3061,7 @@ Debes seguir estas reglas de forma estricta:
               recordClaudeWindowUsage(modelo, tokens, costeUsd || 0, false);
             } else {
               recordDailyUsage(`local-agy:${modelo || "default"}`, tokens, false);
+              consultarCuotaAgy();
             }
           },
         });
