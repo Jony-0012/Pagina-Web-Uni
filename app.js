@@ -12,6 +12,7 @@
   const STORAGE_LANG_KEY = "etseib_portal_lang";
   const STORAGE_THEME_KEY = "theme";
   const STORAGE_PROGRESS_KEY = "etseib_study_progress";
+  const STORAGE_READER_HEADER_KEY = "etseib_reader_header_collapsed";
   const PLAYBACK_RATES = [1, 1.25, 1.5, 2];
 
   const SUBJECT_EXAM_INFO = {
@@ -182,6 +183,9 @@
       readerSelectTopicAria: "Seleccionar tema o document",
       readerPrintPdf: "Imprimir / PDF",
       readerOpenNewTab: "Obrir en pestanya nova",
+      readerHideBar: "Amagar barra superior",
+      readerShowBar: "Barra",
+      readerShowBarTitle: "Mostrar barra superior",
       readerNotFoundTitle: "Document no trobat",
       readerNotFoundDesc: "No s'ha pogut localitzar aquest apunt al catàleg.",
       footerLeft: "ETSEIB · Universitat Politècnica de Catalunya (UPC)",
@@ -273,6 +277,9 @@
       readerSelectTopicAria: "Seleccionar tema o documento",
       readerPrintPdf: "Imprimir / PDF",
       readerOpenNewTab: "Abrir en pestaña nueva",
+      readerHideBar: "Ocultar barra superior",
+      readerShowBar: "Barra",
+      readerShowBarTitle: "Mostrar barra superior",
       readerNotFoundTitle: "Documento no encontrado",
       readerNotFoundDesc: "No se pudo localizar este apunte en el catálogo.",
       footerLeft: "ETSEIB · Universitat Politècnica de Catalunya (UPC)",
@@ -313,6 +320,7 @@
     audio: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
     prof: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>`,
     chevronDown: `<svg class="btn-icon btn-chevron-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
+    chevronUp: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>`,
     chevron: `<svg class="subgroup-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
     formula: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/></svg>`,
     play: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
@@ -329,6 +337,7 @@
     flatIndex: [],
     lang: loadSavedLang(),
     theme: loadSavedTheme(),
+    readerHeaderCollapsed: loadReaderHeaderCollapsed(),
     progressMap: loadStudyProgress(),
     activeSubjectId: null,
     activeBlockId: null,
@@ -403,12 +412,40 @@
     }
   }
 
+  function loadReaderHeaderCollapsed() {
+    try {
+      return localStorage.getItem(STORAGE_READER_HEADER_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function setReaderHeaderCollapsed(collapsed) {
+    state.readerHeaderCollapsed = Boolean(collapsed);
+    try {
+      localStorage.setItem(STORAGE_READER_HEADER_KEY, state.readerHeaderCollapsed ? "1" : "0");
+    } catch (_) {
+      // Ignorar
+    }
+    const isReaderActive = document.body.classList.contains("is-reader-active");
+    document.body.classList.toggle(
+      "is-reader-header-collapsed",
+      Boolean(isReaderActive && state.readerHeaderCollapsed)
+    );
+  }
+
   function updateThemeButtonAria() {
-    if (!els.themeToggleBtn) return;
     const tr = t();
     const label = state.theme === "dark" ? tr.themeToggleToLight : tr.themeToggleToDark;
-    els.themeToggleBtn.setAttribute("aria-label", label);
-    els.themeToggleBtn.setAttribute("title", label);
+    if (els.themeToggleBtn) {
+      els.themeToggleBtn.setAttribute("aria-label", label);
+      els.themeToggleBtn.setAttribute("title", label);
+    }
+    const readerThemeBtn = document.getElementById("readerThemeToggleBtn");
+    if (readerThemeBtn) {
+      readerThemeBtn.setAttribute("aria-label", label);
+      readerThemeBtn.setAttribute("title", label);
+    }
   }
 
   function loadStudyProgress() {
@@ -969,9 +1006,14 @@
   }
 
   function setReaderModeActive(active) {
-    document.body.classList.toggle("is-reader-active", Boolean(active));
+    const isActive = Boolean(active);
+    document.body.classList.toggle("is-reader-active", isActive);
+    document.body.classList.toggle(
+      "is-reader-header-collapsed",
+      Boolean(isActive && state.readerHeaderCollapsed)
+    );
     if (els.appRoot) {
-      els.appRoot.classList.toggle("is-reader-mode", Boolean(active));
+      els.appRoot.classList.toggle("is-reader-mode", isActive);
     }
   }
 
@@ -2238,6 +2280,7 @@
       `
       : "";
 
+    const themeLabel = state.theme === "dark" ? tr.themeToggleToLight : tr.themeToggleToDark;
     els.appRoot.innerHTML = `
       <section class="reader-shell" style="--subject-accent: ${escapeHtml(subj.accent)}">
         <div class="reader-toolbar">
@@ -2295,8 +2338,51 @@
             >
               ${ACTION_ICONS.external}
             </a>
+            <button
+              type="button"
+              id="readerThemeToggleBtn"
+              class="btn-resource btn-secondary btn-icon-only reader-theme-btn"
+              data-reader-theme="true"
+              title="${escapeHtml(themeLabel)}"
+              aria-label="${escapeHtml(themeLabel)}"
+            >
+              <svg class="btn-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <svg class="btn-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="btn-resource btn-secondary btn-icon-only reader-collapse-btn"
+              data-reader-toggle-header="true"
+              title="${escapeHtml(tr.readerHideBar)}"
+              aria-label="${escapeHtml(tr.readerHideBar)}"
+            >
+              ${ACTION_ICONS.chevronUp}
+            </button>
           </div>
         </div>
+
+        <button
+          type="button"
+          id="readerRestoreBarBtn"
+          class="reader-restore-bar-btn"
+          data-reader-toggle-header="true"
+          title="${escapeHtml(tr.readerShowBarTitle)}"
+          aria-label="${escapeHtml(tr.readerShowBarTitle)}"
+        >
+          ${ACTION_ICONS.chevronDown}<span>${escapeHtml(tr.readerShowBar)}</span>
+        </button>
 
         <div class="reader-frame-wrap">
           <iframe
@@ -2397,6 +2483,7 @@
         (e.key === "/" && document.activeElement !== els.searchInput) ||
         ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")
       ) {
+        if (document.body.classList.contains("is-reader-active")) return;
         const tag = (document.activeElement?.tagName || "").toLowerCase();
         if (tag !== "input" && tag !== "textarea") {
           e.preventDefault();
@@ -2434,6 +2521,16 @@
         if (window.TutorIA && typeof window.TutorIA.toggle === "function") {
           window.TutorIA.toggle();
         }
+        return;
+      }
+
+      if (e.target.closest("[data-reader-toggle-header]")) {
+        setReaderHeaderCollapsed(!state.readerHeaderCollapsed);
+        return;
+      }
+
+      if (e.target.closest("[data-reader-theme]")) {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
         return;
       }
 

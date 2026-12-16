@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Termodinámica 2023-2024 Q1 — Solución</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">Termodinámica · ETSEIB</div>
+      <div class="toc-title">Contenido del examen</div>
+      <nav class="toc">
+        <a href="#resumen-oficial">Resumen oficial de respuestas</a>
+        <a href="#prob-1">Problema 1 · Llenado isotérmico de etano</a>
+        <a href="#prob-2">Problema 2 · Rankine + Combustión CH₄</a>
+        <a href="#prob-3">Problema 3 · Eyector R-134a + Psicrometría</a>
+      </nav>
+      <div class="toc-actions">
+        <button type="button" class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <article class="paper">
+        <header class="doc-header">
+          <div class="kicker">Termodinámica · Examen Final</div>
+          <h1>2023–2024 Q1 · Examen Final (Perm. A)</h1>
+          <p class="subtitle">Prueba del 24/01/2024 · Solución completa paso a paso</p>
+          <div class="meta-row">
+            <span class="meta-pill">3 problemas (30 puntos)</span>
+            <span class="meta-pill">Tablas: B3 (Etano) · B1 (Agua) · B7 (R-134a) · D9 (Aire húmedo) · A (Combustión)</span>
+          </div>
+        </header>
+
+        <section id="resumen-oficial">
+          <h2>Resumen oficial y criterio de signos</h2>
+          <div class="box-physics">
+            <strong>Criterio de signos (ETSEIB):</strong> Para volumen de control en régimen estacionario se usa $\dot{Q} + \dot{W} = \Delta \dot{H}$ y en sistemas abiertos transitorios $Q + W = \Delta U + m_{\text{sal}} h_{\text{sal}} - m_{\text{ent}} h_{\text{ent}}$. Todo trabajo <strong>aportado</strong> al sistema (compresor, bomba, compresión) es $W \gt 0$, y todo trabajo <strong>producido</strong> por el sistema (turbina, expansión) es $W \lt 0$. El calor aportado al sistema es $Q \gt 0$ y el cedido es $Q \lt 0$.
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar tabla resumen de soluciones oficiales</summary>
+            <div class="solution-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Problema</th>
+                      <th>Tema</th>
+                      <th>Resultados principales</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Problema 1</strong> (10 p)</td>
+                      <td>Cilindro-pistón con topes · Llenado isotérmico de etano (1er y 2º Principio transitorio)</td>
+                      <td>$\Delta m_{if} = 90{,}4\text{ g}$ · $Q_{if} = -4{,}110\text{ kJ}$ · $\Delta S_{\text{univ},if} = 19{,}2\text{ J/K}$<br />$\Delta m_{fg} = 115{,}4\text{ g}$ · $W_{fg} = -7{,}984\text{ kJ}$ · $Q_{fg} = +3{,}486\text{ kJ}$ · $\Delta S_{\text{univ},fg} = 10{,}2\text{ J/K}$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Problema 2</strong> (10 p)</td>
+                      <td>Ciclo Rankine con recalentamiento y regeneración abierta + Combustión de $\text{CH}_4$</td>
+                      <td>$P_{8,\text{mín}} = 1{,}003\text{ MPa}$ · $y = 0{,}204$ · $\eta_t = 35{,}65\%$ · $T_{\text{fums}} = 646{,}2^\circ\text{C}$ · $\eta_{\text{caldera}} = 70{,}79\%$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Problema 3</strong> (10 p)</td>
+                      <td>Ciclo frigorífico R-134a con eyector + Acondicionamiento de aire húmedo</td>
+                      <td>$\dot{m}_1 = 0{,}1734\text{ kg/s}$ · $\dot{m}_8 = 0{,}181\text{ kg/s}$ · $\dot{W}_c = 4{,}091\text{ kW}$ · $\text{COP} = 7{,}333$ · $\dot{W}_{1c} = 10{,}62\text{ kW}$ · $\text{COP}_{1c} = 2{,}824$ · $\dot{m}_C = 1{,}498\text{ kg}_{as}/\text{s}$ · $\phi_D = 53{,}07\%$ · $\dot{V}_D = 1{,}963\text{ m}^3/\text{s}$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- PROBLEMA 1 -->
+        <section id="prob-1" class="problem-card">
+          <div class="problem-header">
+            <h2>Problema 1 · Llenado isotérmico de etano en cilindro-pistón</h2>
+            <span class="badge">10 puntos</span>
+          </div>
+
+          <div class="statement">
+            <p><strong>Enunciat original:</strong> Un conjunt cilindre-pistó vertical disposa d'uns topalls a la part inferior sobre els quals descansa el pistó en l'estat inicial (<em>i</em>). Inicialment el cilindre conté $25\text{ g}$ d'età a $0{,}5\text{ MPa}$ i $300\text{ K}$. El cilindre està connectat mitjançant una vàlvula a una conducció (1) d'età a $3{,}0\text{ MPa}$ i $300\text{ K}$. La massa del pistó i la pressió atmosfèrica exerceixen una pressió conjunta de $2{,}0\text{ MPa}$ sobre el fluid. S'obre la vàlvula i entra età al cilindre de manera lenta, mantenint-se tota l'evolució isotèrmica gràcies a l'intercanvi tèrmic amb l'ambient a $T_0 = 300\text{ K}$, i sense fricció entre el pistó i les parets.</p>
+            <p>Primer s'analitza el procés des de l'estat inicial (<em>i</em>) fins a l'instant en què el pistó comença a aixecar-se dels topalls (estat <em>f</em>). A continuació, s'analitza el procés des de l'estat <em>f</em> fins a l'estat final (<em>g</em>), en què el volum del cilindre s'ha doblat respecte al volum inicial ($V_g = 2 V_f$). Calculeu:</p>
+            <ol>
+              <li>La massa d'età que entra al cilindre durant el procés $i \to f$ ($\Delta m_{if}$).</li>
+              <li>La calor bescanviada amb l'ambient durant el procés $i \to f$ ($Q_{if}$).</li>
+              <li>La variació d'entropia de l'univers durant el procés $i \to f$ ($\Delta S_{\text{univ},if}$).</li>
+              <li>La massa d'età que entra al cilindre durant el procés $f \to g$ ($\Delta m_{fg}$).</li>
+              <li>El treball $W_{fg}$ i la calor bescanviada $Q_{fg}$ durant el procés $f \to g$.</li>
+              <li>La variació d'entropia de l'univers durant el procés $f \to g$ ($\Delta S_{\text{univ},fg}$).</li>
+            </ol>
+
+            <figure>
+              <svg viewBox="0 0 460 230" width="460" height="230" role="img" aria-label="Esquema cilindro-pistón con topes inferiores y línea de alimentación de etano">
+                <defs>
+                  <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+                  </marker>
+                </defs>
+                <!-- Cilindro -->
+                <path d="M 110 35 L 110 200 L 250 200 L 250 35" fill="none" stroke="#1e293b" stroke-width="3" />
+                <!-- Topes inferiores -->
+                <rect x="112" y="135" width="16" height="8" fill="#64748b" />
+                <rect x="232" y="135" width="16" height="8" fill="#64748b" />
+                <!-- Pistón -->
+                <rect x="112" y="113" width="136" height="22" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+                <line x1="180" y1="113" x2="180" y2="38" stroke="#334155" stroke-width="4" />
+                <text x="180" y="28" text-anchor="middle" font-size="12" fill="#334155">P_ext = 2,0 MPa</text>
+                <!-- Gas interior -->
+                <rect x="113" y="136" width="134" height="62" fill="#dbeafe" opacity="0.55" />
+                <text x="180" y="168" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a8a">Etano (C₂H₆)</text>
+                <text x="180" y="186" text-anchor="middle" font-size="11" fill="#1e40af">T₀ = 300 K</text>
+                <!-- Conducción 1 + válvula -->
+                <line x1="250" y1="175" x2="420" y2="175" stroke="#1d4ed8" stroke-width="3" marker-start="url(#arr1)" />
+                <polygon points="315,165 335,175 315,185" fill="#fff" stroke="#1e293b" stroke-width="2" />
+                <polygon points="355,165 335,175 355,185" fill="#fff" stroke="#1e293b" stroke-width="2" />
+                <circle cx="335" cy="175" r="3" fill="#1e293b" />
+                <text x="385" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Línea (1)</text>
+                <text x="385" y="196" text-anchor="middle" font-size="11" fill="#334155">3,0 MPa · 300 K</text>
+              </svg>
+              <figcaption>Figura 1.1: Cilindro-pistón apoyado inicialmente sobre los topes inferiores, alimentado desde la conducción (1).</figcaption>
+            </figure>
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar solución — Problema 1</summary>
+            <div id="prob-1-sol" class="solution-body">
+              <h3>1. Planteamiento y modelo</h3>
+              <ul>
+                <li><strong>Tramo $i \to f$:</strong> El pistón permanece apoyado en los topes mientras sube la presión desde $P_i = 0{,}5\text{ MPa}$ hasta igualar la presión externa de levantamiento $P_f = 2{,}0\text{ MPa}$. El volumen es constante ($V_f = V_i$), luego el trabajo de frontera es nulo ($W_{if} = 0$).</li>
+                <li><strong>Tramo $f \to g$:</strong> El pistón flota a presión constante $P = P_{\text{ext}} = 2{,}0\text{ MPa}$ y $T = 300\text{ K}$ hasta $V_g = 2 V_f$. Al ser isotérmico e isobárico con sustancia pura, los estados intensivos $f$ y $g$ son idénticos ($v_g = v_f$, $u_g = u_f$, $s_g = s_f$).</li>
+                <li><strong>Balances transitorios (entrada $1$, sin salida):</strong>
+                  $$Q + W = m_2 u_2 - m_1 u_1 - h_{\text{ent}}(m_2 - m_1)$$
+                  $$\Delta S_{\text{univ}} = \Delta S_{\text{sist}} + \Delta S_{\text{ent}} + \Delta S_{\text{amb}} = m_2 s_2 - m_1 s_1 - s_{\text{ent}}(m_2 - m_1) - \frac{Q}{T_0}$$
+                </li>
+              </ul>
+
+              <h3>2. Tabla completa de estados (Tabla B3 · Etano, $P_{\text{sat}}(300\text{ K}) = 4{,}36\text{ MPa}$)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$P\text{ (MPa)}$</th>
+                      <th>$T\text{ (K)}$</th>
+                      <th>$v\text{ (m}^3/\text{kg)}$</th>
+                      <th>$u\text{ (kJ/kg)}$</th>
+                      <th>$h\text{ (kJ/kg)}$</th>
+                      <th>$s\text{ (kJ/(kg}\cdot\text{K))}$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$i$ (inicial)</td><td>$0{,}5$</td><td>$300$</td><td>$0{,}15967$</td><td>$583{,}45$</td><td>—</td><td>$2{,}9504$</td></tr>
+                    <tr><td>$1$ (conducción)</td><td>$3{,}0$</td><td>$300$</td><td>—</td><td>—</td><td>$599{,}00$</td><td>$2{,}2974$</td></tr>
+                    <tr><td>$f$ (inicio subida)</td><td>$2{,}0$</td><td>$300$</td><td>$0{,}03459$</td><td>$560{,}02$</td><td>—</td><td>$2{,}4861$</td></tr>
+                    <tr><td>$g$ (final)</td><td>$2{,}0$</td><td>$300$</td><td>$0{,}03459$</td><td>$560{,}02$</td><td>—</td><td>$2{,}4861$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3. Desarrollo y cálculos</h3>
+              <p><strong>1) Masa que entra en $i \to f$:</strong></p>
+              $$V_i = m_i v_i = 0{,}025 \cdot 0{,}15967 = 3{,}992 \times 10^{-3}\text{ m}^3 = V_f$$
+              $$m_f = \frac{V_f}{v_f} = \frac{3{,}992 \times 10^{-3}}{0{,}03459} = 0{,}1154\text{ kg} = 115{,}4\text{ g}$$
+              $$\Delta m_{if} = m_f - m_i = 115{,}4 - 25 = 90{,}4\text{ g}$$
+
+              <p><strong>2) Calor intercambiado $Q_{if}$ ($W_{if} = 0$):</strong></p>
+              $$Q_{if} = m_f u_f - m_i u_i - h_1 (m_f - m_i) = 0{,}1154(560{,}02) - 0{,}025(583{,}45) - 599{,}00(0{,}1154 - 0{,}025) = -4{,}110\text{ kJ}$$
+
+              <p><strong>3) Generación de entropía del universo en $i \to f$:</strong></p>
+              $$\Delta S_{\text{univ},if} = m_f s_f - m_i s_i - s_1 (m_f - m_i) - \frac{Q_{if}}{T_0}$$
+              $$\Delta S_{\text{univ},if} = 0{,}1154(2{,}4861) - 0{,}025(2{,}9504) - 2{,}2974(0{,}0904) - \frac{-4{,}110}{300} = 0{,}0192\text{ kJ/K} = 19{,}2\text{ J/K}$$
+
+              <p><strong>4) Masa que entra en $f \to g$:</strong> como $V_g = 2 V_f$ y $v_g = v_f$, la masa se duplica:</p>
+              $$m_g = 2 m_f = 230{,}8\text{ g} \implies \Delta m_{fg} = m_g - m_f = 115{,}4\text{ g}$$
+
+              <p><strong>5) Trabajo $W_{fg}$ y calor $Q_{fg}$ en $f \to g$:</strong></p>
+              $$W_{fg} = -P_{\text{ext}}(V_g - V_f) = -2000\,(2 \cdot 3{,}992 \times 10^{-3} - 3{,}992 \times 10^{-3}) = -7{,}984\text{ kJ}$$
+              $$Q_{fg} = m_g u_g - m_f u_f - W_{fg} - h_1 \Delta m_{fg} = 0{,}2308(560{,}02) - 0{,}1154(560{,}02) - (-7{,}984) - 599{,}00(0{,}1154) = +3{,}486\text{ kJ}$$
+
+              <p><strong>6) Variación de entropía del universo en $f \to g$:</strong></p>
+              $$\Delta S_{\text{univ},fg} = 0{,}2308(2{,}4861) - 0{,}1154(2{,}4861) - 2{,}2974(0{,}1154) - \frac{3{,}486}{300} = 0{,}0102\text{ kJ/K} = 10{,}2\text{ J/K}$$
+
+              <div class="final-answer">
+                <strong>Respuestas Problema 1:</strong><br />
+                1) $\Delta m_{if} = 90{,}4\text{ g}$ &nbsp;|&nbsp;
+                2) $Q_{if} = -4{,}110\text{ kJ}$ &nbsp;|&nbsp;
+                3) $\Delta S_{\text{univ},if} = 19{,}2\text{ J/K}$<br />
+                4) $\Delta m_{fg} = 115{,}4\text{ g}$ &nbsp;|&nbsp;
+                5) $W_{fg} = -7{,}984\text{ kJ}$, $Q_{fg} = +3{,}486\text{ kJ}$ &nbsp;|&nbsp;
+                6) $\Delta S_{\text{univ},fg} = 10{,}2\text{ J/K}$
+              </div>
+
+              <div class="box-exam">
+                <strong>OJO EN EL EXAMEN:</strong>
+                <ul>
+                  <li>Dentro del cilindro va siempre la energía interna específica $u$, mientras que la corriente de entrada aporta entalpía $h_1$.</li>
+                  <li>En expansión a presión constante, el volumen crece ($V_g \gt V_f$), por lo que $W_{fg} \lt 0$ (trabajo producido por el sistema).</li>
+                  <li>En el balance de entropía, el entorno recibe $-Q$ a temperatura $T_0$, de ahí el término $-Q/T_0$ (con el signo propio de $Q$).</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- PROBLEMA 2 -->
+        <section id="prob-2" class="problem-card">
+          <div class="problem-header">
+            <h2>Problema 2 · Ciclo Rankine regenerativo con recalentamiento y caldera de $\text{CH}_4$</h2>
+            <span class="badge">10 puntos</span>
+          </div>
+
+          <div class="statement">
+            <p><strong>Enunciat original:</strong> Una central tèrmica opera seguint un cicle de Rankine amb reescalfament i regeneració oberta. L'aigua surt de la caldera a $70\text{ bar}$ i $450^\circ\text{C}$ (estat 5) i s'expandeix en una primera turbina T1 ($\eta_{T1} = 0{,}785$) fins a $25\text{ bar}$ (estat 6). Tot seguit es reescalfa a pressió constant fins a $425^\circ\text{C}$ (estat 7) i entra a una segona turbina T2 ($\eta_{T2} = 0{,}83$), d'on s'extreu una fracció $y$ de vapor a pressió $P_8$ (estat 8) cap a un regenerador obert adiabàtic. La resta de vapor s'expandeix fins a la pressió del condensador de $0{,}075\text{ bar}$ (estat 9) i surt del condensador com a líquid saturat (estat 1). La bomba B1 impulsa el condensat fins a $P_8$ (estat 2), on es barreja al regenerador obert amb el vapor extret per sortir com a líquid saturat a $180^\circ\text{C}$ (estat 3). Finalment, la bomba B2 eleva la pressió fins a $70\text{ bar}$ (estat 4). El treball de les bombes és menyspreable.</p>
+            <ol>
+              <li>Dibuixeu qualitativament el cicle en un diagrama $P$-$h$ indicant tots els estats numerats.</li>
+              <li>Determineu la pressió mínima d'extracció $P_8$ necessària perquè l'aigua surti del regenerador a $180^\circ\text{C}$.</li>
+              <li>Calculeu la fracció de massa extreta $y$.</li>
+              <li>Calculeu el rendiment tèrmic $\eta_t$ del cicle de vapor.</li>
+            </ol>
+            <p>La caldera crema metà ($\text{CH}_4$) amb un excés d'aire del $10\%$. Tant el combustible com l'aire entren a $25^\circ\text{C}$. El cabal de vapor que circula per la caldera és $\dot{m}_v = 18{,}5\text{ kg/s}$ i el cabal de combustible és $\dot{m}_{\text{comb}} = 1{,}44\text{ kg/s}$. Calculeu:</p>
+            <ol start="5">
+              <li>La temperatura dels fums a la sortida de la caldera ($T_{\text{fums}}$).</li>
+              <li>El rendiment de la caldera definit com $\eta_{\text{caldera}} = \dfrac{\dot{Q}_H}{\dot{m}_{\text{comb}} \cdot \text{PCI}_{\text{comb}}}$.</li>
+            </ol>
+
+            <figure>
+              <svg viewBox="0 0 470 250" width="470" height="250" role="img" aria-label="Diagrama P-h cualitativo del ciclo Rankine con recalentamiento y regeneración abierta">
+                <!-- Ejes -->
+                <line x1="48" y1="220" x2="445" y2="220" stroke="#334155" stroke-width="2" />
+                <line x1="48" y1="220" x2="48" y2="20" stroke="#334155" stroke-width="2" />
+                <text x="435" y="236" text-anchor="end" font-size="12" font-weight="600" fill="#334155">h (kJ/kg)</text>
+                <text x="16" y="30" font-size="12" font-weight="600" fill="#334155">P</text>
+                <!-- Campana saturación -->
+                <path d="M 72 210 Q 150 65 235 48 Q 315 65 360 210" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+                <!-- Isobaras -->
+                <line x1="65" y1="68" x2="420" y2="68" stroke="#cbd5e1" stroke-width="1" />
+                <text x="54" y="64" font-size="10" fill="#475569">70 bar</text>
+                <line x1="65" y1="108" x2="420" y2="108" stroke="#cbd5e1" stroke-width="1" />
+                <text x="54" y="104" font-size="10" fill="#475569">25 bar</text>
+                <line x1="65" y1="145" x2="420" y2="145" stroke="#cbd5e1" stroke-width="1" />
+                <text x="54" y="141" font-size="10" fill="#475569">P₈</text>
+                <line x1="65" y1="196" x2="420" y2="196" stroke="#cbd5e1" stroke-width="1" />
+                <text x="54" y="192" font-size="10" fill="#475569">0,075 bar</text>
+                <!-- Ciclo -->
+                <polyline points="265,196 88,196 88,145 148,145 148,68 405,68 380,108 408,108 382,145 320,196" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
+                <line x1="382" y1="145" x2="148" y2="145" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" />
+                <!-- Puntos -->
+                <circle cx="88" cy="196" r="3.5" fill="#1d4ed8" /><text x="80" y="210" font-size="11" font-weight="700" fill="#1e293b">1</text>
+                <circle cx="88" cy="145" r="3.5" fill="#1d4ed8" /><text x="76" y="140" font-size="11" font-weight="700" fill="#1e293b">2</text>
+                <circle cx="148" cy="145" r="3.5" fill="#1d4ed8" /><text x="155" y="139" font-size="11" font-weight="700" fill="#1e293b">3</text>
+                <circle cx="148" cy="68" r="3.5" fill="#1d4ed8" /><text x="148" y="58" font-size="11" font-weight="700" fill="#1e293b">4</text>
+                <circle cx="405" cy="68" r="3.5" fill="#1d4ed8" /><text x="410" y="62" font-size="11" font-weight="700" fill="#1e293b">5</text>
+                <circle cx="380" cy="108" r="3.5" fill="#1d4ed8" /><text x="366" y="102" font-size="11" font-weight="700" fill="#1e293b">6</text>
+                <circle cx="408" cy="108" r="3.5" fill="#1d4ed8" /><text x="414" y="104" font-size="11" font-weight="700" fill="#1e293b">7</text>
+                <circle cx="382" cy="145" r="3.5" fill="#dc2626" /><text x="390" y="142" font-size="11" font-weight="700" fill="#dc2626">8 (y)</text>
+                <circle cx="320" cy="196" r="3.5" fill="#1d4ed8" /><text x="326" y="191" font-size="11" font-weight="700" fill="#1e293b">9</text>
+                <text x="265" y="211" font-size="10" fill="#64748b">Condensador (1-y)</text>
+              </svg>
+              <figcaption>Figura 2.1: Respuesta al apartado 1 — Diagrama $P$-$h$ cualitativo del ciclo Rankine con recalentamiento y extracción abierta en $8$.</figcaption>
+            </figure>
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar solución — Problema 2</summary>
+            <div id="prob-2-sol" class="solution-body">
+              <h3>1. Planteamiento y modelo</h3>
+              <ul>
+                <li><strong>Presión mínima de extracción $P_8$:</strong> Para que el regenerador obert entregue líquido saturado a $T_3 = 180^\circ\text{C}$, la presión en el regenerador debe ser al menos $P_{\text{sat}}(180^\circ\text{C})$.</li>
+                <li><strong>Bombas despreciables:</strong> $h_2 \approx h_1$ y $h_4 \approx h_3$.</li>
+                <li><strong>Balance en regenerador obert:</strong> $(1 - y) h_2 + y h_8 = 1 \cdot h_3$.</li>
+                <li><strong>Combustión en caldera:</strong> Como el aire y el metano entran a $25^\circ\text{C}$ ($T_{\text{ref}}$), $\Delta H_R = 0$ y la energía liberada satisface $\dot{Q}_H = \dot{n}_{\text{comb}}(-\Delta \bar{h}_c^\circ - \Delta H_P)$, con la salvedad de signos de transferencia térmica hacia el ciclo de vapor.</li>
+              </ul>
+
+              <h3>2. Tabla completa de estados (Tabla B1 · Agua)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$P\text{ (MPa)}$</th>
+                      <th>$T\text{ (}^\circ\text{C)}$</th>
+                      <th>$x$</th>
+                      <th>$h\text{ (kJ/kg)}$</th>
+                      <th>$s\text{ (kJ/(kg}\cdot\text{K))}$</th>
+                      <th>$\dot{m}/\dot{m}_5$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$1$</td><td>$0{,}0075$</td><td>$40{,}3$</td><td>$0$</td><td>$168{,}7$</td><td>$0{,}5763$</td><td>$0{,}796$</td></tr>
+                    <tr><td>$2$</td><td>$1{,}003$</td><td>—</td><td>—</td><td>$168{,}7$</td><td>—</td><td>$0{,}796$</td></tr>
+                    <tr><td>$3$</td><td>$1{,}003$</td><td>$180$</td><td>$0$</td><td>$763{,}1$</td><td>$2{,}139$</td><td>$1$</td></tr>
+                    <tr><td>$4$</td><td>$7{,}00$</td><td>—</td><td>—</td><td>$763{,}1$</td><td>—</td><td>$1$</td></tr>
+                    <tr><td>$5$</td><td>$7{,}00$</td><td>$450$</td><td>—</td><td>$3288$</td><td>$6{,}635$</td><td>$1$</td></tr>
+                    <tr><td>$6s / 6$</td><td>$2{,}50$</td><td>—</td><td>—</td><td>$3004 / 3065$</td><td>$6{,}635 / \text{real}$</td><td>$1$</td></tr>
+                    <tr><td>$7$</td><td>$2{,}50$</td><td>$425$</td><td>—</td><td>$3296$</td><td>$7{,}098$</td><td>$1$</td></tr>
+                    <tr><td>$8s / 8$</td><td>$1{,}003$</td><td>—</td><td>—</td><td>$3037 / 3081$</td><td>$7{,}098 / \text{real}$</td><td>$0{,}204$</td></tr>
+                    <tr><td>$9s / 9$</td><td>$0{,}0075$</td><td>$40{,}3$</td><td>$x_{9s}=0{,}8499$</td><td>$2213 / 2397$</td><td>$7{,}098 / \text{real}$</td><td>$0{,}796$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3. Desarrollo y cálculos</h3>
+              <p><strong>2) Presión mínima $P_8$:</strong> de la tabla B1 saturada a $180^\circ\text{C}$:</p>
+              $$P_{8,\text{mín}} = P_{\text{sat}}(180^\circ\text{C}) = 1{,}003\text{ MPa} = 10{,}03\text{ bar}$$
+
+              <p><strong>Expansiones en las turbinas T1 y T2:</strong></p>
+              $$h_6 = h_5 - \eta_{T1}(h_5 - h_{6s}) = 3288 - 0{,}785(3288 - 3004) = 3065\text{ kJ/kg}$$
+              $$h_8 = h_7 - \eta_{T2}(h_7 - h_{8s}) = 3296 - 0{,}83(3296 - 3037) = 3081\text{ kJ/kg}$$
+              $$h_9 = h_7 - \eta_{T2}(h_7 - h_{9s}) = 3296 - 0{,}83(3296 - 2213) = 2397\text{ kJ/kg}$$
+
+              <p><strong>3) Fracción de extracción $y$:</strong></p>
+              $$y = \frac{h_3 - h_2}{h_8 - h_2} = \frac{763{,}1 - 168{,}7}{3081 - 168{,}7} = 0{,}204$$
+
+              <p><strong>4) Rendimiento térmico del ciclo $\eta_t$:</strong></p>
+              $$w_{T1} = h_6 - h_5 = 3065 - 3288 = -223{,}5\text{ kJ/kg}$$
+              $$w_{T2} = y h_8 + (1 - y) h_9 - h_7 = 0{,}204(3081) + 0{,}796(2397) - 3296 = -759{,}2\text{ kJ/kg}$$
+              $$q_H = (h_5 - h_4) + (h_7 - h_6) = (3288 - 763{,}1) + (3296 - 3065) = 2756\text{ kJ/kg}$$
+              $$\eta_t = \frac{|w_{T1} + w_{T2}|}{q_H} = \frac{223{,}5 + 759{,}2}{2756} = 0{,}3565 \quad (35{,}65\%)$$
+
+              <p><strong>5) Combustión de $\text{CH}_4$ con $10\%$ de exceso de aire:</strong></p>
+              $$\text{CH}_4 + 2{,}2\,(\text{O}_2 + 3{,}76\,\text{N}_2) \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}(g) + 0{,}2\,\text{O}_2 + 8{,}272\,\text{N}_2$$
+              $$\dot{n}_{\text{comb}} = \frac{1{,}44}{16{,}043} = 0{,}08976\text{ kmol/s}, \qquad \Delta \bar{h}_c^\circ = -50\,025 \cdot 16{,}043 = -802\,551\text{ kJ/kmol}$$
+              $$\dot{Q}_H = \dot{m}_v q_H = 18{,}5 \cdot 2756 = 50\,986\text{ kW}$$
+              <p>Balance térmico en la caldera (reactivos a $25^\circ\text{C} \implies \Delta H_R = 0$, calor cedido al agua $\dot{Q}_{\text{cal}} = -\dot{Q}_H$):</p>
+              $$\Delta H_P = -\Delta \bar{h}_c^\circ - \frac{\dot{Q}_H}{\dot{n}_{\text{comb}}} = 802\,551 - \frac{50\,986}{0{,}08976} = 234\,432\text{ kJ/kmol}$$
+              <p>Tanteando en la Tabla A a $T_{\text{fums}} = 919{,}4\text{ K}$:</p>
+              $$\Delta H_P = 1(29\,072) + 2(22\,710) + 0{,}2(19\,916) + 8{,}272(18\,854) = 234\,435\text{ kJ/kmol}$$
+              $$T_{\text{fums}} = 919{,}4\text{ K} = 646{,}2^\circ\text{C}$$
+
+              <p><strong>6) Rendimiento de la caldera:</strong></p>
+              $$\eta_{\text{caldera}} = \frac{\dot{Q}_H}{\dot{m}_{\text{comb}} \cdot \text{PCI}_{\text{comb}}} = \frac{50\,986}{1{,}44 \cdot 50\,025} = 0{,}7079 \quad (70{,}79\%)$$
+
+              <div class="final-answer">
+                <strong>Respuestas Problema 2:</strong><br />
+                2) $P_{8,\text{mín}} = 1{,}003\text{ MPa}$ &nbsp;|&nbsp;
+                3) $y = 0{,}204$ &nbsp;|&nbsp;
+                4) $\eta_t = 35{,}65\%$<br />
+                5) $T_{\text{fums}} = 646{,}2^\circ\text{C}$ ($919{,}4\text{ K}$) &nbsp;|&nbsp;
+                6) $\eta_{\text{caldera}} = 70{,}79\%$
+              </div>
+
+              <div class="box-exam">
+                <strong>OJO EN EL EXAMEN:</strong> El calor total aportado al ciclo incluye tanto la caldera ($4 \to 5$) como el recalentador ($6 \to 7$). Al calcular $\dot{Q}_H$ por unidad de masa que entra en caldera ($\dot{m}_5$), no olvides multiplicar por el factor correspondiente si en algún examen la extracción se hiciera antes del recalentamiento (aquí se hace en T2, luego por T1 y el recalentador pasa el $100\%$ del caudal $\dot{m}_5$).
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- PROBLEMA 3 -->
+        <section id="prob-3" class="problem-card">
+          <div class="problem-header">
+            <h2>Problema 3 · Ciclo frigorífico de R-134a con eyector y climatización</h2>
+            <span class="badge">10 puntos</span>
+          </div>
+
+          <div class="statement">
+            <p><strong>Enunciat original:</strong> Un sistema de refrigeració amb R-134a proporciona una potència frigorífica de $\dot{Q}_L = 30\text{ kW}$ fent servir un ejector en lloc d'un compressor mecànic a l'etapa de baixa pressió. El vapor sobreescalfat procedent de l'evaporador a $0{,}14\text{ MPa}$ amb un reescalfament de $8{,}76^\circ\text{C}$ (estat 1) és aspirat per un ejector adiabàtic juntament amb el fluid motor procedent de la bomba a $1{,}60\text{ MPa}$ i $30^\circ\text{C}$ (estat 8), sortint la mescla a $0{,}50\text{ MPa}$ (estat 2). Aquesta mescla entra a un dipòsit separador adiabàtic on se separa en líquid saturat (estat 3) i vapor saturat (estat 5).</p>
+            <p>El líquid saturat s'estrangula en una vàlvula fins a $0{,}14\text{ MPa}$ (estat 4) i entra a l'evaporador. El vapor saturat (estat 5) es comprimeix en un compressor ($\eta_c = 0{,}80$) fins a $1{,}20\text{ MPa}$ (estat 6), es condensa i subrefreda $16{,}31^\circ\text{C}$ al condensador (estat 7). Una bomba de treball menyspreable impulsa el líquid des de l'estat 7 fins a l'estat 8 ($1{,}60\text{ MPa}$). Calculeu:</p>
+            <ol>
+              <li>El cabal màssic de refrigerant per l'evaporador ($\dot{m}_1$).</li>
+              <li>El cabal màssic que circula pel compressor ($\dot{m}_8$).</li>
+              <li>La potència consumida pel compressor ($\dot{W}_c$) i el $\text{COP}$ del sistema amb ejector.</li>
+              <li>Si s'eliminés el conjunt ejector-bomba-separador i el vapor de l'estat 1 es comprimís directament amb un sol compressor ($\eta_c = 0{,}80$) entre $0{,}14\text{ MPa}$ i $1{,}20\text{ MPa}$ amb el mateix cabal $\dot{m}_8$, quina seria la potència del compressor ($\dot{W}_{1c}$) i el $\text{COP}_{1c}$?</li>
+            </ol>
+            <p>A l'evaporador del cicle anterior es refreda aire de retorn a $28^\circ\text{C}$ i $\phi_A = 60\%$ (estat A) fins a $10^\circ\text{C}$ i $\phi_B = 90\%$ (estat B). A continuació, aquest corrent B es mescla adiabàticament amb un corrent d'aire exterior C a $30^\circ\text{C}$ i $\phi_C = 40\%$ per obtenir aire d'impulsió D a $23^\circ\text{C}$ (pressió atmosfèrica $101{,}3\text{ kPa}$). Determineu:</p>
+            <ol start="5">
+              <li>El cabal màssic d'aire sec exterior ($\dot{m}_C$), la humitat relativa ($\phi_D$) i el cabal volumètric d'impulsió ($\dot{V}_D$).</li>
+            </ol>
+
+            <figure>
+              <svg viewBox="0 0 540 245" width="540" height="245" role="img" aria-label="Esquema del ciclo frigorífico R-134a con eyector, flash, compresor y bomba">
+                <defs>
+                  <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                  </marker>
+                </defs>
+                <!-- Eyector -->
+                <polygon points="160,95 225,112 160,130" fill="#e0f2fe" stroke="#0369a1" stroke-width="2" />
+                <text x="184" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Eyector</text>
+                <!-- Separador flash -->
+                <rect x="255" y="75" width="44" height="75" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+                <text x="277" y="115" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Flash</text>
+                <line x1="225" y1="112" x2="255" y2="112" stroke="#1e293b" stroke-width="2" marker-end="url(#arr3)" />
+                <text x="240" y="104" text-anchor="middle" font-size="10" font-weight="700">2</text>
+                <!-- Rama inferior (1-3-4) -->
+                <polyline points="277,150 277,205 220,205" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arr3)" />
+                <text x="285" y="175" font-size="10" font-weight="700">3</text>
+                <!-- Válvula -->
+                <polygon points="200,197 220,205 200,213" fill="#fff" stroke="#1e293b" stroke-width="1.5" />
+                <polygon points="180,197 200,205 180,213" fill="#fff" stroke="#1e293b" stroke-width="1.5" />
+                <polyline points="180,205 125,205" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arr3)" />
+                <text x="150" y="198" font-size="10" font-weight="700">4</text>
+                <!-- Evaporador -->
+                <rect x="40" y="185" width="85" height="40" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+                <text x="82" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Evap. (30 kW)</text>
+                <polyline points="82,185 82,122 160,122" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr3)" />
+                <text x="108" y="116" font-size="10" font-weight="700">1</text>
+                <!-- Rama superior (5-6-7-8) -->
+                <polyline points="277,75 277,35 330,35" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)" />
+                <text x="285" y="55" font-size="10" font-weight="700">5</text>
+                <!-- Compresor -->
+                <polygon points="330,22 365,28 365,42 330,48" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+                <text x="347" y="39" text-anchor="middle" font-size="9" font-weight="700" fill="#7f1d1d">C</text>
+                <polyline points="365,35 415,35" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)" />
+                <text x="390" y="28" font-size="10" font-weight="700">6</text>
+                <!-- Condensador -->
+                <rect x="415" y="15" width="85" height="40" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="2" />
+                <text x="457" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12">Condensador</text>
+                <polyline points="457,55 457,102 415,102" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#arr3)" />
+                <text x="466" y="84" font-size="10" font-weight="700">7</text>
+                <!-- Bomba -->
+                <circle cx="400" cy="102" r="14" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+                <text x="400" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">B</text>
+                <polyline points="386,102 325,102 325,16 125,16 125,102 160,102" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#arr3)" />
+                <text x="142" y="96" font-size="10" font-weight="700" fill="#b45309">8</text>
+              </svg>
+              <figcaption>Figura 3.1: Instalación de refrigeración con R-134a asistida por eyector y separador flash.</figcaption>
+            </figure>
+          </div>
+
+          <details class="solution-toggle" open>
+            <summary>Mostrar / Ocultar solución — Problema 3</summary>
+            <div id="prob-3-sol" class="solution-body">
+              <h3>1. Planteamiento y modelo</h3>
+              <ul>
+                <li>En el conjunto <strong>eyector + separador flash</strong> (sistema combinado adiabático sin trabajo externo): entran las corrientes $1$ (desde evaporador, $\dot{m}_1$) y $8$ (desde bomba, $\dot{m}_8$) y salen $3$ ($\dot{m}_1$ hacia evaporador) y $5$ ($\dot{m}_8$ hacia compresor). El balance de energía estacionario arroja directamente:
+                  $$\dot{m}_1 h_1 + \dot{m}_8 h_8 = \dot{m}_1 h_3 + \dot{m}_8 h_5 \implies \dot{m}_8 = \dot{m}_1 \frac{h_1 - h_3}{h_5 - h_8}$$
+                </li>
+                <li>La bomba es de trabajo despreciable ($h_8 \approx h_7$). La válvula es isoentálpica ($h_4 = h_3$).</li>
+                <li>Para la mezcla adiabática de aire húmedo ($B + C \to D$): conservación de masa de aire seco ($\dot{m}_D = \dot{m}_B + \dot{m}_C$), agua ($\dot{m}_B \omega_B + \dot{m}_C \omega_C = \dot{m}_D \omega_D$) y entalpía ($\dot{m}_B h_B + \dot{m}_C h_C = \dot{m}_D h_D$). Como $c_p$ del aire húmedo varía muy poco, $T_D$ cumple con buena aproximación la regla de la palanca con $T_B$ y $T_C$.</li>
+              </ul>
+
+              <h3>2. Tabla completa de estados</h3>
+              <p><strong>A) Ciclo R-134a (Tabla B7):</strong></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$P\text{ (MPa)}$</th>
+                      <th>$T\text{ (}^\circ\text{C)}$</th>
+                      <th>$x$</th>
+                      <th>$h\text{ (kJ/kg)}$</th>
+                      <th>$s\text{ (kJ/(kg}\cdot\text{K))}$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$1$</td><td>$0{,}14$</td><td>$-10$</td><td>—</td><td>$394{,}5$</td><td>$1{,}768$</td></tr>
+                    <tr><td>$2$</td><td>$0{,}50$</td><td>$15{,}7$</td><td>$0{,}5107$</td><td>$316{,}5$</td><td>—</td></tr>
+                    <tr><td>$3$</td><td>$0{,}50$</td><td>$15{,}7$</td><td>$0$</td><td>$221{,}5$</td><td>$1{,}076$</td></tr>
+                    <tr><td>$4$</td><td>$0{,}14$</td><td>$-18{,}8$</td><td>—</td><td>$221{,}5$</td><td>—</td></tr>
+                    <tr><td>$5$</td><td>$0{,}50$</td><td>$15{,}7$</td><td>$1$</td><td>$407{,}4$</td><td>$1{,}720$</td></tr>
+                    <tr><td>$6s / 6$</td><td>$1{,}20$</td><td>—</td><td>—</td><td>$425{,}5 / 430{,}1$</td><td>$1{,}720 / \text{real}$</td></tr>
+                    <tr><td>$7$</td><td>$1{,}20$</td><td>$30$</td><td>—</td><td>$241{,}7$</td><td>$1{,}142$</td></tr>
+                    <tr><td>$8$</td><td>$1{,}60$</td><td>$30$</td><td>—</td><td>$241{,}7$</td><td>$1{,}142$</td></tr>
+                    <tr><td>$6s_{1c} / 6_{1c}$</td><td>$1{,}20$</td><td>—</td><td>—</td><td>$441{,}4 / 453{,}2$</td><td>$1{,}768 / \text{real}$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p><strong>B) Aire húmedo (Tabla D9 / diagrama psicrométrico a $P_a = 101{,}3\text{ kPa}$):</strong></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>$T\text{ (}^\circ\text{C)}$</th>
+                      <th>$\phi\text{ (\%)}$</th>
+                      <th>$\omega\text{ (kg}_v/\text{kg}_{as})$</th>
+                      <th>$h\text{ (kJ/kg}_{as})$</th>
+                      <th>$v\text{ (m}^3/\text{kg}_{as})$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>$A$ (retorno)</td><td>$28$</td><td>$60\%$</td><td>$0{,}01425$</td><td>$64{,}50$</td><td>—</td></tr>
+                    <tr><td>$B$ (salida evap.)</td><td>$10$</td><td>$90\%$</td><td>$0{,}006861$</td><td>$27{,}32$</td><td>—</td></tr>
+                    <tr><td>$C$ (exterior)</td><td>$30$</td><td>$40\%$</td><td>$0{,}01061$</td><td>$57{,}24$</td><td>—</td></tr>
+                    <tr><td>$D$ (impulsión)</td><td>$23$</td><td>$53{,}07\%$</td><td>$0{,}009295$</td><td>—</td><td>$0{,}8517$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3. Desarrollo y cálculos</h3>
+              <p><strong>1) Caudal por el evaporador $\dot{m}_1$:</strong></p>
+              $$\dot{m}_1 = \frac{\dot{Q}_L}{h_1 - h_4} = \frac{30}{394{,}5 - 221{,}5} = 0{,}1734\text{ kg/s}$$
+
+              <p><strong>2) Caudal por el compresor $\dot{m}_8$:</strong></p>
+              $$\dot{m}_8 = \dot{m}_1 \frac{h_1 - h_3}{h_5 - h_8} = 0{,}1734 \cdot \frac{394{,}5 - 221{,}5}{407{,}4 - 241{,}7} = 0{,}181\text{ kg/s}$$
+
+              <p><strong>3) Potencia del compresor y $\text{COP}$ con eyector:</strong></p>
+              $$h_6 = h_5 + \frac{h_{6s} - h_5}{\eta_c} = 407{,}4 + \frac{425{,}5 - 407{,}4}{0{,}80} = 430{,}1\text{ kJ/kg}$$
+              $$\dot{W}_c = \dot{m}_8 (h_6 - h_5) = 0{,}181(430{,}1 - 407{,}4) = 4{,}091\text{ kW}$$
+              $$\text{COP} = \frac{\dot{Q}_L}{\dot{W}_c} = \frac{30}{4{,}091} = 7{,}333$$
+
+              <p><strong>4) Compresor único sin eyector (de $1$ a $1{,}20\text{ MPa}$ con $\dot{m}_8$):</strong></p>
+              $$h_{6,1c} = h_1 + \frac{h_{6s,1c} - h_1}{\eta_c} = 394{,}5 + \frac{441{,}4 - 394{,}5}{0{,}80} = 453{,}2\text{ kJ/kg}$$
+              $$\dot{W}_{1c} = \dot{m}_8 (h_{6,1c} - h_1) = 0{,}181(453{,}2 - 394{,}5) = 10{,}62\text{ kW}$$
+              $$\text{COP}_{1c} = \frac{30}{10{,}62} = 2{,}824$$
+
+              <p><strong>5) Psicrometría — enfriamiento $A \to B$ y mezcla $B + C \to D$:</strong></p>
+              $$\dot{m}_B = \dot{m}_A = \frac{\dot{Q}_L}{h_A - h_B} = \frac{30}{64{,}50 - 27{,}32} = 0{,}8069\text{ kg}_{as}/\text{s}$$
+              <p>Mezcla adiabática de $B$ ($10^\circ\text{C}$) y $C$ ($30^\circ\text{C}$) para dar $D$ ($23^\circ\text{C}$):</p>
+              $$\frac{\dot{m}_B}{\dot{m}_C} = \frac{T_C - T_D}{T_D - T_B} = \frac{30 - 23}{23 - 10} = \frac{7}{13} \implies \dot{m}_C = 0{,}8069 \cdot \frac{13}{7} = 1{,}498\text{ kg}_{as}/\text{s}$$
+              $$\dot{m}_D = \dot{m}_B + \dot{m}_C = 0{,}8069 + 1{,}498 = 2{,}305\text{ kg}_{as}/\text{s}$$
+              $$\omega_D = \frac{\dot{m}_B \omega_B + \dot{m}_C \omega_C}{\dot{m}_D} = \frac{0{,}8069(0{,}006861) + 1{,}498(0{,}01061)}{2{,}305} = 0{,}009295\text{ kg}_v/\text{kg}_{as}$$
+              <p>A $T_D = 23^\circ\text{C}$ y $\omega_D = 0{,}009295$ resulta $\phi_D = 53{,}07\%$ y $v_D = 0{,}8517\text{ m}^3/\text{kg}_{as}$:</p>
+              $$\dot{V}_D = \dot{m}_D v_D = 2{,}305 \cdot 0{,}8517 = 1{,}963\text{ m}^3/\text{s}$$
+
+              <div class="final-answer">
+                <strong>Respuestas Problema 3:</strong><br />
+                1) $\dot{m}_1 = 0{,}1734\text{ kg/s}$ &nbsp;|&nbsp;
+                2) $\dot{m}_8 = 0{,}181\text{ kg/s}$ &nbsp;|&nbsp;
+                3) $\dot{W}_c = 4{,}091\text{ kW}$, $\text{COP} = 7{,}333$<br />
+                4) $\dot{W}_{1c} = 10{,}62\text{ kW}$, $\text{COP}_{1c} = 2{,}824$ &nbsp;|&nbsp;
+                5) $\dot{m}_C = 1{,}498\text{ kg}_{as}/\text{s}$, $\phi_D = 53{,}07\%$, $\dot{V}_D = 1{,}963\text{ m}^3/\text{s}$
+              </div>
+
+              <div class="box-exam">
+                <strong>OJO EN EL EXAMEN:</strong> Al aplicar el balance de energía global sobre el conjunto eyector + flash, evitas tener que conocer las pérdidas internas del eyector: solo entran $1$ y $8$ y salen $3$ y $5$, con las fracciones másicas igualadas a $\dot{m}_1$ (circuito evaporador) y $\dot{m}_8$ (circuito compresor).
+              </div>
+            </div>
+          </details>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
