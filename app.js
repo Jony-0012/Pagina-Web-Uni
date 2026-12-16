@@ -1412,6 +1412,9 @@
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.statementPath)}" target="_blank" rel="noopener">
           ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnStatement)}</span>
         </a>
+        <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.statementPath)}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
+          ${ACTION_ICONS.download}
+        </a>
       `;
     } else if (hasHtmlSolution && !hasStatement) {
       const rowSubjId = extraContext?.subjectId || state.activeSubjectId;
@@ -2276,6 +2279,9 @@
       ? `
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.statementPath)}" target="_blank" rel="noopener" title="${escapeHtml(tr.btnStatement)}">
           ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnStatement)}</span>
+        </a>
+        <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.statementPath)}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
+          ${ACTION_ICONS.download}
         </a>
       `
       : "";

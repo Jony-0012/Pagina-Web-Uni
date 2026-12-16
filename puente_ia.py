@@ -350,6 +350,14 @@ class Handler(BaseHTTPRequestHandler):
                 "agy": consultar_uso_agy(forzar=forzar),
             },
         })
+            # Dentro de do_GET(self) en puente_ia.py:
+        if self.path == "/cuota":
+            if not self._origen_ok():
+               return self._json(403, {"error": "origen no permitido"})
+            if not AGY:
+                return self._json(500, {"error": "agy no disponible"})
+            r = subprocess.run([AGY, "usage", "--json"], capture_output=True, text=True, timeout=15)
+            return self._json(200, json.loads(r.stdout))
 
     def do_POST(self):
         if self.path != "/chat" or not self._origen_ok():

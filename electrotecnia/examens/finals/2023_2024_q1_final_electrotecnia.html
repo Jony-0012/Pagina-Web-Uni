@@ -588,12 +588,32 @@
         <details class="solution-toggle">
           <summary>Mostrar / Ocultar solució — Problema 3</summary>
           <div class="solution-body">
-            <div class="phase-block"><div class="phase-title">1–2. IDENTIFICAR i BUSCAR</div><p>Base: $S_b=10\text{ MVA},\ U_{b1}=35\text{ kV},\ U_{b2}=0{,}4\text{ kV}$ ($I_{b2}=14{,}434\text{ kA}$). $\underline{s}_3=0{,}8+j0{,}6\text{ pu},\ \underline{s}_4=0{,}56+j0{,}1633\text{ pu}$. $\underline{i}_3 = -\underline{s}_3^* = -(0{,}8-j0{,}6)$, $\underline{i}_4 = -(0{,}56-j0{,}1633)$.</p></div>
-            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER</div>
-              <p><strong>a)</strong> $\underline{v}_3 = 1 + \underline{z}_{33}\underline{i}_3 + \underline{z}_{34}\underline{i}_4 = 0{,}8256-j0{,}0976\text{ pu}$ ($|\underline{v}_3|=0{,}8314 \implies \Delta_{13}=16{,}86\%$); $\underline{v}_4 = 1 + \underline{z}_{43}\underline{i}_3 + \underline{z}_{44}\underline{i}_4 = 0{,}9139-j0{,}0577\text{ pu}$ ($|\underline{v}_4|=0{,}9157 \implies \Delta_{14}=8{,}43\%$).</p>
-              <p><strong>b)</strong> $|\underline{i}_{\text{tr}}| = |\underline{i}_3+\underline{i}_4| = |-(1{,}36-j0{,}7633)| = 1{,}5596\text{ pu} \implies S_{\text{tr}} = 15{,}60\text{ MVA},\ c = 155{,}96\%$ (fuertemente sobrecargado, inadmisible en régimen permanente).</p>
-              <p><strong>c)</strong> $r_{cc}=51{,}2/10\,000=0{,}00512\text{ pu}$, $x_{cc}=\sqrt{0{,}07^2-0{,}00512^2}=0{,}06981\text{ pu}$. $\underline{z}_{\text{eq}} = \underline{z}_{33}+\underline{z}_{cc} = 0{,}0801+j0{,}2198\text{ pu}$ (errata oficial en unidades: $\Omega$). Con $v_3=1\text{ pu}$, $I_{\text{tr}}=1\cdot 14{,}434=14{,}43\text{ kA}$. Pérdidas: $P_{\text{perd}} = 1^2(0{,}08012)\cdot 10\text{ MW} + 12{,}8\text{ kW} = 814{,}0\text{ kW} \implies \eta = \frac{8000}{8000+814{,}0} = 90{,}76\%$.</p>
-              <p><strong>d)</strong> $\underline{v}_{1,\text{req}} = 1 + (\underline{z}_{44}+\underline{z}_{cc})(0{,}56-j0{,}1633) = 1{,}0443+j0{,}0710\text{ pu}$ ($|\underline{v}_{1,\text{req}}|=1{,}0468\text{ pu}$) $\implies U_{n1} = \frac{35{,}7}{1{,}0468} = 34{,}10\text{ kV}$ ($-2{,}56\%$, dentro de $\pm 10\%$).</p>
+            <div class="phase-block"><div class="phase-title">1. IDENTIFICAR — Datos, incógnitas e hipótesis</div>
+              <p>Sistema por unidad con base $S_b = 10\text{ MVA}$, $U_{b1} = 35\text{ kV}$ y $U_{b2} = 0{,}4\text{ kV}$ ($I_{b2} = \frac{10\times 10^6}{\sqrt{3}\cdot 400} = 14{,}434\text{ kA}$). Impedancias conocidas de la matriz $\mathbf{Z}_{\text{bus}}$: $\underline{z}_{33} = 0{,}0750 + j0{,}1500\text{ pu}$, $\underline{z}_{34} = \underline{z}_{43} = 0{,}0281 + j0{,}0562\text{ pu}$ y $\underline{z}_{44} = 0{,}0340 + j0{,}0680\text{ pu}$. Las cargas en pu son $\underline{s}_3 = 0{,}8 + j0{,}6\text{ pu}$ y $\underline{s}_4 = 0{,}56 + j0{,}1633\text{ pu}$.</p>
+            </div>
+            <div class="phase-block buscar"><div class="phase-title">2. BUSCAR — Estrategia, leyes y fórmulas</div>
+              <p>Partiendo de la tensión en vacío $\underline{v}_k^{(0)} = 1\angle 0^\circ\text{ pu}$, las corrientes inyectadas en los nudos de carga se aproximan por $\underline{i}_k = -\underline{s}_k^*$, lo que permite calcular las caídas de tensión mediante superposición con la matriz de impedancias $\underline{v}_k = 1 + \sum_j \underline{z}_{kj}\underline{i}_j$. Para el transformador se obtienen sus parámetros por unidad a partir de los ensayos de vacío ($W_o = 12{,}8\text{ kW}$) y cortocircuito ($W_{cc} = 51{,}2\text{ kW}$, $\varepsilon_{cc} = 7\%$).</p>
+            </div>
+            <div class="phase-block resolver"><div class="phase-title">3. RESOLVER — Desarrollo paso a paso y verificación</div>
+              <p><strong>a) Tensiones nodales y caídas de tensión en los nudos 3 y 4:</strong></p>
+              <p>Las corrientes nodales inyectadas son $\underline{i}_3 = -(0{,}8 - j0{,}6)\text{ pu}$ y $\underline{i}_4 = -(0{,}56 - j0{,}1633)\text{ pu}$. Aplicando superposición:</p>
+              $$\underline{v}_3 = 1 + \underline{z}_{33}\underline{i}_3 + \underline{z}_{34}\underline{i}_4 = 0{,}8256 - j0{,}0976\text{ pu} \implies |\underline{v}_3| = 0{,}8314\text{ pu},\quad \Delta_{13} = (1 - 0{,}8314)\cdot 100\% = 16{,}86\%$$
+              $$\underline{v}_4 = 1 + \underline{z}_{43}\underline{i}_3 + \underline{z}_{44}\underline{i}_4 = 0{,}9139 - j0{,}0577\text{ pu} \implies |\underline{v}_4| = 0{,}9157\text{ pu},\quad \Delta_{14} = (1 - 0{,}9157)\cdot 100\% = 8{,}43\%$$
+              <p><strong>b) Potencia aparente y estado de carga del transformador:</strong></p>
+              $$\underline{i}_{\text{tr}} = -(\underline{i}_3 + \underline{i}_4) = 1{,}36 - j0{,}7633\text{ pu} \implies |\underline{i}_{\text{tr}}| = \sqrt{1{,}36^2 + 0{,}7633^2} = 1{,}5596\text{ pu}$$
+              <p>Como $S_{\text{tr},n} = S_b = 10\text{ MVA}$ y la tensión en fuente es $v_1 = 1\text{ pu}$: $S_{\text{tr}} = 1{,}5596 \cdot 10 = 15{,}60\text{ MVA}$, es decir un índice de carga $c = 155{,}96\%$ (transformador fuertemente sobrecargado e inadmisible en régimen permanente).</p>
+              <p><strong>c) Impedancia equivalente, pérdidas y rendimiento con solo la carga 3 conectada ($v_3 = 1\text{ pu}$):</strong></p>
+              <p>Parámetros en cortocircuito del transformador:</p>
+              $$r_{cc} = \frac{51{,}2}{10\,000} = 0{,}00512\text{ pu},\qquad x_{cc} = \sqrt{0{,}07^2 - 0{,}00512^2} = 0{,}06981\text{ pu}$$
+              $$\underline{z}_{\text{eq}} = \underline{z}_{33} + \underline{z}_{cc} = (0{,}0750 + 0{,}00512) + j(0{,}1500 + 0{,}06981) = 0{,}0801 + j0{,}2198\text{ pu}\quad\text{(errata oficial en unidades: }\Omega\text{)}$$
+              <p>Con $v_3 = 1\text{ pu}$ y $|\underline{s}_3| = |0{,}8 + j0{,}6| = 1\text{ pu}$, resulta $i_{\text{tr}} = 1\text{ pu} \implies I_{\text{tr}} = 1 \cdot 14{,}434 = 14{,}43\text{ kA}$. Pérdidas totales (Joule + hierro $W_o = 12{,}8\text{ kW}$) y rendimiento:</p>
+              $$P_{\text{perd}} = 1^2(0{,}08012)\cdot 10\,000 + 12{,}8 = 814{,}0\text{ kW},\qquad \eta = \frac{P_3}{P_3 + P_{\text{perd}}} = \frac{8000}{8000 + 814{,}0} = 90{,}76\%$$
+              <p><strong>d) Regulación de toma para mantener $v_4 = 1\text{ pu}$ con $U_1 = 35{,}7\text{ kV}$:</strong></p>
+              <p>Con solo la carga 4 conectada a $v_4 = 1\text{ pu}$:</p>
+              $$\underline{v}_{1,\text{req}} = 1 + (\underline{z}_{44} + \underline{z}_{cc})(0{,}56 - j0{,}1633) = 1{,}0443 + j0{,}0710\text{ pu} \implies |\underline{v}_{1,\text{req}}| = 1{,}0468\text{ pu}$$
+              <p>Para imponer la relación necesaria con $35{,}7\text{ kV}$ en bornes de alta:</p>
+              $$U_{n1} = \frac{35{,}7}{1{,}0468} = 34{,}10\text{ kV} \quad\left(\frac{34{,}10 - 35}{35}\cdot 100\% = -2{,}56\%,\ \text{dentro del rango }\pm 10\%\right)$$
+              <div class="final-answer"><strong>Resultados:</strong> a) $\Delta_{13}=16{,}86\%$, $\Delta_{14}=8{,}43\%$; b) $S_{\text{tr}}=15{,}60\text{ MVA}$ ($155{,}96\%$); c) $I_{\text{tr}}=14{,}43\text{ kA}$, $\eta=90{,}76\%$; d) $U_{n1}=34{,}10\text{ kV}$ ($-2{,}56\%$).</div>
             </div>
           </div>
         </details>

@@ -1103,6 +1103,20 @@ Debes seguir estas reglas de forma estricta:
     if (!r.ok) return "";
     const html = await r.text();
     const doc = new DOMParser().parseFromString(html, "text/html");
+    doc.querySelectorAll("img[alt]").forEach((img) => {
+      const alt = (img.getAttribute("alt") || "").trim();
+      if (alt.length > 3) {
+        const note = doc.createTextNode(`\n[Imagen: ${alt}]\n`);
+        img.parentNode?.insertBefore(note, img.nextSibling);
+      }
+    });
+    doc.querySelectorAll("svg[aria-label]").forEach((svg) => {
+      const label = (svg.getAttribute("aria-label") || "").trim();
+      if (label.length > 3) {
+        const note = doc.createTextNode(`\n[Gráfico: ${label}]\n`);
+        svg.parentNode?.insertBefore(note, svg.nextSibling);
+      }
+    });
     doc.querySelectorAll("script, style, nav, header, footer, aside.sidebar, svg").forEach((n) => n.remove());
     const text = (doc.body?.textContent || "")
       .replace(/\s+\n/g, "\n")
@@ -1855,6 +1869,17 @@ Debes seguir estas reglas de forma estricta:
     });
 
     document.getElementById("tutorIaProviderSelect").addEventListener("change", (e) => {
+      const keyInput = document.getElementById("tutorIaKeyInput");
+      const tokenInput = document.getElementById("tutorIaLocalTokenInput");
+      const pendingKey = (keyInput?.value || "").trim();
+      const pendingToken = (tokenInput?.value || "").trim();
+      if (pendingKey && pendingKey !== getApiKey()) {
+        setApiKey(pendingKey);
+      }
+      if (pendingToken && pendingToken !== getLocalToken()) {
+        setLocalToken(pendingToken);
+      }
+
       ctx.provider = setProvider(e.target.value);
       renderProviderSettings();
       renderModelSelect();
@@ -2419,7 +2444,7 @@ Debes seguir estas reglas de forma estricta:
       return;
     }
     setApiKey(val);
-    input.value = "";
+    input.value = val;
     showKeyFeedback(tr.keySavedFeedback, false);
     renderKeyStatus();
     renderMessages();
@@ -2457,7 +2482,7 @@ Debes seguir estas reglas de forma estricta:
       return;
     }
     setLocalToken(val);
-    input.value = "";
+    input.value = val;
     showLocalFeedback(tr.localTokenSavedFeedback, false);
     renderKeyStatus();
     renderMessages();
@@ -2562,15 +2587,26 @@ Debes seguir estas reglas de forma estricta:
   function renderKeyStatus() {
     const tr = ui();
     const configured = isProviderConfigured();
-    const hasKey = Boolean(getApiKey());
-    const hasLocalToken = Boolean(getLocalToken());
+    const savedKey = getApiKey();
+    const savedLocalToken = getLocalToken();
+    const hasKey = Boolean(savedKey);
+    const hasLocalToken = Boolean(savedLocalToken);
 
     const dot = document.getElementById("tutorIaStatusDot");
     const fabDot = document.getElementById("tutorIaFabDot");
     const settingsBtn = document.getElementById("tutorIaSettingsBtn");
+    const keyInput = document.getElementById("tutorIaKeyInput");
+    const localTokenInput = document.getElementById("tutorIaLocalTokenInput");
     const delBtn = document.getElementById("tutorIaDeleteKeyBtn");
     const delLocalBtn = document.getElementById("tutorIaDeleteLocalTokenBtn");
     const modelBar = document.getElementById("tutorIaModelBar");
+
+    if (keyInput && document.activeElement !== keyInput) {
+      keyInput.value = savedKey;
+    }
+    if (localTokenInput && document.activeElement !== localTokenInput) {
+      localTokenInput.value = savedLocalToken;
+    }
 
     if (dot) dot.classList.toggle("is-ok", configured);
     if (fabDot) fabDot.classList.toggle("is-ok", configured);
@@ -2589,6 +2625,12 @@ Debes seguir estas reglas de forma estricta:
     const btn = document.getElementById("tutorIaSettingsBtn");
     if (settingsEl) settingsEl.hidden = !ctx.settingsOpen;
     if (btn) btn.setAttribute("aria-expanded", String(ctx.settingsOpen));
+    if (ctx.settingsOpen) {
+      const keyFb = document.getElementById("tutorIaKeyFeedback");
+      const localFb = document.getElementById("tutorIaLocalFeedback");
+      if (keyFb) keyFb.hidden = true;
+      if (localFb) localFb.hidden = true;
+    }
   }
 
   function renderContextBar() {
