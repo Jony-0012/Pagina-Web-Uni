@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Tema 3.2 (Equilibrio y Círculos de Mohr: Activitats 3.6 a 3.12) | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EJERCICIOS</span>
+      <h2>Tema 3.2<br/>Círculos de Mohr</h2>
+      <p>Activitats 3.6 a 3.12 resueltas paso a paso</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de actividades</a></li>
+      <li><a href="#ej-1">Activitat 3.6 — Test 27/10/05 Q5</a></li>
+      <li><a href="#ej-2">Activitat 3.7 — Tests Q10 y Q7</a></li>
+      <li><a href="#ej-3">Activitat 3.8 — Test 02/04/04 Q9-10</a></li>
+      <li><a href="#ej-4">Activitat 3.9 — Exercici Mohr 2D/3D</a></li>
+      <li><a href="#ej-5">Activitat 3.10 — Test 07/04/06 Q5</a></li>
+      <li><a href="#ej-6">Activitat 3.11 — Placa cuadrada</a></li>
+      <li><a href="#ej-7">Activitat 3.12 — Chapa hexagonal</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Tema 3.2 — Equilibrio y Círculos de Mohr (Activitats 3.6 a 3.12)</h1>
+        <p class="doc-subtitle">Cuestiones y problemas resueltos paso a paso del bloque <strong>t3_2</strong>: ecuaciones diferenciales de equilibrio interno, condiciones de contorno de Cauchy, círculos de Mohr 2D y 3D (<span class="cat-term">cercles de Mohr</span>) y tensión tangencial máxima absoluta.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de actividades y respuestas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Actividad</th>
+              <th>Origen</th>
+              <th>Concepto clave</th>
+              <th>Respuesta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#ej-1">Activitat 3.6</a></td><td>Test 27-10-2005 Q5</td><td>Equilibrio $\text{div}[\boldsymbol{\sigma}]+\mathbf{b}=\mathbf{0}$ y contorno</td><td><strong>A)</strong> $\sigma_{12} = x_1 - x_2 + 1$</td></tr>
+            <tr><td><a href="#ej-2">Activitat 3.7</a></td><td>Tests 09/04/03 Q10 y 07/04/06 Q7</td><td>Planos con $\sigma=\sigma_0$ y definición de $[\boldsymbol{\sigma}]$</td><td><strong>Q10: D)</strong> Infinits · <strong>Q7: D)</strong></td></tr>
+            <tr><td><a href="#ej-3">Activitat 3.8</a></td><td>Test 02-04-2004 Q9 y Q10</td><td>Mohr 3D en tensión plana ($\sigma_3^*=0$)</td><td><strong>Q9: D)</strong> $3,5$ · <strong>Q10: A)</strong> $90^\circ$</td></tr>
+            <tr><td><a href="#ej-4">Activitat 3.9</a></td><td>Exercici</td><td>Tensiones principales y $\tau_{\text{máx}}$ 3D</td><td>$\sigma_I=2,207$, $\sigma_{II}=0,793$, $\sigma_{III}=0$, $\tau_{\text{máx}}=1,104\ \text{MPa}$</td></tr>
+            <tr><td><a href="#ej-5">Activitat 3.10</a></td><td>Test 07-04-2006 Q5</td><td>Lectura de $[\boldsymbol{\sigma}]$ desde Mohr con $\tan 2\alpha = 1/2$</td><td><strong>A)</strong> $\begin{bmatrix}4&4\\4&0\end{bmatrix}$</td></tr>
+            <tr><td><a href="#ej-6">Activitat 3.11</a></td><td>Exercici (placa $2\times 2\ \text{m}$)</td><td>Fuerzas en bordes, $b_2=-1\ \text{daN/cm}^3$ y $\tau_{\text{máx}}$ en $O$</td><td>$\tau_{\text{máx}} = 220,71\ \text{daN/cm}^2$ ($22,07\ \text{MPa}$)</td></tr>
+            <tr><td><a href="#ej-7">Activitat 3.12</a></td><td>Examen 17/06/05 (Entregable 6)</td><td>Chapa hexagonal: Mohr 3D, principales y caras</td><td>$R=200$, $C=100\sqrt{3}$, $\sigma_I=373,21$, $\sigma_{III}=-26,79\ \text{N/mm}^2$</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.6 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Activitat 3.6 — Determinación de $\sigma_{12}$ mediante ecuaciones de equilibrio</h3>
+          <span class="problem-points">Test 27-10-2005 · Qüestió 5</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>5.</strong> Campo $[\boldsymbol{\sigma}]$ independiente de $x_3$ en equilibrio con $\mathbf{b}=\mathbf{0}$: $\sigma_{11}=x_1+x_2$, $\sigma_{22}=x_1-x_2$, $\sigma_{33}=x_2$, $\sigma_{13}=\sigma_{23}=0$, y $\mathbf{t}_{(x_1=0)} = \{x_2, 1-x_2, 0\}^T$. Determinar $\sigma_{12}$:</p>
+          <ul><li>A) $x_1 - x_2 + 1$</li><li>B) $1 - x_2 + x_1 x_2 / 2$</li><li>C) $1 - x_2 + x_1^2$</li><li>D) $1 - x_2 + x_1^2 x_2 / 2$</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Ecuaciones diferenciales de equilibrio $\sum \partial \sigma_{ij}/\partial x_j = 0$ y condición de Cauchy en $x_1=0$.</p>
+            <div class="eq-card">
+              $$1 + \frac{\partial\sigma_{12}}{\partial x_2} = 0 \implies \sigma_{12} = -x_2 + g(x_1)$$
+              $$g'(x_1) - 1 = 0 \implies g(x_1) = x_1 + C \implies \sigma_{12}(x_1, x_2) = x_1 - x_2 + C$$
+              $$\sigma_{12}(0, x_2) = -x_2 + C = 1 - x_2 \implies C = 1$$
+            </div>
+            <div class="final-answer">Opción correcta: <strong>A)</strong> $\sigma_{12}(x_1, x_2) = x_1 - x_2 + 1$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Las opciones B, C y D incumplen las ecuaciones diferenciales de equilibrio interno.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.7 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Activitat 3.7 — Planos con tensión normal $\sigma_0$ y constitución del tensor tensión</h3>
+          <span class="problem-points">Tests 09-04-2003 Q10 y 07-04-2006 Q7</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>Q10:</strong> ¿Cuántos vectores tensión $\mathbf{t}$ tienen como componente intrínseca normal $\sigma_0 = \text{tr}[\boldsymbol{\sigma}]/3$? (A: 8 octaédricos / B: 8 como mucho / C: Todos / D: Infinitos).</p>
+          <p><strong>Q7:</strong> El tensor tensión está constituido por tres vectores tensión... (A: sobre tres planos $\perp$ en base cualquiera / B: $\perp$ entre sí / C: cualesquiera dentro de Mohr / D: sobre los tres planos $\perp$ definidos por los ejes de referencia).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Q10:</strong> La recta vertical $\sigma = \sigma_0$ corta la zona rayada de los círculos de Mohr en un segmento continuo con <strong>infinitos</strong> puntos (los 8 planos octaédricos son solo 8 soluciones particulares). Respuesta: <strong>D) Infinits</strong>.</p>
+            <p><strong>Q7:</strong> Las columnas de $[\boldsymbol{\sigma}]$ son $\mathbf{t}_1, \mathbf{t}_2, \mathbf{t}_3$ sobre los tres planos perpendiculares a los ejes de referencia $(1,2,3)$, expresados en esa misma base. Respuesta: <strong>D)</strong>.</p>
+            <div class="final-answer"><strong>Q10:</strong> D) Infinits &nbsp;|&nbsp; <strong>Q7:</strong> D).</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En Q7, los vectores $\mathbf{t}_1, \mathbf{t}_2, \mathbf{t}_3$ no son perpendiculares entre sí en general (solo en ejes principales).</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.8 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Activitat 3.8 — Lectura de $\tau_{\text{máx}}$ en 3D y ángulo con dirección principal $I$</h3>
+          <span class="problem-points">Test 02-04-2004 · Qüestions 9 i 10</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>En tensión plana ($\sigma_3^* = 0$), el círculo de Mohr en el plano tiene centro $C = -4$ y radio $R = 3$, con un vector tensión $\mathbf{t}$ representado en $(-4, -3)$. <strong>Q9:</strong> Máxima tensión tangencial. <strong>Q10:</strong> Ángulo de la normal del plano de $\mathbf{t}$ con la dirección principal $I$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Círculos de Mohr 3D en tensión plana.</p>
+            <p>Los cortes del círculo plano son $-4+3 = -1$ y $-4-3 = -7$. Añadiendo $\sigma_3^* = 0$ y ordenando: $\sigma_I = 0$, $\sigma_{II} = -1$, $\sigma_{III} = -7$.</p>
+            <div class="eq-card">
+              $$|\tau_{\text{máx}}| = \frac{\sigma_I - \sigma_{III}}{2} = \frac{0 - (-7)}{2} = 3,5$$
+            </div>
+            <p>Como $\mathbf{t}$ pertenece al círculo $II\text{–}III$, su normal $\mathbf{n}$ está contenida en el plano $II\text{–}III$, luego es perpendicular a la dirección $I$: ángulo $= 90^\circ$.</p>
+            <div class="final-answer"><strong>Q9:</strong> D) $3,5$ &nbsp;|&nbsp; <strong>Q10:</strong> A) $90^\circ$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Error típico:</strong> Dar $R = 3$ como $\tau_{\text{máx}}$ olvidando añadir $\sigma_I = 0$ fuera del plano.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.9 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Activitat 3.9 — Tensiones principales y $\tau_{\text{máx}}$ en estado plano</h3>
+          <span class="problem-points">Exercici · 15 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Estado plano de tensión: $\sigma_{11}=2\ \text{MPa}$, $\sigma_{22}=1\ \text{MPa}$, $\sigma_{12}=-0,5\ \text{MPa}$. Determinar tensiones principales y $\tau_{\text{máx}}$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Centro y radio de Mohr 2D + ordenación 3D con $\sigma_3^* = 0$.</p>
+            <div class="eq-card">
+              $$C = \frac{2+1}{2} = 1,5\ \text{MPa}, \qquad R = \sqrt{0,5^2 + (-0,5)^2} = \frac{\sqrt{2}}{2} \approx 0,7071\ \text{MPa}$$
+              $$\sigma_I = 2,207\ \text{MPa}, \qquad \sigma_{II} = 0,793\ \text{MPa}, \qquad \sigma_{III} = 0\ \text{MPa}$$
+              $$|\tau_{\text{máx}}| = \frac{\sigma_I - \sigma_{III}}{2} = \frac{2,2071 - 0}{2} = 1,104\ \text{MPa}$$
+            </div>
+            <div class="final-answer">$\sigma_I = 2,207\ \text{MPa}$, $\sigma_{II} = 0,793\ \text{MPa}$, $\sigma_{III} = 0\ \text{MPa}$; $|\tau_{\text{máx}}| = 1,104\ \text{MPa}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Al ser ambas tensiones en el plano positivas, $\sigma_{III} = 0$ amplía el círculo mayor de Mohr 3D y hace que $\tau_{\text{máx}} = 1,104 \gt R = 0,707\ \text{MPa}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.10 ==================== -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 5</span>
+          <h3>Activitat 3.10 — Determinación de $[\boldsymbol{\sigma}]$ desde Mohr con $\tan 2\alpha = 1/2$</h3>
+          <span class="problem-points">Test 07-04-2006 · Qüestió 5</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>5.</strong> Círculo de Mohr en el plano 1-2 con centro $C = 2$ y radio $R = \sqrt{20}$. Los planos de $\tau_{\text{máx}}$ forman un ángulo $\alpha$ con los ejes 1-2 tal que $\tan 2\alpha = 1/2$. Determinar $[\boldsymbol{\sigma}]$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Geometría del círculo de Mohr respecto al diámetro vertical ($\sigma = C$).</p>
+            <div class="eq-card">
+              $$\tan 2\alpha = \frac{|\sigma_{11}-C|}{|\sigma_{12}|} = \frac{1}{2} \implies |\sigma_{12}| = 2|\sigma_{11}-C|$$
+              $$5(\sigma_{11}-2)^2 = 20 \implies |\sigma_{11}-2| = 2 \implies \sigma_{11} = 4,\ \sigma_{22} = 0,\ \sigma_{12} = 4$$
+            </div>
+            <div class="final-answer">Opción correcta: <strong>A)</strong> $[\boldsymbol{\sigma}] = \begin{bmatrix} 4 & 4 \\ 4 & 0 \end{bmatrix}\ \text{N/mm}^2$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Las opciones B y C dan $\tan 2\theta = 1/2$ respecto a los ejes principales, no respecto a los planos de $\tau_{\text{máx}}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.11 ==================== -->
+      <section id="ej-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 6</span>
+          <h3>Activitat 3.11 — Placa cuadrada: fuerzas exteriores, fuerza másica y $\tau_{\text{máx}}$ en el centro</h3>
+          <span class="problem-points">Exercici · 30 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Placa cuadrada de $2\ \text{m} \times 2\ \text{m}$ y espesor $5\ \text{cm}$ ($x_1, x_2$ en $\text{cm}$, tensiones en $\text{daN/cm}^2$): $\sigma_{11}=2x_2$, $\sigma_{22}=4x_1$, $\sigma_{12}=x_1$. Determinar: 1) Fuerzas exteriores aplicadas; 2) $\tau_{\text{máx}}$ en el centro $O(100,100)\ \text{cm}$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Fórmula de Cauchy en los 4 bordes, equilibrio interno para $\mathbf{b}$ y Mohr 3D en $O$.</p>
+            <p><strong>1) Fuerzas exteriores:</strong> $\mathbf{F}_{AB} = \{-200\,000, 0, 0\}^T$, $\mathbf{F}_{CD} = \{+200\,000, +200\,000, 0\}^T$, $\mathbf{F}_{AC} = \{-100\,000, -400\,000, 0\}^T$, $\mathbf{F}_{BD} = \{+100\,000, +400\,000, 0\}^T\ \text{daN}$. Fuerza de volumen: $b_1 = 0$, $b_2 = -1\ \text{daN/cm}^3$ ($B_2 = -200\,000\ \text{daN}$, equilibrio global exacto).</p>
+            <p><strong>2) En el centro $O(100,100)$:</strong> $\sigma_{11}=200$, $\sigma_{22}=400$, $\sigma_{12}=100\ \text{daN/cm}^2 \implies C=300$, $R=100\sqrt{2}=141,42 \implies \sigma_I = 441,42$, $\sigma_{II} = 158,58$, $\sigma_{III} = 0\ \text{daN/cm}^2$:</p>
+            <div class="eq-card">
+              $$|\tau_{\text{máx}}| = \frac{441,42 - 0}{2} = 220,71\ \text{daN/cm}^2 = 22,07\ \text{MPa}$$
+            </div>
+            <div class="final-answer">$\mathbf{b} = \{0, -1, 0\}^T\ \text{daN/cm}^3$; $|\tau_{\text{máx}}|_O = 220,71\ \text{daN/cm}^2$ ($22,07\ \text{MPa}$).</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Comprobación de equilibrio global en dirección 2: $+200\,000 + 400\,000 - 400\,000 - 200\,000 = 0$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.12 ==================== -->
+      <section id="ej-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 7</span>
+          <h3>Activitat 3.12 — Chapa hexagonal en tensión plana: Mohr 3D, principales y fuerzas en caras</h3>
+          <span class="problem-points">Examen 17-06-2005 · Entregable 6</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Chapa hexagonal ($e=1\ \text{mm}$) en tensión plana constante: sobre la cara superior $\sigma_{22}=0$, $\sigma_{12}=100\ \text{N/mm}^2$; sobre la cara superior derecha (girada $60^\circ$ horario) actúa $\tau_{\text{máx}}$. Hallar: a) Círculos de Mohr y las 6 caras; b) tensiones y direcciones principales; c) $[\boldsymbol{\sigma}]_{1,2,3}$; d) fuerzas superficiales en las 6 caras.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Rotación en Mohr ($\Delta\theta_{\text{Mohr}} = -2\Delta\theta_{\text{físico}}$).</p>
+            <p><strong>a)</strong> $P_2=(0,-100)$ está a $210^\circ$ ($120^\circ$ antes de la cima en $90^\circ$): $R\sin 210^\circ = -100 \implies R = 200\ \text{N/mm}^2$, $C = 100\sqrt{3} \approx 173,21\ \text{N/mm}^2$.</p>
+            <p><strong>b)</strong> $\sigma_I = 100\sqrt{3}+200 = 373,21\ \text{N/mm}^2$ ($\theta_I = +15^\circ$), $\sigma_{II} = 0$ (eje 3), $\sigma_{III} = 100\sqrt{3}-200 = -26,79\ \text{N/mm}^2$ ($\theta_{III} = +105^\circ$).</p>
+            <p><strong>c)</strong> $\sigma_{11} = 2C = 200\sqrt{3} \approx 346,41\ \text{N/mm}^2$, $\sigma_{22}=0$, $\sigma_{12}=100\ \text{N/mm}^2$.</p>
+            <p><strong>d)</strong> Sup./Inf.: $\sigma=0, |\tau|=100$; Sup.D./Inf.I. e Inf.D./Sup.I.: $\sigma=173,21, |\tau|=200\ \text{N/mm}^2$.</p>
+            <div class="final-answer">$R=200$, $C=173,21\ \text{N/mm}^2$; $\sigma_I=373,21$, $\sigma_{II}=0$, $\sigma_{III}=-26,79\ \text{N/mm}^2$ ($\theta_I=+15^\circ$).</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Las caras opuestas de un hexágono comparten el mismo punto en Mohr porque sus normales son opuestas ($\pm\mathbf{n}$).</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

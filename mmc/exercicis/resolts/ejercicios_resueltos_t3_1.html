@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Tema 3.1 (L'Estat de Tensió: Activitats 3.1 a 3.5) | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EJERCICIOS</span>
+      <h2>Tema 3.1<br/>L'Estat de Tensió</h2>
+      <p>Activitats 3.1 a 3.5 resueltas paso a paso</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de actividades</a></li>
+      <li><a href="#ej-1">Activitat 3.1 — Test 30/10/01 Q10</a></li>
+      <li><a href="#ej-2">Activitat 3.2 — Test 07/04/06 Q4</a></li>
+      <li><a href="#ej-3">Activitat 3.3 y 3.3' — Test 15/04/05 Q8</a></li>
+      <li><a href="#ej-4">Activitat 3.4 — Exercici VAPs/VEPs</a></li>
+      <li><a href="#ej-5">Activitat 3.5 — Test 07/04/06 Q8</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Tema 3.1 — L'Estat de Tensió (Activitats 3.1 a 3.5)</h1>
+        <p class="doc-subtitle">Cuestiones y ejercicios resueltos paso a paso del bloque <strong>t3_1</strong>: vector tensión de Cauchy (<span class="cat-term">vector tensió</span>), componentes intrínsecas normal y tangencial, direcciones y tensiones principales, y descomposición esférica y desviadora.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de actividades y respuestas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Actividad</th>
+              <th>Origen</th>
+              <th>Concepto clave</th>
+              <th>Respuesta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#ej-1">Activitat 3.1</a></td><td>Test 30-10-2001 Q10</td><td>Descomposición intrínseca de $\mathbf{t}$ ($\sigma, \tau$)</td><td><strong>A)</strong> $31,8\ \text{N/mm}^2$</td></tr>
+            <tr><td><a href="#ej-2">Activitat 3.2</a></td><td>Test 07-04-2006 Q4</td><td>Tensión normal en interfaz fibra-resina ($10^\circ$)</td><td><strong>A)</strong> $6\ \text{N/mm}^2$</td></tr>
+            <tr><td><a href="#ej-3">Activitat 3.3 / 3.3'</a></td><td>Test 15-04-2005 Q8</td><td>Direcciones principales coplanarias vs. imposibles</td><td><strong>3.3: C)</strong> · <strong>3.3': A)</strong></td></tr>
+            <tr><td><a href="#ej-4">Activitat 3.4</a></td><td>Exercici</td><td>Diagonalización de $[\boldsymbol{\sigma}]$ (VAPs y VEPs)</td><td>$\sigma_I=4$, $\sigma_{II}=1$, $\sigma_{III}=-6\ \text{MPa}$</td></tr>
+            <tr><td><a href="#ej-5">Activitat 3.5</a></td><td>Test 07-04-2006 Q8</td><td>Tensor esférico $[\boldsymbol{\sigma}_0]$ y desviador $[\mathbf{s}]$</td><td><strong>A)</strong> Falsa ($\text{tr}[\mathbf{s}]=0$ siempre)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.1 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Activitat 3.1 — Módulo de la tensión tangencial a partir del vector tensión</h3>
+          <span class="problem-points">Test 30-10-2001 · Qüestió 10</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>10.</strong> Dado el vector tensión $\mathbf{t} = \{70, 25, 0\}^T\ \text{N/mm}^2$ que actúa sobre el plano de normal $\mathbf{n} = \{\sqrt{2}/2, \sqrt{2}/2, 0\}^T$, el módulo de la tensión tangencial correspondiente vale:</p>
+          <ul><li>A) $31,8$</li><li>B) $67,2$</li><li>C) $25$</li><li>D) Ninguna de las anteriores</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Descomposición ortogonal del vector tensión $\mathbf{t} = \boldsymbol{\sigma} + \boldsymbol{\tau}$ ($\sigma = \mathbf{t}\cdot\mathbf{n}$, $\tau = \sqrt{t^2 - \sigma^2}$).</p>
+            <div class="eq-card">
+              $$\sigma = \mathbf{t}\cdot\mathbf{n} = 70\cdot\frac{\sqrt{2}}{2} + 25\cdot\frac{\sqrt{2}}{2} + 0 = \frac{95\sqrt{2}}{2} \approx 67,175\ \text{N/mm}^2$$
+              $$t^2 = 70^2 + 25^2 = 5525\ (\text{N/mm}^2)^2, \qquad \sigma^2 = \frac{9025}{2} = 4512,5\ (\text{N/mm}^2)^2$$
+              $$\tau = \sqrt{t^2 - \sigma^2} = \sqrt{5525 - 4512,5} = \sqrt{1012,5} = \frac{45}{\sqrt{2}} \approx 31,82\ \text{N/mm}^2$$
+            </div>
+            <div class="final-answer">Opción correcta: <strong>A)</strong> $31,8\ \text{N/mm}^2$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>B) $67,2$ es la tensión normal $\sigma$; C) $25$ es solo la componente cartesiana $t_2$, pero el plano está inclinado $45^\circ$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.2 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Activitat 3.2 — Tensión normal de separación en interfaz fibra-resina</h3>
+          <span class="problem-points">Test 07-04-2006 · Qüestió 4</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>4.</strong> La proveta plana està sotmesa a un estat de tracció uniaxial de $200\ \text{N/mm}^2$ i està constituïda per un material compost: fibres orientades a $10^\circ$ de la direcció de tracció, en una matriu de resina. Determinar la tensió normal que actua entre la fibra i la matriu i que tendeix a separar-les ($\text{N/mm}^2$).</p>
+          <ul><li>A) $6$</li><li>B) $34$</li><li>C) $193$</li><li>D) $-34$</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Fórmula de Cauchy $\mathbf{t} = [\boldsymbol{\sigma}]\mathbf{n}$ y proyección normal $\sigma = \mathbf{n}^T[\boldsymbol{\sigma}]\mathbf{n}$ en tensión plana uniaxial ($\sigma_{11}=200\ \text{N/mm}^2$).</p>
+            <p>La fibra sigue la dirección $\{\cos 10^\circ, -\sin 10^\circ, 0\}^T$, por lo que la normal a la interfaz fibra-resina es $\mathbf{n} = \{\sin 10^\circ, \cos 10^\circ, 0\}^T$:</p>
+            <div class="eq-card">
+              $$\mathbf{t} = [\boldsymbol{\sigma}]\mathbf{n} = \{200\sin 10^\circ,\ 0,\ 0\}^T\ \text{N/mm}^2$$
+              $$\sigma = \mathbf{t}\cdot\mathbf{n} = 200\sin^2(10^\circ) = 200\cdot 0,030154 \approx 6,03\ \text{N/mm}^2$$
+            </div>
+            <div class="final-answer">Opción correcta: <strong>A)</strong> $6\ \text{N/mm}^2$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>B) $34\ \text{N/mm}^2$ es la tensión tangencial $\tau = 200\sin 10^\circ\cos 10^\circ$; C) $193$ ($194$) es la tensión normal en la dirección de las fibras ($200\cos^2 10^\circ$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.3 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Activitat 3.3 y 3.3' — Direcciones principales en el plano 1-2 y caso imposible</h3>
+          <span class="problem-points">Test 15-04-2005 · Qüestió 8</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>8.</strong> Les direccions 1 i 2 són principals. Sobre l'element de superfície orientat amb el versor $\mathbf{n}$ no hi actua cap tensió tangencial ($\tau_n = 0$) i $\sigma_n \neq \sigma_3$. <strong>Caso 3.3:</strong> $\mathbf{n}$ forma $45^\circ$ con 1 y $45^\circ$ con 2. <strong>Caso 3.3':</strong> $\mathbf{n}$ forma $60^\circ$ con 1 y $40^\circ$ con 2.</p>
+          <ul><li>A) L'afirmació de l'enunciat és impossible.</li><li>B) La direcció 3 no pot ser principal.</li><li>C) Totes les direccions del pla 1, 2 són principals.</li><li>D) Totes les direccions són principals.</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Ecuación de valores propios $[\boldsymbol{\sigma}]\mathbf{n} = \sigma_n\mathbf{n}$ en base principal $(1,2,3)$ y condición de normal unitaria $n_1^2+n_2^2+n_3^2=1$.</p>
+            <p><strong>Activitat 3.3:</strong> $\cos^2 45^\circ + \cos^2 45^\circ = 1 \implies n_3 = 0$, luego $\mathbf{n} = \{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\}^T$. De $[\boldsymbol{\sigma}]\mathbf{n}=\sigma_n\mathbf{n}$ se obtiene $\sigma_1=\sigma_2=\sigma_n \neq \sigma_3$, por lo que <strong>todas las direcciones del plano 1-2 son principales</strong> (opción <strong>C</strong>).</p>
+            <p><strong>Activitat 3.3':</strong> $\cos^2 60^\circ + \cos^2 40^\circ = 0,8368 \lt 1 \implies n_3 = \pm 0,404 \neq 0$. De $\sigma_3 n_3 = \sigma_n n_3$ resulta $\sigma_3 = \sigma_n$, contradiciendo el enunciado (opción <strong>A</strong>).</p>
+            <div class="final-answer"><strong>3.3:</strong> Opción <strong>C)</strong> &nbsp;|&nbsp; <strong>3.3':</strong> Opción <strong>A)</strong>.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Si dos tensiones principales coinciden ($\sigma_1 = \sigma_2$), el círculo de Mohr 1-2 degenera en un punto y cualquier dirección en el plano 1-2 es principal.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.4 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Activitat 3.4 — Cálculo de tensiones y direcciones principales (VAPs y VEPs)</h3>
+          <span class="problem-points">Exercici · 10 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>L'estat tensional en un punt ve donat en $\text{MPa}$ per: $\sigma_{11}=-4$, $\sigma_{22}=2$, $\sigma_{33}=1$, $\sigma_{12}=4$, $\sigma_{13}=\sigma_{23}=0$. Determinar: 1) Les tensions principals; 2) Les direccions principals.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Ecuación característica $\det([\boldsymbol{\sigma}] - \sigma[\mathbf{I}]) = 0$ y sistema homogéneo $([\boldsymbol{\sigma}] - \sigma_i[\mathbf{I}])\mathbf{n}_i = \mathbf{0}$ con ordenación $\sigma_I \ge \sigma_{II} \ge \sigma_{III}$.</p>
+            <div class="eq-card">
+              $$\det([\boldsymbol{\sigma}] - \sigma[\mathbf{I}]) = (1-\sigma)[(-4-\sigma)(2-\sigma) - 16] = (1-\sigma)(\sigma - 4)(\sigma + 6) = 0$$
+              $$\sigma_I = 4\ \text{MPa}, \qquad \sigma_{II} = 1\ \text{MPa}, \qquad \sigma_{III} = -6\ \text{MPa}$$
+            </div>
+            <p>Vectores propios unitarios (triedro directo):</p>
+            <div class="eq-card">
+              $$\mathbf{n}_I = \frac{1}{\sqrt{5}}\{1, 2, 0\}^T = \{0,447,\ 0,894,\ 0\}^T, \quad \mathbf{n}_{II} = \{0, 0, 1\}^T, \quad \mathbf{n}_{III} = \frac{1}{\sqrt{5}}\{2, -1, 0\}^T = \{0,894,\ -0,447,\ 0\}^T$$
+            </div>
+            <div class="final-answer">$\sigma_I = 4\ \text{MPa}$, $\sigma_{II} = 1\ \text{MPa}$, $\sigma_{III} = -6\ \text{MPa}$ con $\mathbf{n}_I, \mathbf{n}_{II}, \mathbf{n}_{III}$ ortonormales.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Comprobación de invariantes: $I_1 = -4+2+1 = -1 = 4+1-6$; $I_3 = (-8-16)\cdot 1 = -24 = 4\cdot 1\cdot(-6)$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.5 ==================== -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 5</span>
+          <h3>Activitat 3.5 — Descomposición esférica y desviadora del tensor tensión</h3>
+          <span class="problem-points">Test 07-04-2006 · Qüestió 8</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>8.</strong> ¿Quina afirmació és <strong>falsa</strong>?</p>
+          <ul>
+            <li>A) La component desviadora d'un tensor no sempre té traça nul·la.</li>
+            <li>B) El canvi de forma d'un medi continu no depèn dels eixos de referència.</li>
+            <li>C) El canvi de volum d'un medi continu no depèn dels eixos de referència.</li>
+            <li>D) La component esfèrica d'un tensor sempre té la seva mateixa traça.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Descomposición $[\boldsymbol{\sigma}] = [\boldsymbol{\sigma}_0] + [\mathbf{s}]$ con $\sigma_0 = \frac{1}{3}\text{tr}[\boldsymbol{\sigma}]$.</p>
+            <div class="eq-card">
+              $$\text{tr}[\mathbf{s}] = \text{tr}[\boldsymbol{\sigma}] - 3\sigma_0 = \text{tr}[\boldsymbol{\sigma}] - \text{tr}[\boldsymbol{\sigma}] = 0 \quad (\text{siempre})$$
+            </div>
+            <p>Por tanto, <strong>A) es FALSA</strong>. Las opciones B), C) y D) son verdaderas.</p>
+            <div class="final-answer">Opción correcta (afirmación falsa): <strong>A)</strong>.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Físicamente, $[\boldsymbol{\sigma}_0]$ controla el cambio de volumen ($\propto \sigma_0$) y $[\mathbf{s}]$ controla el cambio de forma ($\propto \tau_0$); ambos fenómenos son invariantes ante rotaciones de ejes.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

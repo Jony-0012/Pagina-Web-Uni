@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios resueltos — Trif_6: Compensación de potencia reactiva y esquema fase-neutro — Electrotecnia</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="badge">Electrotecnia · ETSEIB</span>
+        <h2>Ejercicios — Trif_6</h2>
+        <p>Compensación y esquema fase-neutro</p>
+      </div>
+      <nav aria-label="Índice de ejercicios">
+        <ul class="toc-list">
+          <li><a href="#resumen">Resumen y soluciones</a></li>
+          <li><a href="#ej-1">Ej. 1 · ExELE20220704 Prob. 2</a></li>
+          <li><a href="#ej-2">Ej. 2 · ExELE20250117 P12</a></li>
+          <li><a href="#ej-3">Ej. 3 · ExELE20250117 P18</a></li>
+          <li><a href="#ej-4">Ej. 4 · ExELE20250605 P17</a></li>
+          <li><a href="#ej-5">Ej. 5 · ExELE20260119 P16</a></li>
+          <li><a href="#ej-6">Ej. 6 · ExELE20260701 P1</a></li>
+        </ul>
+      </nav>
+      <div class="toc-actions">
+        <button type="button" class="btn-print" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <article class="paper">
+        <header class="doc-header">
+          <div class="doc-eyebrow">Electrotecnia · ETSEIB (UPC) · Circuitos trifásicos en régimen permanente</div>
+          <h1>Ejercicios resueltos — Trif_6: Compensación de potencia reactiva y esquema fase-neutro</h1>
+          <p class="doc-subtitle">Baterías de condensadores en estrella y triángulo, reducción de pérdidas en líneas, diagramas fasoriales y análisis fase-neutro de cargas equilibradas.</p>
+          <div class="doc-meta">
+            <span>Temas 3.5 y 3.6</span>
+            <span>6 ejercicios verificados</span>
+            <span>Notación ETSEIB (fasores subrayados)</span>
+          </div>
+        </header>
+
+        <section id="resumen">
+          <h2>Resumen de ejercicios y soluciones oficiales</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Examen</th>
+                  <th>Fecha</th>
+                  <th>Ejercicio</th>
+                  <th>Figuras</th>
+                  <th>Solución oficial</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>ExELE20220704</td><td>04/07/2022</td><td>Problema 2</td><td>Figura 2</td><td><strong>a) $\underline{Z}=0,6639-j2,4896\ \Omega$ · b) $P_Y=16\ \text{kW}, Q_Y=-60\ \text{kvar}, P_\Delta=24\ \text{kW}, Q_\Delta=90\ \text{kvar}$ · c) $C=121,6\ \mu\text{F}$</strong></td></tr>
+                <tr><td>2</td><td>ExELE20250117</td><td>17/01/2025</td><td>Pregunta 12</td><td>—</td><td><strong>12-b)</strong></td></tr>
+                <tr><td>3</td><td>ExELE20250117</td><td>17/01/2025</td><td>Pregunta 18</td><td>—</td><td><strong>18-d)</strong></td></tr>
+                <tr><td>4</td><td>ExELE20250605</td><td>05/06/2025</td><td>Pregunta 17</td><td>—</td><td><strong>17-a)</strong></td></tr>
+                <tr><td>5</td><td>ExELE20260119</td><td>19/01/2026</td><td>Pregunta 16</td><td>Figura 7</td><td><strong>16-a)</strong></td></tr>
+                <tr><td>6</td><td>ExELE20260701</td><td>01/07/2026</td><td>Pregunta 1</td><td>Figura 4</td><td><strong>1-c)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 1 -->
+        <section id="ej-1" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 1</span>
+            <h3>ExELE20220704 (04/07/2022) — Problema 2</h3>
+            <span class="problem-points">2,0 pt</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 660 245" width="100%" style="max-width:620px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 2: Instalación trifásica con carga Y y carga Delta">
+                <!-- Cajas sombreadas -->
+                <rect x="135" y="25" width="170" height="190" fill="#dbeafe" stroke="#3b82f6" stroke-dasharray="4 3" rx="4" />
+                <rect x="355" y="25" width="275" height="190" fill="#dbeafe" stroke="#3b82f6" stroke-dasharray="4 3" rx="4" />
+                <text x="220" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Càrrega Y</text>
+                <text x="492" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Càrrega Δ</text>
+
+                <!-- Líneas A, B, C, N -->
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="65" y1="50" x2="100" y2="50" />
+                  <line x1="124" y1="50" x2="320" y2="50" />
+                  <line x1="344" y1="50" x2="575" y2="50" />
+                  <line x1="65" y1="80" x2="520" y2="80" />
+                  <line x1="65" y1="110" x2="465" y2="110" />
+                  <line x1="65" y1="148" x2="90" y2="148" />
+                </g>
+                <circle cx="93" cy="148" r="2.5" fill="#fff" stroke="#1e293b" stroke-width="1.4" />
+                <g font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">
+                  <text x="50" y="55" font-weight="600">A</text>
+                  <text x="50" y="85" font-weight="600">B</text>
+                  <text x="50" y="115" font-weight="600">C</text>
+                  <text x="50" y="153" font-weight="600">N</text>
+                  <text x="8" y="85" font-size="12" fill="#334155">400 V</text>
+                </g>
+
+                <!-- Amperímetros A1 y A2 -->
+                <circle cx="112" cy="50" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="112" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">A<tspan dy="2" font-size="8">1</tspan></text>
+                <circle cx="332" cy="50" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="332" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">A<tspan dy="2" font-size="8">2</tspan></text>
+
+                <!-- Carga Y -->
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="165" y1="50" x2="165" y2="132" />
+                  <rect x="157" y="132" width="16" height="44" fill="#fff" />
+                  <line x1="165" y1="176" x2="165" y2="195" />
+
+                  <line x1="215" y1="80" x2="215" y2="132" />
+                  <rect x="207" y="132" width="16" height="44" fill="#fff" />
+                  <line x1="215" y1="176" x2="215" y2="195" />
+
+                  <line x1="265" y1="110" x2="265" y2="132" />
+                  <rect x="257" y="132" width="16" height="44" fill="#fff" />
+                  <line x1="265" y1="176" x2="265" y2="195" />
+
+                  <!-- Neutro aislado con A3 en fase C -->
+                  <line x1="165" y1="195" x2="230" y2="195" />
+                  <line x1="254" y1="195" x2="265" y2="195" />
+                </g>
+                <circle cx="242" cy="195" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="242" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">A<tspan dy="2" font-size="8">3</tspan></text>
+                <g font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">
+                  <text x="180" y="158"><tspan text-decoration="underline">Z</tspan></text>
+                  <text x="230" y="158"><tspan text-decoration="underline">Z</tspan></text>
+                  <text x="280" y="158"><tspan text-decoration="underline">Z</tspan></text>
+                </g>
+
+                <!-- Carga Delta (3 ramas 2Z*, A4 en serie con una rama) -->
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <!-- Rama 1 (A-B) -->
+                  <line x1="405" y1="50" x2="405" y2="132" />
+                  <rect x="397" y="132" width="16" height="44" fill="#fff" />
+                  <line x1="405" y1="176" x2="405" y2="195" />
+                  <line x1="405" y1="195" x2="440" y2="195" />
+                  <line x1="440" y1="195" x2="440" y2="168" />
+                  <line x1="440" y1="144" x2="440" y2="80" />
+
+                  <!-- Rama 2 (B-C) -->
+                  <line x1="490" y1="80" x2="490" y2="132" />
+                  <rect x="482" y="132" width="16" height="44" fill="#fff" />
+                  <line x1="490" y1="176" x2="490" y2="195" />
+                  <line x1="490" y1="195" x2="520" y2="195" />
+                  <line x1="520" y1="195" x2="520" y2="110" />
+
+                  <!-- Rama 3 (C-A) -->
+                  <line x1="575" y1="50" x2="575" y2="132" />
+                  <rect x="567" y="132" width="16" height="44" fill="#fff" />
+                  <line x1="575" y1="176" x2="575" y2="195" />
+                  <line x1="575" y1="195" x2="520" y2="195" />
+                </g>
+                <circle cx="440" cy="156" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="440" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">A<tspan dy="2" font-size="8">4</tspan></text>
+                <g font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">
+                  <text x="382" y="158" text-anchor="end">2<tspan text-decoration="underline">Z</tspan>*</text>
+                  <text x="475" y="158" text-anchor="end">2<tspan text-decoration="underline">Z</tspan>*</text>
+                  <text x="592" y="158">2<tspan text-decoration="underline">Z</tspan>*</text>
+                </g>
+
+                <g fill="#1e293b">
+                  <circle cx="165" cy="50" r="2.8" /><circle cx="215" cy="80" r="2.8" /><circle cx="265" cy="110" r="2.8" />
+                  <circle cx="405" cy="50" r="2.8" /><circle cx="440" cy="80" r="2.8" /><circle cx="490" cy="80" r="2.8" /><circle cx="520" cy="110" r="2.8" />
+                </g>
+                <text x="330" y="235" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Figura 2: Instal·lació trifàsica</text>
+              </svg>
+            </figure>
+            <p>Dos consums s'alimenten d'un sistema trifàsic simètric de $400\ \text{V}$, $50\ \text{Hz}$, segons indica el circuit de la Figura 2. El conjunt absorbeix una potència aparent de $50\ \text{kVA}$, amb un factor de potència $0,8$ inductiu. Determina:</p>
+            <ol type="a">
+              <li>El valor de la impedància $\underline{Z}$ i les lectures dels amperímetres. (0,75 pt)</li>
+              <li>Les potències activa i reactiva consumides per cadascuna de les càrregues trifàsiques. (0,75 pt)</li>
+              <li>El valor de la capacitat dels condensadors d'una bateria formada en connexió $\Delta$ per millorar el factor de potència del conjunt fins un valor de $0,96\ \text{(i)}$. (0,5 pt)</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Relación entre $\underline{S}_Y$ y $\underline{S}_\Delta$ mediante conjugado, teorema de Boucherot y compensación con batería en $\Delta$.</p>
+              <p><strong>1. Potencia compleja total y relación entre $\underline{S}_Y$ y $\underline{S}_\Delta$:</strong></p>
+              $$P_T = S_T\cos\varphi_T = 50 \cdot 0,8 = 40\ \text{kW}, \qquad Q_T = S_T\sin\varphi_T = 50 \cdot 0,6 = +30\ \text{kvar}$$
+              <p>Como $\underline{Z}_\Delta = 2\underline{Z}^* \implies \underline{Z}_\Delta^* = 2\underline{Z}$:</p>
+              $$\underline{S}_Y = \frac{U^2}{\underline{Z}^*}, \qquad \underline{S}_\Delta = 3\frac{U^2}{\underline{Z}_\Delta^*} = \frac{3}{2}\frac{U^2}{\underline{Z}} = \frac{3}{2}\underline{S}_Y^* = 1,5\,P_Y - j1,5\,Q_Y$$
+              <p><strong>2. Apartado b) — Potencias de cada carga:</strong></p>
+              $$P_T = P_Y + 1,5\,P_Y = 2,5\,P_Y = 40\ \text{kW} \implies P_Y = 16\ \text{kW}, \quad P_\Delta = 24\ \text{kW}$$
+              $$Q_T = Q_Y - 1,5\,Q_Y = -0,5\,Q_Y = 30\ \text{kvar} \implies Q_Y = -60\ \text{kvar}, \quad Q_\Delta = +90\ \text{kvar}$$
+              <p><strong>3. Apartado a) — Impedancia $\underline{Z}$ y lecturas de $A_1, A_2, A_3, A_4$:</strong></p>
+              $$\underline{Z} = \frac{U^2}{\underline{S}_Y^*} = \frac{400^2}{16\,000 + j60\,000} = 0,6639 - j2,4896\ \Omega$$
+              $$A_1 = I_T = \frac{S_T}{\sqrt{3}\,U} = \frac{50\,000}{\sqrt{3}\cdot 400} = 72,17\ \text{A}$$
+              $$A_3 = I_Y = \frac{|\underline{S}_Y|}{\sqrt{3}\,U} = \frac{\sqrt{16^2 + (-60)^2}\cdot 10^3}{\sqrt{3}\cdot 400} = 89,63\ \text{A}$$
+              $$A_2 = I_{L\Delta} = \frac{|\underline{S}_\Delta|}{\sqrt{3}\,U} = 1,5\,A_3 = 134,44\ \text{A}, \qquad A_4 = I_{f\Delta} = \frac{I_{L\Delta}}{\sqrt{3}} = 77,62\ \text{A}$$
+              <p><strong>4. Apartado c) — Batería de condensadores en $\Delta$ para $\cos\varphi_2 = 0,96\ \text{(i)}$:</strong></p>
+              $$Q_C = P_T(\tan\varphi_1 - \tan\varphi_2) = 40\,000\cdot(0,75 - 0,2917) = 18\,333,33\ \text{var}$$
+              $$C_\Delta = \frac{Q_C}{3\cdot 2\pi f\cdot U^2} = \frac{18\,333,33}{3\cdot 100\pi\cdot 400^2} = 121,58\times 10^{-6}\ \text{F} \approx 121,6\ \mu\text{F}$$
+              <div class="final-answer"><strong>a)</strong> $\underline{Z} = 0,6639 - j2,4896\ \Omega$, $A_1 = 72,17\ \text{A}$, $A_2 = 134,44\ \text{A}$, $A_3 = 89,63\ \text{A}$, $A_4 = 77,62\ \text{A}$ · <strong>b)</strong> $P_Y = 16\ \text{kW}$, $Q_Y = -60\ \text{kvar}$, $P_\Delta = 24\ \text{kW}$, $Q_\Delta = 90\ \text{kvar}$ · <strong>c)</strong> $C = 121,6\ \mu\text{F}$.</div>
+            </div>
+          </details>
+          <div class="explanation-box">
+            <div class="block-label">Clave de examen</div>
+            <p>Al conjugar $\underline{Z}$ en la carga $\Delta$ ($2\underline{Z}^*$), el signo de la potencia reactiva se invierte respecto a la estrella ($Q_\Delta = -1,5\,Q_Y$). Además, $A_3$ está en serie con la fase C de la estrella (mide $I_Y$, no cero) y $A_4$ mide la corriente de fase del triángulo ($I_{L\Delta}/\sqrt{3}$).</p>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 2 -->
+        <section id="ej-2" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 2</span>
+            <h3>ExELE20250117 (17/01/2025) — Pregunta 12</h3>
+            <span class="problem-points">Solución: 12-b)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Es connecten dues càrregues trifàsiques simètriques inductives a una xarxa ideal simètrica i equilibrada de $400\ \text{V}$ a $50\ \text{Hz}$:</p>
+            <ul>
+              <li>Càrrega 1, amb $P_1 = 2\ \text{kW}$ i $Q_1 = 0,5\ \text{kvar}$.</li>
+              <li>Càrrega 2, amb $S_2 = 4\ \text{kVA}$ i $\cos\varphi = 0,8$.</li>
+            </ul>
+            <p>Quin és el valor dels condensadors que compensen totalment la potència reactiva, si es connecten en triangle?</p>
+            <ol type="a">
+              <li>$6,47\ \mu\text{F}$</li>
+              <li>$19,23\ \mu\text{F}$</li>
+              <li>$41,95\ \mu\text{F}$</li>
+              <li>$57,69\ \mu\text{F}$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Balance de potencia reactiva por Boucherot y capacidad en triángulo $C_\Delta = Q_C/(3\omega U^2)$.</p>
+              $$Q_2 = S_2\sin\varphi_2 = 4\ \text{kVA} \cdot 0,6 = 2,4\ \text{kvar}$$
+              $$Q_T = Q_1 + Q_2 = 0,5 + 2,4 = 2,9\ \text{kvar} = 2900\ \text{var}$$
+              $$C_\Delta = \frac{Q_T}{3\cdot 2\pi f\cdot U^2} = \frac{2900}{3\cdot 100\pi\cdot 400^2} = 19,231\times 10^{-6}\ \text{F} = 19,23\ \mu\text{F}$$
+              <div class="final-answer">Respuesta correcta: <strong>b)</strong> $C_\Delta = 19,23\ \mu\text{F}$.</div>
+            </div>
+          </details>
+          <div class="explanation-box">
+            <div class="block-label">Clave de examen</div>
+            <p>En compensación total ($Q_{\text{final}} = 0$), la potencia activa $P_1$ no interviene. No olvidar el factor $3$ en el denominador de $C_\Delta$ (el distractor d corresponde a $C_Y = 3C_\Delta = 57,69\ \mu\text{F}$).</p>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 3 -->
+        <section id="ej-3" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 3</span>
+            <h3>ExELE20250117 (17/01/2025) — Pregunta 18</h3>
+            <span class="problem-points">Solución: 18-d)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Quina ha de ser la <strong>reactància</strong> dels condensadors connectats en triangle perquè per a una tensió de línia $U$ i una freqüència angular $\omega$, la potència reactiva total sigui $Q$?</p>
+            <ol type="a">
+              <li>$\dfrac{Q}{3\omega U^2}$</li>
+              <li>$\dfrac{Q}{\omega U^2}$</li>
+              <li>$\dfrac{U^2}{Q}$</li>
+              <li>$3\dfrac{U^2}{Q}$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Potencia reactiva de tres condensadores iguales en triángulo sometidos a tensión de línea $U$.</p>
+              $$Q = 3\,Q_{\text{fase}} = 3\frac{U^2}{X_C} \implies X_C = \frac{3U^2}{Q}$$
+              <div class="final-answer">Respuesta correcta: <strong>d)</strong> $X_C = \dfrac{3U^2}{Q}$.</div>
+            </div>
+          </details>
+          <div class="explanation-box">
+            <div class="block-label">Clave de examen</div>
+            <p>Comprobar siempre unidades: piden <strong>reactancia</strong> ($\Omega$), no capacidad ($\text{F}$). $[V^2/\text{var}] = \Omega$; en triángulo $X_{C,\Delta} = 3U^2/Q$, mientras que en estrella $X_{C,Y} = U^2/Q$.</p>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 4 -->
+        <section id="ej-4" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 4</span>
+            <h3>ExELE20250605 (05/06/2025) — Pregunta 17</h3>
+            <span class="problem-points">Solución: 17-a)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una càrrega trifàsica consta de tres impedàncies iguals de valor $\underline{Z} = 6 + j3\ \Omega$, connectades en triangle. Si la tensió de línia és $400\ \text{V}$ i la freqüència de la xarxa és $50\ \text{Hz}$, quin és el valor dels condensadors, connectats en estrella, que compensen totalment la potència reactiva de la càrrega?</p>
+            <ol type="a">
+              <li>$636,6\ \mu\text{F}$</li>
+              <li>$212,2\ \mu\text{F}$</li>
+              <li>$63,66\ \mu\text{F}$</li>
+              <li>$21,22\ \mu\text{F}$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Potencia compleja en triángulo y capacidad de condensadores en estrella $C_Y = Q_C/(\omega U^2)$.</p>
+              $$\underline{S}_\Delta = 3\frac{U^2}{\underline{Z}^*} = 3\frac{400^2}{6 - j3} = 64\,000 + j32\,000\ \text{VA} \implies Q = +32\ \text{kvar}$$
+              $$C_Y = \frac{Q}{2\pi f\cdot U^2} = \frac{32\,000}{2\pi\cdot 50\cdot 400^2} = 636,62\times 10^{-6}\ \text{F} \approx 636,6\ \mu\text{F}$$
+              <div class="final-answer">Respuesta correcta: <strong>a)</strong> $C_Y = 636,6\ \mu\text{F}$.</div>
+            </div>
+          </details>
+          <div class="explanation-box">
+            <div class="block-label">Clave de examen</div>
+            <p>Vía rápida fase–neutro: $\underline{Z}_Y = \underline{Z}_\Delta/3 = 2+j1\ \Omega \implies \underline{Y}_Y = 0,4 - j0,2\ \text{S} \implies B_C = 0,2\ \text{S} \implies C_Y = 0,2/(100\pi) = 636,6\ \mu\text{F}$.</p>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 5 -->
+        <section id="ej-5" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 5</span>
+            <h3>ExELE20260119 (19/01/2026) — Pregunta 16</h3>
+            <span class="problem-points">Solución: 16-a)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>En una instal·lació trifàsica es compensa la potència reactiva consumida per un motor d'inducció connectant en paral·lel una bateria de condensadors. Si el diagrama fasorial de les tensions i corrents de la fase A de la instal·lació és el mostrat a la Figura 7 (on $\underline{U}$ és la tensió d'alimentació, $\underline{I}_M$ el corrent del motor, $\underline{I}_C$ el corrent dels condensadors i $\underline{I}_T$ el corrent total), determina el corrent total consumit per la fase C de la instal·lació.</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 360 190" width="100%" style="max-width:340px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 7: Diagrama fasorial de compensación de potencia reactiva">
+                <defs>
+                  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1d4ed8" />
+                  </marker>
+                </defs>
+                <!-- Origen en (45, 45) -->
+                <!-- U horizontal -->
+                <line x1="45" y1="45" x2="310" y2="45" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)" />
+                <!-- I_M a -36.87 deg: dx=192, dy=144 -> (237, 189) escalado a dx=175, dy=105 -> (220, 150) -->
+                <line x1="45" y1="45" x2="220" y2="150" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)" />
+                <!-- I_T a -16.26 deg: dx=175, dy=51 -> (220, 96) -->
+                <line x1="45" y1="45" x2="220" y2="96" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)" />
+                <!-- I_C vertical de (220, 150) a (220, 96) -->
+                <line x1="220" y1="150" x2="220" y2="98" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)" />
+                <!-- Arcos de ángulos -->
+                <path d="M 118 45 A 73 73 0 0 1 108 82" fill="none" stroke="#334155" stroke-width="1.2" />
+                <path d="M 145 45 A 100 100 0 0 1 141 72" fill="none" stroke="#334155" stroke-width="1.2" />
+
+                <g font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">
+                  <text x="175" y="34" text-anchor="middle"><tspan text-decoration="underline" font-style="italic">U</tspan> (230 V)</text>
+                  <text x="175" y="66" text-anchor="middle" font-size="11.5">16,26°</text>
+                  <text x="130" y="92" text-anchor="middle" font-size="11.5">36,87°</text>
+                  <text x="206" y="84" text-anchor="middle"><tspan text-decoration="underline" font-style="italic">I</tspan><tspan dy="3" font-size="9">T</tspan></text>
+                  <text x="235" y="130"><tspan text-decoration="underline" font-style="italic">I</tspan><tspan dy="3" font-size="9">C</tspan></text>
+                  <text x="115" y="148" text-anchor="middle"><tspan text-decoration="underline" font-style="italic">I</tspan><tspan dy="3" font-size="9">M</tspan> (10 A)</text>
+                  <text x="180" y="178" text-anchor="middle" font-size="12" fill="#475569">Figura 7</text>
+                </g>
+              </svg>
+            </figure>
+            <ol type="a">
+              <li>$8,33\ \text{A}$</li>
+              <li>$12,50\ \text{A}$</li>
+              <li>$16,67\ \text{A}$</li>
+              <li>$20,83\ \text{A}$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Conservación de la componente activa de la corriente al compensar con condensadores ($\underline{I}_C \perp \underline{U}$) y simetría de una instalación trifásica equilibrada.</p>
+              <p><strong>1. Corriente total en la fase A ($I_T$):</strong></p>
+              $$I_T\cos 16,26^\circ = I_M\cos 36,87^\circ \implies I_T = 10\ \text{A}\cdot\frac{0,8000}{0,9600} = 8,333\ \text{A}$$
+              <p><strong>2. Corriente total en la fase C ($I_{T,C}$):</strong></p>
+              <p>Al ser una instalación trifásica equilibrada, los módulos de corriente en las tres fases son idénticos:</p>
+              $$I_{T,C} = I_{T,A} = 8,33\ \text{A}$$
+              <div class="final-answer">Respuesta correcta: <strong>a)</strong> $I_{T,C} = 8,33\ \text{A}$.</div>
+            </div>
+          </details>
+          <div class="explanation-box">
+            <div class="block-label">Clave de examen</div>
+            <p>En un sistema equilibrado, la fase C tiene exactamente el mismo módulo de corriente que la fase A (solo cambia el ángulo en $+120^\circ$). Además, al compensar reactiva, la corriente total siempre disminuye ($I_T \lt I_M$).</p>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 6 -->
+        <section id="ej-6" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 6</span>
+            <h3>ExELE20260701 (01/07/2026) — Pregunta 1</h3>
+            <span class="problem-points">Solución: 1-c)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>La instal·lació de la Figura 4 té un cost anual per pèrdues a la línia de $55\,819,33\ \text{€}$ (cost de l'energia de pèrdues: $2,5\ \text{€/kWh}$). Es determina que una possible solució per reduir costos és col·locar un banc de condensadors (connexió estrella) en paral·lel a la càrrega per compensar el factor de potència fins a la unitat. Determina la quantitat d'estalvi econòmic anual que es podria aconseguir si es sap que la instal·lació està en funcionament tots els dies de l'any, $8$ hores cada dia. (Considera que la tensió en bornes de la càrrega es manté a $400\ \text{V}$).</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 520 155" width="100%" style="max-width:480px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 4: Línea trifásica alimentando carga de 300 kW">
+                <g font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">
+                  <text x="52" y="65" text-anchor="middle" font-weight="600">Xarxa</text>
+                  <text x="52" y="81" text-anchor="middle" font-weight="600">Elèctrica</text>
+                  <text x="98" y="42" fill="#1d4ed8" font-weight="600">A</text>
+                  <text x="98" y="74" fill="#1d4ed8" font-weight="600">B</text>
+                  <text x="98" y="106" fill="#1d4ed8" font-weight="600">C</text>
+                  <text x="235" y="26" text-anchor="middle" font-style="italic">Z<tspan dy="3" font-size="9">l</tspan><tspan dy="-3" font-style="normal"> = 8,87 + j5,53 mΩ</tspan></text>
+                </g>
+                <g stroke="#1e293b" stroke-width="1.6" fill="none">
+                  <line x1="115" y1="38" x2="365" y2="38" />
+                  <line x1="115" y1="70" x2="365" y2="70" />
+                  <line x1="115" y1="102" x2="365" y2="102" />
+                  <rect x="365" y="24" width="115" height="92" fill="#dbeafe" stroke="#3b82f6" rx="4" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="12.5" fill="#0f172a" text-anchor="middle">
+                  <text x="422" y="64" font-weight="600">300 kW</text>
+                  <text x="422" y="84">cos φ = 0,8 (i)</text>
+                  <text x="260" y="142" font-size="12" fill="#475569">Figura 4</text>
+                </g>
+              </svg>
+            </figure>
+            <ol type="a">
+              <li>S'aconsegueix un estalvi de quasi $44\,000\ \text{€}$.</li>
+              <li>No s'aconsegueix cap estalvi econòmic perquè el banc de condensadors s'hauria de connectar en triangle.</li>
+              <li>S'aconsegueix un estalvi proper als $20\,100\ \text{€}$.</li>
+              <li>Amb les dades del problema no es pot determinar l'estalvi.</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Dependencia de las pérdidas en línea con el factor de potencia ($P_{\text{pérd}} = 3R_l I^2 \propto 1/\cos^2\varphi$).</p>
+              <p><strong>1. Relación exacta de pérdidas y ahorro económico anual:</strong></p>
+              <p>Al mantener constante $P = 300\ \text{kW}$ y $U = 400\ \text{V}$, pasar de $\cos\varphi_1 = 0,8$ a $\cos\varphi_2 = 1$ reduce las pérdidas al $0,8^2 = 64\%$:</p>
+              $$\frac{P_{\text{pérd},2}}{P_{\text{pérd},1}} = \left(\frac{\cos\varphi_1}{\cos\varphi_2}\right)^2 = 0,8^2 = 0,64 \implies \text{Reducción} = 1 - 0,64 = 0,36\ (36\%)$$
+              $$\Delta C = C_1(1 - \cos^2\varphi_1) = 55\,819,33\ \text{€} \cdot 0,36 = 20\,094,96\ \text{€} \approx 20\,100\ \text{€}$$
+              <p><strong>2. Comprobación física en kW:</strong></p>
+              $$I_1 = \frac{300\,000}{\sqrt{3}\cdot 400\cdot 0,8} = 541,27\ \text{A} \implies P_{\text{pérd},1} = 3\cdot 8,87\times 10^{-3}\cdot 541,27^2 = 7,796\ \text{kW}$$
+              $$I_2 = \frac{300\,000}{\sqrt{3}\cdot 400\cdot 1,0} = 433,01\ \text{A} \implies P_{\text{pérd},2} = 3\cdot 8,87\times 10^{-3}\cdot 433,01^2 = 4,989\ \text{kW}$$
+              <div class="final-answer">Respuesta correcta: <strong>c)</strong> S'aconsegueix un estalvi proper als $20\,100\ \text{€}$ ($20\,094,96\ \text{€}$).</div>
+            </div>
+          </details>
+          <div class="explanation-box">
+            <div class="block-label">Clave de examen</div>
+            <p>Una batería en estrella compensa exactamente la misma reactiva que una en triángulo (solo cambia $C_Y = 3C_\Delta$), luego sí produce ahorro. Y las pérdidas caen con el <strong>cuadrado</strong> del cociente de cosenos ($36\%$, no $20\%$).</p>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

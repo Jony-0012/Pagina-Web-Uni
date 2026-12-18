@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Tema 4 (Models Constitutius: Activitats 4.1 a 4.7) | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EJERCICIOS</span>
+      <h2>Tema 4<br/>Models Constitutius</h2>
+      <p>Exercici inicial y Activitats 4.1 a 4.7</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de actividades</a></li>
+      <li><a href="#ej-1">Exercici — Energía elástica uniaxial</a></li>
+      <li><a href="#ej-2">Activitat 4.1 — Ley de Hooke por superposición</a></li>
+      <li><a href="#ej-3">Activitat 4.2 — Tubería refrigerada (Def. plana)</a></li>
+      <li><a href="#ej-4">Activitat 4.3 — Ensayos material ortótropo</a></li>
+      <li><a href="#ej-5">Activitat 4.4 — Placa cuadrada (diagonal y ángulo)</a></li>
+      <li><a href="#ej-6">Activitat 4.5 — Superposición estados A + B</a></li>
+      <li><a href="#ej-7">Activitat 4.6 — Prisma transformación lagrangiana</a></li>
+      <li><a href="#ej-8">Activitat 4.7 — Prisma confinado (termoelasticidad)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Tema 4 — Models Constitutius (Activitats 4.1 a 4.7)</h1>
+        <p class="doc-subtitle">Ejercicios y entregables resueltos paso a paso del <strong>Tema 4</strong>: densidad de energía elástica, ley de Hooke generalizada, deformación plana (<span class="cat-term">deformació plana</span>), ortotropía, superposición tensional y termoelasticidad lineal.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de actividades y respuestas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Actividad</th>
+              <th>Origen</th>
+              <th>Concepto clave</th>
+              <th>Resultado principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#ej-1">Exercici</a></td><td>Tema 4.1 (pàg. 4)</td><td>Densidad de energía elástica uniaxial</td><td>$E_\varepsilon^* = \frac{1}{2}\sigma_T\varepsilon_T = \frac{\sigma_T^2}{2E}$, $E_\varepsilon = \frac{1}{2}F\Delta L$</td></tr>
+            <tr><td><a href="#ej-2">Activitat 4.1</a></td><td>Exercici</td><td>Ley de Hooke 3D por superposición</td><td>$[\boldsymbol{\varepsilon}] = -\frac{3\nu}{E}[\boldsymbol{\sigma}_0] + \frac{1+\nu}{E}[\boldsymbol{\sigma}]$</td></tr>
+            <tr><td><a href="#ej-3">Activitat 4.2</a></td><td>Examen 10/01/05 (Entr. 8)</td><td>Tubería refrigerada en deformación plana</td><td>$\sigma_I=800$, $\sigma_{II}=240$, $\sigma_{III}=0$; $\Delta\alpha = +0,129^\circ$</td></tr>
+            <tr><td><a href="#ej-4">Activitat 4.3</a></td><td>Entregable 9</td><td>Ensayos para 9 constantes ortótropas</td><td>6 ensayos (3 uniaxiales + 3 cortante puro)</td></tr>
+            <tr><td><a href="#ej-5">Activitat 4.4</a></td><td>Exercici (placa $2\times 2\ \text{m}$)</td><td>Alargamiento de diagonal y variación de ángulo</td><td>$\Delta L_{AD} = 0,707\ \text{mm}$, $\Delta\widehat{BOD} = 0^\circ$</td></tr>
+            <tr><td><a href="#ej-6">Activitat 4.5</a></td><td>Exercici</td><td>Superposición de estados A y B + Hooke</td><td>$\varepsilon_I=+261,90\mu$, $\varepsilon_{II}=+23,81\mu$, $\varepsilon_{III}=-333,33\mu$</td></tr>
+            <tr><td><a href="#ej-7">Activitat 4.6</a></td><td>Examen 17/06/05 (Entr. 10)</td><td>Transformación lagrangiana isocórica en def. plana</td><td>$a=900\cdot 10^{-6}, b=c=0, d=2$; $|\tau_{\text{máx}}|=160,71\ \text{N/mm}^2$</td></tr>
+            <tr><td><a href="#ej-8">Activitat 4.7</a></td><td>Exercici (cavidad rígida)</td><td>Compresión confinada y calentamiento $+10^\circ\text{C}$</td><td>$\Delta h_1 = -22,29\ \mu\text{m}$, $\Delta h_2 = -12,32\ \mu\text{m}$</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== EXERCICI 1 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Densidad de energía elástica en tracción uniaxial</h3>
+          <span class="problem-points">Tema 4.1 · pàg. 4</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Determinar la densitat d'energia elàstica de deformació involucrada en l'assaig de tracció uniaxial (material elàstic lineal) i l'energia total de deformació.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Integración de $dE_\varepsilon^* = [\boldsymbol{\sigma}]:[d\boldsymbol{\varepsilon}]$ con $\sigma_{11} = E\varepsilon_{11}$ y $\sigma_{22}=\sigma_{33}=0$.</p>
+            <div class="eq-card">
+              $$E_\varepsilon^* = \int_0^{\varepsilon_T} \sigma_{11}\,d\varepsilon_{11} = \int_0^{\varepsilon_T} E\varepsilon_{11}\,d\varepsilon_{11} = \frac{1}{2}E\varepsilon_T^2 = \frac{1}{2}\sigma_T\varepsilon_T = \frac{\sigma_T^2}{2E}$$
+              $$E_\varepsilon = E_\varepsilon^* V_0 = \frac{1}{2}V_0\sigma_T\varepsilon_T = \frac{1}{2}F\Delta L$$
+            </div>
+            <div class="final-answer">$E_\varepsilon^* = \frac{1}{2}\sigma_T\varepsilon_T = \frac{\sigma_T^2}{2E}$ &nbsp;|&nbsp; $E_\varepsilon = \frac{1}{2}F\Delta L$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Las contracciones transversales por Poisson ($d\varepsilon_{22}, d\varepsilon_{33} \neq 0$) no realizan trabajo porque $\sigma_{22} = \sigma_{33} = 0$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 4.1 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Activitat 4.1 — Deducción de la Ley de Hooke 3D por superposición</h3>
+          <span class="problem-points">Exercici · 15 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Aplicant el principi de superposició, deduir les expressions de les deformacions longitudinals totals dels eixos principals superposant tres estats uniaxials de tensió ($\sigma_{1^*}, \sigma_{2^*}, \sigma_{3^*}$).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Principio de superposición en elasticidad lineal isótropa.</p>
+            <div class="eq-card">
+              $$\varepsilon_{i^*} = \frac{\sigma_{i^*}}{E} - \frac{\nu}{E}(\sigma_{j^*} + \sigma_{k^*}) = -\frac{\nu}{E}(\sigma_{1^*}+\sigma_{2^*}+\sigma_{3^*}) + \frac{1+\nu}{E}\sigma_{i^*}$$
+              $$[\boldsymbol{\varepsilon}] = -\frac{3\nu}{E}[\boldsymbol{\sigma}_0] + \frac{1+\nu}{E}[\boldsymbol{\sigma}]$$
+            </div>
+            <div class="final-answer">$[\boldsymbol{\varepsilon}] = -\frac{3\nu}{E}[\boldsymbol{\sigma}_0] + \frac{1+\nu}{E}[\boldsymbol{\sigma}]$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>La forma tensorial es independiente de la base elegida, válida para cualquier sistema ortonormal.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 4.2 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Activitat 4.2 — Tubería circular refrigerada en deformación plana</h3>
+          <span class="problem-points">Examen 10-01-2005 · Entregable 8</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Tubería en deformación plana ($\varepsilon_{33}=0$), material frágil ($E=200\,000\ \text{N/mm}^2$, $\nu=0,3$, $\sigma_e=800\ \text{N/mm}^2$), orificio inclinado $\alpha=30^\circ$ en el punto $A$ (borde libre). Hallar: 1) tensiones principales; 2) $[\boldsymbol{\varepsilon}]_{1,2,3}$; 3) $\Delta\alpha$; 4) $\mathbf{t}_1, \mathbf{t}_2, \mathbf{t}_3$ por Mohr.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Deformación plana ($\sigma_{3^*} = \nu(\sigma_{1^*}+\sigma_{2^*})$), borde libre ($\sigma_{2^*}=0$) y Rankine ($\sigma_{1^*}=\sigma_e=800\ \text{N/mm}^2$).</p>
+            <p><strong>1)</strong> $\sigma_I = 800\ \text{N/mm}^2$ ($1^*$), $\sigma_{II} = 0,3\cdot 800 = 240\ \text{N/mm}^2$ ($3^*$), $\sigma_{III} = 0\ \text{N/mm}^2$ ($2^*$).</p>
+            <p><strong>2)</strong> $\varepsilon_{1^*} = 3,64\cdot 10^{-3}$, $\varepsilon_{2^*} = -1,56\cdot 10^{-3}$, $\varepsilon_{3^*} = 0$. Rotando $-30^\circ$: $\varepsilon_{11}=2,34\cdot 10^{-3}$, $\varepsilon_{22}=-0,26\cdot 10^{-3}$, $\varepsilon_{12}=-2,252\cdot 10^{-3}$.</p>
+            <p><strong>3)</strong> $\Delta\alpha = (\varepsilon_{1^*}-\varepsilon_{2^*})\sin 30^\circ\cos 30^\circ = +2,252\cdot 10^{-3}\ \text{rad} = +0,129^\circ$.</p>
+            <p><strong>4)</strong> Por Mohr ($C=R=400\ \text{N/mm}^2$): $\mathbf{t}_1 = \{600, -346,41, 0\}^T$, $\mathbf{t}_2 = \{-346,41, 200, 0\}^T$, $\mathbf{t}_3 = \{0, 0, 240\}^T\ \text{N/mm}^2$.</p>
+            <div class="final-answer">$\sigma_I=800$, $\sigma_{II}=240$, $\sigma_{III}=0\ \text{N/mm}^2$ &nbsp;|&nbsp; $\Delta\alpha = +0,129^\circ$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Clave de examen:</strong> En deformación plana $\varepsilon_{33}=0$, la tensión axial NO es nula ($\sigma_{33} = 240\ \text{N/mm}^2$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 4.3 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Activitat 4.3 — Ensayos para caracterizar un material ortótropo (madera)</h3>
+          <span class="problem-points">Entregable 9 · 30 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>¿Con cuántos y qué ensayos podemos determinar las 9 constantes elásticas de un material ortótropo como la madera ($E_L, E_T, E_R, \nu_{LT}, \nu_{LR}, \nu_{TR}, G_{LT}, G_{LR}, G_{TR}$)?</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Simetría de la matriz de flexibilidad ($\nu_{ij}/E_i = \nu_{ji}/E_j$) y desacoplamiento normal-cortante en ejes $(L,T,R)$.</p>
+            <p>Se necesitan <strong>6 ensayos elementales</strong>: <strong>3 ensayos uniaxiales</strong> según $L, T, R$ (que dan $E_L, E_T, E_R, \nu_{LT}, \nu_{LR}, \nu_{TR}$) y <strong>3 ensayos de cortante puro</strong> (o tracción a $45^\circ$) en los planos $LT, LR, TR$ (que dan $G_{LT}, G_{LR}, G_{TR}$).</p>
+            <div class="final-answer"><strong>6 ensayos</strong> (3 uniaxiales + 3 de cortante puro). En maderas: $E_L \gg E_R \gt E_T$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Ejemplo (roble blanco al $12\%$ de humedad): $E_L = 13\,600$, $E_R = 2200$, $E_T = 980\ \text{MPa}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 4.4 ==================== -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 5</span>
+          <h3>Activitat 4.4 — Placa cuadrada: alargamiento de la diagonal y variación del ángulo recto</h3>
+          <span class="problem-points">Exercici · 30 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Placa cuadrada de $2\ \text{m} \times 2\ \text{m}$ en tensión plana ($x_1, x_2$ en $\text{cm}$, tensiones en $\text{N/cm}^2$): $\sigma_{11}=4x_1+x_2$, $\sigma_{22}=x_1+4x_2$, $\sigma_{12}=100$, $E=2\cdot 10^6\ \text{N/cm}^2$, $\nu=0,25$. Determinar: 1) $\Delta L_{AD}$; 2) $\Delta\widehat{BOD}$ en el centro $O(100,100)$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Ley de Hooke en tensión plana e integral de línea $\Delta L_{AD} = \int_{AD} \varepsilon_{AD}\,ds$.</p>
+            <div class="eq-card">
+              $$\varepsilon_{AD}(x) = \frac{3,75x + 125}{E} \implies \Delta L_{AD} = \int_0^{200} \frac{3,75x+125}{2\cdot 10^6}\sqrt{2}\,dx = \frac{\sqrt{2}}{20}\ \text{cm} = 0,707\ \text{mm}$$
+              $$\gamma_{(OD,OB)} = 2\mathbf{n}_{OD}^T[\boldsymbol{\varepsilon}]_O\mathbf{n}_{OB} = \varepsilon_{22}^O - \varepsilon_{11}^O = 0\ \text{rad} \implies \Delta\widehat{BOD} = 0^\circ$$
+            </div>
+            <div class="final-answer"><strong>1)</strong> $\Delta L_{AD} = 0,707\ \text{mm}$ &nbsp;|&nbsp; <strong>2)</strong> $\Delta\widehat{BOD} = 0^\circ$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En el centro $O$, como $\varepsilon_{11} = \varepsilon_{22}$, las dos diagonales coinciden exactamente con las direcciones principales de deformación, por lo que el ángulo recto no cambia.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 4.5 ==================== -->
+      <section id="ej-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 6</span>
+          <h3>Activitat 4.5 — Superposición de estados tensionales A y B en bases distintas</h3>
+          <span class="problem-points">Exercici · 30 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Estado $A$ en $(1,2)$: $\sigma_{11}^A=50$, $\sigma_{22}^A=-50$, $\sigma_{12}^A=50\sqrt{3}\ \text{MPa}$. Estado $B$ en base $(1',2')$ girada $+30^\circ$: $\sigma_{1'1'}^B=-60$, $\sigma_{2'2'}^B=+40$, $\sigma_{1'2'}^B=0\ \text{MPa}$. Con $E=210\,000\ \text{MPa}$, $\nu=0,25$ (tensión plana), hallar deformaciones principales y sus direcciones.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Rotación de $B$ a la base $(1,2)$, suma componente a componente, diagonalización y Hooke.</p>
+            <p>Transformando $B$ a $(1,2)$: $\sigma_{11}^B=-35$, $\sigma_{22}^B=+15$, $\sigma_{12}^B=-25\sqrt{3}\ \text{MPa}$. Sumando con $A$: $\sigma_{11}=15$, $\sigma_{22}=-35$, $\sigma_{12}=25\sqrt{3}\ \text{MPa}$ ($C=-10$, $R=50\ \text{MPa}$).</p>
+            <p>Tensiones principales: $\sigma_I = +40\ \text{MPa}$ ($\theta_I = +30^\circ$), $\sigma_{II} = 0\ \text{MPa}$ (eje 3), $\sigma_{III} = -60\ \text{MPa}$ ($\theta_{III} = +120^\circ$). Por Hooke:</p>
+            <div class="eq-card">
+              $$\varepsilon_I = +261,90\cdot 10^{-6}\ (\theta_I=+30^\circ), \qquad \varepsilon_{II} = +23,81\cdot 10^{-6}\ (\text{eje 3}), \qquad \varepsilon_{III} = -333,33\cdot 10^{-6}\ (\theta_{III}=+120^\circ)$$
+            </div>
+            <div class="final-answer">$\varepsilon_I = +261,90\mu$, $\varepsilon_{II} = +23,81\mu$, $\varepsilon_{III} = -333,33\mu$ ($\theta_I = +30^\circ$).</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Nunca se pueden sumar dos tensores expresados en bases distintas; siempre hay que rotar uno de ellos a la base común primero.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 4.6 ==================== -->
+      <section id="ej-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 7</span>
+          <h3>Activitat 4.6 — Prisma con transformación lagrangiana infinitesimal isocórica</h3>
+          <span class="problem-points">Examen 17-06-2005 · Entregable 10</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Prisma $10\times 30\times 10\ \text{mm}$ ($E=200\,000\ \text{N/mm}^2$, $\nu=0,12$, $\sigma_r=200\ \text{N/mm}^2$): $x_1 = X_1 + aX_1 + 400\cdot 10^{-6} X_3$, $x_2 = (1-900\cdot 10^{-6})X_2$, $x_3 = X_3(1+c) + bX_2 - d\cdot 200\cdot 10^{-6} X_1$. Volumen constante y deformación plana (1-2). Hallar: a) $a,b,c,d$; b) estado final y $\boldsymbol{\omega}$; c) $\tau_{\text{máx}}$ y vector tensión.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Parte simétrica $[\boldsymbol{\varepsilon}]$ y antisimétrica $[\boldsymbol{\Omega}]$ del gradiente de desplazamientos $[\mathbf{J}]$, más $[\boldsymbol{\sigma}] = 2G[\boldsymbol{\varepsilon}]$ (por $\text{tr}[\boldsymbol{\varepsilon}]=0$).</p>
+            <p><strong>a)</strong> Deformación plana $\implies c=0$, $b=0$, $d=2$. Volumen constante $\implies a = +900\cdot 10^{-6}$.</p>
+            <p><strong>b)</strong> $L_{1,f}=10,009\ \text{mm}$, $L_{2,f}=29,973\ \text{mm}$, $L_{3,f}=10,000\ \text{mm}$, $V_f=3000\ \text{mm}^3$, $\boldsymbol{\omega} = \{0, 400\cdot 10^{-6}, 0\}^T\ \text{rad}$.</p>
+            <p><strong>c)</strong> $\sigma_I = +160,71$, $\sigma_{II}=0$, $\sigma_{III}=-160,71\ \text{N/mm}^2$ (no rompe). $|\tau_{\text{máx}}| = 160,71\ \text{N/mm}^2$ a $\pm 45^\circ$, con $\mathbf{t} = \{113,64, -113,64, 0\}^T\ \text{N/mm}^2$.</p>
+            <div class="final-answer"><strong>a)</strong> $a=900\cdot 10^{-6}, b=c=0, d=2$ &nbsp;|&nbsp; <strong>c)</strong> $|\tau_{\text{máx}}| = 160,71\ \text{N/mm}^2$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Al ser la deformación isocórica ($\varepsilon_V = 0$), la parte esférica de la tensión se anula y $[\boldsymbol{\sigma}] = 2G[\boldsymbol{\varepsilon}]$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 4.7 ==================== -->
+      <section id="ej-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 8</span>
+          <h3>Activitat 4.7 — Prisma confinado en cavidad rígida con calentamiento ($+10^\circ\text{C}$)</h3>
+          <span class="problem-points">Exercici · 30 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Prisma de altura $h = 3\ \text{cm}$ en cavidad rígida sin rozamiento ($\varepsilon_{11}=\varepsilon_{22}=0$) comprimido con $\sigma_{33}=-2\ \text{N/mm}^2$. 1) Variación de altura con $E=2000\ \text{N/mm}^2$, $\nu=0,3$. 2) Qué sucede si se calienta $\Delta T = +10^\circ\text{C}$ con $\alpha = 20\cdot 10^{-6}\ ^\circ\text{C}^{-1}$ y $E_{+10}=1900\ \text{N/mm}^2$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Termoelasticidad lineal con $\varepsilon_{11} = \varepsilon_{22} = 0$.</p>
+            <p><strong>1) En frío ($\Delta T = 0$):</strong> $\sigma_{11}=\sigma_{22}=\frac{\nu}{1-\nu}\sigma_{33} = -0,8571\ \text{N/mm}^2$, $\varepsilon_{33} = -0,7429\cdot 10^{-3} \implies \Delta h_1 = -0,02229\ \text{mm}$ ($-22,29\ \mu\text{m}$).</p>
+            <p><strong>2) Calentado ($\Delta T = +10^\circ\text{C}$):</strong> $\alpha\Delta T = 2\cdot 10^{-4}$, $\sigma_{11}=\sigma_{22} = -0,8571 - \frac{0,38}{0,7} = -1,400\ \text{N/mm}^2$, $\varepsilon_{33} = -4,105\cdot 10^{-4} \implies \Delta h_2 = -0,01232\ \text{mm}$ ($-12,32\ \mu\text{m}$).</p>
+            <div class="final-answer"><strong>1)</strong> $\Delta h_1 = -22,29\ \mu\text{m}$ &nbsp;|&nbsp; <strong>2)</strong> $\Delta h_2 = -12,32\ \mu\text{m}$ (asciende $+9,97\ \mu\text{m}$ y la presión lateral sube un $63\%$).</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>La dilatación térmica impedida lateralmente se amplifica por efecto Poisson en el factor $\frac{1+\nu}{1-\nu} = 1,857$ en la dirección vertical libre.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

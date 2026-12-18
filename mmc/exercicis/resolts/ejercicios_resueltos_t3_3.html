@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Tema 3.3 (Criterios de Fallo: Activitats 3.13 a 3.16) | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · EJERCICIOS</span>
+      <h2>Tema 3.3<br/>Criterios de Fallo</h2>
+      <p>Activitats 3.13 a 3.16 resueltas paso a paso</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de actividades</a></li>
+      <li><a href="#ej-1">Activitat 3.13 — Flexión barra de yeso</a></li>
+      <li><a href="#ej-2">Activitat 3.14 — Torsión barra de yeso</a></li>
+      <li><a href="#ej-3">Activitat 3.15 — Material compuesto (Tsai-Wu)</a></li>
+      <li><a href="#ej-4">Activitat 3.16 — Llave fija (MEF, Rankine/Tresca/vM)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Tema 3.3 — Criterios de Fallo (Activitats 3.13 a 3.16)</h1>
+        <p class="doc-subtitle">Experimentos y problemas resueltos paso a paso del bloque <strong>t3_3</strong>: fractura frágil (Rankine), plastificación dúctil (Tresca y von Mises), criterio de Tsai-Wu para materiales compuestos ortótropos y análisis de borde libre en una llave fija (<span class="cat-term">clau fixa</span>).</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de actividades y respuestas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Actividad</th>
+              <th>Origen</th>
+              <th>Concepto clave</th>
+              <th>Respuesta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#ej-1">Activitat 3.13</a></td><td>Experiment (yeso a flexión)</td><td>Fractura frágil por clivaje $\perp \sigma_I$ (Rankine)</td><td>Rotura plana transversal recta</td></tr>
+            <tr><td><a href="#ej-2">Activitat 3.14</a></td><td>Experiment (yeso a torsión)</td><td>Cizallamiento puro ($\theta_I = 45^\circ$, Rankine)</td><td>Rotura helicoidal a $45^\circ$</td></tr>
+            <tr><td><a href="#ej-3">Activitat 3.15</a></td><td>Exercici (material compuesto)</td><td>Criterio de Tsai-Wu en ejes de ortotropía</td><td>$\gamma_S = 0,91 \lt 1$ (fallo por deslizamiento fibra-resina)</td></tr>
+            <tr><td><a href="#ej-4">Activitat 3.16</a></td><td>Examen 22/06/07 (Entregable 7)</td><td>Llave fija: borde libre uniaxial, Rankine/Tresca/vM</td><td>$\sigma_{\text{eq}} = 450$, $\sigma_{e,\text{mín}} = 540\ \text{N/mm}^2$, $F_{\text{máx}} = 1666,7\ \text{N}$</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.13 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Activitat 3.13 — Experimento: flexión de barra de yeso</h3>
+          <span class="problem-points">Experiment · 2 + 5 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Trencar una barra de guix a flexió i observar l'aspecte de la fallada. És fràgil aquest material? És lògica aquesta forma de ruptura? Quin criteri s'ajusta millor?</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Criterio de Rankine (máxima tensión normal de tracción: $\sigma_{\text{eq}}^t = \sigma_I \ge \sigma_e^t$).</p>
+            <p>El yeso es un material <strong>frágil</strong> (rompe súbitamente sin deformación plástica). En flexión pura, la fibra más traccionada sufre tracción uniaxial $\sigma_I$ paralela al eje de la barra, por lo que la grieta se abre por clivaje en el plano perpendicular a $\sigma_I$: una <strong>sección transversal plana recta</strong>.</p>
+            <div class="final-answer">Material frágil · Rotura plana recta ($\perp \sigma_I$) · Criterio de <strong>Rankine</strong>.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Aunque $\tau_{\text{máx}}$ actúa a $45^\circ$, un material frágil no desliza por cortante sino que abre por tracción normal a $0^\circ$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.14 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Activitat 3.14 — Experimento: torsión de barra de yeso</h3>
+          <span class="problem-points">Experiment · 2 + 5 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Trencar una barra de guix a torsió i observar l'aspecte de la fallada. Per què és diferent la forma de la ruptura? Obeeix al mateix criteri?</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Estado plano de cizallamiento puro ($\sigma_I = +\tau$, $\sigma_{II} = 0$, $\sigma_{III} = -\tau$ con $\theta_I = 45^\circ$) y criterio de Rankine.</p>
+            <p>En torsión pura, la dirección principal máxima $\sigma_I = +\tau$ está inclinada a $45^\circ$ respecto al eje de la barra. Al abrirse la grieta perpendicularmente a $\sigma_I$ alrededor de toda la superficie cilíndrica, forma una <strong>superficie helicoidal a $45^\circ$</strong>. Obedece exactamente al mismo <strong>criterio de Rankine</strong>.</p>
+            <div class="final-answer">Rotura helicoidal a $45^\circ$ ($\perp \sigma_I$) · Mismo criterio de <strong>Rankine</strong>.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En contraste, un material dúctil a torsión rompería en sección transversal plana por $\tau_{\text{máx}}$ (Tresca/von Mises).</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.15 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Activitat 3.15 — Material compuesto con criterio de Tsai-Wu</h3>
+          <span class="problem-points">Exercici · 5 min</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Probeta plana sometida a tracción uniaxial de $200\ \text{N/mm}^2$ con fibras orientadas a $10^\circ$. Resistencias: $f_{1,t}=275$, $f_{1,c}=110$, $f_{2,t}=10$, $f_{2,c}=30$, $f_{12}=35\ \text{N/mm}^2$. Determinar el coeficiente de seguridad $\gamma_S$ y el modo de fallo.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Transformación a ejes de ortotropía $(1,2)$ y criterio de Tsai-Wu ($B\gamma_S + A\gamma_S^2 = 1$).</p>
+            <div class="eq-card">
+              $$\sigma_1 = 200\cos^2 10^\circ \approx 194\ \text{N/mm}^2, \qquad \sigma_2 = 200\sin^2 10^\circ \approx 6\ \text{N/mm}^2, \qquad \sigma_{12} = 100\sin 20^\circ \approx 34,2\ \text{N/mm}^2$$
+              $$B = 194\left(\frac{1}{275}-\frac{1}{110}\right) + 6\left(\frac{1}{10}-\frac{1}{30}\right) = -0,656$$
+              $$A = \frac{194^2}{275\cdot 110} + \frac{6^2}{10\cdot 30} + \frac{34,2^2}{35^2} - \frac{194\cdot 6}{\sqrt{275\cdot 110\cdot 10\cdot 30}} = 1,932$$
+              $$\gamma_S = \frac{-B + \sqrt{B^2 + 4A}}{2A} = \frac{0,656 + 2,856}{3,864} = 0,91 \lt 1$$
+            </div>
+            <p>La contribución dominante al índice de fallo es el término de cortante $\sigma_{12}^2/f_{12}^2 = 0,955$, luego el modo de fallo es el <strong>deslizamiento fibra-resina</strong>.</p>
+            <div class="final-answer">$\gamma_S = 0,91 \lt 1$ (fallo elástico) · Modo de fallo: <strong>deslizamiento fibra-resina</strong>.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Incluso con una desviación pequeña de $10^\circ$, la baja resistencia a cortante ($f_{12}=35\ \text{N/mm}^2$) provoca el fallo por cizallamiento en la interfaz.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ACTIVITAT 3.16 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Activitat 3.16 — Análisis tensional y criterios de fallo en una llave fija (MEF)</h3>
+          <span class="problem-points">Examen 22-06-2007 · Entregable 7</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Estudio elástico lineal de una llave fija ($e=10\ \text{mm}$, $F=1000\ \text{N}$, tensión plana). En el punto $A$ (borde libre del acuerdo): $\sigma_I = 450\ \text{N/mm}^2$ y $\sigma_{12} = -225\ \text{N/mm}^2$. Se pide: 1) planos y sentido de $\sigma_I$; 2) $[\boldsymbol{\sigma}]_{I,II,III}$; 3) ángulo del borde en $A$ por Mohr; 4) $[\boldsymbol{\sigma}]_{1,2,3}$; 5–6) planos de fallo dúctil y frágil; 7) $\sigma_{\text{eq}}$ según Rankine, Tresca y von Mises; 8) $\sigma_{e,\text{mín}}$ para $\gamma_S \ge 1,2$; 9) $F_{\text{máx}}$ con $\sigma_e = 900\ \text{N/mm}^2$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Condición de borde libre ($\mathbf{f} = [\boldsymbol{\sigma}]\mathbf{n}_{\text{borde}} = \mathbf{0}$) en tensión plana $\implies$ estado de tracción uniaxial pura.</p>
+            <p><strong>1–2)</strong> $\sigma_I = 450\ \text{N/mm}^2$ actúa tangente al acuerdo (tracción pura); $[\boldsymbol{\sigma}]_{I,II,III} = \text{diag}(450, 0, 0)\ \text{N/mm}^2$.</p>
+            <p><strong>3–4)</strong> Círculo de Mohr con $C = R = 225\ \text{N/mm}^2$. Como $\sigma_{12} = -225 = -R$, los ejes $(1,2)$ están a $45^\circ$ de $(I,II)$ ($\theta_I = +45^\circ$, normal al contorno a $135^\circ$) y $\sigma_{11}=\sigma_{22}=225$, $\sigma_{12}=-225\ \text{N/mm}^2$.</p>
+            <p><strong>5–6)</strong> Dúctil: planos a $45^\circ$ de $I$ ($\tau_{\text{máx}}=225\ \text{N/mm}^2$); Frágil: plano perpendicular a $\sigma_I$.</p>
+            <p><strong>7–8)</strong> En tracción uniaxial los tres criterios coinciden: $\sigma_{\text{eq}}^{\text{R}} = \sigma_{\text{eq}}^{\text{T}} = \sigma_{\text{eq}}^{\text{vM}} = 450\ \text{N/mm}^2 \implies \sigma_{e,\text{mín}} = 1,2\cdot 450 = 540\ \text{N/mm}^2$.</p>
+            <p><strong>9)</strong> Con $\sigma_e = 900\ \text{N/mm}^2$: $\sigma_{\text{adm}} = 900/1,2 = 750\ \text{N/mm}^2 \implies F_{\text{máx}} = 1000\cdot(750/450) = 1666,7\ \text{N}$.</p>
+            <div class="final-answer">$\sigma_{\text{eq}} = 450\ \text{N/mm}^2$ (los 3 criterios) &nbsp;|&nbsp; $\sigma_{e,\text{mín}} = 540\ \text{N/mm}^2$ &nbsp;|&nbsp; $F_{\text{máx}} = 1666,7\ \text{N}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En cualquier punto de un borde libre en tensión plana, el estado tensional es siempre uniaxial paralelo al contorno, donde Rankine, Tresca y von Mises dan el mismo resultado.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios resueltos — Trif_3: Cálculo de corrientes — Electrotecnia</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="badge">Electrotecnia · ETSEIB</span>
+        <h2>Ejercicios — Trif_3</h2>
+        <p>Cálculo de corrientes y Kennelly</p>
+      </div>
+      <nav aria-label="Índice de ejercicios">
+        <ul class="toc-list">
+          <li><a href="#resumen">Resumen y soluciones</a></li>
+          <li><a href="#ej-1">Ej. 1 · ExELE20220614 Prob. 2</a></li>
+          <li><a href="#ej-2">Ej. 2 · ExELE20220121 Prob. 2</a></li>
+          <li><a href="#ej-3">Ej. 3 · ExELE20230127 P5</a></li>
+          <li><a href="#ej-4">Ej. 4 · ExELE20240112 P4</a></li>
+          <li><a href="#ej-5">Ej. 5 · ExELE20240112 P15</a></li>
+          <li><a href="#ej-6">Ej. 6 · ExELE20240625 P1</a></li>
+          <li><a href="#ej-7">Ej. 7 · ExELE20240625 P7</a></li>
+          <li><a href="#ej-8">Ej. 8 · ExELE20240705 P3</a></li>
+          <li><a href="#ej-9">Ej. 9 · ExELE20240705 P5</a></li>
+          <li><a href="#ej-10">Ej. 10 · ExELE20240705 P16</a></li>
+          <li><a href="#ej-11">Ej. 11 · ExELE20250117 P5</a></li>
+          <li><a href="#ej-12">Ej. 12 · ExELE20260119 P10</a></li>
+          <li><a href="#ej-13">Ej. 13 · ExELE20260619 P2</a></li>
+          <li><a href="#ej-14">Ej. 14 · ExELE20260619 P5</a></li>
+          <li><a href="#ej-15">Ej. 15 · ExELE20260619 P9</a></li>
+          <li><a href="#ej-16">Ej. 16 · ExELE20260619 Prob. 3</a></li>
+          <li><a href="#ej-17">Ej. 17 · ExELE20260701 P2</a></li>
+          <li><a href="#ej-18">Ej. 18 · ExELE20260701 P9</a></li>
+        </ul>
+      </nav>
+      <div class="toc-actions">
+        <button type="button" class="btn-print" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <article class="paper">
+        <header class="doc-header">
+          <div class="doc-eyebrow">Electrotecnia · ETSEIB (UPC) · Circuitos trifásicos en régimen permanente</div>
+          <h1>Ejercicios resueltos — Trif_3: Cálculo de corrientes</h1>
+          <p class="doc-subtitle">Corrientes de fase y de línea en cargas equilibradas y desequilibradas, teorema de Millman, desplazamiento del neutro, pinzas amperimétricas, armónicos homopolares y simetrización.</p>
+          <div class="doc-meta">
+            <span>Tema 3.3</span>
+            <span>18 ejercicios verificados</span>
+            <span>Notación ETSEIB (fasores subrayados)</span>
+          </div>
+        </header>
+
+        <section id="resumen">
+          <h2>Resumen de ejercicios y soluciones oficiales</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Examen</th>
+                  <th>Fecha</th>
+                  <th>Ejercicio</th>
+                  <th>Figuras</th>
+                  <th>Solución oficial</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>ExELE20220614</td><td>14/06/2022</td><td>Problema 2</td><td>Figura 3</td><td><strong>a) $A_1=67,72\ \text{A}, A_2=14,64\ \text{A}$ · b) $P=24\ \text{kW}$ · c) $U_{ON}=75,70\ \text{V}$ · d) $R_1=35\ \Omega$</strong></td></tr>
+                <tr><td>2</td><td>ExELE20220121</td><td>21/01/2022</td><td>Problema 2</td><td>Figura 3</td><td><strong>a) $V=80,26\ \text{V}, A=8,026\ \text{A}$ · b) $W_1=796,38\ \text{W}, W_2=191,86\ \text{W}$ · c) $P=1,2347\ \text{kW}, FP=0,9988$</strong></td></tr>
+                <tr><td>3</td><td>ExELE20230127</td><td>27/01/2023</td><td>Pregunta 5</td><td>Figura 1b</td><td><strong>5-a)</strong></td></tr>
+                <tr><td>4</td><td>ExELE20240112</td><td>12/01/2024</td><td>Pregunta 4</td><td>Figura 1b</td><td><strong>4-a)</strong></td></tr>
+                <tr><td>5</td><td>ExELE20240112</td><td>12/01/2024</td><td>Pregunta 15</td><td>Figura 1b</td><td><strong>15-b)</strong></td></tr>
+                <tr><td>6</td><td>ExELE20240625</td><td>25/06/2024</td><td>Pregunta 1</td><td>Figura 1e</td><td><strong>1-a)</strong></td></tr>
+                <tr><td>7</td><td>ExELE20240625</td><td>25/06/2024</td><td>Pregunta 7</td><td>—</td><td><strong>7-c)</strong></td></tr>
+                <tr><td>8</td><td>ExELE20240705</td><td>05/07/2024</td><td>Pregunta 3</td><td>Figura 1b</td><td><strong>3-c)</strong></td></tr>
+                <tr><td>9</td><td>ExELE20240705</td><td>05/07/2024</td><td>Pregunta 5</td><td>—</td><td><strong>5-a)</strong></td></tr>
+                <tr><td>10</td><td>ExELE20240705</td><td>05/07/2024</td><td>Pregunta 16</td><td>Figura 1a</td><td><strong>16-d)</strong></td></tr>
+                <tr><td>11</td><td>ExELE20250117</td><td>17/01/2025</td><td>Pregunta 5</td><td>Figura 1b</td><td><strong>5-b)</strong></td></tr>
+                <tr><td>12</td><td>ExELE20260119</td><td>19/01/2026</td><td>Pregunta 10</td><td>—</td><td><strong>10-d)</strong></td></tr>
+                <tr><td>13</td><td>ExELE20260619</td><td>19/06/2026</td><td>Pregunta 2</td><td>Figura 1</td><td><strong>2-c)</strong></td></tr>
+                <tr><td>14</td><td>ExELE20260619</td><td>19/06/2026</td><td>Pregunta 5</td><td>Figura 1</td><td><strong>5-d)</strong></td></tr>
+                <tr><td>15</td><td>ExELE20260619</td><td>19/06/2026</td><td>Pregunta 9</td><td>Figura 3</td><td><strong>9-a)</strong></td></tr>
+                <tr><td>16</td><td>ExELE20260619</td><td>19/06/2026</td><td>Problema 3</td><td>Figura 6</td><td><strong>a) $I_{\text{rec}}=44,185\ \text{A}, I_{a2}=23,227\ \text{A}, I_{b2}=20,662\ \text{A}, I_{c2}=25,668\ \text{A}$ · b) $I_a=23,227\ \text{A}, I_b=63,625\ \text{A}, I_c=25,668\ \text{A}, I_n=44,185\ \text{A}$ · c) $P=24,322\ \text{kW}, PF_e=0,717$ · d) $e(t)=338,198\cos(100\pi t - 2,360)\ \text{V}$ · e) $P_L=4,437\ \text{kW}$</strong></td></tr>
+                <tr><td>17</td><td>ExELE20260701</td><td>01/07/2026</td><td>Pregunta 2</td><td>Figura 3</td><td><strong>2-d)</strong></td></tr>
+                <tr><td>18</td><td>ExELE20260701</td><td>01/07/2026</td><td>Pregunta 9</td><td>—</td><td><strong>9-a)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 1 -->
+        <section id="ej-1" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 1</span>
+            <h3>ExELE20220614 (14/06/2022) — Problema 2</h3>
+            <span class="problem-points">2,0 pt</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>La Figura 3 representa una instal·lació amb dues càrregues alimentades per una xarxa trifàsica de seqüència positiva, simètrica de tensió de línia $400\ \text{V}$ i $50\ \text{Hz}$.</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 640 240" width="100%" style="max-width:600px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 3: Instalación trifásica con interruptores S1 y S2">
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <!-- Líneas A, B, C, N -->
+                  <line x1="65" y1="35" x2="105" y2="35" />
+                  <line x1="129" y1="35" x2="585" y2="35" />
+                  <line x1="65" y1="62" x2="148" y2="62" />
+                  <line x1="172" y1="62" x2="585" y2="62" />
+                  <line x1="65" y1="89" x2="585" y2="89" />
+                  <line x1="65" y1="122" x2="92" y2="122" />
+                </g>
+                <circle cx="95" cy="122" r="2.5" fill="#fff" stroke="#1e293b" stroke-width="1.4" />
+                <g font-family="system-ui, sans-serif" font-size="12.5" fill="#0f172a">
+                  <text x="50" y="39" font-weight="600">A</text>
+                  <text x="50" y="66" font-weight="600">B</text>
+                  <text x="50" y="93" font-weight="600">C</text>
+                  <text x="50" y="126" font-weight="600">N</text>
+                  <text x="8" y="66" font-size="11.5" fill="#334155">400 V</text>
+                </g>
+                <!-- Amperímetros A1 y A2 -->
+                <circle cx="117" cy="35" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="117" y="39" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">A<tspan dy="2" font-size="8">1</tspan></text>
+                <circle cx="160" cy="62" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="160" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">A<tspan dy="2" font-size="8">2</tspan></text>
+
+                <!-- Carga 1: Interruptores S1 y triángulo Z_AB, Z_BC, Z_CA -->
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="225" y1="35" x2="225" y2="105" />
+                  <line x1="225" y1="105" x2="217" y2="120" />
+                  <line x1="225" y1="122" x2="225" y2="205" />
+
+                  <line x1="285" y1="62" x2="285" y2="105" />
+                  <line x1="285" y1="105" x2="277" y2="120" />
+                  <line x1="285" y1="122" x2="285" y2="165" />
+
+                  <line x1="345" y1="89" x2="345" y2="105" />
+                  <line x1="345" y1="105" x2="337" y2="120" />
+                  <line x1="345" y1="122" x2="345" y2="205" />
+
+                  <!-- Z_AB -->
+                  <line x1="225" y1="165" x2="237" y2="165" />
+                  <rect x="237" y="158" width="36" height="14" fill="#fff" />
+                  <line x1="273" y1="165" x2="285" y2="165" />
+                  <!-- Z_BC -->
+                  <line x1="285" y1="165" x2="297" y2="165" />
+                  <rect x="297" y="158" width="36" height="14" fill="#fff" />
+                  <line x1="333" y1="165" x2="345" y2="165" />
+                  <!-- Z_CA -->
+                  <line x1="225" y1="205" x2="267" y2="205" />
+                  <rect x="267" y="198" width="36" height="14" fill="#fff" />
+                  <line x1="303" y1="205" x2="345" y2="205" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">
+                  <text x="232" y="118" font-style="italic">S<tspan dy="2" font-size="8">1</tspan></text>
+                  <text x="292" y="118" font-style="italic">S<tspan dy="2" font-size="8">1</tspan></text>
+                  <text x="352" y="118" font-style="italic">S<tspan dy="2" font-size="8">1</tspan></text>
+                  <text x="255" y="152" text-anchor="middle" font-style="italic">Z<tspan dy="2" font-size="8">AB</tspan></text>
+                  <text x="315" y="152" text-anchor="middle" font-style="italic">Z<tspan dy="2" font-size="8">BC</tspan></text>
+                  <text x="285" y="193" text-anchor="middle" font-style="italic">Z<tspan dy="2" font-size="8">CA</tspan></text>
+                </g>
+
+                <!-- Carga 2: Interruptores S2, R1 (A-B), R2 (B-C) y estrella RA, RB, RC con punto O -->
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="435" y1="35" x2="435" y2="105" />
+                  <line x1="435" y1="105" x2="427" y2="120" />
+                  <line x1="435" y1="122" x2="435" y2="165" />
+                  <polyline points="435,165 429,169 441,175 429,181 441,187 429,193 435,197" />
+                  <line x1="435" y1="197" x2="435" y2="208" />
+
+                  <line x1="495" y1="62" x2="495" y2="105" />
+                  <line x1="495" y1="105" x2="487" y2="120" />
+                  <line x1="495" y1="122" x2="495" y2="165" />
+                  <polyline points="495,165 489,169 501,175 489,181 501,187 489,193 495,197" />
+                  <line x1="495" y1="197" x2="495" y2="208" />
+
+                  <line x1="555" y1="89" x2="555" y2="105" />
+                  <line x1="555" y1="105" x2="547" y2="120" />
+                  <line x1="555" y1="122" x2="555" y2="165" />
+                  <polyline points="555,165 549,169 561,175 549,181 561,187 549,193 555,197" />
+                  <line x1="555" y1="197" x2="555" y2="208" />
+
+                  <!-- R1 (A-B) y R2 (B-C) -->
+                  <line x1="435" y1="145" x2="447" y2="145" />
+                  <polyline points="447,145 451,139 457,151 463,139 469,151 475,139 479,145" />
+                  <line x1="479" y1="145" x2="495" y2="145" />
+
+                  <line x1="495" y1="145" x2="507" y2="145" />
+                  <polyline points="507,145 511,139 517,151 523,139 529,151 535,139 539,145" />
+                  <line x1="539" y1="145" x2="555" y2="145" />
+
+                  <!-- Punto O -->
+                  <line x1="435" y1="208" x2="555" y2="208" />
+                </g>
+                <g fill="#1e293b">
+                  <circle cx="225" cy="35" r="2.6" /><circle cx="285" cy="62" r="2.6" /><circle cx="345" cy="89" r="2.6" />
+                  <circle cx="435" cy="35" r="2.6" /><circle cx="495" cy="62" r="2.6" /><circle cx="555" cy="89" r="2.6" />
+                  <circle cx="495" cy="208" r="2.6" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">
+                  <text x="442" y="118" font-style="italic">S<tspan dy="2" font-size="8">2</tspan></text>
+                  <text x="502" y="118" font-style="italic">S<tspan dy="2" font-size="8">2</tspan></text>
+                  <text x="562" y="118" font-style="italic">S<tspan dy="2" font-size="8">2</tspan></text>
+                  <text x="463" y="135" text-anchor="middle" font-style="italic">R<tspan dy="2" font-size="8">1</tspan></text>
+                  <text x="523" y="135" text-anchor="middle" font-style="italic">R<tspan dy="2" font-size="8">2</tspan></text>
+                  <text x="450" y="185" font-style="italic">R<tspan dy="2" font-size="8">A</tspan></text>
+                  <text x="510" y="185" font-style="italic">R<tspan dy="2" font-size="8">B</tspan></text>
+                  <text x="570" y="185" font-style="italic">R<tspan dy="2" font-size="8">C</tspan></text>
+                  <text x="495" y="222" text-anchor="middle" font-weight="600">O</text>
+                  <text x="320" y="234" text-anchor="middle" font-size="12" fill="#475569">Figura 3: Instal·lació trifàsica</text>
+                </g>
+              </svg>
+            </figure>
+            <p>Si els interruptors $S_1$ estan tancats i $S_2$ oberts, amb $\underline{Z}_{AB} = 10 + j10\ \Omega$, $\underline{Z}_{BC} = -j10\ \Omega$ i $\underline{Z}_{CA} = 10\ \Omega$:</p>
+            <ol type="a">
+              <li>Calcula les lectures dels amperímetres $A_1$ i $A_2$. (0,5 pt)</li>
+              <li>Calcula la potència activa total consumida. (0,5 pt)</li>
+            </ol>
+            <p>Si $S_1$ estan oberts i $S_2$ tancats, amb $R_A = 5\ \Omega$, $R_B = 10\ \Omega$, $R_C = 15\ \Omega$, $R_1 = 50\ \Omega$, $R_2 = 75\ \Omega$:</p>
+            <ol type="a" start="3">
+              <li>Calcula el desplaçament del neutre, $U_{ON}$. (0,5 pt)</li>
+            </ol>
+            <p>Si $S_1$ estan oberts i $S_2$ tancats, amb $R_A = R_B = R_C = 10\ \Omega$, $A_1 = 33,48\ \text{A}$ i $A_2 = 38,04\ \text{A}$:</p>
+            <ol type="a" start="4">
+              <li>Calcula el valor de la resistència $R_1$. (0,5 pt)</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Corrientes de fase y de línea en $\Delta$ (a–b), teorema de Millman (c) y superposición en fase A (d).</p>
+              <p><strong>a) Lecturas de $A_1$ y $A_2$ ($S_1$ cerrados, $S_2$ abiertos):</strong></p>
+              $$\underline{I}_{AB} = \frac{400\angle 30^\circ}{10+j10} = 28,28\angle -15,00^\circ\ \text{A}, \quad \underline{I}_{BC} = \frac{400\angle -90^\circ}{-j10} = 40,00\angle 0^\circ\ \text{A}, \quad \underline{I}_{CA} = \frac{400\angle 150^\circ}{10} = 40,00\angle 150^\circ\ \text{A}$$
+              $$\underline{I}_A = \underline{I}_{AB} - \underline{I}_{CA} = 67,72\angle -23,79^\circ\ \text{A} \implies A_1 = 67,72\ \text{A}$$
+              $$\underline{I}_B = \underline{I}_{BC} - \underline{I}_{AB} = 14,64\angle 30,00^\circ\ \text{A} \implies A_2 = 14,64\ \text{A}$$
+              <p><strong>b) Potencia activa total:</strong></p>
+              $$P = I_{AB}^2 R_{AB} + I_{BC}^2 R_{BC} + I_{CA}^2 R_{CA} = 28,284^2\cdot 10 + 0 + 40^2\cdot 10 = 24\,000\ \text{W} = 24\ \text{kW}$$
+              <p><strong>c) Desplazamiento del neutro $U_{ON}$ ($S_1$ abiertos, $S_2$ cerrados):</strong></p>
+              <p>$R_1$ y $R_2$ conectadas entre fases de la red ideal no afectan al potencial de $O$. Por Millman:</p>
+              $$\underline{U}_{ON} = \frac{\frac{230,94\angle 0^\circ}{5} + \frac{230,94\angle -120^\circ}{10} + \frac{230,94\angle 120^\circ}{15}}{\frac{1}{5} + \frac{1}{10} + \frac{1}{15}} = 75,70\angle -13,90^\circ\ \text{V} \implies U_{ON} = 75,70\ \text{V}$$
+              <p><strong>d) Valor de $R_1$ ($R_A = R_B = R_C = 10\ \Omega$, $A_1 = 33,48\ \text{A}$):</strong></p>
+              <p>Al ser la estrella equilibrada ($\underline{U}_{ON} = 0$), $\underline{I}_{A,Y} = 23,094\angle 0^\circ\ \text{A}$ y $\underline{I}_A = 23,094\angle 0^\circ + \frac{400\angle 30^\circ}{R_1}$. Con $G_1 = 1/R_1$ y teorema del coseno ($\angle = 30^\circ$):</p>
+              $$33,48^2 = 23,094^2 + (400\,G_1)^2 + 2\cdot 23,094\cdot 400\,G_1\cos 30^\circ \implies 160\,000\,G_1^2 + 16\,000\,G_1 - 587,58 = 0$$
+              $$G_1 = 0,02857\ \text{S} \implies R_1 = \frac{1}{G_1} = 35,00\ \Omega$$
+              <div class="final-answer"><strong>a)</strong> $A_1 = 67,72\ \text{A}$, $A_2 = 14,64\ \text{A}$ · <strong>b)</strong> $P = 24\ \text{kW}$ · <strong>c)</strong> $U_{ON} = 75,70\ \text{V}$ · <strong>d)</strong> $R_1 = 35\ \Omega$.</div>
+            </div>
+          </details>
+          <div class="explanation-box">
+            <div class="block-label">Clave de examen</div>
+            <p>$R_1$ y $R_2$ conectadas directamente entre fases de una red ideal son independientes de la estrella y nunca influyen en $\underline{U}_{ON}$.</p>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 2 -->
+        <section id="ej-2" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 2</span>
+            <h3>ExELE20220121 (21/01/2022) — Problema 2</h3>
+            <span class="problem-points">2,0 pt</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>La càrrega trifàsica de la Figura 3 s'alimenta d'una xarxa trifàsica de seqüència positiva, simètrica de tensió de línia $100\ \text{V}$. Els paràmetres de la càrrega són $R = 8\ \Omega$, $X_L = X_C = 6\ \Omega$.</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 600 185" width="100%" style="max-width:560px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 3: Carga trifásica con vatímetros Aron y bobinas acopladas">
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <!-- Líneas A, B, C -->
+                  <line x1="45" y1="62" x2="142" y2="62" />
+                  <line x1="166" y1="62" x2="290" y2="62" />
+                  <line x1="314" y1="62" x2="365" y2="62" />
+                  <!-- Bobina XL fase A -->
+                  <path d="M 365 62 C 368 52, 374 52, 377 62 C 380 52, 386 52, 389 62 C 392 52, 398 52, 401 62 C 404 52, 410 52, 413 62" />
+                  <line x1="413" y1="62" x2="455" y2="62" />
+                  <!-- R fase A -->
+                  <polyline points="455,62 459,56 465,68 471,56 477,68 483,56 487,62" />
+                  <line x1="487" y1="62" x2="530" y2="62" />
+
+                  <!-- Línea B -->
+                  <line x1="45" y1="102" x2="220" y2="102" />
+                  <line x1="244" y1="102" x2="365" y2="102" />
+                  <!-- Bobina XL fase B -->
+                  <path d="M 365 102 C 368 92, 374 92, 377 102 C 380 92, 386 92, 389 102 C 392 92, 398 92, 401 102 C 404 92, 410 92, 413 102" />
+                  <line x1="413" y1="102" x2="455" y2="102" />
+                  <!-- R fase B -->
+                  <polyline points="455,102 459,96 465,108 471,96 477,108 483,96 487,102" />
+                  <line x1="487" y1="102" x2="530" y2="102" />
+
+                  <!-- Línea C -->
+                  <line x1="45" y1="142" x2="383" y2="142" />
+                  <!-- Condensador XC -->
+                  <line x1="383" y1="130" x2="383" y2="154" />
+                  <line x1="391" y1="130" x2="391" y2="154" />
+                  <line x1="391" y1="142" x2="455" y2="142" />
+                  <!-- R fase C -->
+                  <polyline points="455,142 459,136 465,148 471,136 477,148 483,136 487,142" />
+                  <line x1="487" y1="142" x2="530" y2="142" />
+
+                  <!-- Neutro O -->
+                  <line x1="530" y1="62" x2="530" y2="142" />
+
+                  <!-- Voltímetro V entre A y O -->
+                  <line x1="335" y1="62" x2="335" y2="24" />
+                  <line x1="335" y1="24" x2="420" y2="24" />
+                  <line x1="444" y1="24" x2="530" y2="24" />
+                  <line x1="530" y1="24" x2="530" y2="62" />
+
+                  <!-- Conexiones voltimétricas de W1 y W2 a fase C -->
+                  <line x1="154" y1="74" x2="154" y2="142" stroke="#1d4ed8" stroke-dasharray="3 2" />
+                  <line x1="232" y1="114" x2="232" y2="142" stroke="#1d4ed8" stroke-dasharray="3 2" />
+                </g>
+
+                <!-- Instrumentos -->
+                <circle cx="154" cy="62" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="154" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">W<tspan dy="2" font-size="8">1</tspan></text>
+                <circle cx="232" cy="102" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="232" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">W<tspan dy="2" font-size="8">2</tspan></text>
+                <circle cx="302" cy="62" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="302" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">A</text>
+                <circle cx="432" cy="24" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="432" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">V</text>
+
+                <!-- Puntos de acoplamiento y nodos -->
+                <g fill="#1e293b">
+                  <circle cx="366" cy="52" r="2.5" /><circle cx="366" cy="92" r="2.5" />
+                  <circle cx="154" cy="142" r="2.5" /><circle cx="232" cy="142" r="2.5" />
+                  <circle cx="335" cy="62" r="2.5" /><circle cx="530" cy="102" r="2.8" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">
+                  <text x="28" y="66" font-weight="600">A</text>
+                  <text x="28" y="106" font-weight="600">B</text>
+                  <text x="28" y="146" font-weight="600">C</text>
+                  <text x="389" y="48" text-anchor="middle" font-style="italic">X<tspan dy="2" font-size="8">L</tspan></text>
+                  <text x="389" y="88" text-anchor="middle" font-style="italic">X<tspan dy="2" font-size="8">L</tspan></text>
+                  <text x="387" y="124" text-anchor="middle" font-style="italic">X<tspan dy="2" font-size="8">C</tspan></text>
+                  <text x="471" y="50" text-anchor="middle" font-style="italic">R</text>
+                  <text x="471" y="90" text-anchor="middle" font-style="italic">R</text>
+                  <text x="471" y="130" text-anchor="middle" font-style="italic">R</text>
+                  <text x="545" y="106" font-weight="600">O</text>
+                  <text x="300" y="176" text-anchor="middle" font-size="12" fill="#475569">Figura 3: Càrrega trifàsica</text>
+                </g>
+              </svg>
+            </figure>
+            <p>Si les bobines estan desacoblades magnèticament, calcula:</p>
+            <ol type="a">
+              <li>La lectura del voltímetre i l'amperímetre. (0,5 pt)</li>
+              <li>La lectura dels wattímetres. (0,5 pt)</li>
+            </ol>
+            <p>Si les bobines estan acoblades magnèticament amb $X_m = 4,8\ \Omega$, calcula:</p>
+            <ol type="a" start="3">
+              <li>La potència activa consumida i el factor de potència del conjunt. (1,0 pt)</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Millman y método de los dos vatímetros (Aron) sin acoplamiento (a–b); sistema matricial $4\times 4$ con acoplamiento mutuo $jX_m$ (c).</p>
+              <p><strong>a) Lecturas de $V$ y $A$ (sin acoplamiento):</strong></p>
+              <p>Con $\underline{Z}_A = \underline{Z}_B = 8+j6\ \Omega$, $\underline{Z}_C = 8-j6\ \Omega$ y $V_f = 100/\sqrt{3} = 57,735\ \text{V}$:</p>
+              $$\underline{U}_{ON} = \frac{\frac{57,735\angle 0^\circ}{8+j6} + \frac{57,735\angle -120^\circ}{8+j6} + \frac{57,735\angle 120^\circ}{8-j6}}{\frac{2}{8+j6} + \frac{1}{8-j6}} = 28,01\angle -135,96^\circ\ \text{V}$$
+              $$\underline{U}_{AO} = \underline{V}_{an} - \underline{U}_{ON} = 80,26\angle 14,04^\circ\ \text{V} \implies V = 80,26\ \text{V}$$
+              $$\underline{I}_A = \frac{\underline{U}_{AO}}{8+j6} = 8,026\angle -22,83^\circ\ \text{A} \implies A = 8,026\ \text{A}$$
+              <p><strong>b) Lecturas de $W_1$ y $W_2$ (sin acoplamiento):</strong></p>
+              $$\underline{I}_B = \frac{\underline{V}_{bn} - \underline{U}_{ON}}{8+j6} = 3,176\angle -142,83^\circ\ \text{A}$$
+              $$W_1 = \operatorname{Re}(\underline{U}_{AC}\underline{I}_A^*) = \operatorname{Re}(100\angle -30^\circ\cdot (8,026\angle -22,83^\circ)^*) = 796,38\ \text{W}$$
+              $$W_2 = \operatorname{Re}(\underline{U}_{BC}\underline{I}_B^*) = \operatorname{Re}(100\angle -90^\circ\cdot (3,176\angle -142,83^\circ)^*) = 191,86\ \text{W}$$
+              <p><strong>c) Potencia activa y factor de potencia con acoplamiento ($X_m = 4,8\ \Omega$):</strong></p>
+              <p>Planteando el sistema matricial $4\times 4$ (3 ecuaciones de rama con $+jX_m$ entre A y B + LKC en $O$):</p>
+              $$\underline{I}_A = 7,745\angle -5,67^\circ\ \text{A}, \quad \underline{I}_B = 6,511\angle -125,67^\circ\ \text{A}, \quad \underline{I}_C = 7,208\angle 122,86^\circ\ \text{A}, \quad \underline{U}_{ON} = 40,36\angle -147,14^\circ\ \text{V}$$
+              $$\underline{S} = \underline{V}_{an}\underline{I}_A^* + \underline{V}_{bn}\underline{I}_B^* + \underline{V}_{cn}\underline{I}_C^* = 1234,69 + j60,51\ \text{VA} \implies P = 1,2347\ \text{kW}, \quad FP = \frac{P}{|\underline{S}|} = 0,9988$$
+              <div class="final-answer"><strong>a)</strong> $V = 80,26\ \text{V}$, $A = 8,026\ \text{A}$ · <strong>b)</strong> $W_1 = 796,38\ \text{W}$, $W_2 = 191,86\ \text{W}$ · <strong>c)</strong> $P = 1,2347\ \text{kW}$, $FP = 0,9988$.</div>
+            </div>
+          </details>
+          <div class="explanation-box">
+            <div class="block-label">Clave de examen</div>
+            <p>En $W_1$, la tensión es $\underline{U}_{AC} = 100\angle -30^\circ\ \text{V}$ (no $\underline{U}_{CA}$). Con acoplamiento magnético entre fases no se puede aplicar Millman directamente; se resuelve el sistema $4\times 4$.</p>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 3 -->
+        <section id="ej-3" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 3</span>
+            <h3>ExELE20230127 (27/01/2023) — Pregunta 5</h3>
+            <span class="problem-points">Solución: 5-a)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Considera la càrrega trifàsica de la Figura 1b amb impedàncies de valor $\underline{Z}_1 = 10 + j20\ \Omega$, $\underline{Z}_2 = 10 + j10\ \Omega$, $\underline{Z}_3 = 20 + j10\ \Omega$ i $\underline{Z}_4 = 20 + j20\ \Omega$, alimentada per un sistema simètric de tensions ($400\ \text{V}, 50\ \text{Hz}$). Determina el valor eficaç del corrent $I_A$.</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 360 175" width="100%" style="max-width:340px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 1b: Estrella aislada Z1, Z2, Z3 más Z4 entre B y C">
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="60" y1="26" x2="310" y2="26" />
+                  <line x1="60" y1="54" x2="310" y2="54" />
+                  <line x1="60" y1="82" x2="310" y2="82" />
+                  <!-- Z1, Z2, Z3 -->
+                  <line x1="150" y1="26" x2="150" y2="108" />
+                  <rect x="142" y="108" width="16" height="32" fill="#fff" />
+                  <line x1="150" y1="140" x2="150" y2="152" />
+
+                  <line x1="215" y1="54" x2="215" y2="108" />
+                  <rect x="207" y="108" width="16" height="32" fill="#fff" />
+                  <line x1="215" y1="140" x2="215" y2="152" />
+
+                  <line x1="280" y1="82" x2="280" y2="108" />
+                  <rect x="272" y="108" width="16" height="32" fill="#fff" />
+                  <line x1="280" y1="140" x2="280" y2="152" />
+
+                  <line x1="150" y1="152" x2="280" y2="152" />
+                  <!-- Z4 entre B y C -->
+                  <line x1="215" y1="95" x2="232" y2="95" />
+                  <rect x="232" y="88" width="30" height="14" fill="#fff" />
+                  <line x1="262" y1="95" x2="280" y2="95" />
+                </g>
+                <g fill="#1e293b">
+                  <circle cx="150" cy="26" r="2.5" /><circle cx="215" cy="54" r="2.5" /><circle cx="280" cy="82" r="2.5" />
+                  <circle cx="215" cy="95" r="2.3" /><circle cx="280" cy="95" r="2.3" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">
+                  <text x="12" y="45" font-size="10.5" fill="#334155">400 V</text>
+                  <text x="12" y="59" font-size="10.5" fill="#334155">50 Hz</text>
+                  <text x="48" y="30" font-weight="600">A</text>
+                  <text x="48" y="58" font-weight="600">B</text>
+                  <text x="48" y="86" font-weight="600">C</text>
+                  <text x="132" y="96" font-style="italic">I<tspan dy="2" font-size="8">A</tspan></text>
+                  <text x="165" y="128" font-style="italic">Z<tspan dy="2" font-size="8">1</tspan></text>
+                  <text x="230" y="128" font-style="italic">Z<tspan dy="2" font-size="8">2</tspan></text>
+                  <text x="295" y="128" font-style="italic">Z<tspan dy="2" font-size="8">3</tspan></text>
+                  <text x="247" y="83" text-anchor="middle" font-style="italic">Z<tspan dy="2" font-size="8">4</tspan></text>
+                  <text x="180" y="169" text-anchor="middle" font-size="11" fill="#475569">(b) Càrrega trifàsica desequilibrada</text>
+                </g>
+              </svg>
+            </figure>
+            <ol type="a">
+              <li>$12,46\ \text{A}$</li>
+              <li>$19,87\ \text{A}$</li>
+              <li>$34,42\ \text{A}$</li>
+              <li>Cap de les anteriors</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Teorema de Millman en la estrella aislada ($\underline{Z}_4$ entre B y C de red ideal no afecta a $\underline{I}_A$ ni a $\underline{U}_{ON}$).</p>
+              $$\underline{U}_{ON} = \frac{\frac{230,94\angle 0^\circ}{10+j20} + \frac{230,94\angle -120^\circ}{10+j10} + \frac{230,94\angle 120^\circ}{20+j10}}{\frac{1}{10+j20} + \frac{1}{10+j10} + \frac{1}{20+j10}} = 78,35\angle -120,00^\circ\ \text{V}$$
+              $$\underline{I}_A = \frac{230,94\angle 0^\circ - 78,35\angle -120,00^\circ}{10+j20} = 12,46\angle -49,33^\circ\ \text{A} \implies I_A = 12,46\ \text{A}$$
+              <div class="final-answer">Respuesta correcta: <strong>a)</strong> $I_A = 12,46\ \text{A}$.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 4 -->
+        <section id="ej-4" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 4</span>
+            <h3>ExELE20240112 (12/01/2024) — Pregunta 4</h3>
+            <span class="problem-points">Solución: 4-a)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>La càrrega trifàsica de la Figura 1b (xarxa ideal $400\ \text{V}, 50\ \text{Hz}$) té les resistències de valors $R_A = 10\ \Omega$, $R_B = 5\ \Omega$ i $R_C = 15\ \Omega$. Quin és el valor del corrent $I_A$?</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 340 165" width="100%" style="max-width:320px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 1b: Estrella aislada resistiva RA, RB, RC">
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="55" y1="24" x2="295" y2="24" />
+                  <line x1="55" y1="50" x2="295" y2="50" />
+                  <line x1="55" y1="76" x2="295" y2="76" />
+                  <!-- RA -->
+                  <line x1="135" y1="24" x2="135" y2="96" />
+                  <polyline points="135,96 129,100 141,106 129,112 141,118 129,124 135,128" />
+                  <line x1="135" y1="128" x2="135" y2="142" />
+                  <!-- RB -->
+                  <line x1="195" y1="50" x2="195" y2="96" />
+                  <polyline points="195,96 189,100 201,106 189,112 201,118 189,124 195,128" />
+                  <line x1="195" y1="128" x2="195" y2="142" />
+                  <!-- RC -->
+                  <line x1="255" y1="76" x2="255" y2="96" />
+                  <polyline points="255,96 249,100 261,106 249,112 261,118 249,124 255,128" />
+                  <line x1="255" y1="128" x2="255" y2="142" />
+                  <line x1="135" y1="142" x2="255" y2="142" />
+                </g>
+                <g fill="#1e293b">
+                  <circle cx="135" cy="24" r="2.4" /><circle cx="195" cy="50" r="2.4" /><circle cx="255" cy="76" r="2.4" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">
+                  <text x="10" y="45" font-size="10.5" fill="#334155">400 V</text>
+                  <text x="10" y="59" font-size="10.5" fill="#334155">50 Hz</text>
+                  <text x="43" y="28" font-weight="600">A</text>
+                  <text x="43" y="54" font-weight="600">B</text>
+                  <text x="43" y="80" font-weight="600">C</text>
+                  <text x="115" y="92" font-style="italic">I<tspan dy="2" font-size="8">A</tspan></text>
+                  <text x="175" y="92" font-style="italic">I<tspan dy="2" font-size="8">B</tspan></text>
+                  <text x="235" y="92" font-style="italic">I<tspan dy="2" font-size="8">C</tspan></text>
+                  <text x="148" y="116" font-style="italic">R<tspan dy="2" font-size="8">A</tspan></text>
+                  <text x="208" y="116" font-style="italic">R<tspan dy="2" font-size="8">B</tspan></text>
+                  <text x="268" y="116" font-style="italic">R<tspan dy="2" font-size="8">C</tspan></text>
+                  <text x="170" y="159" text-anchor="middle" font-size="11" fill="#475569">(b) Circuit 1b</text>
+                </g>
+              </svg>
+            </figure>
+            <ol type="a">
+              <li>$26,22\ \text{A}$</li>
+              <li>$23,09\ \text{A}$</li>
+              <li>$40\ \text{A}$</li>
+              <li>Cap de les anteriors.</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Teorema de Millman en estrella aislada desequilibrada.</p>
+              $$\underline{U}_{ON} = \frac{\frac{230,94\angle 0^\circ}{10} + \frac{230,94\angle -120^\circ}{5} + \frac{230,94\angle 120^\circ}{15}}{\frac{1}{10} + \frac{1}{5} + \frac{1}{15}} = 75,70\angle -106,10^\circ\ \text{V}$$
+              $$\underline{I}_A = \frac{230,94\angle 0^\circ - 75,70\angle -106,10^\circ}{10} = 26,22\angle 16,10^\circ\ \text{A} \implies I_A = 26,22\ \text{A}$$
+              <div class="final-answer">Respuesta correcta: <strong>a)</strong> $I_A = 26,22\ \text{A}$.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 5 -->
+        <section id="ej-5" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 5</span>
+            <h3>ExELE20240112 (12/01/2024) — Pregunta 15</h3>
+            <span class="problem-points">Solución: 15-b)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>La càrrega trifàsica de la Figura 1b (mateix circuit que l'Exercici 4, xarxa ideal $400\ \text{V}, 50\ \text{Hz}$) té les resistències de valors $R_A = 10\ \Omega$, $R_B = 10\ \Omega$ i $R_C = 10\ \Omega$. Quin és el valor del corrent $I_C$?</p>
+            <ol type="a">
+              <li>$26,67\ \text{A}$</li>
+              <li>$23,09\ \text{A}$</li>
+              <li>$15,40\ \text{A}$</li>
+              <li>Cap de les anteriors.</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Equivalente monofásico en estrella equilibrada ($\underline{U}_{ON} = 0$).</p>
+              $$I_C = \frac{U/\sqrt{3}}{R_C} = \frac{400/\sqrt{3}}{10} = \frac{230,94}{10} = 23,09\ \text{A}$$
+              <div class="final-answer">Respuesta correcta: <strong>b)</strong> $I_C = 23,09\ \text{A}$.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 6 -->
+        <section id="ej-6" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 6</span>
+            <h3>ExELE20240625 (25/06/2024) — Pregunta 1</h3>
+            <span class="problem-points">Solución: 1-a)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Si la tensió de línia del sistema trifàsic representat a la Figura 1e és $U$, indicar el valor del corrent del conductor del neutre, $I_N$.</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 360 175" width="100%" style="max-width:340px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 1e: Estrella equilibrada con impedancia 2Z en el neutro">
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="45" y1="22" x2="310" y2="22" />
+                  <line x1="45" y1="46" x2="310" y2="46" />
+                  <line x1="45" y1="70" x2="310" y2="70" />
+                  <line x1="45" y1="94" x2="120" y2="94" />
+                  <!-- 2Z en neutro -->
+                  <line x1="120" y1="94" x2="120" y2="108" />
+                  <rect x="112" y="108" width="16" height="30" fill="#fff" />
+                  <line x1="120" y1="138" x2="120" y2="148" />
+                  <!-- Z en A, B, C -->
+                  <line x1="175" y1="22" x2="175" y2="108" />
+                  <rect x="167" y="108" width="16" height="30" fill="#fff" />
+                  <line x1="175" y1="138" x2="175" y2="148" />
+
+                  <line x1="230" y1="46" x2="230" y2="108" />
+                  <rect x="222" y="108" width="16" height="30" fill="#fff" />
+                  <line x1="230" y1="138" x2="230" y2="148" />
+
+                  <line x1="285" y1="70" x2="285" y2="108" />
+                  <rect x="277" y="108" width="16" height="30" fill="#fff" />
+                  <line x1="285" y1="138" x2="285" y2="148" />
+
+                  <line x1="120" y1="148" x2="285" y2="148" />
+                </g>
+                <g fill="#1e293b">
+                  <circle cx="175" cy="22" r="2.4" /><circle cx="230" cy="46" r="2.4" /><circle cx="285" cy="70" r="2.4" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">
+                  <text x="30" y="26" font-weight="600">A</text>
+                  <text x="30" y="50" font-weight="600">B</text>
+                  <text x="30" y="74" font-weight="600">C</text>
+                  <text x="30" y="98" font-weight="600">N</text>
+                  <text x="134" y="126" font-style="italic">2Z</text>
+                  <text x="189" y="126" font-style="italic">Z</text>
+                  <text x="244" y="126" font-style="italic">Z</text>
+                  <text x="299" y="126" font-style="italic">Z</text>
+                  <text x="148" y="160" font-style="italic">I<tspan dy="2" font-size="8">N</tspan></text>
+                  <text x="230" y="160" font-weight="600">F</text>
+                  <text x="180" y="172" text-anchor="middle" font-size="11" fill="#475569">(e) Circuit 1e</text>
+                </g>
+              </svg>
+            </figure>
+            <ol type="a">
+              <li>$I_N = 0$</li>
+              <li>$I_N = U/(\sqrt{3}Z)$</li>
+              <li>$I_N = U/(3Z)$</li>
+              <li>$I_N = 3U/Z$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Teorema de Millman con impedancia en el neutro.</p>
+              $$\underline{U}_{FN} = \frac{\frac{1}{\underline{Z}}(\underline{V}_{an} + \underline{V}_{bn} + \underline{V}_{cn})}{\frac{3}{\underline{Z}} + \frac{1}{2\underline{Z}}} = \frac{0}{7/(2\underline{Z})} = 0\ \text{V} \implies I_N = \frac{U_{FN}}{2Z} = 0\ \text{A}$$
+              <div class="final-answer">Respuesta correcta: <strong>a)</strong> $I_N = 0$.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 7 -->
+        <section id="ej-7" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 7</span>
+            <h3>ExELE20240625 (25/06/2024) — Pregunta 7</h3>
+            <span class="problem-points">Solución: 7-c)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>El transport de l'energia elèctrica... (senyala l'afirmació <strong>falsa</strong>)</p>
+            <ol type="a">
+              <li>es fa a alta tensió per reduir les pèrdues.</li>
+              <li>es fa, generalment, en trifàsic per millorar l'eficiència.</li>
+              <li>no es pot fer en corrent continu.</li>
+              <li>té caigudes de tensió degut a que els conductors no són ideals.</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Principios del transporte de energía eléctrica en CA trifásica y en CC de alta tensión (HVDC).</p>
+              <p>Las afirmaciones a), b) y d) son verdaderas ($P_{\text{pérd}} = 3RI^2 \propto 1/U^2$, mayor eficiencia del sistema trifásico y $\Delta\underline{U} = \underline{Z}_l\underline{I}$). La afirmación <strong>c) es falsa</strong>: el transporte sí se realiza en corriente continua mediante enlaces <strong>HVDC</strong> (cables submarinos, largas distancias e interconexiones asíncronas).</p>
+              <div class="final-answer">Respuesta correcta (afirmación falsa): <strong>c)</strong> no es pot fer en corrent continu.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 8 -->
+        <section id="ej-8" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 8</span>
+            <h3>ExELE20240705 (05/07/2024) — Pregunta 3</h3>
+            <span class="problem-points">Solución: 3-c)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Considera el circuit de la Figura 1b on la resistència i les reactàncies tenen valor $1\ \Omega$. Podem simetritzar el conjunt connectant:</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 340 165" width="100%" style="max-width:320px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 1b: Triángulo desequilibrado con R, XC y XL">
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="45" y1="24" x2="295" y2="24" />
+                  <line x1="45" y1="50" x2="295" y2="50" />
+                  <line x1="45" y1="76" x2="295" y2="76" />
+                  <line x1="125" y1="24" x2="125" y2="140" />
+                  <line x1="190" y1="50" x2="190" y2="112" />
+                  <line x1="255" y1="76" x2="255" y2="140" />
+                  <!-- R entre A y B -->
+                  <line x1="125" y1="112" x2="140" y2="112" />
+                  <polyline points="140,112 144,106 150,118 156,106 162,118 168,106 172,112" />
+                  <line x1="172" y1="112" x2="190" y2="112" />
+                  <!-- XC entre B y C -->
+                  <line x1="190" y1="112" x2="218" y2="112" />
+                  <line x1="218" y1="102" x2="218" y2="122" />
+                  <line x1="226" y1="102" x2="226" y2="122" />
+                  <line x1="226" y1="112" x2="255" y2="112" />
+                  <!-- XL entre C y A -->
+                  <line x1="125" y1="140" x2="168" y2="140" />
+                  <path d="M 168 140 C 171 131, 177 131, 180 140 C 183 131, 189 131, 192 140 C 195 131, 201 131, 204 140 C 207 131, 213 131, 216 140" />
+                  <line x1="216" y1="140" x2="255" y2="140" />
+                </g>
+                <g fill="#1e293b">
+                  <circle cx="125" cy="24" r="2.4" /><circle cx="190" cy="50" r="2.4" /><circle cx="255" cy="76" r="2.4" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">
+                  <text x="30" y="28" font-weight="600">A</text>
+                  <text x="30" y="54" font-weight="600">B</text>
+                  <text x="30" y="80" font-weight="600">C</text>
+                  <text x="156" y="100" text-anchor="middle" font-style="italic">R</text>
+                  <text x="222" y="96" text-anchor="middle" font-style="italic">X<tspan dy="2" font-size="8">C</tspan></text>
+                  <text x="192" y="130" text-anchor="middle" font-style="italic">X<tspan dy="2" font-size="8">L</tspan></text>
+                  <text x="170" y="159" text-anchor="middle" font-size="11" fill="#475569">(b) Circuit 1b</text>
+                </g>
+              </svg>
+            </figure>
+            <ol type="a">
+              <li>Una reactància capacitiva de valor $0,732\ \Omega$ connectada en paral·lel entre les fases A i B.</li>
+              <li>Una resistència de valor $0,732\ \Omega$ connectada en paral·lel entre les fases A i B.</li>
+              <li>Una resistència de valor $1,366\ \Omega$ connectada en paral·lel entre les fases A i B.</li>
+              <li>Una reactància inductiva de valor $0,732\ \Omega$ connectada en paral·lel entre les fases A i B.</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Condición de simetrización en $\Delta$ ($\underline{I}_A^- = 0 \iff \underline{Y}_{AB} + a\underline{Y}_{BC} + a^2\underline{Y}_{CA} = 0$).</p>
+              <p>Con $\underline{Y}_{AB,0} = 1\ \text{S}$, $\underline{Y}_{BC} = j1\ \text{S}$ y $\underline{Y}_{CA} = -j1\ \text{S}$:</p>
+              $$\underline{Y}_{AB} = -(a\underline{Y}_{BC} + a^2\underline{Y}_{CA}) = -\left((1\angle 120^\circ)(j1) + (1\angle -120^\circ)(-j1)\right) = \sqrt{3} = 1,7321\ \text{S}$$
+              $$\underline{Y}_{\text{ad}} = \underline{Y}_{AB} - \underline{Y}_{AB,0} = \sqrt{3} - 1 = 0,7321\ \text{S} \implies R_{\text{ad}} = \frac{1}{0,7321} = 1,366\ \Omega$$
+              <div class="final-answer">Respuesta correcta: <strong>c)</strong> Una resistència de valor $1,366\ \Omega$ connectada en paral·lel entre les fases A i B.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 9 -->
+        <section id="ej-9" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 9</span>
+            <h3>ExELE20240705 (05/07/2024) — Pregunta 5</h3>
+            <span class="problem-points">Solución: 5-a)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Els sistema trifàsic de tensions de línia derivat dels fasors $\underline{U}_{AN} = 115\sqrt{3}\ \text{V}$, $\underline{U}_{BN} = -j115\ \text{V}$ i $\underline{U}_{CN} = j115\ \text{V}$ és...</p>
+            <ol type="a">
+              <li>Simètric i equilibrat.</li>
+              <li>Simètric, però no equilibrat.</li>
+              <li>Equilibrat però no simètric.</li>
+              <li>Ni simètric ni equilibrat.</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Cálculo de las tensiones de línea a partir de las tensiones de fase.</p>
+              $$\underline{U}_{AB} = 115\sqrt{3} - (-j115) = 230\angle 30^\circ\ \text{V}$$
+              $$\underline{U}_{BC} = -j115 - j115 = 230\angle -90^\circ\ \text{V}$$
+              $$\underline{U}_{CA} = j115 - 115\sqrt{3} = 230\angle 150^\circ\ \text{V}$$
+              <p>Las tres tensiones de línea tienen el mismo módulo ($230\ \text{V}$), están desfasadas $120^\circ$ y suman cero: el sistema de tensiones de línea es <strong>simétrico y equilibrado</strong>.</p>
+              <div class="final-answer">Respuesta correcta: <strong>a)</strong> Simètric i equilibrat.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 10 -->
+        <section id="ej-10" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 10</span>
+            <h3>ExELE20240705 (05/07/2024) — Pregunta 16</h3>
+            <span class="problem-points">Solución: 16-d)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>El circuit de la Figura 1a és simètric i equilibrat i s'alimenta amb una tensió de fase $U$. El valor de la tensió $U_{ON}$...</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 340 165" width="100%" style="max-width:320px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 1a: Estrella aislada 2R, R, R con punto O">
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="45" y1="22" x2="295" y2="22" />
+                  <line x1="45" y1="46" x2="295" y2="46" />
+                  <line x1="45" y1="70" x2="295" y2="70" />
+                  <line x1="45" y1="94" x2="72" y2="94" />
+                  <line x1="145" y1="22" x2="145" y2="96" />
+                  <polyline points="145,96 139,100 151,106 139,112 151,118 139,124 145,128" />
+                  <line x1="145" y1="128" x2="145" y2="140" />
+
+                  <line x1="205" y1="46" x2="205" y2="96" />
+                  <polyline points="205,96 199,100 211,106 199,112 211,118 199,124 205,128" />
+                  <line x1="205" y1="128" x2="205" y2="140" />
+
+                  <line x1="265" y1="70" x2="265" y2="96" />
+                  <polyline points="265,96 259,100 271,106 259,112 271,118 259,124 265,128" />
+                  <line x1="265" y1="128" x2="265" y2="140" />
+
+                  <line x1="145" y1="140" x2="265" y2="140" />
+                </g>
+                <circle cx="75" cy="94" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="1.3" />
+                <g fill="#1e293b">
+                  <circle cx="145" cy="22" r="2.4" /><circle cx="205" cy="46" r="2.4" /><circle cx="265" cy="70" r="2.4" /><circle cx="205" cy="140" r="2.4" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">
+                  <text x="30" y="26" font-weight="600">A</text>
+                  <text x="30" y="50" font-weight="600">B</text>
+                  <text x="30" y="74" font-weight="600">C</text>
+                  <text x="30" y="98" font-weight="600">N</text>
+                  <text x="158" y="116" font-style="italic">2R</text>
+                  <text x="218" y="116" font-style="italic">R</text>
+                  <text x="278" y="116" font-style="italic">R</text>
+                  <text x="205" y="153" text-anchor="middle" font-weight="600">O</text>
+                  <text x="170" y="163" text-anchor="middle" font-size="10.5" fill="#475569">(a) Circuit 1a</text>
+                </g>
+              </svg>
+            </figure>
+            <ol type="a">
+              <li>depèn del valor de $R$.</li>
+              <li>és igual a $U/2$.</li>
+              <li>és independent del valor de $U$.</li>
+              <li>té mòdul $U/5$.</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Teorema de Millman simbólico usando $\underline{V}_{bn} + \underline{V}_{cn} = -\underline{V}_{an}$.</p>
+              $$\underline{U}_{ON} = \frac{\frac{\underline{V}_{an}}{2R} + \frac{\underline{V}_{bn}}{R} + \frac{\underline{V}_{cn}}{R}}{\frac{1}{2R} + \frac{1}{R} + \frac{1}{R}} = \frac{\frac{1}{2}\underline{V}_{an} - \underline{V}_{an}}{2,5} = -\frac{1}{5}\underline{V}_{an} \implies U_{ON} = \frac{U}{5}$$
+              <div class="final-answer">Respuesta correcta: <strong>d)</strong> té mòdul $U/5$.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 11 -->
+        <section id="ej-11" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 11</span>
+            <h3>ExELE20250117 (17/01/2025) — Pregunta 5</h3>
+            <span class="problem-points">Solución: 5-b)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>En el circuit de la Figura 1b on $\underline{Z}_{AN} = 5 + j10\ \Omega$, $\underline{Z}_{BN} = 6 + j12\ \Omega$ i $\underline{Z}_{CN} = 5 + j12\ \Omega$, mesurem corrents amb dues pinces amperimètriques. Quina corrent mesura cada pinça?</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 460 175" width="100%" style="max-width:440px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 1b: Estrella con neutro rígido y dos pinzas amperimétricas">
+                <rect x="20" y="34" width="85" height="106" fill="#dbeafe" stroke="#3b82f6" rx="4" />
+                <text x="62" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1e293b">Xarxa Ideal</text>
+                <text x="62" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1e293b">400 V</text>
+
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="105" y1="45" x2="415" y2="45" />
+                  <line x1="105" y1="68" x2="415" y2="68" />
+                  <line x1="105" y1="91" x2="415" y2="91" />
+                  <line x1="105" y1="130" x2="400" y2="130" />
+
+                  <line x1="295" y1="45" x2="295" y2="98" />
+                  <rect x="287" y="98" width="16" height="24" fill="#fff" />
+                  <line x1="295" y1="122" x2="295" y2="130" />
+
+                  <line x1="347" y1="68" x2="347" y2="98" />
+                  <rect x="339" y="98" width="16" height="24" fill="#fff" />
+                  <line x1="347" y1="122" x2="347" y2="130" />
+
+                  <line x1="400" y1="91" x2="400" y2="98" />
+                  <rect x="392" y="98" width="16" height="24" fill="#fff" />
+                  <line x1="400" y1="122" x2="400" y2="130" />
+                </g>
+                <!-- Pinza 1 (abraza A, B, C) y Pinza 2 (abraza A, B, C, N) -->
+                <ellipse cx="170" cy="68" rx="12" ry="32" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2" />
+                <ellipse cx="222" cy="88" rx="14" ry="52" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3 2" />
+                <g font-family="system-ui, sans-serif" font-size="11" fill="#0f172a">
+                  <text x="112" y="42" font-weight="600">A</text>
+                  <text x="112" y="65" font-weight="600">B</text>
+                  <text x="112" y="88" font-weight="600">C</text>
+                  <text x="112" y="126" font-weight="600">N</text>
+                  <text x="170" y="28" text-anchor="middle" fill="#1d4ed8" font-weight="600">Pinça 1</text>
+                  <text x="222" y="28" text-anchor="middle" fill="#0f766e" font-weight="600">Pinça 2</text>
+                  <text x="315" y="114" font-style="italic">Z<tspan dy="2" font-size="8">AN</tspan></text>
+                  <text x="367" y="114" font-style="italic">Z<tspan dy="2" font-size="8">BN</tspan></text>
+                  <text x="420" y="114" font-style="italic">Z<tspan dy="2" font-size="8">CN</tspan></text>
+                  <text x="230" y="165" text-anchor="middle" font-size="11" fill="#475569">(b) Circuit 1b</text>
+                </g>
+              </svg>
+            </figure>
+            <ol type="a">
+              <li>Pinça 1: $0\ \text{A}$, Pinça 2: $4,37\ \text{A}$</li>
+              <li>Pinça 1: $4,37\ \text{A}$, Pinça 2: $0\ \text{A}$</li>
+              <li>Pinça 1: $0\ \text{A}$, Pinça 2: $7,58\ \text{A}$</li>
+              <li>Pinça 1: $7,58\ \text{A}$, Pinça 2: $0\ \text{A}$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Corrientes de fase en estrella con neutro rígido y ley de Ampère para pinzas amperimétricas.</p>
+              $$\underline{I}_A = \frac{230,94\angle 0^\circ}{5+j10} = 20,66\angle -63,43^\circ\ \text{A}, \quad \underline{I}_B = \frac{230,94\angle -120^\circ}{6+j12} = 17,21\angle 176,57^\circ\ \text{A}, \quad \underline{I}_C = \frac{230,94\angle 120^\circ}{5+j12} = 17,76\angle 52,62^\circ\ \text{A}$$
+              $$\underline{I}_N = \underline{I}_A + \underline{I}_B + \underline{I}_C = 4,37\angle -76,77^\circ\ \text{A}$$
+              <p>La Pinza 1 (abraza A, B, C) mide $|\underline{I}_A+\underline{I}_B+\underline{I}_C| = I_N = 4,37\ \text{A}$. La Pinza 2 (abraza A, B, C, N) mide $|\underline{I}_A+\underline{I}_B+\underline{I}_C-\underline{I}_N| = 0\ \text{A}$.</p>
+              <div class="final-answer">Respuesta correcta: <strong>b)</strong> Pinça 1: $4,37\ \text{A}$, Pinça 2: $0\ \text{A}$.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 12 -->
+        <section id="ej-12" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 12</span>
+            <h3>ExELE20260119 (19/01/2026) — Pregunta 10</h3>
+            <span class="problem-points">Solución: 10-d)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Es connecta una càrrega trifàsica en estrella amb tres resistències (una a cada fase) de valors $5\ \Omega$, $10\ \Omega$ i $15\ \Omega$ a una xarxa simètrica i equilibrada de $400\ \text{V}$. Quin és el potencial del punt mig de la càrrega respecte el neutre de la xarxa?</p>
+            <ol type="a">
+              <li>$0\ \text{V}$</li>
+              <li>$14,25\ \text{V}$</li>
+              <li>$32,36\ \text{V}$</li>
+              <li>$75,69\ \text{V}$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Teorema de Millman directo.</p>
+              $$\underline{U}_{ON} = \frac{\frac{230,94\angle 0^\circ}{5} + \frac{230,94\angle -120^\circ}{10} + \frac{230,94\angle 120^\circ}{15}}{\frac{1}{5} + \frac{1}{10} + \frac{1}{15}} = 75,70\angle -13,90^\circ\ \text{V} \implies U_{ON} \approx 75,69\ \text{V}$$
+              <div class="final-answer">Respuesta correcta: <strong>d)</strong> $75,69\ \text{V}$.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 13 -->
+        <section id="ej-13" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 13</span>
+            <h3>ExELE20260619 (19/06/2026) — Pregunta 2</h3>
+            <span class="problem-points">Solución: 2-c)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 560 125" width="100%" style="max-width:520px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 1: Cuatro tipos de cables trifásicos">
+                <!-- (a) 3 conductores A, B, C -->
+                <g transform="translate(75,52)">
+                  <circle cx="0" cy="0" r="38" fill="#f8fafc" stroke="#334155" stroke-width="1.4" />
+                  <circle cx="-13" cy="-8" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="13" cy="-8" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="0" cy="14" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <g font-family="system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#0f172a">
+                    <text x="-13" y="-4">A</text><text x="13" y="-4">B</text><text x="0" y="18">C</text>
+                    <text x="0" y="54" font-size="11" fill="#475569">(a)</text>
+                  </g>
+                </g>
+                <!-- (b) Neutro menor -->
+                <g transform="translate(210,52)">
+                  <circle cx="0" cy="0" r="38" fill="#f8fafc" stroke="#334155" stroke-width="1.4" />
+                  <circle cx="-16" cy="-10" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="16" cy="-10" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="0" cy="17" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="0" cy="-1" r="6.5" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.2" />
+                  <g font-family="system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#0f172a">
+                    <text x="-16" y="-6">A</text><text x="16" y="-6">B</text><text x="0" y="21">C</text>
+                    <text x="0" y="2.5" font-size="8.5" font-weight="600">N</text>
+                    <text x="0" y="54" font-size="11" fill="#475569">(b)</text>
+                  </g>
+                </g>
+                <!-- (c) Neutro igual -->
+                <g transform="translate(345,52)">
+                  <circle cx="0" cy="0" r="38" fill="#f8fafc" stroke="#334155" stroke-width="1.4" />
+                  <circle cx="-13" cy="-13" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="13" cy="-13" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="-13" cy="13" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="13" cy="13" r="11" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.3" />
+                  <g font-family="system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#0f172a">
+                    <text x="-13" y="-9">A</text><text x="13" y="-9">B</text><text x="-13" y="17">C</text>
+                    <text x="13" y="17" font-weight="600">N</text>
+                    <text x="0" y="54" font-size="11" fill="#475569">(c)</text>
+                  </g>
+                </g>
+                <!-- (d) Neutro mayor -->
+                <g transform="translate(480,52)">
+                  <circle cx="0" cy="0" r="38" fill="#f8fafc" stroke="#334155" stroke-width="1.4" />
+                  <circle cx="-14" cy="-15" r="9.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="13" cy="-16" r="9.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="-16" cy="12" r="9.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.3" />
+                  <circle cx="12" cy="11" r="14.5" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.3" />
+                  <g font-family="system-ui, sans-serif" font-size="10.5" text-anchor="middle" fill="#0f172a">
+                    <text x="-14" y="-11">A</text><text x="13" y="-12">B</text><text x="-16" y="16">C</text>
+                    <text x="12" y="15" font-weight="600" font-size="12">N</text>
+                    <text x="0" y="54" font-size="11" fill="#475569">(d)</text>
+                  </g>
+                </g>
+                <text x="280" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Figura 1</text>
+              </svg>
+            </figure>
+            <p>Una xarxa trifàsica ideal, simètrica i equilibrada de $400\ \text{V}$ alimenta, a través d'un cable trifàsic, a tres càrregues monofàsiques de valors $\underline{Z}_A = 3 + j4\ \Omega$, $\underline{Z}_B = j5\ \Omega$, $\underline{Z}_C = 5\ \Omega$ connectades cada una d'elles entre una fase i el neutre. Dels 4 tipus de cables de la Figura 1, quin és el més convenient i per què?</p>
+            <ol type="a">
+              <li>Es pot prescindir del conductor neutre, perquè els corrents de fase s'anulen entre sí.</li>
+              <li>El conductor neutre pot ser de secció menor que les fases, perquè hi circula significativament menys corrent.</li>
+              <li>El conductor neutre ha de ser de secció igual als conductors de les fases, perquè hi circula un corrent del mateix ordre de magnitud.</li>
+              <li>El conductor neutre ha de ser de secció més gran que els conductors de les fases, perquè hi circula més corrent.</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Corrientes de fase y suma fasorial en el neutro.</p>
+              $$\underline{I}_A = 46,19\angle -53,13^\circ\ \text{A}, \quad \underline{I}_B = 46,19\angle 150,00^\circ\ \text{A}, \quad \underline{I}_C = 46,19\angle 120,00^\circ\ \text{A}$$
+              $$\underline{I}_N = \underline{I}_A + \underline{I}_B + \underline{I}_C = 43,99\angle 143,54^\circ\ \text{A} \implies I_N = 43,99\ \text{A} \approx I_{\text{fase}} = 46,19\ \text{A}$$
+              <div class="final-answer">Respuesta correcta: <strong>c)</strong> El conductor neutre ha de ser de secció igual als conductors de les fases ($I_N = 43,99\ \text{A}$).</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 14 -->
+        <section id="ej-14" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 14</span>
+            <h3>ExELE20260619 (19/06/2026) — Pregunta 5</h3>
+            <span class="problem-points">Solución: 5-d)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una xarxa trifàsica alimenta tres càrregues resistives monofàsiques iguals de valor $5\ \Omega$ connectades en estrella a través d'un cable trifàsic de quatre fils (Figura 1 de l'Exercici 13). La tensió de cada font ve donada per:</p>
+            $$u_{AN}(t) = 230\sqrt{2}\cos(\omega t) + 5\sqrt{2}\cos\left(3\omega t + \frac{\pi}{3}\right)\ \text{V}$$
+            $$u_{BN}(t) = 230\sqrt{2}\cos\left(\omega t - \frac{2\pi}{3}\right) + 5\sqrt{2}\cos\left(3\omega t + \frac{\pi}{3}\right)\ \text{V}$$
+            $$u_{CN}(t) = 230\sqrt{2}\cos\left(\omega t + \frac{2\pi}{3}\right) + 5\sqrt{2}\cos\left(3\omega t + \frac{\pi}{3}\right)\ \text{V}$$
+            <p>Dels 4 tipus de cables de la Figura 1, quin és el més convenient i per què?</p>
+            <ol type="a">
+              <li>Es pot prescindir del conductor neutre ($I_{\text{fase}} = 46\ \text{A}$).</li>
+              <li>Es pot prescindir del conductor neutre ($I_{\text{fase}} = 46,01\ \text{A}$).</li>
+              <li>El conductor neutre pot ser de secció menor ($I_{\text{fase}} = 46\ \text{A}, I_{\text{neutre}} = 1\ \text{A}$).</li>
+              <li>El conductor neutre pot ser de secció menor ($I_{\text{fase}} = 46,01\ \text{A}, I_{\text{neutre}} = 3\ \text{A}$).</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Superposición de frecuencias (fundamental $h=1$ y 3.er armónico homopolar $h=3$) e identidad de Parseval.</p>
+              $$I_1 = \frac{230}{5} = 46,00\ \text{A}, \qquad I_3 = \frac{5}{5} = 1,00\ \text{A} \implies I_{\text{fase}} = \sqrt{46^2 + 1^2} = 46,01\ \text{A}$$
+              <p>En el neutro, el fundamental equilibrado se cancela ($I_{N,1} = 0$) y el 3.er armónico homopolar se triplica: $I_{\text{neutre}} = 3\,I_3 = 3,00\ \text{A} \ll I_{\text{fase}}$.</p>
+              <div class="final-answer">Respuesta correcta: <strong>d)</strong> El conductor neutre pot ser de secció menor ($I_{\text{fase}} = 46,01\ \text{A}, I_{\text{neutre}} = 3\ \text{A}$).</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 15 -->
+        <section id="ej-15" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 15</span>
+            <h3>ExELE20260619 (19/06/2026) — Pregunta 9</h3>
+            <span class="problem-points">Solución: 9-a)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Considera la instal·lació de la Figura 3 ($400\ \text{V}, 50\ \text{Hz}$, $\underline{Z}_A = 10\ \Omega$, $\underline{Z}_B = 6 + j8\ \Omega$, $\underline{Z}_C = 8 + j15\ \Omega$), on el neutre té una impedància de $\underline{Z}_N = 5\ \Omega$. Quin és el valor de la tensió entre la fase C i el neutre?</p>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 380 165" width="100%" style="max-width:360px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 3: Estrella desequilibrada con impedancia ZN en el neutro">
+                <g stroke="#1e293b" stroke-width="1.5" fill="none">
+                  <line x1="65" y1="22" x2="320" y2="22" />
+                  <line x1="65" y1="46" x2="320" y2="46" />
+                  <line x1="65" y1="70" x2="320" y2="70" />
+                  <line x1="65" y1="94" x2="125" y2="94" />
+                  <line x1="125" y1="94" x2="125" y2="104" />
+                  <rect x="117" y="104" width="16" height="28" fill="#fff" />
+                  <line x1="125" y1="132" x2="125" y2="142" />
+
+                  <line x1="185" y1="22" x2="185" y2="104" />
+                  <rect x="177" y="104" width="16" height="28" fill="#fff" />
+                  <line x1="185" y1="132" x2="185" y2="142" />
+
+                  <line x1="245" y1="46" x2="245" y2="104" />
+                  <rect x="237" y="104" width="16" height="28" fill="#fff" />
+                  <line x1="245" y1="132" x2="245" y2="142" />
+
+                  <line x1="305" y1="70" x2="305" y2="104" />
+                  <rect x="297" y="104" width="16" height="28" fill="#fff" />
+                  <line x1="305" y1="132" x2="305" y2="142" />
+
+                  <line x1="125" y1="142" x2="305" y2="142" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="11.5" fill="#0f172a">
+                  <text x="10" y="42" font-size="10.5" fill="#334155">400 V</text>
+                  <text x="10" y="56" font-size="10.5" fill="#334155">50 Hz</text>
+                  <text x="50" y="26" font-weight="600">A</text>
+                  <text x="50" y="50" font-weight="600">B</text>
+                  <text x="50" y="74" font-weight="600">C</text>
+                  <text x="50" y="98" font-weight="600">N</text>
+                  <text x="108" y="122" text-anchor="end" font-style="italic">Z<tspan dy="2" font-size="8">N</tspan></text>
+                  <text x="200" y="122" font-style="italic">Z<tspan dy="2" font-size="8">A</tspan></text>
+                  <text x="260" y="122" font-style="italic">Z<tspan dy="2" font-size="8">B</tspan></text>
+                  <text x="320" y="122" font-style="italic">Z<tspan dy="2" font-size="8">C</tspan></text>
+                  <text x="245" y="155" text-anchor="middle" font-weight="600">O</text>
+                  <text x="190" y="162" text-anchor="middle" font-size="10.5" fill="#475569">Figura 3</text>
+                </g>
+              </svg>
+            </figure>
+            <ol type="a">
+              <li>$230,94\ \text{V}$</li>
+              <li>$400,00\ \text{V}$</li>
+              <li>$214,54\ \text{V}$</li>
+              <li>$192,20\ \text{V}$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Lectura directa de la tensión fase–neutro de la red ideal ($U_{CN}$, no $U_{CO}$).</p>
+              $$U_{CN} = \frac{U}{\sqrt{3}} = \frac{400}{\sqrt{3}} = 230,94\ \text{V}$$
+              <div class="final-answer">Respuesta correcta: <strong>a)</strong> $230,94\ \text{V}$.</div>
+            </div>
+          </details>
+          <div class="explanation-box">
+            <div class="block-label">Clave de examen</div>
+            <p>¡Trampa de lectura! Preguntan entre la fase C y el <strong>neutro de la red</strong> ($N$), no el punto medio $O$ de la estrella (que daría $214,54\ \text{V}$, distractor c).</p>
+          </div>
+        </section>
+
+        <!-- EJERCICIO 16 -->
+        <section id="ej-16" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 16</span>
+            <h3>ExELE20260619 (19/06/2026) — Problema 3</h3>
+            <span class="problem-points">2,0 pt</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <figure style="margin:0.75rem 0 1rem;text-align:center;">
+              <svg viewBox="0 0 650 185" width="100%" style="max-width:620px;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" role="img" aria-label="Figura 6: Instalación trifásica con rectificador monofásico y modelo promediado">
+                <!-- (a) Instalación trifásica -->
+                <g stroke="#1e293b" stroke-width="1.4" fill="none">
+                  <line x1="55" y1="24" x2="310" y2="24" />
+                  <line x1="55" y1="48" x2="310" y2="48" />
+                  <line x1="55" y1="72" x2="310" y2="72" />
+                  <line x1="55" y1="96" x2="115" y2="96" />
+                  <!-- Rectificador entre B y N -->
+                  <line x1="115" y1="48" x2="115" y2="108" />
+                  <rect x="82" y="108" width="88" height="42" fill="#dbeafe" stroke="#3b82f6" rx="3" />
+                  <line x1="115" y1="96" x2="115" y2="108" />
+                  <!-- Carga 2 (estrella aislada) -->
+                  <rect x="195" y="96" width="115" height="60" fill="#dbeafe" stroke="#3b82f6" stroke-dasharray="3 2" rx="3" />
+                  <line x1="215" y1="24" x2="215" y2="106" />
+                  <rect x="209" y="106" width="12" height="24" fill="#fff" />
+                  <line x1="215" y1="130" x2="215" y2="140" />
+
+                  <line x1="252" y1="48" x2="252" y2="106" />
+                  <rect x="246" y="106" width="12" height="24" fill="#fff" />
+                  <line x1="252" y1="130" x2="252" y2="140" />
+
+                  <line x1="290" y1="72" x2="290" y2="106" />
+                  <rect x="284" y="106" width="12" height="24" fill="#fff" />
+                  <line x1="290" y1="130" x2="290" y2="140" />
+                  <line x1="215" y1="140" x2="290" y2="140" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="10.5" fill="#0f172a">
+                  <text x="8" y="42" fill="#334155">400 V</text>
+                  <text x="8" y="56" fill="#334155">50 Hz</text>
+                  <text x="43" y="28" font-weight="600">A</text>
+                  <text x="43" y="52" font-weight="600">B</text>
+                  <text x="43" y="76" font-weight="600">C</text>
+                  <text x="43" y="100" font-weight="600">N</text>
+                  <text x="126" y="126" text-anchor="middle" font-weight="600">Rectificador</text>
+                  <text x="126" y="140" text-anchor="middle" font-weight="600">monofàsic</text>
+                  <text x="252" y="152" text-anchor="middle" font-weight="600">Càrrega 2</text>
+                  <text x="165" y="175" text-anchor="middle" fill="#475569">(a) Instal·lació trifàsica</text>
+                </g>
+
+                <!-- (b) Modelo promediado -->
+                <rect x="342" y="34" width="138" height="114" fill="none" stroke="#0284c7" stroke-dasharray="3 2" rx="4" />
+                <rect x="492" y="34" width="142" height="114" fill="none" stroke="#0284c7" stroke-dasharray="3 2" rx="4" />
+                <g font-family="system-ui, sans-serif" font-size="10.5" fill="#0284c7" font-weight="600">
+                  <text x="346" y="27">Circuit alterna</text>
+                  <text x="496" y="27">Circuit contínua</text>
+                </g>
+                <g stroke="#1e293b" stroke-width="1.4" fill="none">
+                  <!-- Alterna: u_BN, R, L, e(t) -->
+                  <line x1="365" y1="62" x2="380" y2="62" />
+                  <polyline points="380,62 383,57 387,67 391,57 395,67 399,57 402,62" />
+                  <line x1="402" y1="62" x2="416" y2="62" />
+                  <path d="M 416 62 C 419 53, 424 53, 426 62 C 428 53, 433 53, 435 62 C 437 53, 442 53, 444 62" />
+                  <line x1="444" y1="62" x2="462" y2="62" />
+                  <line x1="462" y1="62" x2="462" y2="84" />
+                  <polygon points="462,84 470,96 462,108 454,96" fill="#fff" />
+                  <line x1="462" y1="108" x2="462" y2="132" />
+                  <line x1="365" y1="132" x2="462" y2="132" />
+                  <!-- Continua: i_c, C, RL -->
+                  <line x1="508" y1="62" x2="612" y2="62" />
+                  <line x1="508" y1="132" x2="612" y2="132" />
+                  <line x1="508" y1="62" x2="508" y2="84" />
+                  <polygon points="508,84 516,96 508,108 500,96" fill="#fff" />
+                  <line x1="508" y1="108" x2="508" y2="132" />
+                  <line x1="564" y1="62" x2="564" y2="92" />
+                  <line x1="554" y1="92" x2="574" y2="92" />
+                  <line x1="554" y1="99" x2="574" y2="99" />
+                  <line x1="564" y1="99" x2="564" y2="132" />
+                  <line x1="612" y1="62" x2="612" y2="82" />
+                  <polyline points="612,82 607,85 617,90 607,95 617,100 607,105 612,108" />
+                  <line x1="612" y1="108" x2="612" y2="132" />
+                </g>
+                <g font-family="system-ui, sans-serif" font-size="10.5" fill="#0f172a">
+                  <text x="366" y="100" text-anchor="middle" font-style="italic">u<tspan dy="2" font-size="7.5">BN</tspan><tspan dy="-2">(t)</tspan></text>
+                  <text x="391" y="52" text-anchor="middle" font-style="italic">R</text>
+                  <text x="430" y="52" text-anchor="middle" font-style="italic">L</text>
+                  <text x="442" y="100" text-anchor="end" font-style="italic">e(t)</text>
+                  <text x="534" y="100" text-anchor="middle" font-style="italic">i<tspan dy="2" font-size="7.5">c</tspan><tspan dy="-2">(t)</tspan></text>
+                  <text x="580" y="100" font-style="italic">C</text>
+                  <text x="622" y="100" font-style="italic">R<tspan dy="2" font-size="7.5">L</tspan></text>
+                  <text x="488" y="175" text-anchor="middle" fill="#475569">(b) Model promitjat del rectificador monofàsic</text>
+                </g>
+              </svg>
+            </figure>
+            <p>Instal·lació de $400\ \text{V}, 50\ \text{Hz}$ amb un rectificador monofàsic entre B i N ($P_{\text{útil}} = 10\ \text{kW}$, $\cos\varphi = 1$, $\eta = 98\%$) i Càrrega 2 en estrella aïllada ($\underline{Z}_{a2} = 10+j10\ \Omega$, $\underline{Z}_{b2} = 5+j5\ \Omega$, $\underline{Z}_{c2} = 10\ \Omega$).</p>
+            <ol type="a">
+              <li>Calcula els corrents consumits pel rectificador i la càrrega 2. (0,4 pt)</li>
+              <li>Calcula els corrents totals consumits per la instal·lació ($I_a, I_b, I_c, I_n$). (0,4 pt)</li>
+              <li>Calcula la potència activa consumida i el factor de potència efectiu del conjunt. (0,4 pt)</li>
+              <li>Amb $R = 0,01\ \Omega$, $L = 10\ \text{mH}$, $C = 60\ \mu\text{F}$ i $R_L = 100\ \Omega$, calcula $e(t)$ perquè el corrent del rectificador sigui de $20\ \text{A}$ eficaços amb $PF = 1$. (0,4 pt)</li>
+              <li>Si $u_C(t) = U_0 + U_2\cos(2\omega t + \alpha)$ amb $U_0 = 655,14\ \text{V}$ i $U_2 = 170,43\ \text{V}$, calcula la potència mitjana dissipada a $R_L$. (0,4 pt)</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>a)</strong> $P_{\text{rec}} = 10/0,98 = 10,204\ \text{kW} \implies \underline{I}_{\text{rec}} = \frac{10\,204,08}{230,94}\angle -120^\circ = 44,185\angle -120^\circ\ \text{A}$. Por Millman en Carga 2: $\underline{U}_{ON} = 108,205\angle -149,04^\circ\ \text{V}$, dando $\underline{I}_{a2} = 23,227\angle -35,24^\circ\ \text{A}$, $\underline{I}_{b2} = 20,662\angle -143,93^\circ\ \text{A}$, $\underline{I}_{c2} = 25,668\angle 95,07^\circ\ \text{A}$.</p>
+              <p><strong>b)</strong> $I_a = 23,227\ \text{A}$, $\underline{I}_b = \underline{I}_{b2}+\underline{I}_{\text{rec}} = 63,625\angle -127,57^\circ\ \text{A}$, $I_c = 25,668\ \text{A}$, $I_n = I_{\text{rec}} = 44,185\ \text{A}$.</p>
+              <p><strong>c)</strong> $P = 10\,204,08 + 23,227^2(10) + 20,662^2(5) + 25,668^2(10) = 24,322\ \text{kW}$. En 4 hilos: $I_e = \sqrt{(I_a^2+I_b^2+I_c^2+I_n^2)/3} = 48,986\ \text{A}$, $S_e = 3\cdot 230,94\cdot 48,986 = 33,938\ \text{kVA} \implies PF_e = 24,322/33,938 = 0,717$.</p>
+              <p><strong>d)</strong> $\underline{E} = 230,94\angle -120^\circ - (0,01+j3,1416)(20\angle -120^\circ) = 239,142\angle -135,23^\circ\ \text{V} \implies e(t) = 338,198\cos(100\pi t - 2,360)\ \text{V}$.</p>
+              <p><strong>e)</strong> $P_L = \frac{U_0^2 + U_2^2/2}{R_L} = \frac{655,14^2 + 170,43^2/2}{100} = 4,437\ \text{kW}$.</p>
+              <div class="final-answer"><strong>a)</strong> $I_{\text{rec}}=44,185\ \text{A}, I_{a2}=23,227\ \text{A}, I_{b2}=20,662\ \text{A}, I_{c2}=25,668\ \text{A}$ · <strong>b)</strong> $I_a=23,227\ \text{A}, I_b=63,625\ \text{A}, I_c=25,668\ \text{A}, I_n=44,185\ \text{A}$ · <strong>c)</strong> $P=24,322\ \text{kW}, PF_e=0,717$ · <strong>d)</strong> $e(t)=338,198\cos(100\pi t - 2,360)\ \text{V}$ · <strong>e)</strong> $P_L=4,437\ \text{kW}$.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 17 -->
+        <section id="ej-17" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 17</span>
+            <h3>ExELE20260701 (01/07/2026) — Pregunta 2</h3>
+            <span class="problem-points">Solución: 2-d)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Considera la instal·lació de la Figura 3 (mateix esquema que l'Exercici 15, $400\ \text{V}, 50\ \text{Hz}$, $\underline{Z}_A = j15\ \Omega$, $\underline{Z}_B = 1+j3\ \Omega$, $\underline{Z}_C = 5\ \Omega$), on el conductor del neutre té una impedància de $\underline{Z}_N = 10\ \Omega$. Quin és el valor de la tensió entre la fase C i el punt mig de la càrrega ($O$)?</p>
+            <ol type="a">
+              <li>$311,36\ \text{V}$</li>
+              <li>$400,00\ \text{V}$</li>
+              <li>$230,94\ \text{V}$</li>
+              <li>$271,70\ \text{V}$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Teorema de Millman con impedancia en el neutro ($\underline{Z}_N = 10\ \Omega$).</p>
+              $$\underline{U}_{ON} = \frac{\frac{230,94\angle 0^\circ}{j15} + \frac{230,94\angle -120^\circ}{1+j3} + \frac{230,94\angle 120^\circ}{5}}{\frac{1}{j15} + \frac{1}{1+j3} + \frac{1}{5} + \frac{1}{10}} = 188,81\angle -160,01^\circ\ \text{V}$$
+              $$\underline{U}_{CO} = \underline{V}_{cn} - \underline{U}_{ON} = 230,94\angle 120^\circ - 188,81\angle -160,01^\circ = 271,70\angle 76,82^\circ\ \text{V} \implies U_{CO} = 271,70\ \text{V}$$
+              <div class="final-answer">Respuesta correcta: <strong>d)</strong> $271,70\ \text{V}$.</div>
+            </div>
+          </details>
+        </section>
+
+        <!-- EJERCICIO 18 -->
+        <section id="ej-18" class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio 18</span>
+            <h3>ExELE20260701 (01/07/2026) — Pregunta 9</h3>
+            <span class="problem-points">Solución: 9-a)</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Considera una xarxa trifàsica de $400\ \text{V}, 50\ \text{Hz}$. Es connecta una impedància $\underline{Z}$ (formada per una resistència de $50\ \Omega$ i una inductància de $50\ \text{mH}$ en paral·lel) entre la fase A i el neutre, i un condensador de $1\ \text{mF}$ entre la fase B i el neutre. Quin és el corrent que circula pel conductor del neutre?</p>
+            <ol type="a">
+              <li>$84,55\ \text{A}$</li>
+              <li>$67,04\ \text{A}$</li>
+              <li>$36,28\ \text{A}$</li>
+              <li>$62,83\ \text{A}$</li>
+            </ol>
+          </div>
+          <details class="solution-toggle" open>
+            <summary>Ver resolución paso a paso</summary>
+            <div class="solution-body">
+              <div class="block-label">Resolución</div>
+              <p><strong>Método:</strong> Admitancias de fase con neutro rígido ($\omega = 100\pi\ \text{rad/s}$).</p>
+              $$\underline{I}_A = 230,94\angle 0^\circ\left(\frac{1}{50} + \frac{1}{j\cdot 100\pi\cdot 0,05}\right) = 15,41\angle -72,56^\circ\ \text{A}$$
+              $$\underline{I}_B = 230,94\angle -120^\circ\cdot(j\cdot 100\pi\cdot 10^{-3}) = 72,55\angle -30,00^\circ\ \text{A}$$
+              $$\underline{I}_N = \underline{I}_A + \underline{I}_B = 84,55\angle -37,08^\circ\ \text{A} \implies I_N = 84,55\ \text{A}$$
+              <div class="final-answer">Respuesta correcta: <strong>a)</strong> $84,55\ \text{A}$.</div>
+            </div>
+          </details>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
