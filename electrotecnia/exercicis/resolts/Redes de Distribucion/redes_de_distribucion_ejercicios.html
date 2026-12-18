@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Redes de Distribución (RD_1: Introducción, Redes Radiales y Malladas) | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · EJERCICIOS</span>
+      <h2>Redes de Distribución<br/>(RD_1)</h2>
+      <p>4.1 Introducción, 4.2 Redes radiales y 4.3 Redes malladas</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de ejercicios</a></li>
+      <li><a href="#ej-1">Ej. 1 — 08/01/20 Prob. 4</a></li>
+      <li><a href="#ej-2">Ej. 2 — 21/01/22 Prob. 4</a></li>
+      <li><a href="#ej-3">Ej. 3 — 14/06/22 Prob. 1</a></li>
+      <li><a href="#ej-4">Ej. 4 — 27/01/23 Preg. 3</a></li>
+      <li><a href="#ej-5">Ej. 5 — 27/01/23 Preg. 4</a></li>
+      <li><a href="#ej-6">Ej. 6 — 20/06/23 Prob. 1</a></li>
+      <li><a href="#ej-7">Ej. 7 — 04/07/23 Prob. 1</a></li>
+      <li><a href="#ej-8">Ej. 8 — 12/01/24 Preg. 1</a></li>
+      <li><a href="#ej-9">Ej. 9 — 12/01/24 Preg. 16</a></li>
+      <li><a href="#ej-10">Ej. 10 — 12/01/24 Prob. 3</a></li>
+      <li><a href="#ej-11">Ej. 11 — 05/07/24 Prob. 2</a></li>
+      <li><a href="#ej-12">Ej. 12 — 05/06/25 Preg. 18</a></li>
+      <li><a href="#ej-13">Ej. 13 — 05/06/25 Prob. 3</a></li>
+      <li><a href="#ej-14">Ej. 14 — 30/06/25 Preg. 5</a></li>
+      <li><a href="#ej-15">Ej. 15 — 30/06/25 Prob. 1</a></li>
+      <li><a href="#ej-16">Ej. 16 — 19/01/26 Prob. 1</a></li>
+      <li><a href="#ej-17">Ej. 17 — 19/06/26 Preg. 3</a></li>
+      <li><a href="#ej-18">Ej. 18 — 19/06/26 Prob. 2</a></li>
+      <li><a href="#ej-19">Ej. 19 — 01/07/26 Prob. 2</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Redes de Distribución (RD_1) — Radiales y Malladas</h1>
+        <p class="doc-subtitle">Selección oficial de 19 ejercicios y problemas de examen resueltos paso a paso y verificados del tema <strong>4. Redes de distribución (<span class="cat-term">Xarxes de distribució</span>)</strong>: redes radiales, redes malladas, Método de los Nudos Ampliados (MNA), equivalentes de Thévenin y Norton, ecuaciones bicuadradas de tensión, generación distribuida y compensación de reactiva.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de ejercicios y respuestas oficiales</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Examen</th>
+              <th>Ejercicio</th>
+              <th>Solución oficial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#ej-1">1</a></td><td>ExELE20200108 (08/01/2020)</td><td>Prob. 4</td><td>$I_{12}=9,88\ \text{A}$, $U_{th}=993,09\ \text{V}$, $I_6=446,11\ \text{A}$</td></tr>
+            <tr><td><a href="#ej-2">2</a></td><td>ExELE20220121 (21/01/2022)</td><td>Prob. 4</td><td>$U_1=23,31\ \text{kV}$, $\eta=98,07\%$, $\Delta u=2,395\% / 1,874\%$</td></tr>
+            <tr><td><a href="#ej-3">3</a></td><td>ExELE20220614 (14/06/2022)</td><td>Prob. 1</td><td>$I=31,18\ \text{A}$, $U_{th}=228,85\ \text{V}$, $U_2=223,84\ \text{V}$</td></tr>
+            <tr><td><a href="#ej-4">4</a></td><td>ExELE20230127 (27/01/2023)</td><td>Preg. 3</td><td><strong>3-a)</strong> $W_1 = \frac{\underline{U}_g}{\sqrt{3}\,\underline{Z}_{12}} - \underline{I}_2$</td></tr>
+            <tr><td><a href="#ej-5">5</a></td><td>ExELE20230127 (27/01/2023)</td><td>Preg. 4</td><td><strong>4-c)</strong> $\underline{U}_{AN,1} = \frac{U_g}{\sqrt{3}} - j\frac{U_g^2}{S_g}(\underline{I}_2+\underline{I}_3)$</td></tr>
+            <tr><td><a href="#ej-6">6</a></td><td>ExELE20230620 (20/06/2023)</td><td>Prob. 1</td><td>a) $\Delta U=7,047\%$ | b) $I_3=156,989\ \text{A}$ | c) Pasos con $\underline{Y}_{\text{nova}}$</td></tr>
+            <tr><td><a href="#ej-7">7</a></td><td>ExELE20230704 (04/07/2023)</td><td>Prob. 1</td><td>a) $\eta=96,89\%$ | b) $I_3=29,05\ \text{kA}$ | c) $I_{35}=110,62\ \text{A}$</td></tr>
+            <tr><td><a href="#ej-8">8</a></td><td>ExELE20240112 (12/01/2024)</td><td>Preg. 1</td><td><strong>1-a)</strong> $U_3 = 392,46\ \text{V}$</td></tr>
+            <tr><td><a href="#ej-9">9</a></td><td>ExELE20240112 (12/01/2024)</td><td>Preg. 16</td><td><strong>16-c)</strong> $193,61\ \text{A}$</td></tr>
+            <tr><td><a href="#ej-10">10</a></td><td>ExELE20240112 (12/01/2024)</td><td>Prob. 3</td><td>$\Delta=16,86\% / 8,43\%$, $c=155,96\%$, $\eta=90,76\%$, $U_{1n}=34,10\ \text{kV}$</td></tr>
+            <tr><td><a href="#ej-11">11</a></td><td>ExELE20240705 (05/07/2024)</td><td>Prob. 2</td><td>$H\cdot X=W$, $u_{\min}=u_2=0,9698\ \text{pu}$, $i_{cc2}=13,2240\ \text{pu}$</td></tr>
+            <tr><td><a href="#ej-12">12</a></td><td>ExELE20250605 (05/06/2025)</td><td>Preg. 18</td><td><strong>18-b)</strong> Les caigudes de tensió augmenten</td></tr>
+            <tr><td><a href="#ej-13">13</a></td><td>ExELE20250605 (05/06/2025)</td><td>Prob. 3</td><td>$P_{23}=12,99\ \text{W}$, $\eta=99,99\%$, $X_{cc}=16\ \Omega$, $U_2=399,919\ \text{kV}$</td></tr>
+            <tr><td><a href="#ej-14">14</a></td><td>ExELE20250630 (30/06/2025)</td><td>Preg. 5</td><td><strong>5-a)</strong> $I_T = 0$</td></tr>
+            <tr><td><a href="#ej-15">15</a></td><td>ExELE20250630 (30/06/2025)</td><td>Prob. 1</td><td>$U_2=358,21 / 390,37\ \text{V}$, $P_{\text{FV}}=162,318\ \text{kW}$</td></tr>
+            <tr><td><a href="#ej-16">16</a></td><td>ExELE20260119 (19/01/2026)</td><td>Prob. 1</td><td>$Y$ ($4\times 4$), $u_4=0,9114\ \text{pu}$, $\underline{z}_{th}=j0,1229$, $u_4'=0,9615\ \text{pu}$</td></tr>
+            <tr><td><a href="#ej-17">17</a></td><td>ExELE20260619 (19/06/2026)</td><td>Preg. 3</td><td><strong>3-a)</strong> Xarxa de distribució ($R/X=0,75$)</td></tr>
+            <tr><td><a href="#ej-18">18</a></td><td>ExELE20260619 (19/06/2026)</td><td>Prob. 2</td><td>$X_g=1,21\ \Omega$, $X_c=63,25\ \Omega$, $P_g=7,934 / 8,112\ \text{MW}$</td></tr>
+            <tr><td><a href="#ej-19">19</a></td><td>ExELE20260701 (01/07/2026)</td><td>Prob. 2</td><td>$X_g=6,05\ \Omega$, $I_{cc}=656,60\ \text{A}$, $\Delta$ ($PF=0,931$)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== EJERCICIO 1 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Red mallada de 6 buses con dos generadores ideales: MNA y Thévenin desde $H^{-1}$</h3>
+          <span class="problem-points">ExELE20200108 (08/01/2020) · Problema 4 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red trifásica de 6 buses alimentada desde los buses 1 y 2 ($U_{g1}=U_{g2}=1\ \text{kV}$, bus 2 retrasado $0,05^\circ$). Líneas $\underline{z}=1+j5\ \text{m}\Omega/\text{km}$ ($l_{13}=l_{23}=l_{56}=5\ \text{km}$, $l_{15}=40\ \text{km}$, $l_{24}=30\ \text{km}$, $l_{45}=15\ \text{km}$). Consumos: $S_3=0$, $P_4=200\ \text{kW}$ ($\cos\varphi=0,9\text{(i)}$), $S_5=250\ \text{kVA}$ ($\cos\varphi=0,95\text{(i)}$), $P_6=150\ \text{kW}$, $Q_6=25\ \text{kvar}$.</p>
+          <p><strong>a)</strong> Corriente $\underline{I}_{12}$ (0,25 pts). <strong>b)</strong> Corrientes de consumo con caídas nulas (0,25 pts). <strong>c)</strong> Ecuación matricial MNA (0,5 pts). <strong>d)</strong> Con $D_{13}$ y $D_{45}$ abiertos (se da $H^{-1}$ del subsistema $\{1,5,6\}$), $I_5=1\ \text{kA}$, $I_6=0$: hallar Thévenin en bus 6 (0,5 pts). <strong>e)</strong> Con $I_5=0$, corriente máxima $I_6$ ($\cos\varphi_6=1$) para $\Delta U=5\%$ respecto al bus 1 (0,5 pts).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Equivalente fase–neutro ($\underline{V}_1 = \frac{1000}{\sqrt{3}}\angle 0^\circ = 577,35\angle 0^\circ\ \text{V}$), MNA $8\times 8$ y extracción de Thévenin desde $H^{-1}$. Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $\underline{Z}_{13}+\underline{Z}_{23} = 0,01+j0,05\ \Omega \implies \underline{I}_{12} = \frac{\underline{V}_1 - \underline{V}_2}{0,01+j0,05} = 9,88\angle 11,28^\circ\ \text{A}$.</p>
+            <p><strong>b)</strong> $\underline{I}_3 = 0\ \text{A}$, $\underline{I}_4 = 128,30\angle -25,84^\circ\ \text{A}$, $\underline{I}_5 = 144,34\angle -18,19^\circ\ \text{A}$, $\underline{I}_6 = 87,80\angle -9,46^\circ\ \text{A}$.</p>
+            <p><strong>c)</strong> Admitancias $\underline{Y}_{13}=\underline{Y}_{23}=\underline{Y}_{56}=7,69-j38,46\ \text{S}$, $\underline{Y}_{15}=0,96-j4,81\ \text{S}$, $\underline{Y}_{24}=1,28-j6,41\ \text{S}$, $\underline{Y}_{45}=2,56-j12,82\ \text{S}$. Sistema ampliado $8\times 8$ con incógnitas $[\underline{V}_1\dots \underline{V}_6, \underline{I}_{g1}, \underline{I}_{g2}]^T$.</p>
+            <p><strong>d)</strong> $\underline{V}_{th} = -(0,04+j0,2)\cdot 1000 + 577,35 = 573,36\angle -20,42^\circ\ \text{V} \implies U_{th} = \sqrt{3}\cdot 573,36 = 993,09\ \text{V}$; $\underline{Z}_{th} = (H^{-1})_{33} = 0,045+j0,225\ \Omega$.</p>
+            <p><strong>e)</strong> Con $V_6 = 0,95 V_1 = 548,48\ \text{V}$: $(V_6 + R_{th} I_6)^2 + (X_{th} I_6)^2 = V_1^2 \implies 0,05265 I_6^2 + 49,363 I_6 - 32\,500 = 0 \implies I_6 = 446,11\ \text{A}$.</p>
+            <div class="final-answer"><strong>a)</strong> $9,88\angle 11,28^\circ\ \text{A}$ &nbsp;|&nbsp; <strong>d)</strong> $U_{th}=993,09\ \text{V}$, $\underline{Z}_{th}=0,045+j0,225\ \Omega$ &nbsp;|&nbsp; <strong>e)</strong> $I_6=446,11\ \text{A}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En e) $\cos\varphi_6=1$ implica que $\underline{I}_6$ está en fase con $\underline{V}_6$, no con $\underline{V}_1$. Además $U_{th} = \sqrt{3}\,V_{th}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 2 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Red mallada en anillo de 3 nudos: caída interna, rendimiento y sistema nodal $2\times 2$</h3>
+          <span class="problem-points">ExELE20220121 (21/01/2022) · Problema 4 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Anillo de 3 nudos ($\underline{Z}_{12}=0,05+j0,1\ \Omega$, $\underline{Z}_{13}=0,02+j0,1\ \Omega$, $\underline{Z}_{23}=0,01+j0,05\ \Omega$). <strong>a)</strong> Generador $24\ \text{kV}$, $5000\ \text{MVA}$, $\underline{I}_2=5\angle -36^\circ\ \text{kA}$, $\underline{I}_3=2,5\angle -16^\circ\ \text{kA}$: hallar $U_1$. <strong>b)</strong> Generador ideal $24\ \text{kV}$, $\underline{U}_2=23,5\angle -1,5^\circ\ \text{kV}$, $\underline{U}_3=23\angle -1^\circ\ \text{kV}$: pérdidas $P_{\text{loss}}$ y rendimiento $\eta$. <strong>c)</strong> Generador ideal $24\ \text{kV}$ con $\underline{I}_2, \underline{I}_3$ dados: caídas $\Delta u_{12}$ y $\Delta u_{13}$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Equivalente fase–neutro ($\underline{V}_g = 13,856\angle 0^\circ\ \text{kV}$), LCK global y sistema nodal $2\times 2$. Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $X_g = 24^2/5000 = 0,1152\ \Omega$, $\underline{I}_g = \underline{I}_2 + \underline{I}_3 = 6,448 - j3,628\ \text{kA} \implies \underline{V}_1 = 13\,856 - j0,1152(6448-j3628) = 13\,459,0\angle -3,16^\circ\ \text{V} \implies U_1 = 23,31\ \text{kV}$.</p>
+            <p><strong>b)</strong> $I_{12}=4,119\ \text{kA}$, $I_{13}=6,119\ \text{kA}$, $I_{23}=6,117\ \text{kA} \implies P_{\text{loss}} = 5,91\ \text{MW}$, $P_g = 305,83\ \text{MW} \implies \eta = 98,07\%$.</p>
+            <p><strong>c)</strong> Resolviendo el sistema $2\times 2$: $U_2 = 23,425\ \text{kV}$ ($\Delta u_{12} = 2,395\%$), $U_3 = 23,550\ \text{kV}$ ($\Delta u_{13} = 1,874\%$).</p>
+            <div class="final-answer"><strong>a)</strong> $U_1=23,31\ \text{kV}$ &nbsp;|&nbsp; <strong>b)</strong> $P_{\text{loss}}=5,91\ \text{MW}$, $\eta=98,07\%$ &nbsp;|&nbsp; <strong>c)</strong> $\Delta u_{12}=2,395\%$, $\Delta u_{13}=1,874\%$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En a) no hace falta resolver el anillo porque $\underline{I}_g = \underline{I}_2 + \underline{I}_3$ por LCK global.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 3 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Instalación monofásica de vivienda con simultaneidad y cargador de vehículo eléctrico</h3>
+          <span class="problem-points">ExELE20220614 (14/06/2022) · Problema 1 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Vivienda monofásica ($U_g=230\ \text{V}$, $S_{cc}=630\ \text{kVA}$, $r=1,5\ \text{m}\Omega/\text{m}$ ida y vuelta ya incluidas; $L_{12}=100\ \text{m}$, $L_{23}=50\ \text{m}$, $L_{24}=75\ \text{m}$). Cargas $P_3=4\ \text{kW}$ ($\cos\varphi=0,98$), $P_4=5\ \text{kW}$ ($\cos\varphi=0,9$), $f_s=0,75$. Impedancias $\underline{Z}_3=17+j3\ \Omega$, $\underline{Z}_4=11+j5\ \Omega$. Ampliación nocturna: cargador VE de $7,4\ \text{kW}$ ($\cos\varphi=1$) unido al nodo 2 por $30\ \text{m}$, con $\underline{I}_3=3\angle -15^\circ\ \text{A}$, $\underline{I}_4=4\angle -10^\circ\ \text{A}$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Circuito monofásico (sin $\sqrt{3}$), Boucherot con $f_s$, Thévenin y bicuadrada. Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $P = 0,75(4+5) = 6,75\ \text{kW}$, $Q = 2,4254\ \text{kvar}$, $S = 7,1725\ \text{kVA}$, $I = 31,18\ \text{A}$, $\cos\varphi = 0,941$.</p>
+            <p><strong>b)</strong> $X_g = 230^2/630\,000 = 0,084\ \Omega$, $R_{12}=0,15\ \Omega$, $R_{23}=0,075\ \Omega$, $R_{24}=0,1125\ \Omega$.</p>
+            <p><strong>c)</strong> $U_1=229,18\ \text{V}$, $U_2=224,74\ \text{V}$, $U_3=223,77\ \text{V}$, $U_4=222,85\ \text{V}$. Caídas respecto a $U_1$: $\Delta U_2=1,94\%$, $\Delta U_3=2,36\%$, $\Delta U_4=2,76\% \lt 5\%$ (cumple).</p>
+            <p><strong>d–e)</strong> Rama 2–5 de $30\ \text{m}$ ($R_{25}=0,045\ \Omega$). Thévenin en nodo 5: $U_{th}=228,85\ \text{V}$, $\underline{Z}_{th}=0,195+j0,084\ \Omega$.</p>
+            <p><strong>f)</strong> Bicuadrada en nodo 5: $U_5 = 222,34\ \text{V} \implies I = 7400/222,34 = 33,28\ \text{A}$, $U_2 = 222,34 + 0,045\cdot 33,28 = 223,84\ \text{V}$.</p>
+            <div class="final-answer"><strong>a)</strong> $I=31,18\ \text{A}$, $P=6,75\ \text{kW}$, $\cos\varphi=0,941$ &nbsp;|&nbsp; <strong>c)</strong> $\Delta U \le 2,76\% \lt 5\%$ &nbsp;|&nbsp; <strong>e)</strong> $U_{th}=228,85\ \text{V}$ &nbsp;|&nbsp; <strong>f)</strong> $I=33,28\ \text{A}$, $U_2=223,84\ \text{V}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Las caídas reglamentarias se miden respecto a $U_1 = 229,18\ \text{V}$ (punto de conexión), no respecto a $U_g = 230\ \text{V}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 4 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Elemento $W_1$ del vector de términos independientes en sistema nodal</h3>
+          <span class="problem-points">ExELE20230127 (27/01/2023) · Preg. 3</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>3.</strong> En el sistema nodal $2\times 2$ para la red trifásica de la Figura 1d (generador ideal $U_g$ en nudo 1, cargas $\underline{I}_2, \underline{I}_3$), ¿cuánto vale $W_1$?</p>
+          <ul><li>a) $\frac{\underline{U}_g}{\sqrt{3}\,\underline{Z}_{12}} - \underline{I}_2$</li><li>b) $\underline{I}_2$</li><li>c) $\frac{\underline{U}_g}{\underline{Z}_{12}}$</li><li>d) Cap de les anteriors</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> LCK en el nudo 2 en equivalente fase–neutro ($\underline{U}_{AN,1} = \underline{U}_g/\sqrt{3}$). Contrastado con el solucionario oficial: <strong>3-a)</strong>.</p>
+            <div class="eq-card">
+              $$\left(\frac{1}{\underline{Z}_{12}}+\frac{1}{\underline{Z}_{23}}\right)\underline{U}_{AN,2} - \frac{1}{\underline{Z}_{23}}\underline{U}_{AN,3} = \frac{\underline{U}_{AN,1}}{\underline{Z}_{12}} - \underline{I}_2 = \frac{\underline{U}_g}{\sqrt{3}\,\underline{Z}_{12}} - \underline{I}_2$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>a)</strong> $W_1 = \frac{\underline{U}_g}{\sqrt{3}\,\underline{Z}_{12}} - \underline{I}_2$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Olvidar $\sqrt{3}$ al pasar $U_g$ (línea) a fase–neutro.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 5 ==================== -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 5</span>
+          <h3>Tensión fase–neutro en barras de un generador real trifásico</h3>
+          <span class="problem-points">ExELE20230127 (27/01/2023) · Preg. 4</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>4.</strong> En la red radial de la Figura 1c (generador $U_g, S_g$, salidas con corrientes $\underline{I}_2, \underline{I}_3$), ¿cuánto vale la tensión fase–neutro $\underline{U}_{AN,1}$?</p>
+          <ul><li>a) $(\underline{Z}_{12}+\underline{Z}_{13}-j\frac{U_g^2}{S_g})(\underline{I}_2+\underline{I}_3)$</li><li>b) $\frac{U_g^2}{S_g}(\underline{I}_2+\underline{I}_3)$</li><li>c) $\frac{U_g}{\sqrt{3}} - j\frac{U_g^2}{S_g}(\underline{I}_2+\underline{I}_3)$</li><li>d) Cap de les anteriors</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Modelo de Thévenin del generador real ($X_g = U_g^2/S_g$, $\underline{E}_g = U_g/\sqrt{3}$). Contrastado con el solucionario oficial: <strong>4-c)</strong>.</p>
+            <div class="eq-card">
+              $$\underline{U}_{AN,1} = \frac{U_g}{\sqrt{3}} - jX_g(\underline{I}_2+\underline{I}_3) = \frac{U_g}{\sqrt{3}} - j\frac{U_g^2}{S_g}(\underline{I}_2+\underline{I}_3)$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>c)</strong> $\underline{U}_{AN,1} = \frac{U_g}{\sqrt{3}} - j\frac{U_g^2}{S_g}(\underline{I}_2+\underline{I}_3)$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Regla rápida:</strong> $X_g = U_g^2/S_g$ (con $U_g$ de línea, sin factor $3$) y $\underline{E}_g = U_g/\sqrt{3}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 6 ==================== -->
+      <section id="ej-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 6</span>
+          <h3>Red de transporte mallada de 400 kV: matriz de impedancias, Thévenin y nueva línea</h3>
+          <span class="problem-points">ExELE20230620 (20/06/2023) · Problema 1 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red de $400\ \text{kV}$ ($\underline{z}=0,1+j0,3\ \Omega/\text{km}$, $\underline{I}_2=360\angle -36,8^\circ\ \text{A}$, $\underline{I}_4=144\angle 0^\circ\ \text{A}$, $\underline{I}_5=336\angle -53,1^\circ\ \text{A}$) dada por $\underline{V} = \underline{z} M W$. <strong>a)</strong> Caída de tensión $\%$ entre nudos 1 y 3 (0,5 pts). <strong>b)</strong> Corriente $I_3$ de una carga de $100\ \text{MW}$ ($\cos\varphi=1$) en nudo 3 (0,75 pts). <strong>c)</strong> Pasos para añadir una línea 3–5 de longitud $l_{35}$ (0,75 pts).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Producto matricial directo, Thévenin en nudo 3 ($\underline{Z}_{th,3} = 142,24\,\underline{z}$) y modificación de $\underline{Y}$. Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $\underline{U}_{AN,3} = 214,66\angle -3,57^\circ\ \text{kV} \implies \Delta U(\%) = \frac{230,940 - 214,665}{230,940}\cdot 100 = 7,047\%$.</p>
+            <p><strong>b)</strong> $\underline{Z}_{th,3} = 14,224 + j42,672\ \Omega$, $V_{th,3} = 214,665\ \text{kV}$. Bicuadrada con $P_{3,1\phi} = 33,333\ \text{MW}$: $V_3 = 212,328\ \text{kV} \implies I_3 = \frac{100\cdot 10^6}{3\cdot 212\,328} = 156,989\ \text{A}$.</p>
+            <p><strong>c)</strong> Invertir $\underline{Z}$ para obtener $\underline{Y}_{\text{original}}$, sumar $\pm 1/(l_{35}\underline{z})$ en las posiciones $(3,3),(5,5),(3,5),(5,3)$ para formar $\underline{Y}_{\text{nova}}$, invertir $\underline{Y}_{\text{nova}}$ y multiplicar por $W$.</p>
+            <div class="final-answer"><strong>a)</strong> $\Delta U = 7,047\%$ &nbsp;|&nbsp; <strong>b)</strong> $I_3 = 156,989\ \text{A}$ &nbsp;|&nbsp; <strong>c)</strong> $\underline{Y}_{\text{nova}} = \underline{Z}^{-1} + \Delta\underline{Y}_{35}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En b) no dividir $P_3$ entre la tensión en vacío previa; hay que resolver la bicuadrada con $\underline{Z}_{th,3}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 7 ==================== -->
+      <section id="ej-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 7</span>
+          <h3>Red de 400 kV: rendimiento, carga vía transformador y Thévenin entre dos nudos</h3>
+          <span class="problem-points">ExELE20230704 (04/07/2023) · Problema 1 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Misma red de $400\ \text{kV}$ que el Ejercicio 6. <strong>a)</strong> Rendimiento $\eta$ de la red (0,5 pts). <strong>b)</strong> Carga $Y$ ($\underline{Z}_L=0,08+j0,06\ \Omega$) conectada al nudo 3 vía TR ($500\ \text{MVA}$, $400/6\ \text{kV}$, $\varepsilon_{cc}=5\%$): corriente $I_3$ en secundario (0,75 pts). <strong>c)</strong> Nueva línea 3–5 de $150\ \text{km}$: hallar $I_{35}$ sin recalcular la matriz nodal (0,75 pts).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Balance de potencias, impedancias referidas al primario y Thévenin entre dos nudos ($\underline{Z}_{th,35} = \underline{Z}_{33} + \underline{Z}_{55} - 2\underline{Z}_{35}$). Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $P_{\text{cargas}} = 425,51\ \text{MW}$, $P_g = 439,25\ \text{MW} \implies \eta = 96,89\%$.</p>
+            <p><strong>b)</strong> $X_{cc,1} = 16,00\ \Omega$, $\underline{Z}_L' = (400/6)^2(0,08+j0,06) = 355,56+j266,67\ \Omega \implies |\underline{Z}_{\text{tot}}| = 492,54\ \Omega \implies I_{3,\text{prim}} = 435,79\ \text{A} \implies I_{3,\text{sec}} = 29,05\ \text{kA}$.</p>
+            <p><strong>c)</strong> $|\underline{V}_{th,35}| = |\underline{U}_{AN,3}-\underline{U}_{AN,5}| = 9,608\ \text{kV}$, $\underline{Z}_{th,35} = (142,24+61,55-2\cdot 39,82)\underline{z} = 12,415+j37,245\ \Omega$, $\underline{Z}_{35,\text{línia}} = 15+j45\ \Omega \implies I_{35} = 110,83\ \text{A} \approx 110,62\ \text{A}$.</p>
+            <div class="final-answer"><strong>a)</strong> $\eta = 96,89\%$ &nbsp;|&nbsp; <strong>b)</strong> $I_3 = 29,05\ \text{kA}$ &nbsp;|&nbsp; <strong>c)</strong> $I_{35} = 110,62\ \text{A}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En c) no olvidar el término cruzado $-2\underline{Z}_{35}$ en $\underline{Z}_{th,35} = \underline{Z}_{33} + \underline{Z}_{55} - 2\underline{Z}_{35}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 8 ==================== -->
+      <section id="ej-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 8</span>
+          <h3>Tensión en un bus en vacío con generador real</h3>
+          <span class="problem-points">ExELE20240112 (12/01/2024) · Preg. 1</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>1.</strong> Red radial Circuit 1c ($U_g=400\ \text{V}$, $S_g=1\ \text{MVA}$) con $\underline{I}_2=125\angle -15^\circ\ \text{A}$ e $\underline{I}_3=0\ \text{A}$. ¿Cuál es la tensión $U_3$?</p>
+          <ul><li>a) $392,46\ \text{V}$</li><li>b) $395,30\ \text{V}$</li><li>c) $400\ \text{V}$</li><li>d) Cap de les anteriors</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Al ser $I_3=0$, $\underline{V}_3 = \underline{V}_1 = \underline{V}_g - jX_g\underline{I}_2$. Contrastado con el solucionario oficial: <strong>1-a)</strong>.</p>
+            <div class="eq-card">
+              $$X_g = \frac{400^2}{10^6} = 0,16\ \Omega, \qquad \underline{V}_3 = \frac{400}{\sqrt{3}} - j0,16(125\angle -15^\circ) = 225,764 - j19,319\ \text{V}$$
+              $$U_3 = \sqrt{3}\,|\underline{V}_3| = \sqrt{3}\cdot 226,589 = 392,46\ \text{V}$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>a)</strong> $U_3 = 392,46\ \text{V}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Responder $400\ \text{V}$ (c) olvidando la caída en $X_g$ provocada por $\underline{I}_2$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 9 ==================== -->
+      <section id="ej-9" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 9</span>
+          <h3>Corriente total suministrada por suma fasorial</h3>
+          <span class="problem-points">ExELE20240112 (12/01/2024) · Preg. 16</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>16.</strong> En la Figura 1c con $\underline{I}_2=125\angle -5^\circ\ \text{A}$ e $\underline{I}_3=75\angle -35^\circ\ \text{A}$, ¿cuál es la corriente total $I_{\text{red}}$?</p>
+          <ul><li>a) $200\ \text{A}$</li><li>b) $197,53\ \text{A}$</li><li>c) $193,61\ \text{A}$</li><li>d) Cap de les anteriors</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Suma fasorial por LCK. Contrastado con el solucionario oficial: <strong>16-c)</strong>.</p>
+            <div class="eq-card">
+              $$\underline{I}_{\text{red}} = 125\angle -5^\circ + 75\angle -35^\circ = 185,96 - j53,91 = 193,62\angle -16,17^\circ\ \text{A} \implies I_{\text{red}} \approx 193,61\ \text{A}$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>c)</strong> $193,61\ \text{A}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Sumar los módulos $125+75=200\ \text{A}$ (opción a).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 10 ==================== -->
+      <section id="ej-10" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 10</span>
+          <h3>Red de distribución en pu con transformador regulable: caídas, sobrecarga y toma</h3>
+          <span class="problem-points">ExELE20240112 (12/01/2024) · Problema 3 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red $35\ \text{kV}$ ideal + TR ($35/0,4\ \text{kV}$, $10\ \text{MVA}$, $\varepsilon_{cc}=7\%$, $W_{cc}=51,2\ \text{kW}$, $W_0=12,8\ \text{kW}$) + red descrita por $H^{-1}$ en $\text{pu}$ ($\underline{z}_{33}=0,075+j0,15$, $\underline{z}_{34}=0,0281+j0,0562$, $\underline{z}_{44}=0,034+j0,068\ \text{pu}$). Carga 3: $8\ \text{MW}$, $\cos\varphi=0,8\text{(i)}$; Carga 4: $5,6\ \text{MW}$, $\cos\varphi=0,96\text{(i)}$.</p>
+          <p><strong>a)</strong> Caídas $\Delta_{13}, \Delta_{14}$. <strong>b)</strong> $S_{\text{tr}}$ e índice de carga $c$. <strong>c)</strong> Carga 4 desconectada: $\underline{z}_{\text{eq}}$ en $\text{pu}$, $I_{\text{tr}}$ y $\eta$. <strong>d)</strong> Carga 3 desconectada: relación de transformación $U_{1n}/0,4\ \text{kV}$ para tensión nominal en carga 4 con $35,7\ \text{kV}$ en primario.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ ($S_B=10\ \text{MVA}$, $I_{B2}=14,434\ \text{kA}$). Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $\underline{i}_3 = 0,8-j0,6\ \text{pu}$, $\underline{i}_4 = 0,56-j0,1633\ \text{pu} \implies |\underline{v}_3|=0,8314\ \text{pu}$ ($\Delta_{13}=16,86\%$), $|\underline{v}_4|=0,9157\ \text{pu}$ ($\Delta_{14}=8,43\%$).</p>
+            <p><strong>b)</strong> $|\underline{i}_{\text{tr}}| = |\underline{i}_3+\underline{i}_4| = 1,5596\ \text{pu} \implies S_{\text{tr}} = 15,60\ \text{MVA}$, $c = 155,96\%$ (fuertemente sobrecargado).</p>
+            <p><strong>c)</strong> $\underline{z}_{\text{eq}} = \underline{z}_{cc}+\underline{z}_{33} = 0,080+j0,220\ \text{pu}$, $I_{\text{tr}} = 14,43\ \text{kA}$, $\eta = \frac{8000}{8000+801,2+12,8}\cdot 100 = 90,76\%$.</p>
+            <p><strong>d)</strong> $|\underline{u}_{\text{prim,pu}}| = |1+(\underline{z}_{cc}+\underline{z}_{44})\underline{i}_4| = 1,0468\ \text{pu} \implies U_{1n} = \frac{35,7}{1,0468} = 34,10\ \text{kV}$.</p>
+            <div class="final-answer"><strong>a)</strong> $16,86\% / 8,43\%$ &nbsp;|&nbsp; <strong>b)</strong> $c=155,96\%$ &nbsp;|&nbsp; <strong>c)</strong> $\underline{z}_{\text{eq}}=0,080+j0,220\ \text{pu}$, $I_{\text{tr}}=14,43\ \text{kA}$, $\eta=90,76\%$ &nbsp;|&nbsp; <strong>d)</strong> $U_{1n}=34,10\ \text{kV}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En c) el rendimiento del conjunto debe incluir tanto $P_{\text{Cu+red}}$ como las pérdidas en el hierro $W_0 = 12,8\ \text{kW}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 11 ==================== -->
+      <section id="ej-11" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 11</span>
+          <h3>Red mallada en pu de 5 buses con dos generadores: MNA y cortocircuito desde $H^{-1}$</h3>
+          <span class="problem-points">ExELE20240705 (05/07/2024) · Problema 2 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red mallada en $\text{pu}$ de 5 buses: $\underline{u}_{g1}=1\angle 0^\circ\ \text{pu}$, $\underline{u}_{g5}=1\angle -15^\circ\ \text{pu}$, $\underline{i}_2=1\angle -160^\circ\ \text{pu}$, $\underline{y}_{30}=j0,1\ \text{pu}$, $\underline{y}_{40}=j0,05\ \text{pu}$, $\underline{z}=0,001+j0,01\ \text{pu/km}$. <strong>a)</strong> Ecuación matricial MNA con $D_{24}$ abierto (0,5 pts). <strong>b)</strong> Con $D_{24}$ cerrado (se da $Z=H^{-1}$ $7\times 7$), calcular tensiones e indicar la menor (0,75 pts). <strong>c)</strong> Cortocircuito en bus 2: $i_{cc2}$ (0,75 pts).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> MNA $7\times 7$ con dos fuentes ideales y Thévenin directo desde $Z = H^{-1}$. Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> Sistema $7\times 7$ con incógnitas $[\underline{u}_1\dots\underline{u}_5, \underline{i}_{g1}, \underline{i}_{g5}]^T$, admitancias $\underline{y}_{30}$ y $\underline{y}_{40}$ en la diagonal de los buses 3 y 4, $\underline{y}_{24}=0$, y filas 6–7 imponiendo $\underline{u}_1=\underline{u}_{g1}$ y $\underline{u}_5=\underline{u}_{g5}$.</p>
+            <p><strong>b)</strong> Multiplicando $X = H^{-1}W$: $u_1=1\ \text{pu}$, $u_2=0,9698\ \text{pu}$ (menor tensión), $u_3=0,9939\ \text{pu}$, $u_4=0,9839\ \text{pu}$, $u_5=1\ \text{pu}$.</p>
+            <p><strong>c)</strong> $u_{th,2} = u_2 = 0,9698\ \text{pu}$, $\underline{z}_{th,2} = Z_{22} = 0,007+j0,073\ \text{pu}$ ($|\underline{z}_{th,2}| = 0,07333\ \text{pu}$) $\implies i_{cc2} = \frac{0,9698}{0,07333} = 13,2240\ \text{pu}$.</p>
+            <div class="final-answer"><strong>a)</strong> MNA $7\times 7$ &nbsp;|&nbsp; <strong>b)</strong> $u_{\min} = u_2 = 0,9698\ \text{pu}$ &nbsp;|&nbsp; <strong>c)</strong> $i_{cc2} = 13,2240\ \text{pu}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En el enunciado impreso falta la letra $j$ en el elemento $(4,2)$ de $H^{-1}$ (es $0,004+j0,036$ por simetría).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 12 ==================== -->
+      <section id="ej-12" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 12</span>
+          <h3>Efecto de aumentar la frecuencia en una línea de distribución inductiva</h3>
+          <span class="problem-points">ExELE20250605 (05/06/2025) · Preg. 18</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>18.</strong> Una línia de distribució té un comportament inductiu. Si s'augmenta la freqüència de la xarxa...</p>
+          <ul><li>a) la freqüència dels corrents no es veu afectada.</li><li>b) les caigudes de tensió augmenten.</li><li>c) com que la resistència no depèn de la freqüència, les pèrdues no es veuen afectades.</li><li>d) la freqüència sempre és $50\ \text{Hz}$.</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Dependencia $X_L = 2\pi f L \propto f$. Contrastado con el solucionario oficial: <strong>18-b)</strong>.</p>
+            <p>Al aumentar $f$, crece $X_L = 2\pi f L$, aumenta $|\underline{Z}_L|$ y por tanto las <strong>caídas de tensión aumentan</strong>.</p>
+            <div class="final-answer">Respuesta correcta: <strong>b)</strong> les caigudes de tensió augmenten.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Dudar con c): con la frecuencia aumenta el efecto pelicular ($R$ crece) y al aumentar la caída de tensión cambia también $I$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 13 ==================== -->
+      <section id="ej-13" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 13</span>
+          <h3>Anillo de transporte de 400 kV: MNA, pérdidas con ángulos pequeños y doble circuito</h3>
+          <span class="problem-points">ExELE20250605 (05/06/2025) · Problema 3 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Anillo de 4 buses a $400\ \text{kV}$ ($\underline{z}_l=0,002+j0,004\ \Omega/\text{km}$; $l_{12}=l_{34}=l_{14}=10\ \text{km}$, $l_{23}=15\ \text{km}$). <strong>a)</strong> Matriz MNA $5\times 5$. <strong>b)</strong> Con $\underline{U}_1=400\angle 0^\circ$, $\underline{U}_2=399,98\angle -0,0026^\circ$, $\underline{U}_3=399,98\angle -0,0028^\circ$, $\underline{U}_4=399,99\angle -0,0014^\circ\ \text{kV}$: pérdidas $P_{23}$, totales $P_l$ y rendimiento $\eta$. <strong>c–d)</strong> Red con $S_{cc}=10\,000\ \text{MVA}$, doble línea 1–2 en paralelo (1–4 y 2–3 abiertas) y $\underline{S}_2=5+j2\ \text{MVA}$: $X_{cc}$ y $U_2$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> MNA $5\times 5$, corrientes de rama y ecuación bicuadrada. Contrastado con el solucionario oficial.</p>
+            <p><strong>b)</strong> $I_{12}=367,15\ \text{A}$, $I_{23}=12,02\ \text{A}$, $I_{34}=185,34\ \text{A}$, $I_{14}=185,17\ \text{A} \implies P_{23} = 3\cdot 0,03\cdot 12,02^2 = 12,99\ \text{W}$, $P_l = 11,22\ \text{kW}$, $P_g = 343,27\ \text{MW} \implies \eta = 99,99\%$.</p>
+            <p><strong>c)</strong> $X_{cc} = 400^2/10\,000 = 16\ \Omega$ ($\underline{Z}_{\text{red}} = j16\ \Omega$).</p>
+            <p><strong>d)</strong> $\underline{Z}_{\text{tot}} = j16 + \underline{Z}_{12}/2 = 0,01 + j16,02\ \Omega$. Bicuadrada: $U_2^4 - 159\,935,82 U_2^2 + 7442,6 = 0 \implies U_2 = 399,919\ \text{kV}$.</p>
+            <div class="final-answer"><strong>b)</strong> $P_{23}=12,99\ \text{W}$, $P_l=11,22\ \text{kW}$, $\eta=99,99\%$ &nbsp;|&nbsp; <strong>c)</strong> $X_{cc}=16\ \Omega$ &nbsp;|&nbsp; <strong>d)</strong> $U_2=399,919\ \text{kV}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> No redondear valores intermedios en b) al restar tensiones con ángulos de $0,0002^\circ$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 14 ==================== -->
+      <section id="ej-14" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 14</span>
+          <h3>Resonancia paralelo entre una bobina y un condensador ideales</h3>
+          <span class="problem-points">ExELE20250630 (30/06/2025) · Preg. 5</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>5.</strong> Una bobina y un condensador ideales alimentados independientemente a tensión $U$ consumen el mismo valor eficaz $I$. Si se conectan en paralelo a la misma tensión $U$, ¿cuál es $I_T$?</p>
+          <ul><li>a) $I_T = 0$</li><li>b) $I_T = 0,5I$</li><li>c) $I_T = I$</li><li>d) $I_T = 2I$</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Suma fasorial por LCK. Contrastado con el solucionario oficial: <strong>5-a)</strong>.</p>
+            <div class="eq-card">
+              $$\underline{I}_T = \underline{I}_L + \underline{I}_C = -jI + jI = 0 \implies I_T = 0\ \text{A}$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>a)</strong> $I_T = 0$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Sumar módulos ($2I$, opción d) ignorando el desfase de $180^\circ$ entre $\underline{I}_L$ e $\underline{I}_C$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 15 ==================== -->
+      <section id="ej-15" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 15</span>
+          <h3>Red radial de BT con instalación fotovoltaica de autoconsumo y límites de tensión</h3>
+          <span class="problem-points">ExELE20250630 (30/06/2025) · Problema 1 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red radial de $400\ \text{V}$, $S_{cc}=25\ \text{MVA}$, cables $\underline{z}_l=0,01+j0,02\ \Omega/\text{km}$ ($L_{01}=5\ \text{km}$, $L_{12}=3\ \text{km}$), $\underline{I}_1=100-j50\ \text{A}$, $\underline{I}_2=150-j25\ \text{A}$. Límites de tensión: $\pm 10\%$ ($360\text{–}440\ \text{V}$). FV en bus 2: $500\ \text{kW}$, $\cos\varphi=1$.</p>
+          <p><strong>a)</strong> $U_2$ sin FV y límites. <strong>b)</strong> Thévenin en bus 2. <strong>c)</strong> $U_2$ inyectando $500\ \text{kW}$. <strong>d)</strong> Potencia inyectada $P_{\text{FV}}$ si $U_2=385\ \text{V}$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Caída radial, Thévenin en bus 2 y ecuación tensión–potencia inyectada. Contrastado con el solucionario oficial.</p>
+            <p><strong>a–b)</strong> $X_{cc}=0,0064\ \Omega$, $U_2 = U_{th} = 358,209\ \text{V} \lt 360\ \text{V}$ (no cumple); $\underline{Z}_{th} = 0,08 + j0,1664\ \Omega$.</p>
+            <p><strong>c)</strong> Bicuadrada con $P_{\text{FV}}=500\ \text{kW}$: $U_2 = 390,371\ \text{V}$ (sí cumple $360\text{–}440\ \text{V}$).</p>
+            <p><strong>d)</strong> Cuadrática en $P_{\text{FV}}$ para $U_2=385\ \text{V}$: raíces $162,318\ \text{kW}$ y $533,391\ \text{kW}$. Se elige $P_{\text{FV}} = 162,318\ \text{kW}$ (la mayor supera $500\ \text{kW}$).</p>
+            <div class="final-answer"><strong>a–b)</strong> $U_{th}=358,21\ \text{V}$ (no cumple), $\underline{Z}_{th}=0,08+j0,1664\ \Omega$ &nbsp;|&nbsp; <strong>c)</strong> $U_2=390,37\ \text{V}$ (cumple) &nbsp;|&nbsp; <strong>d)</strong> $P_{\text{FV}}=162,318\ \text{kW}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> La FV <em>inyecta</em> potencia ($P_{\text{cons}} = -P_{\text{FV}} \lt 0$), lo que cambia el signo del término lineal y eleva $U_2$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 16 ==================== -->
+      <section id="ej-16" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 16</span>
+          <h3>Red reactiva de 4 barras en pu con parque eólico tras reactancia serie</h3>
+          <span class="problem-points">ExELE20260119 (19/01/2026) · Problema 1 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red reactiva en $\text{pu}$ de 4 barras: generadores $(\underline{u}_1=1\angle 0^\circ, \underline{z}_1=j0,1111)$ y $(\underline{u}_3=1,05\angle 10^\circ, \underline{z}_3=j0,1333)$; cargas $\underline{i}_2=0,5\angle -40^\circ$, $\underline{i}_4=0,8\angle -60^\circ\ \text{pu}$. <strong>a)</strong> Matriz $Y$ ($4\times 4$). <strong>b)</strong> Tensiones con $Z=Y^{-1}$ y barra más baja. <strong>c)</strong> Thévenin en dicha barra. <strong>d)</strong> Nueva tensión al conectar parque eólico $\underline{s}_x=0,5+j0,5\ \text{pu}$ tras reactancia $\underline{z}_x=j0,2\ \text{pu}$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Equivalentes Norton para $Y$ ($4\times 4$), Thévenin en barra 4 y bicuadrada en $u_x$. Contrastado con el solucionario oficial.</p>
+            <p><strong>a–b)</strong> $u_1=0,9514$, $u_2=0,9319$, $u_3=0,9596$, $u_4=0,9114\ \text{pu}$ (menor: barra 4).</p>
+            <p><strong>c)</strong> $u_{th,4} = 0,9114\ \text{pu}$, $\underline{z}_{th,4} = Z_{44} = j0,1229\ \text{pu}$.</p>
+            <p><strong>d)</strong> $X_{\text{tot}} = 0,1229 + 0,2 = 0,3229\ \text{pu} \implies u_x = 1,05185\ \text{pu}$, $\underline{i}_x = 0,47535 - j0,47535\ \text{pu} \implies u_4 = |u_x - j0,2\underline{i}_x| = 0,9615\ \text{pu}$.</p>
+            <div class="final-answer"><strong>b)</strong> $u_4=0,9114\ \text{pu}$ &nbsp;|&nbsp; <strong>c)</strong> $\underline{z}_{th,4}=j0,1229\ \text{pu}$ &nbsp;|&nbsp; <strong>d)</strong> $u_4=0,9615\ \text{pu}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> $\underline{s}_x$ se inyecta <em>detrás</em> de $\underline{z}_x = j0,2\ \text{pu}$; hay que hallar $u_x$ con $X_{\text{tot}} = 0,3229\ \text{pu}$ y luego restar la caída en $\underline{z}_x$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 17 ==================== -->
+      <section id="ej-17" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 17</span>
+          <h3>Identificación del tipo de red según la relación $R/X$</h3>
+          <span class="problem-points">ExELE20260619 (19/06/2026) · Preg. 3</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>3.</strong> La impedància equivalent d'una xarxa entre dos busos és $0,03 + j0,04\ \Omega$. Quina conclusió es pot determinar?</p>
+          <ul><li>a) Es tracta d'una xarxa de distribució.</li><li>b) Es tracta d'una xarxa de transport.</li><li>c) Es tracta d'un punt de consum aïllat.</li><li>d) No es pot determinar.</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Criterio de relación $R/X$. Contrastado con el solucionario oficial: <strong>3-a)</strong>.</p>
+            <div class="eq-card">
+              $$\frac{R}{X} = \frac{0,03}{0,04} = 0,75 \sim 1 \implies \text{Red de distribución}$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>a)</strong> Es tracta d'una xarxa de distribució.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Criterio:</strong> Redes de distribución tienen $R \sim X$; redes de transporte de alta tensión tienen $X \gg R$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 18 ==================== -->
+      <section id="ej-18" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 18</span>
+          <h3>Red radial de 11 kV: compensación en estrella, MNA $5\times 5$ y recálculo iterativo</h3>
+          <span class="problem-points">ExELE20260619 (19/06/2026) · Problema 2 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red $11\ \text{kV}$, $100\ \text{MVA}$; líneas $\underline{Z}_{12}=\underline{Z}_{23}=0,084+j0,477\ \Omega$; cargas $S_1=1\ \text{MVA}$, $S_2=2\ \text{MVA}$ (+ $\underline{I}_2=200\angle -30^\circ\ \text{A}$), $S_3=2\ \text{MVA}$ (todas $\cos\varphi=0,8\text{(i)}$), $\underline{Z}_3=120\angle 45^\circ\ \Omega$ y condensadores $X_c$ en estrella en bus 3.</p>
+          <p><strong>a)</strong> Thévenin de la red. <strong>b)</strong> $X_c$ para $\cos\varphi=1$ en bus 3. <strong>c)</strong> Corrientes sin caídas. <strong>d)</strong> MNA $5\times 5$. <strong>e)</strong> Tensiones y corrientes recalculadas con $H^{-1}$. <strong>f)</strong> $P_g, Q_g$ suministradas.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Equivalente fase–neutro ($\underline{V}_0 = 6350,85\angle 0^\circ\ \text{V}$), MNA $5\times 5$ y recálculo de corrientes. Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $U_g=11\ \text{kV}$, $X_g = 11^2/100 = 1,210\ \Omega$.</p>
+            <p><strong>b)</strong> $Q_{3,\text{tot}} = 1,200 + 0,7130 = 1,9130\ \text{Mvar} \implies X_c = \frac{11^2}{1,9130} = 63,251\ \Omega$.</p>
+            <p><strong>c)</strong> $\underline{I}_{S1} = 52,486\angle -36,87^\circ\ \text{A}$, $\underline{I}_{S2} = \underline{I}_{S3} = 104,973\angle -36,87^\circ\ \text{A}$.</p>
+            <p><strong>e)</strong> $U_1=10,613\ \text{kV}$, $U_2=10,445\ \text{kV}$, $U_3=10,433\ \text{kV}$. Corrientes recalculadas: $I_1=54,400\ \text{A}$, $I_2^{\text{tot}}=308,605\ \text{A}$, $I_3^{\text{tot}}=124,215\ \text{A}$.</p>
+            <p><strong>f)</strong> Opción 1 (corrientes recalculadas): $P_g=7,934\ \text{MW}$, $Q_g=4,459\ \text{Mvar}$. Opción 2 ($-\underline{I}_{g,\text{nodal}}$): $P_g=8,112\ \text{MW}$, $Q_g=3,859\ \text{Mvar}$.</p>
+            <div class="final-answer"><strong>a)</strong> $X_g=1,21\ \Omega$ &nbsp;|&nbsp; <strong>b)</strong> $X_c=63,25\ \Omega$ &nbsp;|&nbsp; <strong>f)</strong> $P_g=7,934\ \text{MW}$ (o $8,112\ \text{MW}$).</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En e) no olvidar incluir las corrientes de $\underline{Z}_3$ y $-jX_c$ al recalcular $I_3^{\text{tot}}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 19 ==================== -->
+      <section id="ej-19" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 19</span>
+          <h3>Red radial de 11 kV con Norton, cortocircuito, condensadores en $\Delta$ vs $Y$ y limitador FCL</h3>
+          <span class="problem-points">ExELE20260701 (01/07/2026) · Problema 2 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red $11\ \text{kV}$, $50\ \text{Hz}$, $20\ \text{MVA}$; líneas $\underline{Z}_{12}=\underline{Z}_{23}=0,315+j1,787\ \Omega$; cargas $\underline{Z}_1$ ($200\ \text{kVA}$, $\cos\varphi=0,8\text{(i)}$), $\underline{I}_2$ ($300\ \text{kVA}$, $\cos\varphi=0,4\text{(i)}$), $\underline{Z}_3$ ($200\ \text{kVA}$, $\cos\varphi=0,9\text{(i)}$). <strong>a)</strong> Norton de la red. <strong>b)</strong> $U_1, U_2, U_3$ con $I_2=0$. <strong>c)</strong> Cortocircuito en bus 3 ($\underline{Z}_3=40\ \text{m}\Omega$): $I_{12}=I_{23}$. <strong>d)</strong> 3 condensadores de $2\ \mu\text{F}$ ($R_s=0,01\ \Omega$) en $Y$ o $\Delta$ para bus 2. <strong>e)</strong> MNA $5\times 5$ con limitador serie $\underline{U}_{\text{FCL}}$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Equivalente Norton, divisor de tensión, comparación $Q_\Delta = 3 Q_Y$ y MNA $5\times 5$. Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $X_g = 11^2/20 = 6,050\ \Omega$, $\underline{I}_g = \frac{11\,000/\sqrt{3}}{j6,050} = 1,050\angle -90^\circ\ \text{kA}$.</p>
+            <p><strong>b)</strong> $\underline{Z}_1=484+j363\ \Omega$, $\underline{Z}_3=544,5+j263,7\ \Omega \implies U_1=10,885\ \text{kV}$, $U_2=10,866\ \text{kV}$, $U_3=10,847\ \text{kV}$.</p>
+            <p><strong>c)</strong> Con $\underline{Z}_3=0,04\ \Omega$: $|\underline{V}_{1,cc}| = 2387,6\ \text{V}$, $|\underline{Z}_{13,cc}| = 3,636\ \Omega \implies I_{12}=I_{23}=656,598\ \text{A}$.</p>
+            <p><strong>d)</strong> $P_2=120\ \text{kW}$, $Q_2=274,955\ \text{kvar}$; $Q_Y = -76,027\ \text{kvar}$, $Q_\Delta = 3 Q_Y = -228,080\ \text{kvar}$. Mejor en <strong>triángulo ($\Delta$)</strong>: $Q_{\text{nuevo}} = 46,875\ \text{kvar} \implies PF = 0,931$.</p>
+            <p><strong>e)</strong> Matriz MNA $5\times 5$ con incógnitas $[\underline{V}_g, \underline{V}_1, \underline{V}_2, \underline{V}_3, \underline{I}_{\text{FCL}}]^T$ cuya 5.ª fila impone $\underline{V}_g - \underline{V}_1 = \underline{U}_{\text{FCL}}$.</p>
+            <div class="final-answer"><strong>a)</strong> $X_g=6,05\ \Omega$, $\underline{I}_g=1,05\angle -90^\circ\ \text{kA}$ &nbsp;|&nbsp; <strong>b)</strong> $10,885 / 10,866 / 10,847\ \text{kV}$ &nbsp;|&nbsp; <strong>c)</strong> $I_{cc}=656,60\ \text{A}$ &nbsp;|&nbsp; <strong>d)</strong> Triángulo ($\Delta$), $PF=0,931$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En d) conectar en $\Delta$ da el triple de reactiva que en $Y$ ($Q_\Delta = 3 Q_Y$), logrando $PF = 0,931$ sin sobrecompensar.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
