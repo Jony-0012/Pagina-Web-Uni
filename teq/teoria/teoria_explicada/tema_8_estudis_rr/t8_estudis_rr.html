@@ -4,591 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tema 8 · Estudis de Repetibilitat i Reproducibilitat (R&amp;R) — TEQ (UPC)</title>
-
-  <!-- Tipografia editorial -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- KaTeX per a equacions intuïtives -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
-
-  <style>
-    :root {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --navy: #0f172a;
-
-      /* Paleta de caixes visuals */
-      --teal-bg: #f0fdfa;   --teal-bd: #0f766e;   --teal-tx: #115e59;
-      --violet-bg: #f5f3ff; --violet-bd: #6d28d9; --violet-tx: #4c1d95;
-      --blue-bg: #eff6ff;   --blue-bd: #2563eb;   --blue-tx: #1e40af;
-      --amber-bg: #fffbeb;  --amber-bd: #d97706;  --amber-tx: #92400e;
-      --red-bg: #fef2f2;    --red-bd: #dc2626;    --red-tx: #991b1b;
-      --green-bg: #ecfdf5;  --green-bd: #059669;  --green-tx: #065f46;
-
-      --sidebar-w: 270px;
-      --radius: 10px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 15.5px;
-      line-height: 1.68;
-      color: var(--text-main);
-      background: var(--bg-page);
-    }
-
-    code, .mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88em;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 0.12em 0.38em;
-      border-radius: 5px;
-    }
-
-    /* Layout amb barra lateral fixa */
-    .layout {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    nav.toc {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: var(--sidebar-w);
-      height: 100vh;
-      overflow-y: auto;
-      background: #0f172a;
-      color: #cbd5e1;
-      padding: 24px 18px 32px;
-      border-right: 1px solid #1e293b;
-      z-index: 50;
-    }
-
-    .toc-brand {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #38bdf8;
-      margin-bottom: 6px;
-    }
-
-    .toc-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.35;
-      margin: 0 0 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .toc ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .toc li { margin-bottom: 4px; }
-
-    .toc a {
-      display: block;
-      padding: 6px 10px;
-      border-radius: 6px;
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 13px;
-      line-height: 1.35;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .toc a:hover {
-      background: #1e293b;
-      color: #ffffff;
-    }
-
-    .toc .toc-sub {
-      padding-left: 20px;
-      font-size: 12.2px;
-      color: #94a3b8;
-    }
-
-    .toc-footer {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid #1e293b;
-      font-size: 11.5px;
-      color: #64748b;
-    }
-
-    main.content {
-      margin-left: var(--sidebar-w);
-      flex: 1;
-      max-width: 960px;
-      padding: 36px 46px 72px;
-    }
-
-    /* Capçalera editorial */
-    header.hero {
-      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 32px 36px;
-      margin-bottom: 34px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-    }
-
-    .hero-kicker {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    header.hero h1 {
-      margin: 0 0 10px;
-      font-size: 29px;
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    header.hero p.lead {
-      margin: 0 0 18px;
-      font-size: 15.5px;
-      color: #e2e8f0;
-      max-width: 72ch;
-    }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .hero-pill {
-      font-size: 12px;
-      font-weight: 600;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 4px 10px;
-      border-radius: 6px;
-      color: #f1f5f9;
-    }
-
-    /* Jerarquia de títols */
-    section.chapter {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 32px;
-      margin-bottom: 26px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.015em;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sec-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: #0f766e;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    h3 {
-      margin: 22px 0 8px;
-      font-size: 17px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    p { margin: 0 0 12px; }
-    ul, ol { margin: 0 0 14px; padding-left: 22px; }
-    li { margin-bottom: 6px; }
-
-    /* Bloc d'equació intuïtiva */
-    .eq-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid #0f766e;
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin: 16px 0;
-      text-align: center;
-    }
-
-    .eq-caption {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 6px;
-      text-align: left;
-    }
-
-    /* Les 5 caixes visuals diferenciades */
-    .callout {
-      border-radius: var(--radius);
-      padding: 15px 18px;
-      margin: 18px 0;
-      border-left: 4px solid;
-      border-top: 1px solid rgba(0, 0, 0, 0.04);
-      border-right: 1px solid rgba(0, 0, 0, 0.04);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
-    }
-
-    .callout-title {
-      font-weight: 700;
-      font-size: 14.5px;
-      margin: 0 0 7px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
-
-    .callout.quan    { background: var(--teal-bg);   border-left-color: var(--teal-bd); }
-    .callout.quan .callout-title    { color: var(--teal-tx); }
-
-    .callout.llegir  { background: var(--violet-bg); border-left-color: var(--violet-bd); }
-    .callout.llegir .callout-title  { color: var(--violet-tx); }
-
-    .callout.real    { background: var(--blue-bg);   border-left-color: var(--blue-bd); }
-    .callout.real .callout-title    { color: var(--blue-tx); }
-
-    .callout.error   { background: var(--red-bg);    border-left-color: var(--red-bd); }
-    .callout.error .callout-title   { color: var(--red-tx); }
-
-    .callout.mes     { background: var(--green-bg);  border-left-color: var(--green-bd); }
-    .callout.mes .callout-title     { color: var(--green-tx); }
-
-    /* Figures i SVGs */
-    figure {
-      margin: 20px 0;
-      padding: 14px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      text-align: center;
-    }
-
-    figure img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      border-radius: 6px;
-    }
-
-    figure svg {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-
-    figcaption {
-      margin-top: 10px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text-muted);
-      text-align: left;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
-    }
-
-    figcaption strong { color: var(--navy); }
-
-    /* Taules comparatives */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0;
-      font-size: 13.8px;
-      background: #ffffff;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    thead th {
-      background: #0f172a;
-      color: #ffffff;
-      font-weight: 600;
-      text-align: left;
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-
-    tbody td {
-      padding: 9px 12px;
-      border-top: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    tbody tr:nth-child(even) { background: #f8fafc; }
-
-    .num {
-      text-align: right;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .badge-green  { background: #dcfce7; color: #166534; }
-    .badge-amber  { background: #fef3c7; color: #92400e; }
-    .badge-red    { background: #fee2e2; color: #991b1b; }
-    .badge-blue   { background: #dbeafe; color: #1e40af; }
-
-    /* Graella de targetes */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin: 14px 0;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 14px 0;
-    }
-
-    .mini-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 13px 15px;
-    }
-
-    .mini-card h4 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .mini-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    /* Mini-casos "Posa a prova el teu criteri" */
-    .quiz-block {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 2px dashed #cbd5e1;
-    }
-
-    .quiz-header {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    details.case-check {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 12px 15px;
-      margin-bottom: 10px;
-    }
-
-    details.case-check summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14.2px;
-      color: #0f172a;
-      list-style: none;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    details.case-check summary::before {
-      content: "▸";
-      color: #0f766e;
-      font-weight: 800;
-      transition: transform 0.15s;
-      margin-top: 1px;
-    }
-
-    details.case-check[open] summary::before {
-      transform: rotate(90deg);
-    }
-
-    .case-answer {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 14px;
-      color: #334155;
-    }
-
-    /* Mapa de decisió final (1 pàgina en PDF) */
-    section.decision-map {
-      background: #ffffff;
-      border: 2px solid #0f766e;
-      border-radius: 14px;
-      padding: 24px 26px;
-      margin-top: 30px;
-    }
-
-    section.decision-map h2 {
-      border-bottom-color: #99f6e4;
-      margin-bottom: 12px;
-      font-size: 20px;
-    }
-
-    /* Responsive pantalla petita */
-    @media (max-width: 960px) {
-      nav.toc { display: none; }
-      main.content { margin-left: 0; padding: 20px 18px 48px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
-
-    /* ============================================================
-       REGLES ESTRICTES D'@media print (EXPORTACIÓ A PDF A4)
-       ============================================================ */
-    @page {
-      size: A4;
-      margin: 16mm 15mm;
-    }
-
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      body {
-        background: #ffffff !important;
-        font-size: 10.2pt;
-        line-height: 1.5;
-      }
-
-      nav.toc { display: none !important; }
-
-      main.content {
-        margin-left: 0 !important;
-        max-width: 100% !important;
-        padding: 0 !important;
-      }
-
-      header.hero {
-        padding: 20px 24px;
-        margin-bottom: 18px;
-        box-shadow: none;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      header.hero h1 { font-size: 21pt; }
-      header.hero p.lead { font-size: 10.5pt; }
-
-      section.chapter {
-        border: 1px solid #cbd5e1;
-        box-shadow: none;
-        padding: 16px 18px;
-        margin-bottom: 14px;
-      }
-
-      h1, h2, h3, h4 {
-        break-after: avoid;
-        page-break-after: avoid;
-      }
-
-      .callout, figure, .eq-box, .mini-card, details.case-check, table {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      figure {
-        padding: 10px;
-        margin: 12px 0;
-      }
-
-      figure img {
-        max-height: 118mm;
-        width: auto;
-      }
-
-      section.decision-map {
-        break-before: page;
-        page-break-before: always;
-        padding: 16px 18px;
-        margin-top: 0;
-      }
-
-      section.decision-map table {
-        font-size: 8.8pt;
-        margin: 8px 0;
-      }
-
-      section.decision-map td, section.decision-map th {
-        padding: 5px 7px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
 </head>
-<body>
+<body data-asignatura="teq">
 <div class="layout">
 
   <!-- BARRA LATERAL D'ÍNDEX (TOC) -->
-  <nav class="toc" aria-label="Índex del tema">
-    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
-    <h1 class="toc-title">Tema 8 · Estudis de Repetibilitat i Reproducibilitat (R&amp;R)</h1>
-    <ul>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TEQ · UPC · Manual Aplicat</span>
+      <h2>Tema 8 · Estudis de Repetibilitat i Reproducibilitat (R&amp;R)</h2>
+      <p>Manual orientat a criteri d'enginyeria, lectura visual de resultats i aplicació real.</p>
+    </div>
+
+    <ul class="toc-list">
       <li><a href="#sec-1">1. Per què validar un sistema de mesura?</a></li>
       <li><a class="toc-sub" href="#sec-1-descomp">Descomposició de la variabilitat</a></li>
       <li><a class="toc-sub" href="#sec-1-riscos">Risc de falsos acceptats i rebutjats</a></li>
@@ -613,19 +43,21 @@
 
       <li><a href="#sec-6">6. Mapa de decisió (1 pàgina)</a></li>
     </ul>
-    <div class="toc-footer">
-      Manual orientat a criteri d'enginyeria, lectura visual de resultats i aplicació real.
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
     </div>
-  </nav>
+  </aside>
 
   <!-- CONTINGUT PRINCIPAL -->
-  <main class="content">
+  <main class="main">
+    <article class="paper">
 
     <!-- PORTADA / HERO -->
-    <header class="hero">
-      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 8</div>
+    <header class="doc-header">
+      <div class="doc-kicker"><span class="badge">Tècniques Estadístiques per a la Qualitat · Tema 8</span><span class="badge badge-slate">ETSEIB — UPC</span></div>
       <h1>Estudis de Repetibilitat i Reproducibilitat (R&amp;R)</h1>
-      <p class="lead">
+      <p class="doc-subtitle">
         Abans d'analitzar un procés, ajustar una màquina o rebutjar un lot, un enginyer sempre fa la mateixa pregunta:
         <strong>«Aquestes dades reflecteixen la realitat de les peces o el soroll de la meva manera de mesurar?»</strong>
         Aquest tema t'ensenya a auditar i diagnosticar qualsevol sistema de mesura amb ull clínic.
@@ -641,8 +73,8 @@
     <!-- ============================================================
          SECCIÓ 1
          ============================================================ -->
-    <section class="chapter" id="sec-1">
-      <h2><span class="sec-num">1</span> Per què cal validar un sistema de mesura abans de decidir?</h2>
+    <section id="sec-1">
+      <h2 class="sec-title"><span class="sec-num">1</span> Per què cal validar un sistema de mesura abans de decidir?</h2>
 
       <p>
         Les dades són la matèria primera de qualsevol decisió en enginyeria. Si prenem decisions de fabricació, control
@@ -664,10 +96,10 @@
         sempre hi ha una part afegida pel propi sistema de mesura.
       </p>
 
-      <div class="eq-box">
+      <div class="eq-card">
         $$\sigma^2_{\text{Total observada}} \;=\; \sigma^2_{\text{Entre peces}} \;+\; \sigma^2_{\text{Sistema de mesura}}$$
         $$\sigma^2_{\text{Sistema de mesura}} \;=\; \sigma^2_{\text{Repetibilitat}} \;+\; \sigma^2_{\text{Reproducibilitat}}$$
-        <div class="eq-caption">
+        <div class="eq-label">
           <strong>Intuïció clau:</strong> les fonts de variabilitat independents se sumen en <em>variàncies</em> ($\sigma^2$).
           Com més gran sigui $\sigma^2_{\text{Sistema de mesura}}$, més «borrosa» veurem la realitat del procés productiu.
         </div>
@@ -743,8 +175,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout quan">
-        <div class="callout-title">🧭 Quan i per què fer-ho servir?</div>
+      <div class="box box-physics">
+        <div class="box-title">🧭 Quan i per què fer-ho servir?</div>
         <p>
           Fes sempre un estudi R&amp;R quan <strong>introdueixes un instrument nou</strong>, quan <strong>s'incorpora un
           operari o un nou mètode d'inspecció</strong>, després d'una <strong>reparació o canvi d'ubicació</strong> de l'equip,
@@ -753,8 +185,8 @@
         </p>
       </div>
 
-      <div class="callout mes">
-        <div class="callout-title">💡 Per anar més enllà — Zones de guarda (ISO 14253-1)</div>
+      <div class="box box-exam">
+        <div class="box-title">💡 Per anar més enllà — Zones de guarda (ISO 14253-1)</div>
         <p>
           En metrologia industrial avançada, quan la incertesa de mesura no és negligible respecte a la tolerància,
           no es pot acceptar una peça només perquè la lectura caigui a una micra del límit. La norma <strong>ISO 14253-1</strong>
@@ -768,8 +200,8 @@
     <!-- ============================================================
          SECCIÓ 2
          ============================================================ -->
-    <section class="chapter" id="sec-2">
-      <h2><span class="sec-num">2</span> Conceptes clau d'un sistema de mesura</h2>
+    <section id="sec-2">
+      <h2 class="sec-title"><span class="sec-num">2</span> Conceptes clau d'un sistema de mesura</h2>
 
       <h3 id="sec-2-dianes">Exactitud, precisió i biaix: per què no són sinònims?</h3>
 
@@ -793,8 +225,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout error">
-        <div class="callout-title">🚨 Errors habituals i trampes estadístiques</div>
+      <div class="box box-error">
+        <div class="box-title">🚨 Errors habituals i trampes estadístiques</div>
         <p>
           <strong>Creure que «calibrat» vol dir «fiable»:</strong> tenir el certificat de calibració al dia només garanteix
           que el <em>biaix</em> és petit quan un tècnic expert mesura un patró ideal al laboratori. No garanteix en absolut que
@@ -849,11 +281,11 @@
 
       <!-- Mini-casos Bloc 1-2 -->
       <div class="quiz-block">
-        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <h4>🎯 Posa a prova el teu criteri</h4>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 1 · Un peu de rei digital llegeix fins a 0,01 mm, però ha de controlar una cota amb tolerància de ±0,02 mm (amplada total 0,04 mm). Cal fer un estudi R&amp;R?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>No encara — falla la resolució.</strong> L'amplada total de la tolerància és de <code>0,04 mm</code> i el peu de rei
             només té 4 increments dins de tota la tolerància (incompleix de lluny la regla del 10:1, que exigiria una resolució de
             <code>0,004 mm</code> o millor, com un micròmetre de mil·lèsimes). Si fas l'R&amp;R amb aquest peu de rei, obtindràs dades
@@ -861,9 +293,9 @@
           </div>
         </details>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 2 · Dos bàscules noves pesen un patró de 100,0 g deu vegades. La bàscula A dona lectures entre 103,1 i 103,2 g; la bàscula B dona lectures entre 97,5 i 102,4 g (mitjana 100,0 g). Quina tries?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>La bàscula A, sens dubte.</strong> La bàscula A té un biaix clar de <code>+3,15 g</code>, però una precisió
             excel·lent (només <code>0,1 g</code> de dispersió): una simple calibració o tara la deixarà perfecta. La bàscula B és
             exacta en mitjana, però tan imprecisa (<code>±2,5 g</code>) que cada pesada individual és una loteria que la calibració
@@ -876,8 +308,8 @@
     <!-- ============================================================
          SECCIÓ 3
          ============================================================ -->
-    <section class="chapter" id="sec-3">
-      <h2><span class="sec-num">3</span> Com dissenyar i executar un estudi R&amp;R sense contaminar-lo</h2>
+    <section id="sec-3">
+      <h2 class="sec-title"><span class="sec-num">3</span> Com dissenyar i executar un estudi R&amp;R sense contaminar-lo</h2>
 
       <p>
         Un estudi R&amp;R clàssic (anomenat <strong>disseny creuat</strong>) consisteix en el fet que <strong>diverses
@@ -910,8 +342,8 @@
         <li><strong>Mesurar en ordre aleatori i en condicions normals:</strong> cada operari mesura totes les peces en ordre aleatoritzat per a cada repetició, a la planta habitual (no en un laboratori «artificialment perfecte») i amb l'entorn normal de temperatura, il·luminació i ritme de treball.</li>
       </ol>
 
-      <div class="callout error">
-        <div class="callout-title">🚨 Errors habituals i trampes estadístiques en la recollida de dades</div>
+      <div class="box box-error">
+        <div class="box-title">🚨 Errors habituals i trampes estadístiques en la recollida de dades</div>
         <ul>
           <li><strong>No fer l'estudi cec:</strong> si l'operari sap que torna a tenir la peça núm. 4 i recorda que abans marcava <code>7,468</code>, inconscientment ajustarà la mà fins a veure un valor semblant. La repetibilitat sortirà artificialment perfecta.</li>
           <li><strong>Mesurar una peça 3 vegades seguides sense deixar-la anar:</strong> això subestima brutalment la repetibilitat perquè no inclou la variació de tornar a posicionar la peça a l'instrument.</li>
@@ -984,7 +416,8 @@
         </figcaption>
       </figure>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Tipus de dada / situació</th>
@@ -1014,9 +447,10 @@
           </tr>
         </tbody>
       </table>
+</div>
 
-      <div class="callout quan">
-        <div class="callout-title">🧭 Quan i per què fer servir un R&amp;R per atributs?</div>
+      <div class="box box-physics">
+        <div class="box-title">🧭 Quan i per què fer servir un R&amp;R per atributs?</div>
         <p>
           A moltes plantes (i en serveis), les inspeccions no donen un número, sinó un judici: <em>«Acceptat / Rebutjat»</em>,
           <em>«Color correcte / Incorrecte»</em> o <em>«Apte / No apte»</em>. En aquests casos s'agafen entre 30 i 50 mostres
@@ -1030,8 +464,8 @@
     <!-- ============================================================
          SECCIÓ 4
          ============================================================ -->
-    <section class="chapter" id="sec-4">
-      <h2><span class="sec-num">4</span> Com interpretar els resultats d'un estudi R&amp;R</h2>
+    <section id="sec-4">
+      <h2 class="sec-title"><span class="sec-num">4</span> Com interpretar els resultats d'un estudi R&amp;R</h2>
 
       <p>
         Qualsevol anàlisi estadística d'un estudi R&amp;R (basada en l'Anàlisi de la Variància, o ANOVA) proporciona dues
@@ -1046,7 +480,8 @@
         de mesura. És fonamental no confondre-les:
       </p>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Indicador</th>
@@ -1082,9 +517,10 @@
           </tr>
         </tbody>
       </table>
+</div>
 
-      <div class="callout llegir">
-        <div class="callout-title">📊 Com llegir els resultats — Criteris estàndard d'acceptació (AIAG)</div>
+      <div class="box box-update">
+        <div class="box-title">📊 Com llegir els resultats — Criteris estàndard d'acceptació (AIAG)</div>
         <p>Els llindars de referència utilitzats universalment a la indústria (per a <code>%SV</code> i <code>%Tolerància</code>) són:</p>
         <ul>
           <li><span class="badge badge-green">&lt; 10 %</span> <strong>Sistema adequat (excel·lent):</strong> l'error de mesura és molt petit. Apte per prendre decisions amb confiança. (Equival a <code>%Contribució &lt; 1 %</code> i <code>ndc ≥ 5</code>).</li>
@@ -1093,8 +529,8 @@
         </ul>
       </div>
 
-      <div class="callout error">
-        <div class="callout-title">🚨 Errors habituals i trampes estadístiques: %SV vs. %Tolerància</div>
+      <div class="box box-error">
+        <div class="box-title">🚨 Errors habituals i trampes estadístiques: %SV vs. %Tolerància</div>
         <p>
           <strong>Una trampa clàssica:</strong> un sistema de mesura pot donar un <code>%SV</code> horrible (p. ex. 60 %) però un
           <code>%Tolerància</code> excel·lent (p. ex. 6 %) quan el procés de fabricació és tan bo que totes les peces surten
@@ -1141,7 +577,8 @@
         completa d'aquestes 90 mesures:
       </p>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Font de variació</th>
@@ -1195,6 +632,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <figure>
         <img src="./img/t8_04_cas_original_panell_6grafics.png" alt="Panell diagnòstic complet de 6 gràfics del cas original dels apunts" />
@@ -1205,8 +643,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout llegir">
-        <div class="callout-title">📊 Com llegir els resultats del cas original — Diagnòstic d'enginyer</div>
+      <div class="box box-update">
+        <div class="box-title">📊 Com llegir els resultats del cas original — Diagnòstic d'enginyer</div>
         <ol>
           <li><strong>Veredicte global:</strong> el sistema de mesura <strong>suspèn de manera contundent</strong>. Un <code>84,9 %</code> de la variància observada (<code>%SV = 92,1 %</code>) prové del sistema de mesura i només un <code>15,1 %</code> són diferències reals entre peces (<code>ndc = 1</code>). No podem distingir quina peça és més gran que una altra.</li>
           <li><strong>Què ens diu el gràfic 4 (Operaris) i el 6 (Interacció)?</strong> Els Operaris 2 i 3 mesuren gairebé idèntic (mitjanes <code>7,4694</code> i <code>7,4696 mm</code>), mentre que <strong>l'Operari 1 llegeix sistemàticament 0,013 mm més baix</strong> (<code>7,4561 mm</code>) en gairebé totes les peces! Les línies no es creuen significativament: és un biaix pur de procediment de l'Operari 1 (p. ex., prem massa el micròmetre o subjecta la peça en un altre punt).</li>
@@ -1217,11 +655,11 @@
 
       <!-- Mini-casos Bloc 4 -->
       <div class="quiz-block">
-        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <h4>🎯 Posa a prova el teu criteri</h4>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 3 · Un company et mostra un gràfic X̄ d'un estudi R&amp;R on el 95 % dels punts cauen dins dels límits de control i et diu content: «Genial, el sistema està sota control estadístic!». Què li respons?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Just al contrari: és una molt mala notícia!</strong> Al gràfic $\bar{X}$ d'un estudi R&amp;R, els límits de control
             es calculen a partir de l'error de repetibilitat de l'aparell. Si el 95 % de les mitjanes de les peces cauen <em>dins</em>
             d'aquesta banda, vol dir que el soroll de l'aparell és tan gran que emmascara completament les diferències reals entre
@@ -1230,9 +668,9 @@
           </div>
         </details>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 4 · En una taula de resultats llegeixes: Repetibilitat (%SV) = 60 % i Reproducibilitat (%SV) = 80 %, i el Total R&amp;R (%SV) = 100 %? Com és que 60 % + 80 % no dona 140 %?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Perquè el <code>%SV</code> es calcula amb desviacions típiques, no amb variàncies.</strong> Les variàncies sí
             que se sumen directament ($\sigma^2_{\text{R\&amp;R}} = \sigma^2_{\text{Rep}} + \sigma^2_{\text{Reprod}}$), de manera que
             les desviacions típiques es combinen per Pitàgores: $\sqrt{60^2 + 80^2} = \sqrt{3600 + 6400} = 100\,\%$. Per això
@@ -1245,8 +683,8 @@
     <!-- ============================================================
          SECCIÓ 5
          ============================================================ -->
-    <section class="chapter" id="sec-5">
-      <h2><span class="sec-num">5</span> Què fem quan el sistema de mesura suspèn? Pla d'acció i món real</h2>
+    <section id="sec-5">
+      <h2 class="sec-title"><span class="sec-num">5</span> Què fem quan el sistema de mesura suspèn? Pla d'acció i món real</h2>
 
       <h3 id="sec-5-accions">Full de ruta d'enginyeria segons el diagnòstic</h3>
 
@@ -1255,7 +693,8 @@
         L'acció correcta depèn directament de <strong>quina component domina l'error</strong>:
       </p>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Símptoma dominant</th>
@@ -1286,9 +725,10 @@
           </tr>
         </tbody>
       </table>
+</div>
 
-      <div class="callout mes" id="sec-5-i40">
-        <div class="callout-title">💡 Per anar més enllà — Estudis R&amp;R en Indústria 4.0 i sistemes automàtics</div>
+      <div class="box box-exam" id="sec-5-i40">
+        <div class="box-title">💡 Per anar més enllà — Estudis R&amp;R en Indústria 4.0 i sistemes automàtics</div>
         <p>
           <em>«Si tinc una càmera de visió artificial o un sensor làser en línia i ja no hi ha operari humà, encara cal fer un
           estudi R&amp;R?»</em> <strong>Sí, absolutament!</strong> En sistemes automatitzats, la <strong>repetibilitat</strong>
@@ -1300,8 +740,8 @@
         </p>
       </div>
 
-      <div class="callout real">
-        <div class="callout-title">🏭 Al món real (Enginyeria i altres sectors)</div>
+      <div class="box box-industry">
+        <div class="box-title">🏭 Al món real (Enginyeria i altres sectors)</div>
         <ul>
           <li><strong>Automoció (norma IATF 16949):</strong> cap proveïdor pot començar a subministrar pistons, frens o injectors sense entregar un estudi MSA/R&amp;R aprovat (<code>%SV &lt; 10 %</code> o justificat sota el 30 %) per a cada cota crítica de seguretat.</li>
           <li><strong>Indústria farmacèutica i laboratori:</strong> en cromatografia (HPLC) o pesades de principis actius, la validació de mètodes analítics exigeix demostrar repetibilitat (mateix analista i equip) i precisió intermèdia / reproducibilitat (diferents analistes, dies i columnes) abans de poder alliberar un lot de medicaments.</li>
@@ -1314,11 +754,11 @@
 
       <!-- Mini-casos Bloc 5 -->
       <div class="quiz-block">
-        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <h4>🎯 Posa a prova el teu criteri</h4>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 5 · Una planta d'injecció de plàstic descobreix que el seu R&amp;R és del 42 % (%SV), repartit en 39 % de reproducibilitat i 15 % de repetibilitat. El director vol comprar un equip òptic automàtic de 60.000 €. Què li recomanaries abans?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Aturar la compra i atacar primer el procediment (reproducibilitat).</strong> Com que gairebé tot l'error ve de
             diferències entre operaris (i la repetibilitat de l'aparell és raonablement baixa), probablement n'hi haurà prou amb
             estandarditzar com se subjecta la peça, definir un punt de mesura únic o fabricar un petit utillatge de fixació de pocs
@@ -1327,9 +767,9 @@
           </div>
         </details>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 6 · Tens un laboratori que fa assaigs de resistència a la ruptura de cables d'acer (la mostra es trenca en cada prova). Com validaries si els tres tècnics i la màquina de tracció són consistents?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Amb un estudi R&amp;R niat (jeràrquic), mai creuat.</strong> Com que el cable es destrueix en mesurar-lo, no es
             pot tornar a provar la mateixa mostra. Hauries de tallar mostres consecutives de diversos bobinatges homogenis (p. ex.
             15 segments seguits d'un mateix tram molt uniforme), assignar-ne grups aleatoris a cada tècnic i analitzar si hi ha
@@ -1343,7 +783,7 @@
          SECCIÓ 6: MAPA DE DECISIÓ I RESUM VISUAL D'1 PÀGINA (PDF)
          ============================================================ -->
     <section class="chapter decision-map" id="sec-6">
-      <h2><span class="sec-num">6</span> Mapa de decisió i resum visual — Estudis R&amp;R (MSA)</h2>
+      <h2 class="sec-title"><span class="sec-num">6</span> Mapa de decisió i resum visual — Estudis R&amp;R (MSA)</h2>
 
       <!-- SVG 3: Arbre de decisió diagnòstic -->
       <figure style="margin: 8px 0 12px; padding: 10px;">
@@ -1407,7 +847,8 @@
         </svg>
       </figure>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Objectiu de l'enginyer</th>
@@ -1441,6 +882,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <div class="grid-2" style="margin-top: 10px;">
         <div class="mini-card">
@@ -1461,6 +903,7 @@
       </div>
     </section>
 
+      </article>
   </main>
 </div>
 </body>

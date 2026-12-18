@@ -1,31 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tema 1: Materiales férricos — Apuntes TSM (ETSEIB - UPC)</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="btn-toggle" onclick="document.body.classList.toggle('sidebar-hidden')">☰ Índice</button>
-      <a class="topbar-brand" href="index.html">TSM · ETSEIB-UPC</a>
-    </div>
-    <nav class="topbar-nav">
-      <a href="index.html">Inicio</a>
-      <a class="active" href="tema1_materiales_ferricos.html">Tema 1</a>
-      <a href="tema2_aleaciones_ligeras.html">Tema 2</a>
-      <a href="tema3_conformado_fundicion.html">Tema 3</a>
-      <a href="tema4_materiales_ceramicos.html">Tema 4</a>
-      <a href="tema5_fallos_y_tratamientos.html">Tema 5</a>
-    </nav>
-  </header>
-
-  <div class="layout">
+<body data-asignatura="tsm">
+<div class="layout">
     <aside class="sidebar">
-      <h3>Tema 1 · Contenido</h3>
-      <ul class="toc-list">
+    <div class="sidebar-brand">
+      <span class="tag">TSM · ETSEIB (UPC)</span>
+      <h2>Tema 1 · Contenido</h2>
+      <p>3.º GETI · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
         <li><a href="#clasificacion-siderurgia">1. Metales férreos vs. no férreos y siderurgia</a></li>
         <li><a href="#alotropia-diagrama-fec">2. Alotropía del Fe y diagrama Fe–C</a></li>
         <li><a class="toc-sub" href="#fases-microconstituyentes">2.1 Fases y microconstituyentes</a></li>
@@ -39,30 +30,34 @@
         <li><a href="#fundiciones">6. Fundiciones de hierro</a></li>
         <li><a class="toc-synth" href="#sintesis-t1">★ Resumen visual y síntesis rápida</a></li>
       </ul>
-    </aside>
 
-    <main class="main-content">
-      <article class="doc-container">
-        <div class="topic-header">
-          <span class="topic-kicker">Tema 1 · Primera Parte (EP1)</span>
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+    <main class="main">
+      <article class="paper">
+        <header class="doc-header">
+          <div class="doc-kicker"><span class="badge">Tema 1 · Primera Parte (EP1)</span><span class="badge badge-slate">ETSEIB — UPC</span></div>
           <h1>Materiales férricos: Aceros, fundiciones y tratamientos térmicos másicos</h1>
-          <p class="topic-subtitle">Siderurgia, equilibrio Fe–C, cinética de transformación (TTT/CCT), templabilidad, familias de aceros y fundiciones.</p>
-        </div>
+          <p class="doc-subtitle">Siderurgia, equilibrio Fe–C, cinética de transformación (TTT/CCT), templabilidad, familias de aceros y fundiciones.</p>
+        </header>
 
         <!-- SECCIÓN 1 -->
         <h2 id="clasificacion-siderurgia">1. Clasificación de materiales metálicos y siderurgia</h2>
         <p>En ingeniería industrial, los metales se dividen en <strong>férreos</strong> (base hierro: <em>aceros</em> y <em>fundiciones</em>) y <strong>no férreos</strong> (aleaciones ligeras de Al, Ti y Mg; aleaciones de Cu como bronces Cu–Sn, latones Cu–Zn, cuproníqueles Cu–Ni, cuproaluminios Cu–Al y alpacas Cu–Ni–Zn; y aleaciones de Ni). El acero sigue siendo el material estructural dominante por su versatilidad microestructural, módulo elástico elevado (<em>E</em> ≈ 205–210 GPa), bajo coste y reciclabilidad: la producción mundial en 2023 alcanzó 1.892 Mt de acero frente a 70 Mt de aluminio y 23 Mt de cobre (1.848,9 Mt en 2025).</p>
 
-        <div class="callout concept">
-          <div class="callout-title">📘 Concepto clave · Dos rutas siderúrgicas</div>
+        <div class="box box-physics">
+          <div class="box-title">📘 Concepto clave · Dos rutas siderúrgicas</div>
           <ul>
             <li><strong>Siderurgia integral (1.ª fusión):</strong> parte de mineral de hierro (aglomerado) + coque + fundente en <strong>alto horno</strong> → arrabio/fundición líquida (~4 % C) → afino por soplado de oxígeno en <strong>convertidor (LD/BOF)</strong> → estación de afino secundario → <strong>colada continua</strong> → laminación en caliente.</li>
             <li><strong>Acería eléctrica (2.ª fusión):</strong> parte de <strong>chatarra férrica</strong> fundida en <strong>horno de arco eléctrico (EAF)</strong> → estación de afino → colada continua. En España (UNESID), casi toda la producción procede de acerías eléctricas (1 siderurgia integral frente a 21 acerías de horno eléctrico).</li>
           </ul>
         </div>
 
-        <div class="callout industry">
-          <div class="callout-title">🏭 Ejemplo industrial real · CELSA Group (Castellbisbal) y reciclaje</div>
+        <div class="box box-industry">
+          <div class="box-title">🏭 Ejemplo industrial real · CELSA Group (Castellbisbal) y reciclaje</div>
           <p><strong>CELSA Group</strong> en Castellbisbal opera 2 hornos eléctricos de arco de 140 t cada uno y 2 líneas de colada continua, produciendo ~2,5 Mt de acero/año (consumiendo cerca del 1 % de la electricidad total de Cataluña). Reciclar 1 tonelada de acero ahorra aproximadamente <strong>1,5 t de mineral de hierro</strong>, <strong>0,5 t de carbón</strong>, un <strong>70 % de energía</strong> y reduce un <strong>18 % las emisiones de CO₂</strong> respecto a la ruta integral.</p>
         </div>
 
@@ -75,8 +70,8 @@
           <li><strong>Fe δ (1394–1538 °C):</strong> red <strong>BCC</strong> estable hasta la fusión a 1538 °C (máx. 0,09 % C a 1495 °C).</li>
         </ul>
 
-        <div class="callout concept">
-          <div class="callout-title">📘 Concepto clave · Aceros vs. Fundiciones y sistema estable vs. metaestable</div>
+        <div class="box box-physics">
+          <div class="box-title">📘 Concepto clave · Aceros vs. Fundiciones y sistema estable vs. metaestable</div>
           <ul>
             <li><strong>Aceros (0,03 – 2,11 % C):</strong> aleaciones Fe–C capaces de transformarse en 100 % austenita homogénea al calentar. Tienen buena ductilidad y se conforman por deformación plástica (forja, laminación) o moldeo.</li>
             <li><strong>Fundiciones (2,11 – 6,67 % C; en la práctica 2–4 % C + &gt;1 % Si):</strong> superan la solubilidad máxima de la austenita, por lo que al enfriar forman un constituyente eutéctico (<strong>ledeburita</strong> o <strong>grafito eutéctico</strong>). Tienen menor punto de fusión (1148 °C en el eutéctico), excelente colabilidad, pero no son forjables.</li>
@@ -231,8 +226,8 @@
           <li><strong>Ledeburita:</strong> eutéctico de las fundiciones blancas (γ + Fe₃C a 1148 °C; a 25 °C perlita + Fe₃C).</li>
         </ul>
 
-        <div class="callout formula">
-          <div class="callout-title">📐 Fórmulas fundamentales · Equilibrio Fe–C, martensita y temperaturas críticas</div>
+        <div class="box box-update">
+          <div class="box-title">📐 Fórmulas fundamentales · Equilibrio Fe–C, martensita y temperaturas críticas</div>
           <div class="eq-display">
             W<sub>α</sub> = <span class="frac"><span class="num">C<sub>β</sub> − C<sub>0</sub></span><span class="den">C<sub>β</sub> − C<sub>α</sub></span></span>
             &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -258,8 +253,8 @@
           </ul>
         </div>
 
-        <div class="callout exam">
-          <div class="callout-title">⚠️ Reglas de examen y trampas frecuentes · Diagrama Fe–C y líneas críticas</div>
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Reglas de examen y trampas frecuentes · Diagrama Fe–C y líneas críticas</div>
           <ul>
             <li><strong>Histéresis térmica:</strong> al calentar las líneas críticas suben (<em>Ac</em><sub>1</sub>, <em>Ac</em><sub>3</sub>) y al enfriar bajan (<em>Ar</em><sub>1</sub>, <em>Ar</em><sub>3</sub>), cumpliéndose <code>Ac &gt; A<sub>e</sub> &gt; Ar</code>.</li>
             <li><strong>Criterio del peor caso en exámenes ETSEIB:</strong> si dan un rango de composición (ej. 0,38–0,43 % C, 0,15–0,35 % Si) y piden la temperatura mínima para austenizar completamente (<em>A</em><sub>3 máx</sub>), se introduce el <strong>mínimo % C</strong> y el <strong>máximo % Si</strong> en la fórmula de Andrews.</li>
@@ -275,8 +270,8 @@
           <li><strong>Curvas CCT (Enfriamiento Continuo / TEC):</strong> representan los tratamientos industriales reales (enfriamiento continuo desde γ a distintas velocidades). Al ir atravesando progresivamente temperaturas altas donde la cinética es lenta, las curvas CCT quedan <strong>desplazadas hacia la derecha (mayores tiempos) y hacia abajo (menores temperaturas)</strong> respecto a la TTT, y la velocidad crítica de temple es menor en CCT.</li>
         </ul>
 
-        <div class="callout concept">
-          <div class="callout-title">📘 Concepto clave · Efecto de los aleantes y tamaño de grano en TTT</div>
+        <div class="box box-physics">
+          <div class="box-title">📘 Concepto clave · Efecto de los aleantes y tamaño de grano en TTT</div>
           <ul>
             <li><strong>Gammágenos (expanden γ, bajan A₁/A₃):</strong> Ni, Mn, C, N, Co, Cu.</li>
             <li><strong>Alfágenos (contraen γ, suben A₁/A₃):</strong> Cr, Mo, W, Ti, V, Si, Al, P, Nb, B. <em>Nota: todos los aleantes reducen el % C eutectoide.</em></li>
@@ -294,8 +289,8 @@
           <li><strong>Diámetro crítico real (<em>D</em><sub>cr</sub>) e ideal (<em>D</em><sub>ci</sub> para <em>H</em> = ∞):</strong> mayor diámetro cilíndrico que alcanza en su centro el porcentaje de martensita especificado (50 % en el Guión P1 y Belzunce; 99 % en ábacos de alta exigencia). Se relaciona la distancia Jominy <em>D</em><sub>J</sub> con <em>D</em><sub>ci</sub> y con <em>D</em><sub>cr</sub>(<em>H</em>) mediante los ábacos de <strong>Grossmann</strong> y <strong>Lamont</strong>.</li>
         </ul>
 
-        <div class="callout formula">
-          <div class="callout-title">📐 Fórmulas fundamentales · Jominy, diámetro crítico y Hollomon-Jaffe</div>
+        <div class="box box-update">
+          <div class="box-title">📐 Fórmulas fundamentales · Jominy, diámetro crítico y Hollomon-Jaffe</div>
           <div class="eq-display">
             D<sub>c</sub> = 19,585 + 5,468·D<sub>J</sub> − 0,0827·D<sub>J</sub><sup>2</sup> + 6,225 × 10<sup>−4</sup>·D<sub>J</sub><sup>3</sup>
             &nbsp;&nbsp;(Diámetro crítico desde distancia Jominy, mm)
@@ -310,8 +305,8 @@
           </ul>
         </div>
 
-        <div class="callout exam">
-          <div class="callout-title">⚠️ Reglas de examen y errores frecuentes · Jominy y diagramas TTT</div>
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Reglas de examen y errores frecuentes · Jominy y diagramas TTT</div>
           <ul>
             <li><strong>Lectura de bandas Jominy (ETSEIB Oct 2022/2024):</strong> para garantizar una dureza mínima exigida, entra siempre por la <strong>curva inferior</strong> de la banda de templabilidad.</li>
             <li><strong>Ejes escalonados:</strong> para asegurar temple en toda la pieza, se dimensiona con el <strong>diámetro MÁXIMO</strong> del eje (el más lento en enfriar), vigilando mezcla de unidades (mm vs. pulgadas) y razonando al final si el medio <em>H</em> elegido es seguro frente a grietas en cambios bruscos de sección (preferir aceite sobre agua agitada si basta).</li>
@@ -387,8 +382,8 @@
           </table>
         </div>
 
-        <div class="callout concept">
-          <div class="callout-title">📘 Concepto clave · Las 4 etapas del revenido y su fragilidad</div>
+        <div class="box box-physics">
+          <div class="box-title">📘 Concepto clave · Las 4 etapas del revenido y su fragilidad</div>
           <p>El revenido transforma la martensita tetragonal frágil en ferrita + carburos equilibrados liberando tensiones:</p>
           <ol>
             <li><strong>Etapa 1 (&lt; 200–250 °C, si %C ≥ 0,3 %):</strong> precipitación coherente de carburo ε (Fe<sub>2,4</sub>C). Se usa en <strong>revenido bajo (180–200 °C)</strong> para temple superficial y herramientas (60–65 HRC).</li>
@@ -399,8 +394,8 @@
           <p><strong>Endurecimiento secundario (500–600 °C):</strong> en aceros aleados con Cr, Mo, W, V precipitan carburos aleados finos generando un pico de dureza en caliente (ej. aceros rápidos con doble/triple revenido).</p>
         </div>
 
-        <div class="callout exam">
-          <div class="callout-title">⚠️ Reglas de examen · Tensiones de temple y fragilidades en el revenido</div>
+        <div class="box box-exam">
+          <div class="box-title">⚠️ Reglas de examen · Tensiones de temple y fragilidades en el revenido</div>
           <ul>
             <li><strong>Efecto zuncho (temple másico):</strong> al enfriar una pieza gruesa, primero transforma la superficie (expande +4 %) y luego el núcleo. Como el núcleo expande contra una cáscara martensítica ya rígida, deja la <strong>superficie en TRACCIÓN</strong> y el núcleo en compresión → riesgo de grietas longitudinales de temple.</li>
             <li><strong>Fragilidad del revenido baja (~250–400 °C, pico ~350 °C):</strong> causada por películas de Fe₃C en borde de grano e impurezas (P). Es <strong>IRREVERSIBLE</strong> (sólo se arregla reaustenizando y templando de nuevo). ¡Evitar revenir entre 250 y 400 °C!</li>
@@ -547,7 +542,7 @@
         </div>
 
         <!-- SECCIÓN 7: RESUMEN VISUAL Y SÍNTESIS RÁPIDA -->
-        <section id="sintesis-t1" class="synthesis-section">
+        <section id="sintesis-t1" class="summary-sheet">
           <h2>Resumen visual y síntesis rápida — Tema 1</h2>
 
           <h3>1. Mapa conceptual del Tema 1</h3>

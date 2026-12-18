@@ -4,136 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tema 12 · Inspecció per Mostreig i Control de Recepció — TEQ (UPC)</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
-
-  <style>
-    :root {
-      --bg-page: #f8fafc; --bg-card: #ffffff; --text-main: #1e293b; --text-muted: #475569;
-      --border: #e2e8f0; --navy: #0f172a;
-      --teal-bg: #f0fdfa; --teal-bd: #0f766e; --teal-tx: #115e59;
-      --violet-bg: #f5f3ff; --violet-bd: #6d28d9; --violet-tx: #4c1d95;
-      --blue-bg: #eff6ff; --blue-bd: #2563eb; --blue-tx: #1e40af;
-      --amber-bg: #fffbeb; --amber-bd: #d97706; --amber-tx: #92400e;
-      --red-bg: #fef2f2; --red-bd: #dc2626; --red-tx: #991b1b;
-      --green-bg: #ecfdf5; --green-bd: #059669; --green-tx: #065f46;
-      --sidebar-w: 270px; --radius: 10px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15.5px; line-height: 1.68; color: var(--text-main); background: var(--bg-page); }
-    code, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1f5f9; color: #0f172a; padding: 0.12em 0.38em; border-radius: 5px; }
-    .layout { display: flex; min-height: 100vh; }
-
-    nav.toc { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; overflow-y: auto; background: #0f172a; color: #cbd5e1; padding: 24px 18px 32px; border-right: 1px solid #1e293b; z-index: 50; }
-    .toc-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #38bdf8; margin-bottom: 6px; }
-    .toc-title { font-size: 15px; font-weight: 700; color: #ffffff; line-height: 1.35; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #1e293b; }
-    .toc ul { list-style: none; margin: 0; padding: 0; }
-    .toc li { margin-bottom: 4px; }
-    .toc a { display: block; padding: 6px 10px; border-radius: 6px; color: #cbd5e1; text-decoration: none; font-size: 13px; line-height: 1.35; transition: background 0.15s, color 0.15s; }
-    .toc a:hover { background: #1e293b; color: #ffffff; }
-    .toc .toc-sub { padding-left: 20px; font-size: 12.2px; color: #94a3b8; }
-    .toc-footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e293b; font-size: 11.5px; color: #64748b; }
-
-    main.content { margin-left: var(--sidebar-w); flex: 1; max-width: 960px; padding: 36px 46px 72px; }
-
-    header.hero { background: linear-gradient(135deg, #0f172a 0%, #b45309 100%); color: #ffffff; border-radius: 14px; padding: 32px 36px; margin-bottom: 34px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12); }
-    .hero-kicker { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; background: rgba(255, 255, 255, 0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
-    header.hero h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
-    header.hero p.lead { margin: 0 0 18px; font-size: 15.5px; color: #fef3c7; max-width: 72ch; }
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .hero-pill { font-size: 12px; font-weight: 600; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.18); padding: 4px 10px; border-radius: 6px; color: #f1f5f9; }
-
-    section.chapter { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin-bottom: 26px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
-    h2 { margin: 0 0 14px; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.015em; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center; gap: 10px; }
-    .sec-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #b45309; color: #ffffff; font-size: 14px; font-weight: 700; flex-shrink: 0; }
-    h3 { margin: 22px 0 8px; font-size: 17px; font-weight: 700; color: #0f172a; }
-    p { margin: 0 0 12px; }
-    ul, ol { margin: 0 0 14px; padding-left: 22px; }
-    li { margin-bottom: 6px; }
-
-    .callout { border-radius: var(--radius); padding: 15px 18px; margin: 18px 0; border-left: 4px solid; border-top: 1px solid rgba(0,0,0,0.04); border-right: 1px solid rgba(0,0,0,0.04); border-bottom: 1px solid rgba(0,0,0,0.04); }
-    .callout-title { font-weight: 700; font-size: 14.5px; margin: 0 0 7px; display: flex; align-items: center; gap: 7px; }
-    .callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
-    .callout.quan    { background: var(--teal-bg);   border-left-color: var(--teal-bd); } .callout.quan .callout-title    { color: var(--teal-tx); }
-    .callout.llegir  { background: var(--violet-bg); border-left-color: var(--violet-bd); } .callout.llegir .callout-title  { color: var(--violet-tx); }
-    .callout.real    { background: var(--blue-bg);   border-left-color: var(--blue-bd); } .callout.real .callout-title    { color: var(--blue-tx); }
-    .callout.error   { background: var(--red-bg);    border-left-color: var(--red-bd); } .callout.error .callout-title   { color: var(--red-tx); }
-    .callout.mes     { background: var(--green-bg);  border-left-color: var(--green-bd); } .callout.mes .callout-title     { color: var(--green-tx); }
-
-    figure { margin: 20px 0; padding: 14px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
-    figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
-    figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--text-muted); text-align: left; padding-top: 8px; border-top: 1px solid #f1f5f9; }
-    figcaption strong { color: var(--navy); }
-
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.6px; background: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
-    thead th { background: #0f172a; color: #ffffff; font-weight: 600; text-align: left; padding: 9px 11px; font-size: 12.8px; }
-    tbody td { padding: 8px 11px; border-top: 1px solid var(--border); vertical-align: top; }
-    tbody tr:nth-child(even) { background: #f8fafc; }
-
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.4px; font-weight: 700; white-space: nowrap; }
-    .badge-green  { background: #dcfce7; color: #166534; }
-    .badge-amber  { background: #fef3c7; color: #92400e; }
-    .badge-red    { background: #fee2e2; color: #991b1b; }
-    .badge-blue   { background: #dbeafe; color: #1e40af; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
-    .mini-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 13px 15px; }
-    .mini-card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
-    .mini-card p { margin: 0; font-size: 13.3px; color: var(--text-muted); }
-
-    .quiz-block { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #cbd5e1; }
-    .quiz-header { font-size: 15px; font-weight: 800; color: #0f172a; margin: 0 0 10px; display: flex; align-items: center; gap: 7px; }
-    details.case-check { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 12px 15px; margin-bottom: 10px; }
-    details.case-check summary { cursor: pointer; font-weight: 600; font-size: 14.2px; color: #0f172a; list-style: none; display: flex; align-items: flex-start; gap: 8px; }
-    details.case-check summary::before { content: "▸"; color: #b45309; font-weight: 800; transition: transform 0.15s; margin-top: 1px; }
-    details.case-check[open] summary::before { transform: rotate(90deg); }
-    .case-answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 14px; color: #334155; }
-
-    section.decision-map { background: #ffffff; border: 2px solid #b45309; border-radius: 14px; padding: 22px 24px; margin-top: 30px; }
-    section.decision-map h2 { border-bottom-color: #fde68a; margin-bottom: 12px; font-size: 20px; }
-
-    @media (max-width: 960px) {
-      nav.toc { display: none; }
-      main.content { margin-left: 0; padding: 20px 18px 48px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
-
-    @page { size: A4; margin: 16mm 15mm; }
-    @media print {
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { background: #ffffff !important; font-size: 10pt; line-height: 1.48; }
-      nav.toc { display: none !important; }
-      main.content { margin-left: 0 !important; max-width: 100% !important; padding: 0 !important; }
-      header.hero { padding: 18px 22px; margin-bottom: 16px; box-shadow: none; break-inside: avoid; }
-      header.hero h1 { font-size: 20.5pt; }
-      header.hero p.lead { font-size: 10.2pt; }
-      section.chapter { border: 1px solid #cbd5e1; box-shadow: none; padding: 14px 17px; margin-bottom: 13px; }
-      h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-      .callout, figure, .mini-card, details.case-check, table { break-inside: avoid; page-break-inside: avoid; }
-      figure { padding: 9px; margin: 10px 0; }
-      figure img { max-height: 110mm; width: auto; }
-      section.decision-map { break-before: page; page-break-before: always; padding: 15px 17px; margin-top: 0; }
-      section.decision-map table { font-size: 8.6pt; margin: 8px 0; }
-      section.decision-map td, section.decision-map th { padding: 4.5px 6.5px; }
-    }
-  </style>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
 </head>
-<body>
+<body data-asignatura="teq">
 <div class="layout">
 
-  <nav class="toc" aria-label="Índex del tema">
-    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
-    <h1 class="toc-title">Tema 12 · Inspecció per Mostreig i Control de Recepció</h1>
-    <ul>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TEQ · UPC · Manual Aplicat</span>
+      <h2>Tema 12 · Inspecció per Mostreig i Control de Recepció</h2>
+      <p>Manual orientat a criteri d'enginyeria, lectura de corbes OC i gestió de proveïdors.</p>
+    </div>
+
+    <ul class="toc-list">
       <li><a href="#sec-1">1. El paper real de la inspecció</a></li>
       <li><a class="toc-sub" href="#sec-1-100">0 %, 100 % o mostreig?</a></li>
       <li><a href="#sec-2">2. Pla de mostreig, lot i aleatorietat</a></li>
@@ -144,15 +28,19 @@
       <li><a class="toc-sub" href="#sec-5-rigor">Sistema dinàmic de rigor</a></li>
       <li><a href="#sec-6">6. Mapa de decisió (1 pàgina)</a></li>
     </ul>
-    <div class="toc-footer">Manual orientat a criteri d'enginyeria, lectura de corbes OC i gestió de proveïdors.</div>
-  </nav>
 
-  <main class="content">
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
 
-    <header class="hero">
-      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 12</div>
+  <main class="main">
+    <article class="paper">
+
+    <header class="doc-header">
+      <div class="doc-kicker"><span class="badge">Tècniques Estadístiques per a la Qualitat · Tema 12</span><span class="badge badge-slate">ETSEIB — UPC</span></div>
       <h1>Inspecció per Mostreig · Control de Recepció</h1>
-      <p class="lead">
+      <p class="doc-subtitle">
         La inspecció no millora el procés, però continua sent indispensable per auditar lots, recepcionar compres esporàdiques
         o avaluar proveïdors nous. En aquest terreny <strong>la intuïció acostuma a fallar estrepitosament</strong>: aquí
         aprendràs a llegir les corbes característiques i a evitar els paranys clàssics del mostreig.
@@ -166,8 +54,8 @@
     </header>
 
     <!-- SECCIÓ 1 -->
-    <section class="chapter" id="sec-1">
-      <h2><span class="sec-num">1</span> El paper real de la inspecció: actor secundari, mai protagonista</h2>
+    <section id="sec-1">
+      <h2 class="sec-title"><span class="sec-num">1</span> El paper real de la inspecció: actor secundari, mai protagonista</h2>
 
       <p>
         Basar la qualitat d'una empresa en inspeccionar el producte acabat té tres inconvenients greus:
@@ -178,7 +66,8 @@
 
       <h3 id="sec-1-100">Quan inspeccionar al 0 %, al 100 % o per mostreig?</h3>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Estratègia</th>
@@ -204,11 +93,12 @@
           </tr>
         </tbody>
       </table>
+</div>
     </section>
 
     <!-- SECCIÓ 2 -->
-    <section class="chapter" id="sec-2">
-      <h2><span class="sec-num">2</span> Anatomia d'un pla de mostreig: lot i mostra aleatòria</h2>
+    <section id="sec-2">
+      <h2 class="sec-title"><span class="sec-num">2</span> Anatomia d'un pla de mostreig: lot i mostra aleatòria</h2>
 
       <p>
         Un <strong>pla de mostreig simple per atributs</strong> queda definit per dos números —<strong>$n$</strong> (mida de la
@@ -232,8 +122,8 @@
         <strong>remenes bé (homogeneïtzes)</strong> i en tastes la mateixa cullerada representativa.
       </p>
 
-      <div class="callout error">
-        <div class="callout-title">🚨 Errors habituals en triar la mostra: el cas de les 4 cantonades</div>
+      <div class="box box-error">
+        <div class="box-title">🚨 Errors habituals en triar la mostra: el cas de les 4 cantonades</div>
         <p>
           Prendre una mostra «a ull» acostuma a esbiaixar-la (agafar només les caixes de dalt, evitar el fons del contenidor o
           triar peces que «tenen bona/mala pinta»). Com recull el cas real dels apunts, un inspector de recepció agafava sempre
@@ -245,8 +135,8 @@
     </section>
 
     <!-- SECCIÓ 3 -->
-    <section class="chapter" id="sec-3">
-      <h2><span class="sec-num">3</span> Els dos riscos inevitables ($\alpha$ i $\beta$) i la Corba Característica (OC)</h2>
+    <section id="sec-3">
+      <h2 class="sec-title"><span class="sec-num">3</span> Els dos riscos inevitables ($\alpha$ i $\beta$) i la Corba Característica (OC)</h2>
 
       <p>
         Sempre que decidim sobre tot un lot mirant només una mostra, l'atzar pot jugar-nos dues males passades inevitables:
@@ -280,8 +170,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout llegir">
-        <div class="callout-title">📊 Com llegir qualsevol Corba Característica (OC)</div>
+      <div class="box box-update">
+        <div class="box-title">📊 Com llegir qualsevol Corba Característica (OC)</div>
         <p>
           Una inspecció 100 % perfecta tindria una corba en forma d'<strong>esglaó vertical</strong> (100 % d'acceptació fins al
           límit pactat i 0 % just després). Com més s'acosti una corba OC a una paret vertical, <strong>més poder de discriminació</strong>
@@ -291,8 +181,8 @@
     </section>
 
     <!-- SECCIÓ 4 -->
-    <section class="chapter" id="sec-4">
-      <h2><span class="sec-num">4</span> Dos mites que enganyen la intuïció en el mostreig</h2>
+    <section id="sec-4">
+      <h2 class="sec-title"><span class="sec-num">4</span> Dos mites que enganyen la intuïció en el mostreig</h2>
 
       <p>
         Com hem vist a la Figura 3.1, una mostra petita discrimina molt malament. Si mantenim exacta la proporció permesa a la
@@ -325,8 +215,8 @@
     </section>
 
     <!-- SECCIÓ 5 -->
-    <section class="chapter" id="sec-5">
-      <h2><span class="sec-num">5</span> Disseny de plans (AQL / RQL) i la norma ISO 2859</h2>
+    <section id="sec-5">
+      <h2 class="sec-title"><span class="sec-num">5</span> Disseny de plans (AQL / RQL) i la norma ISO 2859</h2>
 
       <p>
         En lloc d'inventar un pla a ull (com «el 10 %» o «$n = 25, c = 1$»), un pla de mostreig rigorós es dissenya fixant
@@ -415,8 +305,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout mes">
-        <div class="callout-title">💡 Per anar més enllà — Mostreig simple vs. doble o múltiple</div>
+      <div class="box box-exam">
+        <div class="box-title">💡 Per anar més enllà — Mostreig simple vs. doble o múltiple</div>
         <p>
           La norma permet triar plans <strong>simples</strong> (1 mostra), <strong>dobles</strong> (si la 1a mostra queda en zona
           dubtosa, s'agafa una 2a mostra) o <strong>múltiples</strong> (fins a 7). <em>Efecte òptic habitual:</em> sembla que un
@@ -427,8 +317,8 @@
         </p>
       </div>
 
-      <div class="callout real">
-        <div class="callout-title">🏭 Al món real (Enginyeria i altres sectors)</div>
+      <div class="box box-industry">
+        <div class="box-title">🏭 Al món real (Enginyeria i altres sectors)</div>
         <ul>
           <li><strong>Electrònica i automoció:</strong> recepció de lots de connectors, cargols o plaques PCB de proveïdors nous seguint ISO 2859-1 (AQL típics de <code>0,65 %</code> a <code>1,5 %</code> per defectes majors i <code>0,1 %</code> per crítics).</li>
           <li><strong>Indústria farmacèutica i alimentària:</strong> control de lots d'envasos, taps o blisters (i nivells especials S1–S4 quan la prova de tancament o laboratori destrueix la mostra).</li>
@@ -438,11 +328,11 @@
       </div>
 
       <div class="quiz-block">
-        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <h4>🎯 Posa a prova el teu criteri</h4>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 1 · Un proveïdor t'envia una comanda de 1.000 peces. El teu cap proposa: «Sempre inspeccionem el 10 % i rebutgem si surt 1 defecte (c = 0)». Per què aquesta regla és perillosa quan arribin comandes petites de 50 peces?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Perquè la protecció depèn de la mida absoluta $n$, no del percentatge del lot!</strong> En un lot de 1.000
             peces, el 10 % són $n = 100$ (pla molt estricte). En un lot de 50 peces, el 10 % són només $n = 5$: amb $n = 5, c = 0$,
             un lot dolent amb un 10 % de defectes s'acceptarà el <strong>59 % de les vegades</strong>! Cal fixar el pla segons
@@ -450,9 +340,9 @@
           </div>
         </details>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 2 · Entre el pla A (n = 100, c = 2) i el pla B (n = 10, c = 0), quin protegeix millor el comprador davant d'un proveïdor que envia lots amb un 5 % de defectes?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>El pla A (<code>n = 100, c = 2</code>), de llarg!</strong> Tot i que «zero defectes» sona més dur, amb només 10
             peces la probabilitat de no ensopegar amb cap defecte quan n'hi ha un 5 % és del <code>60 %</code> ($\beta = 0{,}60$).
             Amb el pla A, en canvi, el risc d'acceptar aquest lot dolent baixa a només un <code>12 %</code> ($\beta = 0{,}12$).
@@ -463,7 +353,7 @@
 
     <!-- SECCIÓ 6: MAPA DE DECISIÓ D'1 PÀGINA -->
     <section class="chapter decision-map" id="sec-6">
-      <h2><span class="sec-num">6</span> Mapa de decisió i resum visual — Control de Recepció</h2>
+      <h2 class="sec-title"><span class="sec-num">6</span> Mapa de decisió i resum visual — Control de Recepció</h2>
 
       <figure style="margin: 8px 0 12px; padding: 10px;">
         <svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbre de decisió per triar l'estratègia d'inspecció">
@@ -506,7 +396,8 @@
         </svg>
       </figure>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Concepte clau</th>
@@ -537,6 +428,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <div class="grid-2" style="margin-top: 10px;">
         <div class="mini-card">
@@ -557,6 +449,7 @@
       </div>
     </section>
 
+      </article>
   </main>
 </div>
 </body>

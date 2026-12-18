@@ -4,139 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tema 13 · Fiabilitat — TEQ (UPC)</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
-
-  <style>
-    :root {
-      --bg-page: #f8fafc; --bg-card: #ffffff; --text-main: #1e293b; --text-muted: #475569;
-      --border: #e2e8f0; --navy: #0f172a;
-      --teal-bg: #f0fdfa; --teal-bd: #0f766e; --teal-tx: #115e59;
-      --violet-bg: #f5f3ff; --violet-bd: #6d28d9; --violet-tx: #4c1d95;
-      --blue-bg: #eff6ff; --blue-bd: #2563eb; --blue-tx: #1e40af;
-      --amber-bg: #fffbeb; --amber-bd: #d97706; --amber-tx: #92400e;
-      --red-bg: #fef2f2; --red-bd: #dc2626; --red-tx: #991b1b;
-      --green-bg: #ecfdf5; --green-bd: #059669; --green-tx: #065f46;
-      --sidebar-w: 270px; --radius: 10px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15.5px; line-height: 1.68; color: var(--text-main); background: var(--bg-page); }
-    code, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1f5f9; color: #0f172a; padding: 0.12em 0.38em; border-radius: 5px; }
-    .layout { display: flex; min-height: 100vh; }
-
-    nav.toc { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; overflow-y: auto; background: #0f172a; color: #cbd5e1; padding: 24px 18px 32px; border-right: 1px solid #1e293b; z-index: 50; }
-    .toc-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #38bdf8; margin-bottom: 6px; }
-    .toc-title { font-size: 15px; font-weight: 700; color: #ffffff; line-height: 1.35; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #1e293b; }
-    .toc ul { list-style: none; margin: 0; padding: 0; }
-    .toc li { margin-bottom: 4px; }
-    .toc a { display: block; padding: 6px 10px; border-radius: 6px; color: #cbd5e1; text-decoration: none; font-size: 13px; line-height: 1.35; transition: background 0.15s, color 0.15s; }
-    .toc a:hover { background: #1e293b; color: #ffffff; }
-    .toc .toc-sub { padding-left: 20px; font-size: 12.2px; color: #94a3b8; }
-    .toc-footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e293b; font-size: 11.5px; color: #64748b; }
-
-    main.content { margin-left: var(--sidebar-w); flex: 1; max-width: 960px; padding: 36px 46px 72px; }
-
-    header.hero { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #ffffff; border-radius: 14px; padding: 32px 36px; margin-bottom: 34px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12); }
-    .hero-kicker { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; background: rgba(255, 255, 255, 0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
-    header.hero h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
-    header.hero p.lead { margin: 0 0 18px; font-size: 15.5px; color: #e0f2fe; max-width: 72ch; }
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .hero-pill { font-size: 12px; font-weight: 600; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.18); padding: 4px 10px; border-radius: 6px; color: #f1f5f9; }
-
-    section.chapter { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin-bottom: 26px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
-    h2 { margin: 0 0 14px; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.015em; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center; gap: 10px; }
-    .sec-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #0369a1; color: #ffffff; font-size: 14px; font-weight: 700; flex-shrink: 0; }
-    h3 { margin: 22px 0 8px; font-size: 17px; font-weight: 700; color: #0f172a; }
-    p { margin: 0 0 12px; }
-    ul, ol { margin: 0 0 14px; padding-left: 22px; }
-    li { margin-bottom: 6px; }
-
-    .eq-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0369a1; border-radius: 8px; padding: 13px 18px; margin: 16px 0; text-align: center; }
-    .eq-caption { font-size: 13px; color: var(--text-muted); margin-top: 6px; text-align: left; }
-
-    .callout { border-radius: var(--radius); padding: 15px 18px; margin: 18px 0; border-left: 4px solid; border-top: 1px solid rgba(0,0,0,0.04); border-right: 1px solid rgba(0,0,0,0.04); border-bottom: 1px solid rgba(0,0,0,0.04); }
-    .callout-title { font-weight: 700; font-size: 14.5px; margin: 0 0 7px; display: flex; align-items: center; gap: 7px; }
-    .callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
-    .callout.quan    { background: var(--teal-bg);   border-left-color: var(--teal-bd); } .callout.quan .callout-title    { color: var(--teal-tx); }
-    .callout.llegir  { background: var(--violet-bg); border-left-color: var(--violet-bd); } .callout.llegir .callout-title  { color: var(--violet-tx); }
-    .callout.real    { background: var(--blue-bg);   border-left-color: var(--blue-bd); } .callout.real .callout-title    { color: var(--blue-tx); }
-    .callout.error   { background: var(--red-bg);    border-left-color: var(--red-bd); } .callout.error .callout-title   { color: var(--red-tx); }
-    .callout.mes     { background: var(--green-bg);  border-left-color: var(--green-bd); } .callout.mes .callout-title     { color: var(--green-tx); }
-
-    figure { margin: 20px 0; padding: 14px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
-    figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
-    figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--text-muted); text-align: left; padding-top: 8px; border-top: 1px solid #f1f5f9; }
-    figcaption strong { color: var(--navy); }
-
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.6px; background: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
-    thead th { background: #0f172a; color: #ffffff; font-weight: 600; text-align: left; padding: 9px 11px; font-size: 12.8px; }
-    tbody td { padding: 8px 11px; border-top: 1px solid var(--border); vertical-align: top; }
-    tbody tr:nth-child(even) { background: #f8fafc; }
-
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.4px; font-weight: 700; white-space: nowrap; }
-    .badge-green  { background: #dcfce7; color: #166534; }
-    .badge-amber  { background: #fef3c7; color: #92400e; }
-    .badge-red    { background: #fee2e2; color: #991b1b; }
-    .badge-blue   { background: #dbeafe; color: #1e40af; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
-    .mini-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 13px 15px; }
-    .mini-card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
-    .mini-card p { margin: 0; font-size: 13.3px; color: var(--text-muted); }
-
-    .quiz-block { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #cbd5e1; }
-    .quiz-header { font-size: 15px; font-weight: 800; color: #0f172a; margin: 0 0 10px; display: flex; align-items: center; gap: 7px; }
-    details.case-check { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 12px 15px; margin-bottom: 10px; }
-    details.case-check summary { cursor: pointer; font-weight: 600; font-size: 14.2px; color: #0f172a; list-style: none; display: flex; align-items: flex-start; gap: 8px; }
-    details.case-check summary::before { content: "▸"; color: #0369a1; font-weight: 800; transition: transform 0.15s; margin-top: 1px; }
-    details.case-check[open] summary::before { transform: rotate(90deg); }
-    .case-answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 14px; color: #334155; }
-
-    section.decision-map { background: #ffffff; border: 2px solid #0369a1; border-radius: 14px; padding: 22px 24px; margin-top: 30px; }
-    section.decision-map h2 { border-bottom-color: #bae6fd; margin-bottom: 12px; font-size: 20px; }
-
-    @media (max-width: 960px) {
-      nav.toc { display: none; }
-      main.content { margin-left: 0; padding: 20px 18px 48px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
-
-    @page { size: A4; margin: 16mm 15mm; }
-    @media print {
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { background: #ffffff !important; font-size: 10pt; line-height: 1.48; }
-      nav.toc { display: none !important; }
-      main.content { margin-left: 0 !important; max-width: 100% !important; padding: 0 !important; }
-      header.hero { padding: 18px 22px; margin-bottom: 16px; box-shadow: none; break-inside: avoid; }
-      header.hero h1 { font-size: 20.5pt; }
-      header.hero p.lead { font-size: 10.2pt; }
-      section.chapter { border: 1px solid #cbd5e1; box-shadow: none; padding: 14px 17px; margin-bottom: 13px; }
-      h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-      .callout, figure, .eq-box, .mini-card, details.case-check, table { break-inside: avoid; page-break-inside: avoid; }
-      figure { padding: 9px; margin: 10px 0; }
-      figure img { max-height: 110mm; width: auto; }
-      section.decision-map { break-before: page; page-break-before: always; padding: 15px 17px; margin-top: 0; }
-      section.decision-map table { font-size: 8.6pt; margin: 8px 0; }
-      section.decision-map td, section.decision-map th { padding: 4.5px 6.5px; }
-    }
-  </style>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
 </head>
-<body>
+<body data-asignatura="teq">
 <div class="layout">
 
-  <nav class="toc" aria-label="Índex del tema">
-    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
-    <h1 class="toc-title">Tema 13 · Fiabilitat</h1>
-    <ul>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TEQ · UPC · Manual Aplicat</span>
+      <h2>Tema 13 · Fiabilitat</h2>
+      <p>Manual orientat a criteri d'enginyeria, garanties, manteniment i lectura de gràfics Weibull.</p>
+    </div>
+
+    <ul class="toc-list">
       <li><a href="#sec-1">1. Què és la fiabilitat i tipus de fallades</a></li>
       <li><a href="#sec-2">2. Funcions clau, MTTF/MTBF i Kaplan-Meier</a></li>
       <li><a href="#sec-3">3. La Corba de Banyera i taxa de fallades</a></li>
@@ -145,15 +26,19 @@
       <li><a href="#sec-5">5. Aplicacions al món real i criteri</a></li>
       <li><a href="#sec-6">6. Mapa de decisió (1 pàgina)</a></li>
     </ul>
-    <div class="toc-footer">Manual orientat a criteri d'enginyeria, garanties, manteniment i lectura de gràfics Weibull.</div>
-  </nav>
 
-  <main class="content">
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
 
-    <header class="hero">
-      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 13</div>
+  <main class="main">
+    <article class="paper">
+
+    <header class="doc-header">
+      <div class="doc-kicker"><span class="badge">Tècniques Estadístiques per a la Qualitat · Tema 13</span><span class="badge badge-slate">ETSEIB — UPC</span></div>
       <h1>Fiabilitat: la qualitat al llarg del temps</h1>
-      <p class="lead">
+      <p class="doc-subtitle">
         Que un producte surti perfecte de fàbrica no serveix de res si falla al cap de tres mesos. La <strong>fiabilitat</strong>
         és la probabilitat que un producte, màquina o servei funcioni correctament durant un temps determinat —la base científica
         per fixar <strong>garanties</strong>, planificar el <strong>manteniment preventiu</strong> i validar nous dissenys.
@@ -167,8 +52,8 @@
     </header>
 
     <!-- SECCIÓ 1 -->
-    <section class="chapter" id="sec-1">
-      <h2><span class="sec-num">1</span> Què és la fiabilitat i com definim una fallada?</h2>
+    <section id="sec-1">
+      <h2 class="sec-title"><span class="sec-num">1</span> Què és la fiabilitat i com definim una fallada?</h2>
 
       <p>
         La <strong>fiabilitat $R(t)$</strong> és la probabilitat que un dispositiu funcioni correctament sota les condicions
@@ -194,8 +79,8 @@
         </div>
       </div>
 
-      <div class="callout quan">
-        <div class="callout-title">🧭 Quan i per què fer estudis de fiabilitat?</div>
+      <div class="box box-physics">
+        <div class="box-title">🧭 Quan i per què fer estudis de fiabilitat?</div>
         <p>
           La fiabilitat es construeix <strong>des de la fase de disseny</strong> i es valida amb <em>proves de vida</em> abans de
           fabricar en sèrie. Serveix per: (1) <strong>predir costos de garantia</strong> (quin % fallarà abans de 2 anys?),
@@ -206,8 +91,8 @@
     </section>
 
     <!-- SECCIÓ 2 -->
-    <section class="chapter" id="sec-2">
-      <h2><span class="sec-num">2</span> Funcions clau, MTTF / MTBF i estimació empírica</h2>
+    <section id="sec-2">
+      <h2 class="sec-title"><span class="sec-num">2</span> Funcions clau, MTTF / MTBF i estimació empírica</h2>
 
       <p>
         En fiabilitat treballem amb tres corbes molt intuïtives: la <strong>fallada acumulada $F(t)$</strong> (% d'unitats que ja
@@ -238,8 +123,8 @@
         </div>
       </div>
 
-      <div class="callout error">
-        <div class="callout-title">🚨 Errors habituals: confondre MTTF / MTBF amb «vida garantida»!</div>
+      <div class="box box-error">
+        <div class="box-title">🚨 Errors habituals: confondre MTTF / MTBF amb «vida garantida»!</div>
         <p>
           Si un disc dur té un <code>MTTF = 10 anys</code> (model exponencial), això <strong>NO</strong> vol dir que durarà 10 anys!
           En una distribució exponencial, al cap d'exactament 1 vida mitjana ($\theta = 10\text{ anys}$) ja ha fallat el
@@ -250,8 +135,8 @@
     </section>
 
     <!-- SECCIÓ 3 -->
-    <section class="chapter" id="sec-3">
-      <h2><span class="sec-num">3</span> La Corba de Banyera: les 3 etapes de la vida d'un producte</h2>
+    <section id="sec-3">
+      <h2 class="sec-title"><span class="sec-num">3</span> La Corba de Banyera: les 3 etapes de la vida d'un producte</h2>
 
       <p>
         Si dibuixem la <strong>taxa de fallades $h(t)$</strong> al llarg de tota la vida d'un producte, sovint apareix la
@@ -268,8 +153,8 @@
     </section>
 
     <!-- SECCIÓ 4 -->
-    <section class="chapter" id="sec-4">
-      <h2><span class="sec-num">4</span> Model Exponencial vs. Model de Weibull</h2>
+    <section id="sec-4">
+      <h2 class="sec-title"><span class="sec-num">4</span> Model Exponencial vs. Model de Weibull</h2>
 
       <p>
         Quan volem ajustar un model estadístic als temps de fallada, hi ha dos grans protagonistes:
@@ -314,11 +199,11 @@
     </section>
 
     <!-- SECCIÓ 5 -->
-    <section class="chapter" id="sec-5">
-      <h2><span class="sec-num">5</span> Aplicacions al món real i criteri d'enginyer</h2>
+    <section id="sec-5">
+      <h2 class="sec-title"><span class="sec-num">5</span> Aplicacions al món real i criteri d'enginyer</h2>
 
-      <div class="callout real">
-        <div class="callout-title">🏭 Al món real (Enginyeria i altres sectors)</div>
+      <div class="box box-industry">
+        <div class="box-title">🏭 Al món real (Enginyeria i altres sectors)</div>
         <ul>
           <li><strong>Automoció i aeronàutica:</strong> assaigs de vida en rodaments, turbines i pneumàtics amb Weibull per definir intervals de revisió preventiva (si $\beta > 1$) i calcular la vida $B_{10}$ o $B_{1}$.</li>
           <li><strong>Electrònica i semiconductors:</strong> proves de <em>burn-in</em> (estrès tèrmic/elèctric a fàbrica) per filtrar fallades prematures ($\beta < 1$) abans d'enviar plaques o xips als clients.</li>
@@ -329,11 +214,11 @@
       </div>
 
       <div class="quiz-block">
-        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <h4>🎯 Posa a prova el teu criteri</h4>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 1 · Un estudi Weibull d'uns sensors electrònics dona β = 0,65. El cap de manteniment proposa canviar tots els sensors preventivament cada 6 mesos. Bona idea o error greu?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Error greu!</strong> Amb $\beta = 0{,}65 < 1$, la taxa de fallades és <em>decreixent</em> (mortalitat infantil):
             els sensors que han sobreviscut 6 mesos són més fiables que els nous! Canviar-los per unitats noves tornaria a introduir
             fallades prematures. La solució correcta és fer un <strong>envelliment previ (<em>burn-in</em>) a fàbrica</strong> o
@@ -341,9 +226,9 @@
           </div>
         </details>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 2 · Un proveïdor de bombes hidràuliques et presumeix d'un MTTF = 5.000 hores (model exponencial, β = 1). Quina probabilitat hi ha que una bomba falli abans de les 5.000 hores?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Un 63,2 %!</strong> Com que en un model exponencial la taxa de fallades és constant ($\lambda = 1/5000$), en
             arribar exactament al temps $t = \theta = 5000\text{ h}$, la fiabilitat és $R(\theta) = e^{-1} \approx 36{,}8\,\%$, i per
             tant gairebé dos terços de les bombes ja hauran fallat abans de l'MTTF!
@@ -354,7 +239,7 @@
 
     <!-- SECCIÓ 6: MAPA DE DECISIÓ D'1 PÀGINA -->
     <section class="chapter decision-map" id="sec-6">
-      <h2><span class="sec-num">6</span> Mapa de decisió i resum visual — Fiabilitat</h2>
+      <h2 class="sec-title"><span class="sec-num">6</span> Mapa de decisió i resum visual — Fiabilitat</h2>
 
       <figure style="margin: 8px 0 12px; padding: 10px;">
         <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbre de decisió de fiabilitat segons el paràmetre beta de Weibull">
@@ -394,7 +279,8 @@
         </svg>
       </figure>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Indicador / Eina</th>
@@ -425,6 +311,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <div class="grid-2" style="margin-top: 10px;">
         <div class="mini-card">
@@ -444,6 +331,7 @@
       </div>
     </section>
 
+      </article>
   </main>
 </div>
 </body>

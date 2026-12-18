@@ -4,140 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tema 11 · Estudis de Capacitat — TEQ (UPC)</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
-
-  <style>
-    :root {
-      --bg-page: #f8fafc; --bg-card: #ffffff; --text-main: #1e293b; --text-muted: #475569;
-      --border: #e2e8f0; --navy: #0f172a;
-      --teal-bg: #f0fdfa; --teal-bd: #0f766e; --teal-tx: #115e59;
-      --violet-bg: #f5f3ff; --violet-bd: #6d28d9; --violet-tx: #4c1d95;
-      --blue-bg: #eff6ff; --blue-bd: #2563eb; --blue-tx: #1e40af;
-      --amber-bg: #fffbeb; --amber-bd: #d97706; --amber-tx: #92400e;
-      --red-bg: #fef2f2; --red-bd: #dc2626; --red-tx: #991b1b;
-      --green-bg: #ecfdf5; --green-bd: #059669; --green-tx: #065f46;
-      --sidebar-w: 270px; --radius: 10px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15.5px; line-height: 1.68; color: var(--text-main); background: var(--bg-page); }
-    code, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1f5f9; color: #0f172a; padding: 0.12em 0.38em; border-radius: 5px; }
-    .layout { display: flex; min-height: 100vh; }
-
-    nav.toc { position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh; overflow-y: auto; background: #0f172a; color: #cbd5e1; padding: 24px 18px 32px; border-right: 1px solid #1e293b; z-index: 50; }
-    .toc-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #38bdf8; margin-bottom: 6px; }
-    .toc-title { font-size: 15px; font-weight: 700; color: #ffffff; line-height: 1.35; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #1e293b; }
-    .toc ul { list-style: none; margin: 0; padding: 0; }
-    .toc li { margin-bottom: 4px; }
-    .toc a { display: block; padding: 6px 10px; border-radius: 6px; color: #cbd5e1; text-decoration: none; font-size: 13px; line-height: 1.35; transition: background 0.15s, color 0.15s; }
-    .toc a:hover { background: #1e293b; color: #ffffff; }
-    .toc .toc-sub { padding-left: 20px; font-size: 12.2px; color: #94a3b8; }
-    .toc-footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e293b; font-size: 11.5px; color: #64748b; }
-
-    main.content { margin-left: var(--sidebar-w); flex: 1; max-width: 960px; padding: 36px 46px 72px; }
-
-    header.hero { background: linear-gradient(135deg, #0f172a 0%, #4c1d95 100%); color: #ffffff; border-radius: 14px; padding: 32px 36px; margin-bottom: 34px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12); }
-    .hero-kicker { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; background: rgba(255, 255, 255, 0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
-    header.hero h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
-    header.hero p.lead { margin: 0 0 18px; font-size: 15.5px; color: #e2e8f0; max-width: 72ch; }
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .hero-pill { font-size: 12px; font-weight: 600; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.18); padding: 4px 10px; border-radius: 6px; color: #f1f5f9; }
-
-    section.chapter { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin-bottom: 26px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
-    h2 { margin: 0 0 14px; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.015em; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center; gap: 10px; }
-    .sec-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #6d28d9; color: #ffffff; font-size: 14px; font-weight: 700; flex-shrink: 0; }
-    h3 { margin: 22px 0 8px; font-size: 17px; font-weight: 700; color: #0f172a; }
-    p { margin: 0 0 12px; }
-    ul, ol { margin: 0 0 14px; padding-left: 22px; }
-    li { margin-bottom: 6px; }
-
-    .eq-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #6d28d9; border-radius: 8px; padding: 13px 18px; margin: 16px 0; text-align: center; }
-    .eq-caption { font-size: 13px; color: var(--text-muted); margin-top: 6px; text-align: left; }
-
-    .callout { border-radius: var(--radius); padding: 15px 18px; margin: 18px 0; border-left: 4px solid; border-top: 1px solid rgba(0,0,0,0.04); border-right: 1px solid rgba(0,0,0,0.04); border-bottom: 1px solid rgba(0,0,0,0.04); }
-    .callout-title { font-weight: 700; font-size: 14.5px; margin: 0 0 7px; display: flex; align-items: center; gap: 7px; }
-    .callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
-    .callout.quan    { background: var(--teal-bg);   border-left-color: var(--teal-bd); } .callout.quan .callout-title    { color: var(--teal-tx); }
-    .callout.llegir  { background: var(--violet-bg); border-left-color: var(--violet-bd); } .callout.llegir .callout-title  { color: var(--violet-tx); }
-    .callout.real    { background: var(--blue-bg);   border-left-color: var(--blue-bd); } .callout.real .callout-title    { color: var(--blue-tx); }
-    .callout.error   { background: var(--red-bg);    border-left-color: var(--red-bd); } .callout.error .callout-title   { color: var(--red-tx); }
-    .callout.mes     { background: var(--green-bg);  border-left-color: var(--green-bd); } .callout.mes .callout-title     { color: var(--green-tx); }
-
-    figure { margin: 20px 0; padding: 14px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
-    figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
-    figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--text-muted); text-align: left; padding-top: 8px; border-top: 1px solid #f1f5f9; }
-    figcaption strong { color: var(--navy); }
-
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.6px; background: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
-    thead th { background: #0f172a; color: #ffffff; font-weight: 600; text-align: left; padding: 9px 11px; font-size: 12.8px; }
-    tbody td { padding: 8px 11px; border-top: 1px solid var(--border); vertical-align: top; }
-    tbody tr:nth-child(even) { background: #f8fafc; }
-
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.4px; font-weight: 700; white-space: nowrap; }
-    .badge-green  { background: #dcfce7; color: #166534; }
-    .badge-amber  { background: #fef3c7; color: #92400e; }
-    .badge-red    { background: #fee2e2; color: #991b1b; }
-    .badge-violet { background: #ede9fe; color: #5b21b6; }
-    .badge-blue   { background: #dbeafe; color: #1e40af; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
-    .mini-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 13px 15px; }
-    .mini-card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
-    .mini-card p { margin: 0; font-size: 13.3px; color: var(--text-muted); }
-
-    .quiz-block { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #cbd5e1; }
-    .quiz-header { font-size: 15px; font-weight: 800; color: #0f172a; margin: 0 0 10px; display: flex; align-items: center; gap: 7px; }
-    details.case-check { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 12px 15px; margin-bottom: 10px; }
-    details.case-check summary { cursor: pointer; font-weight: 600; font-size: 14.2px; color: #0f172a; list-style: none; display: flex; align-items: flex-start; gap: 8px; }
-    details.case-check summary::before { content: "▸"; color: #6d28d9; font-weight: 800; transition: transform 0.15s; margin-top: 1px; }
-    details.case-check[open] summary::before { transform: rotate(90deg); }
-    .case-answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 14px; color: #334155; }
-
-    section.decision-map { background: #ffffff; border: 2px solid #6d28d9; border-radius: 14px; padding: 22px 24px; margin-top: 30px; }
-    section.decision-map h2 { border-bottom-color: #ddd6fe; margin-bottom: 12px; font-size: 20px; }
-
-    @media (max-width: 960px) {
-      nav.toc { display: none; }
-      main.content { margin-left: 0; padding: 20px 18px 48px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
-
-    @page { size: A4; margin: 16mm 15mm; }
-    @media print {
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { background: #ffffff !important; font-size: 10pt; line-height: 1.48; }
-      nav.toc { display: none !important; }
-      main.content { margin-left: 0 !important; max-width: 100% !important; padding: 0 !important; }
-      header.hero { padding: 18px 22px; margin-bottom: 16px; box-shadow: none; break-inside: avoid; }
-      header.hero h1 { font-size: 20.5pt; }
-      header.hero p.lead { font-size: 10.2pt; }
-      section.chapter { border: 1px solid #cbd5e1; box-shadow: none; padding: 14px 17px; margin-bottom: 13px; }
-      h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-      .callout, figure, .eq-box, .mini-card, details.case-check, table { break-inside: avoid; page-break-inside: avoid; }
-      figure { padding: 9px; margin: 10px 0; }
-      figure img { max-height: 112mm; width: auto; }
-      section.decision-map { break-before: page; page-break-before: always; padding: 15px 17px; margin-top: 0; }
-      section.decision-map table { font-size: 8.6pt; margin: 8px 0; }
-      section.decision-map td, section.decision-map th { padding: 4.5px 6.5px; }
-    }
-  </style>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
 </head>
-<body>
+<body data-asignatura="teq">
 <div class="layout">
 
-  <nav class="toc" aria-label="Índex del tema">
-    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
-    <h1 class="toc-title">Tema 11 · Estudis de Capacitat</h1>
-    <ul>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TEQ · UPC · Manual Aplicat</span>
+      <h2>Tema 11 · Estudis de Capacitat</h2>
+      <p>Manual orientat a criteri d'enginyeria, lectura d'índexs i presa de decisions.</p>
+    </div>
+
+    <ul class="toc-list">
       <li><a href="#sec-1">1. Què és la capacitat i requisits previs</a></li>
       <li><a class="toc-sub" href="#sec-1-normal">Normalitat i Paper Probabilístic</a></li>
       <li><a href="#sec-2">2. Índexs Cp i Cpk (dispersió vs. centratge)</a></li>
@@ -148,15 +28,19 @@
       <li><a href="#sec-5">5. Aplicacions al món real</a></li>
       <li><a href="#sec-6">6. Mapa de decisió (1 pàgina)</a></li>
     </ul>
-    <div class="toc-footer">Manual orientat a criteri d'enginyeria, lectura d'índexs i presa de decisions.</div>
-  </nav>
 
-  <main class="content">
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
 
-    <header class="hero">
-      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 11</div>
+  <main class="main">
+    <article class="paper">
+
+    <header class="doc-header">
+      <div class="doc-kicker"><span class="badge">Tècniques Estadístiques per a la Qualitat · Tema 11</span><span class="badge badge-slate">ETSEIB — UPC</span></div>
       <h1>Estudis de Capacitat</h1>
-      <p class="lead">
+      <p class="doc-subtitle">
         Que un procés sigui estable (Tema 10) vol dir que és previsible, però <strong>no garanteix que compleixi les
         especificacions del client</strong>. Els estudis de capacitat responen a la pregunta definitiva de qualsevol enginyer:
         <em>«La meva màquina i el meu procés són realment capaços de fabricar dins de toleràncies de manera consistent?»</em>
@@ -170,8 +54,8 @@
     </header>
 
     <!-- SECCIÓ 1 -->
-    <section class="chapter" id="sec-1">
-      <h2><span class="sec-num">1</span> Què vol dir «capacitat» i quins requisits exigeix?</h2>
+    <section id="sec-1">
+      <h2 class="sec-title"><span class="sec-num">1</span> Què vol dir «capacitat» i quins requisits exigeix?</h2>
 
       <p>
         La variabilitat és inevitable en qualsevol procés (mètodes, operaris, materials, màquines i entorn). Quan només actuen
@@ -186,8 +70,8 @@
         com que «capacitat» = amplada de la campana, <strong>com més estreta ($6\sigma$ més petit), millor!</strong>
       </p>
 
-      <div class="callout error">
-        <div class="callout-title">🚨 Errors habituals: calcular la capacitat d'un procés inestable!</div>
+      <div class="box box-error">
+        <div class="box-title">🚨 Errors habituals: calcular la capacitat d'un procés inestable!</div>
         <p>
           <strong>Primer SPC, després capacitat.</strong> Si durant la recollida de dades han actuat causes assignables (el procés
           està fora de control), la campana s'està movent o deformant i no podem predir com es comportarà demà. En un procés
@@ -218,8 +102,8 @@
     </section>
 
     <!-- SECCIÓ 2 -->
-    <section class="chapter" id="sec-2">
-      <h2><span class="sec-num">2</span> Índexs $C_p$ i $C_{pk}$: dispersió vs. centratge</h2>
+    <section id="sec-2">
+      <h2 class="sec-title"><span class="sec-num">2</span> Índexs $C_p$ i $C_{pk}$: dispersió vs. centratge</h2>
 
       <p>
         Una variabilitat de $\pm 200\text{ g}$ és excel·lent per omplir sacs de ciment de 50 kg, però un disbarat per omplir
@@ -227,9 +111,9 @@
         ($\text{LTS} - \text{LTI}$) amb l'amplada natural de la <strong>campana del procés</strong> ($6\sigma$):
       </p>
 
-      <div class="eq-box">
+      <div class="eq-card">
         $$C_p \;=\; \frac{\text{LTS} - \text{LTI}}{6\sigma} \;=\; \frac{\text{Amplada de toleràncies}}{\text{Amplada de la campana}} \qquad\qquad C_{pk} \;=\; \min\!\left(\frac{\text{LTS} - \mu}{3\sigma},\; \frac{\mu - \text{LTI}}{3\sigma}\right)$$
-        <div class="eq-caption">
+        <div class="eq-label">
           <strong>Intuïció immediata:</strong> <strong>$C_p$</strong> mesura el <em>potencial</em> (si la campana hi cap dins les
           toleràncies); <strong>$C_{pk}$</strong> mesura la <em>realitat actual</em> (a quina distància està la mitjana $\mu$ del
           límit de tolerància més perillós). Sempre es compleix $C_{pk} \le C_p$.
@@ -261,8 +145,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout llegir">
-        <div class="callout-title">📊 Com llegir els resultats — Llindars industrials de $C_p$ i $C_{pk}$</div>
+      <div class="box box-update">
+        <div class="box-title">📊 Com llegir els resultats — Llindars industrials de $C_p$ i $C_{pk}$</div>
         <ul>
           <li><span class="badge badge-red">&lt; 1,00</span> <strong>No capaç:</strong> la campana no cap dins toleràncies o està molt descentrada (genera defectes continuadament). Si $C_{pk} = 0$, la mitjana és exactament sobre un límit (50 % defectes!); si $C_{pk} < 0$, la mitjana és fora de toleràncies.</li>
           <li><span class="badge badge-amber">1,00 – 1,33</span> <strong>Just / Marginal:</strong> amb $C_p = 1{,}00$ ja hi ha ~2.700 peces fora de cota per cada milió (PPM) fins i tot centrat. Qualsevol petita deriva provocarà defectes.</li>
@@ -273,15 +157,16 @@
     </section>
 
     <!-- SECCIÓ 3 -->
-    <section class="chapter" id="sec-3">
-      <h2><span class="sec-num">3</span> Curt termini ($C_p, C_{pk}$) vs. Llarg termini ($P_p, P_{pk}$)</h2>
+    <section id="sec-3">
+      <h2 class="sec-title"><span class="sec-num">3</span> Curt termini ($C_p, C_{pk}$) vs. Llarg termini ($P_p, P_{pk}$)</h2>
 
       <p>
         Una màquina pot rendir de meravella durant 20 minuts seguits, però què passa al llarg d'un mes quan canvien els torns,
         els operaris, la temperatura de la nau i els lots de matèria primera? Per això distingim dos tipus d'estudis:
       </p>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Característica</th>
@@ -312,6 +197,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <h3 id="sec-3-within">La intuïció de <code>within</code> (dins subgrups) vs. <code>overall</code> (global)</h3>
 
@@ -330,8 +216,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout quan">
-        <div class="callout-title">🧭 Quan i per què fer servir curt termini vs. llarg termini?</div>
+      <div class="box box-physics">
+        <div class="box-title">🧭 Quan i per què fer servir curt termini vs. llarg termini?</div>
         <p>
           Fes un estudi a <strong>curt termini ($C_p / C_{pk}$)</strong> abans d'acceptar una màquina nova del fabricant o per
           saber si una cota és tècnicament assolible. Fes un estudi a <strong>llarg termini ($P_p / P_{pk}$)</strong> per mesurar
@@ -341,8 +227,8 @@
     </section>
 
     <!-- SECCIÓ 4 -->
-    <section class="chapter" id="sec-4">
-      <h2><span class="sec-num">4</span> Estudis de capacitat amb dades NO normals</h2>
+    <section id="sec-4">
+      <h2 class="sec-title"><span class="sec-num">4</span> Estudis de capacitat amb dades NO normals</h2>
 
       <p>
         No totes les característiques de qualitat segueixen una campana simètrica Normal. Sempre que una variable té un
@@ -360,8 +246,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout mes">
-        <div class="callout-title">💡 Per anar més enllà — La lògica universal dels percentils</div>
+      <div class="box box-exam">
+        <div class="box-title">💡 Per anar més enllà — La lògica universal dels percentils</div>
         <p>
           En una distribució Normal, l'interval $\mu \pm 3\sigma$ conté exactament el <strong>99,73 %</strong> de les dades
           (deixa un <code>0,135 %</code> a cada cua) i el centre és la mediana (percentil 50 %). Per a dades NO normals, la lògica
@@ -373,11 +259,11 @@
     </section>
 
     <!-- SECCIÓ 5 -->
-    <section class="chapter" id="sec-5">
-      <h2><span class="sec-num">5</span> Aplicacions al món real i criteri d'enginyer</h2>
+    <section id="sec-5">
+      <h2 class="sec-title"><span class="sec-num">5</span> Aplicacions al món real i criteri d'enginyer</h2>
 
-      <div class="callout real">
-        <div class="callout-title">🏭 Al món real (Enginyeria i altres sectors)</div>
+      <div class="box box-industry">
+        <div class="box-title">🏭 Al món real (Enginyeria i altres sectors)</div>
         <ul>
           <li><strong>Automoció (homologació PPAP):</strong> cap proveïdor pot iniciar la producció en sèrie d'un component crític sense demostrar $P_{pk} \ge 1{,}67$ en la validació inicial i $C_{pk} \ge 1{,}33$ en producció regular.</li>
           <li><strong>Indústria farmacèutica i alimentària:</strong> control del pes net de càpsules, vials o sacs (com els sacs de pinso): un $C_{pk}$ elevat permet ajustar la mitjana més a prop del pes legal mínim sense risc d'incompliment, estalviant tones de producte «regalat» cada any.</li>
@@ -388,11 +274,11 @@
       </div>
 
       <div class="quiz-block">
-        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <h4>🎯 Posa a prova el teu criteri</h4>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 1 · Un estudi de capacitat d'una fresadora CNC dona: Cp = 1,75, Cpk = 0,85, Pp = 1,70 i Ppk = 0,82. Quina és la diagnosi exacta i quina acció prens?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>La màquina és excel·lent i molt estable, però està descentrada!</strong> Ho sabem perquè $C_p \approx P_p \approx 1{,}7$
             (poca variació tant a curt com a llarg termini), però $C_{pk}$ i $P_{pk}$ són molt més baixos (`~0,8`). No cal comprar
             cap màquina nova ni fer un projecte complex: <strong>n'hi ha prou amb ajustar l'offset per centrar la màquina al nominal</strong>
@@ -400,9 +286,9 @@
           </div>
         </details>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 2 · Un altre procés dona: Cp = 1,65, Cpk = 1,60, però Pp = 0,78 i Ppk = 0,72. Què està passant aquí?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>La màquina és molt capaç a curt termini, però el procés deriva o salta entre torns, operaris o lots!</strong>
             El salt enorme entre $C_p$ (<code>1,65</code>) i $P_p$ (<code>0,78</code>) indica causes externes entre subgrups.
             L'acció correcta no és redissenyar la màquina, sinó fer un <strong>gràfic Multi-vari (Tema 9)</strong> i implantar
@@ -410,9 +296,9 @@
           </div>
         </details>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 3 · Et demanen calcular el Cpk de la rugositat superficial d'unes peces (màxim permès LTS = 1,6 μm). El test d'Anderson-Darling dona p-valor = 0,002 i l'histograma té una cua llarga cap a la dreta. Què fas?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>NO utilitzis la fórmula Normal!</strong> Amb <code>p-valor = 0,002 (&lt; 0,05)</code> i un límit físic natural
             al zero, la distribució no és normal. Has d'identificar la distribució asimètrica adequada (p. ex. Weibull o Lognormal)
             i calcular un <strong>$C_{pU}$ no normal basat en percentils</strong> ($X_{0,50}$ i $X_{0,99865}$), ja que només hi ha
@@ -424,7 +310,7 @@
 
     <!-- SECCIÓ 6: MAPA DE DECISIÓ D'1 PÀGINA -->
     <section class="chapter decision-map" id="sec-6">
-      <h2><span class="sec-num">6</span> Mapa de decisió i resum visual — Estudis de Capacitat</h2>
+      <h2 class="sec-title"><span class="sec-num">6</span> Mapa de decisió i resum visual — Estudis de Capacitat</h2>
 
       <figure style="margin: 8px 0 12px; padding: 10px;">
         <svg viewBox="0 0 820 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbre de diagnòstic per a estudis de capacitat">
@@ -480,7 +366,8 @@
         </svg>
       </figure>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Índex</th>
@@ -510,6 +397,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <div class="grid-2" style="margin-top: 10px;">
         <div class="mini-card">
@@ -529,6 +417,7 @@
       </div>
     </section>
 
+      </article>
   </main>
 </div>
 </body>

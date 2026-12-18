@@ -4,510 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tema 9 · Gràfics Multi-vari — TEQ (UPC)</title>
-
-  <!-- Tipografia editorial -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --navy: #0f172a;
-
-      /* Paleta de caixes visuals */
-      --teal-bg: #f0fdfa;   --teal-bd: #0f766e;   --teal-tx: #115e59;
-      --violet-bg: #f5f3ff; --violet-bd: #6d28d9; --violet-tx: #4c1d95;
-      --blue-bg: #eff6ff;   --blue-bd: #2563eb;   --blue-tx: #1e40af;
-      --amber-bg: #fffbeb;  --amber-bd: #d97706;  --amber-tx: #92400e;
-      --red-bg: #fef2f2;    --red-bd: #dc2626;    --red-tx: #991b1b;
-      --green-bg: #ecfdf5;  --green-bd: #059669;  --green-tx: #065f46;
-
-      --sidebar-w: 270px;
-      --radius: 10px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 15.5px;
-      line-height: 1.68;
-      color: var(--text-main);
-      background: var(--bg-page);
-    }
-
-    code, .mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88em;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 0.12em 0.38em;
-      border-radius: 5px;
-    }
-
-    /* Layout amb barra lateral fixa */
-    .layout {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    nav.toc {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: var(--sidebar-w);
-      height: 100vh;
-      overflow-y: auto;
-      background: #0f172a;
-      color: #cbd5e1;
-      padding: 24px 18px 32px;
-      border-right: 1px solid #1e293b;
-      z-index: 50;
-    }
-
-    .toc-brand {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #38bdf8;
-      margin-bottom: 6px;
-    }
-
-    .toc-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.35;
-      margin: 0 0 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .toc ul { list-style: none; margin: 0; padding: 0; }
-    .toc li { margin-bottom: 4px; }
-
-    .toc a {
-      display: block;
-      padding: 6px 10px;
-      border-radius: 6px;
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 13px;
-      line-height: 1.35;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .toc a:hover { background: #1e293b; color: #ffffff; }
-    .toc .toc-sub { padding-left: 20px; font-size: 12.2px; color: #94a3b8; }
-
-    .toc-footer {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid #1e293b;
-      font-size: 11.5px;
-      color: #64748b;
-    }
-
-    main.content {
-      margin-left: var(--sidebar-w);
-      flex: 1;
-      max-width: 960px;
-      padding: 36px 46px 72px;
-    }
-
-    /* Capçalera editorial */
-    header.hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 32px 36px;
-      margin-bottom: 34px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-    }
-
-    .hero-kicker {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    header.hero h1 {
-      margin: 0 0 10px;
-      font-size: 29px;
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    header.hero p.lead {
-      margin: 0 0 18px;
-      font-size: 15.5px;
-      color: #e2e8f0;
-      max-width: 72ch;
-    }
-
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .hero-pill {
-      font-size: 12px;
-      font-weight: 600;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 4px 10px;
-      border-radius: 6px;
-      color: #f1f5f9;
-    }
-
-    /* Seccions */
-    section.chapter {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 32px;
-      margin-bottom: 26px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.015em;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sec-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: #1d4ed8;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    h3 { margin: 22px 0 8px; font-size: 17px; font-weight: 700; color: #0f172a; }
-    p { margin: 0 0 12px; }
-    ul, ol { margin: 0 0 14px; padding-left: 22px; }
-    li { margin-bottom: 6px; }
-
-    /* Caixes visuals diferenciades */
-    .callout {
-      border-radius: var(--radius);
-      padding: 15px 18px;
-      margin: 18px 0;
-      border-left: 4px solid;
-      border-top: 1px solid rgba(0, 0, 0, 0.04);
-      border-right: 1px solid rgba(0, 0, 0, 0.04);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
-    }
-
-    .callout-title {
-      font-weight: 700;
-      font-size: 14.5px;
-      margin: 0 0 7px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
-
-    .callout.quan    { background: var(--teal-bg);   border-left-color: var(--teal-bd); }
-    .callout.quan .callout-title    { color: var(--teal-tx); }
-
-    .callout.llegir  { background: var(--violet-bg); border-left-color: var(--violet-bd); }
-    .callout.llegir .callout-title  { color: var(--violet-tx); }
-
-    .callout.real    { background: var(--blue-bg);   border-left-color: var(--blue-bd); }
-    .callout.real .callout-title    { color: var(--blue-tx); }
-
-    .callout.error   { background: var(--red-bg);    border-left-color: var(--red-bd); }
-    .callout.error .callout-title   { color: var(--red-tx); }
-
-    .callout.mes     { background: var(--green-bg);  border-left-color: var(--green-bd); }
-    .callout.mes .callout-title     { color: var(--green-tx); }
-
-    /* Figures i SVGs */
-    figure {
-      margin: 20px 0;
-      padding: 14px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      text-align: center;
-    }
-
-    figure img, figure svg {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      border-radius: 6px;
-    }
-
-    figcaption {
-      margin-top: 10px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text-muted);
-      text-align: left;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
-    }
-
-    figcaption strong { color: var(--navy); }
-
-    /* Taules */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0;
-      font-size: 13.6px;
-      background: #ffffff;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    thead th {
-      background: #0f172a;
-      color: #ffffff;
-      font-weight: 600;
-      text-align: left;
-      padding: 9px 11px;
-      font-size: 12.8px;
-    }
-
-    tbody td {
-      padding: 8px 11px;
-      border-top: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    tbody tr:nth-child(even) { background: #f8fafc; }
-
-    .num {
-      text-align: right;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.6px;
-      white-space: nowrap;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .badge-red    { background: #fee2e2; color: #991b1b; }
-    .badge-pink   { background: #fce7f3; color: #9d174d; }
-    .badge-amber  { background: #fef3c7; color: #92400e; }
-    .badge-green  { background: #dcfce7; color: #166534; }
-    .badge-blue   { background: #dbeafe; color: #1e40af; }
-
-    /* Graelles */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
-
-    .mini-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 13px 15px;
-    }
-
-    .mini-card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
-    .mini-card p { margin: 0; font-size: 13.3px; color: var(--text-muted); }
-
-    /* Targetes Shainin colors */
-    .shainin-card { border-radius: 9px; padding: 12px 13px; border-top: 4px solid; }
-    .shainin-card h4 { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; }
-    .shainin-card p { margin: 0; font-size: 12.6px; line-height: 1.45; }
-    .sc-green { background: #ecfdf5; border-color: #059669; color: #065f46; }
-    .sc-red   { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
-    .sc-pink  { background: #fdf2f8; border-color: #ec4899; color: #9d174d; }
-    .sc-pale  { background: #fdf2f8; border-color: #f9a8d4; color: #831843; }
-
-    /* Mini-casos "Posa a prova el teu criteri" */
-    .quiz-block {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 2px dashed #cbd5e1;
-    }
-
-    .quiz-header {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    details.case-check {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 12px 15px;
-      margin-bottom: 10px;
-    }
-
-    details.case-check summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14.2px;
-      color: #0f172a;
-      list-style: none;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    details.case-check summary::before {
-      content: "▸";
-      color: #1d4ed8;
-      font-weight: 800;
-      transition: transform 0.15s;
-      margin-top: 1px;
-    }
-
-    details.case-check[open] summary::before { transform: rotate(90deg); }
-
-    .case-answer {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 14px;
-      color: #334155;
-    }
-
-    /* Mapa de decisió final (1 pàgina en PDF) */
-    section.decision-map {
-      background: #ffffff;
-      border: 2px solid #1d4ed8;
-      border-radius: 14px;
-      padding: 22px 24px;
-      margin-top: 30px;
-    }
-
-    section.decision-map h2 {
-      border-bottom-color: #bfdbfe;
-      margin-bottom: 12px;
-      font-size: 20px;
-    }
-
-    @media (max-width: 960px) {
-      nav.toc { display: none; }
-      main.content { margin-left: 0; padding: 20px 18px 48px; }
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-    }
-
-    /* ============================================================
-       REGLES ESTRICTES D'@media print (EXPORTACIÓ A PDF A4)
-       ============================================================ */
-    @page {
-      size: A4;
-      margin: 16mm 15mm;
-    }
-
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      body {
-        background: #ffffff !important;
-        font-size: 10.1pt;
-        line-height: 1.5;
-      }
-
-      nav.toc { display: none !important; }
-
-      main.content {
-        margin-left: 0 !important;
-        max-width: 100% !important;
-        padding: 0 !important;
-      }
-
-      header.hero {
-        padding: 20px 24px;
-        margin-bottom: 16px;
-        box-shadow: none;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      header.hero h1 { font-size: 21pt; }
-      header.hero p.lead { font-size: 10.4pt; }
-
-      section.chapter {
-        border: 1px solid #cbd5e1;
-        box-shadow: none;
-        padding: 15px 18px;
-        margin-bottom: 14px;
-      }
-
-      h1, h2, h3, h4 {
-        break-after: avoid;
-        page-break-after: avoid;
-      }
-
-      .callout, figure, .mini-card, .shainin-card, details.case-check, table {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      figure { padding: 10px; margin: 11px 0; }
-      figure img { max-height: 115mm; width: auto; }
-
-      section.decision-map {
-        break-before: page;
-        page-break-before: always;
-        padding: 16px 18px;
-        margin-top: 0;
-      }
-
-      section.decision-map table { font-size: 8.7pt; margin: 8px 0; }
-      section.decision-map td, section.decision-map th { padding: 5px 7px; }
-    }
-  </style>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
 </head>
-<body>
+<body data-asignatura="teq">
 <div class="layout">
 
   <!-- BARRA LATERAL D'ÍNDEX (TOC) -->
-  <nav class="toc" aria-label="Índex del tema">
-    <div class="toc-brand">TEQ · UPC · Manual Aplicat</div>
-    <h1 class="toc-title">Tema 9 · Gràfics Multi-vari</h1>
-    <ul>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TEQ · UPC · Manual Aplicat</span>
+      <h2>Tema 9 · Gràfics Multi-vari</h2>
+      <p>Manual orientat a criteri d'enginyeria, lectura visual de patrons i diagnòstic industrial.</p>
+    </div>
+
+    <ul class="toc-list">
       <li><a href="#sec-1">1. Què és un gràfic Multi-vari?</a></li>
       <li><a class="toc-sub" href="#sec-1-shainin">Nomenclatura de Shainin (Red X)</a></li>
       <li><a class="toc-sub" href="#sec-1-passiu">Estudi passiu vs. DOE</a></li>
@@ -528,19 +39,21 @@
 
       <li><a href="#sec-6">6. Mapa de decisió (1 pàgina)</a></li>
     </ul>
-    <div class="toc-footer">
-      Manual orientat a criteri d'enginyeria, lectura visual de patrons i diagnòstic industrial.
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
     </div>
-  </nav>
+  </aside>
 
   <!-- CONTINGUT PRINCIPAL -->
-  <main class="content">
+  <main class="main">
+    <article class="paper">
 
     <!-- PORTADA / HERO -->
-    <header class="hero">
-      <div class="hero-kicker">Tècniques Estadístiques per a la Qualitat · Tema 9</div>
+    <header class="doc-header">
+      <div class="doc-kicker"><span class="badge">Tècniques Estadístiques per a la Qualitat · Tema 9</span><span class="badge badge-slate">ETSEIB — UPC</span></div>
       <h1>Gràfics Multi-vari</h1>
-      <p class="lead">
+      <p class="doc-subtitle">
         Quan un procés té massa variabilitat i hi ha desenes de possibles culpables, no comencis canviant botons a l'atzar.
         El <strong>gràfic Multi-vari</strong> és el radar visual que et permet <strong>escoltar el procés en marxa</strong>,
         descartar famílies senceres de causes i acorralar la causa dominant (la <em>X vermella</em>) en qüestió d'hores.
@@ -556,8 +69,8 @@
     <!-- ============================================================
          SECCIÓ 1
          ============================================================ -->
-    <section class="chapter" id="sec-1">
-      <h2><span class="sec-num">1</span> Què és un gràfic Multi-vari i per què el fem servir?</h2>
+    <section id="sec-1">
+      <h2 class="sec-title"><span class="sec-num">1</span> Què és un gràfic Multi-vari i per què el fem servir?</h2>
 
       <p>
         Els <strong>gràfics Multi-vari</strong> són una eina purament gràfica creada per l'enginyer nord-americà
@@ -658,8 +171,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout quan">
-        <div class="callout-title">🧭 Quan i per què fer-ho servir?</div>
+      <div class="box box-physics">
+        <div class="box-title">🧭 Quan i per què fer-ho servir?</div>
         <p>
           Utilitza un gràfic Multi-vari a les etapes <strong>Mesurar</strong> i <strong>Analitzar</strong> quan tens una
           variable contínua (<code>Y verda</code>) amb massa dispersió i <strong>una llista llarga de causes sospitoses</strong>
@@ -673,8 +186,8 @@
     <!-- ============================================================
          SECCIÓ 2
          ============================================================ -->
-    <section class="chapter" id="sec-2">
-      <h2><span class="sec-num">2</span> Les tres grans famílies de variabilitat</h2>
+    <section id="sec-2">
+      <h2 class="sec-title"><span class="sec-num">2</span> Les tres grans famílies de variabilitat</h2>
 
       <p>
         L'encert genial del mètode Multi-vari és que no intenta mesurar 25 variables diferents alhora: classifica totes les
@@ -682,7 +195,8 @@
         simultàniament en un únic gràfic:
       </p>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Família</th>
@@ -712,6 +226,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <h3 id="sec-2-patrons">Com reconèixer cada família d'una sola ullada</h3>
 
@@ -724,8 +239,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout error">
-        <div class="callout-title">🚨 Errors habituals i trampes estadístiques: confondre soroll de mesura amb variació posicional</div>
+      <div class="box box-error">
+        <div class="box-title">🚨 Errors habituals i trampes estadístiques: confondre soroll de mesura amb variació posicional</div>
         <p>
           Si no has fet abans un <strong>estudi R&amp;R (Tema 8)</strong> i el teu aparell té mala repetibilitat, quan
           mesuris dos punts d'una mateixa peça obtindràs valors molt diferents i creuràs que tens un problema
@@ -738,8 +253,8 @@
     <!-- ============================================================
          SECCIÓ 3
          ============================================================ -->
-    <section class="chapter" id="sec-3">
-      <h2><span class="sec-num">3</span> Com planificar i executar un estudi Multi-vari</h2>
+    <section id="sec-3">
+      <h2 class="sec-title"><span class="sec-num">3</span> Com planificar i executar un estudi Multi-vari</h2>
 
       <p>
         Un bon estudi Multi-vari no requereix centenars de peces, però sí <strong>disciplina en l'ordre de recollida</strong>.
@@ -758,8 +273,8 @@
         <li id="sec-3-regla80"><strong>Complir la regla del 80 %:</strong> continuar recollint mostres al llarg del temps fins que el rang observat a l'estudi hagi capturat almenys el <strong>80 % de la variació històrica total del procés</strong>.</li>
       </ol>
 
-      <div class="callout mes">
-        <div class="callout-title">💡 Per anar més enllà — Per què existeix la «regla del 80 %»?</div>
+      <div class="box box-exam">
+        <div class="box-title">💡 Per anar més enllà — Per què existeix la «regla del 80 %»?</div>
         <p>
           Imagina que històricament el gruix d'una peça varia entre <code>1,90 mm</code> i <code>2,10 mm</code> (rang històric
           de <code>0,20 mm</code>), però tu fas un estudi Multi-vari només de 9:00 a 10:30 i totes les peces et surten entre
@@ -771,11 +286,11 @@
 
       <!-- Mini-casos Bloc 1-3 -->
       <div class="quiz-block">
-        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <h4>🎯 Posa a prova el teu criteri</h4>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 1 · Un operari et porta una caixa amb 30 peces fabricades durant el matí, barrejades a l'atzar, i et demana fer un gràfic Multi-vari. Serveixen aquestes dades?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>No! Has perdut les famílies cíclica i temporal.</strong> Per fer un Multi-vari és imprescindible conservar
             l'etiqueta de <em>quan</em> s'ha fabricat cada grup i l'<em>ordre consecutiu</em> de les peces dins cada grup.
             Amb una caixa barrejada només podries veure la variació posicional (dins de cada peça), però seria impossible saber si
@@ -783,9 +298,9 @@
           </div>
         </details>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 2 · En una fàbrica de plaques de vidre per a pantalles, el gruix varia massa. Com definiries les tres famílies (posicional, cíclica i temporal) abans d'anar a planta?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Proposta pràctica:</strong> <em>Posicional:</em> mesurar el gruix a les 4 cantonades i al centre de cada
             placa (5 punts). <em>Cíclica:</em> agafar 3 plaques consecutives sortint del forn. <em>Temporal:</em> repetir la
             recollida cada 2 hores durant 24 hores (cobrint els 3 torns i canvis de temperatura ambient) fins a capturar almenys el
@@ -798,8 +313,8 @@
     <!-- ============================================================
          SECCIÓ 4
          ============================================================ -->
-    <section class="chapter" id="sec-4">
-      <h2><span class="sec-num">4</span> Com llegir un gràfic Multi-vari i cas original dels eixos</h2>
+    <section id="sec-4">
+      <h2 class="sec-title"><span class="sec-num">4</span> Com llegir un gràfic Multi-vari i cas original dels eixos</h2>
 
       <h3 id="sec-4-cas">Cas original resolt: diàmetre d'eixos de rotor cilíndrics</h3>
 
@@ -811,7 +326,8 @@
         la falta de rodonesa o <em>ovalitat</em>).
       </p>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Hora</th>
@@ -849,6 +365,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <figure>
         <img src="./img/t9_03_cas_eixos_rotor_multivari.png" alt="Gràfic Multi-vari complet i anotat del cas original dels eixos de rotor" />
@@ -859,8 +376,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout llegir">
-        <div class="callout-title">📊 Com llegir els resultats dels eixos de rotor — Diagnòstic pas a pas</div>
+      <div class="box box-update">
+        <div class="box-title">📊 Com llegir els resultats dels eixos de rotor — Diagnòstic pas a pas</div>
         <ol>
           <li><strong>X vermella (Temporal — claríssima!):</strong> la mitjana horària cau progressivament des de les <code>8:00</code> (<code>0,25060</code>) fins a les <code>10:00</code> (<code>0,24962</code>, una caiguda de gairebé <code>0,0010</code>), i de cop fa un <strong>salt brusc cap amunt</strong> a les <code>11:00</code> (<code>0,25075</code>) per tornar a baixar a les <code>12:00</code> (<code>0,25045</code>). Aquest patró en <em>dent de serra</em> és la signatura clàssica d'un <strong>desgast d'eina o deriva tèrmica</strong> seguida d'un reajustament manual (o canvi de plaqueta) cap a les 10:30!</li>
           <li><strong>X rosa (Posicional — ovalitat):</strong> tots els eixos presenten una diferència consistent entre el diàmetre màxim i el mínim (de mitjana <code>0,00044</code>, fins a <code>0,00060</code>). És gairebé la meitat de gran que el salt temporal, però prou rellevant per revisar el centratge del plat o les mordasses del torn un cop resolta la X vermella.</li>
@@ -887,8 +404,8 @@
         </figcaption>
       </figure>
 
-      <div class="callout error">
-        <div class="callout-title">🚨 Errors habituals en construir o llegir un gràfic Multi-vari</div>
+      <div class="box box-error">
+        <div class="box-title">🚨 Errors habituals en construir o llegir un gràfic Multi-vari</div>
         <ul>
           <li><strong>Invertir la jerarquia temporal:</strong> el temps ha d'anar <em>sempre</em> a l'eix horitzontal exterior (panells d'esquerra a dreta) perquè el cervell humà llegeix tendències i salts temporals horitzontalment.</li>
           <li><strong>Posar massa factors alhora:</strong> un Multi-vari amb 5 o 6 nivells es torna il·legible. Si tens més de 3 factors, fes dos gràfics separats o agrupa'ls primer dins les tres famílies clàssiques.</li>
@@ -900,8 +417,8 @@
     <!-- ============================================================
          SECCIÓ 5
          ============================================================ -->
-    <section class="chapter" id="sec-5">
-      <h2><span class="sec-num">5</span> De la pista a l'acció: diagnòstic i món real</h2>
+    <section id="sec-5">
+      <h2 class="sec-title"><span class="sec-num">5</span> De la pista a l'acció: diagnòstic i món real</h2>
 
       <h3 id="sec-5-guia">Què has d'investigar a planta segons quina família és la X vermella?</h3>
 
@@ -910,7 +427,8 @@
         (i què pot descartar temporalment):
       </p>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Si la X vermella és...</th>
@@ -936,9 +454,10 @@
           </tr>
         </tbody>
       </table>
+</div>
 
-      <div class="callout real" id="sec-5-real">
-        <div class="callout-title">🏭 Al món real (Enginyeria i altres sectors)</div>
+      <div class="box box-industry" id="sec-5-real">
+        <div class="box-title">🏭 Al món real (Enginyeria i altres sectors)</div>
         <ul>
           <li><strong>Injecció de plàstic (motlles multicavitat):</strong> mesurant 4 cavitats (<em>posicional</em>) en 3 injeccions seguides (<em>cíclica</em>) cada 2 hores (<em>temporal</em>), moltes plantes descobreixen en un matí que el 70 % de les peces fora de cota surten sempre de la cavitat núm. 3 (refrigeració obstruïda).</li>
           <li><strong>Semiconductors (oblies de silici):</strong> el gruix de les capes dipositades s'analitza sistemàticament amb Multi-vari: centre vs. vora de l'oblia (<em>posicional</em>), oblia a oblia dins d'un mateix casset (<em>cíclica</em>) i lot a lot al llarg de la setmana (<em>temporal</em>).</li>
@@ -951,11 +470,11 @@
 
       <!-- Mini-casos Bloc 5 -->
       <div class="quiz-block">
-        <div class="quiz-header">🎯 Posa a prova el teu criteri</div>
+        <h4>🎯 Posa a prova el teu criteri</h4>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 3 · En un procés de tall làser, el gràfic Multi-vari mostra segments verticals molt curts, mitjanes molt estables entre les 8:00 i les 14:00, però un salt enorme i sobtat just a les 14:00 que es manté fins a les 20:00. Quina família domina i què investigaries primer?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Domina la variabilitat temporal (en forma de salt esglaonat, no de desgast progressiu).</strong> Un salt net
             a les 14:00 crida immediatament «canvi discret»: el primer que cal mirar és el <strong>canvi de torn</strong> (diferent
             operari o diferent ajust d'offset), un <strong>canvi de lot de xapa</strong> o el <strong>canvi d'un consumible</strong>
@@ -963,9 +482,9 @@
           </div>
         </details>
 
-        <details class="case-check">
+        <details>
           <summary>Cas 4 · En una línia d'envasament d'ampolles amb 6 broquets en paral·lel, el volum omplert té massa variabilitat. Com plantejaries el Multi-vari per descobrir si falla un broquet concret o la pressió general del dipòsit?</summary>
-          <div class="case-answer">
+          <div class="quiz-ans">
             <strong>Defineix els 6 broquets com a variació posicional!</strong> En cada mostra horària (<em>temporal</em>),
             agafa 3 rondes consecutives d'ompliment (<em>cíclica</em>) mesurant els 6 broquets (<em>posicional</em>). Si sempre
             és el broquet 4 qui omple de menys, veuràs un patró <em>posicional</em> claríssim (vàlvula obstruïda o mal reglada).
@@ -979,7 +498,7 @@
          SECCIÓ 6: MAPA DE DECISIÓ I RESUM VISUAL D'1 PÀGINA (PDF)
          ============================================================ -->
     <section class="chapter decision-map" id="sec-6">
-      <h2><span class="sec-num">6</span> Mapa de decisió i resum visual — Gràfics Multi-vari</h2>
+      <h2 class="sec-title"><span class="sec-num">6</span> Mapa de decisió i resum visual — Gràfics Multi-vari</h2>
 
       <!-- SVG 2: Arbre de decisió Multi-vari -->
       <figure style="margin: 8px 0 12px; padding: 10px;">
@@ -1031,7 +550,8 @@
         </svg>
       </figure>
 
-      <table>
+      <div class="table-wrap">
+<table>
         <thead>
           <tr>
             <th>Element del gràfic Multi-vari</th>
@@ -1061,6 +581,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <div class="grid-2" style="margin-top: 10px;">
         <div class="mini-card">
@@ -1081,6 +602,7 @@
       </div>
     </section>
 
+      </article>
   </main>
 </div>
 </body>
