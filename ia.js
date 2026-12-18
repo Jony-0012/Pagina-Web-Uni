@@ -28,9 +28,10 @@
   const MIN_PANEL_WIDTH = 320;
   const DEFAULT_MODEL = "gemini-4-hydrogen";
   const MODEL_DAILY_LIMITS = {
-    "gemini-4-hydrogen": 250,
-    "gemini-3.5-flash-lite": 1000,
-    "gemini-3.8-flash": 250,
+    "gemini-4-hydrogen": 20,
+    "gemini-helium": 20,
+    "gemini-3.5-flash-lite": 500,
+    "gemini-3.8-flash": 20,
     "gemini-4-neon": 100,
     "gemini-4-carbon": 50,
     "gemini-2.5-flash-lite": 1000,
@@ -38,6 +39,10 @@
   const AGY_DAILY_LIMITS = {
     default: 250,
     "gemini-4-hydrogen": 250,
+    "gemini-helium-low": 250,
+    "gemini-helium-medium": 200,
+    "gemini-helium-high": 100,
+    "gemini-helium-xhigh": 50,
     "gemini-4-neon": 100,
     "gemini-4-carbon": 50,
     "gemini-3.8-flash": 250,
@@ -70,6 +75,13 @@
       label: {
         ca: "Gemini 4 Hydrogen (Recomanat)",
         es: "Gemini 4 Hydrogen (Recomendado)",
+      },
+    },
+    {
+      id: "gemini-helium",
+      label: {
+        ca: "Gemini Helium",
+        es: "Gemini Helium",
       },
     },
     {
@@ -114,6 +126,22 @@
     {
       id: "gemini-4-hydrogen",
       label: { ca: "Gemini 4 Hydrogen", es: "Gemini 4 Hydrogen" },
+    },
+    {
+      id: "gemini-helium-low",
+      label: { ca: "Gemini Helium (Low)", es: "Gemini Helium (Low)" },
+    },
+    {
+      id: "gemini-helium-medium",
+      label: { ca: "Gemini Helium (Medium)", es: "Gemini Helium (Medium)" },
+    },
+    {
+      id: "gemini-helium-high",
+      label: { ca: "Gemini Helium (High)", es: "Gemini Helium (High)" },
+    },
+    {
+      id: "gemini-helium-xhigh",
+      label: { ca: "Gemini Helium (XHigh)", es: "Gemini Helium (XHigh)" },
     },
     {
       id: "gemini-4-neon",
@@ -1212,10 +1240,10 @@ Debes seguir estas reglas de forma estricta:
     };
 
     // Gemini 4 usa thinkingLevel="high" por defecto, lo que provoca >45s de latencia.
-    // Ajustamos a "low" en Hydrogen (rápido) y "medium" en Neon/Carbon.
+    // Ajustamos a "low" en Hydrogen (rápido) y "medium" en Helium/Neon/Carbon.
     if (modelo === "gemini-4-hydrogen") {
       payload.generationConfig = { thinkingConfig: { thinkingLevel: "low" } };
-    } else if (modelo === "gemini-4-neon" || modelo === "gemini-4-carbon") {
+    } else if (modelo === "gemini-helium" || modelo === "gemini-4-neon" || modelo === "gemini-4-carbon") {
       payload.generationConfig = { thinkingConfig: { thinkingLevel: "medium" } };
     }
 
@@ -1224,7 +1252,7 @@ Debes seguir estas reglas de forma estricta:
 
   async function ejecutarFetchGemini(modelo, clave, payload) {
     const timeoutMs =
-      modelo === "gemini-4-neon" || modelo === "gemini-4-carbon"
+      modelo === "gemini-helium" || modelo === "gemini-4-neon" || modelo === "gemini-4-carbon"
         ? REQUEST_TIMEOUT_HEAVY_MS
         : REQUEST_TIMEOUT_FAST_MS;
     const controller = new AbortController();
