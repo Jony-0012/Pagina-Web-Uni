@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Transformadores 3 (TRs_3: Transformadores trifásicos) | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · EJERCICIOS</span>
+      <h2>Transformadores 3<br/>(TRs_3)</h2>
+      <p>Transformadores trifásicos: reducción, bases en pu, caída de tensión y rendimiento</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de ejercicios</a></li>
+      <li><a href="#ej-1">Ej. 1 — 08/01/20 Prob. 3</a></li>
+      <li><a href="#ej-2">Ej. 2 — 27/01/23 Preg. 7</a></li>
+      <li><a href="#ej-3">Ej. 3 — 27/01/23 Preg. 9</a></li>
+      <li><a href="#ej-4">Ej. 4 — 27/01/23 Prob. 1</a></li>
+      <li><a href="#ej-5">Ej. 5 — 04/07/23 Preg. 9</a></li>
+      <li><a href="#ej-6">Ej. 6 — 04/07/23 Prob. 4</a></li>
+      <li><a href="#ej-7">Ej. 7 — 12/01/24 Preg. 2</a></li>
+      <li><a href="#ej-8">Ej. 8 — 12/01/24 Preg. 17</a></li>
+      <li><a href="#ej-9">Ej. 9 — 25/06/24 Preg. 14</a></li>
+      <li><a href="#ej-10">Ej. 10 — 25/06/24 Preg. 17</a></li>
+      <li><a href="#ej-11">Ej. 11 — 25/06/24 Preg. 20</a></li>
+      <li><a href="#ej-12">Ej. 12 — 05/07/24 Preg. 17</a></li>
+      <li><a href="#ej-13">Ej. 13 — 17/01/25 Preg. 20</a></li>
+      <li><a href="#ej-14">Ej. 14 — 05/06/25 Prob. 1</a></li>
+      <li><a href="#ej-15">Ej. 15 — 30/06/25 Preg. 14</a></li>
+      <li><a href="#ej-16">Ej. 16 — 01/07/26 Preg. 6</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Transformadores 3 (TRs_3) — Transformadores Trifásicos</h1>
+        <p class="doc-subtitle">Selección oficial de 16 ejercicios y problemas de examen resueltos paso a paso y verificados del tema <strong>5.3. Transformadores trifásicos</strong>: reducción de circuito equivalente, valores base en por unidad ($\text{pu}$), caída de tensión exacta (<span class="cat-term">caiguda de tensió</span>), compensación con condensadores y rendimiento (<span class="cat-term">rendiment</span>).</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de ejercicios y respuestas oficiales</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Examen</th>
+              <th>Ejercicio</th>
+              <th>Solución oficial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#ej-1">1</a></td><td>ExELE20200108 (08/01/2020)</td><td>Problema 3</td><td>a) $\Delta U=4,17\%$, $P_L=625\ \text{W}$ | b) $\Delta U=0,0188\%$, $P_L=2,778\ \text{W}$ | c) $\Delta U=0,0189\%$, $P_L=2,778\ \text{W}$, $\eta=98,36\%$</td></tr>
+            <tr><td><a href="#ej-2">2</a></td><td>ExELE20230127 (27/01/2023)</td><td>Pregunta 7</td><td><strong>7-d)</strong> Cap de les anteriors ($I_{1n}=5,25\ \text{A}$)</td></tr>
+            <tr><td><a href="#ej-3">3</a></td><td>ExELE20230127 (27/01/2023)</td><td>Pregunta 9</td><td><strong>9-a)</strong> La suma de tensions de línia és zero</td></tr>
+            <tr><td><a href="#ej-4">4</a></td><td>ExELE20230127 (27/01/2023)</td><td>Problema 1</td><td>a) $U_2=400\ \text{V}$, $I_1=8,90\ \text{A}$, $c=0,848$ | b) $U_2=387,37\ \text{V}$, $I_1=8,62\ \text{A}$ | c) $U_g=11,156\ \text{kV}$, $U_2=380,09\ \text{V}$</td></tr>
+            <tr><td><a href="#ej-5">5</a></td><td>ExELE20230704 (04/07/2023)</td><td>Pregunta 9</td><td><strong>9-c)</strong> Treballa sobrecarregat ($c=1,28$)</td></tr>
+            <tr><td><a href="#ej-6">6</a></td><td>ExELE20230704 (04/07/2023)</td><td>Problema 4</td><td>a) $u_{th}=1\ \text{pu}$, $\underline{z}_{th}=0,0605+j0,1221\ \text{pu}$ | b) $I_1=47,42\ \text{A}$, $I_2=1,718\ \text{kA}$ | c) $U_3=650,88\ \text{V}$ | d) $c=84,81\%$, $\Delta u_{12}=1,12\%$</td></tr>
+            <tr><td><a href="#ej-7">7</a></td><td>ExELE20240112 (12/01/2024)</td><td>Pregunta 2</td><td><strong>2-a)</strong> $369,50\ \text{A}$</td></tr>
+            <tr><td><a href="#ej-8">8</a></td><td>ExELE20240112 (12/01/2024)</td><td>Pregunta 17</td><td><strong>17-a)</strong> $360,84\ \text{kA}$</td></tr>
+            <tr><td><a href="#ej-9">9</a></td><td>ExELE20240625 (25/06/2024)</td><td>Pregunta 14</td><td><strong>14-c)</strong> $4,5\ \text{kV}$</td></tr>
+            <tr><td><a href="#ej-10">10</a></td><td>ExELE20240625 (25/06/2024)</td><td>Pregunta 17</td><td><strong>17-c)</strong> $0,175\ \text{pu}$</td></tr>
+            <tr><td><a href="#ej-11">11</a></td><td>ExELE20240625 (25/06/2024)</td><td>Pregunta 20</td><td><strong>20-c)</strong> $99,60\%$</td></tr>
+            <tr><td><a href="#ej-12">12</a></td><td>ExELE20240705 (05/07/2024)</td><td>Pregunta 17</td><td><strong>17-b)</strong> $1,94\%$</td></tr>
+            <tr><td><a href="#ej-13">13</a></td><td>ExELE20250117 (17/01/2025)</td><td>Pregunta 20</td><td><strong>20-a)</strong> $-29,98\ \text{kvar}$</td></tr>
+            <tr><td><a href="#ej-14">14</a></td><td>ExELE20250605 (05/06/2025)</td><td>Problema 1</td><td>a) $P_{\text{los}}=1,919\ \text{kW}$ | b) $c=24,5$, $X_s=91,81\ \Omega$ | c) $\Delta u=1,846\%$ | d) $C=0,3403\ \mu\text{F}$</td></tr>
+            <tr><td><a href="#ej-15">15</a></td><td>ExELE20250630 (30/06/2025)</td><td>Pregunta 14</td><td><strong>14-b)</strong> Subministra $P$ amb $FP \lt 1$</td></tr>
+            <tr><td><a href="#ej-16">16</a></td><td>ExELE20260701 (01/07/2026)</td><td>Pregunta 6</td><td><strong>6-a)</strong> $97,82\%$</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== EJERCICIO 1 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Línea trifásica con y sin transformador (ideal y real): caída de tensión, pérdidas y rendimiento</h3>
+          <span class="problem-points">ExELE20200108 (08/01/2020) · Problema 3 (2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Un consum trifàsic ($P = 80\ \text{kW}$, $\cos\varphi = 0,8\text{(i)}$, $U_{\text{càrrega}} = 400\ \text{V}$) s'alimenta a través d'un cable de $10\ \text{km}$ de longitud d'impedància $\underline{z}_L = 1 + j10\ \text{m}\Omega/\text{km}$.</p>
+          <p><strong>a)</strong> Calcular la caiguda de tensió i les pèrdues en la línia en connexió directa a $400\ \text{V}$ (0,5 pts).</p>
+          <p>Per reduir la caiguda de tensió i les pèrdues a la línia es connecta a una xarxa de més tensió i s'instal·la un transformador de característiques $6/0,4\ \text{kV}$, $120\ \text{kVA}$, $\varepsilon_{cc} = 8\%$, $W_{cc} = 1,2\ \text{kW}$, $W_0 = 500\ \text{W}$.</p>
+          <p><strong>b)</strong> Suposant el transformador ideal, calcular la caiguda de tensió i les pèrdues en la línia (0,75 pts).</p>
+          <p><strong>c)</strong> Suposant el transformador real, calcular la caiguda de tensió a la línia, les pèrdues a la línia i el rendiment del transformador (0,75 pts).</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Circuito equivalente monofásico fase-neutro para los apartados a) y b), y sistema en por unidad ($\text{pu}$) con bases nominales del transformador ($S_b = 120\ \text{kVA}$, $U_{b1} = 6\ \text{kV}$, $U_{b2} = 0,4\ \text{kV}$) para el apartado c). Contrastado con el solucionario oficial.</p>
+
+            <h4>a) Conexión directa sin transformador ($U_2 = 400\ \text{V}$)</h4>
+            <p>La impedancia total de la línea por fase es $\underline{Z}_L = 10\ \text{km}\cdot(1+j10)\ \text{m}\Omega/\text{km} = 0,01 + j0,1\ \Omega$. La potencia compleja de la carga es $\underline{S} = 80 + j60\ \text{kVA}$ ($\tan\varphi = 0,75$, $Q = 60\ \text{kvar}$). Tomando $\underline{V}_2 = \frac{400}{\sqrt{3}}\angle 0^\circ = 230,94\angle 0^\circ\ \text{V}$:</p>
+            <div class="eq-card">
+              $$\underline{I} = \left(\frac{\underline{S}}{3\underline{V}_2}\right)^* = \left(\frac{80\,000 + j60\,000}{3\cdot 230,94\angle 0^\circ}\right)^* = 144,34\angle -36,87^\circ\ \text{A}$$
+              $$P_L = 3 R_L I^2 = 3 \cdot 0,01 \cdot 144,34^2 = 625,0\ \text{W}$$
+              $$\underline{V}_1 = \underline{V}_2 + \underline{Z}_L\underline{I} = 230,94\angle 0^\circ + (0,01+j0,1)\cdot 144,34\angle -36,87^\circ = 240,99\angle 2,54^\circ\ \text{V}$$
+              $$U_1 = \sqrt{3}\,V_1 = 417,41\ \text{V} \implies \Delta U = \frac{U_1 - U_2}{U_1} = \frac{417,41 - 400}{417,41} = 4,17\%$$
+            </div>
+
+            <h4>b) Con transformador ideal ($6/0,4\ \text{kV}$, $r_t = 15$)</h4>
+            <p>La tensión en el nudo 2 es $U_2 = r_t U_3 = 15\cdot 400 = 6000\ \text{V}$ ($\underline{V}_2 = 3464,10\angle 0^\circ\ \text{V}$) y la corriente de línea se divide por $15$:</p>
+            <div class="eq-card">
+              $$\underline{I}_1 = \left(\frac{80\,000 + j60\,000}{3\cdot 3464,10\angle 0^\circ}\right)^* = 9,6225\angle -36,87^\circ\ \text{A}$$
+              $$P_L = 3 R_L I_1^2 = 3 \cdot 0,01 \cdot 9,6225^2 = 2,778\ \text{W}$$
+              $$\underline{V}_1 = 3464,10\angle 0^\circ + (0,01+j0,1)\cdot 9,6225\angle -36,87^\circ = 3464,76\angle 0,012^\circ\ \text{V}$$
+              $$U_1 = \sqrt{3}\,V_1 = 6001,13\ \text{V} \implies \Delta U = \frac{U_1 - U_2}{U_1} = \frac{6001,13 - 6000}{6001,13} = 0,0189\% \approx 0,0188\%$$
+            </div>
+
+            <h4>c) Con transformador real ($S_b = 120\ \text{kVA}$, $U_{b1} = 6\ \text{kV}$, $U_{b2} = 0,4\ \text{kV}$)</h4>
+            <p>Impedancia base del primario $Z_{b1} = 6000^2 / 120\,000 = 300\ \Omega$. Parámetros en $\text{pu}$:</p>
+            <div class="eq-card">
+              $$r_{cc} = \frac{W_{cc}}{S_n} = \frac{1,2}{120} = 0,01\ \text{pu}, \qquad x_{cc} = \sqrt{0,08^2 - 0,01^2} = 0,07937\ \text{pu} \implies \underline{z}_{cc} = 0,01 + j0,07937\ \text{pu}$$
+              $$\underline{z}_L = \frac{0,01 + j0,1}{300} = (3,333\cdot 10^{-5} + j3,333\cdot 10^{-4})\ \text{pu}$$
+            </div>
+            <p>Con $\underline{u}_3 = 1\angle 0^\circ\ \text{pu}$ y $\underline{s}_3 = (80+j60)/120 = 0,6667 + j0,5\ \text{pu}$:</p>
+            <div class="eq-card">
+              $$\underline{i} = \left(\frac{\underline{s}_3}{\underline{u}_3}\right)^* = 0,8333\angle -36,87^\circ\ \text{pu} \implies c = |\underline{i}| = 0,8333$$
+              $$\underline{u}_2 = \underline{u}_3 + \underline{z}_{cc}\underline{i} = 1 + (0,01+j0,07937)\cdot 0,8333\angle -36,87^\circ = 1,04745\angle 2,62^\circ\ \text{pu}$$
+              $$\underline{u}_1 = \underline{u}_2 + \underline{z}_L\underline{i} = 1,04765\angle 2,63^\circ\ \text{pu}$$
+              $$\Delta U = \frac{|\underline{u}_1| - |\underline{u}_2|}{|\underline{u}_2|} = \frac{1,04765 - 1,04745}{1,04745} = 0,0189\%, \qquad P_L = 3 R_L I_1^2 = 2,778\ \text{W}$$
+              $$P_{\text{Cu}} = W_{cc} c^2 = 1200 \cdot 0,8333^2 = 833,33\ \text{W}, \qquad P_{\text{Fe}} \approx W_0 = 500\ \text{W}$$
+              $$\eta = \frac{P}{P + P_{\text{Cu}} + P_{\text{Fe}}} = \frac{80\,000}{80\,000 + 833,33 + 500} = 98,36\%$$
+            </div>
+
+            <div class="final-answer">
+              <strong>a)</strong> $\Delta U = 4,17\%$, $P_L = 625\ \text{W}$ &nbsp;|&nbsp; <strong>b)</strong> $\Delta U = 0,0188\%$, $P_L = 2,778\ \text{W}$ &nbsp;|&nbsp; <strong>c)</strong> $\Delta U = 0,0189\%$, $P_L = 2,778\ \text{W}$, $\eta = 98,36\%$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Olvidar el factor $3$ en $P_L = 3 R_L I^2$ o calcular $\Delta U = (U_1 - U_2)/U_2$ en vez de $(U_1 - U_2)/U_1$. Al elevar la tensión un factor $r_t = 15$, la corriente se reduce por $15$ y las pérdidas $P_L \propto I^2$ caen un factor $15^2 = 225$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 2 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Corriente nominal de línea en el lado de alta tensión</h3>
+          <span class="problem-points">ExELE20230127 (27/01/2023) · Preg. 7</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>7.</strong> Un transformador trifàsic té els següents valors a la placa característiques $11000/415\ \text{V}$, $100\ \text{kVA}$. Quin és el valor nominal de corrent al costat d'alta tensió?</p>
+          <ul>
+            <li>a) $240,96\ \text{A}$</li>
+            <li>b) $139,12\ \text{A}$</li>
+            <li>c) $9,09\ \text{A}$</li>
+            <li>d) Cap de les anteriors</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Definición de corriente nominal de línea en transformador trifásico. Contrastado con el solucionario oficial: <strong>7-d)</strong>.</p>
+            <div class="eq-card">
+              $$I_{1n} = \frac{S_n}{\sqrt{3}\,U_{1n}} = \frac{100\,000\ \text{VA}}{\sqrt{3}\cdot 11\,000\ \text{V}} = 5,25\ \text{A}$$
+            </div>
+            <p>Como $5,25\ \text{A}$ no coincide con ninguna de las opciones a), b) ni c) (que corresponden respectivamente a $S_n/U_{2n}$, $I_{2n}$ y $S_n/U_{1n}$), la respuesta correcta es <strong>d) Cap de les anteriors</strong>.</p>
+            <div class="final-answer">
+              Respuesta correcta: <strong>d)</strong> Cap de les anteriors ($I_{1n} = 5,25\ \text{A}$).
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Las opciones a), b) y c) son exactamente los tres errores más frecuentes (olvidar $\sqrt{3}$ o usar $U_{2n}$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 3 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Suma de tensiones de línea en carga trifásica de 4 hilos</h3>
+          <span class="problem-points">ExELE20230127 (27/01/2023) · Preg. 9</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>9.</strong> Quin de les següents afirmacions és certa? Una càrrega trifàsica de quatre fils alimentada per una font trifàsica sinusoidal...</p>
+          <ul>
+            <li>a) la suma de tensions de línia és zero.</li>
+            <li>b) el corrent del neutre és zero.</li>
+            <li>c) els corrents de línia sempre estan desfassats $120^\circ$ entre ells.</li>
+            <li>d) Cap de les anteriors</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Ley de Kirchhoff de Tensiones (LKT) en el triángulo de tensiones de línea. Contrastado con el solucionario oficial: <strong>9-a)</strong>.</p>
+            <div class="eq-card">
+              $$\underline{U}_{AB} + \underline{U}_{BC} + \underline{U}_{CA} = (\underline{V}_A - \underline{V}_B) + (\underline{V}_B - \underline{V}_C) + (\underline{V}_C - \underline{V}_A) \equiv 0$$
+            </div>
+            <p>Esta identidad topológica se cumple <strong>siempre</strong>, sea el sistema simétrico o asimétrico, equilibrado o desequilibrado. En cambio, en 4 hilos desequilibrado $\underline{I}_N \neq 0$ (b falsa) y las corrientes de línea no guardan $120^\circ$ entre sí (c falsa).</p>
+            <div class="final-answer">
+              Respuesta correcta: <strong>a)</strong> la suma de tensions de línia és zero.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Regla de oro:</strong> $\sum \underline{U}_{\text{línea}} = 0$ es <strong>siempre</strong> verdad (LKT); $\sum \underline{I}_{\text{línea}} = 0$ solo es siempre verdad en sistemas de 3 hilos (sin neutro).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 4 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Transformador trifásico reductor: ideal, real y con red inductiva + carga PQ</h3>
+          <span class="problem-points">ExELE20230127 (27/01/2023) · Problema 1 (2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Un transformador trifàsic té els següents valors nominals: $200\ \text{kVA}$, $11000/400\ \text{V}$. El costat d'AT s'alimenta amb una xarxa trifàsica ideal de $11\ \text{kV}$ i al costat de BT hi ha una càrrega simètrica en estrella $\underline{Z} = 0,8 + j0,5\ \Omega$/fase.</p>
+          <p><strong>a)</strong> Assumint transformador ideal, determinar $U_2$, $I_1$ i l'índex de càrrega $c$ (0,5 pts).</p>
+          <p><strong>b)</strong> Amb transformador real ($\varepsilon_{cc} = 5\%$, $W_{cc} = 3\ \text{kW}$), determinar $U_2$ i $I_1$ (0,75 pts).</p>
+          <p><strong>c)</strong> Considerant el transformador real alimentat per una xarxa amb reactància $X_g = 10\ \Omega$/fase i connectat a una càrrega en triangle que consumeix $120\ \text{kW}$ amb $\cos\varphi = 0,6\text{(i)}$, si la tensió mesurada al primari és $11\ \text{kV}$, determinar $U_g$ en buit i $U_2$ (0,75 pts).</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en por unidad ($\text{pu}$) con bases nominales del transformador ($S_b = 200\ \text{kVA}$, $U_{b1} = 11\ \text{kV}$, $U_{b2} = 400\ \text{V}$). Contrastado con el solucionario oficial.</p>
+
+            <h4>0) Bases e impedancia de carga en $\text{pu}$</h4>
+            <div class="eq-card">
+              $$I_{b1} = \frac{200\,000}{\sqrt{3}\cdot 11\,000} = 10,497\ \text{A}, \qquad Z_{b1} = \frac{11\,000^2}{200\,000} = 605\ \Omega, \qquad Z_{b2} = \frac{400^2}{200\,000} = 0,8\ \Omega$$
+              $$\underline{z} = \frac{0,8 + j0,5}{0,8} = 1 + j0,625\ \text{pu}$$
+            </div>
+
+            <h4>a) Transformador ideal ($\underline{z}_{cc} = 0$, $u_1 = 1\ \text{pu}$)</h4>
+            <div class="eq-card">
+              $$u_2 = u_1 = 1\ \text{pu} \implies U_2 = 400\ \text{V}$$
+              $$\underline{i} = \frac{1\angle 0^\circ}{1 + j0,625} = 0,8480\angle -32,01^\circ\ \text{pu} \implies c = |\underline{i}| = 0,848, \quad I_1 = 0,8480 \cdot 10,497 = 8,90\ \text{A}$$
+            </div>
+
+            <h4>b) Transformador real ($\varepsilon_{cc} = 5\%$, $W_{cc} = 3\ \text{kW}$)</h4>
+            <div class="eq-card">
+              $$r_{cc} = \frac{3}{200} = 0,015\ \text{pu}, \qquad x_{cc} = \sqrt{0,05^2 - 0,015^2} = 0,04770\ \text{pu} \implies \underline{z}_{cc} = 0,015 + j0,04770\ \text{pu}$$
+              $$\underline{i} = \frac{1\angle 0^\circ}{(0,015 + j0,04770) + (1 + j0,625)} = 0,8212\angle -33,53^\circ\ \text{pu}$$
+              $$\underline{u}_2 = \underline{i}\,\underline{z} = 0,9684\angle -1,53^\circ\ \text{pu} \implies U_2 = 0,9684 \cdot 400 = 387,37\ \text{V}, \quad I_1 = 0,8212 \cdot 10,497 = 8,62\ \text{A}$$
+            </div>
+
+            <h4>c) Red con $X_g = 10\ \Omega$ y carga $P = 120\ \text{kW}$, $\cos\varphi = 0,6\text{(i)}$</h4>
+            <p>En $\text{pu}$: $x_g = 10/605 = 0,01653\ \text{pu}$, $Q = 120\cdot(4/3) = 160\ \text{kvar}$, $\underline{s} = (120+j160)/200 = 0,6 + j0,8\ \text{pu}$. Tomando $\underline{u}_2 = u_2\angle 0^\circ$ con $|\underline{u}_1| = 1\ \text{pu}$:</p>
+            <div class="eq-card">
+              $$1^2 = \left(u_2 + \frac{0,015\cdot 0,6 + 0,04770\cdot 0,8}{u_2}\right)^2 + \left(\frac{0,04770\cdot 0,6 - 0,015\cdot 0,8}{u_2}\right)^2 \implies u_2 = 0,95022\ \text{pu}$$
+              $$U_2 = 0,95022 \cdot 400 = 380,09\ \text{V}$$
+              $$\underline{i} = \left(\frac{0,6+j0,8}{0,95022}\right)^* = 1,0524\angle -53,13^\circ\ \text{pu}$$
+              $$\underline{u}_1 = 0,95022 + (0,015+j0,04770)\cdot 1,0524\angle -53,13^\circ = 1,0000\angle 1,00^\circ\ \text{pu}$$
+              $$\underline{u}_g = \underline{u}_1 + j0,01653\cdot 1,0524\angle -53,13^\circ = 1,01415\angle 1,58^\circ\ \text{pu} \implies U_g = 1,01415 \cdot 11 = 11,156\ \text{kV}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>a)</strong> $U_2 = 400\ \text{V}$, $I_1 = 8,90\ \text{A}$, $c = 0,848$ &nbsp;|&nbsp; <strong>b)</strong> $U_2 = 387,37\ \text{V}$, $I_1 = 8,62\ \text{A}$ &nbsp;|&nbsp; <strong>c)</strong> $U_g = 11,156\ \text{kV}$, $U_2 = 380,09\ \text{V}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En c) la conexión en triángulo ($\Delta$) de la carga de potencia conocida ($P, Q$ trifásicas) no cambia en absoluto los cálculos en $\text{pu}$. Además, $X_g = 10\ \Omega$ se refiere a $Z_{b1}$ (AT) y $\underline{Z} = 0,8+j0,5\ \Omega$ a $Z_{b2}$ (BT).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 5 ==================== -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 5</span>
+          <h3>Estado de sobrecarga de un transformador trifásico</h3>
+          <span class="problem-points">ExELE20230704 (04/07/2023) · Preg. 9</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>9.</strong> Un transformador trifàsic no ideal de característiques $12\ \text{kV}/400\ \text{V}$, $200\ \text{kVA}$, té un corrent al primari de $12,32\ \text{A}$. El transformador...</p>
+          <ul>
+            <li>a) té una relació de transformació de $30/\sqrt{3}$.</li>
+            <li>b) té un corrent nominal al secundari de $500\ \text{A}$.</li>
+            <li>c) treballa sobrecarregat.</li>
+            <li>d) Cap de les anteriors.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Cálculo de corriente nominal primaria $I_{1n}$ e índice de carga $c = I_1/I_{1n}$. Contrastado con el solucionario oficial: <strong>9-c)</strong>.</p>
+            <div class="eq-card">
+              $$I_{1n} = \frac{S_n}{\sqrt{3}\,U_{1n}} = \frac{200\,000}{\sqrt{3}\cdot 12\,000} = 9,62\ \text{A} \implies c = \frac{I_1}{I_{1n}} = \frac{12,32}{9,62} = 1,28 \gt 1$$
+            </div>
+            <p>Como $c = 128\% \gt 100\%$, el transformador <strong>trabaja sobrecargado</strong>. Descarte: $r_t = 12\,000/400 = 30 \neq 30/\sqrt{3}$ (a falsa); $I_{2n} = 200\,000/(\sqrt{3}\cdot 400) = 288,68\ \text{A} \neq 500\ \text{A}$ (b falsa).</p>
+            <div class="final-answer">
+              Respuesta correcta: <strong>c)</strong> treballa sobrecarregat ($c = 1,28$).
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Olvidar $\sqrt{3}$ al calcular $I_{2n}$ (daría $500\ \text{A}$, opción b) o introducir $\sqrt{3}$ en $r_t = U_{1n}/U_{2n} = 30$ (opción a).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 6 ==================== -->
+      <section id="ej-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 6</span>
+          <h3>Conexión de electrolizadores de hidrógeno verde mediante transformador y cable en BT</h3>
+          <span class="problem-points">ExELE20230704 (04/07/2023) · Problema 4 (2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Un electrolitzador de producció d'hidrogen verd de $2\ \text{MW}$ ($\cos\varphi = 1$) es connecta a una xarxa ideal de $25\ \text{kV}$ a través d'un transformador ($5\ \text{MVA}$, $25\ \text{kV}/690\ \text{V}$, $\varepsilon_{cc} = 7\%$, $W_{cc} = 40\ \text{kW}$) i un cable de $1\ \text{km}$ d'impedància $\underline{z} = 0,005 + j0,005\ \Omega/\text{km}$ (entre nusos 2 i 3).</p>
+          <p><strong>a)</strong> Calcular l'equivalent Thévenin al node 3 en valors $\text{pu}$ (bases nominals del transformador) (0,5 pts).</p>
+          <p><strong>b)</strong> Calcular $I_1$ i $I_2$ del transformador amb 1 electrolitzador a potència nominal i $\cos\varphi = 1$ (0,5 pts).</p>
+          <p>S'amplia afegint un segon electrolitzador idèntic ($P_{\text{tot}} = 4\ \text{MW}$, $\cos\varphi = 1$):</p>
+          <p><strong>c)</strong> Quina serà la tensió mesurada en borns dels electrolitzadors (bus 3)? (0,5 pts).</p>
+          <p><strong>d)</strong> Quin serà l'estat de càrrega del transformador i la caiguda de tensió exclusiva del transformador ($\Delta u_{12}$)? (0,5 pts).</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en por unidad ($\text{pu}$) con bases nominales ($S_b = 5\ \text{MVA}$, $U_{b1} = 25\ \text{kV}$, $U_{b2} = 690\ \text{V}$) y ecuación bicuadrada exacta de tensión. Contrastado con el solucionario oficial.</p>
+
+            <h4>a) Equivalente Thévenin en el nudo 3 en $\text{pu}$</h4>
+            <div class="eq-card">
+              $$Z_{b2} = \frac{690^2}{5\cdot 10^6} = 0,09522\ \Omega, \qquad I_{b1} = \frac{5\cdot 10^6}{\sqrt{3}\cdot 25\,000} = 115,47\ \text{A}, \qquad I_{b2} = \frac{5\cdot 10^6}{\sqrt{3}\cdot 690} = 4183,70\ \text{A}$$
+              $$r_{cc} = \frac{40}{5000} = 0,008\ \text{pu}, \qquad x_{cc} = \sqrt{0,07^2 - 0,008^2} = 0,06954\ \text{pu}$$
+              $$\underline{z}_{\text{cable}} = \frac{0,005 + j0,005}{0,09522} = 0,05251 + j0,05251\ \text{pu}$$
+              $$u_{th} = 1\ \text{pu}, \qquad \underline{z}_{th} = \underline{z}_{cc} + \underline{z}_{\text{cable}} = 0,0605 + j0,1221\ \text{pu}$$
+            </div>
+
+            <h4>b) Corrientes $I_1$ e $I_2$ con 1 electrolizador ($p = 2/5 = 0,4\ \text{pu}$, $q = 0$)</h4>
+            <div class="eq-card">
+              $$1^2 = \left(u_3 + \frac{0,06051\cdot 0,4}{u_3}\right)^2 + \left(\frac{0,12205\cdot 0,4}{u_3}\right)^2 \implies u_3 = 0,97389\ \text{pu}$$
+              $$i = \frac{p}{u_3} = \frac{0,4}{0,97389} = 0,41072\ \text{pu}$$
+              $$I_1 = 0,41072 \cdot 115,47 = 47,43\ \text{A}\ (\approx 47,42\ \text{A}), \qquad I_2 = 0,41072 \cdot 4183,70 = 1,718\ \text{kA}$$
+            </div>
+
+            <h4>c) Tensión en bornes de los 2 electrolizadores ($p = 4/5 = 0,8\ \text{pu}$, $q = 0$)</h4>
+            <div class="eq-card">
+              $$1^2 = \left(u_3 + \frac{0,06051\cdot 0,8}{u_3}\right)^2 + \left(\frac{0,12205\cdot 0,8}{u_3}\right)^2 \implies u_3 = 0,94331\ \text{pu}$$
+              $$U_3 = 0,94331 \cdot 690\ \text{V} = 650,88\ \text{V}$$
+            </div>
+
+            <h4>d) Estado de carga $c$ y caída de tensión en el transformador $\Delta u_{12}$</h4>
+            <div class="eq-card">
+              $$\underline{i} = \frac{0,8}{0,94331}\angle 0^\circ = 0,84808\angle 0^\circ\ \text{pu} \implies c = 84,81\%$$
+              $$\underline{u}_2 = \underline{u}_3 + \underline{z}_{\text{cable}}\underline{i} = 0,94331 + (0,05251+j0,05251)\cdot 0,84808 = 0,98885\angle 2,58^\circ\ \text{pu}$$
+              $$\Delta u_{12} = \frac{u_1 - u_2}{u_1} = \frac{1 - 0,98885}{1} = 0,01115 = 1,12\%$$
+            </div>
+
+            <div class="final-answer">
+              <strong>a)</strong> $u_{th}=1\ \text{pu}$, $\underline{z}_{th}=0,0605+j0,1221\ \text{pu}$ &nbsp;|&nbsp; <strong>b)</strong> $I_1=47,42\ \text{A}$, $I_2=1,718\ \text{kA}$ &nbsp;|&nbsp; <strong>c)</strong> $U_3=650,88\ \text{V}$ &nbsp;|&nbsp; <strong>d)</strong> $c=84,81\%$, $\Delta u_{12}=1,12\%$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> No suponer $u_3 = 1\ \text{pu}$ para calcular $i = p/u_3$, pues el cable largo en BT ($690\ \text{V}$) provoca una caída importante. Además, en d) piden la caída exclusiva del transformador ($\Delta u_{12}$), no la total hasta el nudo 3.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 7 ==================== -->
+      <section id="ej-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 7</span>
+          <h3>Corriente secundaria a partir del índice de carga</h3>
+          <span class="problem-points">ExELE20240112 (12/01/2024) · Preg. 2</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>2.</strong> Un transformador trifàsic $20/3\ \text{kV}$, $2\ \text{MVA}$ treballa amb un índex de càrrega del $96\%$. Quina és el corrent al secundari?</p>
+          <ul>
+            <li>a) $369,50\ \text{A}$</li>
+            <li>b) $69,28\ \text{A}$</li>
+            <li>c) $640\ \text{A}$</li>
+            <li>d) $461,88\ \text{A}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Definición de $I_{2n}$ y $I_2 = c\,I_{2n}$ en transformador trifásico. Contrastado con el solucionario oficial: <strong>2-a)</strong>.</p>
+            <div class="eq-card">
+              $$I_{2n} = \frac{S_n}{\sqrt{3}\,U_{2n}} = \frac{2\cdot 10^6}{\sqrt{3}\cdot 3000} = 384,90\ \text{A} \implies I_2 = 0,96 \cdot 384,90\ \text{A} = 369,50\ \text{A}$$
+            </div>
+            <div class="final-answer">
+              Respuesta correcta: <strong>a)</strong> $369,50\ \text{A}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Olvidar $\sqrt{3}$ (daría $640\ \text{A}$, opción c).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 8 ==================== -->
+      <section id="ej-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 8</span>
+          <h3>Corriente nominal secundaria en red de distinta frecuencia (60 Hz)</h3>
+          <span class="problem-points">ExELE20240112 (12/01/2024) · Preg. 17</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>17.</strong> Un transformador trifàsic de característiques $6/0,4\ \text{kV}$, $250\ \text{MVA}$, $50\ \text{Hz}$ s'instal·la a la Polinesia Francesa, on la freqüència de la xarxa és de $60\ \text{Hz}$. Quin és el corrent nominal del secundari?</p>
+          <ul>
+            <li>a) $360,84\ \text{kA}$</li>
+            <li>b) $625\ \text{kA}$</li>
+            <li>c) $300,70\ \text{kA}$</li>
+            <li>d) $433,01\ \text{kA}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Definición de corriente nominal secundaria $I_{2n}$ (independiente de la frecuencia). Contrastado con el solucionario oficial: <strong>17-a)</strong>.</p>
+            <div class="eq-card">
+              $$I_{2n} = \frac{S_n}{\sqrt{3}\,U_{2n}} = \frac{250\cdot 10^6\ \text{VA}}{\sqrt{3}\cdot 400\ \text{V}} = 360\,843,9\ \text{A} = 360,84\ \text{kA}$$
+            </div>
+            <div class="final-answer">
+              Respuesta correcta: <strong>a)</strong> $360,84\ \text{kA}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa clásica:</strong> Multiplicar o dividir por $60/50$ o $50/60$ (da las opciones distractoras c y d). La corriente nominal viene limitada térmicamente por la sección de cobre y no depende de la frecuencia.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 9 ==================== -->
+      <section id="ej-9" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 9</span>
+          <h3>Tensión base obligatoria en el secundario de un transformador</h3>
+          <span class="problem-points">ExELE20240625 (25/06/2024) · Preg. 14</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>14.</strong> Per l'anàlisi d'un transformador trifàsic $20/6\ \text{kV}$, $10\ \text{MVA}$ s'agafa com a tensió base del primari $15\ \text{kV}$. Quina hauria de ser la tensió base del secundari?</p>
+          <ul>
+            <li>a) $369,50\ \text{kV}$</li>
+            <li>b) És indiferent. En funció de l'elecció de $U_{b2}$ canviarà els corrents i impedàncies base.</li>
+            <li>c) $4,5\ \text{kV}$</li>
+            <li>d) $6\ \text{kV}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Condición de coherencia de tensiones base $U_{b1}/U_{b2} = U_{1n}/U_{2n}$. Contrastado con el solucionario oficial: <strong>14-c)</strong>.</p>
+            <div class="eq-card">
+              $$U_{b2} = U_{b1}\cdot\frac{U_{2n}}{U_{1n}} = 15\ \text{kV}\cdot\frac{6\ \text{kV}}{20\ \text{kV}} = 4,5\ \text{kV}$$
+            </div>
+            <div class="final-answer">
+              Respuesta correcta: <strong>c)</strong> $4,5\ \text{kV}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Pensar que $U_{b2}$ se elige libremente (b) o dejarla en $6\ \text{kV}$ (d). Si $U_{b1}/U_{b2} \neq r_t$, el transformador ideal no desaparece del circuito equivalente en $\text{pu}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 10 ==================== -->
+      <section id="ej-10" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 10</span>
+          <h3>Reactancia limitadora en serie para limitar el cortocircuito a 5 pu</h3>
+          <span class="problem-points">ExELE20240625 (25/06/2024) · Preg. 17</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>17.</strong> Considera un transformador trifàsic de característiques $u_{cc} = 2,5\%$ i $W_{cc}/S_n$ menyspreable, alimentat a tensió nominal. Determina el valor (en $\text{pu}$) de la reactància que s'ha de connectar en sèrie amb el primari per tal que el corrent de curtcircuit sigui $5$ vegades el corrent nominal.</p>
+          <ul>
+            <li>a) $0,025\ \text{pu}$</li>
+            <li>b) $0,1\ \text{pu}$</li>
+            <li>c) $0,175\ \text{pu}$</li>
+            <li>d) $0,25\ \text{pu}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Corriente de cortocircuito en $\text{pu}$ en circuito puramente reactivo ($r_{cc} \approx 0$). Contrastado con el solucionario oficial: <strong>17-c)</strong>.</p>
+            <div class="eq-card">
+              $$i_{cc} = \frac{u_1}{x_{cc} + x_s} \implies x_s = \frac{u_1}{i_{cc}} - x_{cc} = \frac{1}{5} - 0,025 = 0,200 - 0,025 = 0,175\ \text{pu}$$
+            </div>
+            <div class="final-answer">
+              Respuesta correcta: <strong>c)</strong> $0,175\ \text{pu}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Calcular la reactancia total $x_{\text{tot}} = 1/5 = 0,20\ \text{pu}$ y olvidar restar la propia $x_{cc} = 0,025\ \text{pu}$ del transformador.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 11 ==================== -->
+      <section id="ej-11" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 11</span>
+          <h3>Rendimiento de un transformador a partir de los fasores de tensión primario y secundario</h3>
+          <span class="problem-points">ExELE20240625 (25/06/2024) · Preg. 20</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>20.</strong> Considera un transformador de característiques $2\ \text{MVA}$, $6/0,4\ \text{kV}$, $W_{cc} = 2\ \text{kW}$, $u_{cc} = 5\%$, $W_0 = 1,5\ \text{kW}$. Determina el rendiment del transformador, si les tensions del primari i secundari són $\underline{u}_1 = 1,05\angle 0^\circ\ \text{pu}$ i $\underline{u}_2 = 0,975\angle -2,5^\circ\ \text{pu}$.</p>
+          <ul>
+            <li>a) $98,17\%$</li>
+            <li>b) $99,53\%$</li>
+            <li>c) $99,60\%$</li>
+            <li>d) $99,67\%$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Cálculo fasorial exacto en $\text{pu}$ de la corriente $\underline{i} = (\underline{u}_1 - \underline{u}_2)/\underline{z}_{cc}$, potencia útil $P_2$ y pérdidas $P_{\text{Cu}}, P_{\text{Fe}}$. Contrastado con el solucionario oficial: <strong>20-c)</strong>.</p>
+            <div class="eq-card">
+              $$r_{cc} = \frac{2\ \text{kW}}{2000\ \text{kVA}} = 0,001\ \text{pu}, \qquad x_{cc} = \sqrt{0,05^2 - 0,001^2} = 0,04999\ \text{pu}$$
+              $$\underline{i} = \frac{1,05\angle 0^\circ - 0,975\angle -2,5^\circ}{0,001 + j0,04999} = 1,7405\angle -59,18^\circ\ \text{pu}$$
+              $$\underline{s}_2 = \underline{u}_2\underline{i}^* = (0,975\angle -2,5^\circ)(1,7405\angle 59,18^\circ) = 0,9218 + j1,4252\ \text{pu}$$
+              $$P_2 = 0,9218 \cdot 2000\ \text{kW} = 1843,58\ \text{kW}$$
+              $$P_{\text{Cu}} = W_{cc}|\underline{i}|^2 = 2\cdot 1,7405^2 = 6,059\ \text{kW}, \qquad P_{\text{Fe}} = W_0 u_2^2 = 1,5\cdot 0,975^2 = 1,426\ \text{kW}$$
+              $$\eta = \frac{P_2}{P_2 + P_{\text{Cu}} + P_{\text{Fe}}} = \frac{1843,58}{1843,58 + 6,059 + 1,426} = 99,60\%$$
+            </div>
+            <div class="final-answer">
+              Respuesta correcta: <strong>c)</strong> $99,60\%$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Olvidar el ángulo $-2,5^\circ$ de $\underline{u}_2$ y restar los módulos $1,05 - 0,975$ como si fueran reales. En un transformador casi puramente reactivo, la potencia activa depende fundamentalmente del desfase angular entre $\underline{u}_1$ y $\underline{u}_2$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 12 ==================== -->
+      <section id="ej-12" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 12</span>
+          <h3>Caída de tensión exacta con carga resistiva pura y transformador reactivo</h3>
+          <span class="problem-points">ExELE20240705 (05/07/2024) · Preg. 17</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>17.</strong> Considera un transformador trifàsic de característiques $u_{cc} = x_{cc} = 4\%$ i $W_{cc}/S_n$ menyspreable, alimentat per una xarxa ideal a $1,05\ \text{pu}$ de la tensió nominal. Determina la caiguda de tensió al transformador si la càrrega connectada al secundari del transformador la podem modelar com una resistència $r = 0,2\ \text{pu}$.</p>
+          <ul>
+            <li>a) $2,52\%$</li>
+            <li>b) $1,94\%$</li>
+            <li>c) $0,87\%$</li>
+            <li>d) $1,52\%$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Divisor de tensión complejo exacto en $\text{pu}$. Contrastado con el solucionario oficial: <strong>17-b)</strong>.</p>
+            <div class="eq-card">
+              $$u_2 = u_1 \frac{r}{\sqrt{r^2 + x_{cc}^2}} = 1,05 \frac{0,2}{\sqrt{0,2^2 + 0,04^2}} = 1,02961\ \text{pu}$$
+              $$\Delta u = \frac{u_1 - u_2}{u_1} = 1 - \frac{0,2}{\sqrt{0,2^2 + 0,04^2}} = 0,01942 = 1,94\%$$
+            </div>
+            <div class="final-answer">
+              Respuesta correcta: <strong>b)</strong> $1,94\%$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Usar la fórmula aproximada de Kapp $\Delta u \approx c(r_{cc}\cos\varphi + x_{cc}\sin\varphi) = 0$. Con $r_{cc} = 0$ y $\cos\varphi = 1$, el término de primer orden se anula, pero con una carga tan grande ($r = 0,2\ \text{pu} \implies c \approx 5\ \text{pu}$), el término cuadrático exacto da $1,94\%$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 13 ==================== -->
+      <section id="ej-13" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 13</span>
+          <h3>Batería de condensadores en paralelo para mantener tensión nominal en secundario</h3>
+          <span class="problem-points">ExELE20250117 (17/01/2025) · Preg. 20</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>20.</strong> El sistema elèctric trifàsic de la Figura 1j ($U_1 = 26\ \text{kV}$, $50\ \text{Hz}$; transformador $25/0,4\ \text{kV}$, $625\ \text{kVA}$, Dyn5, $\varepsilon_{cc} = x_{cc} = 0,1\ \text{pu}$; càrrega $450\ \text{kVA}$, $\cos\varphi = 0,8\text{(i)}$) s'alimenta d'un generador ideal. Trobar la potència de la bateria de condensadors a col·locar en shunt (paral·lel) amb la càrrega per fer que la tensió d'aquesta sigui $400\ \text{V}$.</p>
+          <ul>
+            <li>a) $-29,98\ \text{kvar}$</li>
+            <li>b) $-20,81\ \text{kvar}$</li>
+            <li>c) $0,048\ \text{kvar}$</li>
+            <li>d) $1301\ \text{kvar}$</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Ecuación fasorial exacta en $\text{pu}$ con $r_{cc} = 0$, $u_1 = 26/25 = 1,04\ \text{pu}$ y $u_2 = 1\ \text{pu}$. Contrastado con el solucionario oficial: <strong>20-a)</strong>.</p>
+            <div class="eq-card">
+              $$p = \frac{450\cdot 0,8}{625} = 0,576\ \text{pu}, \qquad q_{\text{carga}} = \frac{450\cdot 0,6}{625} = 0,432\ \text{pu}$$
+              $$u_1^2 = (1 + x_{cc}\,q_{\text{tot}})^2 + (x_{cc}\,p)^2 \implies 1,04^2 = (1 + 0,1\,q_{\text{tot}})^2 + (0,1\cdot 0,576)^2$$
+              $$q_{\text{tot}} = \frac{\sqrt{1,04^2 - 0,0576^2} - 1}{0,1} = 0,38404\ \text{pu}$$
+              $$q_C = q_{\text{tot}} - q_{\text{carga}} = 0,38404 - 0,432 = -0,04796\ \text{pu} \implies Q_C = -0,04796 \cdot 625\ \text{kVA} = -29,98\ \text{kvar}$$
+            </div>
+            <div class="final-answer">
+              Respuesta correcta: <strong>a)</strong> $-29,98\ \text{kvar}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Usar la aproximación lineal $u_1 \approx u_2 + x_{cc} q_{\text{tot}}$ (daría $-20\ \text{kvar}$, cerca de b). Como $(x_{cc} p)^2$ no es despreciable, la ecuación exacta da $-29,98\ \text{kvar}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 14 ==================== -->
+      <section id="ej-14" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 14</span>
+          <h3>Transformador Dy5 en vacío, cortocircuito, carga compensada y condensadores en triángulo</h3>
+          <span class="problem-points">ExELE20250605 (05/06/2025) · Problema 1 (2 pts)</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Una xarxa trifàsica ideal amb una tensió en buit de $24,5\ \text{kV}$ ($50\ \text{Hz}$) alimenta una càrrega de $325\ \text{kW}$ i $200\ \text{kvar}$ a través d'un transformador Dy5 $25/0,4\ \text{kV}$, $400\ \text{kVA}$, $u_{cc} = 4\%$, $W_{cc} = 4\ \text{kW}$, $W_0 = 2\ \text{kW}$ i $i_0 = 0,015$.</p>
+          <p><strong>a)</strong> Es desconnecta la càrrega i queda en buit. Calcular les pèrdues $P_{\text{los}}$ (0,5 pts).</p>
+          <p><strong>b)</strong> Curtcircuit al secundari: calcular l'índex de càrrega $c$, comentar-lo i determinar la reactància $X_s$ en sèrie al primari per limitar el curtcircuit a $10\,I_n$ (0,5 pts).</p>
+          <p><strong>c)</strong> Es connecta la càrrega original compensada a $\cos\varphi = 0,96\text{(i)}$. Calcular $\Delta u$ en $\%$ respecte la tensió de xarxa (0,5 pts).</p>
+          <p><strong>d)</strong> Amb càrrega en estrella $\underline{Z} = 0,36 + j0,22\ \Omega$/fase al secundari, determinar $C_\Delta$ dels condensadors en triangle al primari per portar el factor de potència del conjunt a la unitat (0,5 pts).</p>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ con bases nominales ($S_b = 400\ \text{kVA}$, $U_{b1} = 25\ \text{kV}$, $U_{b2} = 400\ \text{V}$, $u_1 = 24,5/25 = 0,98\ \text{pu}$). Contrastado con el solucionario oficial.</p>
+
+            <h4>0) Bases y parámetros en $\text{pu}$</h4>
+            <div class="eq-card">
+              $$Z_{b1} = \frac{25\,000^2}{400\,000} = 1562,5\ \Omega, \qquad Z_{b2} = \frac{400^2}{400\,000} = 0,4\ \Omega, \qquad u_1 = 0,98\ \text{pu}$$
+              $$\underline{z}_{cc} = 0,01 + j0,03873\ \text{pu}, \qquad \underline{y}_0 = 0,005 - j0,01414\ \text{pu} \implies \underline{z}_0 = 22,22 + j62,85\ \text{pu}$$
+            </div>
+
+            <h4>a) Pérdidas en vacío</h4>
+            <div class="eq-card">
+              $$\underline{i}_0 = \frac{u_1}{\underline{z}_{cc} + \underline{z}_0} = 0,01469\angle -70,54^\circ\ \text{pu} \implies P_{\text{los}} = \text{Re}\{u_1\underline{i}_0^*\}\cdot 400 = 1,919\ \text{kW}$$
+            </div>
+
+            <h4>b) Cortocircuito y reactancia limitadora $X_s$</h4>
+            <div class="eq-card">
+              $$c = i_{cc} = \frac{u_1}{|\underline{z}_{cc}|} = \frac{0,98}{0,04} = 24,5\quad (\text{sobrecorriente destructiva: } 2450\%)$$
+              $$\sqrt{r_{cc}^2 + (x_{cc} + x_s)^2} = \frac{u_1}{10} = 0,098 \implies x_s = \sqrt{0,098^2 - 0,01^2} - 0,03873 = 0,05876\ \text{pu}$$
+              $$X_s = x_s Z_{b1} = 0,05876 \cdot 1562,5\ \Omega = 91,81\ \Omega$$
+            </div>
+
+            <h4>c) Caída de tensión con carga compensada a $\cos\varphi = 0,96\text{(i)}$</h4>
+            <p>$P = 325\ \text{kW}$ ($p = 0,8125\ \text{pu}$), $Q' = 325\tan(\arccos 0,96) = 94,79\ \text{kvar}$ ($q' = 0,23698\ \text{pu}$):</p>
+            <div class="eq-card">
+              $$0,98^2 = \left(u_2 + \frac{0,01\cdot 0,8125 + 0,03873\cdot 0,23698}{u_2}\right)^2 + \left(\frac{0,03873\cdot 0,8125 - 0,01\cdot 0,23698}{u_2}\right)^2 \implies u_2 = 0,96154\ \text{pu}$$
+              $$\Delta u = (u_1 - u_2)\cdot 100\% = (0,98 - 0,96154)\cdot 100\% = 1,846\%$$
+            </div>
+
+            <h4>d) Condensadores en $\Delta$ en el primario con $\underline{Z} = 0,36 + j0,22\ \Omega$</h4>
+            <div class="eq-card">
+              $$\underline{z} = \frac{0,36 + j0,22}{0,4} = 0,9 + j0,55\ \text{pu} \implies \underline{z}_{\text{tot}} = \underline{z}_{cc} + \underline{z} = 0,91 + j0,58873\ \text{pu}$$
+              $$\underline{s}_1 = \frac{u_1^2}{\underline{z}_{\text{tot}}^*} = \frac{0,98^2}{0,91 - j0,58873} = 0,7436 + j0,4811\ \text{pu} \implies Q_1 = 0,4811\cdot 400 = 192,43\ \text{kvar}$$
+              $$C_\Delta = \frac{Q_1}{3 U_1^2 \omega} = \frac{192\,430}{3\cdot 24\,500^2\cdot 100\pi} = 0,3403\ \mu\text{F}$$
+            </div>
+
+            <div class="final-answer">
+              <strong>a)</strong> $P_{\text{los}} = 1,919\ \text{kW}$ &nbsp;|&nbsp; <strong>b)</strong> $c = 24,5$, $X_s = 91,81\ \Omega$ &nbsp;|&nbsp; <strong>c)</strong> $\Delta u = 1,846\%$ &nbsp;|&nbsp; <strong>d)</strong> $C_\Delta = 0,3403\ \mu\text{F}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa múltiple:</strong> La red está a $24,5\ \text{kV}$ ($u_1 = 0,98\ \text{pu}$), no a $25\ \text{kV}$; en b) hay que mantener $r_{cc}$ dentro de la raíz; y en d) los condensadores están en triángulo en el primario ($Q_C = 3 U_1^2 \omega C_\Delta$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 15 ==================== -->
+      <section id="ej-15" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 15</span>
+          <h3>Signo de la potencia activa y factor de potencia a partir de diagrama fasorial</h3>
+          <span class="problem-points">ExELE20250630 (30/06/2025) · Preg. 14</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>14.</strong> El diagrama fasorial de la Figura 6 representa la tensió $\underline{U}_{s2}$ (a $0^\circ$) i el corrent $\underline{I}_{s2}$ (al segon quadrant, $90^\circ \lt \varphi \lt 180^\circ$) de la font de tensió $\underline{U}_{s2}$ del circuit de la Figura 5 (on $\underline{I}_{s2}$ entra pel terminal positiu $+$).</p>
+          <ul>
+            <li>a) La font subministra potència activa amb factor de potència unitari.</li>
+            <li>b) La font subministra potència activa amb factor de potència menor a la unitat.</li>
+            <li>c) La font consumeix potència activa amb factor de potència unitari.</li>
+            <li>d) La font consumeix potència activa amb factor de potència menor a la unitat.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Convenio consumidor ($P_{\text{cons}} = U_{s2} I_{s2}\cos\varphi$) y factor de potencia ($FP = |\cos\varphi|$). Contrastado con el solucionario oficial: <strong>14-b)</strong>.</p>
+            <p>Al entrar $\underline{I}_{s2}$ por el borne $+$, estamos en criterio consumidor. Como $90^\circ \lt \varphi \lt 180^\circ$, se cumple $\cos\varphi \lt 0 \implies P_{\text{cons}} \lt 0$, luego la fuente <strong>suministra potencia activa</strong>. Además, al ser $\varphi \neq 180^\circ$, $FP = |\cos\varphi| \lt 1$.</p>
+            <div class="final-answer">
+              Respuesta correcta: <strong>b)</strong> La font subministra potència activa amb factor de potència menor a la unitat.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa clásica de signos:</strong> Mirar siempre el sentido de la flecha respecto al borne $+$ antes de aplicar convenio generador o consumidor.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 16 ==================== -->
+      <section id="ej-16" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 16</span>
+          <h3>Rendimiento de un transformador con pérdidas en el hierro despreciables</h3>
+          <span class="problem-points">ExELE20260701 (01/07/2026) · Preg. 6</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>6.</strong> Un transformador trifàsic té la següent placa de característiques: $11000/500\ \text{V}$, $200\ \text{kVA}$, Dy5, $W_{cc} = 5\ \text{kW}$, $\varepsilon_{cc} = 3\%$ (pèrdues al ferro negligibles). Determina l'eficiència del transformador si es connecta una càrrega que consumeix $178\ \text{kW}$ amb un factor de potència unitari i la tensió al secundari és de $500\ \text{V}$.</p>
+          <ul>
+            <li>a) $97,82\%$</li>
+            <li>b) $97,25\%$</li>
+            <li>c) $89,00\%$</li>
+            <li>d) Cap de les anteriors.</li>
+          </ul>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Índice de carga $c$, pérdidas en el cobre $P_{\text{Cu}} = W_{cc} c^2$ y rendimiento $\eta$. Contrastado con el solucionario oficial: <strong>6-a)</strong>.</p>
+            <div class="eq-card">
+              $$c = \frac{P_2}{S_n\,u_2\cos\varphi_2} = \frac{178\ \text{kW}}{200\ \text{kVA}\cdot 1 \cdot 1} = 0,89$$
+              $$P_{\text{Cu}} = W_{cc}\,c^2 = 5\ \text{kW}\cdot 0,89^2 = 3,9605\ \text{kW}$$
+              $$\eta = \frac{P_2}{P_2 + P_{\text{Cu}}} = \frac{178}{178 + 3,9605} = 0,97823 = 97,82\%$$
+            </div>
+            <div class="final-answer">
+              Respuesta correcta: <strong>a)</strong> $97,82\%$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Usar directamente $W_{cc} = 5\ \text{kW}$ sin multiplicarlo por $c^2$ (da $97,27\% \approx 97,25\%$, distractor b).</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

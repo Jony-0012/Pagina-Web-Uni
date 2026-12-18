@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Transformadores 4 (TRs_4: Serie, paralelo y sistemas en pu) | Electrotecnia · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="electrotecnia">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">ELECTROTECNIA · EJERCICIOS</span>
+      <h2>Transformadores 4<br/>(TRs_4)</h2>
+      <p>Transformadores en serie, en paralelo y sistemas en pu</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Resumen de ejercicios</a></li>
+      <li><a href="#ej-1">Ej. 1 — 21/01/22 Preg. 10</a></li>
+      <li><a href="#ej-2">Ej. 2 — 21/01/22 Prob. 3</a></li>
+      <li><a href="#ej-3">Ej. 3 — 14/06/22 Preg. 4</a></li>
+      <li><a href="#ej-4">Ej. 4 — 14/06/22 Prob. 4</a></li>
+      <li><a href="#ej-5">Ej. 5 — 20/06/23 Prob. 3</a></li>
+      <li><a href="#ej-6">Ej. 6 — 04/07/22 Preg. 5</a></li>
+      <li><a href="#ej-7">Ej. 7 — 04/07/22 Prob. 3</a></li>
+      <li><a href="#ej-8">Ej. 8 — 25/06/24 Prob. 1</a></li>
+      <li><a href="#ej-9">Ej. 9 — 17/01/25 Preg. 3</a></li>
+      <li><a href="#ej-10">Ej. 10 — 17/01/25 Preg. 15</a></li>
+      <li><a href="#ej-11">Ej. 11 — 17/01/25 Prob. 2</a></li>
+      <li><a href="#ej-12">Ej. 12 — 05/06/25 Preg. 6</a></li>
+      <li><a href="#ej-13">Ej. 13 — 30/06/25 Preg. 10</a></li>
+      <li><a href="#ej-14">Ej. 14 — 30/06/25 Prob. 3</a></li>
+      <li><a href="#ej-15">Ej. 15 — 19/01/26 Preg. 9</a></li>
+      <li><a href="#ej-16">Ej. 16 — 19/01/26 Preg. 20</a></li>
+      <li><a href="#ej-17">Ej. 17 — 19/01/26 Prob. 3</a></li>
+      <li><a href="#ej-18">Ej. 18 — 19/06/26 Preg. 1</a></li>
+      <li><a href="#ej-19">Ej. 19 — 19/06/26 Prob. 1</a></li>
+      <li><a href="#ej-20">Ej. 20 — 01/07/26 Prob. 1</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">ELECTROTECNIA · Ejercicios Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Transformadores 4 (TRs_4) — Serie, Paralelo y Sistemas en pu</h1>
+        <p class="doc-subtitle">Selección oficial de 20 ejercicios y problemas de examen resueltos paso a paso y verificados de los temas <strong>5.4, 5.5 y 5.6. Transformadores en serie, en paralelo y sistemas en por unidad ($\text{pu}$)</strong>: propagación de tensiones base, cambios de base, acoplamiento en paralelo, redes radiales y malladas, cortocircuitos y Método de los Nudos Ampliados (MNA).</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Resumen de ejercicios y respuestas oficiales</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Examen</th>
+              <th>Ejercicio</th>
+              <th>Solución oficial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#ej-1">1</a></td><td>ExELE20220121 (21/01/2022)</td><td>Preg. 10</td><td><strong>10-d)</strong> $I_{b5} = 206,665\ \text{A}$</td></tr>
+            <tr><td><a href="#ej-2">2</a></td><td>ExELE20220121 (21/01/2022)</td><td>Prob. 3</td><td>a) $6,027\ \text{kV}$ · b) $271,6\ \text{A} / 4,073\ \text{kA}$ · c) $401,67\ \text{V}$</td></tr>
+            <tr><td><a href="#ej-3">3</a></td><td>ExELE20220614 (14/06/2022)</td><td>Preg. 4</td><td><strong>4-d)</strong> Cap de les anteriors</td></tr>
+            <tr><td><a href="#ej-4">4</a></td><td>ExELE20220614 (14/06/2022)</td><td>Prob. 4</td><td>a) $6,076\ \text{kV}$ · b) $6,0224\ \text{kV}$ · c) $0,7555 / 0,7548$ · d) $52,77\ \text{A}$</td></tr>
+            <tr><td><a href="#ej-5">5</a></td><td>ExELE20230620 (20/06/2023)</td><td>Prob. 3</td><td>a) $0,0068+j0,1434$ · b) $481,86\ \text{A}$ · c) $250,38\ \text{MVA}$ · d) $83,46\%$</td></tr>
+            <tr><td><a href="#ej-6">6</a></td><td>ExELE20220704 (04/07/2022)</td><td>Preg. 5</td><td><strong>5-a)</strong> Mateixa relació de transformació</td></tr>
+            <tr><td><a href="#ej-7">7</a></td><td>ExELE20220704 (04/07/2022)</td><td>Prob. 3</td><td>a) $6,144\ \text{kV}$ · b) $394\ \text{V}$ · c) $6,080\ \text{kV}$ · d) $54,73\% / 63,59\%$</td></tr>
+            <tr><td><a href="#ej-8">8</a></td><td>ExELE20240625 (25/06/2024)</td><td>Prob. 1</td><td>a) pu OK · b) $81,337\ \text{A}$ · c) $14,002\%$ · d) $44,69\ \mu\text{F}$ (of. $48,66\ \mu\text{F}^*$)</td></tr>
+            <tr><td><a href="#ej-9">9</a></td><td>ExELE20250117 (17/01/2025)</td><td>Preg. 3</td><td><strong>3-c)</strong> $230/66/26,19\ \text{kV}$</td></tr>
+            <tr><td><a href="#ej-10">10</a></td><td>ExELE20250117 (17/01/2025)</td><td>Preg. 15</td><td><strong>15-d)</strong> $\underline{z}_A = j0,08\frac{100}{50}$, $\underline{z}_B = j0,10\frac{100}{30}$</td></tr>
+            <tr><td><a href="#ej-11">11</a></td><td>ExELE20250117 (17/01/2025)</td><td>Prob. 2</td><td>a) pu OK · b) MNA · c) $52,49 / 341,16\ \text{A}$ · d) $107,27\ \text{kV}$ (of. $106,79\ \text{kV}^*$)</td></tr>
+            <tr><td><a href="#ej-12">12</a></td><td>ExELE20250605 (05/06/2025)</td><td>Preg. 6</td><td><strong>6-d)</strong> Incorrecta: paral·lel amb $11000/3000\ \text{V}$</td></tr>
+            <tr><td><a href="#ej-13">13</a></td><td>ExELE20250630 (30/06/2025)</td><td>Preg. 10</td><td><strong>10-a)</strong> No depèn de $\underline{Z}_1$</td></tr>
+            <tr><td><a href="#ej-14">14</a></td><td>ExELE20250630 (30/06/2025)</td><td>Prob. 3</td><td>a) $396,42\ \text{V} / 33,02\ \text{kV}$ · b) $96,307\%$ · c) $79,00\ \text{A}$ ($80,50\ \text{A}^*$) · d) $393,53\ \text{V}$ ($393,87\ \text{V}^*$)</td></tr>
+            <tr><td><a href="#ej-15">15</a></td><td>ExELE20260119 (19/01/2026)</td><td>Preg. 9</td><td><strong>9-a)</strong> $272,73\ \text{V}$</td></tr>
+            <tr><td><a href="#ej-16">16</a></td><td>ExELE20260119 (19/01/2026)</td><td>Preg. 20</td><td><strong>20-a)</strong> $769,80\ \text{A}$</td></tr>
+            <tr><td><a href="#ej-17">17</a></td><td>ExELE20260119 (19/01/2026)</td><td>Prob. 3</td><td>a) $6,235\ \text{kV}$ · b) $387,59\ \text{V}$ · c) $394,51\ \text{V}$ · d) $43,72\ \text{A} / 3,61\ \text{kA}$</td></tr>
+            <tr><td><a href="#ej-18">18</a></td><td>ExELE20260619 (19/06/2026)</td><td>Preg. 1</td><td><strong>1-d)</strong> B i D (nota: B i C per mateix $c$)</td></tr>
+            <tr><td><a href="#ej-19">19</a></td><td>ExELE20260619 (19/06/2026)</td><td>Prob. 1</td><td>a) $5871,5 / 378,4\ \text{V}$ · b) $610,3\ \text{A}$ · c) $648,1\ \text{V}$ · d) $378,9 / 659,7\ \text{V}$</td></tr>
+            <tr><td><a href="#ej-20">20</a></td><td>ExELE20260701 (01/07/2026)</td><td>Prob. 1</td><td>a) $22,30\ \text{kV} / 5956,6\ \text{V}$ · b) $990,3\ \text{A}$ · c) $390,15\ \text{V}$ · d) $709,3\ \text{A}$</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== EJERCICIO 1 ==================== -->
+      <section id="ej-1" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 1</span>
+          <h3>Propagación de tensiones base y corriente base en el nudo 5</h3>
+          <span class="problem-points">ExELE20220121 (21/01/2022) · Preg. 10</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>10.</strong> Per l'estudi de la xarxa de la Figura 1f (TR1 $66/11\ \text{kV}$, $150\ \text{kVA}$ entre nusos 2-3; TR2 $10,5\ \text{kV}/400\ \text{V}$, $200\ \text{kVA}$ entre nusos 4-5) s'agafa $150\ \text{kVA}$ com a potència base i $66\ \text{kV}$ com a tensió base del nus 2. Quin és el corrent base al nus 5?</p>
+          <ul>
+            <li>a) $216,506\ \text{A}$</li><li>b) $288,675\ \text{A}$</li><li>c) $244,345\ \text{A}$</li><li>d) $206,665\ \text{A}$</li>
+          </ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Propagación de tensiones base mediante relaciones de transformación reales. Contrastado con el solucionario oficial: <strong>10-d)</strong>.</p>
+            <div class="eq-card">
+              $$U_{b,3-4} = 66\ \text{kV}\cdot\frac{11}{66} = 11\ \text{kV}, \qquad U_{b5} = 11\ \text{kV}\cdot\frac{0,4}{10,5} = 0,419048\ \text{kV} = 419,048\ \text{V}$$
+              $$I_{b5} = \frac{S_b}{\sqrt{3}\,U_{b5}} = \frac{150\cdot 10^3\ \text{VA}}{\sqrt{3}\cdot 419,048\ \text{V}} = 206,665\ \text{A}$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>d)</strong> $I_{b5} = 206,665\ \text{A}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Asumir $U_{b5} = 400\ \text{V}$ sin propagar a través de $10,5/0,4\ \text{kV}$ (daría $216,506\ \text{A}$, opción a).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 2 ==================== -->
+      <section id="ej-2" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 2</span>
+          <h3>Red radial de dos ramas con transformadores A y B: caída de tensión, cortocircuito y Thévenin</h3>
+          <span class="problem-points">ExELE20220121 (21/01/2022) · Problema 3 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red radial desde nudo 1 ideal ($U_g$): Rama A (línea $\underline{Z}_{12} = 0,2+j0,5\ \Omega$, Trafo A $6/0,4\ \text{kV}$, $200\ \text{kVA}$, $\varepsilon_{cc}=0,05$, $W_{cc}=3\ \text{kW}$, línea $\underline{Z}_{34}=0,001+j0,002\ \Omega$ hasta nudo 4); Rama B (línea $\underline{Z}_{15}=0,1+j0,3\ \Omega$, Trafo B $6/0,4\ \text{kV}$, $150\ \text{kVA}$, $\varepsilon_{cc}=0,05$, $W_{cc}=2\ \text{kW}$, línea $\underline{Z}_{67}=0,001+j0,002\ \Omega$ hasta nudo 7).</p>
+          <p><strong>a)</strong> Con $P_4 = 100\ \text{kW}$, $\cos\varphi_4 = 0,8\text{(i)}$, $U_4 = 390\ \text{V}$ y carga 7 nula, calcular $U_1$ (0,75 pts).</p>
+          <p><strong>b)</strong> Cortocircuito trifásico en nudo 7 con $U_g = 6,025\ \text{kV}$: calcular $I_{cc1}$ e $I_{cc2}$ del Trafo B (0,75 pts).</p>
+          <p><strong>c)</strong> Sin cargas en 4 ni 7 ($U_g = 6,025\ \text{kV}$), calcular $U_{th}$ y $\underline{Z}_{th}$ vistos desde el nudo 7 referidos al secundario del Trafo B (0,5 pts).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ con $S_b = 200\ \text{kVA}$, $U_{b1} = 6\ \text{kV}$ ($Z_{b1} = 180\ \Omega$, $I_{b1} = 19,245\ \text{A}$) y $U_{b2} = 400\ \text{V}$ ($Z_{b2} = 0,80\ \Omega$, $I_{b2} = 288,675\ \text{A}$). Contrastado con el solucionario oficial.</p>
+            <h4>0) Impedancias en $\text{pu}$</h4>
+            <div class="eq-card">
+              $$\underline{z}_A = 0,015 + j0,04770\ \text{pu}, \qquad \underline{z}_B = (0,01333 + j0,04819)\cdot\frac{200}{150} = 0,01778 + j0,06425\ \text{pu}$$
+              $$\underline{z}_{14} = \underline{z}_{12} + \underline{z}_A + \underline{z}_{34} = 0,01736 + j0,05298\ \text{pu}, \qquad \underline{z}_{17} = \underline{z}_{15} + \underline{z}_B + \underline{z}_{67} = 0,01958 + j0,06842\ \text{pu}$$
+            </div>
+            <h4>a) Tensión $U_1$</h4>
+            <div class="eq-card">
+              $$u_4 = \frac{390}{400} = 0,975\angle 0^\circ\ \text{pu}, \qquad \underline{s}_4 = \frac{100+j75}{200} = 0,5 + j0,375\ \text{pu}, \qquad \underline{i}_4 = \left(\frac{\underline{s}_4}{\underline{u}_4}\right)^* = 0,5128 - j0,3846\ \text{pu}$$
+              $$\underline{u}_1 = 0,975 + \underline{z}_{14}\underline{i}_4 = 1,00449\angle 1,17^\circ\ \text{pu} \implies U_1 = 1,00449\cdot 6\ \text{kV} = 6,027\ \text{kV}$$
+            </div>
+            <h4>b) Cortocircuito en nudo 7 ($u_g = 6,025/6 = 1,00417\ \text{pu}$)</h4>
+            <div class="eq-card">
+              $$i_{cc} = \frac{1,00417}{|\underline{z}_{17}|} = \frac{1,00417}{0,07117} = 14,110\ \text{pu}$$
+              $$I_{cc1} = 14,110 \cdot 19,245 = 271,6\ \text{A}, \qquad I_{cc2} = 14,110 \cdot 288,675 = 4,073\ \text{kA}$$
+            </div>
+            <h4>c) Equivalente de Thévenin en nudo 7</h4>
+            <div class="eq-card">
+              $$U_{th} = 1,00417 \cdot 400\ \text{V} = 401,67\ \text{V}, \qquad \underline{Z}_{th} = (0,01958 + j0,06842)\cdot 0,80 = 0,0157 + j0,0547\ \Omega$$
+            </div>
+            <div class="final-answer"><strong>a)</strong> $U_1 = 6,027\ \text{kV}$ &nbsp;|&nbsp; <strong>b)</strong> $I_{cc1} = 271,6\ \text{A}$, $I_{cc2} = 4,073\ \text{kA}$ &nbsp;|&nbsp; <strong>c)</strong> $U_{th} = 401,67\ \text{V}$, $\underline{Z}_{th} = 0,0157 + j0,0547\ \Omega$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Olvidar cambiar la base de potencia del Trafo B ($150 \to 200\ \text{kVA}$) multiplicando por $S_b/S_{nB} = 200/150$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 3 ==================== -->
+      <section id="ej-3" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 3</span>
+          <h3>Transformadores en serie (cascada) frente a paralelo</h3>
+          <span class="problem-points">ExELE20220614 (14/06/2022) · Preg. 4</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>4.</strong> Dos enginyers comenten el circuit de la Figura 1c (Trafo A i Trafo B en sèrie/cascada). Quina d'aquestes afirmacions és correcta?</p>
+          <ul>
+            <li>a) Les relacions de transformació dels dos transformadors han de ser les mateixes.</li>
+            <li>b) L'índex horari ha de ser el mateix en els dos transformadors.</li>
+            <li>c) Els dos transformadors han de tenir la mateixa potència nominal.</li>
+            <li>d) Cap de les anteriors.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Distinción topológica entre conexión en serie (cascada) y paralelo. Contrastado con el solucionario oficial: <strong>4-d)</strong>.</p>
+            <p>Al estar en <strong>serie (cascada)</strong> no forman ninguna malla cerrada, por lo que no existen corrientes de circulación: pueden tener distinta relación de transformación, distinto índice horario y distinta potencia nominal.</p>
+            <div class="final-answer">Respuesta correcta: <strong>d)</strong> Cap de les anteriors.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Aplicar por reflejo las condiciones de paralelo ($m_A=m_B$, $h_A=h_B$) cuando el esquema muestra dos transformadores en serie.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 4 ==================== -->
+      <section id="ej-4" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 4</span>
+          <h3>Red con dos ramas en paralelo (Trafo B y Trafo C) y transformador de cabecera (Trafo A)</h3>
+          <span class="problem-points">ExELE20220614 (14/06/2022) · Problema 4 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Trafo A ($33/6\ \text{kV}$, $500\ \text{kVA}$, $\varepsilon_{cc}=0,08$), Trafo B ($6/0,4\ \text{kV}$, $200\ \text{kVA}$, $\varepsilon_{cc}=0,05$), Trafo C ($6/0,4\ \text{kV}$, $150\ \text{kVA}$, $\varepsilon_{cc}=0,05$), pérdidas despreciables. Líneas $\underline{Z}_{23} = 0,5+j1,8\ \Omega$, $\underline{Z}_{26} = 0,9+j2,4\ \Omega$.</p>
+          <p><strong>a)</strong> E cerrado, F y G abiertos (solo rama B); consumo en nudo 5: $150\ \text{kW}$, $\cos\varphi = 0,8\text{(i)}$, $U_5 = 390\ \text{V}$. Calcular $U_2$ (0,5 pts).</p>
+          <p><strong>b-c)</strong> E y G cerrados, F abierto (ramas B y C en paralelo); consumo en 5: $250\ \text{kW}$, $75\ \text{kvar}$, $U_5 = 395\ \text{V}$. Calcular $U_2$ y los índices de carga $c_B$ y $c_C$ (1 pt).</p>
+          <p><strong>d)</strong> F y G cerrados, E abierto; cortocircuito en nudo 5 con $U_{g1} = 33\ \text{kV}$. Hallar $I_{g1}$ (0,5 pts).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ con $S_b = 500\ \text{kVA}$, $U_{b1}=33\ \text{kV}$ ($I_{b1}=8,7477\ \text{A}$), $U_{b2}=6\ \text{kV}$ ($Z_{b2}=72\ \Omega$), $U_{b3}=400\ \text{V}$. Contrastado con el solucionario oficial.</p>
+            <div class="eq-card">
+              $$\underline{z}_A = j0,08\ \text{pu}, \quad \underline{z}_{\text{rama},B} = 0,00694 + j0,150\ \text{pu}, \quad \underline{z}_{\text{rama},C} = 0,0125 + j0,200\ \text{pu}$$
+              $$\underline{z}_\parallel = \underline{z}_{\text{rama},B} \parallel \underline{z}_{\text{rama},C} = 0,00456 + j0,08572\ \text{pu}$$
+            </div>
+            <p><strong>a)</strong> $u_5 = 0,975\angle 0^\circ$, $\underline{i}_5 = 0,3077 - j0,2308\ \text{pu} \implies \underline{u}_2 = 0,975 + \underline{z}_{\text{rama},B}\underline{i}_5 = 1,01273\angle 2,52^\circ \implies U_2 = 6,076\ \text{kV}$.</p>
+            <p><strong>b)</strong> $u_5 = 0,9875\angle 0^\circ$, $\underline{i}_5 = 0,50633 - j0,15190\ \text{pu} \implies \underline{u}_2 = 0,9875 + \underline{z}_\parallel\underline{i}_5 = 1,00374\angle 2,44^\circ \implies U_2 = 6,0224\ \text{kV}$.</p>
+            <p><strong>c)</strong> Por divisor de corriente: $|\underline{i}_B| = 0,30219\ \text{pu} \implies c_B = 0,30219\cdot(500/200) = 0,7555$; $|\underline{i}_C| = 0,22645\ \text{pu} \implies c_C = 0,22645\cdot(500/150) = 0,7548$.</p>
+            <p><strong>d)</strong> $\underline{z}_{\text{eq}} = \underline{z}_A + \underline{z}_\parallel = 0,00456 + j0,16572\ \text{pu} \implies i_{g1} = 1/0,16578 = 6,0320\ \text{pu} \implies I_{g1} = 6,0320\cdot 8,7477 = 52,77\ \text{A}$.</p>
+            <div class="final-answer"><strong>a)</strong> $6,076\ \text{kV}$ &nbsp;|&nbsp; <strong>b)</strong> $6,0224\ \text{kV}$ &nbsp;|&nbsp; <strong>c)</strong> $c_B = 0,7555$, $c_C = 0,7548$ &nbsp;|&nbsp; <strong>d)</strong> $I_{g1} = 52,77\ \text{A}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Confundir $|\underline{i}_B|$ en base común con el índice de carga real; siempre hay que multiplicar por $S_b / S_{nk}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 5 ==================== -->
+      <section id="ej-5" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 5</span>
+          <h3>Parque eólico marino con ampliación en paralelo: flujo de potencia bicuadrado</h3>
+          <span class="problem-points">ExELE20230620 (20/06/2023) · Problema 3 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Parque eólico marino de $25$ turbinas de $5\ \text{MVA}$ ($125\ \text{MW}$, $Q_3 = 0$) conectado a red ideal de $150\ \text{kV}$ mediante línea de $10\ \text{km}$ ($\underline{z} = 0,01+j0,01\ \Omega/\text{km}$) en $66\ \text{kV}$ y transformador ($150\ \text{MVA}$, $150/66\ \text{kV}$, $\varepsilon_{cc}=14\%$, $W_{cc}=500\ \text{kW}$).</p>
+          <p><strong>a)</strong> Equivalente Thévenin en nudo 3 en $\text{pu}$ (bases nominales del TR) (0,5 pts).</p>
+          <p><strong>b)</strong> Corrientes $I_1$ e $I_2$ del transformador sin ampliación (0,5 pts).</p>
+          <p><strong>c-d)</strong> Se dobla el número de turbinas ($250\ \text{MW}$, $Q_3=0$) y se añade un segundo conjunto TR-línea idéntico en paralelo. Calcular $P, Q, S$ inyectadas a la red y el índice de carga $c$ de cada TR (1 pt).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ ($S_b = 150\ \text{MVA}$, $U_{b1}=150\ \text{kV}$, $U_{b2}=66\ \text{kV}$, $Z_{b2}=29,04\ \Omega$, $I_{b1}=577,35\ \text{A}$, $I_{b2}=1312,16\ \text{A}$) y ecuación bicuadrada de generación activa. Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $\underline{z}_T = 0,00333 + j0,13996\ \text{pu}$, $\underline{z}_L = 0,00344 + j0,00344\ \text{pu} \implies u_{th} = 1\ \text{pu}$, $\underline{z}_{th} = 0,0068 + j0,1434\ \text{pu}$.</p>
+            <p><strong>b)</strong> Con $p_3 = 125/150 = 0,83333\ \text{pu}$: $u_3^4 - 1,01130 u_3^2 + 0,01431 = 0 \implies u_3 = 0,99847\ \text{pu}$, $i = 0,83461\ \text{pu} \implies I_1 = 481,86\ \text{A}$, $I_2 = 1,095\ \text{kA}$.</p>
+            <p><strong>c)</strong> Al doblar potencia y poner 2 ramas idénticas en paralelo ($\underline{z}_{th}' = \underline{z}_{th}/2$), $u_3$ no cambia e $i_{\text{tot}} = 1,66922\ \text{pu}$. Pérdidas: $\Delta P = 1,416\ \text{MW}$, $\Delta Q = 29,968\ \text{Mvar} \implies P_1 = 248,58\ \text{MW}$, $|Q_1| = 29,97\ \text{Mvar}$, $S_1 = 250,38\ \text{MVA}$.</p>
+            <p><strong>d)</strong> $c = i_{\text{rama}} = 0,83461 = 83,46\% \lt 100\%$ (no están sobrecargados).</p>
+            <div class="final-answer"><strong>a)</strong> $u_{th}=1\ \text{pu}$, $\underline{z}_{th}=0,0068+j0,1434\ \text{pu}$ &nbsp;|&nbsp; <strong>b)</strong> $I_1=481,86\ \text{A}$, $I_2=1,095\ \text{kA}$ &nbsp;|&nbsp; <strong>c)</strong> $P=248,58\ \text{MW}$, $Q=29,97\ \text{Mvar}$, $S=250,38\ \text{MVA}$ &nbsp;|&nbsp; <strong>d)</strong> $c=83,46\%$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> No suponer $u_3 = 1\ \text{pu}$ sin resolver la bicuadrada, y notar que doblar $25$ turbinas da $50$ ($250\ \text{MW}$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 6 ==================== -->
+      <section id="ej-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 6</span>
+          <h3>Condiciones necesarias de acoplamiento en paralelo</h3>
+          <span class="problem-points">ExELE20220704 (04/07/2022) · Preg. 5</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>5.</strong> Dos transformadors es troben connectats en paral·lel. Quina afirmació és una condició necessària per a operar el sistema correctament?</p>
+          <ul>
+            <li>a) La relació de transformació ha de ser la mateixa pels dos transformadors.</li>
+            <li>b) L'índex de càrrega del transformador ha de ser el mateix.</li>
+            <li>c) Les característiques de curtcircuit han de ser necessàriament iguals.</li>
+            <li>d) Cap de les anteriors.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Teoría de acoplamiento en paralelo. Contrastado con el solucionario oficial: <strong>5-a)</strong>.</p>
+            <p>Condiciones <strong>obligatorias</strong>: misma relación de transformación ($m_1=m_2$), mismo índice horario ($h_1=h_2$) y misma secuencia de fases. Igual $\varepsilon_{cc}$ (mismo índice de carga) es solo recomendable.</p>
+            <div class="final-answer">Respuesta correcta: <strong>a)</strong> La relació de transformació ha de ser la mateixa pels dos transformadors.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Regla:</strong> Misma relación, mismo índice horario y misma secuencia son obligatorias; mismo $\varepsilon_{cc}$ es solo recomendable.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 7 ==================== -->
+      <section id="ej-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 7</span>
+          <h3>Dos ramas en paralelo con interruptor E: tensiones e índices de carga</h3>
+          <span class="problem-points">ExELE20220704 (04/07/2022) · Problema 3 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Trafo A ($6/0,4\ \text{kV}$, $500\ \text{kVA}$, $\varepsilon_{cc}=0,05$, $W_{cc}=7,5\ \text{kW}$), Trafo B ($6/0,4\ \text{kV}$, $250\ \text{kVA}$, $\varepsilon_{cc}=0,05$, $W_{cc}=3,2\ \text{kW}$). Líneas $\underline{Z}_{12}=0,2+j1,2\ \Omega$, $\underline{Z}_{15}=0,3+j1,5\ \Omega$, $\underline{Z}_{34}=0,001+j0,004\ \Omega$, $\underline{Z}_{64}=0,001+j0,005\ \Omega$.</p>
+          <p><strong>a)</strong> E abierto, carga 4 de $300\ \text{kW}$, $\cos\varphi=0,8\text{(i)}$, $U_4=390\ \text{V}$: calcular $U_1$. <strong>b)</strong> E abierto, $U_1=6,06\ \text{kV}$, $\underline{S}_g=250+j100\ \text{kVA}$: calcular $U_4$. <strong>c-d)</strong> E cerrado, carga 4 de $400\ \text{kW}$, $150\ \text{kvar}$, $U_4=395\ \text{V}$: calcular $U_1$, $c_A$ y $c_B$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ ($S_b=500\ \text{kVA}$, $Z_{b1}=72\ \Omega$, $Z_{b2}=0,32\ \Omega$). Contrastado con el solucionario oficial.</p>
+            <div class="eq-card">
+              $$\underline{z}_{\text{rama},A} = 0,02090 + j0,07686\ \text{pu}, \quad \underline{z}_{\text{rama},B} = 0,03289 + j0,13313\ \text{pu}, \quad \underline{z}_\parallel = 0,01281 + j0,04874\ \text{pu}$$
+            </div>
+            <p><strong>a)</strong> $\underline{i}_4 = 0,6154 - j0,4615\ \text{pu} \implies \underline{u}_1 = 1,02403\angle 2,11^\circ \implies U_1 = 6,144\ \text{kV}$.</p>
+            <p><strong>b)</strong> $\underline{i}_g = (\underline{s}_g/\underline{u}_1)^* = 0,49505 - j0,19802\ \text{pu} \implies \underline{u}_4 = 1,01 - \underline{z}_{\text{rama},A}\underline{i}_g = 0,98502\angle -1,97^\circ \implies U_4 = 394,0\ \text{V}$.</p>
+            <p><strong>c-d)</strong> $\underline{i}_4 = 0,81013 - j0,30380\ \text{pu} \implies \underline{u}_1 = 1,01331\angle 2,01^\circ \implies U_1 = 6,080\ \text{kV}$. Divisor de corriente: $c_A = 54,73\%$, $c_B = 63,59\%$.</p>
+            <div class="final-answer"><strong>a)</strong> $6,144\ \text{kV}$ &nbsp;|&nbsp; <strong>b)</strong> $394\ \text{V}$ &nbsp;|&nbsp; <strong>c)</strong> $6,080\ \text{kV}$ &nbsp;|&nbsp; <strong>d)</strong> $c_A=54,73\%$, $c_B=63,59\%$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En b) la potencia conocida está en el nudo 1 (donde también se conoce $U_1$), así que $\underline{i}_g$ sale directo sin ecuación cuadrática.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 8 ==================== -->
+      <section id="ej-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 8</span>
+          <h3>Sistema de transporte con dos transformadores en serie, carga PQ, cortocircuito y condensadores</h3>
+          <span class="problem-points">ExELE20240625 (25/06/2024) · Problema 1 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red $20\ \text{kV}$, $50\ \text{Hz}$, $16\ \text{MVA}$; Trafo A ($800\ \text{kVA}$, $20/100\ \text{kV}$, $\varepsilon_{cc}=0,1$, $w_{cc}=0,01$); Línea $\underline{Z}_l = 1+j10\ \Omega$; Trafo B ($600\ \text{kVA}$, $100/20\ \text{kV}$, $\varepsilon_{cc}=0,1$, $w_{cc}=0,01$); Condensadores en estrella $C=1\ \mu\text{F}$; Carga PQ $300\ \text{kW}$, $FP=1/\sqrt{2}\text{(i)}$. Bases: $S_b=1000\ \text{kVA}$, $U_{b0}=20\ \text{kV}$.</p>
+          <p><strong>a)</strong> Parámetros en $\text{pu}$ (1,25 pts). <strong>b)</strong> Cortocircuito en bus 4: $I_g$ (0,25 pts). <strong>c)</strong> Solo carga PQ: $\Delta u$ entre bus 0 y 4 (0,25 pts). <strong>d)</strong> Solo condensadores: $C$ para anular caída de tensión (0,25 pts).</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ ($Z_{b0}=Z_{b4}=400\ \Omega$, $I_{b0}=28,8675\ \text{A}$, $Z_{b2}=10\,000\ \Omega$). Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $\underline{z}_g = j0,0625$, $\underline{z}_A = 0,0125+j0,12437$, $\underline{z}_l = 0,0001+j0,001$, $\underline{z}_B = 0,01667+j0,16583$, $\underline{s}_c = 0,3+j0,3$, $x_C = 7,9577\ \text{pu}$.</p>
+            <p><strong>b)</strong> $\underline{z}_{\text{tot}} = 0,02927 + j0,35370 = 0,35491\angle 85,27^\circ\ \text{pu} \implies i_g = 2,8176\ \text{pu} \implies I_g = 81,337\ \text{A}$.</p>
+            <p><strong>c)</strong> Bicuadrada $u_4^4 - 0,77022 u_4^2 + 0,02267 = 0 \implies u_4 = 0,85998\ \text{pu} \implies \Delta u = 14,002\%$.</p>
+            <p><strong>d)</strong> $|\underline{u}_4| = |\underline{u}_0| \implies x_C = (R_{\text{tot}}^2 + X_{\text{tot}}^2)/(2 X_{\text{tot}}) = 0,17806\ \text{pu} \implies X_C = 71,225\ \Omega \implies C = 44,69\ \mu\text{F}$ (el solucionario impreso recoge $48,66\ \mu\text{F}$).</p>
+            <div class="final-answer"><strong>a)</strong> pu OK &nbsp;|&nbsp; <strong>b)</strong> $I_g = 81,337\ \text{A}$ &nbsp;|&nbsp; <strong>c)</strong> $\Delta u = 14,002\%$ &nbsp;|&nbsp; <strong>d)</strong> $C = 44,69\ \mu\text{F}$ (oficial impreso: $48,66\ \mu\text{F}$).</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En c) la caída es del $14\%$, por lo que la aproximación lineal falla y hay que usar la ecuación bicuadrada exacta.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 9 ==================== -->
+      <section id="ej-9" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 9</span>
+          <h3>Selección coherente de tensiones base en transformadores en cascada</h3>
+          <span class="problem-points">ExELE20250117 (17/01/2025) · Preg. 3</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>3.</strong> TR A ($230/66\ \text{kV}$, $50\ \text{MVA}$) y TR B ($63/25\ \text{kV}$, $30\ \text{MVA}$) en cascada. Si $U_{b1} = 230\ \text{kV}$, ¿cuáles son las tensiones base adecuadas?</p>
+          <ul>
+            <li>a) $230/66/25\ \text{kV}$</li><li>b) $230/63/25\ \text{kV}$</li><li>c) $230/66/26,19\ \text{kV}$</li><li>d) $230/63/26,19\ \text{kV}$</li>
+          </ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Propagación de tensiones base. Contrastado con el solucionario oficial: <strong>3-c)</strong>.</p>
+            <div class="eq-card">
+              $$U_{b1} = 230\ \text{kV}, \qquad U_{b2} = 230\cdot\frac{66}{230} = 66\ \text{kV}, \qquad U_{b3} = 66\cdot\frac{25}{63} = 26,19\ \text{kV}$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>c)</strong> $230/66/26,19\ \text{kV}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Escribir directamente las nominales de placa $230/66/25\ \text{kV}$ (opción a).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 10 ==================== -->
+      <section id="ej-10" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 10</span>
+          <h3>Cambio de base de potencia para impedancias en pu</h3>
+          <span class="problem-points">ExELE20250117 (17/01/2025) · Preg. 15</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>15.</strong> TR A ($230/66\ \text{kV}$, $50\ \text{MVA}$, $\varepsilon_{cc}=8\%$) y TR B ($66/25\ \text{kV}$, $30\ \text{MVA}$, $\varepsilon_{cc}=10\%$). Con bases $230/66/25\ \text{kV}$ y $S_b = 100\ \text{MVA}$, indicar $\underline{z}_A$ y $\underline{z}_B$ en $\text{pu}$.</p>
+          <ul>
+            <li>a) $\underline{z}_A=j0,08$, $\underline{z}_B=j0,10$</li><li>b) $\underline{z}_A=j0,10$, $\underline{z}_B=j0,08$</li><li>c) $\underline{z}_A=j0,08\frac{50}{100}$, $\underline{z}_B=j0,10\frac{30}{100}$</li><li>d) $\underline{z}_A=j0,08\frac{100}{50}$, $\underline{z}_B=j0,10\frac{100}{30}$</li>
+          </ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Fórmula de cambio de base $\underline{z}_{\text{nueva}} = \underline{z}_{\text{prop}}(S_b/S_n)(U_n/U_b)^2$. Contrastado con el solucionario oficial: <strong>15-d)</strong>.</p>
+            <div class="eq-card">
+              $$\underline{z}_A = j0,08\cdot\frac{100}{50} = j0,16\ \text{pu}, \qquad \underline{z}_B = j0,10\cdot\frac{100}{30} = j0,3333\ \text{pu}$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>d)</strong> $\underline{z}_A = j0,08\frac{100}{50}\ \text{pu}$, $\underline{z}_B = j0,10\frac{100}{30}\ \text{pu}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Regla rápida:</strong> La potencia base nueva $S_b$ siempre va en el numerador ($S_b/S_n$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 11 ==================== -->
+      <section id="ej-11" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 11</span>
+          <h3>Red mallada de 5 barras: parámetros en pu, MNA y flujo con TR B desconectado</h3>
+          <span class="problem-points">ExELE20250117 (17/01/2025) · Problema 2 (3 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red $U_g$ ($26\ \text{kV}$, $350\ \text{MVA}$); TR A ($25/110\ \text{kV}$, $80\ \text{MVA}$, $\underline{z}_{cc}=1,4+j8\%$); TR B ($36/110\ \text{kV}$, $30\ \text{MVA}$, $\underline{z}_{cc}=j10\%$); Líneas $\underline{z}_L = 0,12+j0,24\ \Omega/\text{km}$ ($l_{23}=15$, $l_{34}=35$, $l_{24}=50\ \text{km}$); Condensadores en barra 5 ($1\ \text{Mvar}$, $36\ \text{kV}$); Cargas $\underline{S}_2$ ($10\ \text{MVA}$, $\cos\varphi=0,8\text{(i)}$), $\underline{S}_4$ ($65\ \text{MVA}$, $\cos\varphi=0,6\text{(i)}$), $\underline{S}_5$ ($20\ \text{MVA}$, $\cos\varphi=0,8\text{(i)}$).</p>
+          <p><strong>a)</strong> Parámetros en $\text{pu}$ ($S_b=100\ \text{MVA}$, tensiones nominales de TRs). <strong>b)</strong> Ecuación matricial MNA. <strong>c)</strong> Con TR B desconectado y líneas ideales ($U_3=110\ \text{kV}$), calcular $I_2$ e $I_4$. <strong>d)</strong> Con líneas reales y $U_3=110\ \text{kV}$, hallar $U_4, U_2, U_1$, $c_A$ y $\eta$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ ($Z_{b1}=6,25\ \Omega$, $Z_{b2}=121\ \Omega$, $Z_{b5}=12,96\ \Omega$), MNA ($7\times 7$) y divisor de corriente en el anillo 2-3-4. Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $x_g = \frac{100}{350}(26/25)^2 = 0,3090\ \text{pu}$, $\underline{z}_A = 0,0175+j0,1\ \text{pu}$, $\underline{z}_B = j0,3333\ \text{pu}$, $\underline{z}_{23} = 0,0149+j0,0298\ \text{pu}$, $\underline{z}_{34} = 0,0347+j0,0694\ \text{pu}$, $\underline{z}_{24} = 0,0496+j0,0992\ \text{pu}$, $x_C = 100\ \text{pu}$.</p>
+            <p><strong>b)</strong> Sistema MNA $7\times 7$ con incógnitas $[\underline{v}_g, \underline{v}_1, \underline{v}_2, \underline{v}_3, \underline{v}_4, \underline{v}_5, \underline{i}_g]^T$, admitancias nodales en los 6 primeros nudos y ecuación $\underline{v}_g = \underline{u}_g$ en la fila 7.</p>
+            <p><strong>c)</strong> $I_2 = \frac{10\cdot 10^6}{\sqrt{3}\cdot 110\cdot 10^3} = 52,486\ \text{A}$ ($\underline{i}_2 = 0,10\angle -36,87^\circ\ \text{pu}$); $I_4 = 341,162\ \text{A}$ ($\underline{i}_4 = 0,65\angle -53,13^\circ\ \text{pu}$).</p>
+            <p><strong>d)</strong> Por divisor en el lazo 2-3-4-2: $\underline{i}_{23}=\underline{i}_{34}=\frac{50}{15+35+50}\underline{i}_4 = 0,5\,\underline{i}_4 = 0,325\angle -53,13^\circ\ \text{pu}$. Con $\underline{u}_3 = 1\angle 0^\circ$: $U_4 = 107,271\ \text{kV}$, $U_2 = 111,170\ \text{kV}$, $U_1 = 26,939\ \text{kV}$, $c_A = 93,32\%$, $\eta = 95,82\%$ (el solucionario impreso reporta $U_4 = 106,790\ \text{kV}$, $U_2 = 111,377\ \text{kV}$, $U_1 = 26,979\ \text{kV}$, $c = 92,85\%$).</p>
+            <div class="final-answer"><strong>a)</strong> pu OK &nbsp;|&nbsp; <strong>b)</strong> MNA $7\times 7$ &nbsp;|&nbsp; <strong>c)</strong> $I_2=52,49\ \text{A}$, $I_4=341,16\ \text{A}$ &nbsp;|&nbsp; <strong>d)</strong> $U_4=107,27\ \text{kV}$, $U_2=111,17\ \text{kV}$, $U_1=26,94\ \text{kV}$, $c_A=93,32\%$, $\eta=95,82\%$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En $x_g$, la tensión nominal de la red ($26\ \text{kV}$) difiere de $U_{b1} = 25\ \text{kV}$, por lo que aparece el factor $(26/25)^2$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 12 ==================== -->
+      <section id="ej-12" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 12</span>
+          <h3>Lectura de placa de características real ABB y acoplamiento en paralelo</h3>
+          <span class="problem-points">ExELE20250605 (05/06/2025) · Preg. 6</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>6.</strong> Placa ABB Figura 10: <code>PHASE: 3</code>, <code>50 Hz</code>, <code>200 kVA</code>, <code>Dyn11</code>, <code>IMP.(Z): 4.21%</code>, <code>11000 V / 415-240 V</code>. Señala la respuesta <strong>incorrecta</strong>:</p>
+          <ul>
+            <li>a) és trifàsic.</li><li>b) té una impedància de curtcircuit més gran de $0,03\ \text{pu}$.</li><li>c) no es pot connectar a una xarxa de $20\ \text{kV}$.</li><li>d) és adequat per connectar-lo en paral·lel amb un transformador Yz11 $11000/3000\ \text{V}$ $200\ \text{kVA}$.</li>
+          </ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Verificación de datos de placa y condiciones de paralelo. Contrastado con el solucionario oficial: <strong>6-d)</strong>.</p>
+            <p>a), b) y c) son ciertas. La opción <strong>d) es INCORRECTA</strong> porque el transformador propuesto es $11000/3000\ \text{V}$ frente a $11000/415\ \text{V}$ de la placa (distinta relación de transformación).</p>
+            <div class="final-answer">Respuesta correcta (afirmación incorrecta): <strong>d)</strong>.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Fijarse solo en que ambos tienen índice horario 11 y $200\ \text{kVA}$, pasando por alto que $3000\ \text{V} \neq 415\ \text{V}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 13 ==================== -->
+      <section id="ej-13" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 13</span>
+          <h3>Impedancia en serie con una fuente ideal de corriente</h3>
+          <span class="problem-points">ExELE20250630 (30/06/2025) · Preg. 10</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>10.</strong> Donat el circuit de la Figura 7 (font ideal de corrent $\underline{J}$ en sèrie amb $\underline{Z}_1$, alimentant el paral·lel $\underline{Z}_2 \parallel \underline{Z}_3$), el corrent $\underline{I}_3$...</p>
+          <ul>
+            <li>a) no depèn de $\underline{Z}_1$</li><li>b) no depèn de $\underline{Z}_2$</li><li>c) no depèn de $\underline{Z}_3$</li><li>d) no depèn de $\underline{Z}_1$ ni $\underline{Z}_2$</li>
+          </ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Divisor de corriente con fuente ideal de corriente. Contrastado con el solucionario oficial: <strong>10-a)</strong>.</p>
+            <div class="eq-card">
+              $$\underline{I}_3 = \underline{J}\frac{\underline{Z}_2}{\underline{Z}_2 + \underline{Z}_3}$$
+            </div>
+            <p>Cualquier impedancia en serie con una fuente ideal de corriente no afecta a la corriente que llega al resto del circuito.</p>
+            <div class="final-answer">Respuesta correcta: <strong>a)</strong> no depèn de $\underline{Z}_1$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Regla de oro:</strong> $\underline{Z}_1$ en serie con una fuente ideal de corriente solo modifica la tensión en bornes de la fuente, nunca las corrientes del resto del circuito.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 14 ==================== -->
+      <section id="ej-14" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 14</span>
+          <h3>Red radial con dos ramas, pérdidas en hierro y cortocircuito</h3>
+          <span class="problem-points">ExELE20250630 (30/06/2025) · Problema 3 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>Red $33\ \text{kV}$, $200\ \text{MVA}$; Trafo A ($33\ \text{kV}/410\ \text{V}$, $450\ \text{kVA}$, $\varepsilon_{cc}=0,05$, $W_{cc}=7,2\ \text{kW}$, $W_0=2,7\ \text{kW}$); Trafo B ($33\ \text{kV}/410\ \text{V}$, $300\ \text{kVA}$, $\varepsilon_{cc}=0,05$, $W_{cc}=4,8\ \text{kW}$, $W_0=2,1\ \text{kW}$). Líneas: $\underline{Z}_{12}=10+j50$, $\underline{Z}_{34}=0,005+j0,01$, $\underline{Z}_{15}=2+j5$, $\underline{Z}_{67}=0,001+j0,002\ \Omega$.</p>
+          <p><strong>a-b)</strong> D abierto, carga en bus 4 de $200\ \text{kW}$, $\cos\varphi=0,8\text{(i)}$, $U_4=390\ \text{V}$: calcular $U_1, U_3$ y rendimiento $\eta$. <strong>c)</strong> D abierto, $U_g=34\ \text{kV}$, cortocircuito en bus 4: $I_{1A}, I_{2A}$. <strong>d)</strong> D cerrado, $U_g=33\ \text{kV}$, $\underline{I}_4=300\angle -36,87^\circ\ \text{A}$, $\underline{I}_7=200\angle -25,84^\circ\ \text{A}$: calcular $U_4$ y $U_7$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ ($S_b=450\ \text{kVA}$, $Z_{b1}=2420\ \Omega$, $Z_{b2}=0,37355\ \Omega$, $I_{b1}=7,8730\ \text{A}$, $I_{b2}=633,676\ \text{A}$). Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $u_4=0,95122\angle 0^\circ$, $\underline{i}_4=0,46723-j0,35043\ \text{pu} \implies U_3 = 396,423\ \text{V}$, $U_1 = 33,021\ \text{kV}$.</p>
+            <p><strong>b)</strong> $P_{\text{Cu+lin}} = 5,145\ \text{kW}$, $P_{\text{Fe}} = W_{0,A} u_3^2 = 2,7\cdot 0,96689^2 = 2,524\ \text{kW} \implies \eta = \frac{200}{200+5,145+2,524} = 96,307\%$.</p>
+            <p><strong>c)</strong> Con $S_{cc}=200\ \text{MVA}$: $I_{1A}=79,001\ \text{A}$, $I_{2A}=6,359\ \text{kA}$ (con $S_{cc}=2000\ \text{MVA}$: $80,50\ \text{A}$ y $6,479\ \text{kA}$, valores del solucionario impreso).</p>
+            <p><strong>d)</strong> $U_4 = 393,531\ \text{V}$, $U_7 = 402,065\ \text{V}$ (con $S_{cc}=2000\ \text{MVA}$: $U_4 = 393,866\ \text{V}$).</p>
+            <div class="final-answer"><strong>a)</strong> $U_3=396,42\ \text{V}$, $U_1=33,02\ \text{kV}$ &nbsp;|&nbsp; <strong>b)</strong> $\eta=96,307\%$ &nbsp;|&nbsp; <strong>c)</strong> $I_{1A}=79,00\ \text{A}$ ($80,50\ \text{A}^*$) &nbsp;|&nbsp; <strong>d)</strong> $U_4=393,53\ \text{V}$, $U_7=402,07\ \text{V}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En b) las pérdidas en el hierro escalan con $u_3^2$: $P_{\text{Fe}} = W_0 u_3^2 = 2,524\ \text{kW}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 15 ==================== -->
+      <section id="ej-15" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 15</span>
+          <h3>Propagación en cadena de tensiones base con doble desajuste</h3>
+          <span class="problem-points">ExELE20260119 (19/01/2026) · Preg. 9</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>9.</strong> Figura 8: TR1 ($22/6\ \text{kV}$, $10\ \text{MVA}$) y TR2 ($8/0,4\ \text{kV}$, $6\ \text{MVA}$). Con $S_b=10\ \text{MVA}$ y $U_{b1}=20\ \text{kV}$, ¿cuál es $U_{b5}$?</p>
+          <ul><li>a) $272,73\ \text{V}$</li><li>b) $363,64\ \text{V}$</li><li>c) $400,00\ \text{V}$</li><li>d) $423,51\ \text{V}$</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Propagación encadenada de tensiones base. Contrastado con el solucionario oficial: <strong>9-a)</strong>.</p>
+            <div class="eq-card">
+              $$U_{b5} = 20\ \text{kV}\cdot\frac{6}{22}\cdot\frac{0,4}{8} = 0,27273\ \text{kV} = 272,73\ \text{V}$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>a)</strong> $U_{b5} = 272,73\ \text{V}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Responder $400\ \text{V}$ (c) ignorando los dos desajustes consecutivos.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 16 ==================== -->
+      <section id="ej-16" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 16</span>
+          <h3>Corriente base en el bus 2 de la red de la Figura 8</h3>
+          <span class="problem-points">ExELE20260119 (19/01/2026) · Preg. 20</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>20.</strong> En la Figura 8 (TR1 $22/6\ \text{kV}$, $10\ \text{MVA}$), si $S_b=8\ \text{MVA}$ y $U_{b1}=22\ \text{kV}$, ¿cuál es $I_{b2}$?</p>
+          <ul><li>a) $769,80\ \text{A}$</li><li>b) $962,25\ \text{A}$</li><li>c) $1333,33\ \text{A}$</li><li>d) $1666,67\ \text{A}$</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> $U_{b2} = 6\ \text{kV}$ e $I_{b2} = S_b/(\sqrt{3}\,U_{b2})$. Contrastado con el solucionario oficial: <strong>20-a)</strong>.</p>
+            <div class="eq-card">
+              $$I_{b2} = \frac{8\cdot 10^6\ \text{VA}}{\sqrt{3}\cdot 6000\ \text{V}} = 769,80\ \text{A}$$
+            </div>
+            <div class="final-answer">Respuesta correcta: <strong>a)</strong> $I_{b2} = 769,80\ \text{A}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Usar $S_n = 10\ \text{MVA}$ en vez de $S_b = 8\ \text{MVA}$ (opción b) u olvidar $\sqrt{3}$ (opción c).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 17 ==================== -->
+      <section id="ej-17" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 17</span>
+          <h3>Red con dos alimentadores conmutables y dos ramas salientes (TR A, B y C)</h3>
+          <span class="problem-points">ExELE20260119 (19/01/2026) · Problema 3 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>TR A ($33/6\ \text{kV}$, $800\ \text{kVA}$, $\varepsilon_{cc}=0,12$), TR B ($6/0,4\ \text{kV}$, $400\ \text{kVA}$, $\varepsilon_{cc}=0,08$), TR C ($6/0,4\ \text{kV}$, $200\ \text{kVA}$, $\varepsilon_{cc}=0,08$), $\underline{Z}_{23}=0,45+j1,8\ \Omega$, $\underline{Z}_{26}=0,9+j2,7\ \Omega$. Base $S_b=800\ \text{kVA}$.</p>
+          <p><strong>a)</strong> E cerrado, F y G abiertos; $U_5=390\ \text{V}$, $P_5=300\ \text{kW}$, $\cos\varphi=0,8\text{(i)}$: calcular $U_2$. <strong>b)</strong> $U_0=6\ \text{kV}$, carga 5 de $250\ \text{kW}$ y $100\ \text{kvar}$: calcular $U_5$. <strong>c)</strong> Se cierra G con $\underline{I}_8=280\angle -30^\circ\ \text{A}$ (respecto a $\underline{u}_5$): calcular $U_8, c_B, c_C$. <strong>d)</strong> Solo F cerrado, $U_1=33\ \text{kV}$, cortocircuito en bus 5: $I_1, I_2, I_5$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ ($Z_{b2}=45\ \Omega$, $I_{b1}=13,996\ \text{A}$, $I_{b2}=76,980\ \text{A}$, $I_{b5}=1154,70\ \text{A}$). Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $\underline{z}_{\text{rama},B} = 0,01+j0,20\ \text{pu}$, $\underline{i}_5 = 0,38462-j0,28846\ \text{pu} \implies \underline{u}_2 = 1,03654+j0,07404 = 1,03918\angle 4,09^\circ \implies U_2 = 6,235\ \text{kV}$.</p>
+            <p><strong>b)</strong> Bicuadrada $u_5^4 - 0,94375 u_5^2 + 0,004543 = 0 \implies u_5 = 0,96897\ \text{pu} \implies U_5 = 387,59\ \text{V}$.</p>
+            <p><strong>c)</strong> $\underline{i}_8 = 0,24249\angle -30^\circ\ \text{pu} \implies \underline{u}_8 = \underline{u}_2 - (0,02+j0,38)\underline{i}_8 = 0,98627\angle -0,19^\circ \implies U_8 = 394,51\ \text{V}$; $c_B = 96,15\%$, $c_C = 96,99\%$.</p>
+            <p><strong>d)</strong> $\underline{z}_{cc,\text{tot}} = 0,01+j0,32\ \text{pu} \implies i_{cc} = 3,12348\ \text{pu} \implies I_1 = 43,72\ \text{A}$, $I_2 = 240,45\ \text{A}$, $I_5 = 3606,68\ \text{A}$.</p>
+            <div class="final-answer"><strong>a)</strong> $6,235\ \text{kV}$ &nbsp;|&nbsp; <strong>b)</strong> $387,59\ \text{V}$ &nbsp;|&nbsp; <strong>c)</strong> $U_8=394,51\ \text{V}$, $c_B=0,9615$, $c_C=0,9699$ &nbsp;|&nbsp; <strong>d)</strong> $I_1=43,72\ \text{A}$, $I_2=240,45\ \text{A}$, $I_5=3,61\ \text{kA}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En c) $\underline{I}_8$ viene dada respecto a $\underline{u}_5$, por lo que debe usarse el fasor complejo completo $\underline{u}_2$ (con su ángulo $+4,09^\circ$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 18 ==================== -->
+      <section id="ej-18" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 18</span>
+          <h3>Selección de pareja de transformadores en paralelo (reparto de corrientes vs. índice de carga)</h3>
+          <span class="problem-points">ExELE20260619 (19/06/2026) · Preg. 1</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>1.</strong> 4 transformadores $33/6\ \text{kV}$ para alimentar $1000\ \text{kVA}$: A ($400\ \text{kVA}$, $\varepsilon_{cc}=0,08$, Dy5), B ($400\ \text{kVA}$, $\varepsilon_{cc}=0,08$, Yy6), C ($600\ \text{kVA}$, $\varepsilon_{cc}=0,08$, Dd6), D ($600\ \text{kVA}$, $\varepsilon_{cc}=0,12$, Dd6). ¿Qué combinación reparte mejor las corrientes?</p>
+          <ul><li>a) A i B</li><li>b) B i C</li><li>c) C i D</li><li>d) B i D</li></ul>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Condición de índice horario ($h_1=h_2$) y relación $I_1/I_2 = (\varepsilon_{cc2}/S_{n2})/(\varepsilon_{cc1}/S_{n1})$, $c_1/c_2 = \varepsilon_{cc2}/\varepsilon_{cc1}$. Contrastado con el solucionario oficial: <strong>1-d)</strong>.</p>
+            <p>A queda descartado por tener índice horario $5 \neq 6$. B y C tienen igual $\varepsilon_{cc}=0,08$ (reparto óptimo de índices de carga $c_B=c_C=100\%$). En cambio, B y D tienen igual impedancia absoluta en ohmios ($\varepsilon_{ccB}/S_{nB} = 0,08/400 = 0,12/600 = \varepsilon_{ccD}/S_{nD}$), por lo que reparten la corriente al $50\%$–$50\%$ ($I_B = I_D$, clave oficial <strong>d)</strong>).</p>
+            <div class="final-answer">Clave oficial: <strong>d)</strong> B i D ($I_B = I_D$; nota: para igual índice de carga sin sobrecarga sería <strong>b) B i C</strong>).</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Distinción clave:</strong> Igual índice de carga ($c_1=c_2$) exige igual $\varepsilon_{cc}$; igual corriente en amperios ($I_1=I_2$) exige igual $\varepsilon_{cc}/S_n$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 19 ==================== -->
+      <section id="ej-19" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 19</span>
+          <h3>Red puramente inductiva con 4 transformadores (TR A, B, C y D) y Thévenin</h3>
+          <span class="problem-points">ExELE20260619 (19/06/2026) · Problema 1 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>TR A ($22/6\ \text{kV}$, $10\ \text{MVA}$, $\varepsilon_{cc}=0,16$), TR B ($11/6\ \text{kV}$, $7,5\ \text{MVA}$, $\varepsilon_{cc}=0,12$), TR C ($6/0,4\ \text{kV}$, $2\ \text{MVA}$, $\varepsilon_{cc}=0,05$), TR D ($6/0,69\ \text{kV}$, $2,5\ \text{MVA}$, $\varepsilon_{cc}=0,05$); $\underline{Z}_{34}=j0,072\ \Omega$, $\underline{Z}_{37}=j0,09\ \Omega$. Base $S_b=10\ \text{MVA}$.</p>
+          <p><strong>a)</strong> E cerrado, F y G abiertos; $\underline{U}_1=22\angle 0^\circ\ \text{kV}$, $\underline{I}_6=4000\angle -30^\circ\ \text{A}$: calcular $U_3, U_6$. <strong>b)</strong> Cortocircuito en bus 6: $I_1, I_3, I_6$. <strong>c)</strong> Se cierra G con $\underline{I}_9=2000\angle -30^\circ\ \text{A}$: Thévenin en bus 9 y $U_9$. <strong>d)</strong> Se cierra F con $\underline{U}_2=11\angle 0^\circ\ \text{kV}$: Thévenin en bus 3, $U_6$ y $U_9$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ puramente inductivo ($Z_{b3}=3,6\ \Omega$, $Z_{b9}=0,04761\ \Omega$, $I_{b1}=262,432\ \text{A}$, $I_{b3}=962,250\ \text{A}$, $I_{b6}=14\,433,76\ \text{A}$, $I_{b9}=8367,40\ \text{A}$). Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $\underline{i}_6 = 0,27713\angle -30^\circ\ \text{pu} \implies U_3 = 5871,501\ \text{V}$, $U_6 = 378,425\ \text{V}$.</p>
+            <p><strong>b)</strong> $\underline{z}_{16} = j0,43\ \text{pu} \implies i_{cc} = 2,32558\ \text{pu} \implies I_1 = 610,307\ \text{A}$, $I_3 = 2,238\ \text{kA}$, $I_6 = 33,567\ \text{kA}$.</p>
+            <p><strong>c)</strong> $\underline{u}_{th,9} = \underline{u}_{3,(a)} = 0,97858\angle -2,25^\circ\ \text{pu}$, $\underline{z}_{th,9} = j0,385\ \text{pu}$ ($\underline{Z}_{th,9} = j0,018\ \Omega$). Con $\underline{i}_9 = 0,23902\angle -30^\circ\ \text{pu}$: $U_9 = 648,097\ \text{V}$.</p>
+            <p><strong>d)</strong> $\underline{z}_{th,3} = \underline{z}_A \parallel \underline{z}_B = j0,080\ \text{pu} \implies u_3 = 0,98001\angle -2,09^\circ\ \text{pu}$, $U_6 = 378,918\ \text{V}$, $U_9 = 659,651\ \text{V}$.</p>
+            <div class="final-answer"><strong>a)</strong> $U_3=5871,5\ \text{V}$, $U_6=378,4\ \text{V}$ &nbsp;|&nbsp; <strong>b)</strong> $I_1=610,3\ \text{A}$ &nbsp;|&nbsp; <strong>c)</strong> $U_9=648,1\ \text{V}$ &nbsp;|&nbsp; <strong>d)</strong> $U_6=378,9\ \text{V}$, $U_9=659,7\ \text{V}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> En c) $\underline{I}_6$ es una fuente de corriente constante: se abre para hallar $\underline{z}_{th,9}$, pero su caída en TR A sí afecta a $\underline{u}_{th,9}$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== EJERCICIO 20 ==================== -->
+      <section id="ej-20" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Ejercicio 20</span>
+          <h3>Red radial inductiva con red ideal (a-b) y red de 80 MVA (c-d)</h3>
+          <span class="problem-points">ExELE20260701 (01/07/2026) · Problema 1 (2 pts)</span>
+        </div>
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p>TR A ($22/6\ \text{kV}$, $10\ \text{MVA}$, $\varepsilon_{cc}=0,12$), TR B ($6/0,4\ \text{kV}$, $4\ \text{MVA}$, $\varepsilon_{cc}=0,05$), TR C ($6/0,4\ \text{kV}$, $5\ \text{MVA}$, $\varepsilon_{cc}=0,05$); $\underline{Z}_{23}=j0,072\ \Omega$, $\underline{Z}_{26}=j0,09\ \Omega$. Base $S_b=10\ \text{MVA}$.</p>
+          <p><strong>a-b)</strong> E cerrado, F abierto, red ideal: a) con $U_5=390\angle 0^\circ\ \text{V}$, $\underline{I}_5=4000\angle -30^\circ\ \text{A}$, hallar $U_1, U_3$; b) cortocircuito en bus 5 con $U_1=22\ \text{kV}$, hallar $I_1, I_3, I_5$. <strong>c-d)</strong> F cerrado, E abierto, red de $22\ \text{kV}$ y $80\ \text{MVA}$: c) con $\underline{I}_8=2000\angle -30^\circ\ \text{A}$, hallar $U_8$; d) cortocircuito en bus 8, hallar $I_1, I_6, I_8$.</p>
+        </div>
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Sistema en $\text{pu}$ ($Z_{b2}=3,6\ \Omega$, $I_{b1}=262,432\ \text{A}$, $I_{b2}=962,250\ \text{A}$, $I_{b5}=14\,433,76\ \text{A}$). Contrastado con el solucionario oficial.</p>
+            <p><strong>a)</strong> $\underline{i}_5 = 0,27713\angle -30^\circ\ \text{pu} \implies U_3 = 5956,643\ \text{V}$, $U_1 = 22,302\ \text{kV}$.</p>
+            <p><strong>b)</strong> $\underline{z}_{15} = j0,265\ \text{pu} \implies i_{cc} = 3,77358\ \text{pu} \implies I_1 = 990,309\ \text{A}$, $I_3 = 3,631\ \text{kA}$, $I_5 = 54,467\ \text{kA}$.</p>
+            <p><strong>c)</strong> Con $\underline{z}_g = j(10/80) = j0,125\ \text{pu}$: $\underline{z}_{\text{tot},8} = j0,370\ \text{pu}$, $\underline{i}_8 = 0,13856\angle -30^\circ\ \text{pu} \implies U_8 = 390,151\ \text{V}$.</p>
+            <p><strong>d)</strong> $i_{cc,8} = 1/0,370 = 2,70270\ \text{pu} \implies I_1 = 709,276\ \text{A}$, $I_6 = 2,601\ \text{kA}$, $I_8 = 39,010\ \text{kA}$.</p>
+            <div class="final-answer"><strong>a)</strong> $U_1=22,30\ \text{kV}$, $U_3=5956,6\ \text{V}$ &nbsp;|&nbsp; <strong>b)</strong> $I_1=990,3\ \text{A}$ &nbsp;|&nbsp; <strong>c)</strong> $U_8=390,15\ \text{V}$ &nbsp;|&nbsp; <strong>d)</strong> $I_1=709,3\ \text{A}$.</div>
+          </div>
+        </details>
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Trampa típica:</strong> Olvidar incluir $\underline{z}_g = j0,125\ \text{pu}$ al pasar de los apartados a–b (red ideal) a los apartados c–d (red de $80\ \text{MVA}$).</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
