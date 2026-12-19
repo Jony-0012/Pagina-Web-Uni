@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entregables Resueltos — Tema 5 (Elasticitat Lineal: Entregables 11, 12, 13 y 14) | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · ENTREGABLES</span>
+      <h2>Tema 5<br/>Elasticitat Lineal</h2>
+      <p>Entregables 11, 12, 13 y 14 resueltos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Índice y resumen</a></li>
+      <li><a href="#entr-11">Entregable 11 — Act. 5.1a (Roseta de galgues)</a></li>
+      <li><a href="#entr-12">Entregable 12 — Act. 5.1b (Mur de contenció)</a></li>
+      <li><a href="#entr-13">Entregable 13 — Act. 5.2' (Cavidad rígida)</a></li>
+      <li><a href="#entr-14">Entregable 14 — Act. 5.9 (Element finit 2D)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Entregables Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC · Departament RMEE</span>
+        </div>
+        <h1>Entregables Resueltos — Tema 5</h1>
+        <p class="doc-subtitle">Tema 5. <strong>Elasticitat Lineal</strong> (Entregables 11, 12, 13 y 14). Versión HTML con todas las fórmulas, tablas, imágenes originales y diagramas vectoriales de Mohr, deformaciones principales y elipse de von Mises.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Índice de entregables</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Entregable</th>
+              <th>Actividad / Origen</th>
+              <th>Conceptos clave</th>
+              <th>Resultados principales</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#entr-11">Entregable 11</a></td>
+              <td>Activitat 5.1a (Examen 18.06.04 / Prob 8 llibre)</td>
+              <td>Roseta de galgues $0^\circ\text{-}45^\circ\text{-}90^\circ$, <span class="cat-term">tensió plana</span>, Hooke 2D, Mohr</td>
+              <td>$g_a=g_b=464{,}29\cdot 10^{-6}$; $\sigma_a=+154{,}90$, $\sigma_b=-104{,}90$, $|\tau_{\text{màx}}|=150\ \text{N/mm}^2$</td>
+            </tr>
+            <tr>
+              <td><a href="#entr-12">Entregable 12</a></td>
+              <td>Activitat 5.1b (Examen 23.01.07 / Prob 19 llibre)</td>
+              <td><span class="cat-term">Deformació plana</span> en <span class="cat-term">mur de contenció</span>, MEF $\sigma_{33}$, Mohr</td>
+              <td>$|\tau_{\text{màx}}|$: $a\to 0$, $b\to 1{,}075$, $c\to 16{,}10$, $d\to 24{,}00\ \text{N/mm}^2$</td>
+            </tr>
+            <tr>
+              <td><a href="#entr-13">Entregable 13</a></td>
+              <td>Activitat 5.2' (Examen 13.06.01)</td>
+              <td>Bloque prismático en cavidad rígida (estado edométrico 3D), incompresibilidad</td>
+              <td>$E \approx 623{,}08\ \text{N/mm}^2$; $\sigma_{11}=\sigma_{22}=-5{,}385\ \text{N/mm}^2$; $\Delta h(\nu=0{,}5)=0$</td>
+            </tr>
+            <tr>
+              <td><a href="#entr-14">Entregable 14</a></td>
+              <td>Activitat 5.9 (Examen 11.06.08)</td>
+              <td>Elemento finito 2D bilineal de 4 nodos, Hooke 2D, von Mises, MEF</td>
+              <td>$\nu=0{,}10$; $\sigma_{\text{eq}}^{\text{vM (centre)}}\approx 50{,}50\ \text{MPa}$; $\sigma_{e,\text{mín}}=106{,}78\ \text{N/mm}^2$</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== ENTREGABLE 11 ==================== -->
+      <section id="entr-11" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Entregable 11</span>
+          <h3>Activitat 5.1a — Roseta de galgues (Examen 18.06.04 / Prob 8 llibre)</h3>
+          <span class="problem-points">Problema 2 · 60 min · 10 punts</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>MECÀNICA DE MEDIS CONTINUS · PROBLEMA 2 · 18.06.04</strong> (Permutació 1 · Temps 60 min · Punts 10 · Pes: 1 · Límit 1 setmana)</p>
+          <p>Una "roseta" de galgas es un dispositivo constituido por tres galgas extensométricas superpuestas cuyas lecturas proporcionan las tres deformaciones longitudinales unitarias correspondientes a dos direcciones perpendiculares y su bisectriz. Se han pegado rosetas en determinados puntos de la superficie libre del diente de una pala excavadora para evaluar las causas de su rotura.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; margin:14px 0;">
+            <figure style="margin:0; text-align:center;">
+              <img src="img/t5_act51a_roseta.png" alt="Esquema de roseta de galgas 0-45-90 grados con direcciones a, b y c" style="max-width: 210px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+              <figcaption>Figura 11.1 — Roseta $0^\circ\text{-}45^\circ\text{-}90^\circ$ ($a, b, c$).</figcaption>
+            </figure>
+            <figure style="margin:0; text-align:center;">
+              <img src="img/t5_act51a_excavadora.png" alt="Fotografías de roseta de galgas pegada en el diente de una pala excavadora" style="max-width: 340px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+              <figcaption>Figura 11.2 — Montaje experimental en el diente de la excavadora.</figcaption>
+            </figure>
+          </div>
+          <div class="data-grid">
+            <div class="mini-card">
+              <h4>Lecturas de la roseta</h4>
+              <ul>
+                <li>$\varepsilon_a = 887{,}50 \cdot 10^{-6}$</li>
+                <li>$\varepsilon_b = -720{,}83 \cdot 10^{-6}$</li>
+                <li>$\varepsilon_c = 547{,}62 \cdot 10^{-6}$</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>Propiedades del material</h4>
+              <ul>
+                <li>$E = 210\,000\ \text{N/mm}^2$</li>
+                <li>$\nu = 0{,}3$</li>
+              </ul>
+            </div>
+          </div>
+          <p>Si las lecturas de una de las rosetas y las propiedades del material son las indicadas, se pide, para este punto:</p>
+          <ol>
+            <li>Las deformaciones transversales $g$ de las direcciones $a$ y $b$.</li>
+            <li>Las componentes intrínsecas, normal $\sigma$ y tangencial $\tau$, de los vectores tensión que actúan sobre los planos de normal $a$ y $b$.</li>
+            <li>Las componentes intrínsecas del vector tensión cuya componente tangencial es máxima $\tau_{\text{màx}}$. Representar gráficamente dicho vector tensión y el plano sobre el que actúa, situándolo respecto a las direcciones $a, b$ y $c$ de referencia.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Deformación en roseta $0^\circ\text{-}45^\circ\text{-}90^\circ$, ley de Hooke en tensión plana y círculos de Mohr 2D/3D.</p>
+
+            <h4>A) Datos, hipótesis y planteamiento en superficie libre</h4>
+            <ul>
+              <li><strong>Base ortonormal $(a, b, 3)$:</strong> eje $1 \equiv a$ (horizontal), eje $2 \equiv b$ (vertical, a $90^\circ$ de $a$) y eje $3$ perpendicular a la superficie libre del diente de la excavadora. La dirección $c$ es la bisectriz del primer cuadrante ($\theta_c = +45^\circ$, $\vec{n}_c = \{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\}^T$).</li>
+              <li><strong>Estado de tensión plana</strong> ($\sigma_{33} = \sigma_{a3} = \sigma_{b3} = 0$): al estar en superficie libre ($\vec{f}_3 = [\boldsymbol{\sigma}]\vec{n}_3 = \vec{0}$), el eje $3$ es dirección principal tanto de tensión ($\sigma_{3^*} = 0\ \text{N/mm}^2$) como de deformación ($\varepsilon_{a3} = \varepsilon_{b3} = 0$, aunque $\varepsilon_{33} \ne 0$).</li>
+            </ul>
+
+            <h4>B) Fórmulas de deformación de roseta y ley de Hooke 2D</h4>
+            <div class="eq-card">
+              $$\varepsilon_c = \vec{n}_c^T[\boldsymbol{\varepsilon}]\vec{n}_c = \frac{\varepsilon_a + \varepsilon_b}{2} + \varepsilon_{ab}, \qquad g_n = \sqrt{\vec{n}^T[\boldsymbol{\varepsilon}]^2\vec{n} - \varepsilon_n^2}$$
+              $$\begin{bmatrix} \sigma_a \\ \sigma_b \\ \tau_{ab} \end{bmatrix} = \frac{E}{1 - \nu^2} \begin{bmatrix} 1 & \nu & 0 \\ \nu & 1 & 0 \\ 0 & 0 & \frac{1-\nu}{2} \end{bmatrix} \begin{bmatrix} \varepsilon_a \\ \varepsilon_b \\ 2\varepsilon_{ab} \end{bmatrix}$$
+            </div>
+
+            <h4>C) Apartado 1) — Deformaciones transversales $g$ de las direcciones $a$ y $b$</h4>
+            <p>Para la bisectriz $\vec{n}_c = \{\cos 45^\circ, \sin 45^\circ, 0\}^T$, despejamos la componente tensorial $\varepsilon_{ab}$:</p>
+            <div class="eq-card">
+              $$\varepsilon_{ab} = \varepsilon_c - \frac{\varepsilon_a + \varepsilon_b}{2} = \left(547{,}62 - \frac{887{,}50 - 720{,}83}{2}\right)\cdot 10^{-6} = (547{,}62 - 83{,}335)\cdot 10^{-6} = \mathbf{464{,}285\cdot 10^{-6}}.$$
+            </div>
+            <p>Como $\varepsilon_{a3} = \varepsilon_{b3} = 0$, los vectores deformación unitaria son $\vec{d}_a = \{\varepsilon_a, \varepsilon_{ab}, 0\}^T$ y $\vec{d}_b = \{\varepsilon_{ab}, \varepsilon_b, 0\}^T$. Por tanto:</p>
+            <div class="eq-card">
+              $$\mathbf{g_a = g_b = |\varepsilon_{ab}| = 464{,}29 \cdot 10^{-6}} \qquad \left(\text{distorsión angular: } \gamma_{ab} = 2\varepsilon_{ab} = 928{,}57 \cdot 10^{-6}\ \text{rad}\right).$$
+            </div>
+            <p><em>Además, la deformación transversal fuera del plano vale $\varepsilon_{33} = -\frac{\nu}{1-\nu}(\varepsilon_a + \varepsilon_b) = -\frac{0{,}3}{0{,}7}(166{,}67\cdot 10^{-6}) = -71{,}43\cdot 10^{-6}$.</em></p>
+
+            <h4>Apartado 2) — Componentes intrínsecas ($\sigma$ y $\tau$) sobre los planos de normal $a$ y $b$</h4>
+            <p>Aplicando la ley de Hooke de tensión plana con $\frac{E}{1-\nu^2} = \frac{210\,000}{0{,}91}\ \text{N/mm}^2$ y $2G = \frac{E}{1+\nu} = \frac{210\,000}{1{,}3}\ \text{N/mm}^2$:</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \sigma_{aa} &= \frac{E}{1-\nu^2}(\varepsilon_a + \nu\varepsilon_b) = \frac{210\,000}{0{,}91}\big(887{,}50 + 0{,}3(-720{,}83)\big)\cdot 10^{-6} = \mathbf{+154{,}90\ \text{N/mm}^2}, \\
+              \sigma_{bb} &= \frac{E}{1-\nu^2}(\varepsilon_b + \nu\varepsilon_a) = \frac{210\,000}{0{,}91}\big(-720{,}83 + 0{,}3(887{,}50)\big)\cdot 10^{-6} = \mathbf{-104{,}90\ \text{N/mm}^2}, \\
+              \sigma_{ab} &= 2G\,\varepsilon_{ab} = \frac{210\,000}{1{,}3}\cdot 464{,}285\cdot 10^{-6} = \mathbf{+75{,}00\ \text{N/mm}^2}.
+              \end{aligned}$$
+            </div>
+            <ul>
+              <li><strong>Sobre el plano de normal $a$</strong> ($\vec{t}_a = \{154{,}90,\, 75{,}00,\, 0\}^T\ \text{N/mm}^2$): $\sigma_a = \mathbf{+154{,}90\ \text{N/mm}^2}$ (tracción), $|\tau_a| = \mathbf{75{,}00\ \text{N/mm}^2}$.</li>
+              <li><strong>Sobre el plano de normal $b$</strong> ($\vec{t}_b = \{75{,}00,\, -104{,}90,\, 0\}^T\ \text{N/mm}^2$): $\sigma_b = \mathbf{-104{,}90\ \text{N/mm}^2}$ (compresión), $|\tau_b| = \mathbf{75{,}00\ \text{N/mm}^2}$.</li>
+            </ul>
+
+            <h4>Apartado 3) — Vector tensión de $\tau_{\text{màx}}$ y plano sobre el que actúa</h4>
+            <ol>
+              <li><strong>Centro, radio y tensiones principales:</strong>
+                <div class="eq-card">
+                  $$C = \frac{\sigma_{aa}+\sigma_{bb}}{2} = \frac{154{,}90 - 104{,}90}{2} = \mathbf{25{,}00\ \text{N/mm}^2}, \qquad R = \sqrt{\left(\frac{\sigma_{aa}-\sigma_{bb}}{2}\right)^2 + \sigma_{ab}^2} = \sqrt{129{,}904^2 + 75{,}00^2} = \mathbf{150{,}00\ \text{N/mm}^2}.$$
+                </div>
+                Con $\sigma_{3^*} = 0$, ordenando en 3D: $\sigma_I = \mathbf{+175{,}00\ \text{N/mm}^2}$, $\sigma_{II} = \mathbf{0\ \text{N/mm}^2}$, $\sigma_{III} = \mathbf{-125{,}00\ \text{N/mm}^2}$. Como $\sigma_{III} \lt \sigma_{II} = 0 \lt \sigma_I$, el círculo del plano $a\text{-}b$ es el círculo mayor ($I\text{-}III$).
+              </li>
+              <li><strong>Componentes intrínsecas del vector tensión de $\tau_{\text{màx}}$:</strong> Corresponde a la cima y fondo del círculo mayor $(C, \pm R)$:
+                <div class="eq-card">$$\sigma = C = \mathbf{+25{,}00\ \text{N/mm}^2} \text{ (tracción)}, \qquad |\tau_{\text{màx}}| = R = \mathbf{150{,}00\ \text{N/mm}^2}, \qquad \|\vec{t}\| = \sqrt{25^2 + 150^2} = \mathbf{152{,}07\ \text{N/mm}^2}.$$</div>
+              </li>
+              <li><strong>Orientación del plano respecto a $a, b, c$:</strong> En el círculo de Mohr 2D, $P_a = (154{,}90, +75{,}00)$ tiene ángulo polar:
+                <div class="eq-card">$$\tan\varphi_a = \frac{\sigma_{ab}}{\sigma_{aa} - C} = \frac{75{,}00}{129{,}904} = \frac{1}{\sqrt{3}} \implies \varphi_a = +30^\circ.$$</div>
+                Para ir de $P_a$ ($\varphi_a = +30^\circ$) a $\sigma_I$ ($\varphi_I = 0^\circ$) se gira $\Delta\theta_{\text{Mohr}} = -30^\circ$ (horario) $\implies$ la dirección principal $I$ está en $\theta_I = \mathbf{+15^\circ}$ (antihorario respecto a $a$, es decir, $30^\circ$ antes de la bisectriz $c$). Los dos planos de $\tau_{\text{màx}}$ están a $\pm 45^\circ$ de $I$:
+                <ul>
+                  <li><strong>Plano 1 de $\tau_{\text{màx}}$</strong> (punto inferior en Mohr, $\varphi = -90^\circ$, $\Delta\theta_{\text{Mohr}} = -120^\circ$ desde $P_a$): normal $\vec{n}^{(1)}$ a $\mathbf{\theta_1 = +60^\circ}$ respecto a $a$ ($+15^\circ$ por encima de $c$ y a $30^\circ$ de $b$).</li>
+                  <li><strong>Plano 2 de $\tau_{\text{màx}}$</strong> (punto superior en Mohr, $\varphi = +90^\circ$, $\Delta\theta_{\text{Mohr}} = +60^\circ$ desde $P_a$): normal $\vec{n}^{(2)}$ a $\mathbf{\theta_2 = -30^\circ}$ respecto a $a$ (perpendicular a $\vec{n}^{(1)}$).</li>
+                </ul>
+              </li>
+            </ol>
+
+            <h4>D) Representación gráfica de la solución</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:center; align-items:center; margin:16px 0;">
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 320 230" width="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculos de Mohr para la roseta">
+                  <!-- Origen (145, 118), escala 0.5 px por N/mm2 -->
+                  <line x1="25" y1="118" x2="290" y2="118" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="290,118 282,114 282,122" fill="#0f172a"/>
+                  <text x="296" y="122" font-size="12" font-family="serif">σ</text>
+                  <line x1="145" y1="215" x2="145" y2="20" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="145,20 141,28 149,28" fill="#0f172a"/>
+                  <text x="152" y="25" font-size="12" font-family="serif">τ</text>
+                  <!-- Círculo exterior: C=25 (x=157.5), R=150 (r=75) -->
+                  <circle cx="157.5" cy="118" r="75" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                  <!-- Círculo -125 a 0 (x=82.5 a 145) -->
+                  <circle cx="113.75" cy="118" r="31.25" fill="none" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,2"/>
+                  <!-- Círculo 0 a 175 (x=145 a 232.5) -->
+                  <circle cx="188.75" cy="118" r="43.75" fill="none" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,2"/>
+                  <!-- Pa (154.9, 75) -> (222.45, 80.5), Pb (-104.9, -75) -> (92.55, 155.5) -->
+                  <line x1="92.55" y1="155.5" x2="222.45" y2="80.5" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,2"/>
+                  <circle cx="222.45" cy="80.5" r="3.5" fill="#2563eb"/>
+                  <text x="228" y="79" font-size="10.5" font-family="serif" fill="#2563eb">P<tspan dy="2" font-size="8">a</tspan><tspan dy="-2"> (154,9; 75)</tspan></text>
+                  <circle cx="92.55" cy="155.5" r="3.5" fill="#2563eb"/>
+                  <text x="10" y="168" font-size="10.5" font-family="serif" fill="#2563eb">P<tspan dy="2" font-size="8">b</tspan><tspan dy="-2"> (−104,9; −75)</tspan></text>
+                  <circle cx="157.5" cy="43" r="3.5" fill="#dc2626"/>
+                  <text x="163" y="40" font-size="10.5" fill="#dc2626" font-weight="600">(25; 150)</text>
+                  <circle cx="157.5" cy="193" r="3.5" fill="#dc2626"/>
+                  <text x="163" y="205" font-size="10.5" fill="#dc2626" font-weight="600">(25; −150)</text>
+                  <text x="56" y="133" font-size="10.5" font-family="serif">−125</text>
+                  <text x="235" y="133" font-size="10.5" font-family="serif">175</text>
+                </svg>
+                <figcaption>Círculos de Mohr ($\text{N/mm}^2$)</figcaption>
+              </figure>
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 320 230" width="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano de tau máxima y vector t respecto a a, b, c">
+                  <defs>
+                    <marker id="arr-k11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker>
+                    <marker id="arr-b11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+                    <marker id="arr-g11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+                    <marker id="arr-r11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+                  </defs>
+                  <!-- Origen (130, 145) -->
+                  <line x1="60" y1="145" x2="235" y2="145" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-k11)"/>
+                  <text x="240" y="149" font-size="11" font-family="serif">a (0°)</text>
+                  <line x1="130" y1="200" x2="130" y2="35" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-k11)"/>
+                  <text x="115" y="25" font-size="11" font-family="serif">b (90°)</text>
+                  <!-- Bisectriz c (45°) -->
+                  <line x1="130" y1="145" x2="210" y2="65" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+                  <text x="213" y="62" font-size="10.5" font-family="serif" fill="#475569">c (45°)</text>
+                  <!-- Dirección principal I (15°) -->
+                  <line x1="130" y1="145" x2="218" y2="121.4" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-g11)"/>
+                  <text x="223" y="121" font-size="10.5" fill="#16a34a" font-weight="600">I (15°)</text>
+                  <!-- Plano de tau_max (normal a 60°, plano a -30°) -->
+                  <line x1="82" y1="117" x2="178" y2="173" stroke="#0f172a" stroke-width="2.2"/>
+                  <!-- Normal n (60°) -->
+                  <line x1="130" y1="145" x2="167.5" y2="80" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b11)"/>
+                  <text x="150" y="70" font-size="10.5" fill="#2563eb" font-weight="600">n (60°)</text>
+                  <!-- Vector t (sigma=25, tau=150) -->
+                  <line x1="130" y1="145" x2="205" y2="168" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-r11)"/>
+                  <text x="198" y="184" font-size="10.5" fill="#dc2626" font-weight="600">t (σ=25, τ=150)</text>
+                </svg>
+                <figcaption>Plano de $\tau_{\text{màx}}$ y vector $\vec{t}$ respecto a $a, b, c$</figcaption>
+              </figure>
+            </div>
+
+            <div class="final-answer">
+              $g_a = g_b = 464{,}29\cdot 10^{-6}$ &nbsp;|&nbsp; $\sigma_a=+154{,}90,\ \sigma_b=-104{,}90,\ |\tau|=75\ \text{N/mm}^2$ &nbsp;|&nbsp; $\sigma(\tau_{\text{màx}})=25,\ |\tau_{\text{màx}}|=150\ \text{N/mm}^2$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En una roseta rectangular $0^\circ\text{-}45^\circ\text{-}90^\circ$ pegada en una superficie libre, tres galgas bastan para reconstruir completamente el estado plano de deformaciones $(\varepsilon_a, \varepsilon_b, \varepsilon_{ab})$ y, vía Hooke 2D, las tensiones principales $\sigma_I = +175\ \text{N/mm}^2$, $\sigma_{III} = -125\ \text{N/mm}^2$.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ENTREGABLE 12 ==================== -->
+      <section id="entr-12" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Entregable 12</span>
+          <h3>Activitat 5.1b — Deformació plana: Mur de contenció (Examen 23.01.07 / Prob 19 llibre)</h3>
+          <span class="problem-points">Problema 2 · 90 min · 10 punts</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>MECÀNICA DE MEDIS CONTINUS · PROBLEMA 2 · 23.01.07</strong> (Permutació 1 · Temps 90 min · Punts 10 · Pes: 1 · Límit 2 setmanes)</p>
+          <p>S'analitza el <span class="cat-term">mur de contenció</span> esquematitzat amb el mètode dels elements finits, admetent comportament elàstic, lineal i isòtrop del material, i suposant nul·la la dilatació longitudinal del mur (<span class="cat-term">deformació plana</span>).</p>
+          <p>Sobre la línia de contacte del mur amb el terreny s'aplica una força de superfície $\vec{f}$, sempre normal a la superfície exterior i proporcional a la profunditat, de valor $0{,}05$ i $0{,}1\ \text{N/mm}^2$ en els punts <strong>b</strong> i <strong>c</strong> respectivament. S'adjunta el mapa de tensions $\sigma_{33}$ perpendiculars al pla 1-2 amb els valors numèrics corresponents als punts <strong>a, b, c i d</strong>.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:flex-start; justify-content:center; margin:14px 0;">
+            <figure style="margin:0; text-align:center;">
+              <img src="img/t5_act51b_muro_mef.png" alt="Mapa MEF de tensiones sigma 33 en el muro de contención con detalles de los puntos c y d" style="max-width: 245px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+              <figcaption>Figura 12.1 — Mapa MEF de $\sigma_{33}$ ($\text{N/mm}^2$).</figcaption>
+            </figure>
+            <figure style="margin:0; text-align:center;">
+              <img src="img/t5_act51b_muro_cargas.png" alt="Esquema de cargas del terreno y ejes 1, 2, 3 en el muro de contención" style="max-width: 310px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+              <figcaption>Figura 12.2 — Empuje del terreno y sistema de referencia $(1, 2, 3)$.</figcaption>
+            </figure>
+          </div>
+          <p><strong>Datos del material y lecturas MEF de $\sigma_{33}$:</strong> $E = 20\,000\ \text{N/mm}^2$, $\nu = 0{,}2$. La superfície exterior en els punts <em>c</em> i <em>d</em> forma $45^\circ$ amb els eixos 1 i 2.</p>
+          <ul>
+            <li>Punt <em>a</em>: $|\vec{f}_a| = 0\ \text{N/mm}^2$, $\sigma_{33}^a = 0\ \text{N/mm}^2$.</li>
+            <li>Punt <em>b</em>: $|\vec{f}_b| = 0{,}05\ \text{N/mm}^2$, $\sigma_{33}^b = 0{,}41\ \text{N/mm}^2$.</li>
+            <li>Punt <em>c</em>: $|\vec{f}_c| = 0{,}1\ \text{N/mm}^2$, $\sigma_{33}^c = 6{,}4\ \text{N/mm}^2$.</li>
+            <li>Punt <em>d</em>: $|\vec{f}_d| = 0\ \text{N/mm}^2$, $\sigma_{33}^d = -9{,}6\ \text{N/mm}^2$.</li>
+          </ul>
+          <p>Es demana, per als punts <strong>a, b, c i d</strong>:</p>
+          <ol>
+            <li>Raonar quines són les direccions i les tensions principals.</li>
+            <li>Expressar els tensors tensió en les respectives direccions principals.</li>
+            <li>Explicar el significat físic de les seves components i dibuixar-les sobre els quatre punts.</li>
+            <li>Expressar els tensors tensió en les direccions 1-2-3.</li>
+            <li>Explicar el significat físic de les seves components i dibuixar-les sobre els quatre punts.</li>
+            <li>Determinar les tensions tangencials màximes i dibuixar-les (en direcció i sentit) sobre els plans on actuen (en cadascun dels quatre punts).</li>
+            <li>Per al punt <strong>c</strong>, dibuixar els cercles de Mohr i identificar-hi els vectors tensió associats als eixos 1-2-3.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Deformación plana ($\varepsilon_{33} = 0$) + condición de contorno puramente normal ($\tau_{\text{contorno}} = 0$).</p>
+
+            <h4>A) Fundamento teórico</h4>
+            <div class="eq-card">
+              $$\text{1) Contorno normal: } \vec{f} = [\boldsymbol{\sigma}]\vec{n} = -p\,\vec{n} \implies \vec{n} \text{ es dirección principal con } \sigma_n = -|\vec{f}|$$
+              $$\text{2) Deformación plana } (\varepsilon_{33} = 0): \quad \sigma_{33} = \nu(\sigma_{1^*} + \sigma_{2^*}) = \nu(\sigma_n + \sigma_t) \implies \sigma_t = \frac{\sigma_{33}}{\nu} - \sigma_n = 5\sigma_{33} - \sigma_n$$
+            </div>
+            <p>Por tanto, en los cuatro puntos las tres direcciones principales son: (i) la <strong>normal exterior $\vec{n}$</strong> ($\sigma_n = -|\vec{f}|$), (ii) la <strong>tangente al contorno</strong> ($\sigma_t = 5\sigma_{33} - \sigma_n$) y (iii) el <strong>eje longitudinal $3$</strong> ($\sigma_{3^*} = \sigma_{33}$).</p>
+
+            <h4>B) Apartados 1 y 2 — Direcciones, tensiones principales y tensor $[\boldsymbol{\sigma}]_{I,II,III}$</h4>
+            <ul>
+              <li><strong>Punto <em>a</em></strong> (coronación, $\vec{n}_a = \{-1, 0, 0\}^T$, $|\vec{f}_a|=0$, $\sigma_{33}^a=0$):
+                $\sigma_I = \sigma_{II} = \sigma_{III} = \mathbf{0\ \text{N/mm}^2}$, $[\boldsymbol{\sigma}]_{I,II,III}^a = [0]$ (cualquier terna ortogonal es principal).</li>
+              <li><strong>Punto <em>b</em></strong> ($\vec{n}_b = \{-1, 0, 0\}^T \parallel 1$, tangente $\parallel 2$):
+                $\sigma_n = \sigma_{11} = -0{,}05\ \text{N/mm}^2$, $\sigma_{33} = +0{,}41\ \text{N/mm}^2$, $\sigma_t = \sigma_{22} = 5(0{,}41) - (-0{,}05) = \mathbf{+2{,}10\ \text{N/mm}^2}$.
+                Ordenación ($I \equiv 2$, $II \equiv 3$, $III \equiv 1$):
+                <div class="eq-card">$$[\boldsymbol{\sigma}]_{I,II,III}^b = \begin{bmatrix} 2{,}10 & 0 & 0 \\ 0 & 0{,}41 & 0 \\ 0 & 0 & -0{,}05 \end{bmatrix}\ \text{N/mm}^2.$$</div>
+              </li>
+              <li><strong>Punto <em>c</em></strong> (acuerdo inferior izquierdo a $45^\circ$, $\vec{n}_c = \{-\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\}^T$ a $135^\circ$, tangente $\vec{t}_c = \{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\}^T$ a $45^\circ$):
+                $\sigma_n = -0{,}10\ \text{N/mm}^2$, $\sigma_{33} = +6{,}40\ \text{N/mm}^2$, $\sigma_t = 5(6{,}40) - (-0{,}10) = \mathbf{+32{,}10\ \text{N/mm}^2}$.
+                Ordenación ($I \equiv \text{tangente } 45^\circ$, $II \equiv 3$, $III \equiv \vec{n}_c \text{ a } 135^\circ$):
+                <div class="eq-card">$$[\boldsymbol{\sigma}]_{I,II,III}^c = \begin{bmatrix} 32{,}10 & 0 & 0 \\ 0 & 6{,}40 & 0 \\ 0 & 0 & -0{,}10 \end{bmatrix}\ \text{N/mm}^2.$$</div>
+              </li>
+              <li><strong>Punto <em>d</em></strong> (acuerdo inferior derecho libre a $45^\circ$, $\vec{n}_d = \{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\}^T$ a $45^\circ$, tangente a $135^\circ$):
+                $\sigma_n = 0\ \text{N/mm}^2$, $\sigma_{33} = -9{,}60\ \text{N/mm}^2$, $\sigma_t = 5(-9{,}60) - 0 = \mathbf{-48{,}00\ \text{N/mm}^2}$.
+                Ordenación ($I \equiv \vec{n}_d \text{ a } 45^\circ$, $II \equiv 3$, $III \equiv \text{tangente } 135^\circ$):
+                <div class="eq-card">$$[\boldsymbol{\sigma}]_{I,II,III}^d = \begin{bmatrix} 0 & 0 & 0 \\ 0 & -9{,}60 & 0 \\ 0 & 0 & -48{,}00 \end{bmatrix}\ \text{N/mm}^2.$$</div>
+              </li>
+            </ul>
+
+            <h4>Apartado 3 — Significado físico de las componentes principales</h4>
+            <p>El muro trabaja como una <strong>ménsula vertical empotrada en su base</strong> sometida al empuje horizontal del terreno hacia $+1$: el paramento izquierdo ($b$ y garganta $c$) sufre tracción flexional tangente al contorno ($+2{,}10$ y $+32{,}10\ \text{N/mm}^2$); el paramento derecho ($d$, pie comprimido) sufre fuerte compresión tangente ($-48{,}00\ \text{N/mm}^2$); y $\sigma_{33}$ aparece por efecto Poisson ($\varepsilon_{33} = 0$): tracción en $b, c$ y compresión en $d$.</p>
+
+            <h4>Apartados 4 y 5 — Tensores tensión en la base $(1, 2, 3)$ y significado físico</h4>
+            <ul>
+              <li>En <em>a</em> y <em>b</em>, los ejes $(1, 2, 3)$ ya son principales:
+                <div class="eq-card">$$[\boldsymbol{\sigma}]_{1,2,3}^a = [0], \qquad [\boldsymbol{\sigma}]_{1,2,3}^b = \begin{bmatrix} -0{,}05 & 0 & 0 \\ 0 & 2{,}10 & 0 \\ 0 & 0 & 0{,}41 \end{bmatrix}\ \text{N/mm}^2.$$</div>
+              </li>
+              <li>En <em>c</em> ($I$ a $+45^\circ$, $III$ a $135^\circ$): $C_c = \frac{32{,}10 - 0{,}10}{2} = \mathbf{16{,}00\ \text{N/mm}^2}$, $R_c = \frac{32{,}10 + 0{,}10}{2} = \mathbf{16{,}10\ \text{N/mm}^2}$. Como los ejes $1, 2$ están a $\pm 45^\circ$ de $(I, III)$:
+                <div class="eq-card">$$[\boldsymbol{\sigma}]_{1,2,3}^c = \begin{bmatrix} 16{,}00 & 16{,}10 & 0 \\ 16{,}10 & 16{,}00 & 0 \\ 0 & 0 & 6{,}40 \end{bmatrix}\ \text{N/mm}^2.$$</div>
+              </li>
+              <li>En <em>d</em> ($I$ a $+45^\circ$, $III$ a $135^\circ$): $C_d = \frac{0 - 48{,}00}{2} = \mathbf{-24{,}00\ \text{N/mm}^2}$, $R_d = \mathbf{24{,}00\ \text{N/mm}^2}$:
+                <div class="eq-card">$$[\boldsymbol{\sigma}]_{1,2,3}^d = \begin{bmatrix} -24{,}00 & 24{,}00 & 0 \\ 24{,}00 & -24{,}00 & 0 \\ 0 & 0 & -9{,}60 \end{bmatrix}\ \text{N/mm}^2.$$</div>
+              </li>
+            </ul>
+            <p><em>Significado físico en 1-2-3:</em> en $c$ y $d$, al estar el contorno inclinado a $45^\circ$, los planos horizontal ($2$) y vertical ($1$) coinciden con los planos de máxima tensión tangencial ($\sigma_{11} = \sigma_{22} = C$ y $\sigma_{12} = +R$).</p>
+
+            <h4>Apartado 6 — Tensiones tangenciales máximas y planos en que actúan</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Punt</th>
+                  <th>$|\tau_{\text{màx}}| = \frac{\sigma_I - \sigma_{III}}{2}$ ($\text{N/mm}^2$)</th>
+                  <th>Tensión normal $\sigma = C$</th>
+                  <th>Planos donde actúa en $(1, 2)$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Punt a</strong></td><td>$0$</td><td>$0$</td><td>Nula en todo plano</td></tr>
+                <tr><td><strong>Punt b</strong></td><td>$\frac{2{,}10 - (-0{,}05)}{2} = \mathbf{1{,}075}$</td><td>$+1{,}025\ \text{N/mm}^2$</td><td>Planos a $\pm 45^\circ$ de los ejes 1 y 2</td></tr>
+                <tr><td><strong>Punt c</strong></td><td>$\frac{32{,}10 - (-0{,}10)}{2} = \mathbf{16{,}10}$</td><td>$+16{,}00\ \text{N/mm}^2$</td><td><strong>Planos coordenados 1 y 2</strong> ($0^\circ$ y $90^\circ$)</td></tr>
+                <tr><td><strong>Punt d</strong></td><td>$\frac{0 - (-48{,}00)}{2} = \mathbf{24{,}00}$</td><td>$-24{,}00\ \text{N/mm}^2$</td><td><strong>Planos coordenados 1 y 2</strong> ($0^\circ$ y $90^\circ$)</td></tr>
+              </tbody>
+            </table>
+
+            <h4>Apartado 7 — Círculos de Mohr en el punto <em>c</em> y vectores tensión 1-2-3</h4>
+            <p>Columnas de $[\boldsymbol{\sigma}]_{1,2,3}^c$: $\vec{t}_1 = \{16{,}00,\, 16{,}10,\, 0\}^T$, $\vec{t}_2 = \{16{,}10,\, 16{,}00,\, 0\}^T$, $\vec{t}_3 = \{0,\, 0,\, 6{,}40\}^T\ \text{N/mm}^2$. En Mohr: $P_1 = (16{,}00, +16{,}10)$ en la cima del círculo mayor, $P_2 = (16{,}00, -16{,}10)$ en el fondo y $P_3 = (6{,}40, 0)$ sobre el eje horizontal.</p>
+
+            <div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:center; align-items:center; margin:16px 0;">
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 300 220" width="285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculos de Mohr en el punto c">
+                  <!-- Origen (48, 112), escala: 32.1 -> 175 px (~5.4 px por N/mm2) -->
+                  <line x1="20" y1="112" x2="265" y2="112" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="265,112 257,108 257,116" fill="#0f172a"/>
+                  <text x="272" y="116" font-size="12" font-family="serif">σ</text>
+                  <line x1="48" y1="205" x2="48" y2="20" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="48,20 44,28 52,28" fill="#0f172a"/>
+                  <text x="55" y="25" font-size="12" font-family="serif">τ</text>
+                  <!-- Círculo exterior: -0.1 (47.5) a 32.1 (221.3) -> cx=134.4, r=86.9 -->
+                  <circle cx="134.4" cy="112" r="86.9" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                  <!-- Círculo -0.1 a 6.4 (82.6) -> cx=65.0, r=17.6 -->
+                  <circle cx="65.0" cy="112" r="17.6" fill="none" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,2"/>
+                  <!-- Círculo 6.4 a 32.1 -> cx=151.9, r=69.4 -->
+                  <circle cx="151.9" cy="112" r="69.4" fill="none" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,2"/>
+                  <!-- P1 (16.0, +16.1) -> (134.4, 25.1), P2 -> (134.4, 198.9), P3 -> (82.6, 112) -->
+                  <circle cx="134.4" cy="25.1" r="3.5" fill="#dc2626"/>
+                  <text x="140" y="22" font-size="10.5" fill="#dc2626" font-weight="600">P₁ (16,0; +16,1) ≡ τ_màx</text>
+                  <circle cx="134.4" cy="198.9" r="3.5" fill="#2563eb"/>
+                  <text x="140" y="207" font-size="10.5" fill="#2563eb" font-weight="600">P₂ (16,0; −16,1)</text>
+                  <circle cx="82.6" cy="112" r="3.5" fill="#16a34a"/>
+                  <text x="64" y="130" font-size="10" fill="#16a34a" font-weight="600">P₃ (6,4; 0)</text>
+                  <text x="15" y="128" font-size="10" font-family="serif">−0,1</text>
+                  <text x="224" y="128" font-size="10" font-family="serif">32,1</text>
+                </svg>
+                <figcaption>7. Círculos de Mohr en <em>c</em> ($\text{N/mm}^2$)</figcaption>
+              </figure>
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 340 220" width="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estados tensionales en los puntos c, d y b">
+                  <defs>
+                    <marker id="arr-g12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+                    <marker id="arr-a12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+                    <marker id="arr-b12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+                    <marker id="arr-r12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+                  </defs>
+                  <!-- Punt c -->
+                  <rect x="42" y="55" width="44" height="44" fill="#fef9c3" stroke="#0f172a" stroke-width="1.5"/>
+                  <line x1="86" y1="77" x2="108" y2="77" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-g12)"/>
+                  <text x="111" y="81" font-size="9.5" fill="#16a34a">16,0</text>
+                  <line x1="64" y1="55" x2="64" y2="33" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-g12)"/>
+                  <text x="64" y="27" text-anchor="middle" font-size="9.5" fill="#16a34a">16,0</text>
+                  <line x1="36" y1="94" x2="36" y2="60" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr-a12)"/>
+                  <text x="10" y="79" font-size="9.5" fill="#d97706">16,1</text>
+                  <text x="64" y="116" text-anchor="middle" font-size="10.5" font-weight="600">Punt c</text>
+                  <!-- Punt d -->
+                  <rect x="210" y="55" width="44" height="44" fill="#dbeafe" stroke="#0f172a" stroke-width="1.5"/>
+                  <line x1="278" y1="77" x2="255" y2="77" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-b12)"/>
+                  <text x="282" y="81" font-size="9.5" fill="#2563eb">−24</text>
+                  <line x1="232" y1="30" x2="232" y2="54" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-b12)"/>
+                  <text x="232" y="25" text-anchor="middle" font-size="9.5" fill="#2563eb">−24</text>
+                  <line x1="260" y1="94" x2="260" y2="60" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr-a12)"/>
+                  <text x="264" y="64" font-size="9.5" fill="#d97706">24</text>
+                  <text x="232" y="116" text-anchor="middle" font-size="10.5" font-weight="600">Punt d</text>
+                  <!-- Punt b -->
+                  <rect x="128" y="150" width="44" height="44" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.5"/>
+                  <line x1="150" y1="150" x2="150" y2="128" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-g12)"/>
+                  <text x="150" y="122" text-anchor="middle" font-size="9.5" fill="#16a34a">σ_I = 2,10</text>
+                  <line x1="104" y1="172" x2="127" y2="172" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-b12)"/>
+                  <text x="72" y="175" font-size="9.5" fill="#2563eb">−0,05</text>
+                  <line x1="128" y1="194" x2="172" y2="150" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <text x="180" y="175" font-size="9.5" fill="#dc2626">τ_màx = 1,075 (45°)</text>
+                  <text x="150" y="212" text-anchor="middle" font-size="10.5" font-weight="600">Punt b</text>
+                </svg>
+                <figcaption>Componentes en <em>c</em>, <em>d</em> y <em>b</em> ($\text{N/mm}^2$)</figcaption>
+              </figure>
+            </div>
+
+            <div class="final-answer">
+              Punt <em>a</em>: $[0]$ &nbsp;|&nbsp; Punt <em>b</em>: $|\tau_{\text{màx}}|=1{,}075$ &nbsp;|&nbsp; Punt <em>c</em>: $|\tau_{\text{màx}}|=16{,}10$ &nbsp;|&nbsp; Punt <em>d</em>: $|\tau_{\text{màx}}|=24{,}00\ \text{N/mm}^2$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En deformación plana, un mapa MEF de la tensión normal longitudinal $\sigma_{33}$ junto con la presión conocida en el contorno permite determinar de forma exacta todas las componentes del tensor tensión en cualquier punto de la frontera exterior sin necesidad de mapas adicionales.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ENTREGABLE 13 ==================== -->
+      <section id="entr-13" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Entregable 13</span>
+          <h3>Activitat 5.2' — Bloque prismático en cavidad rígida (Examen 13.06.01)</h3>
+          <span class="problem-points">Problema 2 · 45 min · 10 punts</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>MECÀNICA DELS MEDIS CONTINUS · PROBLEMA 2 · 13.06.01</strong> (Permutació 1 · Temps 45 min · Punts 10 · Pes: 1 · Límit 3 setmanes)</p>
+          <p>El bloque de la figura, cuya $h = 10\ \text{cm}$, está incluido dentro de una cavidad de otro material, que puede considerarse infinitamente rígido, en el que ajusta perfectamente. Sobre la cara 1 del bloque se aplica una presión vertical uniforme de $10\ \text{N/mm}^2$. Se observa que dicha cara desciende $1\ \text{mm}$. Las otras cuatro caras tienen limitados sus desplazamientos por las paredes del hueco. Suponer un comportamiento elástico lineal del bloque, despreciar el rozamiento entre el bloque y las paredes y suponer un coeficiente de Poisson $\nu = 0{,}35$.</p>
+          <figure style="margin: 14px auto; text-align: center;">
+            <img src="img/t5_act52_cavidad.png" alt="Bloque prismático de base triangular (30° y 60°) confinado en cavidad rígida" style="max-width: 480px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+            <figcaption>Figura 13.1 — Base triangular ($30^\circ\text{-}60^\circ$) y prisma de altura $h = 10\ \text{cm}$ confinado en la cavidad rígida.</figcaption>
+          </figure>
+          <p>Hallar:</p>
+          <ol type="a">
+            <li>Módulo de Elasticidad $E$ del bloque.</li>
+            <li>Las fuerzas de superficie que se ejercen sobre las caras del bloque.</li>
+            <li>Si el coeficiente de Poisson $\nu = 0{,}5$, ¿cuánto descenderá el bloque?</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Estado edométrico 3D ($\varepsilon_{11} = \varepsilon_{22} = \varepsilon_{12} = 0$), ley de Hooke generalizada y fórmula de Cauchy $\vec{f}^{(k)} = [\boldsymbol{\sigma}]\vec{n}^{(k)}$.</p>
+
+            <h4>A) Datos, condiciones de contorno y confinamiento total</h4>
+            <ul>
+              <li><strong>Cara 1</strong> (superior, $x_3 = h = 100\ \text{mm}$): $\vec{n}^{(1)} = \{0, 0, 1\}^T$, $\vec{f}^{(1)} = \{0, 0, -10\}^T\ \text{N/mm}^2$, $\Delta h = -1\ \text{mm}$.</li>
+              <li><strong>Cara 5</strong> (inferior, $x_3 = 0$): $\vec{n}^{(5)} = \{0, 0, -1\}^T$, pared rígida lisa ($u_3 = 0$).</li>
+              <li><strong>Cara 2</strong> ($x_2 = 0$): $\vec{n}^{(2)} = \{0, -1, 0\}^T$, pared rígida lisa ($u_2 = 0$).</li>
+              <li><strong>Cara 3</strong> ($x_1 = 0$): $\vec{n}^{(3)} = \{-1, 0, 0\}^T$, pared rígida lisa ($u_1 = 0$).</li>
+              <li><strong>Cara 4</strong> (hipotenusa, $30^\circ$ con eje 2 y $60^\circ$ con eje 1): $\vec{n}^{(4)} = \{\cos 30^\circ, \sin 30^\circ, 0\}^T = \{\frac{\sqrt{3}}{2}, \frac{1}{2}, 0\}^T$, pared rígida lisa ($\vec{u}\cdot\vec{n}^{(4)} = 0$).</li>
+            </ul>
+            <p>Al estar encerrada la sección triangular por tres paredes rígidas no paralelas, la única deformación compatible en el plano $1\text{-}2$ es idénticamente nula ($\varepsilon_{11} = \varepsilon_{22} = \varepsilon_{12} = 0$), y sin rozamiento ($\sigma_{13} = \sigma_{23} = 0$):</p>
+            <div class="eq-card">$$\varepsilon_{33} = \frac{\Delta h}{h} = \frac{-1\ \text{mm}}{100\ \text{mm}} = \mathbf{-0{,}01 = -10^{-2}}.$$</div>
+
+            <h4>B) Apartado a) — Módulo de elasticidad $E$ del bloque</h4>
+            <div class="eq-card">
+              $$\varepsilon_{11} = \frac{1}{E}[\sigma_{11} - \nu(\sigma_{22}+\sigma_{33})] = 0, \quad \varepsilon_{22} = \frac{1}{E}[\sigma_{22} - \nu(\sigma_{11}+\sigma_{33})] = 0 \implies \sigma_{11} = \sigma_{22} = \frac{\nu}{1-\nu}\sigma_{33}$$
+              $$\varepsilon_{33} = \frac{1}{E}(\sigma_{33} - 2\nu\sigma_{11}) = \frac{\sigma_{33}}{E}\left(1 - \frac{2\nu^2}{1-\nu}\right) = \frac{\sigma_{33}}{E}\cdot\frac{(1+\nu)(1-2\nu)}{1-\nu}$$
+            </div>
+            <p>Sustituyendo $\sigma_{33} = -10\ \text{N/mm}^2$, $\varepsilon_{33} = -0{,}01$ y $\nu = 0{,}35$:</p>
+            <div class="eq-card">$$E = \frac{\sigma_{33}}{\varepsilon_{33}}\cdot\frac{(1+\nu)(1-2\nu)}{1-\nu} = \frac{-10}{-0{,}01}\cdot\frac{1{,}35 \times 0{,}30}{0{,}65} = 1000\cdot\frac{0{,}405}{0{,}65} \approx \mathbf{623{,}08\ \text{N/mm}^2}.$$</div>
+
+            <h4>Apartado b) — Fuerzas de superficie sobre las cinco caras del bloque</h4>
+            <div class="eq-card">
+              $$\sigma_{11} = \sigma_{22} = \frac{\nu}{1-\nu}\sigma_{33} = \frac{0{,}35}{0{,}65}(-10) = -\frac{70}{13} \approx \mathbf{-5{,}385\ \text{N/mm}^2}, \qquad [\boldsymbol{\sigma}]_{1,2,3} = \begin{bmatrix} -5{,}385 & 0 & 0 \\ 0 & -5{,}385 & 0 \\ 0 & 0 & -10{,}00 \end{bmatrix}\ \text{N/mm}^2.$$
+            </div>
+            <p>El estado es hidrostático en el plano horizontal $1\text{-}2$, luego <strong>cualquier plano vertical</strong> (incluida la cara inclinada 4) soporta exactamente $-5{,}385\ \text{N/mm}^2$ y cortante nulo:</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Cara</th>
+                  <th>Normal exterior $\vec{n}^{(k)}$</th>
+                  <th>Vector $\vec{f}^{(k)} = [\boldsymbol{\sigma}]\vec{n}^{(k)}$ ($\text{N/mm}^2$)</th>
+                  <th>Componentes intrínsecas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Cara 1 (superior)</strong></td><td>$\{0,\, 0,\, 1\}^T$</td><td>$\{0,\, 0,\, -10{,}00\}^T$</td><td>$\sigma = -10{,}00\ \text{N/mm}^2,\ \tau = 0$</td></tr>
+                <tr><td><strong>Cara 5 (inferior)</strong></td><td>$\{0,\, 0,\, -1\}^T$</td><td>$\{0,\, 0,\, +10{,}00\}^T$</td><td>$\sigma = -10{,}00\ \text{N/mm}^2,\ \tau = 0$</td></tr>
+                <tr><td><strong>Cara 2 ($x_2 = 0$)</strong></td><td>$\{0,\, -1,\, 0\}^T$</td><td>$\{0,\, +5{,}385,\, 0\}^T$</td><td>$\sigma = -5{,}385\ \text{N/mm}^2,\ \tau = 0$</td></tr>
+                <tr><td><strong>Cara 3 ($x_1 = 0$)</strong></td><td>$\{-1,\, 0,\, 0\}^T$</td><td>$\{+5{,}385,\, 0,\, 0\}^T$</td><td>$\sigma = -5{,}385\ \text{N/mm}^2,\ \tau = 0$</td></tr>
+                <tr><td><strong>Cara 4 (inclinada)</strong></td><td>$\{\frac{\sqrt{3}}{2},\, \frac{1}{2},\, 0\}^T$</td><td>$\{-4{,}663,\, -2{,}692,\, 0\}^T$</td><td>$\sigma = -5{,}385\ \text{N/mm}^2,\ \tau = 0$</td></tr>
+              </tbody>
+            </table>
+
+            <h4>Apartado c) — ¿Cuánto descenderá el bloque si $\nu = 0{,}5$?</h4>
+            <p>Si $\nu = 0{,}5$, el material es <strong>elásticamente incompresible</strong> ($e = \operatorname{tr}[\boldsymbol{\varepsilon}] = \frac{1-2\nu}{E}\operatorname{tr}[\boldsymbol{\sigma}] = 0$). Como las paredes rígidas impiden toda deformación lateral ($\varepsilon_{11} = \varepsilon_{22} = 0$):</p>
+            <div class="eq-card">$$e = \varepsilon_{11} + \varepsilon_{22} + \varepsilon_{33} = 0 + 0 + \varepsilon_{33} = 0 \implies \varepsilon_{33} = 0 \implies \mathbf{\Delta h = 0\ \text{mm}}.$$</div>
+            <p><em>Comprobación:</em> para $\nu = 0{,}5$, $\sigma_{11} = \sigma_{22} = \frac{0{,}5}{0{,}5}\sigma_{33} = -10\ \text{N/mm}^2$ (estado hidrostático puro) y $\varepsilon_{33} = \frac{\sigma_{33}}{E}\frac{1{,}5 \times 0}{0{,}5} = 0$.</p>
+
+            <div class="final-answer">
+              $E \approx 623{,}08\ \text{N/mm}^2$ &nbsp;|&nbsp; $\sigma_{11}=\sigma_{22}=-5{,}385\ \text{N/mm}^2$ &nbsp;|&nbsp; $\Delta h(\nu = 0{,}5) = 0\ \text{mm}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En compresión confinada (ensayo edométrico), la rigidez aparente $E_{\text{oed}} = E\frac{1-\nu}{(1+\nu)(1-2\nu)}$ es mayor que $E$ y tiende a infinito cuando $\nu \to 0{,}5$ (límite incompresible), donde la presión se transmite íntegramente como presión hidrostática hacia todas las paredes rígidas.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ENTREGABLE 14 ==================== -->
+      <section id="entr-14" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Entregable 14</span>
+          <h3>Activitat 5.9 — Element finit 2D de 4 nodes (Examen 11.06.08)</h3>
+          <span class="problem-points">Problema 1 · 11.06.08 · Límit 3 setmanes</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong># Activitat 5.9 : Examen ## Entregable 14 (límit 3 setmanes) — Problema 1 (11.06.08)</strong></p>
+          <p><strong>a) Mapa de tensions equivalents de von Mises ($\text{N/mm}^2$), i valors extrems:</strong></p>
+          <figure style="margin: 14px auto; text-align: center;">
+            <img src="img/t5_act59_gancho_mef.png" alt="Mapa MEF de tensiones equivalentes de von Mises SEQV NOAVG y detalle del elemento i-j-k-l" style="max-width: 640px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+            <figcaption>Figura 14.1 — Mapa MEF de von Mises (`SEQV (NOAVG)`, `SMN = .037988`, `SMX = 71.185 N/mm²`) y detalle del elemento <em>i-j-k-l</em>.</figcaption>
+          </figure>
+          <p><strong>b) Coordenades nodals i vectors desplaçament dels nodes <em>i-j-k-l</em> (tot en mm):</strong></p>
+          <table>
+            <thead>
+              <tr><th>NODE</th><th>$X_1$</th><th>$X_2$</th><th>$u_1$</th><th>$u_2$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><em>i</em></td><td>$0{,}0000$</td><td>$0{,}0000$</td><td>$0{,}000000$</td><td>$0{,}000000$</td></tr>
+              <tr><td><em>j</em></td><td>$5{,}0000$</td><td>$0{,}0000$</td><td>$-0{,}000800$</td><td>$0{,}000400$</td></tr>
+              <tr><td><em>k</em></td><td>$5{,}0000$</td><td>$5{,}0000$</td><td>$-0{,}001500$</td><td>$0{,}000750$</td></tr>
+              <tr><td><em>l</em></td><td>$0{,}0000$</td><td>$5{,}0000$</td><td>$0{,}000000$</td><td>$0{,}000350$</td></tr>
+            </tbody>
+          </table>
+          <p><strong>c) Resultats elementals de deformació (element <em>i-j-k-l</em>), al node <em>j</em>:</strong></p>
+          <p>$\varepsilon_{11} = -160\cdot 10^{-6}$, $\varepsilon_{22} = 70\cdot 10^{-6}$, $\varepsilon_{33} = 10\cdot 10^{-6}$, $\varepsilon_{12} = -30\cdot 10^{-6}$, $\varepsilon_{23} = \varepsilon_{13} = 0{,}0$.</p>
+          <p><strong>d) Les funcions d'interpolació simplificades per a l'element sòlid 2D de 4 nodes són del tipus:</strong></p>
+          <div class="eq-card">$$\begin{cases} u_1 = A + BX_1 + CX_2 + DX_1X_2 \\ u_2 = E + FX_1 + GX_2 + HX_1X_2 \end{cases}$$</div>
+          <p><strong>e) Mòdul elàstic introduït per a caracteritzar el material és $E = 200\,000\ \text{MPa}$.</strong></p>
+          <p>A partir d'aquestes dades, es demana:</p>
+          <ol>
+            <li>Determinar l'expressió del camp de desplaçaments per a l'element <em>i-j-k-l</em>.</li>
+            <li>Determinar el vector rotació d'un punt genèric $p(X_1, X_2)$ de l'interior de l'element <em>i-j-k-l</em>. Quant val en <em>i</em>?</li>
+            <li>Enunciar el principi de superposició. Deduir la llei de Hooke en <strong>tensió plana</strong> a partir del cas uniaxial.</li>
+            <li>Sabent que la formulació de l'element finit correspon al cas de tensió plana, calcular el valor del coeficient de Poisson introduït per a caracteritzar el material.</li>
+            <li>Determinar el tensor deformació per a un punt genèric $p(X_1, X_2)$ de l'interior de l'element <em>i-j-k-l</em>. Quant val al centre de l'element? Calcular i dibuixar-hi les deformacions i direccions principals.</li>
+            <li>Calcular la tensió equivalent de von Mises <strong>al centre</strong> de l'element <em>i-j-k-l</em>.</li>
+            <li>Raonar i determinar la tensió de límit elàstic mínima necessària per a obtenir, per al conjunt de la peça, un coeficient de seguretat $\gamma_S = 1{,}5$ segons el criteri de von Mises. Representar-ho gràficament al pla de tensions principals (Haigh-Westergaard).</li>
+            <li>Descriure esquemàticament l'operativa que utilitza el mètode dels elements finits per a resoldre el problema elàstic.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Interpolación bilineal Q4 en MEF, cinemática infinitesimal ($[\boldsymbol{\varepsilon}], \vec{\omega}$), principio de superposición, ley de Hooke 2D y criterio de von Mises.</p>
+
+            <ol>
+              <li><strong>Expressió del camp de desplaçaments de l'element <em>i-j-k-l</em>:</strong>
+                <ul>
+                  <li>Para $u_1(X_1, X_2) = A + BX_1 + CX_2 + DX_1X_2$:
+                    <ul>
+                      <li>Nodo $i(0,0)$: $u_1 = 0 \implies \mathbf{A = 0}$.</li>
+                      <li>Nodo $l(0,5)$: $5C = 0 \implies \mathbf{C = 0}$.</li>
+                      <li>Nodo $j(5,0)$: $5B = -0{,}000800 \implies \mathbf{B = -160\cdot 10^{-6}}$.</li>
+                      <li>Nodo $k(5,5)$: $5B + 25D = -0{,}001500 \implies 25D = -0{,}000700 \implies \mathbf{D = -28\cdot 10^{-6}\ \text{mm}^{-1}}$.</li>
+                    </ul>
+                  </li>
+                  <li>Para $u_2(X_1, X_2) = E + FX_1 + GX_2 + HX_1X_2$:
+                    <ul>
+                      <li>Nodo $i(0,0)$: $u_2 = 0 \implies \mathbf{E = 0}$.</li>
+                      <li>Nodo $j(5,0)$: $5F = 0{,}000400 \implies \mathbf{F = +80\cdot 10^{-6}}$.</li>
+                      <li>Nodo $l(0,5)$: $5G = 0{,}000350 \implies \mathbf{G = +70\cdot 10^{-6}}$.</li>
+                      <li>Nodo $k(5,5)$: $5F + 5G + 25H = 0{,}000750 \implies \mathbf{H = 0}$.</li>
+                    </ul>
+                  </li>
+                </ul>
+                <div class="eq-card">
+                  $$\begin{cases} u_1(X_1, X_2) = (-160X_1 - 28X_1X_2)\cdot 10^{-6}\ \text{mm} \\ u_2(X_1, X_2) = (80X_1 + 70X_2)\cdot 10^{-6}\ \text{mm} \end{cases}$$
+                </div>
+              </li>
+              <li><strong>Vector rotació d'un punt genèric $p(X_1, X_2)$ i en el node <em>i</em>:</strong>
+                <div class="eq-card">
+                  $$\omega_3(X_1, X_2) = \frac{1}{2}\left(\frac{\partial u_2}{\partial X_1} - \frac{\partial u_1}{\partial X_2}\right) = \frac{1}{2}\big(80 - (-28X_1)\big)\cdot 10^{-6} = \mathbf{(40 + 14X_1)\cdot 10^{-6}\ \text{rad}}$$
+                  $$\vec{\omega}(X_1, X_2) = \begin{Bmatrix} 0 \\ 0 \\ 40 + 14X_1 \end{Bmatrix}\cdot 10^{-6}\ \text{rad}, \qquad \vec{\omega}_i = \begin{Bmatrix} 0 \\ 0 \\ 40\cdot 10^{-6} \end{Bmatrix}\ \text{rad}.$$
+                </div>
+              </li>
+              <li><strong>Principi de superposició i deducció de la llei de Hooke en tensió plana:</strong>
+                <p><strong>Principio de superposición:</strong> En un medio continuo elástico lineal bajo pequeñas deformaciones (linealidad física y geométrica), la respuesta producida por varias acciones simultáneas es igual a la suma algebraica de las respuestas que produciría cada acción por separado.</p>
+                <p>Superponiendo tres estados en tensión plana ($\sigma_{33} = \sigma_{13} = \sigma_{23} = 0$): (a) tracción uniaxial $\sigma_{11}$, (b) tracción uniaxial $\sigma_{22}$ y (c) cortante puro $\sigma_{12}$:</p>
+                <div class="eq-card">
+                  $$\varepsilon_{11} = \frac{1}{E}(\sigma_{11} - \nu\sigma_{22}), \quad \varepsilon_{22} = \frac{1}{E}(\sigma_{22} - \nu\sigma_{11}), \quad \varepsilon_{33} = -\frac{\nu}{E}(\sigma_{11} + \sigma_{22}), \quad \varepsilon_{12} = \frac{1+\nu}{E}\sigma_{12}.$$
+                </div>
+                Como $\sigma_{11} + \sigma_{22} = \frac{E}{1-\nu}(\varepsilon_{11} + \varepsilon_{22})$:
+                <div class="eq-card">$$\varepsilon_{33} = -\frac{\nu}{1-\nu}(\varepsilon_{11} + \varepsilon_{22}).$$</div>
+              </li>
+              <li><strong>Càlcul del coeficient de Poisson $\nu$:</strong> Con los datos del nodo <em>j</em> ($\varepsilon_{11}=-160\cdot 10^{-6}$, $\varepsilon_{22}=70\cdot 10^{-6}$, $\varepsilon_{33}=10\cdot 10^{-6}$):
+                <div class="eq-card">$$10 = -\frac{\nu}{1-\nu}(-160 + 70) = \frac{90\nu}{1-\nu} \implies 100\nu = 10 \implies \mathbf{\nu = 0{,}10}.$$</div>
+              </li>
+              <li><strong>Tensor deformació en $p(X_1, X_2)$ i al centre $c(2{,}5,\, 2{,}5)\ \text{mm}$:</strong>
+                Derivando el campo de desplazamientos y usando $\varepsilon_{33} = -\frac{1}{9}(\varepsilon_{11} + \varepsilon_{22})$:
+                <div class="eq-card">
+                  $$\begin{aligned}
+                  \varepsilon_{11}(X_1, X_2) &= (-160 - 28X_2)\cdot 10^{-6}, & \varepsilon_{22}(X_1, X_2) &= 70\cdot 10^{-6}, \\
+                  \varepsilon_{12}(X_1, X_2) &= (40 - 14X_1)\cdot 10^{-6}, & \varepsilon_{33}(X_1, X_2) &= \left(10 + \tfrac{28}{9}X_2\right)\cdot 10^{-6}.
+                  \end{aligned}$$
+                </div>
+                <em>Comprobación en el nodo $j(5,0)$:</em> $\varepsilon_{11}=-160\cdot 10^{-6}$, $\varepsilon_{22}=70\cdot 10^{-6}$, $\varepsilon_{33}=10\cdot 10^{-6}$, $\varepsilon_{12}=-30\cdot 10^{-6}$ (idéntico al enunciado).
+                En el centro $c(2{,}5,\, 2{,}5)\ \text{mm}$:
+                <div class="eq-card">
+                  $$[\boldsymbol{\varepsilon}]_{1,2,3}^{\text{centre}} = \begin{bmatrix} -230 & 5 & 0 \\ 5 & 70 & 0 \\ 0 & 0 & 17{,}78 \end{bmatrix}\cdot 10^{-6}.$$
+                </div>
+                En el plano $1\text{-}2$: $C_\varepsilon = -80\cdot 10^{-6}$, $R_\varepsilon = \sqrt{(-150)^2 + 5^2}\cdot 10^{-6} \approx 150{,}083\cdot 10^{-6}$. Ordenando con $\varepsilon_{3^*} = 17{,}78\cdot 10^{-6}$:
+                <div class="eq-card">
+                  $$\varepsilon_I = \mathbf{+70{,}08\cdot 10^{-6}}, \qquad \varepsilon_{II} = \mathbf{+17{,}78\cdot 10^{-6}}\text{ (eje 3)}, \qquad \varepsilon_{III} = \mathbf{-230{,}08\cdot 10^{-6}}.$$
+                </div>
+                Ángulo principal: $\tan 2\theta = \frac{2\varepsilon_{12}}{\varepsilon_{11}-\varepsilon_{22}} = \frac{10}{-300} = -\frac{1}{30} \implies 2\theta = -1{,}909^\circ \implies$ dirección $III$ a $\mathbf{-0{,}95^\circ}$ del eje $1$ y dirección $I$ a $\mathbf{+89{,}05^\circ}$ del eje $1$.
+              </li>
+              <li><strong>Tensió equivalent de von Mises al centre:</strong> Con $E = 200\,000\ \text{MPa}$ y $\nu = 0{,}10$:
+                <div class="eq-card">
+                  $$\sigma_{11}^c = \frac{200\,000}{0{,}99}(-230 + 7)\cdot 10^{-6} = \mathbf{-45{,}05\ \text{MPa}}, \quad \sigma_{22}^c = \frac{200\,000}{0{,}99}(70 - 23)\cdot 10^{-6} = \mathbf{+9{,}49\ \text{MPa}}, \quad \sigma_{12}^c = \frac{200\,000}{1{,}10}(5\cdot 10^{-6}) = \mathbf{+0{,}91\ \text{MPa}}.$$
+                  $$\sigma_{\text{eq}}^{\text{vM (centre)}} = \sqrt{(-45{,}05)^2 + (9{,}49)^2 - (-45{,}05)(9{,}49) + 3(0{,}91)^2} = \sqrt{2549{,}9} \approx \mathbf{50{,}50\ \text{MPa}}.$$
+                </div>
+              </li>
+              <li><strong>Tensió de límit elàstic mínima per a $\gamma_S = 1{,}5$:</strong> Dimensionando con el máximo global del mapa MEF (`SMX = 71.185 N/mm²`):
+                <div class="eq-card">$$\gamma_S = \frac{\sigma_e}{\sigma_{\text{eq, màx}}^{\text{peça}}} \ge 1{,}5 \implies \sigma_{e,\text{mín}} = 1{,}5 \times 71{,}185 = \mathbf{106{,}78\ \text{N/mm}^2}.$$</div>
+              </li>
+              <li><strong>Operativa esquemàtica del Mètode dels Elements Finits (MEF):</strong>
+                <ol>
+                  <li><strong>Discretización (Mallado):</strong> subdivisión del dominio continuo en elementos finitos conectados en los nodos.</li>
+                  <li><strong>Interpolación nodal:</strong> aproximación $\vec{u}(\vec{X}) = [N(\vec{X})]\{\vec{u}^{(e)}\}$ con funciones de forma polinómicas.</li>
+                  <li><strong>Relación cinemática y constitutiva elemental:</strong> $\{\boldsymbol{\varepsilon}\} = [B]\{\vec{u}^{(e)}\}$, $\{\boldsymbol{\sigma}\} = [D][B]\{\vec{u}^{(e)}\}$ y $[K^{(e)}] = \int_{V^{(e)}}[B]^T[D][B]\,dV$.</li>
+                  <li><strong>Ensamblaje y condiciones de contorno:</strong> sistema global $[K]\{U\} = \{F\}$ e imposición de los apoyos (sistema reducido).</li>
+                  <li><strong>Resolución y postproceso:</strong> obtención de $\{U\}$ y cálculo de $[\boldsymbol{\varepsilon}]$, $[\boldsymbol{\sigma}]$ y $\sigma_{\text{eq}}^{\text{vM}}$ en cada elemento.</li>
+                </ol>
+              </li>
+            </ol>
+
+            <h4>B) Representación gráfica (Apartados 5 y 7)</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; align-items:center; margin:16px 0;">
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 260 220" width="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deformaciones principales en el centro del elemento Q4">
+                  <defs>
+                    <marker id="arr-k14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker>
+                    <marker id="arr-r14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+                    <marker id="arr-b14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+                  </defs>
+                  <!-- Ejes X1, X2 -->
+                  <line x1="30" y1="175" x2="220" y2="175" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-k14)"/>
+                  <text x="226" y="179" font-size="11" font-family="serif">X₁</text>
+                  <line x1="60" y1="195" x2="60" y2="25" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr-k14)"/>
+                  <text x="55" y="18" font-size="11" font-family="serif">X₂</text>
+                  <!-- Cuadrado elemento 5x5 -->
+                  <rect x="60" y="65" width="110" height="110" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                  <circle cx="60" cy="175" r="3" fill="#0f172a"/><text x="20" y="191" font-size="10" font-family="serif">i (0,0)</text>
+                  <circle cx="170" cy="175" r="3" fill="#0f172a"/><text x="166" y="191" font-size="10" font-family="serif">j (5,0)</text>
+                  <circle cx="170" cy="65" r="3" fill="#0f172a"/><text x="166" y="57" font-size="10" font-family="serif">k (5,5)</text>
+                  <circle cx="60" cy="65" r="3" fill="#0f172a"/><text x="20" y="57" font-size="10" font-family="serif">l (0,5)</text>
+                  <!-- Centro -->
+                  <circle cx="115" cy="120" r="3" fill="#0f172a"/>
+                  <!-- eps_I = +70.1µ (vertical) -->
+                  <line x1="115" y1="115" x2="115" y2="75" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-r14)"/>
+                  <line x1="115" y1="125" x2="115" y2="165" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-r14)"/>
+                  <text x="122" y="88" font-size="10" fill="#dc2626" font-weight="600">ε_I = +70,1µ</text>
+                  <!-- eps_III = -230.1µ (horizontal compresión) -->
+                  <line x1="68" y1="120" x2="105" y2="120" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b14)"/>
+                  <line x1="162" y1="120" x2="125" y2="120" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b14)"/>
+                  <text x="124" y="138" font-size="10" fill="#2563eb" font-weight="600">ε_III = −230,1µ</text>
+                </svg>
+                <figcaption>5. Deformaciones principales en el centro</figcaption>
+              </figure>
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 280 220" width="265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elipse de von Mises para sigma e = 106.78 MPa">
+                  <line x1="25" y1="115" x2="235" y2="115" stroke="#0f172a" stroke-width="1.2"/>
+                  <text x="238" y="119" font-size="10.5" font-family="serif">σ₁* (MPa)</text>
+                  <line x1="115" y1="205" x2="115" y2="22" stroke="#0f172a" stroke-width="1.2"/>
+                  <text x="120" y="25" font-size="10.5" font-family="serif">σ₂* (MPa)</text>
+                  <!-- Elipse exterior sigma_e = 106.78 (radio eje sigma = 65 px) -->
+                  <ellipse cx="115" cy="115" rx="79.6" ry="45.9" transform="rotate(-45 115 115)" fill="#fee2e2" fill-opacity="0.3" stroke="#dc2626" stroke-width="1.8"/>
+                  <!-- Elipse interior SMX = 71.185 (2/3 del tamaño) -->
+                  <ellipse cx="115" cy="115" rx="53.1" ry="30.6" transform="rotate(-45 115 115)" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,3"/>
+                  <!-- Punto centro elemento (9.5, -45.1) -> (120.8, 142.5) -->
+                  <circle cx="120.8" cy="142.5" r="3.5" fill="#2563eb"/>
+                  <text x="128" y="148" font-size="9.5" fill="#2563eb" font-weight="600">Centre elem. (9,5; −45,1)</text>
+                  <text x="182" y="109" font-size="9.5" fill="#dc2626" font-weight="600">σ_e = 106,8</text>
+                  <text x="160" y="131" font-size="9.5" fill="#2563eb">SMX = 71,2</text>
+                </svg>
+                <figcaption>7. Elipse de von Mises ($\sigma_e = 106{,}78\ \text{MPa}$, $\gamma_S = 1{,}5$)</figcaption>
+              </figure>
+            </div>
+
+            <div class="final-answer">
+              $\nu = 0{,}10$ &nbsp;|&nbsp; $\sigma_{\text{eq}}^{\text{vM (centre)}} \approx 50{,}50\ \text{MPa}$ &nbsp;|&nbsp; $\sigma_{e,\text{mín}} = 106{,}78\ \text{N/mm}^2$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Al interpolar bilinealmente un elemento Q4, las deformaciones varían linealmente dentro del elemento (por eso el centro $c$ tiene una tensión de von Mises de $50{,}50\ \text{MPa}$), pero el dimensionamiento de seguridad global ($\gamma_S = 1{,}5$) debe realizarse siempre con el pico máximo de toda la pieza (`SMX = 71.185 N/mm²`) situado en el intradós curvo del gancho.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 5.1 — Fractura y Transición Dúctil-Frágil | TSM · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="tsm">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TSM · ETSEIB (UPC)</span>
+      <h2>Tema 5.1<br/>Fractura y Resiliencia</h2>
+      <p>3.º GETI · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Fallos en servicio</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Causas raíz y análisis de fallos</a></li>
+          <li><a href="#s1-2">1.2 Estadísticas industriales</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Fractura dúctil y frágil</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Definición y modos de fractura</a></li>
+          <li><a href="#s2-2">2.2 Mecanismo de fractura dúctil</a></li>
+          <li><a href="#s2-3">2.3 Mecanismo de fractura frágil</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Transición dúctil-frágil</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Temperatura de transición (DBTT)</a></li>
+          <li><a href="#s3-2">3.2 Efecto de la estructura y composición</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Ensayo de impacto (Charpy / Izod)</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Condiciones, probetas y normas</a></li>
+          <li><a href="#s4-2">4.2 Cálculo de resiliencia y tenacidad</a></li>
+          <li><a href="#s4-3">4.3 Fragilidad por revenido y casos históricos</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TSM · Tema 5.1</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Fallos en servicio: Fractura simple, Transición Dúctil-Frágil y Ensayo de Impacto</h1>
+        <p class="doc-subtitle">Análisis de fallos, micromecanismos de fractura dúctil y frágil, temperatura de transición (DBTT) y determinación experimental de la resiliencia mediante los ensayos Charpy e Izod.</p>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Fallos en servicio y Análisis de Fallos</h2>
+
+        <h3 id="s1-1">1.1. Causas raíz de rotura en materiales</h3>
+        <p>En ingeniería, un <strong>fallo en servicio</strong> ocurre cuando un componente deja de cumplir la función para la que fue diseñado, ya sea por rotura catastrófica, deformación excesiva o degradación superficial. Es responsabilidad del ingeniero desarrollar planes de contingencia ante posibles roturas y, si ocurren, realizar un <strong>Análisis de Fallos</strong> (<em>failure analysis</em>) para identificar la causa raíz y aplicar medidas preventivas.</p>
+
+        <p>Las cuatro grandes fuentes de fallo en componentes mecánicos son:</p>
+        <ol>
+          <li><strong>Selección inadecuada de materiales:</strong> elegir un material sin la tenacidad, resistencia a corrosión o estabilidad térmica requeridas.</li>
+          <li><strong>Conformación y procesado deficientes:</strong> defectos introducidos en fundición, soldadura, forja o tratamientos térmicos (grietas de temple, fragilidad por revenido, porosidades).</li>
+          <li><strong>Diseño incorrecto:</strong> presencia de concentradores de tensiones severos (entallas agudas, cambios bruscos de sección, soldaduras mal posicionadas).</li>
+          <li><strong>Mala utilización en servicio:</strong> sobrecargas imprevistas, operación a temperaturas fuera de rango, falta de mantenimiento o inspección.</li>
+        </ol>
+
+        <h3 id="s1-2">1.2. Frecuencia de las causas de fallo en la industria</h3>
+        <p>Los tres mecanismos dominantes de fallo en servicio son la <strong>fatiga (fractura)</strong>, la <strong>corrosión</strong> y el <strong>desgaste</strong>. Su peso relativo depende del sector industrial:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Causa de fallo</th>
+                <th>Componentes aeronáuticos (%)</th>
+                <th>Industria de ingeniería general (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fatiga</strong></td>
+                <td><strong>61 %</strong></td>
+                <td>25 %</td>
+              </tr>
+              <tr>
+                <td><strong>Corrosión</strong></td>
+                <td>3 % (+ 8 % corrosión bajo tensión)</td>
+                <td><strong>29 %</strong> (+ 7 % alta $T$, + 6 % CBT/fatiga-corrosión/$H_2$)</td>
+              </tr>
+              <tr>
+                <td><strong>Sobrecarga (Overload)</strong></td>
+                <td>18 %</td>
+                <td>11 %</td>
+              </tr>
+              <tr>
+                <td><strong>Fractura frágil</strong></td>
+                <td>—</td>
+                <td>16 %</td>
+              </tr>
+              <tr>
+                <td><strong>Desgaste / abrasión / erosión</strong></td>
+                <td>7 %</td>
+                <td>3 %</td>
+              </tr>
+              <tr>
+                <td><strong>Fluencia (Creep) / Oxidación alta $T$</strong></td>
+                <td>2 %</td>
+                <td>3 %</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-industry">
+          <div class="box-title">Caso histórico: Vuelo 243 de Aloha Airlines (28 abril 1988)</div>
+          <p>Un Boeing 737-200 perdió una gran sección superior del fuselaje en pleno vuelo debido a la acción combinada de <strong>fatiga</strong> (alto número de ciclos de presurización en vuelos cortos entre islas) y <strong>corrosión</strong> marina en las uniones remachadas del revestimiento.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Fractura simple: Dúctil vs. Frágil</h2>
+
+        <h3 id="s2-1">2.1. Definición y modos de fractura</h3>
+        <p>La <strong>fractura</strong> se define como la <em>propagación inestable de una fisura (grieta o defecto) a través de la sección que sustenta la carga aplicada</em>. Según la capacidad del material para deformarse plásticamente antes de romperse, distinguimos dos modos extremos:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Fractura Dúctil</th>
+                <th>Fractura Frágil</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Energía absorbida</strong></td>
+                <td><strong>Mucha energía</strong> (gran área bajo la curva $\sigma$-$\varepsilon$).</td>
+                <td><strong>Poca energía</strong> (área mínima bajo la curva $\sigma$-$\varepsilon$).</td>
+              </tr>
+              <tr>
+                <td><strong>Deformación plástica previa</strong></td>
+                <td>Elevada (estricción visible, aviso antes de romper).</td>
+                <td>Poca o nula (rotura súbita sin aviso previo).</td>
+              </tr>
+              <tr>
+                <td><strong>Velocidad de propagación</strong></td>
+                <td>Lenta y estable (requiere aumentar la carga).</td>
+                <td>Muy rápida e inestable (catastrófica).</td>
+              </tr>
+              <tr>
+                <td><strong>Fragmentación (ej. tubería)</strong></td>
+                <td>Una sola pieza con gran deformación.</td>
+                <td>Múltiples fragmentos con deformación mínima.</td>
+              </tr>
+              <tr>
+                <td><strong>Aspecto macroscópico</strong></td>
+                <td>Mate, fibroso, perfil <strong>cono-copa</strong> (tracción).</td>
+                <td>Brillante, granular/faceteado, plano perpendicular a $\sigma$, <strong>marcas en V (<em>chevrons</em>)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Micromecanismo (SEM)</strong></td>
+                <td>Nucleación y coalescencia de microcavidades (<em>dimples</em>).</td>
+                <td><strong>Clivaje</strong> (transgranular) o rotura <strong>intergranular</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Ejemplos típicos</strong></td>
+                <td>Metales puros, metales FCC (Cu, Al, Ni, aceros austeníticos).</td>
+                <td>Vidrio, cerámicos, metales BCC/HCP a baja $T$, fundiciones grises.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s2-2">2.2. Mecanismo de fractura dúctil (Cono-Copa)</h3>
+        <p>En un ensayo de tracción uniaxial de un metal dúctil, la fractura evoluciona en <strong>cinco etapas secuenciales</strong>:</p>
+        <ol>
+          <li><strong>Estricción (<em>necking</em>):</strong> al superar la resistencia máxima a tracción, la deformación plástica se localiza en una zona, generando un estado triaxial de tensiones en el centro de la sección.</li>
+          <li><strong>Nucleación de microcavidades (<em>void nucleation</em>):</strong> alrededor de partículas de segunda fase o inclusiones no metálicas se abren microvacíos.</li>
+          <li><strong>Crecimiento y coalescencia (<em>void growth and linkage</em>):</strong> los microvacíos crecen y se unen formando una grieta interna perpendicular al eje de tracción.</li>
+          <li><strong>Cizalladura superficial (<em>shearing at surface</em>):</strong> al acercarse a la superficie libre, la grieta se propaga a $45^\circ$ (plano de máxima tensión tangencial).</li>
+          <li><strong>Fractura final:</strong> separación completa formando la geometría característica <strong>cono-copa</strong> (<em>cup-and-cone</em>).</li>
+        </ol>
+
+        <div class="box box-physics">
+          <div class="box-title">Lectura fractográfica (SEM): dirección de la tensión</div>
+          <p>En el microscopio electrónico de barrido (SEM), la fractura dúctil muestra hoyuelos o cúpulas (<em>dimples</em>). Su geometría delata el tipo de carga:</p>
+          <ul>
+            <li><strong>Tracción pura:</strong> hoyuelos <strong>equiaxiales</strong> (circulares/simétricos).</li>
+            <li><strong>Cizalladura:</strong> hoyuelos <strong>ovalados o parabólicos</strong> alargados en la dirección del esfuerzo cortante.</li>
+          </ul>
+        </div>
+
+        <h3 id="s2-3">2.3. Mecanismo de fractura frágil</h3>
+        <p>En la fractura frágil la grieta avanza con deformación plástica casi nula, siguiendo dos posibles caminos microestructurales:</p>
+        <ul>
+          <li><strong>Fractura transgranular o por clivaje (<em>cleavage</em>):</strong> la grieta atraviesa el interior de los granos siguiendo planos cristalográficos de baja densidad atómica. Es típica de metales <strong>BCC y HCP</strong> (nunca en FCC puros) y presenta un <strong>aspecto brillante y faceteado</strong> (escalones o marcas de río en SEM).</li>
+          <li><strong>Fractura intergranular:</strong> la grieta se propaga a lo largo de los <strong>bordes de grano</strong>. Es una fractura de muy baja energía asociada a procesos de <strong>fragilización</strong> (segregación de impurezas como P o S en borde de grano, fragilidad por revenido, ataque por hidrógeno, corrosión intergranular o problemas de procesamiento).</li>
+        </ul>
+
+        <p>A escala macroscópica, la superficie de fractura frágil muestra <strong>marcas en V (<em>chevrons</em>)</strong> cerca del centro de la sección que <strong>apuntan hacia el origen de la grieta</strong>, así como crestas radiales en forma de abanico que irradian desde el punto de iniciación.</p>
+
+        <div class="box box-exam">
+          <div class="box-title">Clave de examen — Identificación rápida</div>
+          <p>Si en una pregunta de examen muestran una fractura con <strong>marcas en V (chevrons)</strong> → la punta de la V siempre señala el <strong>lugar de iniciación</strong> de la grieta frágil. Si muestran <strong>hoyuelos (dimples)</strong> en SEM → es <strong>fractura dúctil</strong>. Si la fractura sigue los <strong>bordes de grano</strong> → es <strong>intergranular</strong> (asociada a fragilización).</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Transición dúctil-frágil (DBTT)</h2>
+
+        <h3 id="s3-1">3.1. Concepto de temperatura de transición</h3>
+        <p>Muchos materiales que a temperaturas altas o velocidades de deformación bajas se deforman plásticamente (comportamiento dúctil) sufren un cambio brusco a <strong>fractura frágil</strong> cuando se someten a <strong>bajas temperaturas</strong> o <strong>velocidades de deformación elevadas</strong> (impacto). La temperatura a la que ocurre esta caída brusca de energía absorbida se denomina <strong>Temperatura de Transición Dúctil-Frágil</strong> ($T_R$, $T_{\text{tr}}$ o <strong>DBTT</strong>, <em>Ductile-to-Brittle Transition Temperature</em>).</p>
+
+        <figure>
+          <svg viewBox="0 0 640 270" width="100%" style="max-width:640px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ejes -->
+            <line x1="65" y1="225" x2="590" y2="225" stroke="currentColor" stroke-width="2" />
+            <line x1="65" y1="225" x2="65" y2="25" stroke="currentColor" stroke-width="2" />
+            <polygon points="590,221 600,225 590,229" fill="currentColor" />
+            <polygon points="61,25 65,15 69,25" fill="currentColor" />
+            <text x="585" y="248" text-anchor="end" font-size="13" font-weight="600" fill="currentColor">Temperatura (T)</text>
+            <text x="20" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor" transform="rotate(-90 20 125)">Energía absorbida (J)</text>
+
+            <!-- Zona de transición -->
+            <rect x="275" y="30" width="70" height="195" fill="#7c3aed" fill-opacity="0.10" />
+            <line x1="310" y1="30" x2="310" y2="225" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,4" />
+            <text x="310" y="245" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">DBTT (T_R)</text>
+
+            <!-- Curva FCC -->
+            <path d="M 90 62 Q 300 45 550 40" fill="none" stroke="#16a34a" stroke-width="2.5" />
+            <text x="105" y="45" font-size="12" font-weight="700" fill="#16a34a">Metales FCC (Cu, Ni, Al, acero austenítico) — sin transición</text>
+
+            <!-- Curva BCC / Polímeros -->
+            <path d="M 90 208 C 220 205, 275 195, 310 130 C 345 65, 390 62, 550 60" fill="none" stroke="#7c3aed" stroke-width="3" />
+            <text x="385" y="84" font-size="12" font-weight="700" fill="#7c3aed">Metales BCC (aceros ferríticos) y polímeros</text>
+
+            <!-- Curva Alta resistencia -->
+            <path d="M 90 205 Q 310 192 550 186" fill="none" stroke="#dc2626" stroke-width="2.5" />
+            <text x="360" y="178" font-size="12" font-weight="700" fill="#dc2626">Alta resistencia (σ_y &gt; E/150) — siempre frágiles</text>
+
+            <!-- Etiquetas dúctil / frágil -->
+            <text x="160" y="155" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">← Zona frágil</text>
+            <text x="160" y="171" text-anchor="middle" font-size="11" fill="currentColor">(clivaje / descohesión)</text>
+            <text x="465" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Zona dúctil →</text>
+            <text x="465" y="138" text-anchor="middle" font-size="11" fill="currentColor">(coalescencia microcavidades)</text>
+          </svg>
+          <figcaption><strong>Figura 1.</strong> Curvas de energía de impacto frente a la temperatura según la estructura cristalina del material y definición de la temperatura de transición dúctil-frágil (DBTT).</figcaption>
+        </figure>
+
+        <h3 id="s3-2">3.2. Influencia de la estructura cristalina y de la composición en aceros</h3>
+        <ul>
+          <li><strong>Metales FCC (Cu, Ni, Al, aceros inoxidables austeníticos):</strong> <strong>no presentan transición dúctil-frágil</strong>; mantienen alta tenacidad incluso a temperaturas criogénicas (por eso se usan en depósitos de GNL).</li>
+          <li><strong>Metales BCC (hierro $\alpha$ por debajo de $914^\circ\text{C}$, aceros al carbono) y polímeros:</strong> presentan una <strong>transición dúctil-frágil muy marcada</strong>.</li>
+          <li><strong>Materiales de muy alta resistencia ($\sigma_y \gt E/150$):</strong> absorben muy poca energía a cualquier temperatura (comportamiento frágil en todo el rango).</li>
+        </ul>
+
+        <p>En los <strong>aceros al carbono</strong>, la composición química modifica drásticamente la curva de transición:</p>
+        <ul>
+          <li><strong>Efecto del Carbono (% C):</strong> al aumentar el contenido en carbono (p. ej. de $0{,}11\,\%$ a $0{,}80\,\%\text{ C}$), la energía máxima absorbida en la zona dúctil <strong>cae drásticamente</strong> (de $\sim 200\text{ J}$ a $\lt 40\text{ J}$) y la <strong>DBTT aumenta</strong> (se desplaza hacia temperaturas más altas, haciendo el acero más frágil).</li>
+          <li><strong>Efecto del Manganeso (% Mn):</strong> al aumentar el manganeso (de $0\,\%$ a $2\,\%\text{ Mn}$), la <strong>DBTT disminuye</strong> notablemente (de $+120^\circ\text{C}$ hasta $-30^\circ\text{C}$) y la energía absorbida en la meseta dúctil <strong>aumenta</strong>, mejorando la tenacidad a bajas temperaturas.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Ensayo de resistencia al impacto (Charpy e Izod)</h2>
+
+        <h3 id="s4-1">4.1. Condiciones severas, probetas y ensayos normalizados</h3>
+        <p>El <strong>ensayo de impacto</strong> evalúa la resistencia a la fractura bajo las tres condiciones más severas que inducen fragilidad:</p>
+        <ol>
+          <li>Deformación a <strong>temperaturas bajas</strong> (se ensaya a distintas $T$ para hallar la DBTT).</li>
+          <li><strong>Velocidad de deformación elevada</strong> (impacto brusco mediante péndulo).</li>
+          <li><strong>Presencia de concentradores de tensión</strong> (entalla mecanizada en la probeta).</li>
+        </ol>
+
+        <p>Las probetas normalizadas (<strong>ASTM E23-18</strong> para metales, <strong>ASTM D6110-18</strong> para plásticos, <strong>ISO 14556</strong> para acero Charpy-V) tienen dimensiones estándar de $55\text{ mm}$ de longitud y sección cuadrada de $10 \times 10\text{ mm}$, con entalla central en <strong>V</strong> (profundidad $2\text{ mm}$, ángulo $45^\circ$, radio de fondo $R = 0{,}25\text{ mm}$, sección remanente $8 \times 10\text{ mm}$), en <strong>U</strong> (profundidad $5\text{ mm}$, $R = 1\text{ mm}$) o en <strong>ojo de cerradura</strong>.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspecto</th>
+                <th>Ensayo Charpy</th>
+                <th>Ensayo Izod</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sujeción de la probeta</strong></td>
+                <td>Horizontal, simplemente apoyada en ambos extremos.</td>
+                <td>Vertical, empotrada en voladizo por un extremo.</td>
+              </tr>
+              <tr>
+                <td><strong>Posición de la entalla</strong></td>
+                <td>En la cara <strong>opuesta</strong> al impacto del martillo.</td>
+                <td>En la <strong>misma cara</strong> que recibe el impacto.</td>
+              </tr>
+              <tr>
+                <td><strong>Uso habitual</strong></td>
+                <td>Estándar en metales (aceros) y determinación de DBTT.</td>
+                <td>Muy utilizado en polímeros y plásticos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s4-2">4.2. Cálculo de la energía de impacto, resiliencia y tenacidad</h3>
+        <p>El péndulo de masa $m$ cae desde una altura inicial $h$ y, tras romper la probeta, asciende hasta una altura final $h'$. La <strong>energía absorbida en la rotura</strong> es la diferencia de energía potencial:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Energía absorbida y Resiliencia (ISO vs. ASTM)</span>
+          $$E_{\text{abs}} = m \cdot g \cdot (h - h') \qquad [\text{J}]$$
+          $$\rho_{\text{ISO}} = \frac{E_{\text{abs}}}{h_{\text{prob}} \cdot b_N} \quad \left[\frac{\text{kJ}}{\text{m}^2}\right] \qquad\qquad \rho_{\text{ASTM}} = \frac{E_{\text{abs}}}{b_N} \quad \left[\frac{\text{J}}{\text{m}}\right]$$
+        </div>
+
+        <p>donde $h_{\text{prob}} \cdot b_N = S_f$ es la sección transversal remanente en la zona de la entalla y $b_N$ es la anchura remanente en la base de la entalla.</p>
+
+        <div class="box box-physics">
+          <div class="box-title">Distinción clave: Resiliencia vs. Tenacidad</div>
+          <p>En la curva tensión-deformación ($\sigma$-$\varepsilon$):</p>
+          <ul>
+            <li><strong>Resiliencia (módulo de resiliencia):</strong> área bajo la <strong>región elástica</strong> (energía elástica recuperable). En ensayos de impacto también se llama resiliencia ($\rho$) a la energía de impacto por unidad de sección.</li>
+            <li><strong>Tenacidad (módulo de tenacidad):</strong> área total bajo toda la curva hasta la rotura (<strong>región elástica + región plástica</strong>): capacidad del material de absorber energía antes de fracturar.</li>
+          </ul>
+        </div>
+
+        <h3 id="s4-3">4.3. Fragilidad por revenido y casos históricos de fractura frágil</h3>
+        <p>Una aplicación industrial directa del ensayo Charpy es detectar la <strong>fragilidad por revenido</strong> en aceros templados (por ejemplo, acero F-1250): al representar la resiliencia $\rho$ frente a la temperatura de revenido, aparece un mínimo pronunciado en el intervalo <strong>$250^\circ\text{C} \lt T \lt 400^\circ\text{C}$</strong>, que debe evitarse siempre en el diseño del tratamiento térmico.</p>
+
+        <div class="box box-industry">
+          <div class="box-title">Casos históricos clásicos de examen (TSM)</div>
+          <ul>
+            <li><strong>Barcos «Liberty» (1941–1945):</strong> de $2700$ barcos soldados construidos, $400$ sufrieron roturas, $90$ graves y $20$ fallo total ($10$ partidos literalmente en dos). Causa: <strong>diseño inadecuado de uniones soldadas</strong> (concentradores de tensiones) combinado con la <strong>transición dúctil-frágil del acero BCC</strong> en aguas frías del Atlántico Norte.</li>
+            <li><strong>Transbordador espacial Challenger (1986):</strong> fallo por <strong>baja resiliencia a baja temperatura</strong> (hielo en la plataforma de lanzamiento) de los anillos elastoméricos (juntas tóricas / <em>O-rings</em>) que sellaban los cohetes propulsores, permitiendo el escape de gases calientes sobre el tanque principal.</li>
+          </ul>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Tema 5.1</h4>
+          <details>
+            <summary>1. ¿Por qué un acero inoxidable austenítico (FCC) es adecuado para depósitos criogénicos y un acero al carbono ferrítico (BCC) no?</summary>
+            <div class="quiz-ans">Porque los metales FCC no presentan temperatura de transición dúctil-frágil (DBTT) y mantienen una alta tenacidad a temperaturas muy bajas, mientras que los aceros BCC sufren una caída brusca de tenacidad por debajo de su DBTT y rompen de forma frágil por clivaje.</div>
+          </details>
+          <details>
+            <summary>2. ¿Cómo afecta aumentar el % de C y el % de Mn a la DBTT de un acero?</summary>
+            <div class="quiz-ans">Aumentar el % C <strong>sube</strong> la DBTT y reduce la energía máxima absorbida (fragiliza). Aumentar el % Mn <strong>baja</strong> la DBTT y aumenta la energía absorbida (tenacifica a bajas temperaturas).</div>
+          </details>
+          <details>
+            <summary>3. ¿Qué intervalo de temperaturas de revenido debe evitarse por fragilidad por revenido?</summary>
+            <div class="quiz-ans">El intervalo $250^\circ\text{C} \lt T \lt 400^\circ\text{C}$, donde la resiliencia cae a un mínimo.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Repaso rápido de examen — Tema 5.1 (Fractura y Resiliencia)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Fallos en servicio</h4>
+            <ul>
+              <li><strong>4 causas raíz:</strong> selección, conformación, diseño, mala utilización.</li>
+              <li><strong>Top 3 mecanismos:</strong> fatiga (61 % aeronáutica), corrosión (29 % industria), desgaste.</li>
+              <li><strong>Aloha 243 (1988):</strong> fatiga + corrosión en fuselaje.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Dúctil vs. Frágil</h4>
+            <ul>
+              <li><strong>Dúctil:</strong> mucha energía, cono-copa, microcavidades (<em>dimples</em>: circulares en tracción, ovalados en cizalla).</li>
+              <li><strong>Frágil:</strong> poca energía, rápida, <strong>chevrons</strong> apuntan al origen.</li>
+              <li><strong>Clivaje (transgranular):</strong> BCC/HCP, brillante, faceteado. <strong>Intergranular:</strong> borde de grano, fragilización.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Transición Dúctil-Frágil (DBTT)</h4>
+            <ul>
+              <li><strong>FCC:</strong> SIN transición (dúctil a baja $T$).</li>
+              <li><strong>BCC y polímeros:</strong> SÍ tienen DBTT marcada.</li>
+              <li><strong>$\sigma_y \gt E/150$:</strong> siempre frágiles.</li>
+              <li><strong>Acero:</strong> $\uparrow\text{C} \Rightarrow \uparrow\text{DBTT}$ (peor); $\uparrow\text{Mn} \Rightarrow \downarrow\text{DBTT}$ (mejor).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Impacto (Charpy / Izod) y Casos</h4>
+            <ul>
+              <li><strong>3 condiciones severas:</strong> baja $T$, alta $\dot{\varepsilon}$, entalla.</li>
+              <li><strong>ISO:</strong> $E/(h \cdot b_N)$ [$\text{kJ/m}^2$]. <strong>ASTM:</strong> $E/b_N$ [$\text{J/m}$].</li>
+              <li><strong>Fragilidad revenido:</strong> evitar $250\text{–}400^\circ\text{C}$.</li>
+              <li><strong>Liberty (1941):</strong> soldadura + DBTT acero BCC. <strong>Challenger (1986):</strong> elastómero frágil por frío.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

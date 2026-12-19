@@ -177,7 +177,14 @@
         <h2 class="sec-title"><span class="sec-num">03</span> Exergía, Gouy-Stodola y rendimiento exergético</h2>
 
         <h3 id="s3-1">3.1. Exergía de flujo, exergía cerrada y deducción de Gouy-Stodola</h3>
-        <p>La <strong>exergía</strong> mide la <em>calidad</em> de la energía: el máximo trabajo útil obtenible al llevar un sistema reversiblemente hasta el <strong>estado muerto</strong> $(T_0, P_0)$ en equilibrio térmico y mecánico con el entorno. Combinando el Primer Principio en FEE con el Segundo Principio multiplicado por $T_0$ ($\dot{Q}_0 = T_0[\sum\dot{m}_s s_s - \sum\dot{m}_e s_e - \sum\dot{Q}_j/T_j - \Delta\dot{S}_{\text{uni}}]$) se obtiene directamente el balance de exergía y el <strong>Teorema de Gouy-Stodola</strong> ($\dot{W}_{\text{perd}} = T_0\,\Delta\dot{S}_{\text{uni}}$).</p>
+        <p>La <strong>exergía</strong> mide la <em>calidad</em> de la energía: el máximo trabajo útil obtenible al llevar un sistema reversiblemente hasta el <strong>estado muerto</strong> $(T_0, P_0)$ en equilibrio térmico y mecánico con el entorno (sin intercambiar trabajo con él salvo el atmosférico $P_0\Delta V$). En un sistema cerrado se descuenta el trabajo contra la atmósfera $P_0(v-v_0)$; en un sistema abierto ese término ya está incluido en el trabajo de flujo $Pv$ contenido en la entalpía $h = u + Pv$.</p>
+
+        <p><strong>Deducción paso a paso en FEE (1 entrada, 1 salida, con foco ambiental $T_0$ y foco térmico $T$):</strong></p>
+        <ol>
+          <li><strong>Primer Principio (criterio ETSEIB):</strong> $\dot{W} + \dot{Q} + \dot{Q}_0 = \dot{m}\left[(h_2 - h_1) + \frac{c_2^2-c_1^2}{2} + g(z_2-z_1)\right]$.</li>
+          <li><strong>Segundo Principio:</strong> $\Delta\dot{S}_{\text{uni}} = \dot{m}(s_2 - s_1) - \frac{\dot{Q}}{T} - \frac{\dot{Q}_0}{T_0} \ge 0$. Despejando el calor intercambiado con el ambiente: $\dot{Q}_0 = T_0\left[\dot{m}(s_2 - s_1) - \frac{\dot{Q}}{T} - \Delta\dot{S}_{\text{uni}}\right]$.</li>
+          <li><strong>Combinación (sustituir $\dot{Q}_0$ en el 1.er Principio):</strong> agrupando los términos del fluido en $e_x = (h - h_0) - T_0(s - s_0) + \frac{c^2}{2} + gz$ y los del calor en $\dot{Q}\left(1 - \frac{T_0}{T}\right)$, se obtiene:</li>
+        </ol>
 
         <div class="eq-card">
           <span class="eq-label">Exergía de trabajo, calor, flujo, sistema cerrado y Teorema de Gouy-Stodola</span>
@@ -185,6 +192,11 @@
           $$\text{Flujo (abierto):}\quad e_{x,i} = (h_i - h_0) - T_0(s_i - s_0) + \frac{c_i^2}{2} + gz_i, \qquad W_{\text{maximal},1\to 2} = m(e_{x,2} - e_{x,1})$$
           $$\text{Sistema cerrado:}\quad e_{x,\text{cerr}} = (u - u_0) + P_0(v - v_0) - T_0(s - s_0) + \frac{c^2}{2} + gz$$
           $$\sum |E_{x,\text{entradas}}| - \sum |E_{x,\text{salidas}}| = \Delta E_{x,\text{perd}} = W_{\text{perd}} = T_0\,\Delta S_{\text{uni}} \ge 0$$
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">¿Cuándo es nula la exergía de una transferencia de calor?</div>
+          <p>El factor de Carnot $(1 - T_0/T)$ muestra que el valor del calor depende de su temperatura $T$: a $T = T_0$ su exergía es <strong>cero</strong> (energía puramente térmica degradada); a $T \gg T_0$ (caldera) su exergía se acerca al $100\,\%$ de $|Q|$; y si $T \lt T_0$ (cámara frigorífica), $1 - T_0/T \lt 0$, lo que indica que calor y exergía circulan en <em>sentidos opuestos</em> (extraer calor a $T \lt T_0$ cuesta trabajo).</p>
         </div>
 
         <h3 id="s3-2">3.2. Rendimiento exergético ($\eta_{\text{ex}}$) por equipo</h3>
@@ -294,6 +306,33 @@
           <div class="explanation-box">
             <div class="block-label">Explicación e interpretación</div>
             <p>Comprobación exacta: $\Delta\dot{E}_{x,c} - \Delta\dot{E}_{x,f} = 103{,}35 - 25{,}77 = 77{,}58\ \text{kW} = \dot{W}_{\text{perd}}$. Aunque el rendimiento energético del intercambiador adiabático es del $100\,\%$, su rendimiento exergético es solo del $24{,}9\,\%$ debido al gran salto de temperatura entre el aceite ($450\to 350\ \text{K}$) y el agua ($300\to 340\ \text{K}$).</p>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo adicional — Válvula de estrangulamiento adiabática con aire</h3>
+            <span class="problem-points">Estrangulamiento + Exergía</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Por una válvula de estrangulamiento adiabática fluye $\dot{m} = 0{,}5\ \text{kg/s}$ de aire (gas ideal, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$) que entra a $P_1 = 500\ \text{kPa}$ y $T_1 = 300\ \text{K}$, y sale a $P_2 = 100\ \text{kPa}$. Con el entorno a $T_0 = 300\ \text{K}$, determina $T_2$, la generación de entropía $\Delta\dot{S}_{\text{uni}}$ y el trabajo perdido $\dot{W}_{\text{perd}}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Temperatura de salida (proceso isentálpico):</strong> en una válvula adiabática sin trabajo de eje se cumple $h_2 = h_1$. Para un gas ideal la entalpía solo depende de $T$, luego $T_2 = T_1 = 300\ \text{K}$.</p>
+            <p><strong>2. Variación específica de entropía (gas ideal con $T_2 = T_1$):</strong></p>
+            <p>$$s_2 - s_1 = c_p\ln\frac{T_2}{T_1} - R\ln\frac{P_2}{P_1} = 0 - 0{,}287\ln\frac{100}{500} = +0{,}4619\ \text{kJ/(kg}\cdot\text{K)}$$</p>
+            <p><strong>3. Generación de entropía y trabajo perdido (Gouy-Stodola):</strong> por ser adiabática ($\dot{Q}=0$) y en FEE:</p>
+            <div class="final-answer">$$\begin{aligned}
+\Delta\dot{S}_{\text{uni}} &= \dot{m}(s_2 - s_1) = 0{,}5 \cdot 0{,}4619 = 0{,}2310\ \text{kW/K} \gt 0 \\
+\dot{W}_{\text{perd}} &= T_0\,\Delta\dot{S}_{\text{uni}} = 300 \cdot 0{,}2310 = 69{,}29\ \text{kW}
+\end{aligned}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Aunque el Primer Principio no detecta ninguna pérdida en una válvula ($h_2 = h_1$, $T_2 = T_1$), el Segundo Principio revela que se destruyen $69{,}29\ \text{kW}$ de exergía: es la potencia mecánica que se habría podido extraer si el aire se hubiese expandido reversiblemente en una turbina hasta la presión atmosférica.</p>
           </div>
         </div>
 

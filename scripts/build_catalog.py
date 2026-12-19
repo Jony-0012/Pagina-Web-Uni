@@ -872,7 +872,7 @@ def build_unified_theory_block(
         {"ca": "Teoria Gemini", "es": "Teoría Gemini"},
         buckets["explicada"],
         use_electrotecnia_children=(subject_id == "electrotecnia"),
-        use_folder_children=False,
+        use_folder_children=(subject_id == "tsm"),
     )
     if expl_block:
         ordered_subgroups.append(expl_block)
@@ -1211,6 +1211,7 @@ def scan_subject(subject_cfg: dict) -> dict:
 
         has_named_subgroups = any(sg["title"] is not None for sg in merged_subgroups.values())
         ordered_subgroups = []
+        nested_parents: dict[str, dict] = {}
         for sg in sorted(merged_subgroups.values(), key=lambda g: g["sort_key"]):
             if not sg["items"]:
                 continue
@@ -1218,6 +1219,29 @@ def scan_subject(subject_cfg: dict) -> dict:
             title = sg["title"]
             if title is None and has_named_subgroups:
                 title = "General"
+
+            if "/" in sg["id"]:
+                parent_seg, child_seg = sg["id"].split("/", 1)
+                if normalize_token(parent_seg) == "finals_prova_de_sintesis":
+                    parent_block = nested_parents.get(parent_seg)
+                    if parent_block is None:
+                        parent_block = {
+                            "id": parent_seg,
+                            "title": humanize_group_segment(parent_seg),
+                            "items": [],
+                            "children": [],
+                        }
+                        nested_parents[parent_seg] = parent_block
+                        ordered_subgroups.append(parent_block)
+                    parent_block["children"].append(
+                        {
+                            "id": sg["id"],
+                            "title": humanize_group_segment(child_seg),
+                            "items": sg["items"],
+                        }
+                    )
+                    continue
+
             ordered_subgroups.append(
                 {
                     "id": sg["id"],

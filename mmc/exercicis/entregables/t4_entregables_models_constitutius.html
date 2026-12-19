@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entregables Resueltos — Tema 4 (Models Constitutius: Entregables 8, 9 y 10) | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · ENTREGABLES</span>
+      <h2>Tema 4<br/>Models Constitutius</h2>
+      <p>Entregables 8, 9 y 10 resueltos paso a paso</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Índice y resumen</a></li>
+      <li><a href="#entr-8">Entregable 8 — Act. 4.2 (Tubería refrigerada)</a></li>
+      <li><a href="#entr-9">Entregable 9 — Act. 4.3 (Fusta ortòtropa)</a></li>
+      <li><a href="#entr-10">Entregable 10 — Act. 4.6 (Prisma isocórico)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Entregables Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC · Departament RMEE</span>
+        </div>
+        <h1>Entregables Resueltos — Tema 4</h1>
+        <p class="doc-subtitle">Tema 4. <strong>Models Constitutius</strong> (Entregables 8, 9 y 10). Versión HTML con todas las fórmulas, tablas, imágenes originales y diagramas vectoriales de Mohr, ejes principales y deformación.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Índice de entregables</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Entregable</th>
+              <th>Actividad / Origen</th>
+              <th>Conceptos clave</th>
+              <th>Resultados principales</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#entr-8">Entregable 8</a></td>
+              <td>Activitat 4.2 (Examen 10.01.05 / Problema 13 llibre)</td>
+              <td><span class="cat-term">Deformació plana</span>, rotura frágil (Rankine), ley de Hooke, Mohr 3D</td>
+              <td>$\sigma_I=800$, $\sigma_{II}=240$, $\sigma_{III}=0\ \text{N/mm}^2$; $\Delta\alpha = +0{,}129^\circ$</td>
+            </tr>
+            <tr>
+              <td><a href="#entr-9">Entregable 9</a></td>
+              <td>Activitat 4.3 (Determinació experimental en fusta ortòtropa)</td>
+              <td>Simetría de $[S]$, relaciones de Maxwell-Betti, ensayos para 9 constantes</td>
+              <td>6 ensayos (3 uniaxiales $L,T,R$ + 3 cortante puro o probetas a $45^\circ$)</td>
+            </tr>
+            <tr>
+              <td><a href="#entr-10">Entregable 10</a></td>
+              <td>Activitat 4.6 (Examen 17.06.05 / Problema 7 llibre)</td>
+              <td>Transformación lagrangiana isocórica, deformación plana, ecuaciones de Lamé</td>
+              <td>$a=900\cdot 10^{-6}$, $b=c=0$, $d=2$; $|\tau_{\text{màx}}|=160{,}71\ \text{N/mm}^2$</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== ENTREGABLE 8 ==================== -->
+      <section id="entr-8" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Entregable 8</span>
+          <h3>Activitat 4.2 — Tubería refrigerada (Examen 10.01.05 / Problema 13 llibre)</h3>
+          <span class="problem-points">Problema 2 · 60 min · 10 punts</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>MECÀNICA DE MEDIS CONTINUS · PROBLEMA 2 · 10.01.05</strong> (Permutació 1 · Temps 60 min · Punts 10 · Pes: 1 · Límit 2 setmanes)</p>
+          <p>La figura adjunta muestra la sección transversal de una tubería circular refrigerada de gran longitud, cuya deformación axial (perpendicular a la figura) se halla impedida.</p>
+          <p>Sometida a carga mecánica estática se produce una rotura <strong>frágil</strong> al propagarse una fisura iniciada en el punto <strong>A</strong>.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:center; margin:12px 0;">
+            <div>
+              <p><strong>Material:</strong></p>
+              <ul>
+                <li>Módulo elástico: $E = 200\,000\ \text{N/mm}^2$</li>
+                <li>Coef. de Poisson: $\nu = 0{,}3$</li>
+                <li>Tensión límite: $\sigma_e = 800\ \text{N/mm}^2$</li>
+                <li>$\alpha = 30^\circ$</li>
+              </ul>
+            </div>
+            <figure style="margin:0; text-align:center;">
+              <img src="img/t4_act42_tuberia.png" alt="Sección transversal de tubería circular refrigerada con punto A y ángulo alfa" style="max-width: 260px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+              <figcaption>Figura 8.1 — Sección transversal de la tubería refrigerada y ejes $(1, 2)$ en el punto <em>A</em>.</figcaption>
+            </figure>
+          </div>
+          <p>Se pide, para el punto <strong>A</strong> y justo en el instante previo a la rotura:</p>
+          <ol>
+            <li>Determinar las tensiones principales $\sigma_{1^*}$, $\sigma_{2^*}$ y $\sigma_{3^*}$, identificar sobre el dibujo sus direcciones principales asociadas. Identificar las direcciones $I$, $II$ y $III$.</li>
+            <li>Determinar las deformaciones principales $\varepsilon_{1^*}$, $\varepsilon_{2^*}$ y $\varepsilon_{3^*}$ y calcular el tensor deformación según los ejes 1-2-3.</li>
+            <li>Determinar la variación del ángulo $\alpha$ en el punto <em>A</em>.</li>
+            <li>Determinar gráficamente (círculos de Mohr) los vectores tensión $\vec{t}_1$, $\vec{t}_2$ y $\vec{t}_3$, y dibujarlos sobre el punto <em>A</em>.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Deformación plana axial ($\varepsilon_{3^*} = 0$), criterio de rotura frágil de Rankine en borde libre, ley de Hooke generalizada y círculos de Mohr 3D.</p>
+
+            <h4>A) Datos, hipótesis y planteamiento físico</h4>
+            <ul>
+              <li><strong>Deformación plana según el eje axial 3:</strong> al ser una tubería de gran longitud con deformación axial impedida ($u_3 = 0$), se cumple $\varepsilon_{33} = \varepsilon_{3^*} = 0$, $\varepsilon_{13} = \varepsilon_{23} = 0$, por lo que el eje $3$ (perpendicular al plano de la figura) es dirección principal tanto de tensión como de deformación ($3^* \equiv 3$).</li>
+              <li><strong>Condición de contorno libre en <em>A</em>:</strong> el punto <em>A</em> pertenece a la pared interior de un conducto circular de refrigeración por el que no actúa presión interior sobre el borde ($\vec{f} = [\boldsymbol{\sigma}]\vec{n}_{\text{contorno}} = \vec{0}$). Por tanto, la dirección normal al contorno del agujero en <em>A</em> (radio polar inclinado $\alpha = 30^\circ$ con el eje vertical $2$) es una dirección principal con tensión principal nula.</li>
+              <li><strong>Instante previo a la rotura frágil en <em>A</em>:</strong> al tratarse de un material de comportamiento frágil, rige el <strong>Criterio de Rankine</strong> (Máxima Tensión Normal). Para iniciar y propagar una fisura en el borde libre <em>A</em>, la tensión principal tangente al borde del orificio debe ser de tracción igual a la tensión límite: $\sigma_{\text{màx}} = \sigma_e = +800\ \text{N/mm}^2$.</li>
+            </ul>
+
+            <h4>B) Fórmulas constitutivas y de transformación</h4>
+            <div class="eq-card">
+              $$\text{Deformación plana } (\varepsilon_{3^*} = 0): \quad \sigma_{3^*} = \nu(\sigma_{1^*} + \sigma_{2^*}), \qquad \varepsilon_{i^*} = \frac{1}{E}\left[\sigma_{i^*} - \nu(\sigma_{j^*} + \sigma_{k^*})\right]$$
+              $$[\boldsymbol{\varepsilon}]_{1,2,3} = [R]^T [\boldsymbol{\varepsilon}]_{1^*,2^*,3^*} [R], \qquad \Delta\alpha = -\gamma_{12} = -2\varepsilon_{12}$$
+            </div>
+
+            <h4>C) Apartado 1) — Tensiones principales ($\sigma_{1^*}, \sigma_{2^*}, \sigma_{3^*}$) y direcciones ($I, II, III$)</h4>
+            <p>Tomamos la base principal $(1^*, 2^*, 3^*)$ girada un ángulo $\alpha = 30^\circ$ en sentido horario respecto a la base cartesiana $(1, 2, 3)$:</p>
+            <ul>
+              <li><strong>Dirección $1^*$</strong> (tangente al borde del conducto en <em>A</em>, a $-30^\circ$ respecto al eje horizontal $+1$): soporta la tracción máxima que inicia la fisura frágil (Rankine): $\sigma_{1^*} = \sigma_e = \mathbf{800\ \text{N/mm}^2}$.</li>
+              <li><strong>Dirección $2^*$</strong> (normal al contorno en <em>A</em>, a lo largo del radio inclinado $\alpha = 30^\circ$ a la derecha de la vertical $+2$): borde libre de fuerzas superficiales: $\sigma_{2^*} = \mathbf{0\ \text{N/mm}^2}$.</li>
+              <li><strong>Dirección $3^* \equiv 3$</strong> (axial, perpendicular a la sección): de $\varepsilon_{3^*} = \frac{1}{E}[\sigma_{3^*} - \nu(\sigma_{1^*} + \sigma_{2^*})] = 0$:
+                <div class="eq-card">$$\sigma_{3^*} = \nu(\sigma_{1^*} + \sigma_{2^*}) = 0{,}3 \times (800 + 0) = \mathbf{240\ \text{N/mm}^2}.$$</div>
+              </li>
+            </ul>
+            <p>Ordenación principal UPC ($\sigma_I \ge \sigma_{II} \ge \sigma_{III}$):</p>
+            <div class="eq-card">
+              $$\begin{aligned}
+              \sigma_I &= \sigma_{1^*} = \mathbf{800\ \text{N/mm}^2} \quad (I \equiv 1^*,\ \text{tangente al conducto}), \\
+              \sigma_{II} &= \sigma_{3^*} = \mathbf{240\ \text{N/mm}^2} \quad (II \equiv 3^*,\ \text{axial}), \\
+              \sigma_{III} &= \sigma_{2^*} = \mathbf{0\ \text{N/mm}^2} \quad (III \equiv 2^*,\ \text{normal al conducto}).
+              \end{aligned}$$
+            </div>
+            <p><em>(La fisura frágil se propaga perpendicularmente a $I \equiv 1^*$, esto es, radialmente a lo largo de la dirección $2^*$.)</em></p>
+
+            <h4>Apartado 2) — Deformaciones principales y tensor deformación $[\boldsymbol{\varepsilon}]_{1,2,3}$</h4>
+            <ol>
+              <li>Aplicando la ley de Hooke generalizada con $E = 200\,000\ \text{N/mm}^2$ y $\nu = 0{,}3$:
+                <div class="eq-card">
+                  $$\begin{aligned}
+                  \varepsilon_{1^*} &\equiv \varepsilon_I = \frac{1}{E}[\sigma_{1^*} - \nu(\sigma_{2^*} + \sigma_{3^*})] = \frac{800 - 0{,}3(0 + 240)}{200\,000} = \frac{728}{200\,000} = \mathbf{3{,}64 \times 10^{-3}}, \\
+                  \varepsilon_{2^*} &\equiv \varepsilon_{III} = \frac{1}{E}[\sigma_{2^*} - \nu(\sigma_{1^*} + \sigma_{3^*})] = \frac{0 - 0{,}3(800 + 240)}{200\,000} = \frac{-312}{200\,000} = \mathbf{-1{,}56 \times 10^{-3}}, \\
+                  \varepsilon_{3^*} &\equiv \varepsilon_{II} = \mathbf{0}.
+                  \end{aligned}$$
+                </div>
+              </li>
+              <li><strong>Paso a la base $(1, 2, 3)$:</strong> El eje $1^*$ forma $-30^\circ$ con el eje $1$ y el eje $2^*$ forma $-30^\circ$ con el eje $2$, por lo que $\vec{e}_{1^*} = \{\cos 30^\circ, -\sin 30^\circ, 0\}^T = \{\frac{\sqrt{3}}{2}, -\frac{1}{2}, 0\}^T$ y $\vec{e}_{2^*} = \{\sin 30^\circ, \cos 30^\circ, 0\}^T = \{\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\}^T$. Así:
+                <div class="eq-card">
+                  $$\begin{aligned}
+                  \varepsilon_{11} &= \varepsilon_{1^*}\cos^2 30^\circ + \varepsilon_{2^*}\sin^2 30^\circ = \left(3{,}64 \cdot \tfrac{3}{4} - 1{,}56 \cdot \tfrac{1}{4}\right)\times 10^{-3} = \mathbf{2{,}34 \times 10^{-3}}, \\
+                  \varepsilon_{22} &= \varepsilon_{1^*}\sin^2 30^\circ + \varepsilon_{2^*}\cos^2 30^\circ = \left(3{,}64 \cdot \tfrac{1}{4} - 1{,}56 \cdot \tfrac{3}{4}\right)\times 10^{-3} = \mathbf{-0{,}26 \times 10^{-3}}, \\
+                  \varepsilon_{12} &= -(\varepsilon_{1^*} - \varepsilon_{2^*})\sin 30^\circ\cos 30^\circ = -(3{,}64 + 1{,}56)\cdot \tfrac{\sqrt{3}}{4} \times 10^{-3} \approx \mathbf{-2{,}252 \times 10^{-3}}.
+                  \end{aligned}$$
+                </div>
+                <p><em>Comprobación del invariante lineal:</em> $\varepsilon_{11} + \varepsilon_{22} = 2{,}34 - 0{,}26 = 2{,}08 \times 10^{-3} = \varepsilon_{1^*} + \varepsilon_{2^*} = 3{,}64 - 1{,}56$.</p>
+                <div class="eq-card">
+                  $$[\boldsymbol{\varepsilon}]_{1,2,3} = \begin{bmatrix} 2{,}34 & -2{,}252 & 0 \\ -2{,}252 & -0{,}26 & 0 \\ 0 & 0 & 0 \end{bmatrix} \times \mathbf{10^{-3}}.$$
+                </div>
+              </li>
+            </ol>
+
+            <h4>Apartado 3) — Variación del ángulo $\alpha$ en el punto <em>A</em></h4>
+            <p>En el dibujo, el ángulo $\alpha = 30^\circ$ en el punto <em>A</em> es el comprendido entre el eje vertical $2$ ($\vec{e}_2 = \{0, 1, 0\}^T$) y la recta radial $2^*$ ($\vec{e}_{2^*} = \{\sin 30^\circ, \cos 30^\circ, 0\}^T$). La distorsión angular $\gamma_{(2,2^*)}$ (disminución del ángulo entre dos direcciones cualesquiera $\vec{n}_a$ y $\vec{n}_b$ que forman un ángulo $\alpha$) cumple:</p>
+            <div class="eq-card">
+              $$\Delta\alpha = -\gamma_{(2,2^*)} \quad \text{o bien} \quad \tan(\alpha + \Delta\alpha) = \frac{1 + \varepsilon_{1^*}}{1 + \varepsilon_{2^*}}\tan\alpha \implies \Delta\alpha \approx (\varepsilon_{1^*} - \varepsilon_{2^*})\sin\alpha\cos\alpha.$$
+            </div>
+            <p>Como un elemento material alineado inicialmente con el radio $2^*$ (dirección principal de deformación) no sufre distorsión respecto a $1^*$, pero respecto a los ejes fijos $(1, 2)$ la distorsión es $\gamma_{12} = 2\varepsilon_{12} = -4{,}503 \times 10^{-3}\ \text{rad}$ (el ángulo recto entre $1$ y $2$ aumenta en $+4{,}503 \times 10^{-3}\ \text{rad}$), la variación del ángulo $\alpha$ entre la dirección material radial $2^*$ y la dirección material vertical $2$ vale:</p>
+            <div class="eq-card">
+              $$\Delta\alpha_{\text{material }(2,2^*)} = (\varepsilon_{1^*} - \varepsilon_{2^*})\sin 30^\circ\cos 30^\circ = 5{,}20 \times 10^{-3}\cdot\frac{\sqrt{3}}{4} = \mathbf{+2{,}252 \times 10^{-3}\ \text{rad} = +0{,}129^\circ}.$$
+            </div>
+            <div class="box box-physics">
+              <div class="box-title">Nota sobre el signo de $\Delta\alpha$</div>
+              <p>Si se interpreta la variación del ángulo recto de los ejes $1\text{-}2$, $\gamma_{12} = 2\varepsilon_{12} = -4{,}503\times 10^{-3}\ \text{rad} = -0{,}258^\circ$; entre las fibras materiales $2$ y $2^*$, el ángulo $\alpha = 30^\circ$ aumenta en $+2{,}252\times 10^{-3}\ \text{rad} = +0{,}129^\circ$ debido a que el alargamiento tangencial $\varepsilon_{1^*} \gt 0$ y el acortamiento radial $\varepsilon_{2^*} \lt 0$ abren el ángulo $\alpha$.</p>
+            </div>
+
+            <h4>Apartado 4) — Determinación gráfica (Mohr) de los vectores tensión $\vec{t}_1, \vec{t}_2, \vec{t}_3$</h4>
+            <p>El círculo de Mohr del plano $1\text{-}2$ (círculo exterior $I\text{-}III$, entre $\sigma_{III} = \sigma_{2^*} = 0$ y $\sigma_I = \sigma_{1^*} = 800\ \text{N/mm}^2$) tiene centro $C = 400\ \text{N/mm}^2$ y radio $R = 400\ \text{N/mm}^2$.</p>
+            <ul>
+              <li>Para ir desde el eje principal $I \equiv 1^*$ ($-30^\circ$) hasta el eje $+1$ ($0^\circ$) se gira $\Delta\theta_{\text{físico}} = +30^\circ$ en sentido antihorario $\implies$ en el círculo de Mohr se gira $\Delta\theta_{\text{Mohr}} = -60^\circ$ (sentido horario) desde $\sigma_I(800,0)$ hasta $P_1 = (\sigma_{11}, +\sigma_{12})$:
+                <div class="eq-card">
+                  $$\begin{aligned}
+                  \sigma_{11} &= C + R\cos(-60^\circ) = 400 + 400(0{,}5) = \mathbf{600\ \text{N/mm}^2}, \\
+                  \sigma_{12} &= R\sin(-60^\circ) = -400\frac{\sqrt{3}}{2} = -200\sqrt{3} \approx \mathbf{-346{,}41\ \text{N/mm}^2}.
+                  \end{aligned}$$
+                </div>
+              </li>
+              <li>El punto diametralmente opuesto $P_2 = (\sigma_{22}, -\sigma_{12})$ está en $+120^\circ$:
+                <div class="eq-card">
+                  $$\sigma_{22} = C + R\cos(120^\circ) = 400 - 200 = \mathbf{200\ \text{N/mm}^2}, \qquad -\sigma_{12} = +200\sqrt{3} \approx \mathbf{+346{,}41\ \text{N/mm}^2}.$$
+                </div>
+              </li>
+              <li>Por tanto, las tres columnas del tensor tensión $[\boldsymbol{\sigma}]_{1,2,3}$ proporcionan los vectores tensión sobre los planos de normales $\vec{e}_1, \vec{e}_2, \vec{e}_3$:
+                <div class="eq-card">
+                  $$\vec{t}_1 = \begin{Bmatrix} 600 \\ -346{,}41 \\ 0 \end{Bmatrix}\ \text{N/mm}^2, \qquad \vec{t}_2 = \begin{Bmatrix} -346{,}41 \\ 200 \\ 0 \end{Bmatrix}\ \text{N/mm}^2, \qquad \vec{t}_3 = \begin{Bmatrix} 0 \\ 0 \\ 240 \end{Bmatrix}\ \text{N/mm}^2.$$
+                </div>
+              </li>
+            </ul>
+
+            <h4>D) Representación gráfica de la solución</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:center; align-items:center; margin:16px 0;">
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 320 240" width="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculos de Mohr 3D en A">
+                  <!-- Origen (55, 120), escala: 800 = 200 px (0.25 px por N/mm2) -->
+                  <line x1="20" y1="120" x2="290" y2="120" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="290,120 282,116 282,124" fill="#0f172a"/>
+                  <text x="296" y="124" font-size="12" font-family="serif">σ</text>
+                  <line x1="55" y1="228" x2="55" y2="15" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="55,15 51,23 59,23" fill="#0f172a"/>
+                  <text x="62" y="20" font-size="12" font-family="serif">τ</text>
+                  <!-- Círculo exterior I-III: C=400 (x=155), R=400 (r=100) -->
+                  <circle cx="155" cy="120" r="100" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                  <!-- Círculo III-II: 0 a 240 (x=55 a x=115), cx=85, r=30 -->
+                  <circle cx="85" cy="120" r="30" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <!-- Círculo II-I: 240 a 800 (x=115 a x=255), cx=185, r=70 -->
+                  <circle cx="185" cy="120" r="70" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <!-- P1 (600, -346.4) -> (205, 206.6) y P2 (200, +346.4) -> (105, 33.4) -->
+                  <line x1="105" y1="33.4" x2="205" y2="206.6" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,2"/>
+                  <circle cx="205" cy="206.6" r="3.5" fill="#dc2626"/>
+                  <text x="211" y="212" font-size="10.5" font-family="serif" fill="#dc2626">P₁ (600; −346,4)</text>
+                  <circle cx="105" cy="33.4" r="3.5" fill="#2563eb"/>
+                  <text x="112" y="34" font-size="10.5" font-family="serif" fill="#2563eb">P₂ (200; +346,4)</text>
+                  <text x="163" y="138" font-size="10" fill="#dc2626">60°</text>
+                  <text x="4" y="136" font-size="10.5" font-family="serif">σ<tspan dy="2" font-size="8">III</tspan><tspan dy="-2"> = 0</tspan></text>
+                  <text x="108" y="136" font-size="10.5" font-family="serif">σ<tspan dy="2" font-size="8">II</tspan><tspan dy="-2"> = 240</tspan></text>
+                  <text x="255" y="136" font-size="10.5" font-family="serif">σ<tspan dy="2" font-size="8">I</tspan><tspan dy="-2"> = 800</tspan></text>
+                </svg>
+                <figcaption>Círculos de Mohr 3D en <em>A</em> ($\text{N/mm}^2$)</figcaption>
+              </figure>
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 320 240" width="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vectores t1, t2 y ejes principales en A">
+                  <defs>
+                    <marker id="arr-k8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker>
+                    <marker id="arr-r8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+                    <marker id="arr-g8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+                    <marker id="arr-b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+                  </defs>
+                  <!-- Ejes 1-2 -->
+                  <line x1="70" y1="120" x2="225" y2="120" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-k8)"/>
+                  <text x="230" y="124" font-size="11" font-family="serif">1</text>
+                  <line x1="145" y1="205" x2="145" y2="32" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-k8)"/>
+                  <text x="142" y="25" font-size="11" font-family="serif">2</text>
+                  <!-- Elemento -->
+                  <rect x="120" y="95" width="50" height="50" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+                  <!-- Eje I (1*) a -30° y III (2*) a +60° -->
+                  <line x1="145" y1="120" x2="220" y2="163" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-g8)"/>
+                  <text x="200" y="182" font-size="10.5" fill="#16a34a" font-weight="600">I ≡ 1* (800)</text>
+                  <line x1="145" y1="120" x2="188" y2="45" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-g8)"/>
+                  <text x="192" y="46" font-size="10.5" fill="#16a34a" font-weight="600">III ≡ 2* (0)</text>
+                  <!-- t1 = {600, -346.4} sobre cara +1 -->
+                  <line x1="170" y1="120" x2="226" y2="152" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-r8)"/>
+                  <text x="210" y="146" font-size="10.5" fill="#dc2626" font-weight="600">t₁ = {600; −346,4}ᵀ</text>
+                  <!-- t2 = {-346.4, 200} sobre cara +2 -->
+                  <line x1="145" y1="95" x2="98" y2="68" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-b8)"/>
+                  <text x="12" y="62" font-size="10.5" fill="#2563eb" font-weight="600">t₂ = {−346,4; 200}ᵀ</text>
+                </svg>
+                <figcaption>Vectores $\vec{t}_1, \vec{t}_2$ y ejes principales en <em>A</em></figcaption>
+              </figure>
+            </div>
+
+            <div class="final-answer">
+              $\sigma_I=800$, $\sigma_{II}=240$, $\sigma_{III}=0\ \text{N/mm}^2$ &nbsp;|&nbsp; $\varepsilon_I=3{,}64\cdot 10^{-3}$, $\varepsilon_{II}=0$, $\varepsilon_{III}=-1{,}56\cdot 10^{-3}$ &nbsp;|&nbsp; $\Delta\alpha = +0{,}129^\circ$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p><strong>Observación física notable:</strong> como $\sigma_{2^*} = 0$, el estado en el plano $1\text{-}2$ es uniaxial en la dirección $1^*$, por lo que tanto $\vec{t}_1$ como $\vec{t}_2$ tienen exactamente la misma dirección que el eje principal $I \equiv 1^*$. Además, la deformación axial impedida ($\varepsilon_{3^*} = 0$) genera una tracción axial $\sigma_{3^*} = \nu\sigma_{1^*} = 240\ \text{N/mm}^2$ que resulta ser la tensión principal intermedia ($\sigma_{II}$).</p>
+        </div>
+      </section>
+
+      <!-- ==================== ENTREGABLE 9 ==================== -->
+      <section id="entr-9" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Entregable 9</span>
+          <h3>Activitat 4.3 — Determinació experimental de constants en fusta ortòtropa</h3>
+          <span class="problem-points">Exercici · 30 min · Límit 1 setmana</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong># Activitat 4.3 : Exercici ## Entregable 9 (a casa, temps 30 min — límit 1 setmana)</strong></p>
+          <p>Amb quants i quins assaigs podríem determinar les 9 constants elàstiques d'un material ortòtrop com la fusta? $E_L, E_T, E_R, \nu_{LT}, \nu_{LR}, \nu_{TR}, G_{LT}, G_{LR}, G_{TR}$ (suposar igual comportament tracció-compressió). Buscar exemples de fustes diferents.</p>
+          <div class="eq-card">
+            $$\begin{Bmatrix} \varepsilon_L \\ \varepsilon_T \\ \varepsilon_R \\ \varepsilon_{LT} \\ \varepsilon_{LR} \\ \varepsilon_{TR} \end{Bmatrix} = \begin{bmatrix} 1/E_L & -\nu_{TL}/E_T & -\nu_{RL}/E_R & 0 & 0 & 0 \\ -\nu_{LT}/E_L & 1/E_T & -\nu_{RT}/E_R & 0 & 0 & 0 \\ -\nu_{LR}/E_L & -\nu_{TR}/E_T & 1/E_R & 0 & 0 & 0 \\ 0 & 0 & 0 & 1/(2G_{LT}) & 0 & 0 \\ 0 & 0 & 0 & 0 & 1/(2G_{LR}) & 0 \\ 0 & 0 & 0 & 0 & 0 & 1/(2G_{TR}) \end{bmatrix} \begin{Bmatrix} \sigma_L \\ \sigma_T \\ \sigma_R \\ \sigma_{LT} \\ \sigma_{LR} \\ \sigma_{TR} \end{Bmatrix}$$
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:center; margin:12px 0;">
+            <div>
+              <p>Normalment:</p>
+              <ul>
+                <li>$E_L \gg E_R \gt E_T$</li>
+                <li>$G_{LR} \gt G_{TL} \gg G_{RT}$</li>
+                <li>$\nu_{RT} \gt \nu_{LT} \gt \nu_{LR} \approx \nu_{TR} \gg \nu_{RL} \gt \nu_{TL}$</li>
+              </ul>
+            </div>
+            <figure style="margin:0; text-align:center;">
+              <img src="img/t4_act43_madera_ejes.png" alt="Direcciones principales de ortotropía en un tronco de madera: Longitudinal (L), Tangencial (T) y Radial (R)" style="max-width: 280px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+              <figcaption>Figura 9.1 — Direcciones de ortotropía en la madera: $1 \equiv L$, $2 \equiv T$, $3 \equiv R$.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Simetría termodinámica de la matriz de flexibilidad $[S]$ (reciprocidad de Maxwell-Betti) y diseño de ensayos mecánicos desacoplados.</p>
+
+            <h4>A) Simetría de la matriz de flexibilidad y las 9 constantes independientes</h4>
+            <p>En un material elástico lineal ortótropo existen tres planos perpendiculares de simetría material: en la madera corresponden a las direcciones <strong>Longitudinal</strong> ($1 \equiv L$), paralela a la fibra del tronco; <strong>Tangencial</strong> ($2 \equiv T$), tangente a los anillos anuales de crecimiento; y <strong>Radial</strong> ($3 \equiv R$), perpendicular a los anillos desde la médula hacia la corteza.</p>
+            <ul>
+              <li>Aunque en la matriz de flexibilidad $[S]$ aparecen $12$ parámetros ($3$ módulos de Young, $6$ coeficientes de Poisson y $3$ módulos de rigidez a cortante), la existencia de potencial elástico exige que $[S]$ sea simétrica ($S_{ij} = S_{ji}$):
+                <div class="eq-card">
+                  $$\frac{\nu_{LT}}{E_L} = \frac{\nu_{TL}}{E_T}, \qquad \frac{\nu_{LR}}{E_L} = \frac{\nu_{RL}}{E_R}, \qquad \frac{\nu_{TR}}{E_T} = \frac{\nu_{RT}}{E_R}$$
+                </div>
+              </li>
+              <li>Gracias a estas $3$ relaciones de reciprocidad de Maxwell-Betti, solo hay $12 - 3 = \mathbf{9}$ <strong>constantes elásticas independientes</strong>: $\{E_L, E_T, E_R, \nu_{LT}, \nu_{LR}, \nu_{TR}, G_{LT}, G_{LR}, G_{TR}\}$.</li>
+            </ul>
+
+            <h4>B) ¿Cuántos y qué ensayos se necesitan?</h4>
+            <p>En las direcciones principales de ortotropía $(L, T, R)$ existe <strong>desacoplamiento total</strong> entre los efectos normales y los efectos tangenciales, así como entre los tres planos de cortante entre sí. Por tanto, necesitamos un mínimo de <strong>6 ensayos mecánicos elementales</strong>:</p>
+            <ol>
+              <li><strong>Tres ensayos de tracción (o compresión) uniaxial según los ejes $L, T, R$</strong> (determinan las 6 constantes normales: $E_L, E_T, E_R, \nu_{LT}, \nu_{LR}, \nu_{TR}$), instrumentando cada probeta prismática con rosetas o galgas extensométricas longitudinales y transversales:
+                <ul>
+                  <li><strong>Ensayo 1 (dirección $L$, $\sigma_L \ne 0$, resto $\sigma_{ij} = 0$):</strong>
+                    <div class="eq-card">$$E_L = \frac{\sigma_L}{\varepsilon_L}, \qquad \nu_{LT} = -\frac{\varepsilon_T}{\varepsilon_L}, \qquad \nu_{LR} = -\frac{\varepsilon_R}{\varepsilon_L}$$</div>
+                  </li>
+                  <li><strong>Ensayo 2 (dirección $T$, $\sigma_T \ne 0$, resto $\sigma_{ij} = 0$):</strong>
+                    <div class="eq-card">$$E_T = \frac{\sigma_T}{\varepsilon_T}, \qquad \nu_{TR} = -\frac{\varepsilon_R}{\varepsilon_T} \qquad \left(\nu_{TL} = -\frac{\varepsilon_L}{\varepsilon_T} = \nu_{LT}\frac{E_T}{E_L}\right)$$</div>
+                  </li>
+                  <li><strong>Ensayo 3 (dirección $R$, $\sigma_R \ne 0$, resto $\sigma_{ij} = 0$):</strong>
+                    <div class="eq-card">$$E_R = \frac{\sigma_R}{\varepsilon_R} \qquad \left(\text{permite verificar } \nu_{RL} = -\frac{\varepsilon_L}{\varepsilon_R} \text{ y } \nu_{RT} = -\frac{\varepsilon_T}{\varepsilon_R}\right)$$</div>
+                  </li>
+                </ul>
+              </li>
+              <li><strong>Tres ensayos para los módulos de cortante ($G_{LT}, G_{LR}, G_{TR}$):</strong> Como los términos $1/(2G_{ij})$ están desacoplados de las tensiones normales en los ejes $(L, T, R)$, se requieren <strong>3 ensayos adicionales</strong>, uno en cada plano principal ($LT, LR, TR$), mediante cualquiera de estas dos vías equivalentes:
+                <ul>
+                  <li><strong>Vía A — Ensayos de cortante puro o torsión (Ensayos 4, 5 y 6):</strong> aplicando cizalladura pura $\sigma_{LT}$, $\sigma_{LR}$, $\sigma_{TR}$ y midiendo $\varepsilon_{ij} = \frac{1}{2}\gamma_{ij}$:
+                    <div class="eq-card">$$G_{LT} = \frac{\sigma_{LT}}{2\varepsilon_{LT}}, \qquad G_{LR} = \frac{\sigma_{LR}}{2\varepsilon_{LR}}, \qquad G_{TR} = \frac{\sigma_{TR}}{2\varepsilon_{TR}}$$</div>
+                  </li>
+                  <li><strong>Vía B — Tres ensayos uniaxiales sobre probetas cortadas a $45^\circ$ en cada plano ($LT, LR, TR$):</strong> aplicando $\sigma_{45^\circ}$ según la bisectriz del plano $LT$, en los ejes de ortotropía actúa $\sigma_L = \sigma_T = \sigma_{LT} = \frac{1}{2}\sigma_{45^\circ}$. Midiendo el módulo aparente $E_{45^\circ}^{LT} = \sigma_{45^\circ}/\varepsilon_{45^\circ}$:
+                    <div class="eq-card">$$\frac{1}{E_{45^\circ}^{LT}} = \frac{1}{4}\left(\frac{1}{E_L} + \frac{1}{E_T} - \frac{2\nu_{LT}}{E_L} + \frac{1}{G_{LT}}\right) \implies \frac{1}{G_{LT}} = \frac{4}{E_{45^\circ}^{LT}} - \frac{1}{E_L} - \frac{1}{E_T} + \frac{2\nu_{LT}}{E_L}$$</div>
+                    y de la misma forma con una probeta a $45^\circ$ en el plano $LR$ (para $G_{LR}$) y otra en el plano $TR$ (para $G_{TR}$).
+                  </li>
+                </ul>
+              </li>
+            </ol>
+
+            <h4>C) Ejemplos numéricos reales de distintas maderas</h4>
+            <p>Valores experimentales típicos al $12\%$ de humedad relativa de peso seco (<em>Wood Handbook — Forest Products Laboratory</em>):</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Especie de madera</th>
+                  <th>$E_L$ (MPa)</th>
+                  <th>$E_R$ (MPa)</th>
+                  <th>$E_T$ (MPa)</th>
+                  <th>$G_{LR}$ (MPa)</th>
+                  <th>$G_{LT}$ (MPa)</th>
+                  <th>$G_{TR}$ (MPa)</th>
+                  <th>$\nu_{LT}$</th>
+                  <th>$\nu_{LR}$</th>
+                  <th>$\nu_{TR}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Balsa</strong> (<em>Ochroma pyramidale</em>)</td>
+                  <td>3 500</td><td>160</td><td>53</td><td>190</td><td>130</td><td>18</td><td>0,49</td><td>0,23</td><td>0,24</td>
+                </tr>
+                <tr>
+                  <td><strong>Abeto / Pícea</strong> (<em>Picea sitchensis</em>)</td>
+                  <td>11 000</td><td>860</td><td>470</td><td>700</td><td>670</td><td>33</td><td>0,47</td><td>0,37</td><td>0,25</td>
+                </tr>
+                <tr>
+                  <td><strong>Pino silvestre</strong> (<em>Pinus sylvestris</em>)</td>
+                  <td>12 500</td><td>1 100</td><td>620</td><td>950</td><td>820</td><td>90</td><td>0,42</td><td>0,35</td><td>0,31</td>
+                </tr>
+                <tr>
+                  <td><strong>Roble blanco</strong> (<em>Quercus alba</em>)</td>
+                  <td>13 600</td><td>2 200</td><td>980</td><td>1 200</td><td>1 100</td><td>260</td><td>0,43</td><td>0,35</td><td>0,30</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="final-answer">
+              Mínimo <strong>6 ensayos mecánicos</strong>: 3 uniaxiales según $(L, T, R)$ para $(E_L, E_T, E_R, \nu_{LT}, \nu_{LR}, \nu_{TR})$ + 3 de cortante puro o uniaxiales a $45^\circ$ en $(LT, LR, TR)$ para $(G_{LT}, G_{LR}, G_{TR})$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <ul>
+            <li>$E_L \gg E_R \gt E_T$: las células traqueidas tubulares están alineadas longitudinalmente ($L$), confiriendo gran rigidez axial ($E_L \sim 10\text{–}20\,E_R$); en dirección radial ($R$) los radios leñosos actúan como rigidizadores transversales frente a la dirección tangencial ($T$).</li>
+            <li>$G_{TR} \ll G_{LR}, G_{LT}$: en el plano transversal $TR$ los anillos celulares se deslizan/deforman como un panal (efecto <em>rolling shear</em> o rodadura de fibras), dando una rigidez a cortante hasta $10\text{–}20$ veces menor que en los planos longitudinales.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== ENTREGABLE 10 ==================== -->
+      <section id="entr-10" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Entregable 10</span>
+          <h3>Activitat 4.6 — Prisma bajo transformación lagrangiana (Examen 17.06.05 / Prob 7 llibre)</h3>
+          <span class="problem-points">Problema 1 · 70 min · 10 punts</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>MECÀNICA DE MEDIS CONTINUS · PROBLEMA 1 · 17.06.05</strong> (Permutació 1 · Temps 70 min · Punts 10 · Pes: 1 · Límit 1 setmana)</p>
+          <p>La pieza prismática de la figura experimenta una transformación geométrica representada mediante las ecuaciones lagrangianas $\vec{x} = \vec{x}(\vec{X}, t)$ siguientes:</p>
+          <div class="eq-card">
+            $$\begin{cases} x_1 = X_1 + aX_1 + 400 \cdot 10^{-6} X_3 \\ x_2 = (1 - 900 \cdot 10^{-6}) X_2 \\ x_3 = X_3(1 + c) + bX_2 - d \cdot 200 \cdot 10^{-6} X_1 \end{cases}$$
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:center; margin:12px 0;">
+            <figure style="margin:0; text-align:center;">
+              <img src="img/t4_act46_prisma.png" alt="Pieza prismática de 10 mm por 30 mm por 10 mm con ejes 1, 2 y 3" style="max-width: 260px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+              <figcaption>Figura 10.1 — Dimensiones iniciales del prisma ($10 \times 30 \times 10\ \text{mm}$).</figcaption>
+            </figure>
+            <div style="max-width:340px;">
+              <p>Sabiendo que:</p>
+              <ul>
+                <li>La transformación no cambia el volumen del prisma.</li>
+                <li>Se tiene, en todo el prisma, un estado plano de deformación (plano 1-2).</li>
+                <li>El material es frágil, de resistencia $\sigma_r = 200\ \text{N/mm}^2$. Propiedades elásticas: $E = 200\,000\ \text{N/mm}^2$, $\nu = 0{,}12$.</li>
+                <li>Se puede admitir la hipótesis de transformación infinitésima.</li>
+              </ul>
+            </div>
+          </div>
+          <p>se pide determinar:</p>
+          <ol type="a">
+            <li>Las constantes $\mathbf{a, b, c}$ y $\mathbf{d}$.</li>
+            <li>El estado final del prisma: longitudes de los lados, volumen y rotación de sólido rígido $\vec{\omega}$. Ilustrar gráficamente el estado de deformación (no es necesario ilustrar los movimientos de sólido rígido).</li>
+            <li>Determinar la tensión tangencial máxima. Dibujar el plano sobre el que actúa y el vector tensión.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Teoría de deformaciones infinitesimales ($[\boldsymbol{\varepsilon}] = \frac{1}{2}([J]+[J]^T)$, $[\boldsymbol{\Omega}] = \frac{1}{2}([J]-[J]^T)$) y ecuaciones constitutivas de Lamé.</p>
+
+            <h4>A) Datos, nomenclatura y campo de desplazamientos</h4>
+            <p>Restando las coordenadas materiales $\vec{X} = \{X_1, X_2, X_3\}^T$ a las espaciales $\vec{x}$, obtenemos $\vec{u}(\vec{X}) = \vec{x} - \vec{X}$:</p>
+            <div class="eq-card">
+              $$\begin{cases} u_1 = aX_1 + 400 \cdot 10^{-6} X_3 \\ u_2 = -900 \cdot 10^{-6} X_2 \\ u_3 = -200d \cdot 10^{-6} X_1 + bX_2 + cX_3 \end{cases} \implies [J] = \begin{bmatrix} a & 0 & 400\cdot 10^{-6} \\ 0 & -900\cdot 10^{-6} & 0 \\ -200d\cdot 10^{-6} & b & c \end{bmatrix}$$
+            </div>
+            <div class="eq-card">
+              $$[\boldsymbol{\varepsilon}] = \frac{1}{2}\left([J] + [J]^T\right) = \begin{bmatrix} a & 0 & (200 - 100d)\cdot 10^{-6} \\ 0 & -900\cdot 10^{-6} & b/2 \\ (200 - 100d)\cdot 10^{-6} & b/2 & c \end{bmatrix}, \qquad e = \frac{\Delta V}{V_0} = \operatorname{tr}[\boldsymbol{\varepsilon}]$$
+            </div>
+
+            <h4>B) Apartado a) — Cálculo de las constantes $a, b, c, d$</h4>
+            <ol>
+              <li><strong>Condición de estado plano de deformación en el plano 1-2</strong> ($\varepsilon_{33} = \varepsilon_{23} = \varepsilon_{13} = 0$):
+                <div class="eq-card">
+                  $$\begin{aligned}
+                  \varepsilon_{33} = 0 &\implies \mathbf{c = 0}, \\
+                  \varepsilon_{23} = \frac{b}{2} = 0 &\implies \mathbf{b = 0}, \\
+                  \varepsilon_{13} = (200 - 100d)\cdot 10^{-6} = 0 &\implies 100d = 200 \implies \mathbf{d = 2}.
+                  \end{aligned}$$
+                </div>
+              </li>
+              <li><strong>Condición de invariancia de volumen (transformación isocórica)</strong> ($e = \operatorname{tr}[\boldsymbol{\varepsilon}] = \varepsilon_{11} + \varepsilon_{22} + \varepsilon_{33} = 0$):
+                <div class="eq-card">$$a + (-900 \cdot 10^{-6}) + 0 = 0 \implies \mathbf{a = +900 \cdot 10^{-6}}.$$</div>
+              </li>
+            </ol>
+
+            <h4>Apartado b) — Estado final del prisma: longitudes, volumen y rotación $\vec{\omega}$</h4>
+            <p>Con $a = 900\cdot 10^{-6}$, $b = 0$, $c = 0$, $d = 2$, el tensor de deformación es diagonal (los ejes $1, 2, 3$ son direcciones principales):</p>
+            <div class="eq-card">
+              $$[\boldsymbol{\varepsilon}]_{1,2,3} = \begin{bmatrix} 900 & 0 & 0 \\ 0 & -900 & 0 \\ 0 & 0 & 0 \end{bmatrix} \cdot 10^{-6} \implies \varepsilon_I = +900\cdot 10^{-6}, \quad \varepsilon_{II} = 0, \quad \varepsilon_{III} = -900\cdot 10^{-6}.$$
+            </div>
+            <ul>
+              <li><strong>Longitudes finales de los lados</strong> (inicialmente $L_{1,0}=10\ \text{mm}$, $L_{2,0}=30\ \text{mm}$, $L_{3,0}=10\ \text{mm}$, sin distorsión angular entre caras porque $\varepsilon_{ij}=0$ para $i\ne j$):
+                <div class="eq-card">
+                  $$\begin{aligned}
+                  L_{1,f} &= L_{1,0}(1 + \varepsilon_{11}) = 10(1 + 900\cdot 10^{-6}) = \mathbf{10{,}009\ \text{mm}} \quad (\Delta L_1 = +0{,}009\ \text{mm}), \\
+                  L_{2,f} &= L_{2,0}(1 + \varepsilon_{22}) = 30(1 - 900\cdot 10^{-6}) = \mathbf{29{,}973\ \text{mm}} \quad (\Delta L_2 = -0{,}027\ \text{mm}), \\
+                  L_{3,f} &= L_{3,0}(1 + \varepsilon_{33}) = 10(1 + 0) = \mathbf{10{,}000\ \text{mm}} \quad (\Delta L_3 = 0\ \text{mm}).
+                  \end{aligned}$$
+                </div>
+              </li>
+              <li><strong>Volumen final:</strong> $V_f = V_0(1 + \operatorname{tr}[\boldsymbol{\varepsilon}]) = (10 \times 30 \times 10)(1 + 0) = \mathbf{3000\ \text{mm}^3}$ (se conserva el volumen inicial).</li>
+              <li><strong>Tensor y vector rotación de sólido rígido $\vec{\omega}$:</strong>
+                <div class="eq-card">
+                  $$[\boldsymbol{\Omega}] = \frac{1}{2}\left([J] - [J]^T\right) = \begin{bmatrix} 0 & 0 & 400\cdot 10^{-6} \\ 0 & 0 & 0 \\ -400\cdot 10^{-6} & 0 & 0 \end{bmatrix} = \begin{bmatrix} 0 & -\omega_3 & \omega_2 \\ \omega_3 & 0 & -\omega_1 \\ -\omega_2 & \omega_1 & 0 \end{bmatrix} \implies \vec{\omega} = \begin{Bmatrix} 0 \\ 400\cdot 10^{-6} \\ 0 \end{Bmatrix}\ \text{rad}.$$
+                </div>
+                Es un giro de sólido rígido de $400 \cdot 10^{-6}\ \text{rad}$ alrededor del eje $+2$.
+              </li>
+            </ul>
+
+            <h4>Apartado c) — Tensión tangencial máxima, plano sobre el que actúa y vector tensión</h4>
+            <ol>
+              <li><strong>Cálculo del tensor tensión $[\boldsymbol{\sigma}]_{1,2,3}$ mediante Lamé:</strong> Como $\operatorname{tr}[\boldsymbol{\varepsilon}] = 0$, la tensión es puramente desviadora ($[\boldsymbol{\sigma}] = 2G[\boldsymbol{\varepsilon}]$, con $\sigma_0 = 0$):
+                <div class="eq-card">$$G = \frac{E}{2(1 + \nu)} = \frac{200\,000}{2(1 + 0{,}12)} = \frac{200\,000}{2{,}24} \approx 89\,285{,}71\ \text{N/mm}^2.$$</div>
+                Las tensiones principales ordenadas ($\sigma_I \ge \sigma_{II} \ge \sigma_{III}$) en los ejes $1, 3, 2$ valen:
+                <div class="eq-card">
+                  $$\begin{aligned}
+                  \sigma_I &= \sigma_{11} = 2G\varepsilon_{11} = \frac{200\,000}{1{,}12}\cdot 900\cdot 10^{-6} = \frac{180}{1{,}12} = \mathbf{+160{,}71\ \text{N/mm}^2}, \\
+                  \sigma_{II} &= \sigma_{33} = 2G\varepsilon_{33} = \mathbf{0\ \text{N/mm}^2}, \\
+                  \sigma_{III} &= \sigma_{22} = 2G\varepsilon_{22} = -\frac{180}{1{,}12} = \mathbf{-160{,}71\ \text{N/mm}^2}.
+                  \end{aligned}$$
+                </div>
+                <em>Verificación frente a rotura frágil:</em> $|\sigma_I| = |\sigma_{III}| = 160{,}71\ \text{N/mm}^2 \lt \sigma_r = 200\ \text{N/mm}^2$, luego la pieza no rompe y permanece en régimen elástico lineal.
+              </li>
+              <li><strong>Tensión tangencial máxima $\tau_{\text{màx}}$:</strong>
+                <div class="eq-card">$$|\tau_{\text{màx}}| = \frac{\sigma_I - \sigma_{III}}{2} = \frac{160{,}71 - (-160{,}71)}{2} = \mathbf{160{,}71\ \text{N/mm}^2} \quad (= G(\varepsilon_I - \varepsilon_{III})).$$</div>
+              </li>
+              <li><strong>Planos sobre los que actúa y vector tensión $\vec{t}$:</strong> Actúa sobre los dos planos bisectores de los ejes principales $I \equiv 1$ y $III \equiv 2$ (paralelos al eje $3$, a $\pm 45^\circ$ en el plano $1\text{-}2$). Tomando por ejemplo $\vec{n} = \{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\}^T$:
+                <div class="eq-card">
+                  $$\vec{t} = [\boldsymbol{\sigma}]\vec{n} = \begin{bmatrix} 160{,}71 & 0 & 0 \\ 0 & -160{,}71 & 0 \\ 0 & 0 & 0 \end{bmatrix} \begin{Bmatrix} \sqrt{2}/2 \\ \sqrt{2}/2 \\ 0 \end{Bmatrix} = \begin{Bmatrix} 113{,}64 \\ -113{,}64 \\ 0 \end{Bmatrix}\ \text{N/mm}^2.$$
+                </div>
+                Su componente normal es nula ($\sigma = \vec{t}\cdot\vec{n} = 0$, estado de cizallamiento puro sobre los planos a $45^\circ$) y $\|\vec{t}\| = |\tau_{\text{màx}}| = 160{,}71\ \text{N/mm}^2$.
+              </li>
+            </ol>
+
+            <h4>C) Representación gráfica de la solución</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; align-items:center; margin:16px 0;">
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 280 210" width="265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deformación del prisma en el plano 1-2">
+                  <defs>
+                    <marker id="arr-k10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker>
+                  </defs>
+                  <!-- Ejes: 2 horizontal, 1 vertical hacia abajo -->
+                  <line x1="55" y1="40" x2="245" y2="40" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-k10)"/>
+                  <text x="251" y="44" font-size="12" font-family="serif">2</text>
+                  <line x1="55" y1="40" x2="55" y2="170" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-k10)"/>
+                  <text x="51" y="185" font-size="12" font-family="serif">1</text>
+                  <!-- Inicial 10x30 (escala exagerada) -->
+                  <rect x="55" y="40" width="160" height="65" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+                  <text x="135" y="76" text-anchor="middle" font-size="10.5" font-family="serif">Inicial: 10 × 30 mm</text>
+                  <!-- Deformado (más largo en 1, más corto en 2) -->
+                  <rect x="55" y="40" width="142" height="84" fill="#fee2e2" fill-opacity="0.35" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+                  <text x="130" y="140" text-anchor="middle" font-size="10.5" font-family="serif" fill="#dc2626">Deformado: 10,009 × 29,973 mm</text>
+                </svg>
+                <figcaption>b) Deformación en el plano 1-2 ($\varepsilon_{33} = 0$, escala exagerada)</figcaption>
+              </figure>
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 280 210" width="265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano de tau máxima a 45 grados y vector t">
+                  <defs>
+                    <marker id="arr-k10b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker>
+                    <marker id="arr-b10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+                    <marker id="arr-r10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+                  </defs>
+                  <!-- Ejes: 2 (III) horizontal, 1 (I) vertical hacia abajo -->
+                  <line x1="115" y1="38" x2="230" y2="38" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-k10b)"/>
+                  <text x="236" y="42" font-size="11.5" font-family="serif">2 (III)</text>
+                  <line x1="115" y1="38" x2="115" y2="165" stroke="#0f172a" stroke-width="1.4" marker-end="url(#arr-k10b)"/>
+                  <text x="102" y="180" font-size="11.5" font-family="serif">1 (I)</text>
+                  <!-- Plano a 45° -->
+                  <line x1="168" y1="38" x2="72" y2="134" stroke="#0f172a" stroke-width="2.2"/>
+                  <text x="136" y="54" font-size="10.5" font-family="serif">45°</text>
+                  <!-- Normal n hacia abajo-derecha -->
+                  <line x1="120" y1="86" x2="174" y2="140" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b10)"/>
+                  <text x="178" y="150" font-size="10" fill="#2563eb" font-family="serif">n = {√2/2, √2/2, 0}ᵀ</text>
+                  <!-- Vector t = tau_max a lo largo del plano -->
+                  <line x1="120" y1="86" x2="76" y2="130" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-r10)"/>
+                  <text x="10" y="102" font-size="10" fill="#dc2626" font-weight="600">t = τ_màx (160,7)</text>
+                </svg>
+                <figcaption>c) Plano de $\tau_{\text{màx}}$ y vector $\vec{t}$ ($\sigma = 0$)</figcaption>
+              </figure>
+            </div>
+
+            <div class="final-answer">
+              $a=900\cdot 10^{-6},\ b=c=0,\ d=2$ &nbsp;|&nbsp; $V_f=3000\ \text{mm}^3$ &nbsp;|&nbsp; $\omega_2=400\cdot 10^{-6}\ \text{rad}$ &nbsp;|&nbsp; $|\tau_{\text{màx}}|=160{,}71\ \text{N/mm}^2$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En un material isótropo sometido a una deformación puramente desviadora ($\operatorname{tr}[\boldsymbol{\varepsilon}] = 0$), la presión hidrostática media es nula ($\sigma_0 = 0$) y la ley de Hooke se reduce directamente a $[\boldsymbol{\sigma}] = 2G[\boldsymbol{\varepsilon}]$. Esto hace que los planos a $\pm 45^\circ$ de los ejes principales $1$ y $2$ trabajen a cizallamiento puro ($\sigma = 0$).</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

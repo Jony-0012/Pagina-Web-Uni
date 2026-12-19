@@ -22,6 +22,7 @@
         <a href="#sec-1">1. Volumen de control y entalpía</a>
         <ul class="toc-sub">
           <li><a href="#s1-1">1.1 Trabajo de flujo y criterio de signos</a></li>
+          <li><a href="#s1-2">1.2 Ecuación de continuidad y VC</a></li>
         </ul>
       </li>
       <li>
@@ -90,6 +91,40 @@
           <div class="box-title">¿Se conserva el caudal volumétrico $\dot{V}$ en régimen estacionario?</div>
           <p><strong>¡NO en gases!</strong> En régimen estacionario se conserva siempre el <strong>flujo másico</strong> ($\dot{m}_1 = \dot{m}_2$), pero al variar $P$ o $T$ en un gas compresible cambia su volumen específico $v$ y por tanto $\dot{V}_1 \neq \dot{V}_2$. Solo en líquidos incompresibles ($v \approx \text{cte}$) se cumple $\dot{V}_1 \approx \dot{V}_2$.</p>
         </div>
+
+        <h3 id="s1-2">1.2. Esquema del volumen de control y ecuación de continuidad</h3>
+        <p>Antes de plantear cualquier balance, dibuja siempre la <strong>frontera del volumen de control (VC)</strong> en línea discontinua, numera todas las entradas ($e$) y salidas ($s$) y marca los flujos de calor ($\dot{Q}$) y trabajo ($\dot{W}$) con su sentido real. Recuerda trabajar siempre en <strong>presiones absolutas</strong> ($P_{\text{abs}} = P_{\text{man}} + P_{\text{atm}}$) y temperaturas en <strong>Kelvin</strong> cuando aparezca la ley de los gases ideales ($Pv = RT$).</p>
+
+        <figure>
+          <svg viewBox="0 0 560 190" width="540" height="184" xmlns="http://www.w3.org/2000/svg" aria-label="Esquema de un volumen de control con entradas, salidas, calor y trabajo">
+            <defs>
+              <marker id="avc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+              <marker id="avcq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+              <marker id="avcw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+            </defs>
+            <!-- Frontera VC -->
+            <rect x="145" y="42" width="270" height="110" rx="18" fill="#f8fafc" stroke="#334155" stroke-width="2" stroke-dasharray="7 5"/>
+            <text x="280" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Volumen de Control (VC)</text>
+            <text x="280" y="98" text-anchor="middle" font-size="11" fill="#475569">Masa almacenada: m_vc(t)</text>
+            <text x="280" y="116" text-anchor="middle" font-size="11" fill="#475569">Energía interna: U_vc = m_vc · u_vc</text>
+            <text x="280" y="136" text-anchor="middle" font-size="10.5" fill="#64748b">(FEE: dm_vc/dt = 0 y dE_vc/dt = 0)</text>
+            <!-- Entrada -->
+            <line x1="25" y1="88" x2="140" y2="88" stroke="#2563eb" stroke-width="3" marker-end="url(#avc)"/>
+            <text x="82" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Entrada (e)</text>
+            <text x="82" y="106" text-anchor="middle" font-size="10.5" fill="#1e40af">ṁ_e, h_e, v_e, z_e</text>
+            <!-- Salida -->
+            <line x1="418" y1="88" x2="533" y2="88" stroke="#2563eb" stroke-width="3" marker-end="url(#avc)"/>
+            <text x="475" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Salida (s)</text>
+            <text x="475" y="106" text-anchor="middle" font-size="10.5" fill="#1e40af">ṁ_s, h_s, v_s, z_s</text>
+            <!-- Calor Q > 0 -->
+            <line x1="280" y1="10" x2="280" y2="38" stroke="#dc2626" stroke-width="2.5" marker-end="url(#avcq)"/>
+            <text x="292" y="26" font-size="11.5" font-weight="700" fill="#b91c1c">Q̇ &gt; 0 (entra)</text>
+            <!-- Trabajo W > 0 -->
+            <line x1="280" y1="184" x2="280" y2="155" stroke="#16a34a" stroke-width="2.5" marker-end="url(#avcw)"/>
+            <text x="292" y="176" font-size="11.5" font-weight="700" fill="#15803d">Ẇ &gt; 0 (entra)</text>
+          </svg>
+          <figcaption><strong>Figura 2.1.</strong> Frontera de un volumen de control con el criterio de signos ETSEIB (IUPAC): toda energía térmica ($\dot{Q}$) o mecánica ($\dot{W}$) que entra al VC es positiva.</figcaption>
+        </figure>
       </section>
 
       <!-- SECCIÓN 2 -->
@@ -158,6 +193,12 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="box box-physics">
+          <div class="box-title">Claves físicas para distinguir equipos similares</div>
+          <p><strong>Tobera vs. Difusor:</strong> ambos son conductos adiabáticos sin trabajo de eje ($\dot{W}=0$). La <em>tobera</em> acelera el fluido ($\vec{v}_2 \gt \vec{v}_1$) a costa de su presión y entalpía ($P_2 \lt P_1$, $h_2 \lt h_1$); el <em>difusor</em> hace lo inverso: frena el fluido ($\vec{v}_2 \lt \vec{v}_1$) para aumentar su presión ($P_2 \gt P_1$, $h_2 \gt h_1$).<br/>
+          <strong>Cámara de mezcla vs. Intercambiador de superficie:</strong> en la cámara de mezcla todas las corrientes entran y salen a la <em>misma presión</em> y se mezclan físicamente; en el intercambiador de superficie (tubos y carcasa) las dos corrientes nunca se mezclan y pueden tener <em>presiones y fluidos distintos</em>.</p>
         </div>
 
         <h3 id="s2-2">2.3. Ejemplos resueltos FEE</h3>
@@ -308,6 +349,39 @@ x_2 &= \frac{h_2 - h_l}{h_v - h_l} = \frac{243{,}65 - 170{,}65}{385{,}12 - 170{,
           <div class="explanation-box">
             <div class="block-label">Explicación e interpretación</div>
             <p>Al vaciar un depósito presurizado, el gas que queda dentro realiza trabajo de expansión para expulsar al que sale, por lo que su temperatura cae drásticamente (es el motivo por el que una bombona de aire comprimido o un spray se enfrían en la mano al descargarlos).</p>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo adicional — Llenado rígido adiabático con masa inicial ($m_i \gt 0$)</h3>
+            <span class="problem-points">Llenado con $m_i \neq 0$</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Un depósito rígido y aislado térmicamente de $V = 0{,}2\ \text{m}^3$ contiene inicialmente aire (gas ideal, $\gamma = 1{,}4$, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$) a $P_i = 200\ \text{kPa}$ y $T_i = 300\ \text{K}$. Se conecta a una línea de suministro a $P_e = 800\ \text{kPa}$ y $T_e = 320\ \text{K}$ hasta que la presión del depósito alcanza $P_f = 800\ \text{kPa}$. Determina la masa inicial $m_i$, la masa final $m_f$, la masa entrada $m_e$ y la temperatura final $T_f$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Masa inicial $m_i$ (ley de gases ideales):</strong> usando los datos del enunciado ($P_i = 200\ \text{kPa}$, $V = 0{,}2\ \text{m}^3$, $R = 0{,}287\ \text{kJ/(kg}\cdot\text{K)}$, $T_i = 300\ \text{K}$):</p>
+            <p>$$m_i = \frac{P_i V}{R T_i} = \frac{200 \cdot 0{,}2}{0{,}287 \cdot 300} = 0{,}4646\ \text{kg}$$</p>
+            <p><strong>2. Balance de masa y energía (llenado rígido adiabático, $m_s = 0$, $Q = 0$, $W = 0$):</strong></p>
+            <p>$$m_e = m_f - m_i, \qquad m_f u_f - m_i u_i = (m_f - m_i) h_e$$</p>
+            <p>Para gas ideal con $c_v, c_p$ constantes ($u = c_v T$, $h = c_p T$, $\gamma = c_p/c_v = 1{,}4$):</p>
+            <p>$$m_f T_f - m_i T_i = \gamma\,(m_f - m_i)\,T_e$$</p>
+            <p><strong>3. Despejar $m_f$ y $T_f$ usando $m_f T_f = P_f V / R$:</strong></p>
+            <p>$$m_f T_f = \frac{P_f V}{R} = \frac{800 \cdot 0{,}2}{0{,}287} = 557{,}49\ \text{kg}\cdot\text{K}$$</p>
+            <p>Sustituyendo en la ecuación energética para aislar $m_f$:</p>
+            <p>$$m_f = \frac{m_f T_f - m_i T_i + \gamma\,m_i T_e}{\gamma\,T_e} = \frac{557{,}49 - 0{,}4646\,(300) + 1{,}4\,(0{,}4646)(320)}{1{,}4 \cdot 320} = \frac{626{,}25}{448{,}0} = 1{,}3979\ \text{kg}$$</p>
+            <div class="final-answer">$$\begin{aligned}
+m_i &= 0{,}4646\ \text{kg}, \qquad m_f = 1{,}3979\ \text{kg}, \qquad m_e = m_f - m_i = 0{,}9333\ \text{kg} \\
+T_f &= \frac{m_f T_f}{m_f} = \frac{557{,}49}{1{,}3979} = 398{,}8\ \text{K}\ (125{,}7^\circ\text{C})
+\end{aligned}$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Observa que $T_f = 398{,}8\ \text{K}$ queda por debajo del límite de depósito vacío ($\gamma T_e = 1{,}4 \cdot 320 = 448{,}0\ \text{K}$), porque el aire frío que ya estaba dentro ($300\ \text{K}$) amortigua el calentamiento debido al trabajo de flujo del aire entrante.</p>
           </div>
         </div>
 

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entregables Resueltos — Tema 3 (L'Estat de Tensió: Entregables 6 y 7) | MMC · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="mmc">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">MMC · ENTREGABLES</span>
+      <h2>Tema 3<br/>L'Estat de Tensió</h2>
+      <p>Entregables 6 y 7 resueltos paso a paso</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#resumen">Índice y resumen</a></li>
+      <li><a href="#entr-6">Entregable 6 — Act. 3.12 (Hexágono)</a></li>
+      <li><a href="#entr-7">Entregable 7 — Act. 3.16 (Clau fixa)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">MMC · Entregables Resueltos</span>
+          <span class="badge badge-slate">ETSEIB — UPC · Departament RMEE</span>
+        </div>
+        <h1>Entregables Resueltos — Tema 3</h1>
+        <p class="doc-subtitle">Tema 3. <strong>L'Estat de Tensió</strong> (Entregables 6 y 7). Versión HTML con todas las fórmulas, tablas, figuras originales y diagramas vectoriales de Mohr, tensiones y criterios de plastificación.</p>
+      </header>
+
+      <section id="resumen">
+        <h2>Índice de entregables</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Entregable</th>
+              <th>Actividad / Origen</th>
+              <th>Conceptos clave</th>
+              <th>Resultados principales</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#entr-6">Entregable 6</a></td>
+              <td>Activitat 3.12 (Examen 17.06.05 / Problema 14 llibre)</td>
+              <td>Estado plano homogéneo, círculos de Mohr 3D, Cauchy en chapa hexagonal</td>
+              <td>$\sigma_I \approx 373{,}21$, $\sigma_{II}=0$, $\sigma_{III}\approx -26{,}79\ \text{N/mm}^2$; $\theta_I = +15^\circ$</td>
+            </tr>
+            <tr>
+              <td><a href="#entr-7">Entregable 7</a></td>
+              <td>Activitat 3.16 (Examen 22.06.07 / Problema 15 llibre)</td>
+              <td>MEF en <span class="cat-term">clau fixa</span>, borde libre, Rankine / Tresca / von Mises, matriz de rigidez</td>
+              <td>$\sigma_I=450$, $\sigma_{II}=\sigma_{III}=0\ \text{N/mm}^2$; $\sigma_{e,\text{mín}}=540\ \text{N/mm}^2$; $F_{\text{màx}}=1666{,}7\ \text{N}$; $1991\times 1991$</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== ENTREGABLE 6 ==================== -->
+      <section id="entr-6" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Entregable 6</span>
+          <h3>Activitat 3.12 — Chapa hexagonal (Examen 17.06.05 / Problema 14 llibre)</h3>
+          <span class="problem-points">Problema 2 · 70 min · 10 punts</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>MECÀNICA DE MEDIS CONTINUS · PROBLEMA 2 · 17.06.05</strong> (Permutació 1 · Temps 70 min · Punts 10 · Pes: 1 · Límit 1 setmana)</p>
+          <p>Una chapa de acero de $1\ \text{mm}$ de espesor y forma hexagonal sufre un estado tensional plano y constante en todos sus puntos, provocado por ciertas fuerzas de superficie aplicadas a cada uno de sus lados. Sabiendo que:</p>
+          <ul>
+            <li>sobre un lado, la componente normal de la fuerza de superficie es nula y la tangencial $100\ \text{N/mm}^2$,</li>
+            <li>sobre otro de ellos actúa la componente tangencial máxima,</li>
+          </ul>
+          <figure style="margin: 14px auto; text-align: center;">
+            <svg viewBox="0 0 320 220" width="290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chapa hexagonal con fuerza tangencial de 100 N/mm² en cara superior">
+              <defs>
+                <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                </marker>
+              </defs>
+              <!-- Hexágono regular centrado en (160, 118), radio 62 -->
+              <polygon points="129,64.3 191,64.3 222,118 191,171.7 129,171.7 98,118" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+              <!-- Flechas tangenciales en cara superior (hacia +1) -->
+              <line x1="130" y1="53" x2="148" y2="53" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-k)"/>
+              <line x1="152" y1="53" x2="170" y2="53" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-k)"/>
+              <line x1="174" y1="53" x2="192" y2="53" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-k)"/>
+              <text x="160" y="38" text-anchor="middle" font-size="13" font-family="serif" fill="#0f172a">100 N/mm²</text>
+              <!-- Interrogaciones y etiqueta cara superior derecha -->
+              <text x="218" y="83" text-anchor="start" font-size="13" font-family="serif" fill="#0f172a">τ<tspan dy="3" font-size="9">màx</tspan><tspan dy="-3">, σ?</tspan></text>
+              <text x="98" y="85" text-anchor="end" font-size="14" font-family="serif" fill="#0f172a">?</text>
+              <text x="98" y="155" text-anchor="end" font-size="14" font-family="serif" fill="#0f172a">?</text>
+              <text x="160" y="194" text-anchor="middle" font-size="14" font-family="serif" fill="#0f172a">?</text>
+              <text x="220" y="155" text-anchor="start" font-size="14" font-family="serif" fill="#0f172a">?</text>
+            </svg>
+            <figcaption>Figura 6.1 — Geometría de la chapa hexagonal y datos sobre sus lados.</figcaption>
+          </figure>
+          <p>se pide:</p>
+          <ol type="a">
+            <li>Representar los 3 círculos de Mohr de tensión, graficando sobre ellos los vectores tensión que actúan en las seis caras del hexágono.</li>
+            <li>Calcular las tensiones y direcciones principales y dibujarlas sobre la pieza identificando los planos sobre los que actúan.</li>
+            <li>Determinar la expresión del tensor tensión en la base formada por la dirección horizontal, la dirección vertical y la normal a ambas.</li>
+            <li>Calcular y representar gráficamente las fuerzas de superficie normales y tangenciales sobre todas y cada una de las caras del hexágono.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Círculos de Mohr 2D/3D (convenio UPC) y fórmula de Cauchy $\vec{f} = [\boldsymbol{\sigma}]\vec{n}$ en estado plano de tensión homogéneo.</p>
+
+            <h4>A) Datos, nomenclatura y planteamiento</h4>
+            <ul>
+              <li><strong>Base cartesiana de referencia $(1, 2, 3)$:</strong> eje $1$ horizontal hacia la derecha, eje $2$ vertical hacia arriba y eje $3$ perpendicular al plano de la chapa.</li>
+              <li><strong>Estado plano de tensión:</strong> $\sigma_{3^*} = \sigma_{33} = 0\ \text{N/mm}^2$ y homogéneo ($[\boldsymbol{\sigma}]$ constante en todos los puntos).</li>
+              <li><strong>Cara superior</strong> (normal exterior $\vec{n}_2 = \{0, 1, 0\}^T$): componente normal nula ($\sigma_{22} = 0$) y componente tangencial $\sigma_{12} = +100\ \text{N/mm}^2$ (hacia $+1$), es decir, $\vec{f}_2 \equiv \vec{t}_2 = \{100,\, 0,\, 0\}^T\ \text{N/mm}^2$.</li>
+              <li><strong>Cara superior derecha</strong> (normal exterior $\vec{n}_{\text{sd}} = \{\cos 30^\circ, \sin 30^\circ, 0\}^T = \{\frac{\sqrt{3}}{2}, \frac{1}{2}, 0\}^T$, girada $\Delta\theta = -60^\circ$ en sentido horario respecto a $\vec{n}_2$): soporta la tensión tangencial máxima del plano ($\tau_{\text{màx}}$).</li>
+            </ul>
+
+            <h4>B) Fórmulas y convenio de signos de Mohr (UPC)</h4>
+            <div class="eq-card">
+              $$\Delta\theta_{\text{Mohr}} = -2\,\Delta\theta_{\text{físico}}, \qquad P_1 = (\sigma_{11}, +\sigma_{12}), \qquad P_2 = (\sigma_{22}, -\sigma_{12}), \qquad \vec{f} = \vec{t} = [\boldsymbol{\sigma}]\vec{n}$$
+            </div>
+            <p>Un giro físico de $60^\circ$ en sentido horario desde la cara superior ($\vec{n}_2$) hasta la cara superior derecha ($\vec{n}_{\text{sd}}$) equivale en el círculo de Mohr del plano $1\text{-}2$ a un giro de $120^\circ$ también en sentido horario.</p>
+
+            <h4>C) Apartado a) — Círculos de Mohr de tensión y puntos de las seis caras</h4>
+            <ol>
+              <li>En el convenio de Mohr 2D de la asignatura, el plano perpendicular al eje $2$ (cara superior, con $\sigma_{22} = 0$ y $\sigma_{12} = +100\ \text{N/mm}^2$) se representa en el punto:
+                <div class="eq-card">$$P_2 = (\sigma_{22}, -\sigma_{12}) = (0, -100)\ \text{N/mm}^2.$$</div>
+              </li>
+              <li>Al girar $120^\circ$ en sentido horario sobre el círculo del plano $1\text{-}2$ desde $P_2$, debemos alcanzar el punto de máxima tensión tangencial del círculo, situado en su cima $(C, +R)$ (ángulo polar $+90^\circ$ respecto al semieje positivo $\sigma$ medido desde el centro $C$). Por tanto, el punto $P_2$ se encuentra en el ángulo polar $\varphi_2 = 90^\circ + 120^\circ = 210^\circ$ ($30^\circ$ por debajo del diámetro horizontal del círculo):
+                <div class="eq-card">$$\tau(P_2) = R\sin 210^\circ = -\frac{R}{2} = -100 \implies R = 200\ \text{N/mm}^2.$$</div>
+              </li>
+              <li>Como la abscisa de $P_2$ es $\sigma_{22} = 0$:
+                <div class="eq-card">$$\sigma(P_2) = C + R\cos 210^\circ = C - 200\frac{\sqrt{3}}{2} = 0 \implies C = 100\sqrt{3} \approx 173{,}21\ \text{N/mm}^2.$$</div>
+              </li>
+              <li>Las seis caras del hexágono regular forman tres pares de caras paralelas con normales opuestas ($\pm\vec{n}$). Como $\sigma(-\vec{n}) = (-\vec{n})^T[\boldsymbol{\sigma}](-\vec{n}) = \sigma(\vec{n})$ y $|\tau(-\vec{n})| = |\tau(\vec{n})|$, cada par de caras opuestas ocupa el mismo punto en el círculo de Mohr (separados entre sí $120^\circ$ sobre la circunferencia):
+                <ul>
+                  <li><strong>Caras superior e inferior ($\varphi = 210^\circ$):</strong> $(\sigma, \tau_{\text{Mohr}}) = (0, -100)\ \text{N/mm}^2 \implies \sigma = 0$, $|\tau| = 100\ \text{N/mm}^2$.</li>
+                  <li><strong>Caras superior derecha e inferior izquierda ($\varphi = 90^\circ$):</strong> $(\sigma, \tau_{\text{Mohr}}) = (100\sqrt{3}, +200) \approx (173{,}21, +200)\ \text{N/mm}^2$.</li>
+                  <li><strong>Caras inferior derecha y superior izquierda ($\varphi = -30^\circ$):</strong> $(\sigma, \tau_{\text{Mohr}}) = (100\sqrt{3}, -200) \approx (173{,}21, -200)\ \text{N/mm}^2$.</li>
+                </ul>
+              </li>
+            </ol>
+
+            <h4>Apartado b) — Tensiones y direcciones principales</h4>
+            <ol>
+              <li>Las dos tensiones principales en el plano $1\text{-}2$ son los cortes del círculo plano con el eje $\sigma$ ($C \pm R$), y la tercera tensión principal perpendicular a la chapa es nula ($\sigma_{3^*} = 0$). Ordenando según el convenio UPC ($\sigma_I \ge \sigma_{II} \ge \sigma_{III}$):
+                <div class="eq-card">
+                  $$\sigma_I = 100\sqrt{3} + 200 \approx 373{,}21\ \text{N/mm}^2, \qquad \sigma_{II} = 0\ \text{N/mm}^2, \qquad \sigma_{III} = 100\sqrt{3} - 200 \approx -26{,}79\ \text{N/mm}^2.$$
+                </div>
+                Como $\sigma_{III} \lt \sigma_{II} = 0 \lt \sigma_I$, el círculo del plano $1\text{-}2$ es precisamente el círculo exterior ($I\text{-}III$), por lo que la tensión tangencial máxima absoluta en 3D coincide con $R = \tau_{\text{màx}} = 200\ \text{N/mm}^2$.
+              </li>
+              <li><strong>Direcciones principales:</strong> En el círculo de Mohr, para ir desde el punto $P_1 = (2C, +100) = (200\sqrt{3}, +100)$ (situado en $\varphi_1 = +30^\circ$, correspondiente al eje $+1$ horizontal) hasta $\sigma_I$ ($\varphi_I = 0^\circ$) se gira $-30^\circ$ en sentido horario. En el espacio físico, la dirección principal $I$ está girada:
+                <div class="eq-card">$$\theta_I = -\frac{-30^\circ}{2} = +15^\circ \quad (\text{antihorario respecto al eje horizontal } 1).$$</div>
+                Sus versores principales en la base $(1, 2, 3)$ son:
+                <div class="eq-card">
+                  $$\vec{n}_I = \begin{Bmatrix} \cos 15^\circ \\ \sin 15^\circ \\ 0 \end{Bmatrix} = \begin{Bmatrix} 0{,}966 \\ 0{,}259 \\ 0 \end{Bmatrix}, \qquad \vec{n}_{II} = \begin{Bmatrix} 0 \\ 0 \\ 1 \end{Bmatrix}, \qquad \vec{n}_{III} = \begin{Bmatrix} -\sin 15^\circ \\ \cos 15^\circ \\ 0 \end{Bmatrix} = \begin{Bmatrix} -0{,}259 \\ 0{,}966 \\ 0 \end{Bmatrix}.$$
+                </div>
+              </li>
+            </ol>
+
+            <h4>Apartado c) — Expresión del tensor tensión en la base $(1, 2, 3)$</h4>
+            <p>Del centro del círculo $C = \dfrac{\sigma_{11}+\sigma_{22}}{2} = 100\sqrt{3}$ y sabiendo que $\sigma_{22} = 0$, se obtiene $\sigma_{11} = 200\sqrt{3} \approx 346{,}41\ \text{N/mm}^2$. Con $\sigma_{12} = 100\ \text{N/mm}^2$:</p>
+            <div class="eq-card">
+              $$[\boldsymbol{\sigma}]_{1,2,3} = \begin{bmatrix} 200\sqrt{3} & 100 & 0 \\ 100 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix} \approx \begin{bmatrix} 346{,}41 & 100 & 0 \\ 100 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{N/mm}^2.$$
+            </div>
+
+            <h4>Apartado d) — Fuerzas de superficie normales y tangenciales en las seis caras</h4>
+            <p>Aplicando la fórmula de Cauchy $\vec{f} = [\boldsymbol{\sigma}]\vec{n}$ y proyectando sobre la normal exterior $\vec{n}$ ($\sigma = \vec{f} \cdot \vec{n}$) y sobre la tangente a cada lado:</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Cara del hexágono</th>
+                  <th>Normal exterior $\vec{n}^T$</th>
+                  <th>Vector $\vec{f} = [\boldsymbol{\sigma}]\vec{n}$ ($\text{N/mm}^2$)</th>
+                  <th>$\sigma$ ($\text{N/mm}^2$)</th>
+                  <th>$|\tau|$ ($\text{N/mm}^2$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Superior (S)</td>
+                  <td>$\{0,\, 1,\, 0\}$</td>
+                  <td>$\{100,\, 0,\, 0\}^T$</td>
+                  <td>$0$</td>
+                  <td>$100$</td>
+                </tr>
+                <tr>
+                  <td>Inferior (I)</td>
+                  <td>$\{0,\, -1,\, 0\}$</td>
+                  <td>$\{-100,\, 0,\, 0\}^T$</td>
+                  <td>$0$</td>
+                  <td>$100$</td>
+                </tr>
+                <tr>
+                  <td>Superior Derecha (SD)</td>
+                  <td>$\{\frac{\sqrt{3}}{2},\, \frac{1}{2},\, 0\}$</td>
+                  <td>$\{350,\, 50\sqrt{3},\, 0\}^T$</td>
+                  <td>$100\sqrt{3} \approx 173{,}21$</td>
+                  <td>$200$</td>
+                </tr>
+                <tr>
+                  <td>Inferior Izquierda (IIz)</td>
+                  <td>$\{-\frac{\sqrt{3}}{2},\, -\frac{1}{2},\, 0\}$</td>
+                  <td>$\{-350,\, -50\sqrt{3},\, 0\}^T$</td>
+                  <td>$100\sqrt{3} \approx 173{,}21$</td>
+                  <td>$200$</td>
+                </tr>
+                <tr>
+                  <td>Inferior Derecha (ID)</td>
+                  <td>$\{\frac{\sqrt{3}}{2},\, -\frac{1}{2},\, 0\}$</td>
+                  <td>$\{250,\, 50\sqrt{3},\, 0\}^T$</td>
+                  <td>$100\sqrt{3} \approx 173{,}21$</td>
+                  <td>$200$</td>
+                </tr>
+                <tr>
+                  <td>Superior Izquierda (SIz)</td>
+                  <td>$\{-\frac{\sqrt{3}}{2},\, \frac{1}{2},\, 0\}$</td>
+                  <td>$\{-250,\, -50\sqrt{3},\, 0\}^T$</td>
+                  <td>$100\sqrt{3} \approx 173{,}21$</td>
+                  <td>$200$</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h4>D) Representación gráfica de la solución</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:center; align-items:center; margin:16px 0;">
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 360 270" width="330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tres círculos de Mohr para el hexágono">
+                  <!-- Escala: 1 N/mm2 = 0.45 px; origen en (105, 138) -->
+                  <!-- Ejes -->
+                  <line x1="20" y1="138" x2="310" y2="138" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="310,138 302,134 302,142" fill="#0f172a"/>
+                  <text x="318" y="142" font-size="13" font-family="serif" fill="#0f172a">σ</text>
+                  <line x1="105" y1="255" x2="105" y2="20" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="105,20 101,28 109,28" fill="#0f172a"/>
+                  <text x="112" y="25" font-size="13" font-family="serif" fill="#0f172a">τ</text>
+                  <!-- Círculo exterior I-III: C=173.21 -> x=182.9, R=200 -> r=90 -->
+                  <circle cx="182.9" cy="138" r="90" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                  <!-- Círculo II-III: sigmaIII=-26.79 (x=92.9) a sigmaII=0 (x=105) -> cx=99.0, r=6.0 -->
+                  <circle cx="99.0" cy="138" r="6.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <!-- Círculo I-II: sigmaII=0 (x=105) a sigmaI=373.21 (x=272.9) -> cx=189.0, r=84.0 -->
+                  <circle cx="189.0" cy="138" r="84.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <!-- Puntos -->
+                  <!-- SD/IIz (173.21, +200) -> (182.9, 48) -->
+                  <circle cx="182.9" cy="48" r="3.5" fill="#dc2626"/>
+                  <text x="188" y="42" font-size="11" fill="#dc2626" font-weight="600">SD / IIz (173,2; +200)</text>
+                  <!-- ID/SIz (173.21, -200) -> (182.9, 228) -->
+                  <circle cx="182.9" cy="228" r="3.5" fill="#16a34a"/>
+                  <text x="188" y="242" font-size="11" fill="#16a34a" font-weight="600">ID / SIz (173,2; −200)</text>
+                  <!-- S/I (0, -100) -> (105, 183) -->
+                  <circle cx="105" cy="183" r="3.5" fill="#2563eb"/>
+                  <text x="15" y="198" font-size="11" fill="#2563eb" font-weight="600">S / I (0; −100)</text>
+                  <!-- P1 (346.41, +100) -> (260.9, 93) -->
+                  <circle cx="260.9" cy="93" r="3.5" fill="#0f172a"/>
+                  <text x="266" y="88" font-size="11" fill="#0f172a">P₁ (346,4; +100)</text>
+                  <!-- Líneas desde centro -->
+                  <line x1="182.9" y1="138" x2="182.9" y2="48" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+                  <line x1="182.9" y1="138" x2="105" y2="183" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,2"/>
+                  <!-- Etiquetas principales -->
+                  <text x="72" y="154" font-size="11" font-family="serif" fill="#0f172a">σ<tspan dy="3" font-size="8">III</tspan></text>
+                  <text x="110" y="128" font-size="11" font-family="serif" fill="#0f172a">σ<tspan dy="3" font-size="8">II</tspan><tspan dy="-3"> = 0</tspan></text>
+                  <text x="275" y="154" font-size="11" font-family="serif" fill="#0f172a">σ<tspan dy="3" font-size="8">I</tspan></text>
+                </svg>
+                <figcaption>a) Los 3 Círculos de Mohr ($\text{N/mm}^2$)</figcaption>
+              </figure>
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 360 270" width="330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ejes principales y tensiones en las 6 caras del hexágono">
+                  <defs>
+                    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+                    </marker>
+                    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                    </marker>
+                    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+                    </marker>
+                    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+                    </marker>
+                  </defs>
+                  <!-- Hexágono centrado en (175, 138), radio 66 -->
+                  <polygon points="142,80.8 208,80.8 241,138 208,195.2 142,195.2 109,138" fill="#dbeafe" fill-opacity="0.65" stroke="#1d4ed8" stroke-width="2"/>
+                  <!-- Ejes principales I (+15°) y III (+105°) -->
+                  <line x1="175" y1="138" x2="256" y2="116.3" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+                  <text x="261" y="114" font-size="11" fill="#dc2626" font-weight="600">I (σ<tspan dy="3" font-size="8">I</tspan><tspan dy="-3"> = 373,2; 15°)</tspan></text>
+                  <line x1="175" y1="138" x2="154.3" y2="60.7" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+                  <text x="108" y="45" font-size="11" fill="#2563eb" font-weight="600">III (σ<tspan dy="3" font-size="8">III</tspan><tspan dy="-3"> = −26,8)</tspan></text>
+                  <!-- Cortantes en S y I -->
+                  <line x1="150" y1="71" x2="200" y2="71" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+                  <text x="175" y="65" text-anchor="middle" font-size="10.5" fill="#d97706" font-weight="600">100</text>
+                  <line x1="200" y1="205" x2="150" y2="205" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+                  <text x="175" y="220" text-anchor="middle" font-size="10.5" fill="#d97706" font-weight="600">100</text>
+                  <!-- Normales de tracción en SD, IIz, ID, SIz (173.2) -->
+                  <line x1="224.5" y1="109.4" x2="248" y2="95.8" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-green)"/>
+                  <text x="252" y="92" font-size="10" fill="#16a34a" font-weight="600">173,2</text>
+                  <line x1="125.5" y1="166.6" x2="102" y2="180.2" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-green)"/>
+                  <text x="68" y="189" font-size="10" fill="#16a34a" font-weight="600">173,2</text>
+                  <line x1="224.5" y1="166.6" x2="248" y2="180.2" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-green)"/>
+                  <text x="252" y="189" font-size="10" fill="#16a34a" font-weight="600">173,2</text>
+                  <line x1="125.5" y1="109.4" x2="102" y2="95.8" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-green)"/>
+                  <text x="68" y="92" font-size="10" fill="#16a34a" font-weight="600">173,2</text>
+                </svg>
+                <figcaption>b, d) Ejes principales y tensiones en las 6 caras</figcaption>
+              </figure>
+            </div>
+
+            <div class="final-answer">
+              $\sigma_I \approx 373{,}21$, $\sigma_{II}=0$, $\sigma_{III}\approx -26{,}79\ \text{N/mm}^2$ &nbsp;|&nbsp; $\tau_{\text{màx}} = 200\ \text{N/mm}^2$ &nbsp;|&nbsp; $\theta_I = +15^\circ$ &nbsp;|&nbsp; $\sigma_{11}=200\sqrt{3}\approx 346{,}41\ \text{N/mm}^2$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>Al ser un estado tensional homogéneo en un hexágono regular, cada par de caras opuestas tiene exactamente la misma tensión normal y el mismo módulo de tensión tangencial (sentidos opuestos), ocupando 3 puntos separados $120^\circ$ sobre el círculo de Mohr del plano $1\text{-}2$. Como $\sigma_{III} \lt 0 \lt \sigma_I$, la tensión tangencial máxima 3D coincide con el radio del círculo plano.</p>
+        </div>
+      </section>
+
+      <!-- ==================== ENTREGABLE 7 ==================== -->
+      <section id="entr-7" class="problem-card">
+        <div class="problem-header">
+          <span class="problem-badge">Entregable 7</span>
+          <h3>Activitat 3.16 — Estudi tensional d'una clau fixa (Examen 22.06.07 / Problema 15 llibre)</h3>
+          <span class="problem-points">Problema 2 · 90 min · 10 punts</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciado</div>
+          <p><strong>MECÀNICA DE MEDIS CONTINUS · PROBLEMA 2 · 22.06.07</strong> (Permutació 1 · Temps 90 min · Punts 10 · Pes: 1 · Límit 3 setmanes)</p>
+          <p>L'estudi tensional (elàstic i lineal) d'una <span class="cat-term">clau fixa</span>, mitjançant el mètode dels elements finits, dóna el mapa de tensions principals màximes ($\sigma_I$) de la figura. El valor més intens es produeix en el punt <strong>A</strong> indicat.</p>
+          <figure style="margin: 14px auto; text-align: center;">
+            <img src="img/t3_act316_llave_mef.png" alt="Mapa de tensiones principales máximas sigma I en una llave fija (997 nodos, 357 elementos)" style="max-width: 390px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;" />
+            <figcaption>Figura 7.1 — Mapa MEF de $\sigma_I$ ($\text{N/mm}^2$), condiciones de apoyo y características de la malla (997 nodes, 357 elements sòlid 2D de 8 nodes i 2 G.L. per node).</figcaption>
+          </figure>
+          <p><strong>Gruix constant $10\ \text{mm}$ &nbsp;|&nbsp; Càrrega exterior resultant $1000\ \text{N}$ &nbsp;|&nbsp; No hi ha accions externes perpendiculars al pla de la peça.</strong></p>
+          <p>Del mateix model d'elements finits s'obté el mapa de tensions tangencials $\sigma_{12}$ (no il·lustrat) amb el resultat màxim de $-225\ \text{N/mm}^2$ per al mateix punt <strong>A</strong>.</p>
+          <p>Es demana, per al punt <strong>A</strong>:</p>
+          <ol>
+            <li>Raonar i representar gràficament sobre la peça, en quins plans, direcció i sentit actua la tensió il·lustrada de $450\ \text{N/mm}^2$.</li>
+            <li>Expressar el tensor tensió en les direccions principals. Descriure les particularitats de les direccions i tensions principals.</li>
+            <li>Determinar gràficament (Mohr) l'angle que forma la normal a la superfície en <em>A</em> amb els eixos 1-2.</li>
+            <li>Deduir l'expressió del tensor tensió en la base 1-2-3. Dibuixar totes les components i interpretar-ne el significat físic.</li>
+            <li>Si el material falla de manera dúctil, raonar en quin pla s'iniciarà la plastificació.</li>
+            <li>Si el material fallés de manera fràgil, raonar en quin pla s'iniciarà la ruptura.</li>
+            <li>Determinar la tensió equivalent segons els criteris de fallada de Rankine, Tresca i von Mises, i raonar el motiu de les discrepàncies i/o coincidències entre els diferents criteris.</li>
+            <li>Determinar la tensió de límit elàstic mínima necessària per a obtenir un coeficient de seguretat $\ge 1{,}2$ amb cadascun dels criteris de fallada, comparar els resultats en el pla de tensions principals (Westergaard).</li>
+            <li>Si la tensió de límit elàstic del material finalment escollit és de $900\ \text{N/mm}^2$, determinar quina càrrega exterior resultant màxima podem aplicar sense disminuir la seguretat.</li>
+            <li>Segons les característiques de la malla i enllaços indicats (997 nodes, 357 elements sòlid 2D de 8 nodes i 2 G.L. per node), raonar quina seria la dimensió de la matriu de rigidesa reduïda.</li>
+          </ol>
+        </div>
+
+        <details class="solution-toggle" open>
+          <summary>Ver resolución paso a paso</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Condición de borde libre en tensión plana, círculos de Mohr, criterios de fallo (Rankine, Tresca, von Mises) y conteo de grados de libertad en MEF.</p>
+
+            <h4>A) Datos, hipótesis y condición de contorno libre en <em>A</em></h4>
+            <ul>
+              <li><strong>Estado de tensión plana:</strong> espesor pequeño ($e = 10\ \text{mm}$) sin fuerzas según el eje $3$, luego la dirección $3$ es principal con $\sigma_{3^*} = 0\ \text{N/mm}^2$.</li>
+              <li><strong>Condición de borde libre en <em>A</em>:</strong> el punto <em>A</em> pertenece al contorno curvo inferior de la boca de la llave, donde no hay contacto ni carga aplicada ($\vec{f} = [\boldsymbol{\sigma}]\vec{n}_{\text{contorno}} = \vec{0}$). Por tanto, la normal al contorno en <em>A</em> es dirección principal con tensión principal asociada nula ($\sigma = 0\ \text{N/mm}^2$).</li>
+              <li>Como dos de las tres tensiones principales son nulas y $\sigma_I = 450\ \text{N/mm}^2 \gt 0$, el estado en <em>A</em> es de <strong>tracción uniaxial pura</strong>: $\sigma_I = 450\ \text{N/mm}^2$, $\sigma_{II} = \sigma_{III} = 0\ \text{N/mm}^2$.</li>
+            </ul>
+
+            <h4>B) Resolución de los 10 apartados</h4>
+            <ol>
+              <li><strong>Planos, dirección y sentido de $\sigma_I = 450\ \text{N/mm}^2$:</strong> Al ser la normal al contorno dirección principal con tensión nula, la dirección principal $I$ ($\sigma_I = 450\ \text{N/mm}^2$) es <strong>tangente al contorno de la llave en <em>A</em></strong>. Actúa perpendicularmente al plano normal al borde libre, traccionando las fibras superficiales del acuerdo curvo hacia ambos lados del punto <em>A</em>.</li>
+              <li><strong>Tensor tensión en direcciones principales y particularidades:</strong>
+                <div class="eq-card">
+                  $$[\boldsymbol{\sigma}]_{I,II,III} = \begin{bmatrix} 450 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{N/mm}^2.$$
+                </div>
+                <em>Particularidades:</em> Al ser $\sigma_{II} = \sigma_{III} = 0$ (valor propio doble nulo), el círculo de Mohr ($II\text{-}III$) degenera en el origen $(0,0)$. En consecuencia, la dirección $I$ (tangente al borde en el plano $1\text{-}2$) es única, pero <strong>cualquier dirección contenida en el plano perpendicular a $I$</strong> (formado por la normal al contorno y el eje $3$) es dirección principal con tensión principal nula.
+              </li>
+              <li><strong>Ángulo de la normal a la superficie en <em>A</em> con los ejes 1-2 (mediante Mohr):</strong> El círculo de Mohr del plano $1\text{-}2$ pasa por $\sigma_{II} = 0$ y $\sigma_I = 450\ \text{N/mm}^2$, luego tiene centro $C = 225\ \text{N/mm}^2$ y radio $R = 225\ \text{N/mm}^2$. Como el modelo MEF da $\sigma_{12} = -225\ \text{N/mm}^2 = -R$, en el círculo de Mohr el punto del eje $1$, $P_1 = (\sigma_{11}, +\sigma_{12}) = (225, -225)$, está situado en el extremo inferior ($\varphi_1 = -90^\circ$ respecto a $\sigma_I$ en $0^\circ$) y el punto del eje $2$, $P_2 = (\sigma_{22}, -\sigma_{12}) = (225, +225)$, en el extremo superior ($\varphi_2 = +90^\circ$).
+                <ul>
+                  <li>Giro en Mohr desde $P_1$ hasta $\sigma_I$: $\Delta\theta_{\text{Mohr}} = +90^\circ$ (antihorario) $\implies$ la dirección tangente $I$ forma $\theta_I = -45^\circ$ (o $+45^\circ$ según el sentido de tangencia) con el eje $1$; observando la geometría de la boca en <em>A</em>, la tangente sube hacia la derecha a $+45^\circ$ con el eje $1$ y la normal exterior al contorno apunta hacia abajo-derecha ($\vec{n}_{\text{ext}}$ a $-45^\circ$ respecto a $+1$, o la normal interior a $+135^\circ$). En magnitud, la normal forma un ángulo de <strong>$45^\circ$</strong> con ambos ejes $1$ y $2$.</li>
+                </ul>
+              </li>
+              <li><strong>Tensor tensión en la base 1-2-3 y significado físico:</strong> Como $P_1$ y $P_2$ tienen abscisa $\sigma_{11} = \sigma_{22} = C = 225\ \text{N/mm}^2$ y $\sigma_{12} = -225\ \text{N/mm}^2$:
+                <div class="eq-card">
+                  $$[\boldsymbol{\sigma}]_{1,2,3} = \begin{bmatrix} 225 & -225 & 0 \\ -225 & 225 & 0 \\ 0 & 0 & 0 \end{bmatrix}\ \text{N/mm}^2.$$
+                </div>
+                <em>Significado físico:</em> Un elemento diferencial orientado según los ejes $(1, 2)$ en <em>A</em> está girado exactamente $45^\circ$ respecto a la tracción principal $\sigma_I = 450\ \text{N/mm}^2$, por lo que sus caras $1$ y $2$ coinciden con los planos de máxima tensión tangencial en el plano $1\text{-}2$, soportando simultáneamente tracción normal de $225\ \text{N/mm}^2$ y cortante de módulo $225\ \text{N/mm}^2$.
+              </li>
+              <li><strong>Plano de inicio de la plastificación (material dúctil):</strong> En materiales dúctiles la plastificación se gobierna por el deslizamiento cortante ($\tau_{\text{màx}} = \frac{\sigma_I - \sigma_{III}}{2} = 225\ \text{N/mm}^2$). Se iniciará en los <strong>planos inclinados a $45^\circ$ respecto a la dirección principal $I$</strong> (tanto los planos perpendiculares a los ejes $1$ y $2$, como los planos bisectores entre $I$ y el eje $3$ a través del espesor).</li>
+              <li><strong>Plano de inicio de la ruptura (material frágil):</strong> En materiales frágiles la rotura se produce por clivaje o separación normal máxima (Rankine). La fisura se iniciará en el <strong>plano perpendicular a la dirección principal $I$</strong>, es decir, el plano normal al contorno curvo en <em>A</em> (penetrando a $45^\circ$ hacia el interior de la llave).</li>
+              <li><strong>Tensión equivalente según Rankine, Tresca y von Mises:</strong> Para un estado uniaxial $(\sigma_I, \sigma_{II}, \sigma_{III}) = (450, 0, 0)\ \text{N/mm}^2$:
+                <div class="eq-card">
+                  $$\begin{aligned}
+                  \sigma_{\text{eq}}^{\text{Rankine}} &= \sigma_I = \mathbf{450\ \text{N/mm}^2}, \\
+                  \sigma_{\text{eq}}^{\text{Tresca}} &= \sigma_I - \sigma_{III} = 450 - 0 = \mathbf{450\ \text{N/mm}^2}, \\
+                  \sigma_{\text{eq}}^{\text{von Mises}} &= \sqrt{\tfrac{1}{2}\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_I - \sigma_{III})^2\right]} = \mathbf{450\ \text{N/mm}^2}.
+                  \end{aligned}$$
+                </div>
+                <em>Motivo de la coincidencia:</em> Todos los criterios isótropos simétricos se calibran con el ensayo de tracción uniaxial ($\sigma_{\text{eq}} = \sigma_I$ cuando $\sigma_{II} = \sigma_{III} = 0$). Por tanto, en estados uniaxiales puros los tres criterios coinciden exactamente.
+              </li>
+              <li><strong>Límite elástico mínimo para $\gamma_S \ge 1{,}2$:</strong>
+                <div class="eq-card">
+                  $$\gamma_S = \frac{\sigma_e}{\sigma_{\text{eq}}} \ge 1{,}2 \implies \sigma_{e,\text{mín}} = 1{,}2 \times 450 = \mathbf{540\ \text{N/mm}^2} \quad (\text{idéntico en los 3 criterios}).$$
+                </div>
+                En el plano de Haigh-Westergaard 2D ($\sigma_{1^*}, \sigma_{2^*}$), el cuadrado de Rankine, el hexágono de Tresca y la elipse de von Mises comparten el vértice $(540, 0)$, y el punto de trabajo $(450, 0)$ se sitúa sobre el semieje positivo $\sigma_{1^*}$.
+              </li>
+              <li><strong>Carga exterior máxima para $\sigma_e = 900\ \text{N/mm}^2$ manteniendo $\gamma_S \ge 1{,}2$:</strong> La tensión admisible es $\sigma_{\text{adm}} = \frac{\sigma_e}{\gamma_S} = \frac{900}{1{,}2} = 750\ \text{N/mm}^2$. Por linealidad elástica ($\sigma_I \propto F$):
+                <div class="eq-card">
+                  $$F_{\text{màx}} = 1000\ \text{N} \cdot \frac{750}{450} = \mathbf{1666{,}7\ \text{N}}.$$
+                </div>
+              </li>
+              <li><strong>Dimensión de la matriz de rigidez reducida:</strong> La malla tiene $N_{\text{nodes}} = 997$ nodos y $2\ \text{G.L./node}$, lo que da $997 \times 2 = 1994\ \text{G.L.}$ totales. Restando las $3$ coacciones de enlace indicadas en la figura (apoyo fijo en el punto superior con $2\ \text{G.L.}$ restringidos y apoyo simple en el punto inferior con $1\ \text{G.L.}$ vertical restringido), la dimensión de la matriz de rigidez reducida es <strong>$1991 \times 1991$</strong>.</li>
+            </ol>
+
+            <h4>C) Representación gráfica de la solución</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:center; align-items:center; margin:16px 0;">
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 260 220" width="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculo de Mohr en el punto A">
+                  <line x1="20" y1="115" x2="235" y2="115" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="235,115 227,111 227,119" fill="#0f172a"/>
+                  <text x="241" y="119" font-size="12" font-family="serif">σ</text>
+                  <line x1="65" y1="200" x2="65" y2="25" stroke="#0f172a" stroke-width="1.3"/>
+                  <polygon points="65,25 61,33 69,33" fill="#0f172a"/>
+                  <text x="72" y="30" font-size="12" font-family="serif">τ</text>
+                  <!-- Centro (130,115), R=65 -->
+                  <circle cx="130" cy="115" r="65" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                  <circle cx="65" cy="115" r="3.5" fill="#2563eb"/>
+                  <text x="8" y="132" font-size="10.5" font-family="serif">σ<tspan dy="2" font-size="8">II</tspan><tspan dy="-2">=σ</tspan><tspan dy="2" font-size="8">III</tspan><tspan dy="-2">=0</tspan></text>
+                  <circle cx="195" cy="115" r="3.5" fill="#dc2626"/>
+                  <text x="190" y="132" font-size="10.5" font-family="serif">σ<tspan dy="2" font-size="8">I</tspan><tspan dy="-2"> = 450</tspan></text>
+                  <circle cx="130" cy="50" r="3.5" fill="#0f172a"/>
+                  <text x="136" y="45" font-size="10.5" font-family="serif">P<tspan dy="2" font-size="8">2</tspan><tspan dy="-2"> (225, +225)</tspan></text>
+                  <circle cx="130" cy="180" r="3.5" fill="#0f172a"/>
+                  <text x="136" y="192" font-size="10.5" font-family="serif">P<tspan dy="2" font-size="8">1</tspan><tspan dy="-2"> (225, −225)</tspan></text>
+                </svg>
+                <figcaption>Círculo de Mohr en <em>A</em> ($\text{N/mm}^2$)</figcaption>
+              </figure>
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 240 220" width="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estado tensional elemental en A orientado a 45 grados">
+                  <defs>
+                    <marker id="arr-g7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+                    <marker id="arr-a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+                    <marker id="arr-r7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+                    <marker id="arr-b7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+                  </defs>
+                  <!-- Elemento -->
+                  <rect x="78" y="78" width="74" height="74" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                  <!-- Ejes principales a 45° -->
+                  <line x1="115" y1="115" x2="170" y2="60" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-r7)"/>
+                  <text x="172" y="54" font-size="11" fill="#dc2626" font-weight="600">I (450)</text>
+                  <line x1="115" y1="115" x2="164" y2="164" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-b7)"/>
+                  <text x="167" y="176" font-size="10.5" fill="#2563eb" font-weight="600">n_borde (0)</text>
+                  <!-- Tensiones normales 225 -->
+                  <line x1="152" y1="115" x2="188" y2="115" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-g7)"/>
+                  <text x="192" y="119" font-size="10.5" fill="#16a34a" font-weight="600">225</text>
+                  <line x1="115" y1="78" x2="115" y2="42" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-g7)"/>
+                  <text x="115" y="34" text-anchor="middle" font-size="10.5" fill="#16a34a" font-weight="600">225</text>
+                  <!-- Cortantes -225 -->
+                  <line x1="159" y1="90" x2="159" y2="140" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-a7)"/>
+                  <text x="165" y="140" font-size="10.5" fill="#d97706" font-weight="600">−225</text>
+                  <line x1="90" y1="71" x2="140" y2="71" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-a7)"/>
+                </svg>
+                <figcaption>Estado en <em>A</em> ($45^\circ$)</figcaption>
+              </figure>
+              <figure style="margin:0; text-align:center;">
+                <svg viewBox="0 0 240 220" width="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano de Haigh-Westergaard para sigma e = 540">
+                  <!-- Origen (115, 115), escala: 540 = 60 px -->
+                  <line x1="25" y1="115" x2="215" y2="115" stroke="#0f172a" stroke-width="1.2"/>
+                  <line x1="115" y1="205" x2="115" y2="20" stroke="#0f172a" stroke-width="1.2"/>
+                  <text x="218" y="119" font-size="11" font-family="serif">σ<tspan dy="2" font-size="8">1*</tspan></text>
+                  <text x="122" y="25" font-size="11" font-family="serif">σ<tspan dy="2" font-size="8">2*</tspan></text>
+                  <!-- Cuadrado Rankine -->
+                  <rect x="55" y="55" width="120" height="120" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+                  <!-- Hexágono Tresca -->
+                  <polygon points="175,115 175,55 115,55 55,115 55,175 115,175" fill="#cbd5e1" fill-opacity="0.35" stroke="#16a34a" stroke-width="1.5"/>
+                  <!-- Elipse von Mises (rotada -45°) -->
+                  <ellipse cx="115" cy="115" rx="84.9" ry="49.0" transform="rotate(-45 115 115)" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+                  <!-- Punto trabajo (450, 0) -> x=165 -->
+                  <circle cx="165" cy="115" r="3.5" fill="#dc2626"/>
+                  <text x="150" y="131" font-size="10" fill="#dc2626" font-weight="600">450</text>
+                  <!-- Vértice común (540, 0) -> x=175 -->
+                  <circle cx="175" cy="115" r="3" fill="#0f172a"/>
+                  <text x="180" y="109" font-size="10" fill="#0f172a" font-weight="600">540</text>
+                </svg>
+                <figcaption>Westergaard ($\sigma_e = 540\ \text{N/mm}^2$)</figcaption>
+              </figure>
+            </div>
+
+            <div class="final-answer">
+              $\sigma_I=450,\ \sigma_{II}=\sigma_{III}=0\ \text{N/mm}^2$ &nbsp;|&nbsp; $\sigma_{\text{eq}}=450\ \text{N/mm}^2$ &nbsp;|&nbsp; $\sigma_{e,\text{mín}}=540\ \text{N/mm}^2$ &nbsp;|&nbsp; $F_{\text{màx}}=1666{,}7\ \text{N}$ &nbsp;|&nbsp; $[K_{\text{red}}]\in\mathbb{R}^{1991\times 1991}$.
+            </div>
+          </div>
+        </details>
+
+        <div class="explanation-box">
+          <div class="block-label">Explicación e interpretación</div>
+          <p>En cualquier punto de un contorno libre en tensión plana, la ausencia de fuerza superficial obliga a un estado uniaxial tangente al borde. Por ello coinciden exactamente Rankine, Tresca y von Mises en $\sigma_{\text{eq}} = 450\ \text{N/mm}^2$. La diferencia entre fallo dúctil y frágil radica en el plano donde se inicia: $45^\circ$ (máximo cortante) en dúctiles y normal al borde (máxima tracción) en frágiles.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -131,6 +131,33 @@
             <p>Comprobación del Primer Principio: $|\dot{Q}_H| = 8{,}99 \approx 7{,}18 + 1{,}80 = 8{,}98\ \text{kW}$. Si se usara como bomba de calor, $\text{COP}_{BC} = \text{COP}_R + 1 = 4{,}99$.</p>
           </div>
         </div>
+
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo adicional — Compresión real ($\eta_C = 0{,}80$) y comparación con Carnot</h3>
+            <span class="problem-points">Ciclo real + $\eta_{\text{II}}$</span>
+          </div>
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Repite el ciclo de R-134a de la Actividad P1 ($P_{\text{evap}} = 0{,}14\ \text{MPa}$, $T_L = -18{,}76^\circ\text{C}$; $P_{\text{cond}} = 0{,}80\ \text{MPa}$, $T_H = 31{,}33^\circ\text{C}$; $\dot{m} = 0{,}05\ \text{kg/s}$) considerando ahora un compresor real con rendimiento isentrópico $\eta_C = 0{,}80$. Calcula $h_{2r}$, $\dot{W}_C$, $|\dot{Q}_H|$, $\text{COP}_R$, $\text{COP}_{R,\text{Carnot}}$ y la eficiencia de Segunda Ley $\eta_{\text{II}}$.</p>
+          </div>
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>1. Entalpía real de salida del compresor ($h_{2r}$):</strong> usando $h_1 = 387{,}32\ \text{kJ/kg}$ y $h_{2s} = 423{,}37\ \text{kJ/kg}$ de la Actividad P1:</p>
+            <p>$$h_{2r} = h_1 + \frac{h_{2s} - h_1}{\eta_C} = 387{,}32 + \frac{423{,}37 - 387{,}32}{0{,}80} = 432{,}38\ \text{kJ/kg}$$</p>
+            <p><strong>2. Potencias y $\text{COP}_R$ (el evaporador y la válvula no cambian):</strong></p>
+            <p>$$\dot{Q}_L = 7{,}18\ \text{kW}, \qquad \dot{W}_C = 0{,}05\,(432{,}38 - 387{,}32) = 2{,}25\ \text{kW}, \qquad |\dot{Q}_H| = 0{,}05\,(432{,}38 - 243{,}65) = 9{,}44\ \text{kW}$$</p>
+            <p>$$\text{COP}_R = \frac{\dot{Q}_L}{\dot{W}_C} = \frac{7{,}18}{2{,}25} = 3{,}19 \quad (\text{antes } 3{,}99)$$</p>
+            <p><strong>3. Límite de Carnot (¡siempre en Kelvin!) y eficiencia de Segunda Ley:</strong></p>
+            <p>$$T_L = -18{,}76 + 273{,}15 = 254{,}39\ \text{K}, \qquad T_H = 31{,}33 + 273{,}15 = 304{,}48\ \text{K}$$</p>
+            <div class="final-answer">$$\text{COP}_{R,\text{Carnot}} = \frac{254{,}39}{304{,}48 - 254{,}39} = 5{,}08, \qquad \eta_{\text{II}} = \frac{\text{COP}_R}{\text{COP}_{R,\text{Carnot}}} = \frac{3{,}19}{5{,}08} = 62{,}8\,\%$$</div>
+          </div>
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La fricción en el compresor incrementa el trabajo un $25\,\%$ (de $1{,}80$ a $2{,}25\ \text{kW}$), obligando además a evacuar más calor en el condensador ($9{,}44\ \text{kW}$ frente a $8{,}99\ \text{kW}$). Incluso en el ciclo ideal ($\text{COP}_R = 3{,}99$), no se alcanza Carnot ($5{,}08$) debido a la irreversibilidad de la válvula de expansión.</p>
+          </div>
+        </div>
       </section>
 
       <!-- SECCIÓN 3 -->
@@ -147,6 +174,51 @@
           $$\text{Dos evaporadores en serie (1 compresor):}\quad \dot{Q}_{L,1}=\dot{m}(h_5-h_4),\quad \dot{Q}_{L,2}=\dot{m}(h_1-h_6),\quad \text{COP}_R = \frac{h_1-h_4}{h_2-h_1}$$
           $$\text{Ciclo en cascada (A sup., B inf.):}\quad \dot{m}_A(h_5-h_8) = \dot{m}_B(h_2-h_3), \qquad \text{COP}_R = \frac{\dot{m}_B(h_1-h_4)}{\dot{W}_{C,A}+\dot{W}_{C,B}}$$
         </div>
+
+        <figure>
+          <svg viewBox="0 0 560 190" width="540" height="184" xmlns="http://www.w3.org/2000/svg" aria-label="Esquema de ciclo de refrigeración multietapa con cámara flash">
+            <defs>
+              <marker id="ar6f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+            </defs>
+            <!-- Condensador -->
+            <rect x="210" y="18" width="140" height="32" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="280" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Condensador (P_cond)</text>
+            <!-- Valvula 1 -->
+            <rect x="75" y="60" width="56" height="24" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+            <text x="103" y="76" text-anchor="middle" font-size="10" font-weight="700">Válv. 1</text>
+            <!-- Camara Flash -->
+            <rect x="65" y="102" width="120" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+            <text x="125" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">Cámara Flash</text>
+            <text x="125" y="137" text-anchor="middle" font-size="9.5" fill="#854d0e">(P_i = √(P_ev · P_co))</text>
+            <!-- Valvula 2 -->
+            <rect x="198" y="152" width="56" height="24" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+            <text x="226" y="168" text-anchor="middle" font-size="10" font-weight="700">Válv. 2</text>
+            <!-- Evaporador -->
+            <rect x="285" y="148" width="120" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="345" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">Evaporador (1 − x₆)</text>
+            <!-- Compresor Baja -->
+            <circle cx="455" cy="124" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="455" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">C.Baja</text>
+            <!-- Camara mezcla -->
+            <rect x="330" y="74" width="90" height="30" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+            <text x="375" y="93" text-anchor="middle" font-size="10" font-weight="700">Mezcla (3)</text>
+            <!-- Compresor Alta -->
+            <circle cx="455" cy="48" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="455" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">C.Alta</text>
+            <!-- Lineas -->
+            <polyline points="210,34 103,34 103,56" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar6f)"/>
+            <line x1="103" y1="84" x2="103" y2="98" stroke="#334155" stroke-width="1.8" marker-end="url(#ar6f)"/>
+            <polyline points="125,146 125,164 194,164" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar6f)"/>
+            <line x1="254" y1="164" x2="281" y2="164" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar6f)"/>
+            <polyline points="405,164 455,164 455,148" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar6f)"/>
+            <polyline points="455,104 455,89 424,89" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar6f)"/>
+            <polyline points="185,112 275,112 275,89 326,89" fill="none" stroke="#ca8a04" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ar6f)"/>
+            <text x="255" y="106" font-size="9.5" font-weight="700" fill="#854d0e">vapor flash (x₆)</text>
+            <polyline points="375,74 375,58 432,58" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar6f)"/>
+            <line x1="435" y1="34" x2="354" y2="34" stroke="#dc2626" stroke-width="1.8" marker-end="url(#ar6f)"/>
+          </svg>
+          <figcaption><strong>Figura 6.2.</strong> Ciclo de refrigeración por compresión multietapa con cámara flash separadora: el vapor generado en la primera expansión ($x_6$) no pasa por el evaporador sino directamente a la mezcla intermedia (3).</figcaption>
+        </figure>
       </section>
 
       <!-- SECCIÓN 4 -->
