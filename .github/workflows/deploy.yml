@@ -18,9 +18,43 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: python3 -m pip install --disable-pip-version-check playwright
+
+      - name: Ensure Chrome or Chromium
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v google-chrome-stable >/dev/null 2>&1; then
+            python3 -m playwright install --with-deps chromium
+          fi
+
+      - name: Restore PDF cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/pdf-cache
+          key: pdf-cache-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            pdf-cache-${{ runner.os }}-
+
+      - name: Export updated HTML notes to PDF
+        id: export-pdfs
+        run: python3 scripts/export_pdfs.py --cache-dir "${{ runner.temp }}/pdf-cache" --prune-cache --engine playwright
+
+      - name: Save PDF cache
+        if: steps.export-pdfs.outputs.updated == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/pdf-cache
+          key: pdf-cache-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Build catalog.json
         run: python3 scripts/build_catalog.py

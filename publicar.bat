@@ -75,7 +75,9 @@ if errorlevel 1 (
 
 echo.
 echo ==================================================
-echo   LISTO! GitHub Actions actualizara la web en ~1 min:
+echo   LISTO! GitHub Actions actualizara la web y
+echo   regenerara los PDFs de los HTML modificados
+echo   (sin engordar Git; la 1a vez puede tardar ~2 min):
 echo   https://jony-0012.github.io/Pagina-Web-Uni/
 echo ==================================================
 echo.

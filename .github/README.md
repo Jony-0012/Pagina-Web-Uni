@@ -21,7 +21,9 @@ Portal web estático que unifica y publica automáticamente en **GitHub Pages** 
    - Si subes un `.html` y un `.pdf` con el **mismo nombre base** en la misma carpeta (ej. `tema_8_estudis_rr.html` y `tema_8_estudis_rr.pdf`), el portal los fusionará automáticamente en una sola tarjeta con **Leer en web** + **Descargar PDF**.
    - Las carpetas auxiliares (`img/`, `_fuentes_latex/`, `scripts_calculo/`, o cualquier carpeta que empiece por `_` o `.`) se ignoran automáticamente en el catálogo, pero las imágenes relativas `img/...` de cada HTML siguen funcionando sin cambios.
 2. Haz `git add`, `git commit` y `git push` a `main`.
-3. **GitHub Actions** ejecutará automáticamente `python3 scripts/build_catalog.py` y publicará la web actualizada en GitHub Pages.
+3. **GitHub Actions** regenerará automáticamente los `.pdf` (A4, con soluciones desplegadas) únicamente para los `.html` modificados fuera de `examens/` (usando caché por hash SHA-256 sin subir binarios nuevos a Git), ejecutará `python3 scripts/build_catalog.py` y publicará la web actualizada en GitHub Pages.
+   - La carpeta `examens/` se omite por defecto para no sobrescribir nunca enunciados ni soluciones oficiales del profesorado.
+   - Si alguna vez quieres generar PDFs en local, puedes ejecutar `python scripts/export_pdfs.py` (admite `--dry-run`, `--force`, `--only-existing` y `--cache-dir <carpeta>`).
 
 ## Cómo probar la web en local
 1. Regenera el catálogo tras añadir o mover archivos:

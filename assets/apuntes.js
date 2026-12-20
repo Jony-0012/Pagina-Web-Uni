@@ -44,7 +44,12 @@
   }
 
   function loadKaTeX() {
-    if (document.querySelector('link[href*="katex"]')) return;
+    if (document.querySelector('link[href*="katex"]')) {
+      document.documentElement.dataset.katexState = "custom";
+      return;
+    }
+
+    document.documentElement.dataset.katexState = "loading";
 
     var link = document.createElement("link");
     link.rel = "stylesheet";
@@ -54,21 +59,32 @@
     var katexJs = document.createElement("script");
     katexJs.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js";
     katexJs.defer = true;
+    katexJs.onerror = function () {
+      document.documentElement.dataset.katexState = "error";
+    };
     katexJs.onload = function () {
       var autoRender = document.createElement("script");
       autoRender.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js";
       autoRender.defer = true;
+      autoRender.onerror = function () {
+        document.documentElement.dataset.katexState = "error";
+      };
       autoRender.onload = function () {
-        if (typeof renderMathInElement === "function") {
-          renderMathInElement(document.body, {
-            delimiters: [
-              { left: "$$", right: "$$", display: true },
-              { left: "$", right: "$", display: false },
-              { left: "\\(", right: "\\)", display: false },
-              { left: "\\[", right: "\\]", display: true }
-            ],
-            throwOnError: false
-          });
+        try {
+          if (typeof renderMathInElement === "function") {
+            renderMathInElement(document.body, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false },
+                { left: "\\(", right: "\\)", display: false },
+                { left: "\\[", right: "\\]", display: true }
+              ],
+              throwOnError: false
+            });
+          }
+          document.documentElement.dataset.katexState = "ready";
+        } catch (_) {
+          document.documentElement.dataset.katexState = "error";
         }
       };
       document.head.appendChild(autoRender);
@@ -515,7 +531,27 @@
     updateVisibility();
   }
 
+  function initPrintAutoExpand() {
+    var closedBeforePrint = [];
+    window.addEventListener("beforeprint", function () {
+      closedBeforePrint = [];
+      document.querySelectorAll("details.solution-toggle, .quiz-block details").forEach(function (d) {
+        if (!d.open) {
+          closedBeforePrint.push(d);
+          d.open = true;
+        }
+      });
+    });
+    window.addEventListener("afterprint", function () {
+      closedBeforePrint.forEach(function (d) {
+        d.open = false;
+      });
+      closedBeforePrint = [];
+    });
+  }
+
   loadKaTeX();
+  initPrintAutoExpand();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       initUI();
