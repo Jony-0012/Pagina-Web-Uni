@@ -1245,7 +1245,7 @@ def scan_subject(subject_cfg: dict) -> dict:
                 title = "General"
 
             if "/" in sg["id"]:
-                parent_seg, child_seg = sg["id"].split("/", 1)
+                parent_seg, _child_seg = sg["id"].split("/", 1)
                 if normalize_token(parent_seg) == "finals_prova_de_sintesis":
                     parent_block = nested_parents.get(parent_seg)
                     if parent_block is None:
@@ -1253,17 +1253,10 @@ def scan_subject(subject_cfg: dict) -> dict:
                             "id": parent_seg,
                             "title": humanize_group_segment(parent_seg),
                             "items": [],
-                            "children": [],
                         }
                         nested_parents[parent_seg] = parent_block
                         ordered_subgroups.append(parent_block)
-                    parent_block["children"].append(
-                        {
-                            "id": sg["id"],
-                            "title": humanize_group_segment(child_seg),
-                            "items": sg["items"],
-                        }
-                    )
+                    parent_block["items"].extend(sg["items"])
                     continue
 
             ordered_subgroups.append(
