@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resum T.3 — Balanços d'Entropia i Exergia | Termodinàmica · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="termodinamica">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TERMODINÀMICA · ETSEIB (UPC)</span>
+      <h2>Resum T.3<br/>Entropia i Exergia</h2>
+      <p>Esquema conceptual · Rendiments isoentròpics i exergètics</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Balanç d'entropia (VC)</a></li>
+      <li><a href="#sec-2">2. Rendiments isoentròpics</a></li>
+      <li><a href="#sec-3">3. Exergia (energia disponible)</a></li>
+      <li><a href="#sec-4">4. Rendiments exergètics</a></li>
+      <li><a href="#ficha-resumen">Fitxa Resum (1 pàg.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header" style="margin-bottom:18px;padding-bottom:12px;">
+        <div class="doc-kicker">
+          <span class="badge">TERMODINÀMICA · Resum T.3</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>T.3 · Balanços d'Entropia i Exergia en Sistemes Oberts</h1>
+        <p class="doc-subtitle">Balanç d'entropia en FEE i transitori, rendiments isoentròpics, exergia de flux, teorema de Gouy-Stodola i rendiments exergètics.</p>
+      </header>
+
+      <!-- SECCIÓ 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Balanç d'entropia en sistema obert</h2>
+
+        <div class="eq-card" style="margin:8px 0 10px;padding:10px 14px;">
+          <span class="eq-label">Expressió general ($T_{\text{ent}} = \text{ct.}$ en $\text{K}$ · $\Delta S_{VC} = m_f s_f - m_i s_i$)</span>
+          $$\Delta S_{\text{uni}} = S_{\text{gen,uni}} = \Delta S_{VC} + \sum m_s s_s - \sum m_e s_e - \int \frac{\delta Q}{T_{\text{ent}}} \ge 0$$
+        </div>
+
+        <div class="grid-2" style="margin:8px 0 8px;">
+          <div class="eq-card" style="margin:0;padding:10px 14px;">
+            <span class="eq-label">Estat estacionari (FEE, 1e/1s, $\dot{m}_e = \dot{m}_s = \dot{m}$)</span>
+            $$\dot{S}_{\text{gen,uni}} = \dot{m}(s_2 - s_1) - \frac{\dot{Q}}{T_{\text{ent}}} \ge 0$$
+          </div>
+          <div class="eq-card" style="margin:0;padding:10px 14px;">
+            <span class="eq-label">Flux transitori ($s_s, s_e, T_{\text{ent}} = \text{ct.}$)</span>
+            $$\Delta S_{\text{uni}} = \Delta S_{VC} + m_s s_s - m_e s_e - \frac{Q}{T_{\text{ent}}} \ge 0$$
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Rendiments isoentròpics (adiabàtic, $0 \lt \eta \le 1$)</h2>
+
+        <div class="grid-2" style="align-items:center;margin:8px 0 10px;">
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dispositiu</th>
+                  <th>Expressió</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Turbina</strong> ($\dot{W} = \dot{m}\Delta h$)</td>
+                  <td>$\eta_T = \dfrac{\dot{W}_{\text{real}}}{\dot{W}_{\text{iso}}} = \dfrac{h_2 - h_1}{h_{2s} - h_1}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Compressor</strong> ($\dot{W} = \dot{m}\Delta h$)</td>
+                  <td>$\eta_C = \dfrac{\dot{W}_{\text{iso}}}{\dot{W}_{\text{real}}} = \dfrac{h_{2s} - h_1}{h_2 - h_1}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Bomba</strong> (líquid incomp.)</td>
+                  <td>$\eta_B = \dfrac{v(P_2 - P_1)}{h_2 - h_1}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Tovera</strong> ($\dot{W} = 0$)</td>
+                  <td>$\eta_{\text{tovera}} = \dfrac{\bar{v}_2^2 - \bar{v}_1^2}{\bar{v}_{2s}^2 - \bar{v}_1^2} = \dfrac{h_1 - h_2}{h_1 - h_{2s}} \;\xrightarrow{\bar{v}_1 \approx 0}\; \dfrac{\bar{v}_2^2}{\bar{v}_{2s}^2}$</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin:5px 2px 0;font-size:0.79rem;color:var(--text-muted);">En tots els casos adiabàtics: procés ideal $s_{2s} = s_1$; procés real $s_2 \gt s_1$.</p>
+          </div>
+
+          <figure style="margin:0;padding:8px 10px 6px;">
+            <svg viewBox="0 0 360 180" style="max-width:340px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama T-s comparant expansió i compressió real vs isoentròpica">
+              <defs>
+                <marker id="ax-t3" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="var(--text-heading, #0f172a)" />
+                </marker>
+              </defs>
+              <!-- Esquerra: Turbina -->
+              <line x1="26" y1="146" x2="168" y2="146" stroke="var(--text-heading, #0f172a)" stroke-width="1.5" marker-end="url(#ax-t3)" />
+              <line x1="26" y1="146" x2="26" y2="26" stroke="var(--text-heading, #0f172a)" stroke-width="1.5" marker-end="url(#ax-t3)" />
+              <text x="98" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">Turbina (expansió)</text>
+              <text x="172" y="150" font-size="10" font-style="italic" fill="var(--text-heading, #0f172a)">s</text>
+              <text x="18" y="30" text-anchor="end" font-size="10" font-style="italic" fill="var(--text-heading, #0f172a)">T</text>
+              <!-- Isòbares -->
+              <path d="M 42 54 Q 100 44, 150 32" fill="none" stroke="var(--border-strong, #cbd5e1)" stroke-width="1.3" />
+              <path d="M 42 128 Q 100 118, 156 98" fill="none" stroke="var(--border-strong, #cbd5e1)" stroke-width="1.3" />
+              <text x="152" y="34" font-size="8.5" fill="var(--text-muted, #64748b)">P₁</text>
+              <text x="157" y="100" font-size="8.5" fill="var(--text-muted, #64748b)">P₂</text>
+              <!-- Isoentròpic i real -->
+              <line x1="80" y1="47" x2="80" y2="120" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,2.5" />
+              <line x1="80" y1="47" x2="112" y2="112" stroke="#dc2626" stroke-width="2" />
+              <circle cx="80" cy="47" r="3" fill="var(--text-heading, #0f172a)" />
+              <circle cx="80" cy="120" r="3" fill="#16a34a" />
+              <circle cx="112" cy="112" r="3" fill="#dc2626" />
+              <text x="72" y="42" text-anchor="end" font-size="9" font-weight="700" fill="var(--text-heading, #0f172a)">1</text>
+              <text x="74" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#16a34a">2s</text>
+              <text x="121" y="122" font-size="9" font-weight="700" fill="#dc2626">2</text>
+
+              <!-- Dreta: Compressor -->
+              <line x1="202" y1="146" x2="344" y2="146" stroke="var(--text-heading, #0f172a)" stroke-width="1.5" marker-end="url(#ax-t3)" />
+              <line x1="202" y1="146" x2="202" y2="26" stroke="var(--text-heading, #0f172a)" stroke-width="1.5" marker-end="url(#ax-t3)" />
+              <text x="274" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c">Compressor</text>
+              <text x="348" y="150" font-size="10" font-style="italic" fill="var(--text-heading, #0f172a)">s</text>
+              <text x="194" y="30" text-anchor="end" font-size="10" font-style="italic" fill="var(--text-heading, #0f172a)">T</text>
+              <!-- Isòbares -->
+              <path d="M 218 56 Q 276 46, 326 34" fill="none" stroke="var(--border-strong, #cbd5e1)" stroke-width="1.3" />
+              <path d="M 218 128 Q 276 118, 330 100" fill="none" stroke="var(--border-strong, #cbd5e1)" stroke-width="1.3" />
+              <text x="328" y="36" font-size="8.5" fill="var(--text-muted, #64748b)">P₂</text>
+              <text x="332" y="102" font-size="8.5" fill="var(--text-muted, #64748b)">P₁</text>
+              <!-- Isoentròpic i real -->
+              <line x1="254" y1="121" x2="254" y2="49" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,2.5" />
+              <line x1="254" y1="121" x2="288" y2="42" stroke="#dc2626" stroke-width="2" />
+              <circle cx="254" cy="121" r="3" fill="var(--text-heading, #0f172a)" />
+              <circle cx="254" cy="49" r="3" fill="#16a34a" />
+              <circle cx="288" cy="42" r="3" fill="#dc2626" />
+              <text x="246" y="129" text-anchor="end" font-size="9" font-weight="700" fill="var(--text-heading, #0f172a)">1</text>
+              <text x="244" y="42" text-anchor="end" font-size="9" font-weight="700" fill="#16a34a">2s</text>
+              <text x="296" y="45" font-size="9" font-weight="700" fill="#dc2626">2</text>
+
+              <text x="180" y="170" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #64748b)">Línia discontínua: ideal (s₂ₛ = s₁) · Línia contínua: real (s₂ &gt; s₁)</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Exergia (energia disponible)</h2>
+
+        <div class="grid-2" style="margin:8px 0 10px;">
+          <div class="mini-card" style="padding:10px 14px;">
+            <h4 style="margin:0 0 6px;">Conceptes base (estat mort: $T_0, P_0$)</h4>
+            <ul style="margin:0;padding-left:16px;font-size:0.85rem;">
+              <li><strong>Estat mort:</strong> equilibri amb l'ambient ($T_0, P_0$).</li>
+              <li><strong>Energia mecànica:</strong> $ex_{ep} = g z$ · $ex_{ec} = \bar{v}^2/2$.</li>
+              <li><strong>Carnot:</strong> $\eta_C = \frac{|W|}{|Q|} = 1 - \frac{T_0}{T} \implies W = Q\!\left(1 - \frac{T_0}{T}\right)$.</li>
+              <li><strong>Exergia d'una calor:</strong> $Ex(Q) = |Q|\!\left(1 - \frac{T_0}{T}\right)$ ($T$ en K).</li>
+            </ul>
+          </div>
+
+          <div class="eq-card" style="margin:0;padding:10px 14px;">
+            <span class="eq-label">Exergia de flux (S.O. en FEE)</span>
+            $$ex_i = (h_i - h_0) - T_0(s_i - s_0) + \frac{\bar{v}_i^2}{2} + g z_i$$
+            <p style="margin:6px 0 0;font-size:0.83rem;color:var(--text-muted);">$Ex_i = m \cdot ex_i$ · Treball rev. màxim/mínim: $W_{\text{rev}} = m(\Delta h + \Delta e_c + \Delta e_p - T_0\Delta s) = m(ex_2 - ex_1)$</p>
+          </div>
+        </div>
+
+        <div class="eq-card" style="margin:6px 0 8px;padding:9px 14px;">
+          <span class="eq-label">Exergia destruïda / treball perdut (Gouy-Stodola)</span>
+          $$\left|\sum Ex_{\text{ent}}\right| - \left|\sum Ex_{\text{sort}}\right| = \Delta Ex_{\text{perd}} = W_{\text{perd}} = T_0\,\Delta S_{\text{uni}} \ge 0$$
+        </div>
+      </section>
+
+      <!-- SECCIÓ 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Rendiment exergètic ($\eta_{ex} = \dfrac{Ex_{\text{útil}}}{Ex_{\text{cons.}}}$)</h2>
+
+        <div class="table-wrap" style="margin:8px 0 8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Dispositiu (adiabàtic)</th>
+                <th>Rendiment exergètic $\eta_{ex}$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1) Turbina adiabàtica</strong></td>
+                <td>$\eta_{ex} = \dfrac{h_1 - h_2}{ex_1 - ex_2}$</td>
+              </tr>
+              <tr>
+                <td><strong>2) Compressor adiabàtic</strong></td>
+                <td>$\eta_{ex} = \dfrac{ex_2 - ex_1}{h_2 - h_1}$</td>
+              </tr>
+              <tr>
+                <td><strong>3) Cambra de mescla ($1 + 2 \to 3$)</strong></td>
+                <td>$\eta_{ex} = \dfrac{\dot{m}_3\,ex_3}{\dot{m}_1\,ex_1 + \dot{m}_2\,ex_2}$</td>
+              </tr>
+              <tr>
+                <td><strong>4) Bescanviador adiabàtic</strong></td>
+                <td>$\eta_{ex} = \dfrac{\dot{m}_f\,(ex_{2,f} - ex_{1,f})}{\dot{m}_c\,(ex_{1,c} - ex_{2,c})}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FITXA RESUM 1 PÀG -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:4px;">
+          <span class="badge">Fitxa Resum · 1 Pàg. A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:2px;margin-bottom:8px;font-size:1.18rem;">
+          <span class="sec-num">R</span> T.3 Entropia i Exergia — Síntesi
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Balanç d'entropia (VC)</h4>
+            <ul>
+              <li>General: $\Delta S_{\text{uni}} = \Delta S_{VC} + \sum m_s s_s - \sum m_e s_e - \int \frac{\delta Q}{T_{\text{ent}}} \ge 0$.</li>
+              <li>FEE (1e/1s): $\dot{S}_{\text{gen,uni}} = \dot{m}(s_2 - s_1) - \dot{Q}/T_{\text{ent}} \ge 0$.</li>
+              <li>Transitori: $\Delta S_{\text{uni}} = \Delta S_{VC} + m_s s_s - m_e s_e - Q/T_{\text{ent}} \ge 0$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Rendiments isoentròpics</h4>
+            <ul>
+              <li>Turbina: $\eta_T = (h_2 - h_1)/(h_{2s} - h_1)$.</li>
+              <li>Compressor: $\eta_C = (h_{2s} - h_1)/(h_2 - h_1)$.</li>
+              <li>Bomba: $\eta_B = v(P_2 - P_1)/(h_2 - h_1)$.</li>
+              <li>Tovera: $\eta_{\text{tov}} = \frac{\bar{v}_2^2 - \bar{v}_1^2}{\bar{v}_{2s}^2 - \bar{v}_1^2} = \frac{h_1 - h_2}{h_1 - h_{2s}}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Exergia (FEE)</h4>
+            <ul>
+              <li>$ex_i = (h_i - h_0) - T_0(s_i - s_0) + \bar{v}_i^2/2 + gz_i$.</li>
+              <li>$Ex(Q) = |Q|(1 - T_0/T)$ ($T, T_0$ en K).</li>
+              <li>$W_{\text{rev}} = m(ex_2 - ex_1)$; $W_{\text{perd}} = T_0 \Delta S_{\text{uni}}$.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Rendiments exergètics</h4>
+            <ul>
+              <li>Turbina: $(h_1 - h_2)/(ex_1 - ex_2)$.</li>
+              <li>Compressor: $(ex_2 - ex_1)/(h_2 - h_1)$.</li>
+              <li>Mescla: $\dot{m}_3 ex_3 / (\dot{m}_1 ex_1 + \dot{m}_2 ex_2)$.</li>
+              <li>Bescanviador: $\dot{m}_f(ex_{2,f} - ex_{1,f}) / [\dot{m}_c(ex_{1,c} - ex_{2,c})]$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

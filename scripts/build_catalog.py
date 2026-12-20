@@ -539,6 +539,8 @@ def classify_theory_source(rel_parts_in_teoria: tuple[str, ...]) -> tuple[str, t
         return "professorat", ()
 
     first = normalize_token(rel_parts_in_teoria[0])
+    if any(k in first for k in ("resumen", "resum")):
+        return "resumenes", rel_parts_in_teoria[1:]
     if any(k in first for k in ("explicad", "propia", "apunt")):
         return "explicada", rel_parts_in_teoria[1:]
     if "audio" in first:
@@ -673,6 +675,7 @@ def build_unified_theory_block(
 
     buckets: dict[str, list[tuple[tuple[str, ...], dict]]] = {
         "explicada": [],
+        "resumenes": [],
         "professorat": [],
     }
     audios_items: list[dict] = []
@@ -753,6 +756,10 @@ def build_unified_theory_block(
         st = ex_item.pop("_stem", None)
         if st:
             by_stem[st] = ex_item
+    for _, res_item in buckets["resumenes"]:
+        st = res_item.pop("_stem", None)
+        if st and st not in by_stem:
+            by_stem[st] = res_item
     for _, pr_item in buckets["professorat"]:
         st = pr_item.pop("_stem", None)
         if st and st not in by_stem:
@@ -882,6 +889,16 @@ def build_unified_theory_block(
     )
     if expl_block:
         ordered_subgroups.append(expl_block)
+
+    resum_block = build_parent_block(
+        "teoria_resumenes",
+        {"ca": "Resums", "es": "Resúmenes"},
+        buckets["resumenes"],
+        use_electrotecnia_children=(subject_id == "electrotecnia"),
+        use_folder_children=(subject_id == "tsm"),
+    )
+    if resum_block:
+        ordered_subgroups.append(resum_block)
 
     prof_block = build_parent_block(
         "teoria_professorat",
