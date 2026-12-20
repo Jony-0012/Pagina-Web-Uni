@@ -145,6 +145,7 @@
       btnViewPdf: "Veure PDF",
       btnStatement: "Enunciat",
       btnSolution: "Solució",
+      btnSolutionPdf: "Solució PDF",
       btnDownload: "Descarregar",
       btnDownloadExt: (ext) => `Descarregar ${ext.toUpperCase()}`,
       colExplained: "Explicada",
@@ -250,6 +251,7 @@
       btnViewPdf: "Ver PDF",
       btnStatement: "Enunciado",
       btnSolution: "Solución",
+      btnSolutionPdf: "Solución PDF",
       btnDownload: "Descargar",
       btnDownloadExt: (ext) => `Descargar ${ext.toUpperCase()}`,
       colExplained: "Explicada",
@@ -1640,6 +1642,7 @@
     const hasPdf = Boolean(item.pdfPath);
     const hasStatement = Boolean(item.statementPath);
     const hasSolution = Boolean(item.solutionPath);
+    const hasSolutionPdf = Boolean(item.solutionPdfPath);
     const hasOther = Boolean(item.filePath);
 
     let typeClass = "type-pdf";
@@ -1712,26 +1715,47 @@
       const rowSubjId = extraContext?.subjectId || state.activeSubjectId;
       const rowBlockId = extraContext?.blockId || state.activeBlockId || "examenes";
       const readHref = buildNoteRouteHash(rowSubjId, rowBlockId, item.solutionPath);
-      actionsHtml = `
-        <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
-          ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
-        </a>
-        <a class="btn-resource btn-secondary" href="${escapeHtml(item.statementPath)}" target="_blank" rel="noopener">
-          ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnStatement)}</span>
-        </a>
-        <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.statementPath)}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
-          ${ACTION_ICONS.download}
-        </a>
-      `;
+      actionsHtml = hasSolutionPdf
+        ? `
+          <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
+            ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
+          </a>
+          <a class="btn-resource btn-secondary" href="${escapeHtml(item.statementPath)}" target="_blank" rel="noopener">
+            ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnStatement)}</span>
+          </a>
+          <a class="btn-resource btn-secondary" href="${escapeHtml(item.solutionPdfPath)}" target="_blank" rel="noopener">
+            ${ACTION_ICONS.check}<span>${escapeHtml(tr.btnSolutionPdf)}</span>
+          </a>
+        `
+        : `
+          <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
+            ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
+          </a>
+          <a class="btn-resource btn-secondary" href="${escapeHtml(item.statementPath)}" target="_blank" rel="noopener">
+            ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnStatement)}</span>
+          </a>
+          <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.statementPath)}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
+            ${ACTION_ICONS.download}
+          </a>
+        `;
     } else if (hasHtmlSolution && !hasStatement) {
       const rowSubjId = extraContext?.subjectId || state.activeSubjectId;
       const rowBlockId = extraContext?.blockId || state.activeBlockId || "examenes";
       const readHref = buildNoteRouteHash(rowSubjId, rowBlockId, item.solutionPath);
-      actionsHtml = `
-        <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
-          ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
-        </a>
-      `;
+      actionsHtml = hasSolutionPdf
+        ? `
+          <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
+            ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
+          </a>
+          <a class="btn-resource btn-secondary" href="${escapeHtml(item.solutionPdfPath)}" target="_blank" rel="noopener">
+            ${ACTION_ICONS.check}<span>${escapeHtml(tr.btnSolutionPdf)}</span>
+          </a>
+        `
+        : `
+          <a class="btn-resource btn-primary-web" href="${escapeHtml(readHref)}">
+            ${ACTION_ICONS.book}<span>${escapeHtml(tr.btnReadWeb)}</span>
+          </a>
+        `;
     } else if (hasStatement && hasSolution) {
       // Examen emparejado: 2 botones claros en la misma fila (Enunciat + Solució)
       actionsHtml = `
@@ -2647,7 +2671,17 @@
       `
       : "";
     const webPath = getItemWebPath(item);
-    const pdfBtnHtml = item.pdfPath
+    const solPdfToolbarHtml = item.solutionPdfPath
+      ? `
+        <a class="btn-resource btn-secondary" href="${escapeHtml(item.solutionPdfPath)}" target="_blank" rel="noopener" title="${escapeHtml(tr.btnSolutionPdf)}">
+          ${ACTION_ICONS.check}<span>${escapeHtml(tr.btnSolutionPdf)}</span>
+        </a>
+        <a class="btn-resource btn-secondary btn-icon-only" href="${escapeHtml(item.solutionPdfPath)}" download title="${escapeHtml(tr.btnDownload)}" aria-label="${escapeHtml(tr.btnDownload)}">
+          ${ACTION_ICONS.download}
+        </a>
+      `
+      : "";
+    const pdfBtnHtml = (item.pdfPath
       ? `
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.pdfPath)}" download title="${escapeHtml(tr.btnDownloadPdf)}">
           ${ACTION_ICONS.download}<span>${escapeHtml(tr.btnDownloadPdf)}</span>
@@ -2662,7 +2696,7 @@
           ${ACTION_ICONS.download}
         </a>
       `
-      : "";
+      : "") + solPdfToolbarHtml;
 
     const themeLabel = state.theme === "dark" ? tr.themeToggleToLight : tr.themeToggleToDark;
     els.appRoot.innerHTML = `

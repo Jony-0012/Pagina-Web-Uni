@@ -1008,6 +1008,7 @@ def scan_subject(subject_cfg: dict) -> dict:
                         "audio_ext": None,
                         "statement_file": None,
                         "solution_file": None,
+                        "solution_pdf_file": None,
                         "other_file": None,
                         "other_ext": None,
                     }
@@ -1018,7 +1019,16 @@ def scan_subject(subject_cfg: dict) -> dict:
                     if not entry["statement_file"]:
                         entry["raw_stem"] = raw_stem
                 elif is_sol:
-                    entry["solution_file"] = fpath
+                    if ext in (".html", ".htm"):
+                        if entry["solution_file"] is not None and entry["solution_file"].suffix.lower() == ".pdf":
+                            entry["solution_pdf_file"] = entry["solution_file"]
+                        entry["solution_file"] = fpath
+                    elif ext == ".pdf":
+                        entry["solution_pdf_file"] = fpath
+                        if entry["solution_file"] is None:
+                            entry["solution_file"] = fpath
+                    else:
+                        entry["solution_file"] = fpath
                 else:
                     entry["statement_file"] = fpath
                     entry["raw_stem"] = raw_stem
@@ -1035,6 +1045,7 @@ def scan_subject(subject_cfg: dict) -> dict:
                     "audio_ext": None,
                     "statement_file": None,
                     "solution_file": None,
+                    "solution_pdf_file": None,
                     "other_file": None,
                     "other_ext": None,
                 }
@@ -1142,6 +1153,7 @@ def scan_subject(subject_cfg: dict) -> dict:
                 audio_file: Path | None = rec.get("audio_file")
                 statement_file: Path | None = rec["statement_file"]
                 solution_file: Path | None = rec["solution_file"]
+                solution_pdf_file: Path | None = rec.get("solution_pdf_file")
                 other_file: Path | None = rec["other_file"]
 
                 # Si es un audio suelto sin HTML/PDF homónimo, enviarlo al bloque Teoría
@@ -1201,6 +1213,8 @@ def scan_subject(subject_cfg: dict) -> dict:
                     elif solution_file is not None:
                         item["solutionPath"] = encode_rel_url(solution_file)
                         item["tag"] = "resueltos"
+                    if solution_pdf_file is not None and solution_pdf_file != solution_file:
+                        item["solutionPdfPath"] = encode_rel_url(solution_pdf_file)
                     if solution_file is not None and solution_file.suffix.lower() in (".html", ".htm"):
                         keywords = extract_html_keywords(solution_file)
                         if keywords:

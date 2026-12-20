@@ -298,6 +298,16 @@
       }
     }
 
+    // 1c. En exámenes HTML, ocultar todas las soluciones por defecto
+    var isExamPage =
+      Boolean(document.querySelector(".exam-info-bar")) ||
+      /\/examens\//i.test(decodeURIComponent(window.location.pathname || ""));
+    if (isExamPage) {
+      document.querySelectorAll("details.solution-toggle").forEach(function (d) {
+        d.open = false;
+      });
+    }
+
     // 2. Botón para abrir/cerrar todas las soluciones o autoevaluaciones
     var toggleables = document.querySelectorAll("details.solution-toggle, .quiz-block details");
     if (sidebar && toggleables.length > 0 && !sidebar.querySelector(".toc-secondary-btn")) {
