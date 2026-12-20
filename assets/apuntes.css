@@ -1835,10 +1835,137 @@ html[data-theme="dark"] .hero-pill { background: var(--accent-tag-bg); color: va
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+
+  /* Toggles de solución y autoevaluación más claros y responsivos */
+  details.solution-toggle > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  details.solution-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.solution-toggle > summary::before {
+    content: "▸";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    font-size: 0.78rem;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+    transition: transform 0.18s ease, background-color 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  details.solution-toggle[open] > summary::before {
+    transform: rotate(90deg);
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  details.solution-toggle > summary:hover {
+    background: color-mix(in srgb, var(--accent) 12%, var(--accent-light));
+  }
+
+  html[data-theme="dark"] details.solution-toggle > summary {
+    color: var(--accent-tag-text);
+  }
+
+  html[data-theme="dark"] details.solution-toggle > summary::before {
+    color: var(--accent-tag-text);
+    background: color-mix(in srgb, var(--accent-mid) 22%, transparent);
+  }
+
+  html[data-theme="dark"] details.solution-toggle[open] > summary::before {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Etiquetas de bloque (Enunciado / Resolución / Explicación) con mayor legibilidad */
+  .block-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: rgba(100, 116, 139, 0.1);
+    margin-bottom: 8px;
+  }
+
+  .solution-body .block-label {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .explanation-box .block-label {
+    background: color-mix(in srgb, var(--blue-border) 14%, transparent);
+  }
+
+  html[data-theme="dark"] .block-label {
+    background: rgba(148, 163, 184, 0.14);
+  }
+
+  html[data-theme="dark"] .solution-body .block-label {
+    color: var(--accent-tag-text);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  /* Botón flotante "Volver arriba" */
+  .back-to-top-btn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 115;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-heading);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .back-to-top-btn.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .back-to-top-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .back-to-top-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (max-width: 980px) {
+    .back-to-top-btn {
+      bottom: 66px;
+      right: 18px;
+    }
+  }
 }
 
 @media print {
-  .reading-progress-bar {
+  .reading-progress-bar,
+  .back-to-top-btn {
     display: none !important;
   }
 

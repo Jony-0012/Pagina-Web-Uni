@@ -491,14 +491,40 @@
     updateBar();
   }
 
+  function initBackToTop() {
+    if (document.querySelector(".back-to-top-btn")) return;
+    var isCat = (document.documentElement.lang || "").toLowerCase().startsWith("ca");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "back-to-top-btn";
+    btn.setAttribute("aria-label", isCat ? "Tornar a dalt" : "Volver arriba");
+    btn.title = isCat ? "Tornar a dalt" : "Volver arriba";
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>';
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.body.appendChild(btn);
+
+    function updateVisibility() {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      btn.classList.toggle("is-visible", scrollTop > 420);
+    }
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
+  }
+
   loadKaTeX();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       initUI();
       initReadingProgressBar();
+      initBackToTop();
     });
   } else {
     initUI();
     initReadingProgressBar();
+    initBackToTop();
   }
 })();

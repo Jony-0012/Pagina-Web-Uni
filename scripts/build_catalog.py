@@ -116,7 +116,13 @@ IGNORED_DIRS = {
 ROOT_IGNORED_FILES = {
     "index.html",
     "styles.css",
+    "enhancements.css",
     "app.js",
+    "ia.js",
+    "enhancements.js",
+    "sw.js",
+    "manifest.json",
+    "puente_ia.py",
     "catalog.json",
     "readme.md",
     "license",

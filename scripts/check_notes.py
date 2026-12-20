@@ -29,6 +29,8 @@ RE_BAD_DEGREE = re.compile(r"\\,\s*\^\\circ")
 RE_IMG_SRC = re.compile(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']', re.IGNORECASE)
 RE_BODY_ASIG = re.compile(r'<body\b[^>]*\bdata-asignatura=["\']([^"\']+)["\']', re.IGNORECASE)
 RE_SCRIPT_STYLE = re.compile(r"<(script|style|svg)\b[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL)
+RE_BOX_NO_BASE = re.compile(r'class=["\']box-(?:physics|exam|industry|update|error)["\']', re.IGNORECASE)
+RE_LEGACY_SIDEBAR = re.compile(r'class=["\'](?:sidebar-header|sidebar-actions|toc|sol-global-btn)["\']', re.IGNORECASE)
 
 
 def sha256_file(path: Path) -> str:
@@ -63,6 +65,21 @@ def check_html(path: Path, subject_id: str) -> list[str]:
 
     if RE_BAD_DEGREE.search(raw):
         issues.append(f"[KATEX] {rel}: contiene '\\,^\\circ' (usar '^\\circ' o '\\,{{}}^\\circ')")
+
+    if RE_BOX_NO_BASE.search(raw):
+        issues.append(f"[FORMAT] {rel}: caja semántica sin clase base 'box' (usar class=\"box box-...\")")
+
+    if RE_LEGACY_SIDEBAR.search(raw):
+        issues.append(f"[FORMAT] {rel}: usa clases de sidebar heredadas (sidebar-header/sidebar-actions/toc/sol-global-btn)")
+
+    if "toc-print-btn" not in raw:
+        issues.append(f"[FORMAT] {rel}: falta botón 'toc-print-btn' en el sidebar")
+
+    if "problem-card" in raw:
+        if "problem-badge" not in raw:
+            issues.append(f"[FORMAT] {rel}: tiene .problem-card sin .problem-badge")
+        if "block-label" not in raw:
+            issues.append(f"[FORMAT] {rel}: tiene .problem-card sin .block-label")
 
     # Comprobar $ sueltos fuera de <script>, <style> y <svg>
     cleaned = RE_SCRIPT_STYLE.sub("", raw)

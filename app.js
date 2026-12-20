@@ -12,6 +12,10 @@
   const STORAGE_LANG_KEY = "etseib_portal_lang";
   const STORAGE_THEME_KEY = "theme";
   const STORAGE_PROGRESS_KEY = "etseib_study_progress";
+  const STORAGE_FAVORITES_KEY = "etseib_favorites";
+  const STORAGE_COLLAPSED_KEY = "etseib_collapsed_groups";
+  const STORAGE_AUDIO_POS_KEY = "etseib_audio_positions";
+  const STORAGE_LAST_AUDIO_KEY = "etseib_last_audio";
   const STORAGE_READER_HEADER_KEY = "etseib_reader_header_collapsed";
   const PLAYBACK_RATES = [1, 1.25, 1.5, 2];
 
@@ -190,6 +194,15 @@
       readerShowBarTitle: "Mostrar barra superior",
       readerNotFoundTitle: "Document no trobat",
       readerNotFoundDesc: "No s'ha pogut localitzar aquest apunt al catàleg.",
+      favAdd: "Afegeix a preferits",
+      favRemove: "Treu de preferits",
+      favAddedToast: "Afegit a preferits",
+      favRemovedToast: "Tret de preferits",
+      quickContinueTitle: "Continua on ho vas deixar",
+      quickFavoritesTitle: "Preferits",
+      quickClear: "Neteja",
+      quickResumeAudio: (timeStr) => `Reprèn àudio · ${timeStr}`,
+      readerTimerLabel: "Temporitzador",
       footerLeft: "ETSEIB · Universitat Politècnica de Catalunya (UPC)",
       footerRight: "Portal d'apunts generat automàticament",
     },
@@ -286,6 +299,15 @@
       readerShowBarTitle: "Mostrar barra superior",
       readerNotFoundTitle: "Documento no encontrado",
       readerNotFoundDesc: "No se pudo localizar este apunte en el catálogo.",
+      favAdd: "Añadir a favoritos",
+      favRemove: "Quitar de favoritos",
+      favAddedToast: "Añadido a favoritos",
+      favRemovedToast: "Quitado de favoritos",
+      quickContinueTitle: "Continúa donde lo dejaste",
+      quickFavoritesTitle: "Favoritos",
+      quickClear: "Limpiar",
+      quickResumeAudio: (timeStr) => `Reanudar audio · ${timeStr}`,
+      readerTimerLabel: "Temporizador",
       footerLeft: "ETSEIB · Universitat Politècnica de Catalunya (UPC)",
       footerRight: "Portal de apuntes generado automáticamente",
     },
@@ -334,6 +356,9 @@
     print: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
     external: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
     sparkle: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>`,
+    star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
+    timer: `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>`,
   };
 
   const state = {
@@ -343,13 +368,14 @@
     theme: loadSavedTheme(),
     readerHeaderCollapsed: loadReaderHeaderCollapsed(),
     progressMap: loadStudyProgress(),
+    favoritesMap: loadFavorites(),
     activeSubjectId: null,
     activeBlockId: null,
     activeNotePath: null,
     activeTagFilter: "all",
     searchQuery: "",
-    // Mapa de subgrupos plegados: key `${subjectId}::${blockId}::${sgId}` -> boolean (true = collapsed)
-    collapsedMap: {},
+    // Mapa de subgrupos plegados persistido en localStorage
+    collapsedMap: loadCollapsedMap(),
     // Drawer abierto en una fila de tema: `${rowId}::${col}` o null
     openDrawerKey: null,
     // Estado del reproductor flotante de audio
@@ -476,6 +502,257 @@
     } catch (_) {
       // Ignorar
     }
+  }
+
+  function loadFavorites() {
+    try {
+      const raw = localStorage.getItem(STORAGE_FAVORITES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+      }
+    } catch (_) {}
+    return {};
+  }
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem(STORAGE_FAVORITES_KEY, JSON.stringify(state.favoritesMap));
+    } catch (_) {}
+  }
+
+  function loadCollapsedMap() {
+    try {
+      const raw = localStorage.getItem(STORAGE_COLLAPSED_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+      }
+    } catch (_) {}
+    return {};
+  }
+
+  function saveCollapsedMap() {
+    try {
+      localStorage.setItem(STORAGE_COLLAPSED_KEY, JSON.stringify(state.collapsedMap));
+    } catch (_) {}
+  }
+
+  function loadAudioPositions() {
+    try {
+      const raw = localStorage.getItem(STORAGE_AUDIO_POS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch (_) {}
+    return {};
+  }
+
+  function saveAudioPosition(src, sec) {
+    if (!src) return;
+    try {
+      const map = loadAudioPositions();
+      if (!Number.isFinite(sec) || sec <= 1) {
+        delete map[src];
+      } else {
+        map[src] = Math.floor(sec);
+      }
+      localStorage.setItem(STORAGE_AUDIO_POS_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function saveLastAudio(src, title, accent, sec) {
+    if (!src) return;
+    try {
+      localStorage.setItem(
+        STORAGE_LAST_AUDIO_KEY,
+        JSON.stringify({
+          src,
+          title: title || "Audio",
+          accent: accent || "#2563eb",
+          time: Math.max(0, Math.floor(sec || 0)),
+          ts: Date.now(),
+        })
+      );
+    } catch (_) {}
+  }
+
+  function loadLastAudio() {
+    try {
+      const raw = localStorage.getItem(STORAGE_LAST_AUDIO_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.src ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function getItemPrimaryHref(item, subjectId, blockId) {
+    if (item.htmlPath) {
+      return {
+        href: buildNoteRouteHash(subjectId, blockId, item.htmlPath),
+        isInternal: true,
+      };
+    }
+    if (isHtmlPath(item.solutionPath)) {
+      return {
+        href: buildNoteRouteHash(subjectId, blockId, item.solutionPath),
+        isInternal: true,
+      };
+    }
+    const external = item.pdfPath || item.solutionPath || item.statementPath || item.filePath || "";
+    return { href: external, isInternal: false };
+  }
+
+  function renderFavoriteButton(favKey, meta = {}) {
+    if (!favKey) return "";
+    const tr = t();
+    const isFav = Boolean(state.favoritesMap[favKey]);
+    const label = isFav ? tr.favRemove : tr.favAdd;
+    return `
+      <button
+        type="button"
+        class="fav-toggle-btn ${isFav ? "is-fav" : ""}"
+        data-fav-key="${escapeHtml(favKey)}"
+        data-fav-title="${escapeHtml(meta.title || "")}"
+        data-fav-href="${escapeHtml(meta.href || "")}"
+        data-fav-internal="${meta.isInternal ? "1" : "0"}"
+        data-fav-subj="${escapeHtml(meta.subjectCode || "")}"
+        data-fav-accent="${escapeHtml(meta.accent || "")}"
+        title="${escapeHtml(label)}"
+        aria-label="${escapeHtml(label)}"
+        aria-pressed="${isFav}"
+      >
+        ${ACTION_ICONS.star}
+      </button>
+    `;
+  }
+
+  function renderHomeQuickStrip() {
+    const tr = t();
+    const recents =
+      window.PortalEnhancements && typeof window.PortalEnhancements.loadRecents === "function"
+        ? window.PortalEnhancements.loadRecents().slice(0, 4)
+        : [];
+    const lastAudio = loadLastAudio();
+    const favEntries = Object.entries(state.favoritesMap)
+      .map(([key, val]) => ({ key, ...(val || {}) }))
+      .filter((x) => x.href && x.title)
+      .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+      .slice(0, 5);
+
+    const hasContinue = recents.length > 0 || Boolean(lastAudio);
+    const hasFavs = favEntries.length > 0;
+    if (!hasContinue && !hasFavs) return "";
+
+    let continueHtml = "";
+    if (hasContinue) {
+      const audioRow = lastAudio
+        ? `
+          <button
+            type="button"
+            class="quick-item quick-item-btn"
+            style="--item-accent: ${escapeHtml(lastAudio.accent || "#2563eb")}"
+            data-play-audio="${escapeHtml(lastAudio.src)}"
+            data-audio-title="${escapeHtml(lastAudio.title)}"
+            data-audio-accent="${escapeHtml(lastAudio.accent || "#2563eb")}"
+          >
+            <span class="quick-item-main">
+              <span class="quick-item-dot"></span>
+              <span class="quick-item-title">${escapeHtml(lastAudio.title)}</span>
+            </span>
+            <span class="quick-item-meta">${escapeHtml(tr.quickResumeAudio(formatAudioTime(lastAudio.time || 0)))}</span>
+          </button>
+        `
+        : "";
+      const recentRows = recents
+        .map(
+          (r) => `
+          <a
+            class="quick-item"
+            style="--item-accent: ${escapeHtml(r.accent || "#2563eb")}"
+            href="${escapeHtml(r.href)}"
+            ${r.isInternal ? "" : 'target="_blank" rel="noopener"'}
+          >
+            <span class="quick-item-main">
+              <span class="quick-item-dot"></span>
+              <span class="quick-item-title">${escapeHtml(r.title)}</span>
+            </span>
+            ${r.subjectCode ? `<span class="quick-item-meta">${escapeHtml(r.subjectCode)}</span>` : ""}
+          </a>
+        `
+        )
+        .join("");
+
+      continueHtml = `
+        <div class="quick-panel">
+          <div class="quick-panel-header">
+            <h3 class="quick-panel-title">${ACTION_ICONS.clock}<span>${escapeHtml(tr.quickContinueTitle)}</span></h3>
+            <button type="button" class="quick-panel-clear" data-clear-recents="true">${escapeHtml(tr.quickClear)}</button>
+          </div>
+          <div class="quick-list">
+            ${audioRow}
+            ${recentRows}
+          </div>
+        </div>
+      `;
+    }
+
+    let favHtml = "";
+    if (hasFavs) {
+      const favRows = favEntries
+        .map((f) => {
+          const isAudioFav = /\.(mp3|m4a|wav|ogg|opus)(\?|#|$)/i.test(f.href || "");
+          if (isAudioFav) {
+            return `
+          <button
+            type="button"
+            class="quick-item quick-item-btn"
+            style="--item-accent: ${escapeHtml(f.accent || "#f59e0b")}"
+            data-play-audio="${escapeHtml(f.href)}"
+            data-audio-title="${escapeHtml(f.title)}"
+            data-audio-accent="${escapeHtml(f.accent || "#f59e0b")}"
+          >
+            <span class="quick-item-main">
+              <span class="quick-item-dot"></span>
+              <span class="quick-item-title">${escapeHtml(f.title)}</span>
+            </span>
+            ${f.subjectCode ? `<span class="quick-item-meta">${escapeHtml(f.subjectCode)}</span>` : ""}
+          </button>
+        `;
+          }
+          return `
+          <a
+            class="quick-item"
+            style="--item-accent: ${escapeHtml(f.accent || "#f59e0b")}"
+            href="${escapeHtml(f.href)}"
+            ${f.isInternal ? "" : 'target="_blank" rel="noopener"'}
+          >
+            <span class="quick-item-main">
+              <span class="quick-item-dot"></span>
+              <span class="quick-item-title">${escapeHtml(f.title)}</span>
+            </span>
+            ${f.subjectCode ? `<span class="quick-item-meta">${escapeHtml(f.subjectCode)}</span>` : ""}
+          </a>
+        `;
+        })
+        .join("");
+
+      favHtml = `
+        <div class="quick-panel">
+          <div class="quick-panel-header">
+            <h3 class="quick-panel-title">${ACTION_ICONS.star}<span>${escapeHtml(tr.quickFavoritesTitle)} (${favEntries.length})</span></h3>
+          </div>
+          <div class="quick-list">
+            ${favRows}
+          </div>
+        </div>
+      `;
+    }
+
+    return `<section class="quick-strip" aria-label="${escapeHtml(tr.quickContinueTitle)}">${continueHtml}${favHtml}</section>`;
   }
 
   function getResourceProgressKey(item) {
@@ -694,11 +971,21 @@
     as.title = title || "Audio";
     as.accent = accent || "#2563eb";
     if (!isSame) {
+      const savedPos = loadAudioPositions()[src] || 0;
       as.src = src;
-      as.currentTime = 0;
+      as.currentTime = savedPos;
       as.duration = 0;
       audioEl.src = src;
       audioEl.playbackRate = as.playbackRate;
+      const trySeek = () => {
+        if (savedPos > 1 && Number.isFinite(audioEl.duration) && savedPos < audioEl.duration - 2) {
+          try {
+            audioEl.currentTime = savedPos;
+          } catch (_) {}
+        }
+      };
+      audioEl.addEventListener("loadedmetadata", trySeek, { once: true });
+      saveLastAudio(src, as.title, as.accent, savedPos);
       audioEl.play().then(() => {
         as.playing = true;
         renderFloatingAudioPlayer();
@@ -1301,6 +1588,23 @@
       ? `<p class="resource-context">${escapeHtml(contextText)}</p>`
       : "";
 
+    const explPrimary = expl.find((x) => x.htmlPath) || expl[0] || prof.find((x) => x.htmlPath) || prof[0] || null;
+    const topicSubjId = extraContext?.subjectId || state.activeSubjectId;
+    const topicBlockId = extraContext?.blockId || state.activeBlockId || "teoria";
+    const topicSubjObj = state.catalog?.subjects?.find((s) => s.id === topicSubjId);
+    const topicFavLink = explPrimary ? getItemPrimaryHref(explPrimary, topicSubjId, topicBlockId) : { href: "", isInternal: false };
+    const topicFavKey = explPrimary ? getResourceProgressKey(explPrimary) : "";
+    const topicFavBtnHtml =
+      topicFavKey && topicFavLink.href
+        ? renderFavoriteButton(topicFavKey, {
+            title: item.title,
+            href: topicFavLink.href,
+            isInternal: topicFavLink.isInternal,
+            subjectCode: extraContext?.subjectCode || topicSubjObj?.code || "",
+            accent: accentColor,
+          })
+        : "";
+
     const drawerHtml = renderTopicDrawer(item, rowKeyBase, openCol);
 
     return `
@@ -1317,6 +1621,7 @@
             </div>
           </div>
           <div class="topic-columns">
+            ${topicFavBtnHtml ? `<div class="topic-col">${topicFavBtnHtml}</div>` : ""}
             ${explHtml ? `<div class="topic-col">${explHtml}</div>` : ""}
             ${profHtml ? `<div class="topic-col">${profHtml}</div>` : ""}
             ${audioHtml ? `<div class="topic-col">${audioHtml}</div>` : ""}
@@ -1501,8 +1806,21 @@
     }
 
     const studyBtnHtml = renderStudyStatusButton(item);
-    if (studyBtnHtml) {
-      actionsHtml = `${studyBtnHtml}${actionsHtml}`;
+    const rowSubjIdForFav = extraContext?.subjectId || state.activeSubjectId;
+    const rowBlockIdForFav = extraContext?.blockId || state.activeBlockId || "teoria";
+    const rowSubjObj = state.catalog?.subjects?.find((s) => s.id === rowSubjIdForFav);
+    const favLinkInfo = getItemPrimaryHref(item, rowSubjIdForFav, rowBlockIdForFav);
+    const favBtnHtml = favLinkInfo.href
+      ? renderFavoriteButton(getResourceProgressKey(item), {
+          title: item.title,
+          href: favLinkInfo.href,
+          isInternal: favLinkInfo.isInternal,
+          subjectCode: extraContext?.subjectCode || rowSubjObj?.code || "",
+          accent: accentColor,
+        })
+      : "";
+    if (studyBtnHtml || favBtnHtml) {
+      actionsHtml = `${favBtnHtml}${studyBtnHtml}${actionsHtml}`;
     }
 
     const contextText =
@@ -1675,6 +1993,8 @@
           }
         </div>
       </section>
+
+      ${renderHomeQuickStrip()}
 
       <section class="subjects-grid" aria-label="${escapeHtml(tr.metricSubjects)}">
         ${cardsHtml}
@@ -2301,6 +2621,18 @@
     }
 
     const studyBtnHtml = renderStudyStatusButton(item);
+    const readerFavBtnHtml = renderFavoriteButton(getResourceProgressKey(item), {
+      title: item.title,
+      href: entry.routeHash,
+      isInternal: true,
+      subjectCode: subj.code,
+      accent: subj.accent,
+    });
+    const readerTimerBtnHtml = `
+      <button type="button" class="btn-resource btn-secondary btn-icon-only" data-open-timer="true" title="${escapeHtml(tr.readerTimerLabel)}" aria-label="${escapeHtml(tr.readerTimerLabel)}">
+        ${ACTION_ICONS.timer}
+      </button>
+    `;
     const audioBtnHtml = item.audioPath
       ? `
         <button
@@ -2348,6 +2680,7 @@
             <button
               type="button"
               class="btn-resource btn-secondary reader-nav-btn"
+              data-reader-dir="prev"
               ${prevEntry ? `data-reader-nav="${escapeHtml(prevEntry.routeHash)}" title="${escapeHtml(prevEntry.item.title)}"` : "disabled"}
             >
               ${ACTION_ICONS.arrowLeft}<span class="reader-nav-label">${escapeHtml(tr.readerPrevTopic)}</span>
@@ -2364,6 +2697,7 @@
             <button
               type="button"
               class="btn-resource btn-primary-web reader-nav-btn"
+              data-reader-dir="next"
               ${nextEntry ? `data-reader-nav="${escapeHtml(nextEntry.routeHash)}" title="${escapeHtml(nextEntry.item.title)}"` : "disabled"}
             >
               <span class="reader-nav-label">${escapeHtml(tr.readerNextTopic)}</span>${ACTION_ICONS.arrowRight}
@@ -2374,6 +2708,8 @@
             <button type="button" class="btn-resource btn-tutor-ia" data-open-tutor-ia="true" title="Tutor IA">
               ${ACTION_ICONS.sparkle}<span class="reader-action-label">Tutor IA</span>
             </button>
+            ${readerTimerBtnHtml}
+            ${readerFavBtnHtml}
             ${studyBtnHtml}
             ${audioBtnHtml}
             ${pdfBtnHtml}
@@ -2454,6 +2790,16 @@
         if (window.TutorIA && typeof window.TutorIA.attachIframe === "function") {
           window.TutorIA.attachIframe(frame);
         }
+      });
+    }
+
+    if (window.PortalEnhancements && typeof window.PortalEnhancements.recordRecent === "function") {
+      window.PortalEnhancements.recordRecent({
+        title: item.title,
+        href: entry.routeHash,
+        isInternal: true,
+        subjectCode: subj.code,
+        accent: subj.accent,
       });
     }
 
@@ -2546,6 +2892,24 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      if (document.body.classList.contains("is-reader-active") && e.altKey && !e.ctrlKey && !e.metaKey) {
+        if (e.key === "ArrowLeft") {
+          const prevBtn = document.querySelector('[data-reader-dir="prev"]');
+          if (prevBtn && prevBtn.dataset.readerNav) {
+            e.preventDefault();
+            window.location.hash = prevBtn.dataset.readerNav;
+          }
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          const nextBtn = document.querySelector('[data-reader-dir="next"]');
+          if (nextBtn && nextBtn.dataset.readerNav) {
+            e.preventDefault();
+            window.location.hash = nextBtn.dataset.readerNav;
+          }
+          return;
+        }
+      }
       if (
         (e.key === "/" && document.activeElement !== els.searchInput) ||
         ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")
@@ -2589,6 +2953,73 @@
           window.TutorIA.toggle();
         }
         return;
+      }
+
+      if (e.target.closest("[data-open-timer]")) {
+        if (window.PortalEnhancements && typeof window.PortalEnhancements.toggleTimerPanel === "function") {
+          window.PortalEnhancements.toggleTimerPanel();
+        }
+        return;
+      }
+
+      if (e.target.closest("[data-clear-recents]")) {
+        try {
+          localStorage.removeItem("etseib_recent_docs");
+          localStorage.removeItem(STORAGE_LAST_AUDIO_KEY);
+        } catch (_) {}
+        if (window.PortalEnhancements && typeof window.PortalEnhancements.renderRecents === "function") {
+          window.PortalEnhancements.renderRecents();
+        }
+        renderHomeView();
+        return;
+      }
+
+      const favBtn = e.target.closest("[data-fav-key]");
+      if (favBtn) {
+        const key = favBtn.dataset.favKey;
+        if (key) {
+          const tr = t();
+          const wasFav = Boolean(state.favoritesMap[key]);
+          if (wasFav) {
+            delete state.favoritesMap[key];
+          } else {
+            state.favoritesMap[key] = {
+              title: favBtn.dataset.favTitle || key,
+              href: favBtn.dataset.favHref || "",
+              isInternal: favBtn.dataset.favInternal === "1",
+              subjectCode: favBtn.dataset.favSubj || "",
+              accent: favBtn.dataset.favAccent || "#f59e0b",
+              ts: Date.now(),
+            };
+          }
+          saveFavorites();
+          const isNowFav = !wasFav;
+          const label = isNowFav ? tr.favRemove : tr.favAdd;
+          favBtn.classList.toggle("is-fav", isNowFav);
+          favBtn.setAttribute("aria-pressed", String(isNowFav));
+          favBtn.setAttribute("aria-label", label);
+          favBtn.title = label;
+          if (window.PortalEnhancements && typeof window.PortalEnhancements.showToast === "function") {
+            window.PortalEnhancements.showToast(isNowFav ? tr.favAddedToast : tr.favRemovedToast, 2000);
+          }
+        }
+        return;
+      }
+
+      const pdfExtLink = e.target.closest('a[target="_blank"][href]');
+      if (pdfExtLink && /\.(pdf|pptx|docx|xlsx)(\?|#|$)/i.test(pdfExtLink.getAttribute("href") || "")) {
+        const row = pdfExtLink.closest(".resource-row");
+        const titleEl = row?.querySelector(".resource-title");
+        const subj = state.catalog?.subjects?.find((s) => s.id === state.activeSubjectId);
+        if (window.PortalEnhancements && typeof window.PortalEnhancements.recordRecent === "function") {
+          window.PortalEnhancements.recordRecent({
+            title: titleEl?.textContent?.trim() || pdfExtLink.textContent?.trim() || "Document",
+            href: pdfExtLink.getAttribute("href"),
+            isInternal: false,
+            subjectCode: subj?.code || "",
+            accent: subj?.accent || "#2563eb",
+          });
+        }
       }
 
       if (e.target.closest("[data-reader-toggle-header]")) {
@@ -2641,6 +3072,7 @@
           const nextCollapsed = !section.classList.contains("is-collapsed");
           const key = `${state.activeSubjectId}::${state.activeBlockId}::${sgId}`;
           state.collapsedMap[key] = nextCollapsed;
+          saveCollapsedMap();
           section.classList.toggle("is-collapsed", nextCollapsed);
           sgToggle.setAttribute("aria-expanded", String(!nextCollapsed));
         }
@@ -2663,6 +3095,7 @@
               state.collapsedMap[chKey] = shouldCollapse;
             }
           }
+          saveCollapsedMap();
           renderApp();
         }
         return;
@@ -2675,6 +3108,7 @@
         if (sgKey) {
           const key = `${state.activeSubjectId}::${state.activeBlockId}::${sgKey}`;
           state.collapsedMap[key] = false;
+          saveCollapsedMap();
           renderApp();
         }
         const targetEl = document.getElementById(jumpLink.dataset.scrollTarget);
@@ -2826,12 +3260,24 @@
       state.audioState.duration = audioEl.duration || 0;
       updateFloatingAudioProgressUI();
     });
+    let lastAudioSaveTs = 0;
     audioEl.addEventListener("timeupdate", () => {
       state.audioState.currentTime = audioEl.currentTime || 0;
       if (Number.isFinite(audioEl.duration)) {
         state.audioState.duration = audioEl.duration;
       }
       updateFloatingAudioProgressUI();
+      const now = Date.now();
+      if (state.audioState.src && now - lastAudioSaveTs > 2500) {
+        lastAudioSaveTs = now;
+        saveAudioPosition(state.audioState.src, state.audioState.currentTime);
+        saveLastAudio(
+          state.audioState.src,
+          state.audioState.title,
+          state.audioState.accent,
+          state.audioState.currentTime
+        );
+      }
     });
     audioEl.addEventListener("play", () => {
       state.audioState.playing = true;
@@ -2839,10 +3285,22 @@
     });
     audioEl.addEventListener("pause", () => {
       state.audioState.playing = false;
+      if (state.audioState.src) {
+        saveAudioPosition(state.audioState.src, audioEl.currentTime || 0);
+        saveLastAudio(
+          state.audioState.src,
+          state.audioState.title,
+          state.audioState.accent,
+          audioEl.currentTime || 0
+        );
+      }
       renderFloatingAudioPlayer();
     });
     audioEl.addEventListener("ended", () => {
       state.audioState.playing = false;
+      if (state.audioState.src) {
+        saveAudioPosition(state.audioState.src, 0);
+      }
       renderFloatingAudioPlayer();
     });
 
