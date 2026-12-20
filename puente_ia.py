@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puente local entre la web d'apunts y los CLI oficiales (agy y claude)."""
+"""Puente local entre la web d'apunts y el CLI oficial (agy)."""
 import base64
 import binascii
 import json
@@ -21,7 +21,6 @@ MAX_IMAGEN_BYTES = 5 * 1024 * 1024
 TIMEOUT = 120
 
 AGY = shutil.which("agy")
-CLAUDE = shutil.which("claude")
 LOCK = threading.Lock()
 MODELO_RE = re.compile(r"^[a-zA-Z0-9._:/\-\[\]]{1,100}$")
 _MODELOS_AGY_CACHE = None
@@ -95,21 +94,6 @@ def _extraer_tokens_dict(obj):
 
 def parsear_salida_cli(motor, stdout):
     datos = json.loads(stdout)
-    if motor == "claude":
-        if datos.get("is_error"):
-            raise RuntimeError(datos.get("result") or "Error en Claude CLI")
-        tokens = _extraer_tokens_dict(datos.get("usage"))
-        if not tokens and isinstance(datos.get("modelUsage"), dict):
-            tokens = sum(_extraer_tokens_dict(v) for v in datos["modelUsage"].values())
-        coste = datos.get("total_cost_usd")
-        if coste is None:
-            coste = datos.get("cost_usd")
-        return {
-            "respuesta": datos.get("result", ""),
-            "segundos": datos.get("duration_ms", 0) / 1000,
-            "tokens": tokens,
-            "costeUsd": round(float(coste), 6) if isinstance(coste, (int, float)) else None,
-        }
     if datos.get("status") != "SUCCESS":
         raise RuntimeError(f"agy: {datos.get('status')}")
     tokens = _extraer_tokens_dict(datos.get("usage") or datos.get("stats") or datos.get("tokens"))
@@ -375,11 +359,9 @@ class Handler(BaseHTTPRequestHandler):
             "ok": True,
             "motores": {
                 "agy": bool(AGY),
-                "claude": bool(CLAUDE),
             },
             "modelos": {
                 "agy": listar_modelos_agy(),
-                "claude": ["sonnet", "opus", "haiku"],
             },
             "uso": {
                 "agy": consultar_uso_agy(forzar=forzar),
@@ -409,15 +391,13 @@ class Handler(BaseHTTPRequestHandler):
         instrucciones_extra = str(datos.get("systemInstruction", ""))[:20_000]
         imagen_b64 = datos.get("imagenBase64")
 
-        if motor not in ("agy", "claude"):
+        if motor != "agy":
             return self._json(400, {"error": "motor no soportado"})
         if modelo and not MODELO_RE.match(modelo):
             return self._json(400, {"error": "modelo no válido"})
         if not pregunta:
             return self._json(400, {"error": "pregunta vacía"})
-        if motor == "claude" and not CLAUDE:
-            return self._json(500, {"error": "no se encuentra 'claude' (Claude Code CLI) en el PATH"})
-        if motor == "agy" and not AGY:
+        if not AGY:
             return self._json(500, {"error": "no se encuentra 'agy' (Antigravity CLI) en el PATH"})
 
         raw_img = None
@@ -436,23 +416,14 @@ class Handler(BaseHTTPRequestHandler):
             if raw_img is not None:
                 (tmp_path / "imagen.png").write_bytes(raw_img)
 
-            if motor == "claude":
-                cmd = [
-                    CLAUDE, "-p", INSTRUCCIONES_BASE,
-                    "--output-format", "json",
-                    "--tools", "Read",
-                ]
-                if modelo:
-                    cmd.extend(["--model", modelo])
-            else:
-                cmd = [
-                    AGY, "-p", INSTRUCCIONES_BASE,
-                    "--output-format", "json",
-                    "--sandbox",
-                    "--print-timeout", f"{TIMEOUT}s",
-                ]
-                if modelo:
-                    cmd.extend(["--model", modelo])
+            cmd = [
+                AGY, "-p", INSTRUCCIONES_BASE,
+                "--output-format", "json",
+                "--sandbox",
+                "--print-timeout", f"{TIMEOUT}s",
+            ]
+            if modelo:
+                cmd.extend(["--model", modelo])
 
             try:
                 r = subprocess.run(
@@ -492,6 +463,6 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"Puente IA escuchando en http://127.0.0.1:{PUERTO}", flush=True)
-    print(f"CLI detectados -> agy: {bool(AGY)} | claude: {bool(CLAUDE)}", flush=True)
+    print(f"CLI detectados -> agy: {bool(AGY)}", flush=True)
     print(f"Token (pégalo una vez en la web): {TOKEN}", flush=True)
     ThreadingHTTPServer(("127.0.0.1", PUERTO), Handler).serve_forever()

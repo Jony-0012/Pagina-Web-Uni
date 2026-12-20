@@ -14,16 +14,13 @@
   const STORAGE_API_KEY = "geminiApiKey";
   const STORAGE_MODEL_KEY = "geminiModel";
   const STORAGE_MODEL_AGY_KEY = "iaModelAgy";
-  const STORAGE_MODEL_CLAUDE_KEY = "iaModelClaude";
   const STORAGE_PROVIDER_KEY = "iaProvider";
   const STORAGE_LOCAL_TOKEN_KEY = "iaLocalToken";
   const STORAGE_WIDTH_KEY = "tutorIaPanelWidth";
   const STORAGE_USAGE_KEY = "tutorIaDailyUsage";
-  const STORAGE_CLAUDE_USAGE_KEY = "tutorIaClaudeWindowUsage";
-  const CLAUDE_WINDOW_MS = 5 * 60 * 60 * 1000; // Ventana móvil de 5 horas (Claude Pro)
   const PUENTE_URL = "http://127.0.0.1:8765";
   const DEFAULT_PROVIDER = "gemini-api";
-  const PROVIDERS_VALIDOS = ["gemini-api", "local-agy", "local-claude"];
+  const PROVIDERS_VALIDOS = ["gemini-api", "local-agy"];
   const DEFAULT_PANEL_WIDTH = 420;
   const MIN_PANEL_WIDTH = 320;
   const DEFAULT_MODEL = "gemini-4-hydrogen";
@@ -214,7 +211,6 @@ Debes seguir estas reglas de forma estricta:
       providerLabel: "Mode de connexió",
       providerGemini: "API directa de Gemini (Google AI Studio)",
       providerAgy: "Puente local: Antigravity CLI (agy)",
-      providerClaude: "Puente local: Claude Code CLI (claude)",
       localSectionTitle: "Puente local (puente_ia.py)",
       localDownloadLabel: "Descarregar puente_ia.py ↓",
       localStatusChecking: "Comprovant puente_ia.py…",
@@ -225,7 +221,7 @@ Debes seguir estas reglas de forma estricta:
       localTokenDeletedFeedback: "Token local esborrat del navegador.",
       localTokenEmptyFeedback: "Introdueix un token vàlid abans de guardar.",
       localGuideHtml:
-        "1. Tingues instal·lat Python 3.10+ i el CLI escollit (<code>agy login</code> o <code>claude</code>).<br>" +
+        "1. Tingues instal·lat Python 3.10+ i el CLI <code>agy</code> (<code>agy login</code>).<br>" +
         "2. Executa <code>python puente_ia.py</code> en una terminal.<br>" +
         "3. Enganxa el token mostrat a la consola aquí dalt.<br>" +
         "4. Accepta el permís d'<b>accés a la xarxa local</b> si el navegador ho demana.",
@@ -319,7 +315,6 @@ Debes seguir estas reglas de forma estricta:
       providerLabel: "Modo de conexión",
       providerGemini: "API directa de Gemini (Google AI Studio)",
       providerAgy: "Puente local: Antigravity CLI (agy)",
-      providerClaude: "Puente local: Claude Code CLI (claude)",
       localSectionTitle: "Puente local (puente_ia.py)",
       localDownloadLabel: "Descargar puente_ia.py ↓",
       localStatusChecking: "Comprobando puente_ia.py…",
@@ -330,7 +325,7 @@ Debes seguir estas reglas de forma estricta:
       localTokenDeletedFeedback: "Token local borrado del navegador.",
       localTokenEmptyFeedback: "Introduce un token válido antes de guardar.",
       localGuideHtml:
-        "1. Tener instalado Python 3.10+ y el CLI elegido (<code>agy login</code> o <code>claude</code>).<br>" +
+        "1. Tener instalado Python 3.10+ y el CLI <code>agy</code> (<code>agy login</code>).<br>" +
         "2. Ejecutar <code>python puente_ia.py</code> en una terminal.<br>" +
         "3. Pegar el token mostrado en consola arriba.<br>" +
         "4. Aceptar el permiso de <b>acceso a la red local</b> si el navegador lo solicita.",
@@ -471,11 +466,11 @@ Debes seguir estas reglas de forma estricta:
   }
 
   function isLocalProvider(provider = ctx.provider) {
-    return provider === "local-agy" || provider === "local-claude";
+    return provider === "local-agy";
   }
 
-  function getLocalMotor(provider = ctx.provider) {
-    return provider === "local-claude" ? "claude" : "agy";
+  function getLocalMotor() {
+    return "agy";
   }
 
   function getLocalToken() {
@@ -745,8 +740,8 @@ Debes seguir estas reglas de forma estricta:
     return valid;
   }
 
-  function getLocalModelStorageKey(provider = ctx.provider) {
-    return provider === "local-claude" ? STORAGE_MODEL_CLAUDE_KEY : STORAGE_MODEL_AGY_KEY;
+  function getLocalModelStorageKey() {
+    return STORAGE_MODEL_AGY_KEY;
   }
 
   function getSelectedLocalModel(provider = ctx.provider) {
@@ -770,21 +765,6 @@ Debes seguir estas reglas de forma estricta:
   }
 
   function getModelsForCurrentProvider() {
-    if (ctx.provider === "local-claude") {
-      const base = [...CLAUDE_DEFAULT_MODELS];
-      const extras = ctx.localStatus?.modelos?.claude;
-      if (Array.isArray(extras)) {
-        const vistos = new Set(base.map((m) => m.id));
-        for (const id of extras) {
-          if (typeof id === "string" && id.trim() && !vistos.has(id.trim())) {
-            vistos.add(id.trim());
-            base.push({ id: id.trim(), label: { ca: id.trim(), es: id.trim() } });
-          }
-        }
-      }
-      return base;
-    }
-
     if (ctx.provider === "local-agy") {
       const detected = ctx.localStatus?.modelos?.agy;
       if (Array.isArray(detected) && detected.length > 0) {
@@ -2674,23 +2654,13 @@ Debes seguir estas reglas de forma estricta:
 
     const motores = ctx.localStatus.motores || {};
     const agyOk = Boolean(motores.agy || ctx.localStatus.agy);
-    const claudeOk = Boolean(motores.claude);
-    const activos = [];
-    if (agyOk) activos.push("agy");
-    if (claudeOk) activos.push("claude");
 
-    const motorActual = getLocalMotor();
-    const motorActualOk = motorActual === "claude" ? claudeOk : agyOk;
-
-    if (activos.length === 0) {
+    if (!agyOk) {
       pill.classList.add("is-warn");
-      pill.textContent = "puente_ia.py OK · sin CLI detectado (agy/claude)";
-    } else if (!motorActualOk) {
-      pill.classList.add("is-warn");
-      pill.textContent = `puente_ia.py OK · activo: ${activos.join(", ")} (${motorActual} no detectado)`;
+      pill.textContent = "puente_ia.py OK · sin CLI detectado (agy)";
     } else {
       pill.classList.add("is-online");
-      pill.textContent = `puente_ia.py OK · CLI activo: ${activos.join(" + ")}`;
+      pill.textContent = "puente_ia.py OK · CLI activo: agy";
     }
   }
 
@@ -2704,7 +2674,6 @@ Debes seguir estas reglas de forma estricta:
       select.innerHTML = [
         { id: "gemini-api", label: tr.providerGemini },
         { id: "local-agy", label: tr.providerAgy },
-        { id: "local-claude", label: tr.providerClaude },
       ]
         .map(
           (p) =>
@@ -3085,12 +3054,8 @@ Debes seguir estas reglas de forma estricta:
                 uso: { ...(ctx.localStatus?.uso || {}), ...uso },
               };
             }
-            if (motor === "claude") {
-              recordClaudeWindowUsage(modelo, tokens, costeUsd || 0, false);
-            } else {
-              recordDailyUsage(`local-agy:${modelo || "default"}`, tokens, false);
-              consultarCuotaAgy();
-            }
+            recordDailyUsage(`local-agy:${modelo || "default"}`, tokens, false);
+            consultarCuotaAgy();
           },
         });
       } else {
@@ -3119,11 +3084,7 @@ Debes seguir estas reglas de forma estricta:
       });
     } catch (err) {
       if (err?.isLocalBridge && err?.limitReached) {
-        if (motorLocal === "claude") {
-          recordClaudeWindowUsage(modeloLocal || "default", 0, 0, true);
-        } else {
-          recordDailyUsage(`local-agy:${modeloLocal || "default"}`, 0, true);
-        }
+        recordDailyUsage(`local-agy:${modeloLocal || "default"}`, 0, true);
       }
       ctx.messages.push({
         role: "error",
