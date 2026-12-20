@@ -4011,3 +4011,399 @@ body.has-tutor-ia-open .tutor-ia-fab {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+/* ==========================================================================
+   MEJORAS VISUALES, MICRO-INTERACCIONES Y ACCESIBILIDAD (v2.0)
+   ========================================================================== */
+
+/* Fondo ambiental sutil con profundidad (modo claro y oscuro) */
+body {
+  background-color: #f8f9fc;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(37, 99, 235, 0.055), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 92% 4%, rgba(124, 58, 237, 0.045), transparent 55%),
+    radial-gradient(ellipse 65% 40% at 50% 100%, rgba(15, 118, 110, 0.035), transparent 60%);
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] body {
+  background-color: #0b1120;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 12% -10%, rgba(37, 99, 235, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 90% 2%, rgba(124, 58, 237, 0.11), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(20, 184, 166, 0.07), transparent 60%);
+}
+
+/* Scrollbars refinados */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.28);
+  background-clip: content-box;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  background-clip: content-box;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+  background-clip: content-box;
+}
+
+/* Accesibilidad por teclado consistente */
+:is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--subject-accent, #2563eb);
+  outline-offset: 2px;
+}
+
+/* Números tabulares para evitar saltos visuales */
+.hero-metric-val,
+.stat-num,
+.block-count-badge,
+.subject-progress-pct {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero Banner mejorado con tarjeta translúcida y retícula sutil */
+.hero-banner {
+  position: relative;
+  padding: 1.85rem 2rem;
+  border-radius: calc(var(--radius-lg) + 4px);
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.86) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  animation: heroFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.65), transparent 72%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.65), transparent 72%);
+  pointer-events: none;
+}
+
+.hero-copy,
+.hero-metrics {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.08);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  color: #15803d;
+}
+
+.hero-eyebrow-dot {
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+  animation: dotPulse 2.6s ease-out infinite;
+}
+
+.hero-title {
+  letter-spacing: -0.04em;
+}
+
+.hero-metric {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.hero-metric:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-strong);
+}
+
+.hero-metric-progress {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.28rem;
+  min-width: 148px;
+}
+
+.hero-metric-progress-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.hero-metric-progress-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.hero-metric-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a, #10b981);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .hero-banner {
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.88) 0%, rgba(15, 23, 42, 0.82) 100%);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+[data-theme="dark"] .hero-banner::before {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+}
+
+[data-theme="dark"] .hero-eyebrow {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .hero-metric {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+[data-theme="dark"] .hero-metric-progress-track {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+/* Tarjetas de asignatura con shimmer superior y sombra ambiental de color */
+.subject-card {
+  animation: cardFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.subject-card:nth-child(2) { animation-delay: 0.04s; }
+.subject-card:nth-child(3) { animation-delay: 0.08s; }
+.subject-card:nth-child(4) { animation-delay: 0.12s; }
+.subject-card:nth-child(5) { animation-delay: 0.16s; }
+.subject-card:nth-child(6) { animation-delay: 0.20s; }
+
+.subject-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--subject-accent),
+    color-mix(in srgb, var(--subject-accent) 45%, #ffffff)
+  );
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  z-index: 2;
+}
+
+.subject-card:hover::before {
+  opacity: 1;
+}
+
+.subject-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 38px -16px color-mix(in srgb, var(--subject-accent) 28%, rgba(15, 23, 42, 0.2)),
+    0 6px 14px -6px rgba(15, 23, 42, 0.08);
+}
+
+.subject-card:active {
+  transform: translateY(-1px) scale(0.992);
+}
+
+.subject-card .subject-icon-box {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.subject-card:hover .subject-icon-box {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.subject-card:hover .stat-cell {
+  border-color: color-mix(in srgb, var(--subject-accent) 20%, var(--border));
+}
+
+.stat-cell {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Micro-interacciones táctiles en botones y filas */
+.btn-resource:active,
+.tag-filter-btn:active,
+.formula-quick-btn:active,
+.theme-toggle-btn:active {
+  transform: scale(0.97);
+}
+
+.resource-row {
+  transition: background-color 0.14s ease;
+}
+
+/* Barra de búsqueda ligeramente más refinada */
+.search-input {
+  border-color: var(--border);
+}
+
+.search-input:focus {
+  border-color: color-mix(in srgb, var(--subject-accent) 45%, rgba(15, 23, 42, 0.18));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--subject-accent) 12%, transparent);
+}
+
+/* Botón flotante para volver arriba */
+.scroll-top-btn {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 90;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-main);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.scroll-top-btn[hidden] {
+  display: none;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--subject-accent) 40%, var(--border-strong));
+  color: var(--subject-accent);
+}
+
+.scroll-top-btn:active {
+  transform: scale(0.95);
+}
+
+.scroll-top-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+body.is-reader-active .scroll-top-btn {
+  display: none !important;
+}
+
+body:has(.floating-audio-player:not([hidden])) .scroll-top-btn {
+  bottom: 5.5rem;
+}
+
+[data-theme="dark"] .scroll-top-btn {
+  background: rgba(17, 24, 39, 0.88);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .scroll-top-btn:hover {
+  background: #1e293b;
+}
+
+/* Animaciones clave */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(22, 163, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
+}
+
+/* Ajustes responsive para el nuevo hero y botón flotante */
+@media (max-width: 620px) {
+  .hero-banner {
+    padding: 1.35rem 1.2rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .hero-metric-progress {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .scroll-top-btn {
+    right: 0.95rem;
+    bottom: 1rem;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Respeto estricto a usuarios con movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1612,3 +1612,251 @@ html[data-theme="dark"] .hero-pill { background: var(--accent-tag-bg); color: va
 .pager a:hover { text-decoration: underline; }
 .subtopic-block { margin: 16px 0; }
 .vars-list { margin: 8px 0; padding-left: 20px; font-size: 0.92rem; }
+
+/* ==========================================================================
+   PULIDO EDITORIAL Y MICRO-INTERACCIONES (v2.0 — solo pantalla)
+   ========================================================================== */
+
+@media screen {
+  /* Barra fina de progreso de lectura en el borde superior */
+  .reading-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 260;
+    background: linear-gradient(90deg, var(--accent), var(--accent-mid));
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent);
+    pointer-events: none;
+    transition: width 0.08s linear;
+  }
+
+  /* Fondo ambiental sutil teñido con el color de cada asignatura */
+  body {
+    background-image:
+      radial-gradient(ellipse 75% 45% at 15% -8%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 95% 4%, color-mix(in srgb, var(--accent-mid) 5%, transparent), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  html[data-theme="dark"] body {
+    background-image:
+      radial-gradient(ellipse 75% 45% at 15% -8%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 95% 4%, color-mix(in srgb, var(--accent-mid) 8%, transparent), transparent 55%);
+  }
+
+  /* Scrollbars finos y elegantes (documento y sidebar) */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.16);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 23, 42, 0.28);
+    background-clip: content-box;
+  }
+
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.24);
+    background-clip: content-box;
+  }
+
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.42);
+    background-clip: content-box;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border: 1px solid transparent;
+    background-clip: content-box;
+  }
+
+  /* Hoja principal (.paper) con elevación editorial */
+  .paper {
+    border-radius: 16px;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  html[data-theme="dark"] .paper {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 16px 38px -14px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Cabecera del documento con acento sutil */
+  .doc-header {
+    position: relative;
+    padding: 20px 22px 22px;
+    margin: -8px -10px 30px;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 5%, transparent) 0%,
+      transparent 100%
+    );
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .doc-header h1 {
+    letter-spacing: -0.025em;
+  }
+
+  html[data-theme="dark"] .doc-header {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 12%, transparent) 0%,
+      transparent 100%
+    );
+  }
+
+  /* Títulos de sección y numeración con presencia */
+  h2.sec-title {
+    letter-spacing: -0.015em;
+  }
+
+  h2.sec-title .sec-num {
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 30%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Cajas semánticas con borde suave y aire */
+  .box {
+    border-radius: 10px;
+    border-top: 1px solid rgba(15, 23, 42, 0.05);
+    border-right: 1px solid rgba(15, 23, 42, 0.05);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  html[data-theme="dark"] .box {
+    border-top-color: rgba(148, 163, 184, 0.14);
+    border-right-color: rgba(148, 163, 184, 0.14);
+    border-bottom-color: rgba(148, 163, 184, 0.14);
+    box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Bloques de ecuaciones más nítidos */
+  .eq-card {
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .eq-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border-strong));
+    box-shadow: 0 4px 14px -8px color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  html[data-theme="dark"] .eq-card {
+    box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Tarjetas de ejercicios y exámenes con mayor jerarquía visual */
+  .problem-card {
+    border-radius: 12px;
+    box-shadow:
+      0 1px 3px rgba(15, 23, 42, 0.04),
+      0 8px 22px -12px rgba(15, 23, 42, 0.1);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .problem-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 32%, var(--border-strong));
+    box-shadow:
+      0 2px 6px rgba(15, 23, 42, 0.05),
+      0 12px 26px -12px color-mix(in srgb, var(--accent) 20%, rgba(15, 23, 42, 0.12));
+  }
+
+  .problem-badge {
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  .statement {
+    border-radius: 0 10px 10px 0;
+  }
+
+  .final-answer {
+    border-radius: 10px;
+    box-shadow: 0 3px 12px -6px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  /* Hover sutil en tablas para seguir filas largas con facilidad */
+  tbody tr {
+    transition: background-color 0.12s ease;
+  }
+
+  tbody tr:hover {
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+  }
+
+  html[data-theme="dark"] tbody tr:hover {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  /* Tarjetas de tema y figuras más refinadas */
+  .topic-card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.06);
+  }
+
+  .topic-card:hover {
+    box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--accent) 26%, rgba(15, 23, 42, 0.14));
+  }
+
+  .figure-card,
+  figure {
+    border-radius: 12px;
+  }
+
+  /* Resumen y toggles con foco visible */
+  summary:focus-visible,
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@media print {
+  .reading-progress-bar {
+    display: none !important;
+  }
+
+  .doc-header {
+    padding: 0 0 16px;
+    margin: 0 0 24px;
+    background: none !important;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress-bar,
+  .paper,
+  .eq-card,
+  .problem-card,
+  .topic-card,
+  tbody tr {
+    transition: none !important;
+  }
+}

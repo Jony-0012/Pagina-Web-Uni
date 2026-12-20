@@ -114,6 +114,8 @@
       metricSubjects: "assignatures",
       metricResources: "recursos",
       metricInteractive: "temes web",
+      metricMastered: "dominats",
+      scrollTopAria: "Tornar a dalt",
       statTopics: "Temes",
       statExercises: "Exercicis",
       statExams: "Exàmens",
@@ -208,6 +210,8 @@
       metricSubjects: "asignaturas",
       metricResources: "recursos",
       metricInteractive: "temas web",
+      metricMastered: "dominados",
+      scrollTopAria: "Volver arriba",
       statTopics: "Temas",
       statExercises: "Ejercicios",
       statExams: "Exámenes",
@@ -375,6 +379,8 @@
     langBtns: document.querySelectorAll(".lang-btn"),
     themeToggleBtn: document.getElementById("themeToggleBtn"),
     floatingAudioPlayer: document.getElementById("floatingAudioPlayer"),
+    scrollTopBtn: document.getElementById("scrollTopBtn"),
+    metaThemeColor: document.getElementById("metaThemeColor"),
   };
 
   function loadSavedTheme() {
@@ -390,6 +396,9 @@
   function applyTheme(theme) {
     state.theme = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", state.theme);
+    if (els.metaThemeColor) {
+      els.metaThemeColor.setAttribute("content", state.theme === "dark" ? "#0b1120" : "#f8f9fc");
+    }
     try {
       localStorage.setItem(STORAGE_THEME_KEY, state.theme);
     } catch (_) {
@@ -815,25 +824,16 @@
     els.clearSearchBtn.setAttribute("aria-label", tr.clearSearchAria);
     els.footerLeft.textContent = tr.footerLeft;
     els.footerRight.textContent = tr.footerRight;
+    if (els.scrollTopBtn) {
+      els.scrollTopBtn.setAttribute("aria-label", tr.scrollTopAria);
+      els.scrollTopBtn.title = tr.scrollTopAria;
+    }
 
     els.langBtns.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
     updateThemeButtonAria();
     syncReaderIframeTheme();
-  }
-
-  function syncReaderIframeTheme() {
-    const frame = document.getElementById("noteReaderFrame");
-    if (!frame) return;
-    try {
-      const doc = frame.contentDocument || frame.contentWindow?.document;
-      if (doc && doc.documentElement) {
-        doc.documentElement.setAttribute("data-theme", state.theme);
-      }
-    } catch (_) {
-      // Ignorar si no es accesible
-    }
   }
 
   function buildSearchIndex(catalog) {
@@ -865,6 +865,7 @@
                   ? `${tObj.ca || ""} ${tObj.es || ""}`
                   : tObj || "";
               const keywords = Array.isArray(item.keywords) ? item.keywords : [];
+              const keywordsNorm = keywords.map((kw) => stripAccents(kw));
               const titleHaystack = stripAccents(item.title || "");
               const haystack = stripAccents(
                 [
@@ -893,6 +894,7 @@
                 subgroupTitle: unit.sgTitle,
                 titleHaystack,
                 keywords,
+                keywordsNorm,
                 haystack,
               });
             }
@@ -1551,6 +1553,8 @@
   function renderHomeView() {
     const tr = t();
     const { totals, subjects } = state.catalog;
+    let globalMastered = 0;
+    let globalTotal = 0;
 
     const cardsHtml = subjects
       .map((subj) => {
@@ -1599,6 +1603,10 @@
           `;
 
         const subjProgress = subj.available ? getSubjectProgress(subj) : null;
+        if (subjProgress && subjProgress.total > 0) {
+          globalMastered += subjProgress.mastered;
+          globalTotal += subjProgress.total;
+        }
         const progressHtml =
           subjProgress && subjProgress.total > 0 ? renderProgressBarHtml(subjProgress) : "";
 
@@ -1648,6 +1656,23 @@
             <span class="hero-metric-val">${totals.htmlResources}</span>
             <span class="hero-metric-lbl">${escapeHtml(tr.metricInteractive)}</span>
           </div>
+          ${
+            globalTotal > 0
+              ? (() => {
+                  const globalPct = Math.round((globalMastered / globalTotal) * 100);
+                  return `
+          <div class="hero-metric hero-metric-progress" aria-label="${escapeHtml(tr.progressMastered(globalMastered, globalTotal))}">
+            <div class="hero-metric-progress-top">
+              <span class="hero-metric-val">${globalPct}%</span>
+              <span class="hero-metric-lbl">${globalMastered}/${globalTotal} ${escapeHtml(tr.metricMastered)}</span>
+            </div>
+            <div class="hero-metric-progress-track" role="progressbar" aria-valuenow="${globalPct}" aria-valuemin="0" aria-valuemax="100">
+              <div class="hero-metric-progress-fill" style="width: ${globalPct}%"></div>
+            </div>
+          </div>`;
+                })()
+              : ""
+          }
         </div>
       </section>
 
@@ -2103,13 +2128,39 @@
 
   function renderSearchResultsView(rawQuery) {
     const tr = t();
-    const tokens = stripAccents(rawQuery)
-      .split(/\s+/)
-      .filter(Boolean);
+    const normQuery = stripAccents(rawQuery);
+    const tokens = normQuery.split(/\s+/).filter(Boolean);
 
-    const matches = state.flatIndex.filter((entry) =>
-      tokens.every((tok) => entry.haystack.includes(tok))
-    );
+    const matches = state.flatIndex
+      .filter((entry) => tokens.every((tok) => entry.haystack.includes(tok)))
+      .map((entry) => {
+        const titleMatchedAll = tokens.every((tok) => entry.titleHaystack.includes(tok));
+        let score = 0;
+        if (entry.titleHaystack === normQuery) {
+          score += 100;
+        } else if (entry.titleHaystack.startsWith(normQuery)) {
+          score += 60;
+        } else if (titleMatchedAll) {
+          score += 40;
+        }
+        if (entry.item && entry.item.htmlPath) {
+          score += 8;
+        }
+        const matchedKeywords = [];
+        const kwList = entry.keywords || [];
+        const kwNormList = entry.keywordsNorm || [];
+        for (let i = 0; i < kwList.length; i++) {
+          const nk = kwNormList[i] ?? stripAccents(kwList[i]);
+          if (tokens.some((tok) => nk.includes(tok))) {
+            matchedKeywords.push(kwList[i]);
+          }
+        }
+        if (matchedKeywords.length > 0) {
+          score += 15;
+        }
+        return { entry, score, titleMatchedAll, matchedKeywords };
+      })
+      .sort((a, b) => b.score - a.score);
 
     if (matches.length === 0) {
       els.appRoot.innerHTML = `
@@ -2128,7 +2179,7 @@
     }
 
     const rowsHtml = matches
-      .map((entry) => {
+      .map(({ entry, titleMatchedAll, matchedKeywords }) => {
         const bName = entry.blockLabel[state.lang] || entry.blockLabel.ca;
         const sgLabel =
           entry.subgroupTitle && typeof entry.subgroupTitle === "object"
@@ -2137,11 +2188,6 @@
             ? tr.generalGroup
             : entry.subgroupTitle || "";
         const sgPart = sgLabel ? ` · ${sgLabel}` : "";
-        const matchedKeywords = (entry.keywords || []).filter((kw) => {
-          const normKw = stripAccents(kw);
-          return tokens.some((tok) => normKw.includes(tok));
-        });
-        const titleMatchedAll = tokens.every((tok) => entry.titleHaystack.includes(tok));
         const isKeywordMatch = matchedKeywords.length > 0 && !titleMatchedAll;
 
         return renderResourceRow(entry.item, entry.subject.accent, {
@@ -2474,9 +2520,24 @@
       });
     });
 
+    let searchDebounceTimer = null;
     els.searchInput.addEventListener("input", (e) => {
-      state.searchQuery = e.target.value;
-      renderApp();
+      const nextVal = e.target.value;
+      state.searchQuery = nextVal;
+      const trimmedLen = nextVal.trim().length;
+      els.clearSearchBtn.hidden = trimmedLen === 0;
+      els.searchKbdHint.hidden = trimmedLen > 0;
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      if (trimmedLen === 0) {
+        renderApp();
+        return;
+      }
+      searchDebounceTimer = setTimeout(() => {
+        searchDebounceTimer = null;
+        if (state.searchQuery.trim().length > 0) {
+          renderApp();
+        }
+      }, 100);
     });
 
     els.clearSearchBtn.addEventListener("click", () => {
@@ -2580,7 +2641,8 @@
           const nextCollapsed = !section.classList.contains("is-collapsed");
           const key = `${state.activeSubjectId}::${state.activeBlockId}::${sgId}`;
           state.collapsedMap[key] = nextCollapsed;
-          renderApp();
+          section.classList.toggle("is-collapsed", nextCollapsed);
+          sgToggle.setAttribute("aria-expanded", String(!nextCollapsed));
         }
         return;
       }
@@ -2790,6 +2852,19 @@
         els.searchInput.value = "";
       }
     });
+
+    // Botón flotante para volver arriba
+    if (els.scrollTopBtn) {
+      const syncScrollTopVisibility = () => {
+        const show =
+          window.scrollY > 420 && !document.body.classList.contains("is-reader-active");
+        els.scrollTopBtn.hidden = !show;
+      };
+      window.addEventListener("scroll", syncScrollTopVisibility, { passive: true });
+      els.scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
     window.addEventListener("hashchange", () => {
       if (state.searchQuery) {

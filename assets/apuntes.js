@@ -456,10 +456,49 @@
       .catch(function () {});
   }
 
+  function initReadingProgressBar() {
+    if (document.querySelector(".reading-progress-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "reading-progress-bar";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+
+    var ticking = false;
+    function updateBar() {
+      ticking = false;
+      var docEl = document.documentElement;
+      var scrollTop = window.scrollY || docEl.scrollTop || 0;
+      var maxScroll = (docEl.scrollHeight || 0) - window.innerHeight;
+      if (maxScroll <= 40) {
+        bar.style.width = "0%";
+        return;
+      }
+      var pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + "%";
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateBar);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", updateBar, { passive: true });
+    updateBar();
+  }
+
   loadKaTeX();
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initUI);
+    document.addEventListener("DOMContentLoaded", function () {
+      initUI();
+      initReadingProgressBar();
+    });
   } else {
     initUI();
+    initReadingProgressBar();
   }
 })();
