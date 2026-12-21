@@ -143,6 +143,8 @@
       btnReadWeb: "Llegir al web",
       btnDownloadPdf: "PDF",
       btnViewPdf: "Veure PDF",
+      btnScanPdf: "Escanejat",
+      btnViewScanPdf: "Veure PDF escanejat",
       btnStatement: "Enunciat",
       btnSolution: "Solució",
       btnSolutionPdf: "Solució PDF",
@@ -249,6 +251,8 @@
       btnReadWeb: "Leer en web",
       btnDownloadPdf: "PDF",
       btnViewPdf: "Ver PDF",
+      btnScanPdf: "Escaneado",
+      btnViewScanPdf: "Ver PDF escaneado",
       btnStatement: "Enunciado",
       btnSolution: "Solución",
       btnSolutionPdf: "Solución PDF",
@@ -1811,6 +1815,14 @@
       actionsHtml = `
         <a class="btn-resource btn-secondary" href="${escapeHtml(item.filePath)}" download>
           ${ACTION_ICONS.download}<span>${escapeHtml(extLabel)}</span>
+        </a>
+      `;
+    }
+
+    if (item.scanPdfPath) {
+      actionsHtml += `
+        <a class="btn-resource btn-secondary" href="${escapeHtml(item.scanPdfPath)}" target="_blank" rel="noopener" title="${escapeHtml(tr.btnViewScanPdf)}" aria-label="${escapeHtml(tr.btnViewScanPdf)}">
+          ${ACTION_ICONS.eye}<span>${escapeHtml(tr.btnScanPdf)}</span>
         </a>
       `;
     }

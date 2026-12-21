@@ -639,15 +639,24 @@ def build_unified_theory_block(
     for sub_kind, inner_dirs, fpath in theory_entries:
         raw_stem = fpath.stem.strip()
         ext = fpath.suffix.lower()
-        pkey = (sub_kind, inner_dirs, raw_stem.lower())
+        pair_stem = raw_stem.lower()
+        is_scan_pdf = False
+        if sub_kind == "resumenes":
+            for suf in ("_apuntes_mano", "_escaneado"):
+                if pair_stem.endswith(suf):
+                    is_scan_pdf = (suf == "_escaneado" and ext == ".pdf")
+                    pair_stem = pair_stem[: -len(suf)]
+                    break
+        pkey = (sub_kind, inner_dirs, pair_stem)
         rec = paired_records.get(pkey)
         if rec is None:
             rec = {
                 "sub_kind": sub_kind,
                 "inner_dirs": inner_dirs,
-                "raw_stem": raw_stem,
+                "raw_stem": pair_stem if sub_kind == "resumenes" else raw_stem,
                 "html_file": None,
                 "pdf_file": None,
+                "scan_pdf_file": None,
                 "audio_file": None,
                 "audio_ext": None,
                 "other_file": None,
@@ -657,9 +666,12 @@ def build_unified_theory_block(
 
         if ext in (".html", ".htm"):
             rec["html_file"] = fpath
-            rec["raw_stem"] = raw_stem
+            rec["raw_stem"] = pair_stem if sub_kind == "resumenes" else raw_stem
         elif ext == ".pdf":
-            rec["pdf_file"] = fpath
+            if is_scan_pdf:
+                rec["scan_pdf_file"] = fpath
+            else:
+                rec["pdf_file"] = fpath
         elif ext in AUDIO_EXTENSIONS:
             rec["audio_file"] = fpath
             rec["audio_ext"] = ext.lstrip(".")
@@ -699,6 +711,7 @@ def build_unified_theory_block(
             or (
                 rec["html_file"] is None
                 and rec["pdf_file"] is None
+                and rec.get("scan_pdf_file") is None
                 and rec["other_file"] is None
                 and rec["audio_file"] is not None
             )
@@ -739,10 +752,12 @@ def build_unified_theory_block(
             stats["html"] += 1
         if rec["pdf_file"] is not None:
             item["pdfPath"] = encode_rel_url(rec["pdf_file"])
+        if rec.get("scan_pdf_file") is not None:
+            item["scanPdfPath"] = encode_rel_url(rec["scan_pdf_file"])
         if rec["audio_file"] is not None:
             item["audioPath"] = encode_rel_url(rec["audio_file"])
             item["audioExt"] = rec["audio_ext"]
-        if rec["html_file"] is None and rec["pdf_file"] is None and rec["other_file"] is not None:
+        if rec["html_file"] is None and rec["pdf_file"] is None and rec.get("scan_pdf_file") is None and rec["other_file"] is not None:
             item["filePath"] = encode_rel_url(rec["other_file"])
             item["ext"] = rec["other_ext"]
 
