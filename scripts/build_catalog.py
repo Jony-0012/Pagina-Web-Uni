@@ -327,6 +327,21 @@ class _HeadingExtractor(HTMLParser):
             self.buf.append(data)
 
 
+def extract_html_h1(html_path: Path | None) -> str | None:
+    if html_path is None:
+        return None
+    try:
+        content = html_path.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return None
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", content, flags=re.IGNORECASE | re.DOTALL)
+    if not m:
+        return None
+    text = re.sub(r"<[^>]+>", "", m.group(1))
+    text = re.sub(r"\s+", " ", text).strip()
+    return text or None
+
+
 def extract_html_keywords(html_path: Path | None) -> list[str]:
     if html_path is None:
         return []
@@ -700,9 +715,13 @@ def build_unified_theory_block(
         lang = detect_resource_language(rec["html_file"], raw_stem, inner_dirs)
 
         title = humanize_title(raw_stem)
+        if subject_id == "tsm" and sub_kind == "resumenes" and rec["html_file"] is not None:
+            h1_title = extract_html_h1(rec["html_file"])
+            if h1_title:
+                title = h1_title
         context_label = (
             " · ".join(humanize_group_segment(seg) for seg in inner_dirs)
-            if inner_dirs
+            if inner_dirs and not (subject_id == "tsm" and sub_kind == "resumenes")
             else None
         )
 
@@ -727,7 +746,7 @@ def build_unified_theory_block(
                 "filePath": encode_rel_url(aud_path),
                 "ext": rec["audio_ext"] or rec["other_ext"] or "mp3",
                 "_stem": raw_stem.lower(),
-                "_sort": (natural_sort_key(context_label or ""), natural_sort_key(raw_stem)),
+                "_sort": (natural_sort_key(" ".join(inner_dirs)), natural_sort_key(raw_stem)),
             }
             if context_label:
                 item["context"] = context_label
@@ -738,7 +757,7 @@ def build_unified_theory_block(
             "title": title,
             "lang": lang,
             "_stem": raw_stem.lower(),
-            "_sort": (natural_sort_key(context_label or ""), natural_sort_key(raw_stem)),
+            "_sort": (natural_sort_key(" ".join(inner_dirs)), natural_sort_key(raw_stem)),
         }
         if context_label:
             item["context"] = context_label
@@ -908,10 +927,10 @@ def build_unified_theory_block(
 
     resum_block = build_parent_block(
         "teoria_resumenes",
-        {"ca": "Resums", "es": "Resúmenes"},
+        {"ca": "Apunts a mà", "es": "Apuntes a mano"} if subject_id == "tsm" else {"ca": "Resums", "es": "Resúmenes"},
         buckets["resumenes"],
         use_electrotecnia_children=(subject_id == "electrotecnia"),
-        use_folder_children=(subject_id == "tsm"),
+        use_folder_children=False,
     )
     if resum_block:
         ordered_subgroups.append(resum_block)
@@ -1190,7 +1209,7 @@ def scan_subject(subject_cfg: dict) -> dict:
                         "title": humanize_title(raw_stem),
                         "filePath": encode_rel_url(audio_file),
                         "ext": rec.get("audio_ext") or "mp3",
-                        "_sort": (natural_sort_key(context_label or ""), natural_sort_key(raw_stem)),
+                        "_sort": (natural_sort_key(" ".join(inner_dirs)), natural_sort_key(raw_stem)),
                     }
                     if context_label:
                         aud_item["context"] = context_label
