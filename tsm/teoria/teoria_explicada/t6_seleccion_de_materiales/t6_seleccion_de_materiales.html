@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 6 — Selección de Materiales en el Diseño | TSM · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+</head>
+<body data-asignatura="tsm">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TSM · ETSEIB (UPC)</span>
+      <h2>Tema 6<br/>Selección de Materiales</h2>
+      <p>3.º GETI · Apuntes teóricos</p>
+    </div>
+
+    <ul class="toc-list">
+      <li>
+        <a href="#sec-1">1. Familias de materiales</a>
+        <ul class="toc-sub">
+          <li><a href="#s1-1">1.1 Enlaces químicos y estructura</a></li>
+          <li><a href="#s1-2">1.2 Comparativa: fuertes y debilidades</a></li>
+          <li><a href="#s1-3">1.3 Universo de materiales</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2">2. Propiedades en el diseño</a>
+        <ul class="toc-sub">
+          <li><a href="#s2-1">2.1 Clasificación y unidades</a></li>
+          <li><a href="#s2-2">2.2 Propiedades mecánicas clave</a></li>
+          <li><a href="#s2-3">2.3 Hojas de datos vs. gráficos</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3">3. Metodología de Ashby</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Definición del problema</a></li>
+          <li><a href="#s3-2">3.2 Ecuación e índice de prestaciones</a></li>
+          <li><a href="#s3-3">3.3 Rectas guía en diagramas log-log</a></li>
+          <li><a href="#s3-4">3.4 Tabla maestra de índices</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Casos prácticos resueltos</a>
+        <ul class="toc-sub">
+          <li><a href="#ej-1">Ej. 1 · Tirante resistente y ligero</a></li>
+          <li><a href="#ej-2">Ej. 2 · Viga rígida y ligera</a></li>
+          <li><a href="#ej-3">Ej. 3 · Chapa circular rígida</a></li>
+          <li><a href="#ej-4">Ej. 4 · Materiales para muelles</a></li>
+          <li><a href="#ej-5">Ej. 5 · Patas de mesa (multiobjetivo)</a></li>
+        </ul>
+      </li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TSM · Tema 6</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>Selección de Materiales en el Diseño</h1>
+        <p class="doc-subtitle">Familias de materiales y propiedades de ingeniería, definición de requisitos de diseño, deducción de índices de prestaciones y uso sistemático de los diagramas de Ashby (<span class="cat-term">selecció de materials</span>).</p>
+      </header>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 1                                                        -->
+      <!-- ================================================================ -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Familias de materiales y enlaces químicos</h2>
+
+        <p>El hilo conductor de la asignatura —<strong>Estructura ↔ Propiedades ↔ Procesado ↔ Aplicación</strong>— se manifiesta de forma directa en la clasificación de los materiales de ingeniería en cuatro grandes familias: <strong>metales y aleaciones</strong>, <strong>cerámicos</strong>, <strong>polímeros</strong> y <strong>materiales compuestos</strong>. La razón fundamental de sus diferencias radica en el <strong>tipo de enlace químico</strong>, del cual dependen fuertemente las propiedades mecánicas y físicas.</p>
+
+        <h3 id="s1-1">1.1. Enlaces químicos y estructura</h3>
+        <ul>
+          <li><strong>Metales y aleaciones:</strong> unidos mediante <strong>enlace metálico</strong> (iones positivos inmersos en una <em>nube electrónica</em> deslocalizada). Las aleaciones se forman añadiendo pequeños porcentajes de elementos no metálicos o de otros metales. Presentan <strong>estructura cristalina</strong> ordenada.</li>
+          <li><strong>Cerámicos:</strong> unidos mediante <strong>enlace covalente</strong> (compartición de electrones entre no metales, p. ej. $\text{SiO}_2$) y/o <strong>enlace iónico</strong> (atracción electrostática entre metal y no metal, p. ej. $\text{Na}^+\text{Cl}^-$). Su estructura puede ser <strong>cristalina</strong> (cerámicos técnicos y tradicionales) o <strong>amorfa</strong> (vidrios).</li>
+          <li><strong>Polímeros:</strong> formados por largas cadenas de moléculas orgánicas ($\text{C}, \text{H}, \text{O}, \text{N}, \text{Cl}\dots$) con fuertes <strong>enlaces covalentes</strong> a lo largo de la cadena, pero unidas entre sí por <strong>enlaces débiles secundarios</strong> (fuerzas de Van der Waals, p. ej. PVC). Presentan estructura <strong>amorfa y/o semicristalina</strong>.</li>
+          <li><strong>Materiales compuestos:</strong> combinación de <strong>dos o más componentes no miscibles</strong> que, manteniendo su identidad, dan lugar a un material macroscópicamente homogéneo. Su objetivo es mejorar las propiedades respecto a sus componentes individuales combinando una <strong>matriz</strong> (aglomerante compatible) y un <strong>refuerzo</strong> (fibras o partículas), controlando su morfología y distribución.</li>
+        </ul>
+
+        <h3 id="s1-2">1.2. Tabla comparativa: puntos fuertes y debilidades</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Familia</th>
+                <th>Composición y estructura</th>
+                <th>Puntos fuertes</th>
+                <th>Debilidades</th>
+                <th>Ejemplos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Metales</strong></td>
+                <td>Elementos metálicos + $\downarrow\downarrow\,\%$ no metales (aleaciones).<br/><em>Cristalina</em>.</td>
+                <td>Rigidez ($E \approx 100\text{ GPa}$), ductilidad (moldeabilidad), alta tenacidad ($K_{Ic} \gt 50\text{ MPa}\cdot\text{m}^{1/2}$), $T_m \approx 1000^\circ\text{C}$, alta resistencia al choque térmico ($\Delta T \approx 500^\circ\text{C}$), alta conductividad eléctrica y térmica.</td>
+                <td>Los metales puros deforman plásticamente a bajas tensiones ($\sigma_f \approx 1\text{ MPa}$) y tienen baja dureza ($H \approx 3\sigma_f$) $\to$ se requieren <strong>aleaciones</strong>. Fatiga ($\sigma_e \approx \tfrac{1}{2}\sigma_f$). Corrosión $\to$ recubrimientos.</td>
+                <td>Aceros estructurales, aleaciones de Al, Mg, Ti, bronces (Cu-Sn), latones (Cu-Zn).</td>
+              </tr>
+              <tr>
+                <td><strong>Cerámicos</strong></td>
+                <td>Metales + no metales (C, N, O, P, S).<br/><em>Cristalina o amorfa (vidrios)</em>.</td>
+                <td>Alta rigidez ($E \approx 200\text{ GPa}$), altísima dureza y resistencia a compresión ($\sigma_f \approx 3\text{ GPa}$), $T_m \approx 2000^\circ\text{C}$, densidad moderada, excelente estabilidad química y resistencia a corrosión.</td>
+                <td>Muy baja tenacidad ($K_{Ic} \approx 2\text{ MPa}\cdot\text{m}^{1/2}$, frágiles), baja resistencia al choque térmico ($\Delta T \approx 200^\circ\text{C}$), dificultad de moldeo $\to$ procesado por polvos.</td>
+                <td>$\text{Al}_2\text{O}_3$, $\text{Si}_3\text{N}_4$, $\text{SiO}_2$, $\text{SiC}$, $\text{WC}$, $\text{YBa}_2\text{Cu}_3\text{O}_7$.</td>
+              </tr>
+              <tr>
+                <td><strong>Polímeros</strong></td>
+                <td>Cadenas de moléculas orgánicas.<br/><em>Amorfa y/o semicristalina</em>.</td>
+                <td>Ligeros (baja densidad), gran ductilidad y facilidad de conformado, buena resistencia a la corrosión, bajos costes, aislantes térmicos y eléctricos.</td>
+                <td>Baja rigidez ($E \approx 2\text{ GPa}$), bajas propiedades mecánicas ($\sigma_f \approx 2\text{–}100\text{ MPa}$), baja $T_g \approx 100^\circ\text{C}$ (fluencia a baja temperatura), tenacidad media ($K_{Ic} \approx 1\text{ MPa}\cdot\text{m}^{1/2}$).</td>
+                <td>Polietileno (PE), polipropileno (PP), acrílicos (PMMA), poliamidas (nylon), PVC, PC, ABS.</td>
+              </tr>
+              <tr>
+                <td><strong>Compuestos</strong></td>
+                <td>Mezcla de $\ge 2$ materiales no miscibles (matriz + refuerzo).</td>
+                <td>Propiedades específicas muy superiores a los componentes individuales: alta rigidez ($E \gt 50\text{ GPa}$), resistencia ($\sigma_f \approx 200\text{ MPa}$), tenacidad ($K_{Ic} \gt 50\text{ MPa}\cdot\text{m}^{1/2}$), fatiga, corrosión y baja densidad.</td>
+                <td>Dificultad de moldeo y fabricación, elevado coste económico, fluencia elevada en matrices poliméricas y dificultad de reciclaje.</td>
+                <td>CFRP (fibra de carbono), GFRP (fibra de vidrio), hormigón armado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s1-3">1.3. Evolución histórica y universo actual de materiales</h3>
+        <p>En 1900 el ingeniero disponía únicamente de unos cientos de materiales (sin aleaciones ligeras, polímeros técnicos ni compuestos avanzados). En la actualidad existen más de <strong>160.000 materiales ingenieriles</strong> catalogados (solo de polímeros se contabilizan unos <strong>45.000</strong>). Esta explosión de opciones hace inviable seleccionar materiales por mera intuición o tradición y obliga a emplear una <strong>metodología sistemática</strong>.</p>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 2                                                        -->
+      <!-- ================================================================ -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Propiedades de los materiales en el diseño</h2>
+
+        <h3 id="s2-1">2.1. Clasificación y unidades básicas</h3>
+        <p>Las propiedades que gobiernan el comportamiento de un componente se agrupan en cinco categorías:</p>
+        <ul>
+          <li><strong>Mecánicas:</strong> respuesta del material frente a fuerzas o cargas aplicadas.</li>
+          <li><strong>Físicas:</strong> densidad, propiedades térmicas, eléctricas, ópticas, magnéticas y acústicas.</li>
+          <li><strong>Químicas / medioambientales:</strong> interacción con el entorno (oxidación, corrosión, desgaste, degradación).</li>
+          <li><strong>Ecológicas:</strong> impacto ambiental (energía embebida de extracción $E_f$, huella de $\text{CO}_2$, reciclabilidad).</li>
+          <li><strong>Otras:</strong> coste por unidad de masa ($C_m$), comportamiento frente al agua o al fuego, estética.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Clase</th>
+                <th>Propiedad</th>
+                <th>Símbolo</th>
+                <th>Unidades habituales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>General</td>
+                <td>Densidad / Precio</td>
+                <td>$\rho$ / $C_m$</td>
+                <td>$\text{kg/m}^3$ o $\text{Mg/m}^3$ / $\text{€/kg}$</td>
+              </tr>
+              <tr>
+                <td>Mecánicas</td>
+                <td>Módulos elásticos (Young, cizalla, compresibilidad)</td>
+                <td>$E, G, K$</td>
+                <td>$\text{GPa}$</td>
+              </tr>
+              <tr>
+                <td>Mecánicas</td>
+                <td>Límite elástico / Resistencia última / Compresión / Fatiga</td>
+                <td>$\sigma_y, \sigma_u, \sigma_c, \sigma_e$</td>
+                <td>$\text{MPa}$</td>
+              </tr>
+              <tr>
+                <td>Mecánicas</td>
+                <td>Tenacidad a la fractura / Tenacidad (energía)</td>
+                <td>$K_{Ic}$ / $G_{Ic}$</td>
+                <td>$\text{MPa}\cdot\text{m}^{1/2}$ / $\text{kJ/m}^2$</td>
+              </tr>
+              <tr>
+                <td>Térmicas</td>
+                <td>Punto de fusión / Transición vítrea / Temp. máx. servicio</td>
+                <td>$T_m, T_g, T_{\text{max}}$</td>
+                <td>$^\circ\text{C}$ o $\text{K}$</td>
+              </tr>
+              <tr>
+                <td>Térmicas</td>
+                <td>Conductividad térmica / Calor específico / Expansión térmica</td>
+                <td>$\lambda$ / $C_p$ / $\alpha$</td>
+                <td>$\text{W/(m}\cdot\text{K)}$ / $\text{J/(kg}\cdot\text{K)}$ / $\text{K}^{-1}$</td>
+              </tr>
+              <tr>
+                <td>Eléctricas</td>
+                <td>Resistividad eléctrica / Constante dieléctrica</td>
+                <td>$\rho_e$ / $\varepsilon_d$</td>
+                <td>$\Omega\cdot\text{m}$ o $\mu\Omega\cdot\text{cm}$ / $(-)$</td>
+              </tr>
+              <tr>
+                <td>Ecológicas</td>
+                <td>Energía de extracción / Emisiones de $\text{CO}_2$</td>
+                <td>$E_f$ / $\text{CO}_2$</td>
+                <td>$\text{MJ/kg}$ / $\text{kg/kg}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="s2-2">2.2. Propiedades mecánicas clave</h3>
+        <ul>
+          <li><strong>Resistencia ($\sigma_f$):</strong> capacidad de soportar esfuerzos sin deformar plásticamente ni fracturar. El parámetro de diseño cambia según la familia:
+            <ul>
+              <li><em>Metales y polímeros:</em> límite elástico $\sigma_y$.</li>
+              <li><em>Cerámicos:</em> resistencia a compresión $\sigma_c$ (en cerámicos $\sigma_c \approx 10\text{–}15\,\sigma_t$) o módulo de rotura a flexión (MOR).</li>
+              <li><em>Compuestos:</em> resistencia a tracción $\sigma_u$.</li>
+              <li><em>Elastómeros:</em> resistencia al desgarro (<em>tensile tear strength</em>).</li>
+            </ul>
+          </li>
+          <li><strong>Rigidez:</strong> resistencia a la deformación elástica. Se cuantifica mediante el <strong>módulo de Young $E$</strong>, gobernado por la Ley de Hooke ($\sigma = E\cdot\varepsilon$) en la zona elástica. Depende directamente del tipo de enlace y del empaquetamiento atómico.</li>
+          <li><strong>Ductilidad:</strong> deformación plástica que admite un material antes de romper. Se mide mediante el <strong>% de alargamiento</strong> y el <strong>% de reducción de área</strong> ($\%\text{R.A.} = 0\%$ en un material totalmente frágil hasta $100\%$ en uno extremadamente dúctil).</li>
+          <li><strong>Tenacidad:</strong> resistencia a la propagación de una fisura. Se distinguen dos parámetros:
+            <ul>
+              <li><em>Tenacidad o resistencia al impacto ($G_{Ic}$):</em> energía absorbida antes de romper en ensayos con entalla y carga dinámica (Charpy o Izod).</li>
+              <li><em>Tenacidad a la fractura ($K_{Ic}$):</em> resistencia a la fractura frágil bajo carga cuasiestática en presencia de una grieta.</li>
+            </ul>
+          </li>
+          <li><strong>Dureza:</strong> resistencia a la deformación plástica localizada por indentación (escalas Rockwell HRB/HRC, Brinell HB, Vickers HV).</li>
+          <li><strong>Resistencia a la fatiga:</strong> capacidad de soportar cargas dinámicas o fluctuantes sin rotura. Se caracteriza por el <strong>límite de fatiga</strong> ($\sigma_e$), esfuerzo máximo por debajo del cual no hay fallo o ocurre a un número muy elevado de ciclos ($\gt 10^8$).</li>
+        </ul>
+
+        <div class="eq-card">
+          <span class="eq-label">Relación entre tenacidad (energía) y tenacidad a la fractura</span>
+          $$G_{Ic} = \frac{K_{Ic}^2}{2E} \qquad \left(\text{en mapas de Ashby se utiliza } G_c = \frac{K_{Ic}^2}{E}\right)$$
+        </div>
+
+        <h3 id="s2-3">2.3. Hojas de datos vs. gráficos de propiedades</h3>
+        <p>Una <strong>hoja de datos</strong> (como la del polímero ABS) ofrece rangos numéricos precisos para un único material, pero <strong>no permite perspectiva comparativa</strong> entre familias. Para comparar simultáneamente miles de materiales cuyas propiedades abarcan varios órdenes de magnitud (varias décadas), se utilizan <strong>gráficos de barras</strong> y, especialmente, <strong>diagramas de Ashby</strong> en <strong>escala logarítmica</strong>, donde cada familia ocupa campos discretos bien diferenciados.</p>
+
+        <div class="box box-physics">
+          <div class="box-title">¿Por qué escala logarítmica en los diagramas de Ashby?</div>
+          <p>El módulo de Young $E$ varía desde $10^{-4}\text{ GPa}$ (espumas flexibles y elastómeros) hasta $10^3\text{ GPa}$ (diamante y carburos), es decir, <strong>7 órdenes de magnitud</strong>. Además, en escala log-log cualquier índice potencial del tipo $M = P_1^a / P_2^b$ se transforma en una <strong>línea recta</strong> de pendiente conocida.</p>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 3                                                        -->
+      <!-- ================================================================ -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Metodología de selección de materiales (Ashby)</h2>
+
+        <p><strong>Diseñar</strong> consiste en trasladar una idea o necesidad de mercado en la información necesaria para fabricar un producto (función, materiales, forma, etc.). La metodología de Ashby sistematiza la elección del material en <strong>4 etapas</strong>.</p>
+
+        <h3 id="s3-1">3.1. Definición del problema (traducción)</h3>
+        <p>El primer paso es traducir los requisitos del diseño en cuatro elementos precisos:</p>
+        <ol>
+          <li><strong>Función:</strong> ¿qué hace el componente? (p. ej. tirante, viga, panel, muelle, caja de CD).</li>
+          <li><strong>Restricciones:</strong> ¿qué condiciones esenciales <em>debe</em> cumplir obligatoriamente? (p. ej. no plastificar bajo carga $F$, ser conductor eléctrico, tolerar $250^\circ\text{C}$, ser moldeable o reciclable).</li>
+          <li><strong>Objetivos:</strong> ¿qué medida del desempeño se quiere maximizar o minimizar? (p. ej. minimizar masa, coste, volumen o impacto ecológico; maximizar energía elástica o esbeltez).</li>
+          <li><strong>Variables libres:</strong> ¿qué parámetros puede modificar libremente el diseñador? (siempre la <strong>elección del material</strong> y, habitualmente, una dimensión geométrica libre como la sección $A$, el espesor $t$ o el radio $r$).</li>
+        </ol>
+
+        <div class="box box-industry">
+          <div class="box-title">Ejemplo de diseño adaptativo: caja de CD (sustitución del PS)</div>
+          <p>Las cajas de CD clásicas de poliestireno (PS) se rompen con facilidad. Definición del problema: <strong>Función:</strong> caja contenedora de CD. <strong>Restricciones:</strong> (1) tenacidad a la fractura $K_{Ic} \gt K_{Ic,\text{PS}}$, (2) claridad óptica (calidad óptica) y (3) reciclable. <strong>Variable libre:</strong> elección del material. Al aplicar el filtro de $K_{Ic}$ en el gráfico de barras junto con los filtros de transparencia y reciclabilidad, se acota la zona de interés a polímeros como el policarbonato (PC) o PET.</p>
+        </div>
+
+        <h3 id="s3-2">3.2. Ecuación de prestaciones e índice de prestaciones</h3>
+        <p>La prestación (<em>performance</em>) $p$ de un componente estructural depende de tres grupos de factores: los <strong>requerimientos funcionales ($RF$)</strong>, la <strong>geometría ($G$)</strong> y las <strong>propiedades del material ($M$)</strong>:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Separabilidad de la ecuación de prestaciones</span>
+          $$p = f(RF, G, M) = f_1(RF) \cdot f_2(G) \cdot f_3(M)$$
+        </div>
+
+        <p>Cuando los factores son separables —como ocurre en la mayoría de problemas de ingeniería—, la elección óptima del material es <strong>independiente de los detalles de diseño ($RF$ y $G$)</strong>. Basta con optimizar la combinación de propiedades $f_3(M)$, denominada <strong>índice de prestaciones</strong> (o índice de material).</p>
+
+        <div class="box box-exam">
+          <div class="box-title">Procedimiento algebraico obligatorio (5 pasos de examen)</div>
+          <ol>
+            <li>Identificar <strong>función</strong>, <strong>restricciones</strong>, <strong>objetivo</strong> y <strong>variables libres</strong>.</li>
+            <li>Escribir la <strong>ecuación objetivo</strong> (p. ej. masa $m = A L \rho$).</li>
+            <li>Escribir la <strong>ecuación de restricción</strong> (p. ej. resistencia $F/A \le \sigma_y$ o rigidez $S^* = CEI/L^3$).</li>
+            <li><strong>Despejar la variable geométrica libre</strong> ($A$, $t$ o $r$) de la restricción y <strong>sustituirla</strong> en la ecuación objetivo.</li>
+            <li>Agrupar en $f_1(RF)\cdot f_2(G)\cdot f_3(M)$ e identificar el <strong>índice $M$ a minimizar</strong> (o su recíproco $K = 1/M$ a <strong>maximizar</strong>).</li>
+          </ol>
+        </div>
+
+        <h3 id="s3-3">3.3. Rectas guía en los diagramas log-log de Ashby</h3>
+        <p>Supongamos un diagrama de Ashby con la propiedad $Y$ en ordenadas (p. ej. $E$ o $\sigma_f$) y la propiedad $X$ en abscisas (p. ej. $\rho$). Si queremos <strong>maximizar</strong> un índice de la forma:</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Ecuación de la recta guía en escala logarítmica</span>
+          $$K = \frac{Y^{1/n}}{X} \;\Longrightarrow\; \frac{1}{n}\log(Y) - \log(X) = \log(K) \;\Longrightarrow\; \log(Y) = n\log(X) + n\log(K)$$
+        </div>
+
+        <p>Esta ecuación tiene la forma de una recta $y = m x + b$, donde la <strong>pendiente es $m = n$</strong> y la ordenada en el origen crece con $K$. Por tanto, todos los materiales situados sobre una misma recta paralela de pendiente $n$ ofrecen idéntica prestación, y <strong>los mejores materiales se encuentran desplazando la recta hacia arriba y a la izquierda</strong> (hacia valores mayores de $K$).</p>
+
+        <figure>
+          <svg viewBox="0 0 640 300" width="100%" style="max-width:640px;display:block;margin:0 auto;" role="img" aria-label="Esquema de rectas guía en un diagrama log-log de Ashby E frente a densidad">
+            <rect x="0" y="0" width="640" height="300" fill="#ffffff" rx="8"/>
+            <!-- Ejes -->
+            <line x1="75" y1="250" x2="590" y2="250" stroke="#1e293b" stroke-width="2"/>
+            <line x1="75" y1="250" x2="75" y2="25" stroke="#1e293b" stroke-width="2"/>
+            <!-- Grid suave -->
+            <line x1="75" y1="195" x2="590" y2="195" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="75" y1="140" x2="590" y2="140" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="75" y1="85" x2="590" y2="85" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="200" y1="25" x2="200" y2="250" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="330" y1="25" x2="330" y2="250" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="460" y1="25" x2="460" y2="250" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <!-- Familias esquemáticas -->
+            <ellipse cx="185" cy="205" rx="60" ry="26" transform="rotate(-18 185 205)" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="165" y="210" font-size="11" fill="#166534" font-family="sans-serif">Espumas</text>
+            <ellipse cx="320" cy="185" rx="28" ry="48" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="296" y="190" font-size="11" fill="#1e40af" font-family="sans-serif">Polímeros</text>
+            <ellipse cx="395" cy="95" rx="34" ry="24" transform="rotate(-25 395 95)" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="366" y="99" font-size="10.5" fill="#5b21b6" font-family="sans-serif">Compuestos</text>
+            <ellipse cx="495" cy="98" rx="68" ry="26" transform="rotate(-10 495 98)" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="480" y="102" font-size="11" fill="#991b1b" font-family="sans-serif">Metales</text>
+            <ellipse cx="465" cy="56" rx="52" ry="18" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="438" y="60" font-size="11" fill="#854d0e" font-family="sans-serif">Cerámicos</text>
+            <!-- Rectas guía -->
+            <!-- Pendiente 1 -->
+            <line x1="150" y1="245" x2="560" y2="115" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <text x="515" y="143" font-size="11" fill="#0f172a" font-family="sans-serif">Pendiente 1 (E/ρ)</text>
+            <!-- Pendiente 2 -->
+            <line x1="210" y1="245" x2="495" y2="45" stroke="#b91c1c" stroke-width="2"/>
+            <text x="498" y="42" font-size="11" font-weight="bold" fill="#b91c1c" font-family="sans-serif">Pendiente 2 (E¹/²/ρ)</text>
+            <!-- Pendiente 3 -->
+            <line x1="255" y1="245" x2="425" y2="35" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="275" y="44" font-size="11" font-weight="bold" fill="#0369a1" font-family="sans-serif">Pendiente 3 (E¹/³/ρ)</text>
+            <!-- Flecha de optimización -->
+            <line x1="340" y1="150" x2="270" y2="95" stroke="#b91c1c" stroke-width="2.5"/>
+            <polygon points="262,88 276,91 268,102" fill="#b91c1c"/>
+            <text x="145" y="84" font-size="11.5" font-weight="bold" fill="#b91c1c" font-family="sans-serif">Mayor índice K</text>
+            <text x="145" y="99" font-size="10.5" fill="#475569" font-family="sans-serif">(menor masa M)</text>
+            <!-- Etiquetas ejes -->
+            <text x="330" y="282" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b" font-family="sans-serif">log(Densidad, ρ)</text>
+            <text x="26" y="140" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b" font-family="sans-serif" transform="rotate(-90 26 140)">log(Módulo de Young, E)</text>
+          </svg>
+          <figcaption>Figura 1. Interpretación de las rectas guía en un diagrama de Ashby $E\text{–}\rho$ en escala log-log: al desplazar la recta hacia arriba y a la izquierda aumenta el índice $K$ (disminuye la masa).</figcaption>
+        </figure>
+
+        <h3 id="s3-4">3.4. Tabla maestra de índices de prestaciones (masa mínima y coste mínimo)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Función (componente)</th>
+                <th>Restricción: Rigidez ($E$)</th>
+                <th>Pendiente en $E\text{–}\rho$</th>
+                <th>Restricción: Resistencia ($\sigma_y$)</th>
+                <th>Pendiente en $\sigma_y\text{–}\rho$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tirante</strong> (tracción, área $A$ libre)</td>
+                <td>Minimizar $\dfrac{\rho}{E}$ (max. $\dfrac{E}{\rho}$)</td>
+                <td>$1$</td>
+                <td>Minimizar $\dfrac{\rho}{\sigma_y}$ (max. $\dfrac{\sigma_y}{\rho}$)</td>
+                <td>$1$</td>
+              </tr>
+              <tr>
+                <td><strong>Viga / Columna</strong> (flexión o pandeo, $A$ libre)</td>
+                <td>Minimizar $\dfrac{\rho}{E^{1/2}}$ (max. $\dfrac{E^{1/2}}{\rho}$)</td>
+                <td>$2$</td>
+                <td>Minimizar $\dfrac{\rho}{\sigma_y^{2/3}}$ (max. $\dfrac{\sigma_y^{2/3}}{\rho}$)</td>
+                <td>$3/2 = 1{,}5$</td>
+              </tr>
+              <tr>
+                <td><strong>Panel / Chapa</strong> (flexión, espesor $t$ libre)</td>
+                <td>Minimizar $\dfrac{\rho}{E^{1/3}}$ (max. $\dfrac{E^{1/3}}{\rho}$)</td>
+                <td>$3$</td>
+                <td>Minimizar $\dfrac{\rho}{\sigma_y^{1/2}}$ (max. $\dfrac{\sigma_y^{1/2}}{\rho}$)</td>
+                <td>$2$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-error">
+          <div class="box-title">Error frecuente: cambio de objetivo a coste mínimo</div>
+          <p>Si el objetivo pasa de <strong>minimizar masa</strong> ($m$) a <strong>minimizar precio</strong> ($C = m\cdot C_m$, con $C_m$ en $\text{€/kg}$), basta sustituir $\rho$ por $\rho\cdot C_m$ en todos los índices anteriores. Por ejemplo, para un tirante resistente barato se minimiza $M = \dfrac{\rho\cdot C_m}{\sigma_y}$ (o se maximiza $K = \dfrac{\sigma_y}{\rho\cdot C_m}$), que sigue siendo una recta de pendiente $1$ en el diagrama $\sigma_y$ frente a $\rho\cdot C_m$.</p>
+        </div>
+
+        <div class="quiz-block">
+          <h4>Autoevaluación rápida — Metodología Ashby</h4>
+          <details>
+            <summary>1. ¿Qué pendiente tiene el índice $K = E^{1/3}/\rho$ en el diagrama $\log E$ frente a $\log \rho$?</summary>
+            <div class="quiz-ans">Aplicando logaritmos: $\tfrac{1}{3}\log E - \log \rho = \log K \implies \log E = 3\log \rho + 3\log K$. Es una recta de <strong>pendiente 3</strong>.</div>
+          </details>
+          <details>
+            <summary>2. Si queremos minimizar $M = \rho/E^{1/2}$, ¿hacia qué región del diagrama $E\text{–}\rho$ debemos mover la recta de pendiente 2?</summary>
+            <div class="quiz-ans">Hacia <strong>arriba y a la izquierda</strong> (mayor módulo $E$ y menor densidad $\rho$), donde $M$ disminuye y su recíproco $K = E^{1/2}/\rho$ aumenta.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECCIÓN 4                                                        -->
+      <!-- ================================================================ -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Casos prácticos resueltos (Metodología Ashby)</h2>
+
+        <!-- EJEMPLO 1 -->
+        <div class="problem-card" id="ej-1">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 1: Tirante resistente y ligero (y variante de coste mínimo)</h3>
+            <span class="problem-points">Tracción · Masa / Precio</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Se requiere seleccionar un material para una barra cilíndrica (tirante) de longitud especificada $L$ que soporte una fuerza a tracción $F$ sin plastificar ($\sigma \lt \sigma_y$). (a) Deduzca el índice de prestaciones para <strong>minimizar la masa</strong> y su pendiente en el diagrama de Ashby $\sigma_f\text{–}\rho$. (b) Deduzca el índice si el objetivo pasa a ser <strong>minimizar el precio</strong> ($C_m$ en $\text{€/kg}$).</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Metodología de Ashby en 5 pasos (función, restricciones, objetivo, eliminación de variable libre e índice de material), contrastado con las diapositivas oficiales del Tema 6.</p>
+
+            <p><strong>Apartado (a) — Masa mínima:</strong></p>
+            <ol>
+              <li><strong>Definición del problema:</strong>
+                <ul>
+                  <li><em>Función:</em> tirante sometido a tracción.</li>
+                  <li><em>Restricciones:</em> longitud $L$ fija; no debe fallar bajo la carga $F$, es decir, $\dfrac{F}{A} \le \sigma_y$ (ecuación 1).</li>
+                  <li><em>Objetivo:</em> minimizar la masa $m = A\cdot L\cdot \rho$ (ecuación 2).</li>
+                  <li><em>Variables libres:</em> elección del material y sección transversal $A$.</li>
+                </ul>
+              </li>
+              <li><strong>Eliminación de la variable libre $A$:</strong> de la restricción (1) en el límite de diseño se despeja el área mínima necesaria:
+                $$A = \frac{F}{\sigma_y}$$
+              </li>
+              <li><strong>Sustitución en la ecuación objetivo (2):</strong>
+                $$m = \left(\frac{F}{\sigma_y}\right)\cdot L\cdot \rho = (F\cdot L)\cdot \left(\frac{\rho}{\sigma_y}\right)$$
+              </li>
+              <li><strong>Recta guía en el diagrama $\sigma_f\text{–}\rho$:</strong> maximizar $K = \sigma_y / \rho$ equivale a:
+                $$\log(\sigma_y) - \log(\rho) = \log(K) \;\Longrightarrow\; \log(\sigma_y) = 1\cdot\log(\rho) + \log(K)$$
+              </li>
+            </ol>
+
+            <p><strong>Apartado (b) — Precio mínimo:</strong></p>
+            <p>El coste total del tirante es el producto de su masa $m$ por el coste específico $C_m$: $C = m\cdot C_m$. Sustituyendo la expresión de $m$ obtenida en el apartado anterior:</p>
+            $$C = m\cdot C_m = (F\cdot L)\cdot \left(\frac{\rho\cdot C_m}{\sigma_y}\right)$$
+
+            <div class="final-answer">
+              (a) Masa mínima: minimizar $M = \dfrac{\rho}{\sigma_y}$ (maximizar $K = \dfrac{\sigma_y}{\rho}$), recta de <strong>pendiente $1$</strong> en $\sigma_f\text{–}\rho$.<br/>
+              (b) Precio mínimo: minimizar $M = \dfrac{\rho\cdot C_m}{\sigma_y}$ (maximizar $K = \dfrac{\sigma_y}{\rho\cdot C_m}$), recta de <strong>pendiente $1$</strong> en $\sigma_f\text{–}(\rho\cdot C_m)$.
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>La ecuación de prestaciones separa perfectamente el requerimiento funcional ($F$), la geometría ($L$) y el material ($\rho/\sigma_y$). En tracción pura toda la sección trabaja a la misma tensión, por lo que el exponente de $\sigma_y$ es $1$. Al cambiar a coste mínimo, materiales caros como el CFRP o el titanio pierden ventaja frente a aceros de baja aleación, madera a favor de fibra o aleaciones de aluminio.</p>
+          </div>
+        </div>
+
+        <!-- EJEMPLO 2 -->
+        <div class="problem-card" id="ej-2">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 2: Viga rígida y ligera de sección cuadrada</h3>
+            <span class="problem-points">Flexión · Rigidez</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una viga biapoyada de longitud especificada $L$ y sección cuadrada de lado $b$ (área $A = b^2$, segundo momento de área $I = b^4/12 = A^2/12$) debe soportar una rigidez a flexión mínima $S^* = \dfrac{C\cdot E\cdot I}{L^3}$ (con $C = 48$ para carga central). Deduzca el índice de prestaciones para minimizar la masa y su pendiente en el diagrama $E\text{–}\rho$.</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Metodología de Ashby (eliminación de la sección libre $A$ entre la ecuación de rigidez a flexión y la de masa), contrastado con las diapositivas oficiales del Tema 6.</p>
+
+            <ol>
+              <li><strong>Definición del problema:</strong>
+                <ul>
+                  <li><em>Función:</em> viga a flexión.</li>
+                  <li><em>Restricciones:</em> longitud $L$ fija; rigidez a flexión $\ge S^*$, donde sustituyendo $I = A^2/12$:
+                    $$S^* = \frac{C\cdot E\cdot I}{L^3} = \frac{C\cdot E\cdot A^2}{12\,L^3} \quad (1)$$
+                  </li>
+                  <li><em>Objetivo:</em> minimizar la masa $m = A\cdot L\cdot \rho$ (2).</li>
+                  <li><em>Variables libres:</em> elección del material y sección transversal $A$.</li>
+                </ul>
+              </li>
+              <li><strong>Despeje de la variable libre $A$ en (1):</strong>
+                $$A^2 = \frac{12\,L^3\,S^*}{C\cdot E} \;\Longrightarrow\; A = \left(\frac{12\,L^3\,S^*}{C}\right)^{1/2}\cdot \frac{1}{E^{1/2}}$$
+              </li>
+              <li><strong>Sustitución en (2):</strong>
+                $$m = \left(\frac{12\,L^5\,S^*}{C}\right)^{1/2}\cdot \left(\frac{\rho}{E^{1/2}}\right)$$
+              </li>
+              <li><strong>Recta guía en el diagrama $E\text{–}\rho$:</strong> maximizando $K = E^{1/2}/\rho$:
+                $$\frac{1}{2}\log(E) - \log(\rho) = \log(K) \;\Longrightarrow\; \log(E) = 2\log(\rho) + 2\log(K)$$
+              </li>
+            </ol>
+
+            <div class="final-answer">
+              Minimizar $M = \dfrac{\rho}{E^{1/2}}$ (o maximizar $K = \dfrac{E^{1/2}}{\rho}$). En el diagrama $E\text{–}\rho$ corresponde a rectas de <strong>pendiente $2$</strong>.
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>A diferencia del tirante, en flexión el segundo momento de área crece con $A^2$, por lo que $E$ aparece elevado a $1/2$. Esto significa que en una viga ligera <strong>la densidad pesa el doble que el módulo de Young</strong> (en términos relativos): materiales ligeros como CFRP, madera paralela a la fibra o cerámicos ligeros superan a los aceros.</p>
+          </div>
+        </div>
+
+        <!-- EJEMPLO 3 -->
+        <div class="problem-card" id="ej-3">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 3: Chapa circular rígida y ligera</h3>
+            <span class="problem-points">Flexión de panel · Espesor libre</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Una chapa circular de radio especificado $a$ y espesor libre $t$ soporta una carga central $W$ con una flecha máxima $\delta = \dfrac{3}{4\pi}\dfrac{W a^2}{E t^3}(1-\nu^2)\left(\dfrac{3+\nu}{1+\nu}\right)$ (rigidez $S = W/\delta$). Deduzca el índice de prestaciones para minimizar la masa (y su variante para minimizar precio).</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Metodología de Ashby eliminando el espesor libre $t$, contrastado con las diapositivas oficiales del Tema 6.</p>
+
+            <ol>
+              <li><strong>Definición:</strong> <em>Función:</em> chapa rígida. <em>Restricciones:</em> radio $a$ fijo y flecha $\le \delta$ bajo carga $W$. <em>Objetivo:</em> minimizar $m = \pi a^2 t \rho$. <em>Variables libres:</em> material y espesor $t$.</li>
+              <li><strong>Despeje de $t$ de la ecuación de flecha:</strong> agrupando el término dependiente del coeficiente de Poisson en $f(\nu)$ (prácticamente constante para la mayoría de sólidos), resulta:
+                $$t^3 = \frac{3 W a^2}{4\pi \delta E}\,f_0(\nu) \;\Longrightarrow\; t = \left(\frac{3 W a^2}{4\pi \delta}\right)^{1/3} f(\nu)\cdot \frac{1}{E^{1/3}}$$
+              </li>
+              <li><strong>Sustitución en la masa $m = \pi a^2 t \rho$:</strong>
+                $$m = \pi a^2 \left(\frac{3 W a^2}{4\pi \delta}\right)^{1/3} f(\nu)\cdot \left(\frac{\rho}{E^{1/3}}\right)$$
+              </li>
+              <li><strong>Recta guía en $E\text{–}\rho$:</strong> maximizando $K = E^{1/3}/\rho$:
+                $$\frac{1}{3}\log(E) - \log(\rho) = \log(K) \;\Longrightarrow\; \log(E) = 3\log(\rho) + 3\log(K)$$
+              </li>
+              <li><strong>Variante de precio mínimo:</strong> multiplicando por $C_m$ ($\text{€/kg}$), el índice a minimizar es $M = \dfrac{\rho\cdot C_m}{E^{1/3}}$.</li>
+            </ol>
+
+            <div class="final-answer">
+              Masa mínima: minimizar $M = \dfrac{\rho}{E^{1/3}}$ (maximizar $K = \dfrac{E^{1/3}}{\rho}$), recta de <strong>pendiente $3$</strong> en $E\text{–}\rho$.<br/>
+              Precio mínimo: minimizar $M = \dfrac{\rho\cdot C_m}{E^{1/3}}$.
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Como la rigidez de una placa crece con el cubo del espesor ($t^3$), al despejar $t$ aparece $E^{1/3}$. La pendiente $3$ premia enormemente la baja densidad: incluso espumas rígidas, madera o bambú compiten con el CFRP y las aleaciones de magnesio. En coste mínimo destacan madera contrachapada, hormigón y acero ordinario.</p>
+          </div>
+        </div>
+
+        <!-- EJEMPLO 4 -->
+        <div class="problem-card" id="ej-4">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 4: Materiales para muelles sometidos a cargas bruscas</h3>
+            <span class="problem-points">Energía elástica · Restricción $K_{Ic}$</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Se busca un material para muelles que pueda estar sometido a cargas bruscas. Su función es almacenar energía elástica, con la restricción de tenacidad a la fractura $K_{Ic} \gt 15\text{ MPa}\cdot\text{m}^{1/2}$ y el objetivo de maximizar la energía elástica almacenada por unidad de volumen.</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Maximización de la densidad de energía elástica + filtrado por restricción de tenacidad, contrastado con las diapositivas oficiales del Tema 6.</p>
+
+            <ol>
+              <li><strong>Ecuación objetivo:</strong> el área bajo la zona elástica de la curva tensión-deformación hasta el límite elástico $\sigma_y$ es la energía elástica máxima por unidad de volumen:
+                $$u_e = \frac{1}{2}\sigma_y\,\varepsilon_y = \frac{1}{2}\frac{\sigma_y^2}{E}$$
+                donde se ha usado la Ley de Hooke $\varepsilon_y = \sigma_y / E$.</li>
+              <li><strong>Índice de prestaciones a maximizar:</strong>
+                $$M = \frac{\sigma_y^2}{E}$$
+              </li>
+              <li><strong>Recta guía en el diagrama $E$ (eje Y) frente a $\sigma_y$ (eje X):</strong>
+                $$2\log(\sigma_y) - \log(E) = \log(M) \;\Longrightarrow\; \log(E) = 2\log(\sigma_y) - \log(M)$$
+                Es una recta de <strong>pendiente $2$</strong>. Como el término independiente es $-\log(M)$, para <strong>maximizar $M$</strong> la recta debe desplazarse hacia <strong>abajo y a la derecha</strong> (alto $\sigma_y$ y bajo $E$).</li>
+              <li><strong>Aplicación de la restricción $K_{Ic} \gt 15\text{ MPa}\cdot\text{m}^{1/2}$:</strong> en el diagrama $K_{Ic}\text{–}E$ se traza una línea horizontal en $15\text{ MPa}\cdot\text{m}^{1/2}$, eliminando polímeros, elastómeros y cerámicos técnicos (demasiado frágiles).</li>
+            </ol>
+
+            <div class="final-answer">
+              Maximizar $M = \dfrac{\sigma_y^2}{E}$ (pendiente $2$ en $E\text{–}\sigma_y$, hacia abajo-derecha) con $K_{Ic} \gt 15\text{ MPa}\cdot\text{m}^{1/2}$.<br/>
+              <strong>Candidatos óptimos:</strong> aleaciones de titanio, aceros de alta resistencia (muelles), aleaciones de cobre/níquel y CFRP.
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>¡Atención al signo! En el diagrama $E$ vs. $\sigma_y$, el índice $\sigma_y^2/E$ tiene el módulo $E$ en el denominador, por lo que la recta guía mejora desplazándose hacia <strong>abajo y a la derecha</strong> (al contrario que en los diagramas $E\text{–}\rho$). Los elastómeros tienen un $\sigma_y^2/E$ excelente, pero quedan descartados por la restricción de tenacidad $K_{Ic} \gt 15\text{ MPa}\cdot\text{m}^{1/2}$.</p>
+          </div>
+        </div>
+
+        <!-- EJEMPLO 5 -->
+        <div class="problem-card" id="ej-5">
+          <div class="problem-header">
+            <span class="problem-badge">Ejercicio</span>
+            <h3>Ejemplo 5: Patas de mesa ligeras, esbeltas y resistentes al choque</h3>
+            <span class="problem-points">Pandeo · Multiobjetivo</span>
+          </div>
+
+          <div class="statement">
+            <div class="block-label">Enunciado</div>
+            <p>Se diseñan las cuatro patas cilíndricas (longitud $L$ fija, radio $r$ libre, $I = \pi r^4/4 = A^2/(4\pi)$) de una mesa con tablero de vidrio. Deben soportar la carga a compresión sin pandear ($F_{\text{crit}} = \pi^2 E I / L^2$), ser lo más <strong>ligeras</strong> posible (masa mínima), lo más <strong>esbeltas</strong> posible (radio $r$ mínimo), resistir golpes accidentales ($G_c = K_{Ic}^2/E \gt 1\text{ kJ/m}^2$) y resultar <strong>económicas</strong>.</p>
+          </div>
+
+          <div class="solution-body">
+            <div class="block-label">Resolución paso a paso</div>
+            <p><strong>Método:</strong> Selección multiobjetivo de Ashby (combinación de tres criterios sucesivos + restricción económica), contrastado con las diapositivas oficiales del Tema 6.</p>
+
+            <ol>
+              <li><strong>Objetivo 1 — Minimizar masa sin pandear:</strong>
+                $$F_{\text{crit}} = \frac{\pi^2 E I}{L^2} = \frac{\pi E A^2}{4 L^2} \;\Longrightarrow\; A = 2 L \left(\frac{F_{\text{crit}}}{\pi E}\right)^{1/2}$$
+                Sustituyendo en $m = A L \rho$:
+                $$m = 2\left(\frac{F_{\text{crit}}}{\pi}\right)^{1/2} L^2 \left(\frac{\rho}{E^{1/2}}\right)$$
+                Hay que maximizar $K_1 = E^{1/2}/\rho$ (pendiente $2$ en $E\text{–}\rho$). Top candidatos: $\text{B}_4\text{C}$, CFRP, madera paralela a la fibra, $\text{SiC}$, espumas.</li>
+              <li><strong>Objetivo 2 — Maximizar esbeltez (minimizar radio $r$):</strong>
+                $$F_{\text{crit}} = \frac{\pi^3 E r^4}{4 L^2} \;\Longrightarrow\; r = \left(\frac{4 F_{\text{crit}}}{\pi^3}\right)^{1/4} L^{1/2}\left(\frac{1}{E}\right)^{1/4}$$
+                Hay que maximizar $K_2 = E$ (recta <strong>horizontal</strong> en $E\text{–}\rho$). Top candidatos: cerámicos técnicos ($\text{B}_4\text{C}$, $\text{SiC}$), metales ($\text{W}, \text{Ni}, \text{Fe}$), CFRP, hormigón, madera //.
+                <br/><em>Intersección de masa y esbeltez:</em> quedan <strong>$\text{B}_4\text{C}$</strong>, <strong>CFRP</strong> y <strong>madera //</strong> (se descartan metales por pesados y polímeros por baja rigidez).</li>
+              <li><strong>Restricción 3 — Resistencia al choque ($G_c \gt 1\text{ kJ/m}^2$):</strong>
+                $$G_c = \frac{K_{Ic}^2}{E} \gt 1\text{ kJ/m}^2 \;\Longrightarrow\; \log(K_{Ic}) = 0{,}5\log(E) + 0{,}5\log(G_c)$$
+                En el diagrama $K_{Ic}\text{–}E$ es una recta de <strong>pendiente $0{,}5$</strong>. Los cerámicos técnicos ($\text{B}_4\text{C}$) quedan <strong>descartados por ser demasiado frágiles</strong>. Sobreviven <strong>CFRP</strong> y <strong>madera</strong>.</li>
+              <li><strong>Restricción 4 — Coste económico:</strong> los compuestos (CFRP) se descartan por ser <strong>demasiado caros</strong> para una mesa doméstica.</li>
+            </ol>
+
+            <div class="final-answer">
+              <strong>Material escogido: madera</strong> (cumple simultáneamente ligereza, esbeltez razonable, tenacidad $G_c \gt 1\text{ kJ/m}^2$ y bajo coste).
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <div class="block-label">Explicación e interpretación</div>
+            <p>Este caso resume la potencia real de la metodología de Ashby: ningún material gana en todos los criterios por separado, pero la intersección ordenada de <strong>objetivos de diseño</strong> (masa + esbeltez) y <strong>restricciones</strong> (tenacidad + precio) converge de forma objetiva hacia la solución industrial más sensata.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- FICHA RESUMEN (1 PÁGINA A4)                                      -->
+      <!-- ================================================================ -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Repaso rápido de examen — Tema 6 (Selección de Materiales)
+        </h2>
+
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Familias y enlaces</h4>
+            <ul>
+              <li><strong>Metales:</strong> enlace metálico (cristalinos). Dúctiles, tenaces ($K_{Ic} \gt 50$), conductores.</li>
+              <li><strong>Cerámicos:</strong> covalente/iónico (cristalinos o vidrios amorfos). Muy rígidos y duros, $T_m \uparrow\uparrow$, frágiles ($K_{Ic} \approx 2$).</li>
+              <li><strong>Polímeros:</strong> cadenas covalentes + Van der Waals. Ligeros, moldeables, $E$ bajo ($\approx 2\text{ GPa}$), $T_g$ baja.</li>
+              <li><strong>Compuestos:</strong> matriz + refuerzo no miscibles. Altas propiedades específicas, caros.</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>2. Propiedades mecánicas clave</h4>
+            <ul>
+              <li><strong>Resistencia $\sigma_f$:</strong> $\sigma_y$ (metales/polím.), $\sigma_c \approx 10\text{–}15\,\sigma_t$ (cerám.), $\sigma_u$ (comp.), desgarro (elastóm.).</li>
+              <li><strong>Rigidez:</strong> módulo de Young $E$ ($\sigma = E\varepsilon$).</li>
+              <li><strong>Tenacidad:</strong> $K_{Ic}$ (cuasiestática con grieta) y $G_{Ic} = K_{Ic}^2/(2E)$ (impacto Charpy/Izod; en Ashby $G_c = K_{Ic}^2/E$).</li>
+              <li><strong>Fatiga:</strong> límite $\sigma_e$ ($\gt 10^8$ ciclos).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>3. Índices de Ashby (masa mínima)</h4>
+            <ul>
+              <li><strong>Tirante (rigidez / resist.):</strong> $E/\rho$ (pend. 1) · $\sigma_y/\rho$ (pend. 1).</li>
+              <li><strong>Viga / pandeo:</strong> $E^{1/2}/\rho$ (pend. 2) · $\sigma_y^{2/3}/\rho$ (pend. $1{,}5$).</li>
+              <li><strong>Panel / chapa:</strong> $E^{1/3}/\rho$ (pend. 3) · $\sigma_y^{1/2}/\rho$ (pend. 2).</li>
+              <li><strong>Coste mínimo:</strong> sustituir $\rho \to \rho\cdot C_m$.</li>
+              <li><strong>Muelles (energía):</strong> max. $\sigma_y^2/E$ (pend. 2 en $E\text{–}\sigma_y$, hacia abajo-derecha).</li>
+            </ul>
+          </div>
+
+          <div class="sum-box">
+            <h4>4. Regla de oro en el examen</h4>
+            <ul>
+              <li><strong>5 pasos:</strong> Función $\to$ Restricciones $\to$ Objetivo $\to$ Eliminar variable libre $\to$ Índice $M$ (min.) o $K=1/M$ (max.).</li>
+              <li><strong>Logaritmos:</strong> despejar $\log(\text{eje Y}) = m\log(\text{eje X}) + b$ para leer la pendiente $m$ y el sentido de mejora.</li>
+              <li><strong>Separabilidad:</strong> $p = f_1(RF)\cdot f_2(G)\cdot f_3(M)$.</li>
+              <li><strong>Multiobjetivo:</strong> intersección de candidatos + filtros de $K_{Ic}$, $G_c$ y coste.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>
