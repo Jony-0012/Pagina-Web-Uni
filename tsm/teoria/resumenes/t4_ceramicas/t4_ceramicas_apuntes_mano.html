@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T.4 Cerámicas — Apuntes a mano pasados a HTML | TSM · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+  <style>
+    .scan-toggle-btn { cursor: pointer; }
+    .scan-panel {
+      display: none;
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(46vw, 680px);
+      background: var(--bg-surface);
+      border-left: 2px solid var(--border-strong);
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.16);
+      z-index: 900;
+      flex-direction: column;
+    }
+    .scan-panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      font-size: 0.85rem; font-weight: 700; color: var(--text-heading);
+    }
+    .scan-panel-head a, .scan-panel-head button {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border-strong); background: var(--bg-page); color: var(--text-main);
+      text-decoration: none;
+    }
+    .scan-panel iframe { flex: 1; width: 100%; border: 0; background: #e2e8f0; }
+    body.show-scan .scan-panel { display: flex; }
+    body.show-scan .main { padding-right: min(47vw, 695px); }
+    @media (max-width: 1024px) {
+      .scan-panel { width: 100vw; }
+      body.show-scan .main { padding-right: 0; }
+    }
+    @media print { .scan-panel, .scan-inline-bar { display: none !important; } body.show-scan .main { padding-right: 0 !important; } }
+    .scan-inline-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .scan-inline-bar a, .scan-inline-bar button {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 600; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--accent-border); background: var(--accent-light); color: var(--accent-dark);
+      text-decoration: none; cursor: pointer;
+    }
+  </style>
+</head>
+<body data-asignatura="tsm">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TSM · ETSEIB (UPC)</span>
+      <h2>Apuntes T.4<br/>Cerámicas</h2>
+      <p>Transcripción corregida de apuntes a mano (págs. 1–2)</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Propiedades y clasificación</a></li>
+      <li><a href="#sec-2">2. Cerámicas tradicionales</a></li>
+      <li>
+        <a href="#sec-3">3. Cerámicas avanzadas</a>
+        <ul class="toc-sub">
+          <li><a href="#s3-1">3.1 Conformado y sinterización</a></li>
+          <li><a href="#s3-2">3.2 Alúmina, nitruros y circonia</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-4">4. Comportamiento mecánico</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Tracción, compresión y flexión</a></li>
+          <li><a href="#s4-2">4.2 Porosidad y Weibull</a></li>
+        </ul>
+      </li>
+      <li><a href="#correcciones">Correcciones aplicadas</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button type="button" class="toc-secondary-btn scan-toggle-btn" onclick="document.body.classList.toggle('show-scan')">Ver PDF escaneado al lado</button>
+      <a class="toc-secondary-btn" href="t4_ceramicas_escaneado.pdf" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:block;">Abrir PDF escaneado</a>
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TSM · Tema 4 (Apuntes a mano)</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>T.4 · Materiales Cerámicos</h1>
+        <p class="doc-subtitle">Versión digital limpia y corregida de los apuntes manuscritos (págs. 1–2 del escaneo), con esquemas y gráficas vectoriales.</p>
+        <div class="scan-inline-bar">
+          <button type="button" onclick="document.body.classList.toggle('show-scan')">Mostrar / ocultar PDF escaneado al lado</button>
+          <a href="t4_ceramicas_escaneado.pdf" target="_blank" rel="noopener">Abrir escaneo original (págs. 1–2)</a>
+          <a href="../t5_fallos_en_servicio/t5_fallos_en_servicio_apuntes_mano.html">Ir a T.5 · Fallos en servicio →</a>
+        </div>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Propiedades generales y clasificación</h2>
+        <p>Los materiales cerámicos (<span class="cat-term">materials ceràmics</span>) son sólidos <strong>inorgánicos</strong> formados por la combinación de un <strong>metal y un no metal</strong>, unidos mediante <strong>enlace iónico y/o covalente</strong>. Esta naturaleza atómica determina su comportamiento macroscópico:</p>
+
+        <div class="grid-3" style="margin:12px 0 14px;">
+          <div class="sum-box">
+            <h4>Estructura y enlace</h4>
+            <ul>
+              <li>Compuestos inorgánicos (metal + no metal).</li>
+              <li>Enlace iónico / covalente (electrones localizados).</li>
+              <li>$\uparrow T_f$: temperaturas de fusión muy altas.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>Mecánica y física</h4>
+            <ul>
+              <li><strong>Duros y frágiles</strong> (sin plasticidad a $T_{\text{amb}}$).</li>
+              <li><strong>Aislantes</strong> térmicos y eléctricos.</li>
+              <li>$\downarrow \gamma$: bajo peso específico / densidad frente a muchos metales<sup>*</sup>.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>Porosidad (matiz clave)</h4>
+            <ul>
+              <li><strong>Tradicionales:</strong> muy porosas ($\sim 80\text{–}90\,\%$ de la densidad teórica).</li>
+              <li><strong>Avanzadas:</strong> porosidad controlada muy baja ($\gt 99\,\%$ de densidad teórica).</li>
+            </ul>
+          </div>
+        </div>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:-6px;"><sup>*</sup> En el apunte manuscrito aparece «$\downarrow \gamma$». Se interpreta como bajo peso específico ($\gamma = \rho g$) / menor densidad frente a los aceros; si querías anotar otra propiedad (como baja deformación plástica $\varepsilon$ o baja tenacidad $K_{Ic}$), avísame y lo ajusto.</p>
+
+        <figure style="margin:14px 0 6px;">
+          <svg viewBox="0 0 880 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clasificación de los materiales cerámicos">
+            <rect width="880" height="315" rx="10" fill="transparent"/>
+            <!-- Nodo raíz -->
+            <rect x="24" y="128" width="160" height="58" rx="10" fill="var(--accent, #7c3aed)" fill-opacity="0.14" stroke="var(--accent, #7c3aed)" stroke-width="2"/>
+            <text x="104" y="154" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text-heading, #0f172a)">CERÁMICOS</text>
+            <text x="104" y="172" text-anchor="middle" font-size="10.5" fill="var(--text-muted, #64748b)">Inorgánicos · no metálicos</text>
+
+            <!-- Líneas de conexión -->
+            <path d="M 184 157 L 222 157 L 222 46 L 260 46" fill="none" stroke="var(--border-strong, #94a3b8)" stroke-width="2"/>
+            <path d="M 222 122 L 260 122" fill="none" stroke="var(--border-strong, #94a3b8)" stroke-width="2"/>
+            <path d="M 222 157 L 222 232 L 260 232" fill="none" stroke="var(--border-strong, #94a3b8)" stroke-width="2"/>
+
+            <!-- Amorfas -->
+            <rect x="260" y="20" width="190" height="52" rx="8" fill="#0ea5e9" fill-opacity="0.12" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="355" y="43" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">Amorfas</text>
+            <text x="355" y="60" text-anchor="middle" font-size="10.2" fill="var(--text-muted, #64748b)">No cristalinas (vidrios)</text>
+
+            <!-- Tradicionales -->
+            <rect x="260" y="96" width="190" height="52" rx="8" fill="#f59e0b" fill-opacity="0.13" stroke="#d97706" stroke-width="1.8"/>
+            <text x="355" y="119" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Tradicionales</text>
+            <text x="355" y="136" text-anchor="middle" font-size="10.2" fill="var(--text-muted, #64748b)">Base silicatos · grano grueso</text>
+
+            <path d="M 450 122 L 490 122 L 490 88 L 520 88" fill="none" stroke="#d97706" stroke-width="1.6"/>
+            <path d="M 490 122 L 520 122" fill="none" stroke="#d97706" stroke-width="1.6"/>
+            <path d="M 490 122 L 490 156 L 520 156" fill="none" stroke="#d97706" stroke-width="1.6"/>
+
+            <rect x="520" y="73" width="336" height="28" rx="6" fill="#f59e0b" fill-opacity="0.08" stroke="#d97706" stroke-opacity="0.45"/>
+            <text x="534" y="91" font-size="11.2" font-weight="600" fill="var(--text-main, #1e293b)">Porosa <tspan fill="var(--text-muted, #64748b)" font-weight="400">— ladrillos, tejas, alfarería, loza</tspan></text>
+            <rect x="520" y="108" width="336" height="28" rx="6" fill="#f59e0b" fill-opacity="0.08" stroke="#d97706" stroke-opacity="0.45"/>
+            <text x="534" y="126" font-size="11.2" font-weight="600" fill="var(--text-main, #1e293b)">Compacta <tspan fill="var(--text-muted, #64748b)" font-weight="400">— porcelana, gres impermeable</tspan></text>
+            <rect x="520" y="143" width="336" height="28" rx="6" fill="#f59e0b" fill-opacity="0.08" stroke="#d97706" stroke-opacity="0.45"/>
+            <text x="534" y="161" font-size="11.2" font-weight="600" fill="var(--text-main, #1e293b)">Refractaria <tspan fill="var(--text-muted, #64748b)" font-weight="400">— ladrillos de horno, aislantes térm.</tspan></text>
+
+            <!-- Avanzadas -->
+            <rect x="260" y="206" width="190" height="52" rx="8" fill="#7c3aed" fill-opacity="0.13" stroke="#7c3aed" stroke-width="1.8"/>
+            <text x="355" y="229" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">Avanzadas (técnicas)</text>
+            <text x="355" y="246" text-anchor="middle" font-size="10.2" fill="var(--text-muted, #64748b)">Polvos puros · grano fino</text>
+
+            <path d="M 450 232 L 490 232 L 490 198 L 520 198" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+            <path d="M 490 232 L 490 278 L 520 278" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+            <line x1="490" y1="232" x2="520" y2="232" stroke="#7c3aed" stroke-width="1.6"/>
+
+            <rect x="520" y="185" width="162" height="30" rx="6" fill="#7c3aed" fill-opacity="0.09" stroke="#7c3aed" stroke-opacity="0.45"/>
+            <text x="601" y="204" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-main, #1e293b)">Refractaria</text>
+            <rect x="694" y="185" width="162" height="30" rx="6" fill="#7c3aed" fill-opacity="0.09" stroke="#7c3aed" stroke-opacity="0.45"/>
+            <text x="775" y="204" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-main, #1e293b)">Electro-ópticos</text>
+
+            <rect x="520" y="222" width="162" height="30" rx="6" fill="#7c3aed" fill-opacity="0.09" stroke="#7c3aed" stroke-opacity="0.45"/>
+            <text x="601" y="241" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-main, #1e293b)">Abrasivas</text>
+            <rect x="694" y="222" width="162" height="30" rx="6" fill="#7c3aed" fill-opacity="0.09" stroke="#7c3aed" stroke-opacity="0.45"/>
+            <text x="775" y="241" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-main, #1e293b)">Superconductores</text>
+
+            <rect x="520" y="259" width="162" height="30" rx="6" fill="#7c3aed" fill-opacity="0.09" stroke="#7c3aed" stroke-opacity="0.45"/>
+            <text x="601" y="278" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-main, #1e293b)">Biocompatibles</text>
+            <rect x="694" y="259" width="162" height="30" rx="6" fill="#7c3aed" fill-opacity="0.09" stroke="#7c3aed" stroke-opacity="0.45"/>
+            <text x="775" y="278" text-anchor="middle" font-size="10.4" font-weight="600" fill="var(--text-main, #1e293b)">Piezo- y Ferroeléctricos</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 1. Clasificación de los materiales cerámicos según estructura y nivel de prestaciones.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Cerámicas tradicionales</h2>
+        <ul>
+          <li><strong>Materias primas:</strong> <strong>arcilla</strong> (plasticidad), <strong>sílice</strong> ($\text{SiO}_2$, esqueleto refractario) y <strong>feldespato</strong> (fundente que vitrifica al cocer; corregido de «feldepasto»).</li>
+          <li><strong>Microestructura:</strong> $\uparrow \varnothing_{\text{BG}}$ (tamaño de grano grueso) y $\uparrow$ porosidad.</li>
+          <li><strong>Aplicaciones:</strong> ladrillos, tejas, porcelana y cemento.</li>
+        </ul>
+
+        <div class="grid-2" style="margin:12px 0;">
+          <div class="box box-physics" style="margin:0;">
+            <div class="box-title">a) Conformado hidroplástico</div>
+            <p><strong>Agua + arcilla</strong> $\longrightarrow$ <strong>plasticidad</strong> (las moléculas de agua se intercalan entre las láminas de arcilla permitiendo un deslizamiento fácil bajo cizalla). Permite conformar por extrusión (ladrillos, tuberías).</p>
+          </div>
+          <div class="box box-physics" style="margin:0;">
+            <div class="box-title">b) Secado y sinterización (cocción)</div>
+            <p><strong>Secado</strong> $\longrightarrow$ <strong>Sinterización</strong> ($T \lt T_f$, formación de cuellos por difusión) $\longrightarrow$ <strong>elimina porosidad</strong> $\longrightarrow$ <strong>contracción dimensional</strong> de la pieza.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Cerámicas avanzadas (técnicas)</h2>
+        <ul>
+          <li>Fabricadas a partir de <strong>polvos sintéticos de alta pureza</strong> y tamaño submicrométrico ($\lt 1\,\mu\text{m}$), de tipo <strong>óxidos, nitruros o carburos</strong>.</li>
+          <li><strong>Porosidad controlada</strong> (muy baja, densidad final $\gt 99\,\%$) y $\downarrow \varnothing_{\text{BG}}$ (tamaño de grano fino).</li>
+          <li>$\uparrow R$ a $\uparrow T$ (mantienen alta resistencia mecánica a temperaturas extremas) y $\uparrow U$ (mayor tenacidad que las tradicionales, aunque siguen siendo frágiles frente a los metales).</li>
+        </ul>
+
+        <h3 id="s3-1">3.1. Conformado y sinterización</h3>
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 900 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rutas de conformado de cerámicas avanzadas">
+            <defs>
+              <marker id="arr-t4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#64748b"/>
+              </marker>
+              <marker id="arr-t4-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#16a34a"/>
+              </marker>
+              <marker id="arr-t4-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#2563eb"/>
+              </marker>
+              <marker id="arr-t4-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#ea580c"/>
+              </marker>
+            </defs>
+            <rect width="900" height="265" rx="10" fill="transparent"/>
+
+            <!-- Entrada -->
+            <rect x="16" y="98" width="152" height="68" rx="9" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="2"/>
+            <text x="92" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-heading, #0f172a)">Polvo cerámico</text>
+            <text x="92" y="140" text-anchor="middle" font-size="10.2" fill="var(--text-muted, #64748b)">(&lt; 1 μm, alta pureza)</text>
+            <text x="92" y="155" text-anchor="middle" font-size="10.2" font-weight="600" fill="#6d28d9">+ Ligante orgánico</text>
+
+            <!-- Bifurcación -->
+            <path d="M 168 132 L 196 132 L 196 68 L 222 68" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-t4)"/>
+            <path d="M 196 132 L 196 208 L 222 208" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-t4)"/>
+
+            <!-- Prensado -->
+            <rect x="224" y="42" width="122" height="52" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.7"/>
+            <text x="285" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Prensado</text>
+            <text x="285" y="80" text-anchor="middle" font-size="9.6" fill="var(--text-muted, #64748b)">compactación</text>
+
+            <!-- Subramas prensado -->
+            <path d="M 346 56 L 372 56 L 372 34 L 392 34" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-t4-b)"/>
+            <path d="M 346 68 L 364 68 L 364 84 L 392 84" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-t4-b)"/>
+            <path d="M 346 80 L 356 80 L 356 134 L 392 134" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-t4-b)"/>
+
+            <!-- HIP -->
+            <rect x="394" y="14" width="184" height="40" rx="7" fill="#16a34a" fill-opacity="0.13" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="486" y="31" text-anchor="middle" font-size="10.8" font-weight="700" fill="#15803d">Isostático caliente (HIP)</text>
+            <text x="486" y="46" text-anchor="middle" font-size="9.4" fill="var(--text-muted, #64748b)">gas Ar + alta T</text>
+            <line x1="578" y1="34" x2="726" y2="34" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-t4-g)"/>
+            <rect x="728" y="12" width="156" height="44" rx="8" fill="#16a34a" fill-opacity="0.2" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="806" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Pieza final (&gt; 99 %)</text>
+            <text x="806" y="46" text-anchor="middle" font-size="9.2" fill="#15803d">sin sinterización separada</text>
+
+            <!-- CIP -->
+            <rect x="394" y="64" width="184" height="40" rx="7" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="486" y="81" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1d4ed8">Isostático en frío (CIP)</text>
+            <text x="486" y="96" text-anchor="middle" font-size="9.4" fill="var(--text-muted, #64748b)">líquido a presión · T_amb</text>
+
+            <!-- Uniaxial -->
+            <rect x="394" y="114" width="184" height="40" rx="7" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="486" y="131" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1d4ed8">Prensado uniaxial</text>
+            <text x="486" y="146" text-anchor="middle" font-size="9.4" fill="var(--text-muted, #64748b)">matriz rígida (densidad desigual)</text>
+
+            <!-- CIP + Uniaxial hacia Pieza en verde / Sinterización -->
+            <path d="M 578 84 L 594 84 L 594 109 L 604 109" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-t4)"/>
+            <path d="M 578 134 L 594 134 L 594 109" fill="none" stroke="#64748b" stroke-width="1.6"/>
+            <rect x="606" y="96" width="96" height="26" rx="5" fill="var(--bg-surface, #fff)" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 2"/>
+            <text x="654" y="113" text-anchor="middle" font-size="9.4" font-weight="600" fill="var(--text-main, #1e293b)">Pieza en verde</text>
+            <line x1="702" y1="109" x2="726" y2="109" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-t4)"/>
+
+            <!-- Inyección CIM/PIM -->
+            <rect x="224" y="182" width="122" height="52" rx="8" fill="#ea580c" fill-opacity="0.12" stroke="#ea580c" stroke-width="1.7"/>
+            <text x="285" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">Inyección</text>
+            <text x="285" y="220" text-anchor="middle" font-size="9.6" fill="var(--text-muted, #64748b)">CIM / PIM (feedstock)</text>
+
+            <line x1="346" y1="208" x2="392" y2="208" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arr-t4-o)"/>
+            <rect x="394" y="184" width="122" height="48" rx="7" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="455" y="205" text-anchor="middle" font-size="10.8" font-weight="700" fill="#15803d">Pieza en verde</text>
+            <text x="455" y="220" text-anchor="middle" font-size="9.2" fill="var(--text-muted, #64748b)">polvo + ligante</text>
+
+            <line x1="516" y1="208" x2="576" y2="208" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-t4)"/>
+            <text x="546" y="198" text-anchor="middle" font-size="9" font-weight="600" fill="var(--text-muted, #64748b)">eliminar</text>
+            <text x="546" y="223" text-anchor="middle" font-size="9" font-weight="600" fill="var(--text-muted, #64748b)">ligante</text>
+
+            <rect x="578" y="184" width="118" height="48" rx="7" fill="#92400e" fill-opacity="0.13" stroke="#92400e" stroke-width="1.5"/>
+            <text x="637" y="205" text-anchor="middle" font-size="10.8" font-weight="700" fill="#78350f">Pieza en marrón</text>
+            <text x="637" y="220" text-anchor="middle" font-size="9.2" fill="var(--text-muted, #64748b)">porosa sin ligante</text>
+
+            <path d="M 696 208 L 806 208 L 806 160" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arr-t4-o)"/>
+
+            <!-- Sinterización común -->
+            <rect x="728" y="88" width="156" height="70" rx="9" fill="#d97706" fill-opacity="0.16" stroke="#d97706" stroke-width="2"/>
+            <text x="806" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">SINTERIZAR</text>
+            <text x="806" y="133" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-main, #1e293b)">T &lt; Tf (difusión)</text>
+            <text x="806" y="148" text-anchor="middle" font-size="9.3" fill="var(--text-muted, #64748b)">contracción → pieza final</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 2. Rutas de conformado de cerámicas avanzadas. Corregido: <em>sinterizar</em> (no «sintetizar») y etapa de sinterización en CIP/uniaxial.</figcaption>
+        </figure>
+
+        <h3 id="s3-2">3.2. Familias principales: alúmina, nitruros y circonia</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cerámica</th>
+                <th>Propiedades clave</th>
+                <th>Aplicaciones / observaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Alúmina ($\text{Al}_2\text{O}_3$)</strong></td>
+                <td>$\uparrow$ dureza ($\sim 1900\text{ HV}$), aislante térmico y eléctrico, estable a alta $T$.</td>
+                <td>Herramientas de corte, bujías, aislantes, abrasivos, biocerámicas.</td>
+              </tr>
+              <tr>
+                <td><strong>Nitruros ($\text{BN}$, $\text{TiN}$)</strong></td>
+                <td>Dureza extrema (en forma cúbica PCBN/cBN: $\sim 3700\text{ HV}$).</td>
+                <td>Herramientas de corte (<strong>PCBN</strong> maciza/inserto; <strong>TiN</strong> habitualmente como recubrimiento duro).</td>
+              </tr>
+              <tr>
+                <td><strong>Nitruro de silicio ($\text{Si}_3\text{N}_4$)</strong></td>
+                <td>Excelente resistencia al <strong>choque térmico</strong> (bajo coeficiente $\alpha$) y buena resistencia hasta $\sim 1200^\circ\text{C}$.</td>
+                <td>Motores, cojinetes/rodamientos, álabes y turbinas.</td>
+              </tr>
+              <tr>
+                <td><strong>Circonia estabilizada ($\text{ZrO}_2 + \text{MgO}$, PSZ)</strong></td>
+                <td>Máxima tenacidad cerámica ($K_{Ic} \approx 10\text{ MPa}\sqrt{\text{m}}$), desgaste muy bajo, baja conductividad térmica. <em>Ojo:</em> pierde resistencia $\gt 600^\circ\text{C}$.</td>
+                <td>Aeroespacial (barreras térmicas), recubrimientos anticorrosivos, pigmentos/pinturas, implantes dentales.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tenacificación de la circonia PSZ">
+            <defs>
+              <marker id="arr-psz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#7c3aed"/>
+              </marker>
+              <marker id="arr-psz-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#14532d"/>
+              </marker>
+            </defs>
+            <rect width="880" height="185" rx="10" fill="transparent"/>
+
+            <!-- Paso 1 -->
+            <rect x="18" y="24" width="248" height="136" rx="9" fill="#f59e0b" fill-opacity="0.1" stroke="#d97706" stroke-width="1.6"/>
+            <text x="142" y="47" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">1. Sinterizar a 1800 °C</text>
+            <text x="142" y="64" text-anchor="middle" font-size="10.2" fill="var(--text-muted, #64748b)">+ enfriamiento rápido</text>
+            <rect x="70" y="78" width="144" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+            <text x="142" y="103" text-anchor="middle" font-size="10.8" font-weight="700" fill="#78350f">Matriz cúbica</text>
+            <text x="142" y="119" text-anchor="middle" font-size="9.5" fill="#92400e">metaestable (ZrO₂ + MgO)</text>
+
+            <line x1="266" y1="92" x2="312" y2="92" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-psz)"/>
+
+            <!-- Paso 2 -->
+            <rect x="316" y="24" width="248" height="136" rx="9" fill="#7c3aed" fill-opacity="0.1" stroke="#7c3aed" stroke-width="1.6"/>
+            <text x="440" y="47" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">2. Envejecer a 1400 °C</text>
+            <text x="440" y="64" text-anchor="middle" font-size="10.2" fill="var(--text-muted, #64748b)">precipitados metaestables</text>
+            <rect x="384" y="78" width="112" height="58" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+            <ellipse cx="406" cy="96" rx="10" ry="6" fill="#7c3aed" fill-opacity="0.65"/>
+            <ellipse cx="445" cy="98" rx="11" ry="6" fill="#7c3aed" fill-opacity="0.65"/>
+            <ellipse cx="474" cy="118" rx="10" ry="6" fill="#7c3aed" fill-opacity="0.65"/>
+            <ellipse cx="418" cy="122" rx="10" ry="6" fill="#7c3aed" fill-opacity="0.65"/>
+            <text x="440" y="150" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">Partículas tetragonales (t)</text>
+
+            <line x1="564" y1="92" x2="610" y2="92" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-psz)"/>
+
+            <!-- Paso 3 -->
+            <rect x="614" y="24" width="248" height="136" rx="9" fill="#16a34a" fill-opacity="0.1" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="738" y="47" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">3. Frente a una grieta</text>
+            <text x="738" y="64" text-anchor="middle" font-size="10.2" fill="var(--text-muted, #64748b)">t → m (+9 % vol.)</text>
+            <rect x="668" y="78" width="140" height="58" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+            <!-- Grieta -->
+            <path d="M 668 107 L 732 107 L 748 107" fill="none" stroke="#dc2626" stroke-width="3"/>
+            <!-- Zona transformada en compresión -->
+            <ellipse cx="745" cy="94" rx="15" ry="9" fill="#16a34a" fill-opacity="0.5" stroke="#15803d"/>
+            <ellipse cx="745" cy="120" rx="15" ry="9" fill="#16a34a" fill-opacity="0.5" stroke="#15803d"/>
+            <line x1="745" y1="86" x2="745" y2="101" stroke="#14532d" stroke-width="1.8" marker-end="url(#arr-psz-g)"/>
+            <line x1="745" y1="128" x2="745" y2="113" stroke="#14532d" stroke-width="1.8" marker-end="url(#arr-psz-g)"/>
+            <text x="738" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Compresión cierra la grieta</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 3. Mecanismo de tenacificación por transformación martensítica en la circonia parcialmente estabilizada (PSZ).</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Comportamiento mecánico y estadística de Weibull</h2>
+
+        <h3 id="s4-1">4.1. Tracción, compresión y flexión en 3 puntos</h3>
+        <div class="box box-error">
+          <div class="box-title">Error corregido en el título del apartado c)</div>
+          <p>En la página 2 de los apuntes manuscritos el apartado c) se titula «Tensión uniaxial», pero el dibujo representa una viga apoyada en dos puntos con una carga central $F$ y luz $L$. Ese ensayo es <strong>flexión en 3 puntos</strong>. Precisamente en cerámicas <strong>NO</strong> se hacen ensayos de tracción uniaxial estándar porque cualquier desalineación o apriete en las mordazas rompe la probeta frágil por la zona de agarre.</p>
+        </div>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 900 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comportamiento mecánico de cerámicos en tracción, compresión y flexión a 3 puntos">
+            <defs>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#dc2626"/>
+              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#2563eb"/>
+              </marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#16a34a"/>
+              </marker>
+              <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#64748b"/>
+              </marker>
+            </defs>
+            <rect width="900" height="245" rx="10" fill="transparent"/>
+
+            <!-- Panel A: Tracción -->
+            <rect x="14" y="14" width="280" height="218" rx="10" fill="#dc2626" fill-opacity="0.06" stroke="#dc2626" stroke-opacity="0.4"/>
+            <text x="154" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626">a) Tracción</text>
+            <!-- Probeta intacta -->
+            <line x1="58" y1="74" x2="58" y2="54" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="80" y1="74" x2="80" y2="54" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="102" y1="74" x2="102" y2="54" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <text x="80" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">σ</text>
+            <rect x="48" y="78" width="64" height="84" fill="#cbd5e1" fill-opacity="0.35" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <line x1="58" y1="96" x2="72" y2="96" stroke="#475569" stroke-width="1.4"/>
+            <line x1="84" y1="108" x2="98" y2="105" stroke="#475569" stroke-width="1.4"/>
+            <line x1="60" y1="122" x2="90" y2="122" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="66" y1="142" x2="78" y2="148" stroke="#475569" stroke-width="1.4"/>
+            <line x1="92" y1="138" x2="102" y2="144" stroke="#475569" stroke-width="1.4"/>
+            <line x1="58" y1="166" x2="58" y2="186" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="80" y1="166" x2="80" y2="186" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="102" y1="166" x2="102" y2="186" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <text x="80" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">σ</text>
+            <!-- Flecha -->
+            <line x1="124" y1="120" x2="162" y2="120" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+            <!-- Probeta rota -->
+            <path d="M 180 76 L 244 76 L 244 114 L 232 117 L 218 112 L 204 117 L 191 113 L 180 116 Z" fill="#cbd5e1" fill-opacity="0.35" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <path d="M 180 130 L 191 127 L 204 131 L 218 126 L 232 131 L 244 128 L 244 166 L 180 166 Z" fill="#cbd5e1" fill-opacity="0.35" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <line x1="190" y1="72" x2="190" y2="54" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="212" y1="72" x2="212" y2="54" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="234" y1="72" x2="234" y2="54" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="190" y1="170" x2="190" y2="188" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="212" y1="170" x2="212" y2="188" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="234" y1="170" x2="234" y2="188" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <text x="154" y="218" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--text-main, #1e293b)">Defecto mayor → grieta inestable</text>
+
+            <!-- Panel B: Compresión -->
+            <rect x="310" y="14" width="280" height="218" rx="10" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-opacity="0.4"/>
+            <text x="450" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">b) Compresión (σ_comp ≈ 15 · σ_trac)</text>
+            <!-- Probeta intacta -->
+            <line x1="354" y1="54" x2="354" y2="74" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="376" y1="54" x2="376" y2="74" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="398" y1="54" x2="398" y2="74" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <rect x="344" y="78" width="64" height="84" fill="#cbd5e1" fill-opacity="0.35" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <line x1="354" y1="96" x2="368" y2="96" stroke="#475569" stroke-width="1.4"/>
+            <line x1="382" y1="106" x2="396" y2="103" stroke="#475569" stroke-width="1.4"/>
+            <line x1="358" y1="126" x2="374" y2="126" stroke="#475569" stroke-width="1.4"/>
+            <line x1="380" y1="142" x2="396" y2="148" stroke="#475569" stroke-width="1.4"/>
+            <line x1="354" y1="186" x2="354" y2="166" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="376" y1="186" x2="376" y2="166" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="398" y1="186" x2="398" y2="166" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="420" y1="120" x2="458" y2="120" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+            <!-- Múltiples grietas estables -->
+            <line x1="486" y1="54" x2="486" y2="74" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="508" y1="54" x2="508" y2="74" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="530" y1="54" x2="530" y2="74" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <rect x="476" y="78" width="64" height="84" fill="#cbd5e1" fill-opacity="0.35" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <path d="M 488 86 L 494 100 L 490 116 M 514 88 L 520 105 L 516 122 M 498 118 L 492 138 L 498 154 M 526 118 L 520 135 L 528 155" fill="none" stroke="#2563eb" stroke-width="1.7"/>
+            <line x1="486" y1="186" x2="486" y2="166" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="508" y1="186" x2="508" y2="166" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="530" y1="186" x2="530" y2="166" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <text x="450" y="218" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--text-main, #1e293b)">Depende del n.º de defectos (estable)</text>
+
+            <!-- Panel C: Flexión en 3 puntos -->
+            <rect x="606" y="14" width="280" height="218" rx="10" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-opacity="0.4"/>
+            <text x="746" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">c) Flexión en 3 puntos</text>
+            <!-- Punzón central -->
+            <line x1="746" y1="54" x2="746" y2="88" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-green)"/>
+            <text x="758" y="69" font-size="12" font-weight="800" fill="#15803d">F</text>
+            <polygon points="738,88 754,88 746,104" fill="#16a34a"/>
+            <!-- Viga flectada -->
+            <path d="M 642 104 Q 746 122 850 104 L 850 120 Q 746 138 642 120 Z" fill="#cbd5e1" fill-opacity="0.45" stroke="var(--text-heading, #0f172a)" stroke-width="1.6"/>
+            <!-- Apoyos -->
+            <polygon points="658,125 648,144 668,144" fill="var(--text-heading, #0f172a)" fill-opacity="0.78"/>
+            <polygon points="834,125 824,144 844,144" fill="var(--text-heading, #0f172a)" fill-opacity="0.78"/>
+            <!-- Cota L -->
+            <line x1="658" y1="158" x2="834" y2="158" stroke="#64748b" stroke-width="1.5" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+            <line x1="658" y1="146" x2="658" y2="165" stroke="#64748b" stroke-width="1"/>
+            <line x1="834" y1="146" x2="834" y2="165" stroke="#64748b" stroke-width="1"/>
+            <text x="746" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-heading, #0f172a)">L</text>
+            <text x="746" y="196" text-anchor="middle" font-size="9.8" fill="var(--text-muted, #64748b)">Fibra inferior en tracción máxima</text>
+            <text x="746" y="218" text-anchor="middle" font-size="9.8" font-weight="600" fill="#15803d">σ_f = 3FL/(2bd²) rect. | FL/(πR³) circ.</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 4. Respuesta de los cerámicos en tracción, compresión y ensayo de flexión en 3 puntos (sustituye la etiqueta «tensión uniaxial» del original).</figcaption>
+        </figure>
+
+        <div class="eq-card">
+          <span class="eq-label">Resistencia a flexión (complemento esencial)</span>
+          $$\sigma_{f,\text{rect (3 ptos)}} = \frac{3FL}{2bd^2} \qquad;\qquad \sigma_{f,\text{circ (3 ptos)}} = \frac{FL}{\pi R^3} \qquad;\qquad \sigma_{f,\text{rect (4 ptos)}} = \frac{FL}{bh^2}$$
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:-6px;">En sección circular recuerda usar el <strong>radio $R = D/2$</strong>. Con $F$ en $\text{N}$ y longitudes en $\text{mm}$, $\sigma_f$ resulta directamente en $\text{MPa}$. En 4 puntos (tercios), el cortante es nulo entre los dos punzones centrales (momento flector puro).</p>
+
+        <h3 id="s4-2">4.2. Efecto de la porosidad y estadística de Weibull</h3>
+        <div class="grid-2" style="margin:10px 0;">
+          <div class="eq-card" style="margin:0;">
+            <span class="eq-label">Efecto de la porosidad ($P \in [0,1]$)</span>
+            $$\sigma_{\max} = \sigma_{\text{sólido}}\, e^{-nP}$$
+            $$E = E_{\text{sólido}}\,(1 - 1{,}9P + 0{,}9P^2)$$
+            <p style="margin:6px 0 0;font-size:0.82rem;color:var(--text-muted);">$P$: fracción en volumen de la porosidad total; $n \approx 4\text{–}7$ (constante empírica).</p>
+          </div>
+          <div class="eq-card" style="margin:0;">
+            <span class="eq-label">Distribución de Weibull</span>
+            $$P_f = 1 - \exp\!\left[-\left(\frac{\sigma}{\sigma_0}\right)^m\right]$$
+            $$P_s = 1 - P_f = \exp\!\left[-\left(\frac{\sigma}{\sigma_0}\right)^m\right]$$
+            <p style="margin:6px 0 0;font-size:0.82rem;color:var(--text-muted);">$m$: módulo/exponente de Weibull · $\sigma$: tensión aplicada · $\sigma_0$: tensión característica ($P_s = 36{,}8\,\%$, $P_f = 63{,}2\,\%$).</p>
+          </div>
+        </div>
+
+        <div class="box box-error">
+          <div class="box-title">Error algebraico corregido — Linealización de Weibull (página 2)</div>
+          <p>Al aplicar logaritmos a $\left(\sigma/\sigma_0\right)^m$, el exponente $m$ afecta a <strong>todo el cociente</strong>, no solo a $\sigma$. Por eso el término independiente es $-m\ln\sigma_0$ (y no $-\ln\sigma_0$):</p>
+          <div class="eq-card" style="margin:8px 0;background:var(--bg-surface);">
+            <span class="eq-label">Ecuación linealizada CORRECTA ($y = a + bx$)</span>
+            $$\ln\!\big(-\ln(1 - P_f)\big) = m\cdot\ln\sigma - \mathbf{m}\cdot\ln\sigma_0$$
+            $$\implies\quad m = b \qquad\text{y}\qquad a = -m\ln\sigma_0 \;\implies\; \ln\sigma_0 = -\frac{a}{m} \;\implies\; \sigma_0 = \exp\!\left(-\frac{a}{m}\right)$$
+          </div>
+          <p style="margin-bottom:0;">Para ajustar rectas con $N$ probetas, ordénalas de <strong>menor a mayor tensión</strong> ($i = 1, \ldots, N$) y estima la probabilidad acumulada de fallo con $P_{f,i} = \dfrac{i}{N+1}$.</p>
+        </div>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 760 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Linealización de Weibull comparando m alto y m bajo">
+            <rect width="760" height="282" rx="10" fill="transparent"/>
+            <!-- Ejes -->
+            <line x1="120" y1="26" x2="120" y2="228" stroke="var(--text-heading, #0f172a)" stroke-width="2"/>
+            <line x1="120" y1="142" x2="690" y2="142" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <line x1="120" y1="228" x2="690" y2="228" stroke="var(--border-strong, #cbd5e1)" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="48" y="130" text-anchor="middle" transform="rotate(-90 48 130)" font-size="11.5" font-weight="700" fill="var(--text-heading, #0f172a)">y = ln[−ln(1 − Pf)]</text>
+            <text x="405" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-heading, #0f172a)">x = ln(σ)</text>
+            <text x="128" y="134" font-size="10" font-weight="700" fill="#7c3aed">y = 0 (Pf = 63,2 % · Ps = 36,8 %)</text>
+
+            <!-- Recta m alto (técnica) -->
+            <line x1="340" y1="222" x2="508" y2="32" stroke="#2563eb" stroke-width="3"/>
+            <!-- Recta m bajo (tradicional) -->
+            <line x1="168" y1="214" x2="635" y2="54" stroke="#ea580c" stroke-width="2.6" stroke-dasharray="7 4"/>
+
+            <!-- Intersecciones con y=0 -->
+            <circle cx="411" cy="142" r="5" fill="#2563eb"/>
+            <circle cx="378" cy="142" r="5" fill="#ea580c"/>
+            <line x1="411" y1="142" x2="411" y2="228" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <text x="411" y="245" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2563eb">ln(σ₀) = −a/m</text>
+
+            <!-- Etiquetas -->
+            <text x="518" y="38" font-size="11.2" font-weight="700" fill="#1d4ed8">m alto (técnica, m ≈ 10)</text>
+            <text x="518" y="53" font-size="9.8" fill="var(--text-muted, #64748b)">Baja dispersión · mayor fiabilidad</text>
+            <text x="526" y="114" font-size="11.2" font-weight="700" fill="#c2410c">m bajo (tradicional, m ≈ 3–5)</text>
+            <text x="526" y="129" font-size="9.8" fill="var(--text-muted, #64748b)">Gran dispersión de resistencias</text>
+            <text x="688" y="156" text-anchor="end" font-size="10" fill="var(--text-muted, #64748b)">pendiente = m = b</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 5. Representación linealizada de Weibull: la pendiente da <em>m</em> y el corte con <em>y</em> = 0 da ln(<em>σ</em>₀) = −<em>a</em>/<em>m</em>.</figcaption>
+        </figure>
+      </section>
+
+      <!-- CORRECCIONES APLICADAS -->
+      <section id="correcciones">
+        <h2 class="sec-title"><span class="sec-num">C</span> Correcciones y matices respecto al manuscrito</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Página</th>
+                <th>En los apuntes originales</th>
+                <th>Corrección / precisión aplicada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pág. 1</td>
+                <td>«$\downarrow \gamma$» y «Muy porosos»</td>
+                <td>Se indica que «muy porosas» aplica a cerámicas tradicionales (las avanzadas superan el 99 % de densidad). Se interpreta $\downarrow \gamma$ como bajo peso específico (a confirmar si indicaba otra propiedad).</td>
+              </tr>
+              <tr>
+                <td>Pág. 1</td>
+                <td>«Feldepasto»</td>
+                <td>Ortografía corregida: <strong>feldespato</strong>.</td>
+              </tr>
+              <tr>
+                <td>Pág. 1</td>
+                <td>«Sintetizar» (inyección y circonia)</td>
+                <td>Término corregido: <strong>sinterizar</strong> (consolidación térmica por difusión a $T \lt T_f$, no síntesis química).</td>
+              </tr>
+              <tr>
+                <td>Pág. 1</td>
+                <td>«HIP → no hace falta t.t.»</td>
+                <td>Precisado: no hace falta etapa de <strong>sinterización separada</strong> (compacta y sinteriza a la vez). También se añade que CIP y prensado uniaxial sí requieren sinterización posterior.</td>
+              </tr>
+              <tr>
+                <td>Pág. 1</td>
+                <td>Nitruros ($\text{BN}, \text{TiN}$) y $\text{ZrO}_2 + \text{MgO}$</td>
+                <td>Se distingue <strong>PCBN</strong> (herramientas macizas) de <strong>TiN</strong> (recubrimiento), y se añade en circonia el mecanismo $t \to m$ (+9 % vol.) y su caída $\gt 600^\circ\text{C}$.</td>
+              </tr>
+              <tr>
+                <td>Pág. 2</td>
+                <td>«c) Tensión uniaxial»</td>
+                <td>Corregido a <strong>flexión en 3 puntos</strong> (acorde al dibujo) y añadidas las fórmulas de flexión a 3 y 4 puntos.</td>
+              </tr>
+              <tr>
+                <td>Pág. 2</td>
+                <td>$\ln(-\ln(1-P_f)) = m\ln\sigma - \ln\sigma_0$ y $\ln\sigma_0 = -a$</td>
+                <td><strong>Error algebraico corregido:</strong> $m\ln\sigma - \mathbf{m}\ln\sigma_0 \implies \ln\sigma_0 = -a/m$. Añadido el estimador $P_{f,i} = i/(N+1)$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Repaso rápido — T.4 Cerámicas
+        </h2>
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Enlace y familias</h4>
+            <ul>
+              <li>Inorgánico (metal + no metal), enlace iónico/covalente.</li>
+              <li>$\uparrow T_f$, duros, frágiles, aislantes, $\downarrow \gamma$.</li>
+              <li>Amorfas (vidrios), tradicionales (arcilla + sílice + feldespato) y avanzadas (óxidos, nitruros, carburos).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. Conformado</h4>
+            <ul>
+              <li>Tradicionales: hidroplástico (agua + arcilla) → secado → sinterización.</li>
+              <li>Avanzadas: uniaxial / CIP → verde → sinterizar; CIM → verde → marrón → sinterizar; HIP → final directo.</li>
+              <li>Sinterizar siempre a $T \lt T_f$ (contracción).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Cerámicas clave</h4>
+            <ul>
+              <li>$\text{Al}_2\text{O}_3$: dureza, aislante, corte.</li>
+              <li>$\text{Si}_3\text{N}_4$: choque térmico (bajo $\alpha$).</li>
+              <li>PCBN / TiN: corte / recubrimiento.</li>
+              <li>$\text{ZrO}_2 + \text{MgO}$: $1800^\circ\text{C}$ + $1400^\circ\text{C}$, $t \to m$ (+9 %) cierra grietas (cae $\gt 600^\circ\text{C}$).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. Mecánica y Weibull</h4>
+            <ul>
+              <li>$\sigma_{\text{comp}} \approx 15\,\sigma_{\text{trac}}$ (defecto mayor vs. n.º de defectos).</li>
+              <li>Flexión 3 ptos: $3FL/(2bd^2)$ o $FL/(\pi R^3)$.</li>
+              <li>Porosidad: $\sigma_{\max} = \sigma_{\text{sól}}e^{-nP}$; $E = E_{\text{sól}}(1-1{,}9P+0{,}9P^2)$.</li>
+              <li>Weibull: $y = m\ln\sigma - m\ln\sigma_0 \Rightarrow \sigma_0 = e^{-a/m}$.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="t4_ceramicas_escaneado.pdf" target="_blank" rel="noopener">📄 PDF escaneado T.4 (págs. 1–2)</a>
+        <a href="../t5_fallos_en_servicio/t5_fallos_en_servicio_apuntes_mano.html">Siguiente: Apuntes T.5 (Fallos en servicio) →</a>
+      </div>
+
+    </article>
+  </main>
+</div>
+
+<aside class="scan-panel" aria-label="Visor lateral del PDF escaneado T.4">
+  <div class="scan-panel-head">
+    <span>PDF escaneado original · T.4 (págs. 1–2)</span>
+    <span style="display:flex;gap:6px;">
+      <a href="t4_ceramicas_escaneado.pdf" target="_blank" rel="noopener">Abrir aparte</a>
+      <button type="button" onclick="document.body.classList.remove('show-scan')">Cerrar ✕</button>
+    </span>
+  </div>
+  <iframe src="t4_ceramicas_escaneado.pdf" title="Apuntes escaneados Tema 4 Cerámicas"></iframe>
+</aside>
+
+</body>
+</html>

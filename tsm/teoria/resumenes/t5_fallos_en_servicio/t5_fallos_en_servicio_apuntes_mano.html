@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T.5 Fallos en Servicio — Apuntes a mano pasados a HTML | TSM · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../../assets/apuntes.css" />
+  <script defer src="../../../../assets/apuntes.js"></script>
+  <style>
+    .scan-toggle-btn { cursor: pointer; }
+    .scan-panel {
+      display: none;
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(46vw, 680px);
+      background: var(--bg-surface);
+      border-left: 2px solid var(--border-strong);
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.16);
+      z-index: 900;
+      flex-direction: column;
+    }
+    .scan-panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      font-size: 0.85rem; font-weight: 700; color: var(--text-heading);
+    }
+    .scan-panel-head a, .scan-panel-head button {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border-strong); background: var(--bg-page); color: var(--text-main);
+      text-decoration: none;
+    }
+    .scan-panel iframe { flex: 1; width: 100%; border: 0; background: #e2e8f0; }
+    body.show-scan .scan-panel { display: flex; }
+    body.show-scan .main { padding-right: min(47vw, 695px); }
+    @media (max-width: 1024px) {
+      .scan-panel { width: 100vw; }
+      body.show-scan .main { padding-right: 0; }
+    }
+    @media print { .scan-panel, .scan-inline-bar { display: none !important; } body.show-scan .main { padding-right: 0 !important; } }
+    .scan-inline-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .scan-inline-bar a, .scan-inline-bar button {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 600; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--accent-border); background: var(--accent-light); color: var(--accent-dark);
+      text-decoration: none; cursor: pointer;
+    }
+  </style>
+</head>
+<body data-asignatura="tsm">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TSM · ETSEIB (UPC)</span>
+      <h2>Apuntes T.5<br/>Fallos en Servicio</h2>
+      <p>Transcripción corregida de apuntes a mano (págs. 3–7)</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Fractura simple</a></li>
+      <li><a href="#sec-2">2. Transición dúctil–frágil y Charpy</a></li>
+      <li><a href="#sec-3">3. Mecánica de la fractura</a></li>
+      <li>
+        <a href="#sec-4">4. Fatiga</a>
+        <ul class="toc-sub">
+          <li><a href="#s4-1">4.1 Etapas, fractografía y ciclos</a></li>
+          <li><a href="#s4-2">4.2 Curva S–N y factores de mejora</a></li>
+          <li><a href="#s4-3">4.3 Ley de Miner y Paris–Erdogan</a></li>
+        </ul>
+      </li>
+      <li><a href="#sec-5">5. Corrosión</a></li>
+      <li><a href="#sec-6">6. Desgaste</a></li>
+      <li>
+        <a href="#sec-7">7. Tratamientos superficiales</a>
+        <ul class="toc-sub">
+          <li><a href="#s7-1">7.1 Temple superficial y tensiones</a></li>
+          <li><a href="#s7-2">7.2 Tratamientos termoquímicos</a></li>
+        </ul>
+      </li>
+      <li><a href="#correcciones">Correcciones aplicadas</a></li>
+      <li><a href="#ficha-resumen">Ficha Resumen (1 pág.)</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button type="button" class="toc-secondary-btn scan-toggle-btn" onclick="document.body.classList.toggle('show-scan')">Ver PDF escaneado al lado</button>
+      <a class="toc-secondary-btn" href="t5_fallos_en_servicio_escaneado.pdf" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:block;">Abrir PDF escaneado</a>
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TSM · Tema 5 (Apuntes a mano)</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+        </div>
+        <h1>T.5 · Fallos en Servicio y Tratamientos Superficiales</h1>
+        <p class="doc-subtitle">Versión digital limpia y corregida de los apuntes manuscritos (págs. 3–7 del escaneo), con gráficas y esquemas vectoriales.</p>
+        <div class="scan-inline-bar">
+          <button type="button" onclick="document.body.classList.toggle('show-scan')">Mostrar / ocultar PDF escaneado al lado</button>
+          <a href="t5_fallos_en_servicio_escaneado.pdf" target="_blank" rel="noopener">Abrir escaneo original (págs. 3–7)</a>
+          <a href="../t4_ceramicas/t4_ceramicas_apuntes_mano.html">← Ir a T.4 · Cerámicas</a>
+        </div>
+      </header>
+
+      <!-- SECCIÓN 1 -->
+      <section id="sec-1">
+        <h2 class="sec-title"><span class="sec-num">01</span> Fractura simple (dúctil y frágil)</h2>
+        <p><strong>Fractura:</strong> propagación inestable de una fisura (grieta o defecto) a través de la sección resistente.</p>
+
+        <div class="grid-2" style="margin:10px 0 12px;">
+          <div class="sum-box">
+            <h4>Causas de rotura (Análisis de fallos)</h4>
+            <ul>
+              <li>1) Selección de materiales</li>
+              <li>2) Conformado de materiales</li>
+              <li>3) Diseño incorrecto</li>
+              <li>4) Mala utilización</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>Tres causas principales en servicio</h4>
+            <ul>
+              <li><strong>Fatiga</strong> (cargas cíclicas)</li>
+              <li><strong>Corrosión</strong> (electroquímica)</li>
+              <li><strong>Desgaste</strong> (fricción / tribología)</li>
+            </ul>
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>a) Fractura frágil ($\downarrow$ energía absorbida<sup>*</sup>):</strong> rápida y catastrófica, con deformación plástica casi nula.
+            <ul>
+              <li><em>Clivaje / transgranular:</em> a través de los granos (planos cristalográficos). Típico de redes <strong>BCC y HCP</strong>.</li>
+              <li><em>Intergranular:</em> por los límites de grano; asociada a problemas de fabricación o fragilización (segregación, corrosión intergranular, fragilidad de revenido).</li>
+            </ul>
+          </li>
+          <li><strong>b) Fractura dúctil ($\uparrow$ energía absorbida<sup>*</sup>):</strong> gran deformación plástica previa y rotura macroscópica de tipo <strong>cono-copa</strong> (<em>cup-and-cone</em>, con labios de cizallamiento a $45^\circ$).</li>
+        </ul>
+        <p style="font-size:0.83rem;color:var(--text-muted);margin-top:-6px;"><sup>*</sup> En el manuscrito se escribe «$\downarrow E$ / $\uparrow E$» para referirse a la <strong>energía absorbida hasta rotura</strong> (no al módulo de Young $E$).</p>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 900 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparación entre fractura dúctil y fractura frágil">
+            <defs>
+              <marker id="arr-t5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+            <rect width="900" height="225" rx="10" fill="transparent"/>
+
+            <!-- Dúctil -->
+            <rect x="14" y="14" width="492" height="196" rx="10" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-opacity="0.4"/>
+            <text x="260" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Fractura DÚCTIL (↑ energía absorbida)</text>
+            <!-- Cono-copa -->
+            <path d="M 52 58 L 96 58 L 96 76 Q 90 96 86 105 L 92 112 L 86 116 L 62 116 L 56 112 L 62 105 Q 58 96 52 76 Z" fill="#cbd5e1" fill-opacity="0.45" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <path d="M 52 178 L 96 178 L 96 160 Q 90 140 86 131 L 78 124 L 70 124 L 62 131 Q 58 140 52 160 Z" fill="#cbd5e1" fill-opacity="0.45" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <text x="74" y="196" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">Cono-copa (45°)</text>
+
+            <!-- Microvacíos -->
+            <text x="318" y="60" text-anchor="middle" font-size="10.4" font-weight="700" fill="var(--text-heading, #0f172a)">Nucleación y coalescencia de microvacíos</text>
+            <line x1="252" y1="84" x2="252" y2="68" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-t5)"/>
+            <line x1="318" y1="84" x2="318" y2="68" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-t5)"/>
+            <line x1="384" y1="84" x2="384" y2="68" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-t5)"/>
+            <rect x="200" y="88" width="236" height="68" rx="8" fill="#dbeafe" fill-opacity="0.4" stroke="#2563eb" stroke-width="1.5"/>
+            <ellipse cx="252" cy="122" rx="22" ry="18" fill="var(--bg-surface, #fff)" stroke="#2563eb" stroke-width="1.6"/>
+            <circle cx="252" cy="122" r="5" fill="#7c3aed"/>
+            <ellipse cx="318" cy="122" rx="24" ry="19" fill="var(--bg-surface, #fff)" stroke="#2563eb" stroke-width="1.6"/>
+            <circle cx="318" cy="122" r="5.5" fill="#7c3aed"/>
+            <ellipse cx="384" cy="122" rx="22" ry="18" fill="var(--bg-surface, #fff)" stroke="#2563eb" stroke-width="1.6"/>
+            <circle cx="384" cy="122" r="5" fill="#7c3aed"/>
+            <line x1="274" y1="122" x2="294" y2="122" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <line x1="342" y1="122" x2="362" y2="122" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <line x1="252" y1="160" x2="252" y2="176" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-t5)"/>
+            <line x1="318" y1="160" x2="318" y2="176" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-t5)"/>
+            <line x1="384" y1="160" x2="384" y2="176" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-t5)"/>
+            <text x="318" y="196" text-anchor="middle" font-size="9.8" fill="var(--text-muted, #64748b)">Puntos morados = precipitado / 2.ª fase (dimples al SEM)</text>
+
+            <!-- Frágil -->
+            <rect x="522" y="14" width="364" height="196" rx="10" fill="#ea580c" fill-opacity="0.06" stroke="#ea580c" stroke-opacity="0.4"/>
+            <text x="704" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">Fractura FRÁGIL (↓ energía absorbida)</text>
+
+            <!-- Transgranular -->
+            <g transform="translate(546,56)">
+              <rect width="144" height="106" rx="6" fill="var(--bg-surface, #fff)" stroke="#ea580c" stroke-width="1.3"/>
+              <path d="M 0 54 L 46 54 L 56 0 M 46 54 L 84 62 L 98 106 M 84 62 L 106 20 L 144 26 M 106 20 L 94 0" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+              <path d="M 0 68 L 48 64 L 82 40 L 116 48 L 144 38" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+              <text x="72" y="124" text-anchor="middle" font-size="10.2" font-weight="700" fill="#c2410c">Transgranular (clivaje)</text>
+              <text x="72" y="138" text-anchor="middle" font-size="9.2" fill="var(--text-muted, #64748b)">atraviesa granos · BCC/HCP</text>
+            </g>
+
+            <!-- Intergranular -->
+            <g transform="translate(718,56)">
+              <rect width="144" height="106" rx="6" fill="var(--bg-surface, #fff)" stroke="#ea580c" stroke-width="1.3"/>
+              <path d="M 0 54 L 46 54 L 56 0 M 46 54 L 84 62 L 98 106 M 84 62 L 106 20 L 144 26 M 106 20 L 94 0" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+              <path d="M 0 54 L 46 54 L 84 62 L 106 20 L 144 26" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+              <text x="72" y="124" text-anchor="middle" font-size="10.2" font-weight="700" fill="#c2410c">Intergranular</text>
+              <text x="72" y="138" text-anchor="middle" font-size="9.2" fill="var(--text-muted, #64748b)">borde de grano · fragilización</text>
+            </g>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 1. Fractura dúctil (cono-copa y coalescencia de microvacíos) frente a fractura frágil (clivaje transgranular e intergranular).</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 2 -->
+      <section id="sec-2">
+        <h2 class="sec-title"><span class="sec-num">02</span> Transición dúctil–frágil y ensayo de Charpy</h2>
+        <div class="grid-2" style="margin:10px 0;">
+          <div class="box box-physics" style="margin:0;">
+            <div class="box-title">Resiliencia (ensayo Charpy) vs. Tenacidad</div>
+            <ul>
+              <li>$\uparrow$ velocidad de deformación $\to$ $\uparrow$ fragilidad.</li>
+              <li><strong>Tenacidad:</strong> energía acumulada antes de rotura (área bajo $\sigma\text{–}\varepsilon$ en ensayo lento).</li>
+              <li><strong>Resiliencia (ISO):</strong> $\dfrac{E_{\text{abs}}}{h \cdot b_N}\;\left[\dfrac{\text{kJ}}{\text{m}^2}\right]$ (dividido por la <strong>sección</strong> remanente en la entalla).</li>
+              <li><strong>Resiliencia (ASTM):</strong> $\dfrac{E_{\text{abs}}}{b_N}\;\left[\dfrac{\text{J}}{\text{m}}\right]$ (dividido por el <strong>ancho</strong> remanente, no la sección).</li>
+            </ul>
+          </div>
+          <div class="box box-exam" style="margin:0;">
+            <div class="box-title">Efecto de la estructura y composición</div>
+            <ul>
+              <li><strong>FCC</strong> (Al, Cu, inox. austeníticos): <strong>no presentan DBTT</strong>.</li>
+              <li><strong>BCC</strong> (aceros al C / ferríticos): sí presentan temperatura de transición $T_R$ (DBTT).</li>
+              <li>$\uparrow \% \text{C} \to \downarrow$ energía absorbida y <strong>$\uparrow T_R$</strong>.</li>
+              <li>$\uparrow \% \text{Mn} \to \uparrow$ energía absorbida y <strong>$\downarrow T_R$</strong>.</li>
+              <li><strong>Revenido de aceros:</strong> evitar $250\text{–}400^\circ\text{C}$ ($\sim 350^\circ\text{C}$, caída de resiliencia).</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transición dúctil-frágil, fragilidad de revenido y esquema Charpy">
+            <defs>
+              <marker id="arr-ch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#7c3aed"/>
+              </marker>
+            </defs>
+            <rect width="900" height="250" rx="10" fill="transparent"/>
+
+            <!-- Panel A: DBTT -->
+            <text x="165" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-heading, #0f172a)">A) Transición dúctil–frágil (DBTT)</text>
+            <line x1="56" y1="42" x2="56" y2="200" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <line x1="56" y1="200" x2="292" y2="200" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <text x="24" y="122" text-anchor="middle" transform="rotate(-90 24 122)" font-size="10.5" font-weight="700" fill="var(--text-heading, #0f172a)">Energía absorbida (J)</text>
+            <text x="174" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-heading, #0f172a)">T (°C)</text>
+            <!-- Zona transición -->
+            <rect x="128" y="46" width="52" height="154" fill="#7c3aed" fill-opacity="0.1"/>
+            <line x1="154" y1="46" x2="154" y2="200" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="154" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">T_R (DBTT)</text>
+            <text x="92" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Frágil</text>
+            <text x="234" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Dúctil</text>
+            <!-- Curvas -->
+            <path d="M 62 72 Q 175 66 284 62" fill="none" stroke="#16a34a" stroke-width="2.6"/>
+            <text x="260" y="56" font-size="10.5" font-weight="700" fill="#15803d">FCC</text>
+            <path d="M 62 170 L 116 168 C 148 168 156 96 190 96 L 284 96" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+            <text x="255" y="111" font-size="10.5" font-weight="700" fill="#1d4ed8">BCC</text>
+
+            <!-- Separador -->
+            <line x1="312" y1="22" x2="312" y2="232" stroke="var(--border-strong, #cbd5e1)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+            <!-- Panel B: Fragilidad revenido -->
+            <text x="480" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-heading, #0f172a)">B) Fragilidad de revenido (acero)</text>
+            <line x1="364" y1="42" x2="364" y2="200" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <line x1="364" y1="200" x2="604" y2="200" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <text x="336" y="122" text-anchor="middle" transform="rotate(-90 336 122)" font-size="10.5" font-weight="700" fill="var(--text-heading, #0f172a)">Resiliencia (U)</text>
+            <text x="484" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-heading, #0f172a)">T revenido (°C)</text>
+            <!-- Valle -->
+            <rect x="424" y="124" width="84" height="76" fill="#dc2626" fill-opacity="0.12"/>
+            <path d="M 372 178 Q 402 128 424 134 Q 466 178 508 134 Q 546 104 590 66" fill="none" stroke="#ea580c" stroke-width="2.7"/>
+            <line x1="424" y1="134" x2="424" y2="200" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <line x1="508" y1="134" x2="508" y2="200" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <text x="424" y="216" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">250</text>
+            <text x="508" y="216" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">400</text>
+            <text x="466" y="192" text-anchor="middle" font-size="9.2" font-weight="700" fill="#dc2626">Evitar (~350 °C)</text>
+            <text x="562" y="64" font-size="10" font-weight="700" fill="#c2410c">Acero</text>
+
+            <!-- Separador -->
+            <line x1="628" y1="22" x2="628" y2="232" stroke="var(--border-strong, #cbd5e1)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+            <!-- Panel C: Esquema Charpy -->
+            <text x="760" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-heading, #0f172a)">C) Ensayo Charpy</text>
+            <!-- Soportes -->
+            <path d="M 674 68 L 700 68 L 700 94 L 688 94" fill="none" stroke="var(--text-heading, #0f172a)" stroke-width="2"/>
+            <path d="M 674 190 L 700 190 L 700 164 L 688 164" fill="none" stroke="var(--text-heading, #0f172a)" stroke-width="2"/>
+            <!-- Probeta vertical con entalla V a la izquierda -->
+            <path d="M 702 70 L 724 70 L 724 188 L 702 188 L 702 138 L 713 129 L 702 120 Z" fill="#cbd5e1" fill-opacity="0.55" stroke="var(--text-heading, #0f172a)" stroke-width="1.6"/>
+            <!-- Martillo -->
+            <line x1="782" y1="129" x2="730" y2="129" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr-ch)"/>
+            <text x="758" y="118" text-anchor="middle" font-size="9.6" font-weight="700" fill="#6d28d9">Impacto</text>
+            <text x="676" y="132" text-anchor="middle" font-size="9.2" fill="#dc2626" font-weight="700">entalla V</text>
+            <!-- Probeta doblada/abierta -->
+            <path d="M 806 86 L 822 86 L 836 122 L 826 129 L 836 136 L 822 172 L 806 172 L 820 129 Z" fill="#cbd5e1" fill-opacity="0.5" stroke="var(--text-heading, #0f172a)" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="760" y="216" text-anchor="middle" font-size="9.6" fill="var(--text-muted, #64748b)">Golpe en cara opuesta a la entalla</text>
+            <text x="760" y="232" text-anchor="middle" font-size="9.3" fill="var(--text-muted, #64748b)">ISO: 55 × 10 × 10 mm</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 2. Curva DBTT (A), fragilidad de revenido en aceros (B) y configuración del ensayo de impacto Charpy (C).</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 3 -->
+      <section id="sec-3">
+        <h2 class="sec-title"><span class="sec-num">03</span> Mecánica de la fractura</h2>
+        <p>Relaciona tres variables: <strong>tensiones en servicio</strong>, <strong>propiedades mecánicas ($K_{Ic}$)</strong> y <strong>defectos ($a$)</strong>. Los defectos provocan una fuerte concentración de tensiones locales.</p>
+
+        <div class="eq-card">
+          <span class="eq-label">Concentración de tensiones (Inglis) e intensidad de tensiones (LEFM)</span>
+          $$K_t = \frac{\sigma_{\max}}{\sigma_0} = 1 + 2\sqrt{\frac{a}{\rho_t}} \;\xrightarrow{a \gg \rho_t}\; \approx 2\sqrt{\frac{a}{\rho_t}}$$
+          $$K = \mathbf{Y}\,\sigma_{\text{apl}}\sqrt{\pi a} \qquad;\qquad K_c = Y\,\sigma_c\sqrt{\pi a} \qquad;\qquad K_{Ic} = Y\,\sigma\sqrt{\pi a}\;\text{(deformación plana)}$$
+        </div>
+        <ul>
+          <li>$\sigma_0$: tensión nominal aplicada · $a$: <strong>semilongitud</strong> de grieta interna (longitud total $2a$, $Y = 1$) o <strong>longitud total</strong> de grieta de borde ($Y = 1{,}12$) · $\rho_t$: radio de curvatura en la punta de grieta.</li>
+          <li><strong>Correcciones clave:</strong> la fórmula exacta de Inglis lleva el «$1 +$» (agujero circular $a = \rho_t \Rightarrow K_t = 3$), y en $K$ no debe faltar el factor geométrico $Y$.</li>
+          <li><strong>Condición de deformación plana (para usar $K_{Ic}$):</strong> espesor mínimo $B \ge 2{,}5\,(K_{Ic}/\sigma_y)^2$.</li>
+        </ul>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modos de fractura I, II y III">
+            <defs>
+              <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+            <rect width="880" height="185" rx="10" fill="transparent"/>
+
+            <!-- Modo I -->
+            <g transform="translate(22,16)">
+              <rect width="260" height="154" rx="10" fill="#dc2626" fill-opacity="0.05" stroke="#dc2626" stroke-opacity="0.35"/>
+              <text x="130" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">Modo I · Apertura en tracción</text>
+              <!-- Bloque -->
+              <polygon points="82,58 178,58 178,128 82,128" fill="#cbd5e1" fill-opacity="0.45" stroke="var(--text-heading, #0f172a)" stroke-width="1.6"/>
+              <polygon points="82,78 134,93 82,108" fill="var(--bg-surface, #fff)" stroke="#dc2626" stroke-width="1.8"/>
+              <line x1="130" y1="54" x2="130" y2="34" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-m)"/>
+              <line x1="130" y1="131" x2="130" y2="149" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-m)"/>
+              <text x="195" y="97" font-size="9.5" fill="var(--text-muted, #64748b)">más crítico</text>
+            </g>
+
+            <!-- Modo II -->
+            <g transform="translate(310,16)">
+              <rect width="260" height="154" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-opacity="0.35"/>
+              <text x="130" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Modo II · Cizallamiento (plano)</text>
+              <rect x="92" y="54" width="90" height="34" fill="#cbd5e1" fill-opacity="0.55" stroke="var(--text-heading, #0f172a)" stroke-width="1.6"/>
+              <rect x="78" y="88" width="90" height="34" fill="#cbd5e1" fill-opacity="0.35" stroke="var(--text-heading, #0f172a)" stroke-width="1.6"/>
+              <line x1="88" y1="88" x2="132" y2="88" stroke="#dc2626" stroke-width="2.4"/>
+              <line x1="145" y1="45" x2="182" y2="45" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-m)"/>
+              <line x1="115" y1="132" x2="78" y2="132" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-m)"/>
+            </g>
+
+            <!-- Modo III -->
+            <g transform="translate(598,16)">
+              <rect width="260" height="154" rx="10" fill="#7c3aed" fill-opacity="0.05" stroke="#7c3aed" stroke-opacity="0.35"/>
+              <text x="130" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">Modo III · Desgarro (rasgado)</text>
+              <!-- Bloque 3D -->
+              <polygon points="74,56 150,42 184,58 184,122 108,136 74,120" fill="#cbd5e1" fill-opacity="0.4" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+              <line x1="74" y1="56" x2="108" y2="72" stroke="var(--text-heading, #0f172a)" stroke-width="1.4"/>
+              <line x1="108" y1="72" x2="184" y2="58" stroke="var(--text-heading, #0f172a)" stroke-width="1.4"/>
+              <line x1="108" y1="72" x2="108" y2="136" stroke="var(--text-heading, #0f172a)" stroke-width="1.4"/>
+              <!-- Plano de desgarro -->
+              <path d="M 74 88 L 136 88 L 108 104" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+              <!-- Flechas paralelas al frente -->
+              <line x1="72" y1="70" x2="106" y2="85" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-m)"/>
+              <line x1="108" y1="118" x2="72" y2="102" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-m)"/>
+            </g>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 3. Los tres modos fundamentales de carga sobre una grieta.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 4 -->
+      <section id="sec-4">
+        <h2 class="sec-title"><span class="sec-num">04</span> Fatiga</h2>
+        <p>Proceso por el cual un material sometido a <strong>cargas cíclicas variables</strong> acumula daño progresivo hasta llegar al fallo final ($N_T = N_i + N_p$), incluso muy por debajo del límite elástico.</p>
+
+        <h3 id="s4-1">4.1. Etapas, fractografía y parámetros del ciclo</h3>
+        <ol>
+          <li><strong>Iniciación / nucleación ($N_i$):</strong> condicionada por microestructura (defectos, tamaño de grano, tensiones internas), diseño (entallas, concentradores) y defectos (inclusiones, poros).</li>
+          <li><strong>Propagación de la grieta ($N_p$):</strong>
+            <ul>
+              <li><strong>Marcas de playa:</strong> bandas <em>macroscópicas</em> concéntricas debidas a paradas o cambios de carga (pueden no verse si la carga es constante).</li>
+              <li><strong>Estrías de fatiga:</strong> surcos <em>microscópicos</em> (SEM) proporcionales al crecimiento por ciclo $\Delta a \approx da/dN$ (características en metales dúctiles; pueden no aparecer en materiales muy frágiles).</li>
+            </ul>
+          </li>
+          <li><strong>Rotura final:</strong> cuando la sección remanente ya no soporta $S_{\max}$ (zona rugosa por sobrecarga).</li>
+        </ol>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fractografía de fatiga: iniciación, propagación, rotura final y estrías">
+            <defs>
+              <marker id="arr-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#64748b"/>
+              </marker>
+            </defs>
+            <rect width="880" height="185" rx="10" fill="transparent"/>
+
+            <!-- Panel A: Sección circular -->
+            <rect x="20" y="14" width="420" height="156" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-opacity="0.35"/>
+            <text x="230" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text-heading, #0f172a)">A) Zonas de la fractura por fatiga (corregido)</text>
+            <circle cx="150" cy="100" r="52" fill="#cbd5e1" fill-opacity="0.55" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <!-- Zona propagación (lisa con marcas de playa) -->
+            <clipPath id="cp-shaft"><circle cx="150" cy="100" r="52"/></clipPath>
+            <g clip-path="url(#cp-shaft)">
+              <circle cx="110" cy="134" r="66" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+              <circle cx="110" cy="134" r="52" fill="none" stroke="#2563eb" stroke-width="1.1"/>
+              <circle cx="110" cy="134" r="38" fill="none" stroke="#2563eb" stroke-width="1.1"/>
+              <circle cx="110" cy="134" r="24" fill="none" stroke="#2563eb" stroke-width="1.1"/>
+              <!-- Zona rugosa de rotura final -->
+              <path d="M 136 46 Q 168 62 184 96 Q 198 122 204 148 L 210 46 Z" fill="#fca5a5" fill-opacity="0.7" stroke="#dc2626" stroke-width="1.4"/>
+            </g>
+            <!-- Foco -->
+            <circle cx="113" cy="136" r="4.5" fill="#7c3aed"/>
+            <!-- Etiquetas -->
+            <line x1="113" y1="136" x2="238" y2="146" stroke="#7c3aed" stroke-width="1.2" marker-end="url(#arr-f)"/>
+            <text x="244" y="150" font-size="10.2" font-weight="700" fill="#6d28d9">1. Foco de iniciación (N_i)</text>
+            <line x1="136" y1="108" x2="238" y2="108" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-f)"/>
+            <text x="244" y="105" font-size="10.2" font-weight="700" fill="#1d4ed8">2. Propagación (N_p)</text>
+            <text x="244" y="119" font-size="9.2" fill="var(--text-muted, #64748b)">zona lisa · marcas de playa</text>
+            <line x1="176" y1="74" x2="238" y2="66" stroke="#dc2626" stroke-width="1.2" marker-end="url(#arr-f)"/>
+            <text x="244" y="64" font-size="10.2" font-weight="700" fill="#dc2626">3. Rotura final (sobrecarga)</text>
+            <text x="244" y="78" font-size="9.2" fill="var(--text-muted, #64748b)">zona rugosa / fibrosa</text>
+
+            <!-- Panel B: Estrías SEM -->
+            <rect x="460" y="14" width="400" height="156" rx="10" fill="#7c3aed" fill-opacity="0.05" stroke="#7c3aed" stroke-opacity="0.35"/>
+            <text x="660" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text-heading, #0f172a)">B) Estrías de fatiga (vista SEM, escala μm)</text>
+            <rect x="492" y="52" width="176" height="96" rx="6" fill="#cbd5e1" fill-opacity="0.3" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <g stroke="#6d28d9" stroke-width="1.5" fill="none">
+              <path d="M 498 64 Q 580 58 662 66"/>
+              <path d="M 498 76 Q 580 71 662 78"/>
+              <path d="M 498 89 Q 580 84 662 91"/>
+              <path d="M 498 103 Q 580 99 662 105"/>
+              <path d="M 498 119 Q 580 115 662 121"/>
+              <path d="M 498 136 Q 580 132 662 138"/>
+            </g>
+            <text x="688" y="88" font-size="10.2" font-weight="700" fill="#6d28d9">1 estría = 1 ciclo</text>
+            <text x="688" y="106" font-size="9.8" fill="var(--text-main, #1e293b)">Separación Δa ≈ da/dN</text>
+            <text x="688" y="124" font-size="9.2" fill="var(--text-muted, #64748b)">Aumenta al crecer la grieta</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 4. Corregida la etiqueta de la zona rugosa del esquema manuscrito (es la <strong>rotura final</strong>, no la propagación).</figcaption>
+        </figure>
+
+        <div class="grid-2" style="margin:10px 0;">
+          <div class="eq-card" style="margin:0;">
+            <span class="eq-label">Parámetros del ciclo de carga</span>
+            $$\begin{aligned} S_m &= \frac{S_{\max} + S_{\min}}{2} & S_a &= \frac{S_{\max} - S_{\min}}{2} \\ S_r &= S_{\max} - S_{\min} & R &= \frac{S_{\min}}{S_{\max}} \end{aligned}$$
+            <p style="margin:6px 0 0;font-size:0.81rem;color:var(--text-muted);">$S_r = \Delta\sigma$ (rango) · $\sigma \gt 0$: tracción · $\sigma \lt 0$: compresión · <strong>Diseño:</strong> Vida total (HCF elástico, LCF $\lt 10^5$ plástico) vs. Tolerante al daño (solo propagación).</p>
+          </div>
+          <div class="sum-box" style="margin:0;">
+            <h4>Coeficiente de tensiones $R = S_{\min}/S_{\max}$ (completado)</h4>
+            <ul>
+              <li><strong>$R \gt 1$:</strong> compresión–compresión ($S_{\min}, S_{\max} \lt 0$, $|S_{\min}| \gt |S_{\max}|$).</li>
+              <li><strong>$0 \lt R \lt 1$:</strong> tracción–tracción ($S_{\min}, S_{\max} \gt 0$).</li>
+              <li><strong>$R = 0$:</strong> tracción pulsante ($S_{\min} = 0$).</li>
+              <li><strong>$-\infty \lt R \lt 0$:</strong> tracción–compresión parcialmente invertido.</li>
+              <li><strong>$R = -1$:</strong> alterno simétrico ($S_{\min} = -S_{\max}$, $S_m = 0$).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 id="s4-2">4.2. Curva S–N (Wöhler) y factores de mejora</h3>
+        <figure style="margin:10px 0 6px;">
+          <svg viewBox="0 0 880 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo de carga y curva S-N de Wöhler">
+            <rect width="880" height="235" rx="10" fill="transparent"/>
+
+            <!-- Panel A: Ciclo de carga -->
+            <text x="210" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-heading, #0f172a)">A) Ciclo de carga sinusoidal</text>
+            <line x1="68" y1="36" x2="68" y2="196" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <line x1="68" y1="154" x2="394" y2="154" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <text x="48" y="158" font-size="10" font-weight="700" fill="var(--text-heading, #0f172a)">0</text>
+            <text x="26" y="114" text-anchor="middle" transform="rotate(-90 26 114)" font-size="10.5" font-weight="700" fill="var(--text-heading, #0f172a)">Tensión σ</text>
+            <text x="394" y="170" font-size="10.5" font-weight="700" fill="var(--text-heading, #0f172a)">t</text>
+            <!-- Línea media Sm -->
+            <line x1="68" y1="112" x2="380" y2="112" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="5 3"/>
+            <text x="382" y="116" font-size="9.6" font-weight="700" fill="#7c3aed">S_m</text>
+            <!-- Onda -->
+            <path d="M 68 112 C 110 38, 175 38, 224 112 C 273 186, 338 186, 380 112" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+            <circle cx="144" cy="56" r="4.5" fill="#dc2626"/>
+            <text x="144" y="47" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">S_max</text>
+            <circle cx="304" cy="168" r="4.5" fill="#92400e"/>
+            <text x="304" y="185" text-anchor="middle" font-size="9.8" font-weight="700" fill="#92400e">S_min</text>
+            <!-- Amplitud Sa -->
+            <line x1="144" y1="56" x2="144" y2="112" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <text x="158" y="88" font-size="9.6" font-weight="700" fill="#15803d">S_a</text>
+
+            <line x1="436" y1="22" x2="436" y2="218" stroke="var(--border-strong, #cbd5e1)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+            <!-- Panel B: Curva S-N -->
+            <text x="660" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-heading, #0f172a)">B) Curva S–N o de Wöhler (R = ct.)</text>
+            <line x1="498" y1="36" x2="498" y2="196" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <line x1="498" y1="196" x2="846" y2="196" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <text x="468" y="116" text-anchor="middle" transform="rotate(-90 468 116)" font-size="10.5" font-weight="700" fill="var(--text-heading, #0f172a)">Amplitud S_a</text>
+            <text x="672" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-heading, #0f172a)">Ciclos N_f (escala log)</text>
+            <g font-size="9.5" fill="var(--text-muted, #64748b)" text-anchor="middle">
+              <text x="530" y="210">10³</text><text x="605" y="210">10⁵</text><text x="680" y="210">10⁶</text><text x="755" y="210">10⁷</text><text x="826" y="210">10⁸</text>
+            </g>
+            <!-- Acero con límite -->
+            <path d="M 508 54 L 680 124 L 836 124" fill="none" stroke="#1d4ed8" stroke-width="2.7"/>
+            <line x1="498" y1="124" x2="680" y2="124" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="760" y="139" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">S_e = σ_e (límite)</text>
+            <circle cx="534" cy="64" r="3" fill="#1d4ed8"/><circle cx="566" cy="79" r="3" fill="#1d4ed8"/><circle cx="602" cy="91" r="3" fill="#1d4ed8"/><circle cx="640" cy="110" r="3" fill="#1d4ed8"/>
+            <text x="760" y="114" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">Acero (límite fatiga)</text>
+            <!-- Aluminio sin límite -->
+            <path d="M 508 92 Q 635 148 836 184" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 3"/>
+            <text x="640" y="187" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">Al, Cu (sin límite de fatiga)</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 5. Ciclo sinusoidal de fatiga (A) y curvas S–N comparando acero con límite de fatiga y aluminio sin límite (B).</figcaption>
+        </figure>
+
+        <p><strong>Factores de mejora frente a la fatiga:</strong></p>
+        <ul>
+          <li><strong>Diseño:</strong> evitar discontinuidades geométricas (reducir concentración de tensiones $K_t$).</li>
+          <li><strong>Acabado superficial:</strong> pulido / electropulido reduce defectos de iniciación.</li>
+          <li><strong>Granallado / perdigonado (<em>shot peening</em>):</strong> introduce <strong>tensiones residuales de compresión</strong> en la superficie que frenan la iniciación/propagación (<em>corregido:</em> no mejora principalmente la rugosidad superficial).</li>
+          <li><strong>Tratamientos termoquímicos superficiales:</strong> carburación/cementación y nitruración ($\uparrow$ dureza y compresión superficial).</li>
+          <li><strong>Microestructura y carga:</strong> $\downarrow \sigma_m \to \uparrow N$, $\downarrow \varnothing_{\text{bg}} \to \uparrow N$ (grano fino) y transformaciones de fase favorables.</li>
+        </ul>
+
+        <h3 id="s4-3">4.3. Ley de Palmgren–Miner y Ley de Paris–Erdogan</h3>
+        <div class="grid-2" style="margin:10px 0;">
+          <div class="eq-card" style="margin:0;">
+            <span class="eq-label">Regla de Miner (daño acumulado)</span>
+            $$D = \sum_{i=1}^{k}\frac{n_i}{N_i} = \frac{n_1}{N_1} + \frac{n_2}{N_2} + \cdots \ge 1$$
+            <p style="margin:6px 0 0;font-size:0.81rem;color:var(--text-muted);">$N_i$: vida en curva S–N al nivel $\sigma_{a,i}$. <strong>Limitaciones:</strong> ignora el <em>orden</em> de las cargas y no considera cargas bajo el límite de fatiga ($N_i \to \infty$).</p>
+          </div>
+          <div class="eq-card" style="margin:0;">
+            <span class="eq-label">Ley de Paris–Erdogan (Región II)</span>
+            $$\frac{da}{dN} = A\,(\Delta K)^m$$
+            $$\Delta K = Y\,\Delta\sigma\sqrt{\pi a}$$
+            <p style="margin:6px 0 0;font-size:0.81rem;color:var(--text-muted);">$A, m$: constantes del material ($m \approx 2\text{–}4$). Si $\Delta K \lt \Delta K_{\text{th}}$, la grieta permanece inactiva.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <span class="eq-label">Integración del régimen de Paris</span>
+          $$N_f = \int_{a_0}^{a_f} \frac{da}{A\,(\Delta K)^m} = \frac{A^{-1}\,\pi^{-m/2}\,(Y\Delta\sigma)^{-m}}{\frac{m}{2} - 1}\,\Big[\,a_0^{\,1-m/2} - a_f^{\,1-m/2}\,\Big] \qquad (m \neq 2)$$
+          <p style="margin:6px 0 0;font-size:0.82rem;color:var(--text-muted);">Exponente aclarado: $1 - m/2$. Caso especial $m = 2$: $N_f = \dfrac{1}{A\pi (Y\Delta\sigma)^2}\ln\!\left(\dfrac{a_f}{a_0}\right)$. Mantén siempre <strong>unidades coherentes</strong> ($a$ en $\text{m}$, $\sigma$ en $\text{MPa}$, $\Delta K$ en $\text{MPa}\sqrt{\text{m}}$).</p>
+        </div>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 880 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloques de carga de Miner y curva log-log de Paris-Erdogan">
+            <rect width="880" height="235" rx="10" fill="transparent"/>
+
+            <!-- Panel A: Miner -->
+            <text x="195" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-heading, #0f172a)">A) Espectro en bloques (Ley de Miner)</text>
+            <line x1="48" y1="128" x2="352" y2="128" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <line x1="48" y1="44" x2="48" y2="206" stroke="var(--text-heading, #0f172a)" stroke-width="1.6"/>
+            <line x1="148" y1="48" x2="148" y2="202" stroke="var(--border-strong, #cbd5e1)" stroke-dasharray="4 3"/>
+            <line x1="252" y1="48" x2="252" y2="202" stroke="var(--border-strong, #cbd5e1)" stroke-dasharray="4 3"/>
+            <!-- Bloque 1 pequeño -->
+            <polyline points="54,128 62,118 70,138 78,118 86,138 94,118 102,138 110,118 118,138 126,118 134,138 142,128" fill="none" stroke="#16a34a" stroke-width="2"/>
+            <!-- Bloque 2 grande -->
+            <polyline points="154,128 164,62 174,104 184,62 194,104 204,62 214,104 224,62 234,104 246,128" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <!-- Bloque 3 medio -->
+            <polyline points="258,128 268,176 278,142 288,176 298,142 308,176 318,142 328,176 342,128" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <text x="98" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">n₁ ciclos</text>
+            <text x="200" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">n₂ ciclos</text>
+            <text x="300" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">n₃ ciclos</text>
+            <text x="200" y="220" text-anchor="middle" font-size="9.6" fill="var(--text-muted, #64748b)">D = n₁/N₁ + n₂/N₂ + n₃/N₃ ≥ 1 → fallo</text>
+
+            <line x1="382" y1="22" x2="382" y2="218" stroke="var(--border-strong, #cbd5e1)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+            <!-- Panel B: Paris -->
+            <text x="635" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text-heading, #0f172a)">B) Curva da/dN vs. ΔK (doble escala log)</text>
+            <line x1="464" y1="38" x2="464" y2="196" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <line x1="464" y1="196" x2="838" y2="196" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <text x="418" y="116" text-anchor="middle" transform="rotate(-90 418 116)" font-size="10.2" font-weight="700" fill="var(--text-heading, #0f172a)">log(da/dN) [m/ciclo]</text>
+            <text x="652" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-heading, #0f172a)">log(ΔK)</text>
+            <!-- Marcas log Y -->
+            <text x="458" y="170" text-anchor="end" font-size="9" fill="var(--text-muted, #64748b)">10⁻⁸</text>
+            <text x="458" y="118" text-anchor="end" font-size="9" fill="var(--text-muted, #64748b)">10⁻⁶</text>
+            <!-- Divisiones -->
+            <line x1="560" y1="42" x2="560" y2="196" stroke="var(--border-strong, #94a3b8)" stroke-dasharray="4 3"/>
+            <line x1="726" y1="42" x2="726" y2="196" stroke="var(--border-strong, #94a3b8)" stroke-dasharray="4 3"/>
+            <text x="512" y="56" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text-muted, #64748b)">I (Umbral)</text>
+            <text x="643" y="56" text-anchor="middle" font-size="10.2" font-weight="700" fill="#7c3aed">II (Paris)</text>
+            <text x="802" y="56" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">III (Inestable)</text>
+            <!-- Curva sigmoidal -->
+            <path d="M 508 192 L 512 162 Q 522 146 560 138 L 726 84 Q 758 72 770 40" fill="none" stroke="#7c3aed" stroke-width="3"/>
+            <text x="508" y="210" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1d4ed8">ΔK_th</text>
+            <text x="772" y="210" text-anchor="middle" font-size="9.3" font-weight="700" fill="#dc2626">Kc·(1−R)</text>
+            <text x="652" y="130" font-size="9.8" font-weight="700" fill="#6d28d9">pendiente = m</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 6. Carga en bloques de Miner (A) y regímenes I, II y III en doble escala logarítmica de Paris–Erdogan (B).</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 5 -->
+      <section id="sec-5">
+        <h2 class="sec-title"><span class="sec-num">05</span> Corrosión electroquímica</h2>
+        <div class="grid-2" style="margin:10px 0;">
+          <div class="eq-card" style="margin:0;">
+            <span class="eq-label">Pila electroquímica y espontaneidad</span>
+            $$\text{Oxidación (ánodo): } M \to M^{n+} + n\,e^-$$
+            $$\Delta G^\circ = -n F E^\circ_{\text{celda}}$$
+            <p style="margin:6px 0 0;font-size:0.81rem;color:var(--text-muted);">Espontánea si $E^\circ_{\text{celda}} = E^\circ_{\text{cát}} - E^\circ_{\text{án}} \gt 0$. En tablas de $E^\circ_{\text{red}}$ individuales, cuanto más <strong>negativo</strong> es el potencial, más activo/anódico es el metal.</p>
+          </div>
+          <div class="eq-card" style="margin:0;">
+            <span class="eq-label">Velocidad de corrosión y relación de áreas</span>
+            $$v_{\text{corr}} \propto j = \frac{i}{A_{\text{ánodo}}}$$
+            <p style="margin:6px 0 0;font-size:0.81rem;color:var(--text-muted);">Por eso <strong>ánodo pequeño + cátodo grande</strong> produce una corrosión localizada catastrófica (corrosión galvánica).</p>
+          </div>
+        </div>
+
+        <p><strong>Uniforme (general):</strong> más común, pérdida homogénea y predecible. <strong>Localizada ($v_{\text{corr}} \uparrow\uparrow$):</strong> mucho más peligrosa:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de corrosión localizada</th>
+                <th>Mecanismo / factores clave</th>
+                <th>Ejemplo o morfología</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bajo tensión (SCC)</strong></td>
+                <td>3 factores simultáneos: <strong>esfuerzo de tracción</strong> + <strong>medio corrosivo específico</strong> + <strong>material sensible</strong>.</td>
+                <td>Grietas muy ramificadas y rotura frágil.</td>
+              </tr>
+              <tr>
+                <td><strong>Picadura (<em>pitting</em>)</strong></td>
+                <td>Rotura local de película pasiva; el interior del hoyo es ánodo y la superficie exterior es cátodo.</td>
+                <td>Agujeros profundos y estrechos (Al, inox. con cloruros).</td>
+              </tr>
+              <tr>
+                <td><strong>Intergranular</strong></td>
+                <td>Ataque en borde de grano por segregación o precipitación (<strong>sensibilización</strong>: carburos $\text{Cr}_{23}\text{C}_6$, $\lt 12\,\%\text{ Cr}$ local).</td>
+                <td>Aceros inoxidables austeníticos (425–870 °C).</td>
+              </tr>
+              <tr>
+                <td><strong>Resquicios / rendijas (<em>crevice</em>)</strong></td>
+                <td><strong>Aireación diferencial:</strong> zona confinada con menos $\text{O}_2$ = <strong>ánodo</strong>.</td>
+                <td>Uniones con remaches, pernos y solapes.</td>
+              </tr>
+              <tr>
+                <td><strong>Corrosión–fatiga</strong></td>
+                <td>Cargas cíclicas + medio corrosivo (sinergia destructiva).</td>
+                <td>Desploma la curva S–N.</td>
+              </tr>
+              <tr>
+                <td><strong>Galvánica / erosión</strong></td>
+                <td>Contacto entre metales distintos (pila) o flujo erosivo que destruye capa pasiva.</td>
+                <td>Evitar ánodo pequeño + cátodo grande.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de pitting y rendijas por aireación diferencial">
+            <defs>
+              <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+            <rect width="880" height="185" rx="10" fill="transparent"/>
+
+            <!-- Pitting -->
+            <rect x="20" y="14" width="404" height="156" rx="10" fill="#dc2626" fill-opacity="0.05" stroke="#dc2626" stroke-opacity="0.35"/>
+            <text x="222" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">A) Picadura (Pitting)</text>
+            <!-- Electrolito -->
+            <rect x="52" y="56" width="340" height="32" fill="#0ea5e9" fill-opacity="0.16"/>
+            <text x="382" y="75" text-anchor="end" font-size="9.5" fill="#0369a1" font-weight="600">Electrolito (O₂ / Cl⁻)</text>
+            <!-- Metal con hoyo profundo -->
+            <path d="M 52 88 L 190 88 L 195 134 Q 214 150 233 134 L 238 88 L 392 88 L 392 156 L 52 156 Z" fill="#cbd5e1" fill-opacity="0.65" stroke="var(--text-heading, #0f172a)" stroke-width="1.6"/>
+            <text x="214" y="122" text-anchor="middle" font-size="9.2" font-weight="800" fill="#dc2626">Ánodo</text>
+            <text x="118" y="110" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803d">Cátodo</text>
+            <text x="318" y="110" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803d">Cátodo</text>
+            <path d="M 190 98 C 166 78, 134 78, 120 88" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-c)"/>
+            <path d="M 238 98 C 262 78, 294 78, 308 88" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-c)"/>
+
+            <!-- Crevice -->
+            <rect x="456" y="14" width="404" height="156" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-opacity="0.35"/>
+            <text x="658" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">B) Rendijas (Crevice) — aireación diferencial</text>
+            <!-- Dos chapas solapadas + perno -->
+            <rect x="498" y="88" width="210" height="24" fill="#cbd5e1" fill-opacity="0.65" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <rect x="598" y="112" width="210" height="24" fill="#cbd5e1" fill-opacity="0.65" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <!-- Zona confinada pobre en O2 -->
+            <rect x="598" y="109" width="110" height="6" fill="#dc2626" fill-opacity="0.72"/>
+            <!-- Perno -->
+            <rect x="646" y="76" width="16" height="66" fill="#64748b" stroke="var(--text-heading, #0f172a)" stroke-width="1.2"/>
+            <rect x="636" y="72" width="36" height="8" rx="2" fill="#64748b" stroke="var(--text-heading, #0f172a)" stroke-width="1.2"/>
+            <text x="546" y="78" text-anchor="middle" font-size="9.6" font-weight="700" fill="#15803d">Mucho O₂ → Cátodo</text>
+            <text x="760" y="78" text-anchor="middle" font-size="9.6" font-weight="700" fill="#15803d">Mucho O₂ → Cátodo</text>
+            <text x="658" y="159" text-anchor="middle" font-size="9.8" font-weight="800" fill="#dc2626">Poco O₂ en el solape → ÁNODO (se corroe)</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 7. Mecanismos de corrosión localizada por picadura (A) y aireación diferencial en rendijas (B).</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 6 -->
+      <section id="sec-6">
+        <h2 class="sec-title"><span class="sec-num">06</span> Desgaste (tribología)</h2>
+        <p>Daño progresivo en una o ambas superficies sólidas en contacto y movimiento relativo:</p>
+        <div class="grid-2" style="margin:10px 0;">
+          <div class="sum-box">
+            <h4>Rozamiento directo</h4>
+            <ul>
+              <li><strong>Adhesivo y <em>galling</em> (gripaje):</strong> poca lubricación o trabajo en seco (sobre todo en <em>composiciones similares</em>) $\Rightarrow$ soldadura en frío, rotura o bloqueo.</li>
+              <li><strong>Abrasivo:</strong> partículas duras y afiladas que penetran en una superficie más blanda (2 o 3 cuerpos) $\Rightarrow$ rayas y surcos paralelos.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>Solicitación cíclica</h4>
+            <ul>
+              <li><strong><em>Fretting</em> (ludimento):</strong> microdesplazamientos oscilatorios vibratorios en ajustes.</li>
+              <li><strong>Fatiga superficial (RCF):</strong> tensiones de contacto cíclicas repetidas; el cortante máximo de Hertz es <strong>subsuperficial</strong> y genera grietas que afloran formando hoyos/escamas (<em>pitting/spalling</em>)<sup>*</sup>.</li>
+            </ul>
+          </div>
+        </div>
+        <p style="font-size:0.83rem;color:var(--text-muted);margin-top:-4px;"><sup>*</sup> En el apunte manuscrito aparece «($\tau \lt \tau_{\max}$)» y «grietas transversales/verticales»; se precisa el mecanismo hertziano subsuperficial de la fatiga por rodadura (RCF).</p>
+      </section>
+
+      <!-- SECCIÓN 7 -->
+      <section id="sec-7">
+        <h2 class="sec-title"><span class="sec-num">07</span> Tratamientos térmicos y termoquímicos superficiales</h2>
+
+        <h3 id="s7-1">7.1. Temple superficial y tensiones residuales</h3>
+        <ul>
+          <li><strong>Temple por inducción ($T \gt Ac_3$, acero $\text{C} \gt 0{,}35\,\%$):</strong> núcleo previo bonificado o normalizado + calentamiento por corrientes de Foucault (efecto Joule) + temple (chorro de agua o inmersión) + revenido bajo opcional.
+            <ul>
+              <li>Controlado por frecuencia $f$, tiempo $t$ y potencia $P_{\text{máquina}}$: <strong>$\downarrow f \Rightarrow \uparrow$ penetración ($4\text{–}20\text{ mm}$)</strong>; <strong>$\uparrow f \Rightarrow \downarrow$ penetración ($0{,}3\text{–}3\text{ mm}$)</strong>.</li>
+              <li><em>Ventajas:</em> rapidez, fácil automatización, escasa oxidación, $\uparrow$ dureza, desgaste y fatiga. <em>Inconvenientes:</em> $\uparrow$ coste (equipo/utillaje; rentable en grandes series) y limitaciones geométricas.</li>
+            </ul>
+          </li>
+          <li><strong>Temple a la llama ($T \gt Ac_3$, acero $\text{C} \gt 0{,}35\,\%$):</strong> soplete + temple (agua o aceite) + revenido. Espesor típico $2{,}5\text{–}6\text{ mm}$. <em>Ventajas:</em> $\downarrow$ coste, grandes componentes, series cortas. <em>Inconvenientes:</em> sobrecalentamiento, incontrolado en espesores $\lt 2\text{ mm}$. <em>(Además, en el temario existe el <strong>temple por láser</strong>, ultra-localizado y de mínima distorsión.)</em></li>
+        </ul>
+
+        <p><strong>Tensiones residuales:</strong> originadas por deformación plástica no uniforme debida al gradiente térmico ($\nabla T$) y al cambio de volumen por transformación martensítica ($\gamma \to \alpha'$):</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">Etapa</th>
+                <th colspan="2" style="text-align:center;">Temple superficial</th>
+                <th colspan="2" style="text-align:center;">Temple másico</th>
+              </tr>
+              <tr>
+                <th>Superficie</th>
+                <th>Núcleo</th>
+                <th>Superficie</th>
+                <th>Núcleo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1.ª ($\nabla T$)</strong></td>
+                <td>Tracción</td>
+                <td>Compresión</td>
+                <td>Tracción</td>
+                <td>Compresión</td>
+              </tr>
+              <tr>
+                <td><strong>2.ª ($\gamma \to \alpha'$)</strong></td>
+                <td>Compresión</td>
+                <td>Tracción</td>
+                <td>Compresión</td>
+                <td>Tracción</td>
+              </tr>
+              <tr>
+                <td><strong>3.ª (Enfriamiento)</strong></td>
+                <td><strong>$\uparrow$ Compresión</strong></td>
+                <td>$\uparrow$ Tracción</td>
+                <td><strong>Tracción</strong></td>
+                <td>Compresión</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box box-exam">
+          <div class="box-title">Consecuencia directa en servicio</div>
+          <p><strong>Temple superficial</strong> $\Rightarrow$ <strong>compresión superficial</strong> (cierra grietas y $\uparrow$ límite de fatiga). <strong>Temple másico</strong> $\Rightarrow$ <strong>tracción superficial</strong> (favorece fisuras de temple).</p>
+        </div>
+
+        <figure style="margin:12px 0 6px;">
+          <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perfil de tensiones residuales y fatiga superficial RCF">
+            <rect width="880" height="185" rx="10" fill="transparent"/>
+
+            <!-- Panel A: Tensiones residuales -->
+            <text x="215" y="22" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--text-heading, #0f172a)">A) Tensiones residuales (superficie → núcleo)</text>
+            <line x1="72" y1="36" x2="72" y2="156" stroke="var(--text-heading, #0f172a)" stroke-width="1.8"/>
+            <line x1="72" y1="96" x2="398" y2="96" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <text x="64" y="54" text-anchor="end" font-size="9.5" font-weight="700" fill="#dc2626">+ Tracc.</text>
+            <text x="64" y="142" text-anchor="end" font-size="9.5" font-weight="700" fill="#15803d">− Comp.</text>
+            <text x="72" y="170" text-anchor="middle" font-size="9.2" fill="var(--text-muted, #64748b)">Superficie</text>
+            <text x="382" y="170" text-anchor="middle" font-size="9.2" fill="var(--text-muted, #64748b)">Núcleo</text>
+            <!-- Superficial -->
+            <path d="M 72 144 C 132 144 166 76 238 72 L 386 70" fill="none" stroke="#16a34a" stroke-width="2.7"/>
+            <text x="280" y="62" text-anchor="middle" font-size="9.6" font-weight="700" fill="#15803d">Temple superficial (↑ fatiga)</text>
+            <!-- Másico -->
+            <path d="M 72 50 C 132 50 174 116 244 126 L 386 128" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 3"/>
+            <text x="280" y="144" text-anchor="middle" font-size="9.6" font-weight="700" fill="#dc2626">Temple másico (riesgo fisuras)</text>
+
+            <line x1="440" y1="20" x2="440" y2="172" stroke="var(--border-strong, #cbd5e1)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+            <!-- Panel B: RCF Hertz -->
+            <text x="662" y="22" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--text-heading, #0f172a)">B) Fatiga superficial por rodadura (RCF)</text>
+            <circle cx="578" cy="60" r="24" fill="#cbd5e1" fill-opacity="0.45" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <rect x="492" y="84" width="172" height="72" fill="#cbd5e1" fill-opacity="0.35" stroke="var(--text-heading, #0f172a)" stroke-width="1.5"/>
+            <ellipse cx="578" cy="112" rx="18" ry="8" fill="#dc2626" fill-opacity="0.32" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="578" y="115" text-anchor="middle" font-size="8.6" font-weight="800" fill="#dc2626">τ_máx</text>
+            <path d="M 564 112 L 548 84 M 594 112 L 608 84" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <!-- Perfil cortante -->
+            <line x1="704" y1="84" x2="704" y2="156" stroke="var(--text-heading, #0f172a)" stroke-width="1.4"/>
+            <line x1="704" y1="84" x2="824" y2="84" stroke="var(--text-heading, #0f172a)" stroke-width="1.4"/>
+            <path d="M 704 84 C 788 100, 788 118, 704 152" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+            <text x="764" y="75" text-anchor="middle" font-size="9.4" font-weight="700" fill="#6d28d9">Cortante τ(z)</text>
+            <text x="662" y="172" text-anchor="middle" font-size="9.4" fill="var(--text-muted, #64748b)">Máximo subsuperficial → grietas y pitting/spalling</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:4px;">Figura 8. Tensiones residuales de temple (A) y ubicación subsuperficial del esfuerzo cortante máximo en rodadura (B).</figcaption>
+        </figure>
+
+        <h3 id="s7-2">7.2. Tratamientos termoquímicos (2.ª Ley de Fick)</h3>
+        <div class="eq-card">
+          <span class="eq-label">Difusión en estado no estacionario — 2.ª Ley de Fick</span>
+          $$\frac{\partial C_x}{\partial t} = \frac{\partial}{\partial x}\!\left(D\frac{\partial C_x}{\partial x}\right) \qquad\Longrightarrow\qquad \frac{C_s - C_x}{C_s - C_0} = \operatorname{erf}\!\left(\frac{x}{2\sqrt{Dt}}\right)$$
+          <p style="margin:6px 0 0;font-size:0.81rem;color:var(--text-muted);">Factores: $C_0$, $C_s$, $T$ (controla $D = D_0 e^{-Q/(RT)}$) y $t$. La función <strong>$\operatorname{erf}$</strong> es la función error de Gauss (en el apunte aparece «ferr»). Profundidad $x \propto \sqrt{Dt}$.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tratamiento</th>
+                <th>Acero / atmósfera</th>
+                <th>$T$ ($^\circ\text{C}$)</th>
+                <th>Espesor / dureza</th>
+                <th>Ventajas e inconvenientes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cementación</strong><br/><span style="font-size:0.8rem;color:var(--text-muted);">carburación + temple</span></td>
+                <td>Bajo C ($\lt 0{,}2\,\%$); sólido, líquido (cianuración) o gas. Objetivo superf.: $0{,}8\,\%\text{ wt C}$.</td>
+                <td>$900\text{–}1000$</td>
+                <td>Subcapa dura: $0{,}4\text{–}1\text{ mm}$, $\gt 550\text{ HV}$ ($50\text{–}60\text{ HRC}$)</td>
+                <td>Superficie dura + núcleo tenaz; exige temple posterior.</td>
+              </tr>
+              <tr>
+                <td><strong>Carbonitruración</strong><br/><span style="font-size:0.8rem;color:var(--text-muted);">C (gas) + N ($\text{NH}_3$) + temple</span></td>
+                <td>Bajo C ($\lt 0{,}2\,\%$); el $\text{NH}_3$ aporta solo <strong>N</strong>, el gas carburante aporta <strong>C</strong>.</td>
+                <td>$750\text{–}850$</td>
+                <td>$0{,}1\text{–}0{,}6\text{ mm}$ ($60\text{–}65\text{ HRC}$)</td>
+                <td><strong>+</strong> $\downarrow v_{\text{crit}}$, $\uparrow T_{\text{revenido}}$ (menor distorsión).<br/><strong>−</strong> N estabiliza austenita retenida ($\uparrow \gamma_r$).</td>
+              </tr>
+              <tr>
+                <td><strong>Nitruración</strong><br/><span style="font-size:0.8rem;color:var(--text-muted);">$\text{NH}_3 \to \text{N} + 3\text{H}$</span></td>
+                <td>Aleados con <strong>Al, Cr, Mo</strong> (<strong>evitar Ni</strong>). <strong>Sin austenización ni temple.</strong></td>
+                <td>$500\text{–}525$</td>
+                <td>$0{,}5\text{–}0{,}65\text{ mm}$<sup>*</sup>; $650\text{–}1000\text{ HV}$, $\gt 70\text{ HRC}$ (nitruros)</td>
+                <td><strong>+</strong> Máxima dureza, $\uparrow T_{\text{servicio}}$, $\uparrow$ fatiga, distorsión nula.<br/><strong>−</strong> $t \uparrow\uparrow$ ($60\text{–}70\text{ h}$), $\downarrow$ espesor, $\uparrow$ coste (aceros).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:-6px;"><sup>*</sup> En nitruración se forma una capa blanca exterior muy frágil ($\text{Fe}_4\text{N}$ fase $\gamma'$ / $\text{Fe}_{2\text{–}3}\text{N}$ fase $\varepsilon$, $\le 0{,}05\text{ mm}$) que suele eliminarse por rectificado.</p>
+      </section>
+
+      <!-- CORRECCIONES APLICADAS -->
+      <section id="correcciones">
+        <h2 class="sec-title"><span class="sec-num">C</span> Correcciones y matices respecto al manuscrito</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Página</th>
+                <th>En los apuntes originales</th>
+                <th>Corrección / precisión aplicada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pág. 3</td>
+                <td>«Charpi», «Resilencia», ASTM = Energía/Sección</td>
+                <td>Corregido a <strong>Charpy</strong> y <strong>resiliencia</strong>. En norma ASTM se divide por el <strong>ancho remanente $b_N$</strong> ($\text{J/m}$), no por la sección (ISO: $\text{kJ/m}^2$).</td>
+              </tr>
+              <tr>
+                <td>Pág. 3</td>
+                <td>$K_T = 2\sqrt{a/\rho_t}$ y $K = \sigma_{\text{apl}}\sqrt{\pi a}$</td>
+                <td>Inglis exacto es $1 + 2\sqrt{a/\rho_t}$ (agujero circular $\Rightarrow 3$). En $K$ faltaba el <strong>factor geométrico $Y$</strong>: $K = Y\sigma_{\text{apl}}\sqrt{\pi a}$.</td>
+              </tr>
+              <tr>
+                <td>Pág. 4</td>
+                <td>Flecha «Propagación» hacia zona rugosa</td>
+                <td>Etiqueta corregida: la zona lisa con marcas de playa es la <strong>propagación</strong>; la zona rugosa es la <strong>rotura final</strong>.</td>
+              </tr>
+              <tr>
+                <td>Pág. 4</td>
+                <td>$R \gt 1$ «Comp» sin matizar</td>
+                <td>Precisado: compresión–compresión ($S_{\min}, S_{\max} \lt 0$ con $|S_{\min}| \gt |S_{\max}|$). Añadidos $R = 0$ y $-\infty \lt R \lt 0$.</td>
+              </tr>
+              <tr>
+                <td>Pág. 5</td>
+                <td>Granallado «mejora acabado»</td>
+                <td>Matizado: mejora la fatiga por <strong>tensiones residuales de compresión</strong> en superficie (no por reducir rugosidad).</td>
+              </tr>
+              <tr>
+                <td>Pág. 5</td>
+                <td>Gráfica Paris: $K_c$ y exponente apretado</td>
+                <td>Eje vertical también logarítmico; límite superior Zona III en $\Delta K \to K_c(1-R)$; exponente aclarado como $a_0^{1-m/2} - a_f^{1-m/2}$ ($m \neq 2$).</td>
+              </tr>
+              <tr>
+                <td>Pág. 5</td>
+                <td>$\Delta G = -nFE^\circ$ ($E^\circ \gt 0$ espont.)</td>
+                <td>Aclarado que es $E^\circ_{\text{celda}} = E^\circ_{\text{cát}} - E^\circ_{\text{án}} \gt 0$ (en potenciales de reducción individuales, más negativo = más anódico).</td>
+              </tr>
+              <tr>
+                <td>Pág. 7</td>
+                <td>«Térmoquímicos», «ferr», «$\text{NH}_3 \to \text{C y N}$»</td>
+                <td>Corregidos a <strong>termoquímicos</strong> y <strong>$\operatorname{erf}$</strong> (función error). En carbonitruración, $\text{NH}_3$ aporta solo <strong>N</strong> y el gas carburante aporta <strong>C</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FICHA RESUMEN -->
+      <section id="ficha-resumen" class="summary-sheet">
+        <div class="doc-kicker" style="margin-bottom:6px;">
+          <span class="badge">Ficha Resumen Visual · 1 Página A4</span>
+        </div>
+        <h2 class="sec-title" style="margin-top:4px;margin-bottom:10px;font-size:1.25rem;">
+          <span class="sec-num">R</span> Repaso rápido — T.5 Fallos y TT superficiales
+        </h2>
+        <div class="summary-grid">
+          <div class="sum-box">
+            <h4>1. Fractura e impacto</h4>
+            <ul>
+              <li>Dúctil: cono-copa ($45^\circ$), microvacíos. Frágil: clivaje (BCC/HCP) o intergranular.</li>
+              <li>FCC sin DBTT; BCC sí ($\uparrow\%\text{C} \Rightarrow \uparrow T_R$; $\uparrow\%\text{Mn} \Rightarrow \downarrow T_R$).</li>
+              <li>Revenido: evitar $250\text{–}400^\circ\text{C}$ ($\sim 350^\circ\text{C}$).</li>
+              <li>Charpy: ISO $\text{kJ/m}^2$ ($E/(hb_N)$), ASTM $\text{J/m}$ ($E/b_N$).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>2. LEFM y fatiga</h4>
+            <ul>
+              <li>$K_t = 1 + 2\sqrt{a/\rho_t}$; $K = Y\sigma\sqrt{\pi a} \ge K_{Ic}$.</li>
+              <li>Playa (macro) = propagación; rugosa = rotura final; estrías (SEM) $\approx da/dN$.</li>
+              <li>Miner: $\sum n_i/N_i \ge 1$. Paris: $da/dN = A(\Delta K)^m$ (exp. $1 - m/2$).</li>
+              <li><em>Shot peening</em> mejora fatiga por compresión superficial.</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>3. Corrosión y desgaste</h4>
+            <ul>
+              <li>Ánodo oxida ($v_{\text{corr}} \propto i/A_{\text{ánodo}}$); $\Delta G^\circ = -nFE^\circ_{\text{celda}}$.</li>
+              <li>Localizada: SCC (3 factores), pitting, intergranular ($\text{Cr}_{23}\text{C}_6$), rendija (menos $\text{O}_2$ = ánodo), corrosión–fatiga.</li>
+              <li>Desgaste: adhesivo/gripaje, abrasivo, <em>fretting</em> y RCF (cortante subsuperficial).</li>
+            </ul>
+          </div>
+          <div class="sum-box">
+            <h4>4. TT superficiales</h4>
+            <ul>
+              <li>Inducción/llama ($\text{C} \gt 0{,}35\,\%$, $\gt Ac_3$): superficial $\Rightarrow$ compresión (↑ fatiga); másico $\Rightarrow$ tracción.</li>
+              <li>Fick: $(C_s - C_x)/(C_s - C_0) = \operatorname{erf}(x/2\sqrt{Dt})$.</li>
+              <li>Cementación ($900\text{–}1000^\circ\text{C}$ + temple), Carbonitruración ($750\text{–}850^\circ\text{C}$ + temple).</li>
+              <li>Nitruración ($500\text{–}525^\circ\text{C}$, Al-Cr-Mo sin Ni, <strong>sin temple</strong>, $\gt 70\text{ HRC}$).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a href="../t4_ceramicas/t4_ceramicas_apuntes_mano.html">← Anterior: Apuntes T.4 (Cerámicas)</a>
+        <a href="t5_fallos_en_servicio_escaneado.pdf" target="_blank" rel="noopener">📄 PDF escaneado T.5 (págs. 3–7)</a>
+      </div>
+
+    </article>
+  </main>
+</div>
+
+<aside class="scan-panel" aria-label="Visor lateral del PDF escaneado T.5">
+  <div class="scan-panel-head">
+    <span>PDF escaneado original · T.5 (págs. 3–7)</span>
+    <span style="display:flex;gap:6px;">
+      <a href="t5_fallos_en_servicio_escaneado.pdf" target="_blank" rel="noopener">Abrir aparte</a>
+      <button type="button" onclick="document.body.classList.remove('show-scan')">Cerrar ✕</button>
+    </span>
+  </div>
+  <iframe src="t5_fallos_en_servicio_escaneado.pdf" title="Apuntes escaneados Tema 5 Fallos en servicio"></iframe>
+</aside>
+
+</body>
+</html>
