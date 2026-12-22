@@ -46,7 +46,7 @@
     /* Tarjetas de temas principales */
     .topic-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 11px;
       margin: 18px 0 12px;
     }
@@ -112,6 +112,83 @@
 
     html[data-theme="dark"] .topic-btn .tb-count {
       color: var(--accent-tag-text);
+    }
+
+    /* Bloque separado de Prácticas */
+    .topic-btn.is-practicas {
+      border-top-color: #0f766e;
+      background: color-mix(in srgb, #0f766e 5%, var(--bg-surface));
+    }
+
+    .topic-btn.is-practicas:hover {
+      border-color: #0f766e;
+      box-shadow: 0 6px 16px -8px rgba(15, 118, 110, 0.35);
+    }
+
+    .topic-btn.is-practicas.is-active {
+      border-color: #0f766e;
+      border-top-color: #0f766e;
+      background: rgba(15, 118, 110, 0.12);
+      box-shadow: 0 6px 18px -10px rgba(15, 118, 110, 0.45);
+    }
+
+    .topic-btn.is-practicas .tb-kicker,
+    .topic-btn.is-practicas .tb-count {
+      color: #0f766e;
+    }
+
+    html[data-theme="dark"] .topic-btn.is-practicas {
+      border-top-color: #2dd4bf;
+      background: rgba(45, 212, 191, 0.06);
+    }
+
+    html[data-theme="dark"] .topic-btn.is-practicas.is-active {
+      border-color: #2dd4bf;
+      background: rgba(45, 212, 191, 0.14);
+    }
+
+    html[data-theme="dark"] .topic-btn.is-practicas .tb-kicker,
+    html[data-theme="dark"] .topic-btn.is-practicas .tb-count {
+      color: #5eead4;
+    }
+
+    .subtopic-strip-prac {
+      margin-top: -8px;
+      border-left: 3px solid #0f766e;
+    }
+
+    html[data-theme="dark"] .subtopic-strip-prac {
+      border-left-color: #2dd4bf;
+    }
+
+    .sub-chip.is-prac:hover {
+      border-color: #0f766e;
+      color: #0f766e;
+    }
+
+    .sub-chip.is-prac.is-active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .sub-chip.is-prac:hover {
+      border-color: #2dd4bf;
+      color: #5eead4;
+    }
+
+    html[data-theme="dark"] .sub-chip.is-prac.is-active {
+      background: #14b8a6;
+      border-color: #2dd4bf;
+      color: #042f2e;
+    }
+
+    .quiz-shell.is-practicas {
+      border-top-color: #0f766e;
+    }
+
+    html[data-theme="dark"] .quiz-shell.is-practicas {
+      border-top-color: #2dd4bf;
     }
 
     /* Sub-bloques del Tema 5 */
@@ -415,6 +492,45 @@
       background: var(--amber-bg);
       border-color: var(--amber-border);
       color: var(--amber-text);
+    }
+
+    .q-badge-adapted {
+      background: rgba(99, 102, 241, 0.12);
+      border-color: rgba(99, 102, 241, 0.45);
+      color: #4338ca;
+    }
+
+    html[data-theme="dark"] .q-badge-adapted {
+      background: rgba(129, 140, 248, 0.16);
+      border-color: rgba(129, 140, 248, 0.48);
+      color: #c7d2fe;
+    }
+
+    .q-badge-prac {
+      background: rgba(15, 118, 110, 0.11);
+      border-color: rgba(15, 118, 110, 0.45);
+      color: #0f766e;
+    }
+
+    html[data-theme="dark"] .q-badge-prac {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+    }
+
+    .quiz-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .quiz-pair-grid .quiz-figure {
+      margin: 0;
+    }
+
+    .quiz-pair-grid .quiz-figure img {
+      max-height: 230px;
     }
 
     .q-index {
@@ -817,8 +933,13 @@
       display: none;
     }
 
+    @media (max-width: 1120px) {
+      .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 820px) {
       .topic-grid { grid-template-columns: 1fr 1fr; }
+      .quiz-pair-grid { grid-template-columns: 1fr; }
       .score-stats, .completion-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .vf-actions { grid-template-columns: 1fr; }
       .comp-breakdown-row { grid-template-columns: 130px 1fr 68px; }
@@ -856,7 +977,7 @@
     <div class="sidebar-brand">
       <span class="tag">TSM · TEST T4–T6</span>
       <h2>Banco de Test<br/>Temas 4 a 6</h2>
-      <p>Exámenes reales 2013–2025</p>
+      <p>Exámenes reales 2013–2026</p>
     </div>
 
     <ul class="toc-list">
@@ -873,6 +994,15 @@
           <li><a href="#practica" data-jump-topic="t5_4">↳ 5.4 Corrosión y desgaste</a></li>
           <li><a href="#practica" data-jump-topic="t5_5">↳ 5.5 TT superficiales</a></li>
           <li><a href="#practica" data-jump-topic="t6">T6 · Selección (Ashby)</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#practica" data-jump-topic="practicas">Prácticas · Laboratorio</a>
+        <ul class="toc-sub">
+          <li><a href="#practica" data-jump-topic="p_1">↳ P1 · Jominy</a></li>
+          <li><a href="#practica" data-jump-topic="p_2">↳ P2 · TT, Dureza y Charpy</a></li>
+          <li><a href="#practica" data-jump-topic="p_3">↳ P3 · Metalografía</a></li>
+          <li><a href="#practica" data-jump-topic="p_4">↳ P4 · Composites / Flexión</a></li>
         </ul>
       </li>
       <li><a href="#fuentes">Convocatorias revisadas</a></li>
@@ -892,7 +1022,7 @@
           <span class="badge badge-slate">ETSEIB — UPC</span>
         </div>
         <h1>Repositorio de Test TSM — Temas 4 a 6</h1>
-        <p class="doc-subtitle">Preguntas tipo test y verdadero/falso extraídas de finales, revaluaciones y parciales de años anteriores (2013–2025), filtradas al temario actual de los Temas 4 (Cerámicos), 5 (Fallos en servicio y TT superficiales) y 6 (Selección de materiales / Ashby).</p>
+        <p class="doc-subtitle">Preguntas tipo test y verdadero/falso extraídas de finales, revaluaciones y parciales de años anteriores (2013–2026), filtradas al temario actual de los Temas 4 (Cerámicos), 5 (Fallos en servicio y TT superficiales) y 6 (Selección de materiales / Ashby). Incluye además un <strong>bloque aparte de Prácticas</strong> (Jominy, TT/Charpy, metalografía y composites) que no se mezcla con la teoría.</p>
         <div class="quiz-meta-strip" id="hero-summary-pills"></div>
         <div class="quiz-shortcuts" aria-label="Atajos de teclado">
           <span><strong>Atajos:</strong></span>
@@ -915,6 +1045,11 @@
             <span class="subtopic-strip-label">Bloques T5:</span>
           </div>
 
+          <!-- Sub-bloques de Prácticas (aparte) -->
+          <div class="subtopic-strip subtopic-strip-prac" id="practicas-filters" role="tablist" aria-label="Bloques de Prácticas">
+            <span class="subtopic-strip-label">Bloques Prácticas:</span>
+          </div>
+
           <!-- Ajustes de sesión -->
           <div class="settings-row">
             <label class="settings-field" for="format-select">
@@ -929,8 +1064,8 @@
             <label class="settings-field" for="source-select">
               Origen
               <select id="source-select" class="settings-select">
-                <option value="all">Todas (2013–2025)</option>
-                <option value="recent">Recientes (2021–2025)</option>
+                <option value="all">Todas (2013–2026)</option>
+                <option value="recent">Recientes (2021–2026)</option>
                 <option value="official">Solo clave oficial</option>
               </select>
             </label>
@@ -970,19 +1105,21 @@
       </section>
 
       <section id="fuentes" style="margin-top:34px;">
-        <h2 class="sec-title"><span class="sec-num">F</span> Convocatorias revisadas (2013–2025)</h2>
-        <p>En convocatorias anteriores el temario variaba (por ejemplo, incluía polímeros o agrupaba temas en parciales y finales distintos). Se han revisado todos los exámenes disponibles de UPCommons y del portal, conservando únicamente las preguntas de los <strong>Temas 4, 5 y 6</strong>. Las marcadas como <em>Mixta</em> combinan un concepto de T4–T6 con T1/T2.</p>
+        <h2 class="sec-title"><span class="sec-num">F</span> Convocatorias revisadas (2013–2026)</h2>
+        <p>En convocatorias anteriores el temario variaba (por ejemplo, incluía polímeros o agrupaba temas en parciales y finales distintos). Se han revisado todos los exámenes disponibles de UPCommons y del portal, conservando las preguntas de los <strong>Temas 4, 5 y 6</strong> en el bloque de teoría y manteniendo el bloque de <strong>Prácticas</strong> completamente aparte. Las marcadas como <em>Mixta</em> combinan un concepto de T4–T6 con T1/T2; las marcadas como <em>Adaptada</em> en Prácticas convierten una pregunta corta o tabla oficial en formato tipo test.</p>
         <div class="table-wrap allow-break">
           <table id="sources-table">
             <thead>
               <tr>
                 <th>Convocatoria</th>
                 <th>Tipo</th>
-                <th class="num">Preguntas T4–T6</th>
+                <th class="num">Teoría T4–T6</th>
+                <th class="num">Prácticas</th>
                 <th>Clave de respuestas</th>
               </tr>
             </thead>
             <tbody></tbody>
+            <tfoot></tfoot>
           </table>
         </div>
       </section>
@@ -1005,14 +1142,19 @@
     t5_3: { label: "Tema 5.3 · Fatiga", short: "5.3 Fatiga", parent: "t5" },
     t5_4: { label: "Tema 5.4 · Corrosión y desgaste", short: "5.4 Corrosión", parent: "t5" },
     t5_5: { label: "Tema 5.5 · TT superficiales", short: "5.5 TT sup.", parent: "t5" },
-    t6:   { label: "Tema 6 · Selección (Ashby)", short: "T6 · Ashby", parent: "t6" }
+    t6:   { label: "Tema 6 · Selección (Ashby)", short: "T6 · Ashby", parent: "t6" },
+    p_1:  { label: "Práctica 1 · Jominy", short: "P1 · Jominy", parent: "practicas" },
+    p_2:  { label: "Práctica 2 · TT, Dureza y Charpy", short: "P2 · TT / Charpy", parent: "practicas" },
+    p_3:  { label: "Práctica 3 · Metalografía", short: "P3 · Metalografía", parent: "practicas" },
+    p_4:  { label: "Práctica 4 · Composites / Flexión", short: "P4 · Composites", parent: "practicas" }
   };
 
   var MAIN_TOPIC_CARDS = [
-    { id: "all", kicker: "Completo", title: "Todos los temas", sub: "Temas 4, 5 y 6 mezclados" },
-    { id: "t4",  kicker: "Tema 4",   title: "Cerámicos y vidrios", sub: "Enlace, propiedades y conformado" },
-    { id: "t5",  kicker: "Tema 5",   title: "Fallos y TT superficiales", sub: "5.1 a 5.5 completos" },
-    { id: "t6",  kicker: "Tema 6",   title: "Selección (Ashby)", sub: "Familias, índices y gráficos" }
+    { id: "all",       kicker: "Completo",      title: "Todos los temas", sub: "Temas 4, 5 y 6 (sin prácticas)" },
+    { id: "t4",        kicker: "Tema 4",        title: "Cerámicos y vidrios", sub: "Enlace, propiedades y conformado" },
+    { id: "t5",        kicker: "Tema 5",        title: "Fallos y TT superficiales", sub: "5.1 a 5.5 completos" },
+    { id: "t6",        kicker: "Tema 6",        title: "Selección (Ashby)", sub: "Familias, índices y gráficos" },
+    { id: "practicas", kicker: "Aparte · Lab",  title: "Prácticas", sub: "Jominy, Charpy, metalografía y composites", isPracticas: true }
   ];
 
   var SUBTOPIC_CHIPS = [
@@ -1023,7 +1165,15 @@
     { id: "t5_5", label: "5.5 TT superficiales" }
   ];
 
+  var PRAC_CHIPS = [
+    { id: "p_1", label: "P1 Jominy" },
+    { id: "p_2", label: "P2 TT / Dureza / Charpy" },
+    { id: "p_3", label: "P3 Metalografía" },
+    { id: "p_4", label: "P4 Composites / Flexión" }
+  ];
+
   var EXAMS_META = [
+    { id: "2025-26-q1-f", label: "2025–26 Q1 (08/01/2026)", type: "Final (Prácticas)", official: true },
     { id: "2024-25-q1-f", label: "2024–25 Q1 (23/01/2025)", type: "Final", official: true },
     { id: "2024-25-q1-p", label: "2024–25 Q1 (03/10/2024)", type: "Parcial", official: true },
     { id: "2023-24-q2-r", label: "2023–24 Q2 (03/07/2024)", type: "Revaluación", official: true },
@@ -3759,6 +3909,848 @@
       ],
       trap: "Misma pregunta que Final 2015 P28, cambiando la numeración.",
       tags: ["proceso de diseño", "conceptualización", "estructuración", "particularización"]
+    },
+
+    // =========================================================================
+    // BLOQUE APARTE: PRÁCTICAS DE LABORATORIO (P1 JOMINY · P2 TT/CHARPY ·
+    // P3 METALOGRAFÍA · P4 COMPOSITES / FLEXIÓN)
+    // =========================================================================
+
+    // --------------------- P1: ENSAYO JOMINY (8 preguntas) -------------------
+    {
+      id: "prac-2024q2-1", topic: "p_1", type: "mcq", examId: "2023-24-q2-f", year: 2024, official: true,
+      source: "Final 2023–24 Q2 (05/06/2024) · Prácticas P1",
+      text: "¿Qué es la templabilidad y cómo se puede medir a escala laboratorio?",
+      options: [
+        "Es la facilidad con la cual los metales pueden formar martensita y se puede medir utilizando una prueba de Charpy.",
+        "Es un temple que se aplica a los metales y se puede medir con durezas obtenidas en diferentes medios como agua, aceite o aire.",
+        "Es la facilidad con la cual los aceros pueden formar martensita y se puede evaluar mediante un ensayo Jominy.",
+        "Es un tratamiento isotérmico que se aplica a los aceros y se puede medir utilizando un ensayo de Jominy."
+      ],
+      answer: 2,
+      explanation: "La <strong>templabilidad</strong> mide la facilidad con que un acero transforma austenita en martensita en profundidad (no es la dureza máxima, que depende del %C). El ensayo normalizado de laboratorio para evaluarla es el <strong>ensayo Jominy</strong> (enfriamiento por extremo templado).",
+      optExpl: [
+        "Falsa: Charpy mide resiliencia / energía absorbida frente al impacto, no templabilidad.",
+        "Falsa: la templabilidad no es un temple concreto ni se refiere a todos los metales.",
+        "Correcta: define la templabilidad en aceros y su ensayo estándar de laboratorio (Jominy).",
+        "Falsa: Jominy implica enfriamiento continuo con gradiente de velocidades, no un tratamiento isotérmico."
+      ],
+      trap: "No confundas <em>dureza máxima</em> (función del %C) con <em>templabilidad</em> (función de los aleantes y tamaño de grano austenítico).",
+      tags: ["Jominy", "templabilidad", "martensita"]
+    },
+    {
+      id: "prac-2024q1-5b", topic: "p_1", type: "mcq", examId: "2023-24-q1-f", year: 2024, official: true,
+      source: "Final 2023–24 Q1 (Enero 2024) · Prácticas P5b",
+      text: "Observa la curva Jominy adjunta. ¿A qué tipo de acero pertenece la gráfica?",
+      img: "./img/prac_2024_01_jominy.png",
+      imgCaption: "Curva de templabilidad Jominy: parte de ~57 HRC en d = 0 mm y solo cae hasta ~50 HRC a d = 50 mm.",
+      options: [
+        "Hipoeutectoide no aleado",
+        "Hipoeutectoide aleado",
+        "Hipereutectoide no aleado",
+        "Hipereutectoide aleado"
+      ],
+      answer: 1,
+      explanation: "La dureza inicial en el extremo templado (~57 HRC) corresponde a un acero de carbono medio (~0,40 %C, hipoeutectoide), pues los hipereutectoides alcanzan ~64–66 HRC. Además, la curva se mantiene casi plana (~50 HRC a 50 mm), lo que demuestra una <strong>alta templabilidad</strong> propia de un acero <strong>aleado</strong>.",
+      optExpl: [
+        "Falsa: un hipoeutectoide al carbono sin alear cae bruscamente a ~20–25 HRC en los primeros 10–15 mm.",
+        "Correcta: ~57 HRC iniciales (hipoeutectoide) + caída muy suave hasta ~50 HRC (aleado).",
+        "Falsa: ni alcanza ~65 HRC iniciales ni presenta caída brusca de acero al carbono.",
+        "Falsa: un hipereutectoide (>0,77 %C) arrancaría por encima de 62–65 HRC."
+      ],
+      trap: "Separa siempre dos lecturas en una curva Jominy: <strong>altura inicial (d = 0) → %C</strong>; <strong>pendiente / cola a 50 mm → aleantes (templabilidad)</strong>.",
+      tags: ["Jominy", "acero aleado", "hipoeutectoide"]
+    },
+    {
+      id: "prac-2023q2-1", topic: "p_1", type: "mcq", examId: "2022-23-q2-f", year: 2023, official: true,
+      source: "Final 2022–23 Q2 (12/06/2023) · Prácticas P1",
+      text: "<p>¿En qué respuesta hay un intruso (término no relacionado con el que aparece primero)?</p><ol style='list-style-type:lower-roman;'><li>Martensita: 58 HRB, temple, muy baja absorción de energía de impacto.</li><li>Normalizado: indentador bola de acero, escala Rockwell B, carga de 100 kg.</li><li>Ensayo Jominy: templabilidad, diámetro crítico, medida de durezas.</li></ol>",
+      options: ["i y ii", "ii y iii", "i y iii", "en ninguna", "en todas"],
+      answer: 2,
+      explanation: "En la plantilla oficial se marca <strong>c) i y iii</strong>. En <strong>i)</strong>, la martensita tiene gran dureza y se mide en escala <strong>HRC</strong> (no 58 HRB). En <strong>iii)</strong>, el <em>diámetro crítico</em> procede del método/curvas de severidad de Grossman, no directamente del ensayo Jominy.",
+      optExpl: [
+        "Falsa: la afirmación ii) es correcta para un acero normalizado (bola de acero, HRB, 100 kg).",
+        "Falsa: ii) no contiene ningún intruso.",
+        "Correcta: i) confunde HRC con HRB y iii) introduce diámetro crítico (Grossman) según la clave oficial.",
+        "Falsa: tanto i) como iii) tienen un término intruso.",
+        "Falsa: ii) describe correctamente el ensayo Rockwell B."
+      ],
+      trap: "Recuerda los parámetros Rockwell: <strong>HRB</strong> = bola de acero + 100 kg (materiales blandos/normalizado); <strong>HRC</strong> = cono de diamante + 150 kg (martensita/temple).",
+      tags: ["Jominy", "Rockwell", "martensita", "diámetro crítico"]
+    },
+    {
+      id: "prac-2025q1-1b", topic: "p_1", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true, adapted: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P1b",
+      text: "La figura muestra los resultados del ensayo Jominy de un acero F-1140 austenizado a $850^\\circ\\text{C}$ durante $30\\text{ min}$. Si la misma probeta se austeniza a $1000^\\circ\\text{C}$ durante $60\\text{ min}$, ¿cómo cambia la curva de templabilidad?",
+      img: "./finals/img/2024_2025_q1/fig10_jominy_f1140.png",
+      imgCaption: "Datos experimentales del ensayo Jominy del acero F-1140 austenizado a 850 °C durante 30 min.",
+      options: [
+        "Se desplaza hacia la izquierda (menor templabilidad) porque el grano austenítico crece.",
+        "Se desplaza hacia la derecha (mayor templabilidad) porque aumenta el tamaño de grano austenítico.",
+        "Permanece exactamente igual porque el contenido en carbono no varía.",
+        "Sube la dureza máxima en d = 0 mm hasta ~68 HRC y cae más rápido en la zona de transición."
+      ],
+      answer: 1,
+      explanation: "Una mayor temperatura y tiempo de austenización ($1000^\\circ\\text{C}$, $60\\text{ min}$) provocan el crecimiento del <strong>tamaño de grano austenítico</strong>. Al haber menos área de límite de grano (lugares preferentes de nucleación difusional de ferrita y perlita), se retarda la transformación no martensítica y la <strong>templabilidad aumenta</strong>: la curva se desplaza hacia la derecha en la zona de caída.",
+      optExpl: [
+        "Falsa: el grano grueso reduce sitios de nucleación de ferrita/perlita, por lo que aumenta (no disminuye) la templabilidad.",
+        "Correcta: mayor T y t → mayor tamaño de grano → mayor templabilidad (curva desplazada hacia la derecha).",
+        "Falsa: aunque el %C fija la dureza inicial máxima, la templabilidad sí depende del tamaño de grano previo.",
+        "Falsa: la dureza máxima en d = 0 mm depende del %C (sigue ~62 HRC) y el enfriamiento no es más brusco."
+      ],
+      trap: "Mayor grano austenítico = menos fronteras de grano = menos nucleación de perlita = <strong>mayor templabilidad</strong> (aunque el grano grueso empeore la tenacidad).",
+      tags: ["Jominy", "tamaño de grano", "austenización", "templabilidad"]
+    },
+    {
+      id: "prac-2024q1-5a", topic: "p_1", type: "mcq", examId: "2023-24-q1-f", year: 2024, official: true, adapted: true,
+      source: "Final 2023–24 Q1 (Enero 2024) · Prácticas P5a",
+      text: "En el ensayo Jominy estandarizado con medida de dureza en escala Rockwell C (HRC), ¿qué probeta, indentador y carga aplicada se emplean?",
+      options: [
+        "Probeta cilíndrica de Ø25 × 100 mm; indentador de cono de diamante; carga de 150 kg.",
+        "Probeta cilíndrica de Ø25 × 100 mm; indentador de bola de acero; carga de 100 kg.",
+        "Probeta prismática de 10 × 10 × 55 mm; indentador de cono de diamante; carga de 150 kg.",
+        "Probeta cilíndrica de Ø50 × 150 mm; indentador de pirámide Vickers; carga de 100 kg."
+      ],
+      answer: 0,
+      explanation: "El ensayo Jominy emplea una probeta cilíndrica normalizada de <strong>25 mm de diámetro × 100 mm de longitud</strong>. Tras el temple por chorro de agua en la cara inferior y el desbaste de una generatriz, las durezas se miden normalmente en <strong>Rockwell C (HRC)</strong> con <strong>cono de diamante</strong> y carga total de <strong>150 kg</strong>.",
+      optExpl: [
+        "Correcta: dimensiones normalizadas Ø25 × 100 mm, cono de diamante y 150 kg (escala HRC).",
+        "Falsa: bola de acero y 100 kg corresponden a la escala HRB, no HRC.",
+        "Falsa: 10 × 10 × 55 mm es la probeta del ensayo Charpy, no Jominy.",
+        "Falsa: ni la probeta es Ø50 × 150 mm ni el indentador piramidal corresponde a Rockwell C."
+      ],
+      trap: "No mezcles la probeta de <strong>Jominy (cilíndrica Ø25 × 100 mm)</strong> con la de <strong>Charpy (prismática 10 × 10 × 55 mm con entalla en V)</strong>.",
+      tags: ["Jominy", "Rockwell C", "probeta normalizada"]
+    },
+    {
+      id: "prac-2023q2-2", topic: "p_1", type: "mcq", examId: "2022-23-q2-f", year: 2023, official: true, adapted: true,
+      source: "Final 2022–23 Q2 (12/06/2023) · Prácticas P2",
+      text: "<p>Ordena cronológicamente la siguiente secuencia del ensayo Jominy:</p><p><strong>a)</strong> curva de templabilidad · <strong>b)</strong> ensayo Jominy (temple por chorro) · <strong>c)</strong> determinación de durezas · <strong>d)</strong> austenización · <strong>e)</strong> desbaste</p>",
+      options: [
+        "d → b → c → e → a",
+        "d → b → e → c → a",
+        "d → e → b → c → a",
+        "e → d → b → c → a"
+      ],
+      answer: 1,
+      explanation: "Secuencia oficial: <strong>d → b → e → c → a</strong>. Primero se austeniza la probeta (d), luego se templa en el equipo Jominy (b), a continuación se desbasta una generatriz para eliminar la cascarilla/descarburación (e), se miden durezas HRC a distancias fijas (c) y finalmente se traza la curva de templabilidad (a).",
+      optExpl: [
+        "Falsa: debe desbastarse la generatriz antes de medir durezas para evitar medir sobre cascarilla u óxido.",
+        "Correcta: austenización (d) → Jominy (b) → desbaste (e) → durezas (c) → curva (a).",
+        "Falsa: el desbaste se realiza después del temple para quitar la capa oxidada/descarburada generada en el horno.",
+        "Falsa: no se desbasta antes de austenizar ni se salta la eliminación posterior de cascarilla."
+      ],
+      trap: "Recuerda por qué se desbasta <em>después</em> del temple: el calentamiento en horno sin atmósfera protectora forma óxido y descarburación superficial que falsearían las lecturas HRC.",
+      tags: ["Jominy", "secuencia", "desbaste", "austenización"]
+    },
+    {
+      id: "prac-2023q2-4", topic: "p_1", type: "mcq", examId: "2022-23-q2-f", year: 2023, official: true, adapted: true,
+      source: "Final 2022–23 Q2 (12/06/2023) · Prácticas P4",
+      text: "La figura muestra la curva Jominy obtenida para un acero al carbono 1042 ($0{,}42\\,\\%\\text{C}$ sin aleantes). Según los valores de dureza, ¿qué conclusión es correcta?",
+      img: "./finals/img/2022_2023_q2/fig5_jominy_1042.png",
+      imgCaption: "Curva Jominy del acero 1042: arranca cerca de 58,5 HRC y cae rápidamente hasta ~26 HRC a 15 mm.",
+      options: [
+        "Es incorrecta: un acero sin aleantes debería mantener la dureza martensítica hasta 50 mm.",
+        "Es correcta: muestra una caída esperada hasta valores de ferrita + perlita, propia de un acero ordinario de baja templabilidad.",
+        "Es incorrecta: la dureza superficial de un acero con 0,42 %C no puede superar 35 HRC.",
+        "Demuestra que es un acero de muy alta templabilidad equivalente a un 8660."
+      ],
+      answer: 1,
+      explanation: "El ensayo es <strong>correcto</strong>: la curva desciende desde valores martensíticos coherentes con ~0,42 %C (aunque ligeramente altos para la hoja estándar) hasta valores de equilibrio ferrita + perlita (~22–26 HRC) en pocos milímetros, reflejando la <strong>baja templabilidad</strong> característica de un acero al carbono no aleado.",
+      optExpl: [
+        "Falsa: solo los aceros aleados mantienen durezas altas a 50 mm.",
+        "Correcta: perfil típico de acero ordinario 1042 de baja templabilidad con rápida caída a ferrita + perlita.",
+        "Falsa: un 0,42 %C puede alcanzar ~55–58 HRC en martensita 100 %.",
+        "Falsa: el 8660 es aleado y tiene más carbono, por lo que su curva es mucho más alta y plana."
+      ],
+      trap: "En un acero ordinario (serie 10XX), la caída en la curva Jominy es muy pronunciada en los primeros ~10–12 mm.",
+      tags: ["Jominy", "acero 1042", "baja templabilidad"]
+    },
+    {
+      id: "prac-2022q1-1", topic: "p_1", type: "mcq", examId: "2021-22-q1-f", year: 2022, official: true, adapted: true,
+      source: "Final 2021–22 Q1 (26/01/2022) · Prácticas P1",
+      text: "En el diagrama Jominy adjunto aparecen las curvas de los aceros 8620, 8630, 8640 y 8660. ¿Qué asignación de curvas y orden de templabilidad (de mayor a menor) es correcta?",
+      img: "./finals/img/2021_2022_q1/fig7_jominy.png",
+      imgCaption: "Curvas Jominy a (naranja, ~45 HRC inicio), b (verde, ~53 HRC), c (azul, ~57 HRC) y d (roja, ~64 HRC).",
+      options: [
+        "Mayor a menor: a (8620) > b (8630) > c (8640) > d (8660).",
+        "Mayor a menor: d (8660) > c (8640) > b (8630) > a (8620).",
+        "Mayor a menor: d (8620) > c (8630) > b (8640) > a (8660).",
+        "Todos tienen la misma templabilidad porque pertenecen a la serie 86XX."
+      ],
+      answer: 1,
+      explanation: "Todos los aceros 86XX comparten los mismos elementos de aleación base (Ni–Cr–Mo), pero difieren en el porcentaje de carbono ($0{,}20\\,\\%$ a $0{,}60\\,\\%$). Al aumentar el %C aumenta tanto la dureza máxima martensítica ($d\\approx 0\\text{ mm}$) como la templabilidad: <strong>d (8660) &gt; c (8640) &gt; b (8630) &gt; a (8620)</strong>.",
+      optExpl: [
+        "Falsa: invierte completamente el orden de dureza y templabilidad.",
+        "Correcta: la curva más alta y con mayor dureza residual (d = 8660, ~64 → 42 HRC) tiene mayor templabilidad.",
+        "Falsa: asigna erróneamente mayor dureza y templabilidad al menor contenido en carbono (0,20 %C).",
+        "Falsa: aunque compartan aleantes, el %C también desplaza hacia arriba y derecha las curvas de transformación."
+      ],
+      trap: "En la serie AISI 86XX, los dos últimos dígitos indican el %C × 100 (8620 = 0,20 %C, 8660 = 0,60 %C). Más %C → curva inicial más alta.",
+      tags: ["Jominy", "8620", "8640", "8660", "templabilidad"]
+    },
+
+    // --------- P2: TRATAMIENTOS TÉRMICOS, DUREZA Y CHARPY (10 preguntas) -----
+    {
+      id: "prac-2025q1-5", topic: "p_2", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P5",
+      text: "¿Qué carga utiliza y para qué tipo de acero se emplea el método de durezas HRB?",
+      options: [
+        "150 kg y en aceros con microestructura ferrítica.",
+        "150 kg y en aceros con microestructura martensítica.",
+        "100 kg y en aceros en estado ferrítico.",
+        "100 kg y en aceros en estado martensítico."
+      ],
+      answer: 2,
+      explanation: "La escala <strong>Rockwell B (HRB)</strong> utiliza un indentador de bola de acero y una carga total de <strong>100 kg</strong>. Se aplica a materiales relativamente blandos, como aceros en estado recocido/normalizado (<strong>microestructura ferrítica / ferrita + perlita</strong>).",
+      optExpl: [
+        "Falsa: 150 kg es la carga de Rockwell C (HRC), no de HRB.",
+        "Falsa: 150 kg y martensita corresponden a Rockwell C (HRC).",
+        "Correcta: HRB aplica 100 kg (bola de acero) sobre aceros blandos/ferríticos.",
+        "Falsa: los aceros martensíticos son demasiado duros para HRB; deben medirse en HRC."
+      ],
+      trap: "Regla rápida: <strong>B = Bola, Blando, 100 kg</strong>; <strong>C = Cono diamante, Cementita/martensita (duro), 150 kg</strong>.",
+      tags: ["Rockwell B", "HRB", "carga", "ferrita"]
+    },
+    {
+      id: "prac-2025q1-6", topic: "p_2", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P6",
+      text: "¿En qué unidades mide la resiliencia la máquina de ensayo Charpy del laboratorio?",
+      options: [
+        "Quilopondio por metro.",
+        "Julios.",
+        "Quilonewton.",
+        "Quilogramo fuerza por metro."
+      ],
+      answer: 0,
+      explanation: "La plantilla oficial del examen marca <strong>a) Quilopondio por metro</strong> (<code>kpm</code>). En la práctica de laboratorio la lectura del péndulo aparece expresada en kilopondio-metro (energía: $\\text{kp}\\cdot\\text{m}$, equivalente a $\\text{kgf}\\cdot\\text{m} \\approx 9{,}81\\text{ J}$).",
+      optExpl: [
+        "Correcta según la clave oficial del examen (se refiere al valor en kpm de la escala del péndulo del laboratorio).",
+        "Falsa según la clave oficial: aunque el SI emplea julios (J), el péndulo antiguo de prácticas lee en kpm.",
+        "Falsa: el kilonewton (kN) es una unidad de fuerza, no de energía.",
+        "Falsa según la clave oficial: dimensionalmente equivale a energía (kgf·m ≈ kp·m), pero la plantilla marca a) literal."
+      ],
+      trap: "Pregunta de memoria exacta de la máquina del laboratorio ETSEIB: marca <strong>a) Quilopondio por metro</strong> (<code>kpm</code>), aunque físicamente energía sea $\\text{kp}\\cdot\\text{m}$.",
+      tags: ["Charpy", "resiliencia", "kpm", "unidades"]
+    },
+    {
+      id: "prac-2024q2-2", topic: "p_2", type: "mcq", examId: "2023-24-q2-f", year: 2024, official: true,
+      source: "Final 2023–24 Q2 (05/06/2024) · Prácticas P2",
+      text: "¿En qué afirmación sobre los tratamientos térmicos hechos en las prácticas hay un ERROR?",
+      options: [
+        "Bonificado: se mide la dureza con la escala HRC y en el ensayo Charpy resulta baja energía.",
+        "Normalizado: se empleará la escala HRB con precarga de 10 kg.",
+        "Temple: se emplea la escala HRC y en el ensayo Charpy da energía muy baja.",
+        "Un resultado de dureza de 10 HRC no es fiable."
+      ],
+      answer: 0,
+      explanation: "El <strong>bonificado</strong> (temple + revenido a alta temperatura) transforma la martensita frágil en martensita revenida tenaz: aunque mantiene buena resistencia, en el ensayo Charpy absorbe <strong>alta energía</strong> (no baja energía).",
+      optExpl: [
+        "Correcta (es la errónea): un acero bonificado recupera tenacidad y presenta alta resiliencia en Charpy.",
+        "Falsa (es cierta): el normalizado es relativamente blando (HRB) y todos los ensayos Rockwell estándar llevan precarga de 10 kg.",
+        "Falsa (es cierta): la martensita de temple es muy dura (HRC) y frágil (energía Charpy muy baja).",
+        "Falsa (es cierta): la escala HRC solo es fiable por encima de ~20 HRC; por debajo debe usarse HRB."
+      ],
+      trap: "Recuerda el rango útil de HRC: <strong>valores &lt; 20 HRC no son fiables</strong> (se pasa a HRB). Y el bonificado siempre busca <em>equilibrio dureza-tenacidad</em>.",
+      tags: ["bonificado", "temple", "normalizado", "HRC", "Charpy"]
+    },
+    {
+      id: "prac-2024q1-1", topic: "p_2", type: "mcq", examId: "2023-24-q1-f", year: 2024, official: true,
+      source: "Final 2023–24 Q1 (Enero 2024) · Prácticas P1",
+      text: "<p>¿En qué respuesta/s hay un «intruso» (un término no relacionado con el que aparece primero)?</p><ol style='list-style-type:lower-roman;'><li>Martensita: escala Rockwell B, muy baja absorción de energía de impacto.</li><li>Acero Normalizado: indentador bola de acero, escala Rockwell C.</li><li>Ensayo Charpy: transición dúctil-frágil, medida de durezas.</li></ol>",
+      options: ["i y ii", "ii y iii", "i y iii", "en ninguna", "en todas"],
+      answer: 4,
+      explanation: "Las tres opciones contienen un término incorrecto: en <strong>i)</strong> la martensita se mide en Rockwell <strong>C</strong> (no B); en <strong>ii)</strong> bola de acero corresponde a Rockwell <strong>B</strong> (no C); en <strong>iii)</strong> el ensayo Charpy mide energía absorbida/tenacidad al impacto (no durezas).",
+      optExpl: [
+        "Falsa: iii) también tiene un intruso (medida de durezas).",
+        "Falsa: i) también tiene un intruso (escala Rockwell B).",
+        "Falsa: ii) también tiene un intruso (escala Rockwell C).",
+        "Falsa: hay intrusos en las tres afirmaciones.",
+        "Correcta: i), ii) y iii) contienen cada una un término incompatible."
+      ],
+      trap: "Comparación clásica con Final 2022–23 Q2 P1: lee con lupa las letras <strong>B</strong> y <strong>C</strong> de Rockwell porque siempre las cruzan.",
+      tags: ["Rockwell", "martensita", "normalizado", "Charpy"]
+    },
+    {
+      id: "prac-2026q1-tt1", topic: "p_2", type: "mcq", examId: "2025-26-q1-f", year: 2026, official: true, adapted: true,
+      source: "Final 2025–26 Q1 (08/01/2026) · Prácticas TT",
+      text: "Después de realizar los tratamientos térmicos de normalizado, temple y bonificado a un acero hipoeutectoide, se mezclan las 3 probetas. Con los equipos disponibles en el laboratorio, ¿cuál es la forma más fácil y rápida de identificarlas?",
+      options: [
+        "Realizar metalografía completa (corte, encastado, desbaste, pulido y ataque) a las tres probetas.",
+        "Medir durezas Rockwell: la más dura será la templada, la intermedia la bonificada y la más blanda la normalizada.",
+        "Hacer un ensayo Jominy con cada probeta para comprobar cuál tiene más porcentaje de carbono.",
+        "Medir la temperatura de transición dúctil-frágil ensayando múltiples probetas Charpy."
+      ],
+      answer: 1,
+      explanation: "La solución oficial indica que el método más rápido y sencillo es <strong>medir durezas</strong>: la probeta de mayor dureza será la <strong>templada</strong> (martensita sin revenir), la intermedia la <strong>bonificada</strong> (martensita revenida) y la más blanda la <strong>normalizada</strong> (ferrita + perlita).",
+      optExpl: [
+        "Falsa: preparar tres probetas metalográficas lleva mucho más tiempo y es destructivo.",
+        "Correcta: un ensayo rápido de dureza ordena directamente temple > bonificado > normalizado.",
+        "Falsa: las tres probetas son del mismo acero (mismo %C) y Jominy no distingue su tratamiento previo.",
+        "Falsa: requeriría destruir numerosas probetas Charpy a distintas temperaturas."
+      ],
+      trap: "Orden de durezas típico para un mismo acero hipoeutectoide: <strong>Temple &gt; Bonificado &gt; Normalizado &gt; Recocido</strong>.",
+      tags: ["dureza", "temple", "bonificado", "normalizado"]
+    },
+    {
+      id: "prac-2025q1-7", topic: "p_2", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true, adapted: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P7",
+      text: "Observa la superficie de fractura de la probeta Charpy obtenida en prácticas (plana, granular/brillante y sin deformación plástica apreciable). ¿Qué combinación de tratamiento térmico, microestructura y tipo de fractura le corresponde?",
+      img: "./finals/img/2024_2025_q1/fig13_prac7_probeta.png",
+      imgCaption: "Probeta Charpy fracturada obtenida en prácticas.",
+      options: [
+        "Recocido · Ferrita + perlita · Fractura dúctil",
+        "Temple · Martensita · Fractura frágil",
+        "Bonificado · Martensita revenida · Fractura dúctil",
+        "Normalizado · Perlita gruesa · Fractura por fatiga"
+      ],
+      answer: 1,
+      explanation: "La superficie de fractura plana, brillante/cristalina y sin labios de corte ni deformación lateral corresponde a una <strong>fractura frágil</strong> (clivaje), típica de un acero sometido a <strong>temple</strong> con microestructura de <strong>martensita</strong>.",
+      optExpl: [
+        "Falsa: el recocido produce una fractura dúctil (mate/fibrosa, con deformación lateral y labios de corte).",
+        "Correcta: superficie plana y brillante sin deformación → temple, martensita y fractura frágil.",
+        "Falsa: el bonificado recupera tenacidad y muestra fractura predominantemente dúctil.",
+        "Falsa: el ensayo Charpy no produce rotura por fatiga."
+      ],
+      trap: "En una foto Charpy: <strong>plana + brillante + bordes rectos = frágil (temple)</strong>; <strong>mate + fibrosa + ensanchamiento lateral = dúctil</strong>.",
+      tags: ["Charpy", "martensita", "temple", "fractura frágil"]
+    },
+    {
+      id: "prac-2024q1-4", topic: "p_2", type: "mcq", examId: "2023-24-q1-f", year: 2024, official: true, adapted: true,
+      source: "Final 2023–24 Q1 (Enero 2024) · Prácticas P4",
+      text: "Se ensayan al impacto (Charpy) dos probetas del mismo acero al carbono hipoeutectoide recocido, una a temperatura ambiente y otra a temperatura criogénica. Los resultados desordenados son $3{,}5\\text{ kpm}$ y $0{,}5\\text{ kpm}$. ¿Cuál es la asignación correcta?",
+      options: [
+        "3,5 kpm → temperatura criogénica (frágil) · 0,5 kpm → ambiente (dúctil).",
+        "3,5 kpm → temperatura ambiente (dúctil) · 0,5 kpm → criogénica (frágil).",
+        "La probeta de 3,5 kpm contiene martensita y la de 0,5 kpm ferrita + perlita.",
+        "Ambas tienen distinta microestructura debido al enfriamiento criogénico previo al ensayo."
+      ],
+      answer: 1,
+      explanation: "Al ser el mismo acero hipoeutectoide recocido, <strong>ambas probetas mantienen la microestructura ferrita + perlita</strong>. A temperatura ambiente se encuentra por encima de la transición dúctil-frágil (<strong>3,5 kpm, fractura dúctil</strong>); a temperatura criogénica cae en la zona frágil (<strong>0,5 kpm, fractura frágil</strong>).",
+      optExpl: [
+        "Falsa: a baja temperatura el acero BCC fragiliza y absorbe menos energía, no más.",
+        "Correcta: 3,5 kpm (dúctil, ambiente) frente a 0,5 kpm (frágil, criogénica), ambas con ferrita + perlita.",
+        "Falsa: el enunciado especifica que ambas fueron recocidas; no hay martensita.",
+        "Falsa: enfriar para ensayar a temperatura criogénica un acero ya recocido no transforma su microestructura ferrita + perlita."
+      ],
+      trap: "En los aceros BCC ferríticos, bajar la temperatura provoca transición dúctil-frágil sin cambiar la microestructura.",
+      tags: ["Charpy", "transición dúctil-frágil", "criogénica", "recocido"]
+    },
+    {
+      id: "prac-2024q2-6", topic: "p_2", type: "mcq", examId: "2023-24-q2-f", year: 2024, official: true, adapted: true,
+      source: "Final 2023–24 Q2 (05/06/2024) · Prácticas P6",
+      text: "¿Qué ensayo mecánico realizarías para saber si un material presenta fractura dúctil o frágil a una temperatura dada y a alta velocidad de deformación, y cómo lo evaluarías?",
+      options: [
+        "Ensayo de tracción uniaxial, evaluando el módulo de Young.",
+        "Ensayo Charpy, evaluando la energía absorbida antes de romper (poca = frágil, mucha = dúctil).",
+        "Ensayo Rockwell C, evaluando la profundidad de penetración.",
+        "Ensayo de flexión a 3 puntos, evaluando la flecha elástica inicial."
+      ],
+      answer: 1,
+      explanation: "El <strong>ensayo de impacto Charpy</strong> somete una probeta entallada a una alta velocidad de deformación mediante un péndulo a una temperatura controlada. Se evalúa por la <strong>energía absorbida</strong> (y el aspecto de la fractura): poca energía indica comportamiento frágil y mucha energía comportamiento dúctil.",
+      optExpl: [
+        "Falsa: la tracción convencional se realiza a baja velocidad de deformación y E no indica ductilidad.",
+        "Correcta: Charpy combina entalla, alta velocidad de deformación y temperatura variable.",
+        "Falsa: la dureza mide resistencia a la penetración superficial, no fractura de impacto.",
+        "Falsa: la flecha elástica mide rigidez, no comportamiento frente al impacto."
+      ],
+      trap: "Las 3 condiciones que favorecen la fractura frágil en el ensayo Charpy son: <strong>entalla aguda (triaxialidad), alta velocidad de carga y baja temperatura</strong>.",
+      tags: ["Charpy", "energía absorbida", "alta velocidad"]
+    },
+    {
+      id: "prac-2023q2-5", topic: "p_2", type: "mcq", examId: "2022-23-q2-f", year: 2023, official: true, adapted: true,
+      source: "Final 2022–23 Q2 (12/06/2023) · Prácticas P5",
+      text: "En prácticas se obtuvieron dos pares de resultados sin etiquetar para dos tratamientos distintos de un acero: <strong>24,9 HRC / 0,2 kpm</strong> y <strong>88 HRB / 4,7 kpm</strong>. Según la tabla oficial del examen, ¿qué asignación es correcta?",
+      options: [
+        "24,9 HRC y 0,2 kpm → Temple (martensita) · 88 HRB y 4,7 kpm → Bonificado o Normalizado.",
+        "24,9 HRC y 0,2 kpm → Normalizado · 88 HRB y 4,7 kpm → Temple (martensita).",
+        "Ambos resultados corresponden a un recocido total.",
+        "88 HRB indica mayor dureza que 24,9 HRC, por lo que corresponde al temple."
+      ],
+      answer: 0,
+      explanation: "Según la solución oficial: <strong>24,9 HRC / 0,2 kpm → Temple (martensita)</strong> (el más duro y frágil) y <strong>88 HRB / 4,7 kpm → Bonificado o Normalizado</strong> (más blando y tenaz). <em>Nota técnica:</em> 24,9 HRC es atípicamente bajo para martensita sin revenir, pero sigue superando claramente en dureza a 88 HRB (≈ 7 HRC).",
+      optExpl: [
+        "Correcta: coincide con la tabla oficial del examen (el par HRC + baja resiliencia se asigna al temple).",
+        "Falsa: el normalizado no absorbe solo 0,2 kpm ni es más duro que el temple.",
+        "Falsa: un recocido no daría 0,2 kpm ni se mediría en HRC.",
+        "Falsa: 88 HRB equivale a bastante menos dureza que 24,9 HRC (son escalas distintas)."
+      ],
+      trap: "Nunca compares números brutos de escalas distintas: <strong>88 HRB es mucho más blando que 24,9 HRC</strong>.",
+      tags: ["HRC", "HRB", "Charpy", "temple", "bonificado"]
+    },
+    {
+      id: "prac-2022q1-2", topic: "p_2", type: "mcq", examId: "2021-22-q1-f", year: 2022, official: true, adapted: true,
+      source: "Final 2021–22 Q1 (26/01/2022) · Prácticas P2",
+      text: "<p>Se ensayan en Charpy y dureza dos probetas de un acero hipoeutectoide: una templada y otra recocida. Los resultados mezclados son <strong>87 HRB</strong>, <strong>57 HRC</strong>, <strong>7,1 kpm</strong> y <strong>0,5 kpm</strong>. ¿Qué datos corresponden a la <strong>probeta 1 (izquierda, plana/brillante)</strong>?</p><div class='quiz-pair-grid'><figure class='quiz-figure'><img src='./finals/img/2021_2022_q1/fig8_charpy_temple.png' alt='Probeta Charpy 1 plana y brillante' /><figcaption>Probeta 1 (izquierda): plana, brillante, sin deformación lateral.</figcaption></figure><figure class='quiz-figure'><img src='./finals/img/2021_2022_q1/fig9_charpy_recocido.png' alt='Probeta Charpy 2 fibrosa y deformada' /><figcaption>Probeta 2 (derecha): fibrosa/mate, labios de corte y deformación lateral.</figcaption></figure></div>",
+      options: [
+        "87 HRB · 7,1 kpm · Temple (martensita) · Fractura frágil",
+        "57 HRC · 0,5 kpm · Temple (martensita) · Fractura frágil",
+        "57 HRC · 7,1 kpm · Recocido (ferrita + perlita) · Fractura dúctil",
+        "87 HRB · 0,5 kpm · Recocido (ferrita + perlita) · Fractura frágil"
+      ],
+      answer: 1,
+      explanation: "La probeta 1 (izquierda) presenta fractura plana y brillante sin deformación plástica (<strong>frágil</strong>), por lo que corresponde al <strong>temple</strong> (martensita): dureza alta <strong>57 HRC</strong> y resiliencia mínima <strong>0,5 kpm</strong>. La probeta 2 (derecha, mate y deformada) es el recocido (87 HRB, 7,1 kpm).",
+      optExpl: [
+        "Falsa: 87 HRB y 7,1 kpm corresponden a un acero blando y tenaz (recocido), no al temple.",
+        "Correcta: máxima dureza (57 HRC) + mínima energía (0,5 kpm) + fractura plana brillante (frágil).",
+        "Falsa: la ferrita + perlita no alcanza 57 HRC.",
+        "Falsa: un acero recocido absorbe 7,1 kpm y rompe de forma dúctil, como la probeta 2."
+      ],
+      trap: "Correlación fija de laboratorio: <strong>plana/brillante → HRC alto + kpm bajo (temple)</strong>; <strong>fibrosa/deformada → HRB + kpm alto (recocido)</strong>.",
+      tags: ["Charpy", "HRC", "HRB", "temple", "recocido"]
+    },
+
+    // ------------------ P3: METALOGRAFÍA (16 preguntas) ----------------------
+    {
+      id: "prac-2026q1-vf1", topic: "p_3", type: "vf", examId: "2025-26-q1-f", year: 2026, official: true,
+      source: "Final 2025–26 Q1 (08/01/2026) · Prácticas Metalografía V/F 1",
+      text: "En la micrografía del acero eutectoide sometido a globulización (G) se veían glóbulos aislados y redondeados. Se trata de partículas de $\\text{Fe}_3\\text{C}$ dentro de una matriz continua y blanda de ferrita.",
+      answer: true,
+      explanation: "<strong>Verdadera.</strong> El recocido de globulización o esferoidización transforma las láminas de cementita ($\\text{Fe}_3\\text{C}$) de la perlita en partículas redondeadas (glóbulos) dispersas dentro de una matriz continua de ferrita, maximizando la ductilidad y maquinabilidad.",
+      trap: "No inviertas las fases: los glóbulos duros son <strong>cementita ($\\text{Fe}_3\\text{C}$)</strong>; la matriz continua y blanda es <strong>ferrita ($\\alpha$)</strong>.",
+      tags: ["globulización", "esferoidita", "cementita", "ferrita"]
+    },
+    {
+      id: "prac-2026q1-vf2", topic: "p_3", type: "vf", examId: "2025-26-q1-f", year: 2026, official: true,
+      source: "Final 2025–26 Q1 (08/01/2026) · Prácticas Metalografía V/F 2",
+      text: "En la práctica se observó una probeta de fundición gris laminar (FGL) de matriz perlítica. Un tratamiento térmico de grafitización prolongado de esta muestra permitiría evolucionar hacia una matriz completamente ferrítica, lo que aumentaría su ductilidad.",
+      answer: true,
+      explanation: "<strong>Verdadera.</strong> Mantener la FGL a alta temperatura (grafitización) descompone la cementita de la perlita ($\\text{Fe}_3\\text{C} \\to 3\\text{Fe}(\\alpha) + \\text{C}(\\text{grafito})$). El carbono migra a las láminas existentes y la matriz evoluciona a ferrita, más blanda y dúctil.",
+      trap: "La matriz perlítica da mayor resistencia y dureza a la fundición; al grafitizarla hacia ferrita, gana ductilidad y maquinabilidad.",
+      tags: ["fundición gris", "grafitización", "ferrita", "perlita"]
+    },
+    {
+      id: "prac-2026q1-vf3", topic: "p_3", type: "vf", examId: "2025-26-q1-f", year: 2026, official: true,
+      source: "Final 2025–26 Q1 (08/01/2026) · Prácticas Metalografía V/F 3",
+      text: "En la probeta de fundición gris laminar (FGL), el grafito se observaba como partículas alargadas que crean ángulos agudos, reduciendo la concentración de tensiones en la matriz metálica circundante.",
+      answer: false,
+      explanation: "<strong>Falsa.</strong> Las láminas alargadas de grafito con extremos agudos actúan como <strong>microentallas o concentradores severos de tensiones</strong> (no reducen la concentración), razón por la cual la fundición gris es frágil a tracción.",
+      trap: "Para reducir la concentración de tensiones se necesita grafito en <strong>nódulos/esferoides</strong> (fundición dúctil nodular), no en láminas.",
+      tags: ["fundición gris", "concentración de tensiones", "láminas de grafito"]
+    },
+    {
+      id: "prac-2026q1-vf4", topic: "p_3", type: "vf", examId: "2025-26-q1-f", year: 2026, official: true,
+      source: "Final 2025–26 Q1 (08/01/2026) · Prácticas Metalografía V/F 4",
+      text: "La microestructura de «cesta de mimbre» o <em>basketweave</em> en la aleación Ti6Al4V, como la que se ve en la micrografía adjunta, es producto del enfriamiento controlado desde la región $\\beta$. Esta microestructura facilita la propagación de grietas por fatiga.",
+      img: "./img/prac_2026_01_ti6al4v.png",
+      imgCaption: "Micrografía de Ti6Al4V (escala 400 μm) con estructura Widmanstätten / basketweave.",
+      answer: false,
+      explanation: "<strong>Falsa.</strong> Aunque la primera frase es cierta (enfriamiento desde la región $\\beta$), la estructura laminar entrelazada (Widmanstätten / <em>basketweave</em>) <strong>dificulta la propagación de grietas por fatiga</strong> (obliga a la grieta a desviarse continuamente en las colonias), frente a la estructura bimodal que favorece la ductilidad.",
+      trap: "En Ti6Al4V: <strong>laminar / Widmanstätten → mejor resistencia a la propagación de fatiga y fluencia</strong>; <strong>bimodal → mejor ductilidad y conformabilidad</strong>.",
+      tags: ["Ti6Al4V", "Widmanstätten", "basketweave", "fatiga"]
+    },
+    {
+      id: "prac-2026q1-vf5", topic: "p_3", type: "vf", examId: "2025-26-q1-f", year: 2026, official: true,
+      source: "Final 2025–26 Q1 (08/01/2026) · Prácticas Metalografía V/F 5",
+      text: "Los aumentos a los que vemos una microestructura en un microscopio óptico se obtienen multiplicando los aumentos de la lente objetivo por los de la lente ocular.",
+      answer: true,
+      explanation: "<strong>Verdadera.</strong> El aumento total del microscopio óptico es el producto del aumento del objetivo por el del ocular ($M_{\\text{total}} = M_{\\text{objetivo}} \\times M_{\\text{ocular}}$).",
+      trap: "No sumes los aumentos: si el objetivo es $50\\times$ y el ocular es $10\\times$, el aumento total es $500\\times$ (no $60\\times$).",
+      tags: ["microscopio óptico", "aumentos", "objetivo", "ocular"]
+    },
+    {
+      id: "prac-2025q1-9", topic: "p_3", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P9",
+      text: "¿Cuál es la fase predominante en la microestructura de la fundición dúctil observada en la práctica?",
+      options: [
+        "Nódulos de grafito",
+        "Agujas de martensita",
+        "Láminas de fase $\\beta$",
+        "Ninguna de las anteriores"
+      ],
+      answer: 0,
+      explanation: "La plantilla oficial marca <strong>a) Nódulos de grafito</strong> como el rasgo característico identificativo de la fundición dúctil o nodular (FDN). <em>Nota técnica:</em> en fracción de volumen la matriz suele ser mayoritariamente ferrítica o perlítica, pero los nódulos de grafito son la única opción coherente entre las propuestas.",
+      optExpl: [
+        "Correcta (clave oficial): rasgo definitorio de la fundición dúctil nodular frente a las láminas de la gris.",
+        "Falsa: las agujas de martensita corresponden a un acero templado (o fundición endurecida), no a la FDN de prácticas.",
+        "Falsa: fase β en láminas no corresponde a las fundiciones Fe–C.",
+        "Falsa según la clave oficial del examen, que selecciona a)."
+      ],
+      trap: "Fundición gris → <strong>láminas</strong> de grafito; fundición dúctil/nodular → <strong>nódulos (esferas)</strong> de grafito.",
+      tags: ["fundición dúctil", "nódulos de grafito", "metalografía"]
+    },
+    {
+      id: "prac-2025q1-10", topic: "p_3", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P10",
+      text: "¿Qué caracteriza al acero martensítico observado con el microscopio óptico?",
+      options: [
+        "Placas de martensita orientadas en la misma dirección.",
+        "Estructura homogénea de ferrita y cementita.",
+        "Presencia de laminillas de perlita.",
+        "Zonas de austenita retenida visibles entre las placas de martensita."
+      ],
+      answer: 3,
+      explanation: "En un acero eutectoide o rico en carbono templado, la transformación $\\gamma \\to \\alpha'$ es adifusional y raramente se completa al 100 % a temperatura ambiente: al microscopio óptico se distinguen placas/agujas de martensita acicular con pequeñas zonas claras de <strong>austenita retenida</strong> entre ellas.",
+      optExpl: [
+        "Falsa: las placas/agujas de martensita forman ángulos distintos dentro de cada grano austenítico previo, no todas paralelas.",
+        "Falsa: ferrita + cementita homogénea no describe la martensita de temple.",
+        "Falsa: la perlita es laminar y se forma por enfriamiento lento/moderado (difusional).",
+        "Correcta (clave oficial): entre las placas de martensita quedan zonas de austenita retenida."
+      ],
+      trap: "La martensita acicular forma placas orientadas en <em>múltiples direcciones</em> (no paralelas) separadas por islotes claros de austenita retenida.",
+      tags: ["martensita", "austenita retenida", "microscopía óptica"]
+    },
+    {
+      id: "prac-2025q1-11", topic: "p_3", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P11",
+      text: "¿Qué caracteriza la estructura tipo «cesta de mimbre» o Widmanstätten en la aleación Ti6Al4V?",
+      options: [
+        "La formación de glóbulos de alfa dentro de la fase beta.",
+        "La disposición entrelazada de agujas de fase alfa en la matriz beta.",
+        "Las laminillas de alfa y beta dispuestas en paralelo.",
+        "La estructura homogénea de la fase alfa."
+      ],
+      answer: 1,
+      explanation: "La estructura <em>basketweave</em> («cesta de mimbre») o Widmanstätten en Ti6Al4V consiste en <strong>agujas o placas de fase $\\alpha$ entrelazadas</strong> (orientaciones cristalográficas múltiples) inmersas en una matriz de fase $\\beta$, obtenida al enfriar desde la región $\\beta$.",
+      optExpl: [
+        "Falsa: los glóbulos/nódulos de fase α corresponden a la microestructura equiaxial o bimodal.",
+        "Correcta: agujas entrelazadas de fase α dentro de la matriz β.",
+        "Falsa: el entrelazado en distintas direcciones es precisamente lo que crea el patrón de «cesta».",
+        "Falsa: Ti6Al4V es una aleación bifásica (α + β), no α pura homogénea."
+      ],
+      trap: "No confundas <strong>nódulos α</strong> (bimodal / equiaxial) con <strong>agujas α entrelazadas en β</strong> (Widmanstätten / cesta de mimbre).",
+      tags: ["Ti6Al4V", "Widmanstätten", "cesta de mimbre"]
+    },
+    {
+      id: "prac-2025q1-12", topic: "p_3", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P12",
+      text: "¿Por qué es importante la fase beta en la aleación Ti6Al4V?",
+      options: [
+        "Porque su estructura cúbica centrada en las caras FCC favorece la ductilidad.",
+        "Porque su estructura cúbica centrada en el cuerpo BCC favorece la ductilidad.",
+        "Porque mejora la resistencia a la corrosión.",
+        "Porque no tiene un rol significativo en las propiedades de la aleación."
+      ],
+      answer: 1,
+      explanation: "En el titanio, la fase $\\alpha$ es <strong>HCP</strong> (pocos sistemas de deslizamiento, menos dúctil) mientras que la fase $\\beta$ es <strong>BCC</strong> (más sistemas de deslizamiento), lo que mejora notablemente la ductilidad y conformabilidad en caliente de la aleación $\\alpha + \\beta$ Ti6Al4V.",
+      optExpl: [
+        "Falsa: la fase β del titanio NO es FCC, sino BCC.",
+        "Correcta: la fase β tiene estructura BCC, más dúctil y conformable que la fase α HCP.",
+        "Falsa: su papel mecánico principal en Ti6Al4V es aportar ductilidad/conformabilidad (la corrosión la aporta el film pasivo de TiO₂).",
+        "Falsa: al ser una aleación α + β, la fase β (estabilizada por V) es esencial."
+      ],
+      trap: "Ojo con el clásico distractor cristalo-alotropía: en Ti, <strong>$\\alpha$ = HCP</strong> y <strong>$\\beta$ = BCC</strong> (no FCC).",
+      tags: ["Ti6Al4V", "fase beta", "BCC", "ductilidad"]
+    },
+    {
+      id: "prac-2024q2-4", topic: "p_3", type: "mcq", examId: "2023-24-q2-f", year: 2024, official: true,
+      source: "Final 2023–24 Q2 (05/06/2024) · Prácticas P4",
+      text: "En relación a las diferentes técnicas de microscopía utilizadas para la caracterización microestructural, indica cuál es la respuesta correcta:",
+      options: [
+        "Una superficie de fractura se puede analizar tanto con lupa binocular como con microscopio óptico.",
+        "En un microscopio óptico se pueden observar probetas metalográficas hasta 10.000×.",
+        "Mediante microscopía óptica, en un acero eutectoide no se puede identificar claramente una estructura perlítica fina.",
+        "Todas son incorrectas."
+      ],
+      answer: 2,
+      explanation: "El microscopio óptico (MO) tiene una resolución limitada (~0,2–0,5 μm, aumentos útiles hasta ~1000–1500×). En un acero eutectoide normalizado, el espaciado interlaminar de la <strong>perlita fina</strong> cae por debajo o cerca de ese límite, por lo que no puede resolverse nítidamente con MO (requiere SEM).",
+      optExpl: [
+        "Falsa: el MO tiene muy poca profundidad de campo y requiere probetas planas y pulidas; las fracturas rugosas se ven con lupa binocular o SEM.",
+        "Falsa: el límite práctico del microscopio óptico está en ~1000–1500×, nunca 10.000×.",
+        "Correcta: la perlita fina no se resuelve con claridad al MO debido al límite de difracción de la luz visible.",
+        "Falsa: la opción c) es correcta."
+      ],
+      trap: "Límites clave: MO ~<strong>1000–1500×</strong> (superficies planas); lupa binocular para <strong>fracturas / macroestructuras</strong>; dislocaciones/vacantes requieren TEM/técnicas atómicas.",
+      tags: ["microscopía óptica", "perlita fina", "resolución", "lupa binocular"]
+    },
+    {
+      id: "prac-2025q1-8", topic: "p_3", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true, adapted: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P8",
+      text: "<p>Ordena la secuencia correcta de preparación de una probeta metalográfica:</p><p><strong>a)</strong> encastado (montaje) · <strong>b)</strong> ataque químico · <strong>c)</strong> selección y corte · <strong>d)</strong> pulido · <strong>e)</strong> desbaste</p>",
+      options: [
+        "c → a → d → e → b",
+        "c → e → a → d → b",
+        "c → a → e → d → b",
+        "c → a → e → b → d"
+      ],
+      answer: 2,
+      explanation: "Secuencia oficial: <strong>c → a → e → d → b</strong>. Selección y corte (c) → encastado/montaje en resina (a) → desbaste progresivo con papeles abrasivos (e) → pulido final a espejo con pasta de diamante/alúmina (d) → ataque químico para revelar bordes de grano y fases (b).",
+      optExpl: [
+        "Falsa: el desbaste grueso (e) siempre precede al pulido fino (d).",
+        "Falsa: en la secuencia oficial se encasta (a) antes de desbastar (e) para sujetar cómodamente la muestra.",
+        "Correcta: corte (c) → encastado (a) → desbaste (e) → pulido (d) → ataque químico (b).",
+        "Falsa: si pules después del ataque químico, borras el relieve/contraste revelado por el reactivo."
+      ],
+      trap: "Orden invariable: <strong>desbaste (rayas gruesas → finas) → pulido (espejo) → ataque químico (revelar)</strong>.",
+      tags: ["metalografía", "preparación de probetas", "ataque químico"]
+    },
+    {
+      id: "prac-2024q1-2", topic: "p_3", type: "mcq", examId: "2023-24-q1-f", year: 2024, official: true, adapted: true,
+      source: "Final 2023–24 Q1 (Enero 2024) · Prácticas P2",
+      text: "De estas 4 microestructuras, ¿cuál corresponde a una fundición de hierro gris?",
+      img: "./img/prac_2024_01_micros_abcd.png",
+      imgCaption: "Cuatro micrografías ópticas etiquetadas A, B, C y D.",
+      options: [
+        "A (glóbulos oscuros dispersos en matriz clara)",
+        "B (granos poligonales con maclas)",
+        "C (láminas oscuras de grafito en la matriz)",
+        "D (colonias de láminas paralelas alternadas)"
+      ],
+      answer: 2,
+      explanation: "La micrografía <strong>C</strong> corresponde a una <strong>fundición gris laminar</strong> (láminas negras de grafito). A es un acero globulizado/esferoidita (glóbulos de $\\text{Fe}_3\\text{C}$ en ferrita); B son granos FCC con maclas de recocido (ej. latón o acero inoxidable austenítico); D es perlita (láminas alternas de ferrita y cementita).",
+      optExpl: [
+        "Falsa: A muestra esferoidita (glóbulos de cementita en matriz ferrítica, escala 5 μm).",
+        "Falsa: B muestra granos equiaxiales con maclas de recocido (típicas de aleaciones FCC como latón/Cu).",
+        "Correcta: C muestra claramente las láminas oscuras y curvas de grafito características de la fundición gris.",
+        "Falsa: D muestra perlita laminar de un acero eutectoide, no grafito laminar."
+      ],
+      trap: "Reconoce a primera vista las 4 clásicas: <strong>globular = esferoidita (A)</strong>, <strong>bandas rectas dentro de granos = maclas FCC (B)</strong>, <strong>hojuelas negras gruesas = fundición gris (C)</strong>, <strong>huella dactilar = perlita (D)</strong>.",
+      tags: ["fundición gris", "micrografías", "esferoidita", "perlita", "maclas"]
+    },
+    {
+      id: "prac-2024q2-7", topic: "p_3", type: "mcq", examId: "2023-24-q2-f", year: 2024, official: true, adapted: true,
+      source: "Final 2023–24 Q2 (05/06/2024) · Prácticas P7",
+      text: "<p>Observa las micrografías A y B. ¿Qué afirmación identifica correctamente ambos materiales y si conviene aplicarles una cementación superficial?</p><div class='quiz-pair-grid'><figure class='quiz-figure'><img src='./finals/img/2023_2024_q2/fig2_prac7_micro_a.png' alt='Micrografía A perlita laminar' /><figcaption>Imagen A</figcaption></figure><figure class='quiz-figure'><img src='./finals/img/2023_2024_q2/fig3_prac7_micro_b.png' alt='Micrografía B fundición gris laminar' /><figcaption>Imagen B</figcaption></figure></div>",
+      options: [
+        "A: acero hipoeutectoide · B: fundición nodular · Sí conviene cementar ambas.",
+        "A: acero eutectoide (perlita) · B: fundición gris laminar (grafito en láminas sobre perlita) · No conviene cementar ninguna.",
+        "A: fundición blanca · B: acero austenítico · Solo conviene cementar B.",
+        "A: acero eutectoide (perlita) · B: fundición gris laminar · Sí conviene cementar A porque tiene menos del 0,8 %C."
+      ],
+      answer: 1,
+      explanation: "<strong>A</strong> es un <strong>acero eutectoide perlítico</strong> (obtenible por recocido total, recocido isotérmico o normalizado) y <strong>B</strong> es una <strong>fundición gris/laminar</strong> (grafito laminar en matriz perlítica). <strong>No se recomienda cementar ninguno</strong> porque la cementación se aplica a aceros de bajo carbono ($&lt; 0{,}2\\%\\text{C}$) para mantener el núcleo tenaz; ambos materiales superan ampliamente ese porcentaje.",
+      optExpl: [
+        "Falsa: B tiene grafito en láminas (no nódulos) y no se cementan aleaciones con alto %C.",
+        "Correcta: A = acero eutectoide perlítico; B = fundición gris laminar; cementación contraindicada en ambos.",
+        "Falsa: no corresponden a fundición blanca ni acero austenítico.",
+        "Falsa: un acero eutectoide (~0,77–0,8 %C) ya tiene demasiado carbono para cementarse (el núcleo quedaría frágil)."
+      ],
+      trap: "Límite típico de cementación: <strong>aceros de bajo carbono ($&lt; 0{,}2\\text{–}0{,}25\\,\\%\\text{C}$)</strong>.",
+      tags: ["acero eutectoide", "perlita", "fundición gris", "cementación"]
+    },
+    {
+      id: "prac-2023q2-3", topic: "p_3", type: "mcq", examId: "2022-23-q2-f", year: 2023, official: true, adapted: true,
+      source: "Final 2022–23 Q2 (12/06/2023) · Prácticas P3",
+      text: "En el cuadro de técnicas de caracterización de prácticas (<strong>microscopio óptico</strong>, <strong>lupa binocular</strong> o <strong>ninguna</strong> de las dos), ¿qué asociación es <strong>totalmente correcta</strong>?",
+      options: [
+        "Tamaño de grano → lupa binocular · Dislocaciones → microscopio óptico · Rugosidad superficial → ninguna.",
+        "Maclas y límites de grano → microscopio óptico · Superficie de fractura y rugosidad → lupa binocular · Dislocaciones y vacantes → ninguna.",
+        "Fases presentes → lupa binocular · Vacantes → microscopio óptico · Macroestructura deformada → ninguna.",
+        "Superficie de fractura → microscopio óptico · Límites de grano → lupa binocular · Poros → ninguna."
+      ],
+      answer: 1,
+      explanation: "Según la solución oficial: con <strong>microscopio óptico</strong> se observan tamaño de grano, maclas, fases, poros y límites de grano; con <strong>lupa binocular</strong>, superficies de fractura, macroestructura deformada en frío y rugosidad superficial; y con <strong>ninguna</strong> de las dos se observan defectos atómicos/lineales como <strong>dislocaciones o vacantes</strong>.",
+      optExpl: [
+        "Falsa: invierte lupa/MO y las dislocaciones no se ven al microscopio óptico.",
+        "Correcta: coincide exactamente con la tabla oficial del examen.",
+        "Falsa: las vacantes son defectos puntuales a escala atómica (no visibles al MO).",
+        "Falsa: las fracturas no se ven con MO (poca profundidad de campo) ni los límites de grano con lupa binocular."
+      ],
+      trap: "Defectos cristalinos de escala atómica (<strong>vacantes y dislocaciones</strong>) → <strong>ni MO ni lupa binocular</strong>.",
+      tags: ["microscopio óptico", "lupa binocular", "dislocaciones", "vacantes"]
+    },
+    {
+      id: "prac-2023q2-6", topic: "p_3", type: "mcq", examId: "2022-23-q2-f", year: 2023, official: true, adapted: true,
+      source: "Final 2022–23 Q2 (12/06/2023) · Prácticas P6",
+      text: "En esta unión por fricción de la aleación bifásica Ti–6Al–4V se distinguen una zona <strong>bimodal</strong> (izquierda) y otra <strong>laminar / Widmanstätten</strong> (derecha). ¿Cuál presenta mayor resistencia a la fatiga y cuál mejor ductilidad?",
+      img: "./finals/img/2022_2023_q2/fig8_micro_ti6al4v_soldadura.png",
+      imgCaption: "Soldadura por fricción en Ti–6Al–4V con detalles bimodal (izq.) y laminar/Widmanstätten (dcha.).",
+      options: [
+        "Mayor resistencia a la fatiga: bimodal · Mejor ductilidad: laminar/Widmanstätten.",
+        "Mayor resistencia a la fatiga: laminar/Widmanstätten · Mejor ductilidad: bimodal.",
+        "La laminar/Widmanstätten es mejor en ambas propiedades (fatiga y ductilidad).",
+        "La bimodal es mejor en ambas propiedades (fatiga y ductilidad)."
+      ],
+      answer: 1,
+      explanation: "Según la solución oficial: la microestructura <strong>laminar o Widmanstätten</strong> (agujas $\\alpha$ en matriz $\\beta$) presenta <strong>mayor resistencia a la propagación de fatiga</strong>, mientras que la microestructura <strong>bimodal</strong> (nódulos de fase $\\alpha$ equiaxial) ofrece <strong>mejor ductilidad y conformabilidad</strong>.",
+      optExpl: [
+        "Falsa: invierte las dos propiedades.",
+        "Correcta: laminar/Widmanstätten → mejor resistencia a la fatiga; bimodal → mejor ductilidad.",
+        "Falsa: existe compromiso microestructural entre fatiga y ductilidad.",
+        "Falsa: la bimodal destaca en ductilidad/conformabilidad, pero la laminar frena mejor la propagación de grietas."
+      ],
+      trap: "Recuerda la dualidad de Ti–6Al–4V: el <strong>Al estabiliza $\\alpha$ (HCP)</strong> y el <strong>V estabiliza $\\beta$ (BCC)</strong>; laminar = fatiga, bimodal = ductilidad.",
+      tags: ["Ti6Al4V", "soldadura por fricción", "bimodal", "Widmanstätten", "fatiga"]
+    },
+    {
+      id: "prac-2022q1-3", topic: "p_3", type: "mcq", examId: "2021-22-q1-f", year: 2022, official: true, adapted: true,
+      source: "Final 2021–22 Q1 (26/01/2022) · Prácticas P3",
+      text: "El titanio puro a temperatura ambiente adopta estructura cristalográfica ___ (fase ___), y a $882^\\circ\\text{C}$ transforma alotrópicamente a la fase ___ (estructura ___). Además, la micrografía adjunta corresponde a Ti–6Al–4V con microestructura ___.",
+      img: "./finals/img/2021_2022_q1/fig10_micro_ti6al4v.png",
+      imgCaption: "Micrografía óptica de Ti–6Al–4V (escala 100 μm).",
+      options: [
+        "BCC (α) → a 882 °C → FCC (β) · bimodal.",
+        "HCP (α) → a 882 °C → BCC (β) · laminar o Widmanstätten («cesta de mimbre»).",
+        "FCC (α) → a 882 °C → HCP (β) · laminar o Widmanstätten.",
+        "HCP (β) → a 882 °C → BCC (α) · equiaxial."
+      ],
+      answer: 1,
+      explanation: "El titanio puro a temperatura ambiente es <strong>HCP (fase $\\alpha$)</strong> y a $882^\\circ\\text{C}$ experimenta una transformación alotrópica a <strong>BCC (fase $\\beta$)</strong>. La micrografía muestra colonias entrelazadas de placas/agujas de $\\alpha$ en matriz $\\beta$: microestructura <strong>laminar / Widmanstätten</strong> (cesta de mimbre).",
+      optExpl: [
+        "Falsa: Ti α no es BCC ni Ti β es FCC, y la micrografía no es bimodal.",
+        "Correcta: α (HCP) → β (BCC) a 882 °C y micrografía Widmanstätten / cesta de mimbre.",
+        "Falsa: el titanio no presenta fase FCC en condiciones estándar.",
+        "Falsa: invierte los nombres α y β, y la foto muestra agujas entrelazadas (no granos equiaxiales)."
+      ],
+      trap: "Dato clave de examen: temperatura de transición alotrópica del titanio puro = <strong>$882^\\circ\\text{C}$</strong> ($\\alpha$ HCP $\\leftrightarrow$ $\\beta$ BCC).",
+      tags: ["titanio", "alotropía", "882 °C", "HCP", "BCC", "Widmanstätten"]
+    },
+
+    // ------------ P4: COMPOSITES Y FLEXIÓN (8 preguntas) ---------------------
+    {
+      id: "prac-2025q1-3", topic: "p_4", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P3",
+      text: "<p>¿Qué afirmaciones son ciertas respecto al ensayo de flexión a 3 puntos?</p><ol style='list-style-type:upper-roman;'><li>Inicialmente no hay tensiones de cizalladura.</li><li>Permite la caracterización mecánica de materiales frágiles.</li><li>La fractura se inicia en el lado opuesto de aplicación de la carga.</li></ol>",
+      options: ["I y II", "II y III", "I y III", "Todas son ciertas"],
+      answer: 3,
+      explanation: "La plantilla oficial marca <strong>d) Todas son ciertas</strong>. El ensayo de flexión a 3 puntos evita las mordazas de tracción (ideal para materiales frágiles como cerámicas y composites) y la tracción máxima se produce en la cara inferior, opuesta al punzón de carga. <em>Matiz físico:</em> en flexión a 3 puntos sí existe esfuerzo cortante en los tramos laterales ($V = F/2$), aunque la clave oficial da por buena I).",
+      optExpl: [
+        "Falsa: la afirmación III también es correcta (la cara inferior soporta la máxima tracción).",
+        "Falsa según la clave oficial del examen, aunque físicamente I) es matizable (sí hay cortante lateral en 3 puntos).",
+        "Falsa: la afirmación II es cierta (se usa precisamente para cerámicas y composites frágiles).",
+        "Correcta (clave oficial): I, II y III aparecen marcadas como verdaderas en el solucionario."
+      ],
+      trap: "En la pregunta literal del examen ETSEIB la clave oficial es <strong>d) Todas son ciertas</strong>; recuerda no obstante que en <em>flexión a 4 puntos</em> el cortante sí es estrictamente nulo en el tramo central.",
+      tags: ["flexión 3 puntos", "composites", "materiales frágiles"]
+    },
+    {
+      id: "prac-2024q2-5", topic: "p_4", type: "mcq", examId: "2023-24-q2-f", year: 2024, official: true,
+      source: "Final 2023–24 Q2 (05/06/2024) · Prácticas P5",
+      text: "La fractura por delaminación de los compuestos poliméricos reforzados con fibras ensayados a flexión a 4 puntos ocurre por:",
+      options: [
+        "Tensiones de compresión y tracción.",
+        "Esfuerzos de cizalladura y tracción.",
+        "Tensiones de cizalladura.",
+        "Esfuerzos de tracción."
+      ],
+      answer: 1,
+      explanation: "Según la clave oficial, la delaminación en flexión a 4 puntos se produce por la acción combinada de <strong>esfuerzos de cizalladura (interlaminar) y tracción</strong>.",
+      optExpl: [
+        "Falsa: aunque en la probeta hay compresión arriba y tracción abajo, la delaminación está asociada al cortante interlaminar junto con tracción.",
+        "Correcta (clave oficial): esfuerzos de cizalladura y tracción.",
+        "Falsa según la clave oficial: se combina con tracción.",
+        "Falsa: la tracción sola tiende a romper fibras, no a separar láminas interfaciales."
+      ],
+      trap: "En la zona comprendida entre los apoyos exteriores y los punzones interiores de la flexión a 4 puntos sí existe cortante interlaminar que provoca la delaminación.",
+      tags: ["delaminación", "composites", "flexión 4 puntos", "cizalladura"]
+    },
+    {
+      id: "prac-2026q1-c1", topic: "p_4", type: "mcq", examId: "2025-26-q1-f", year: 2026, official: true, adapted: true,
+      source: "Final 2025–26 Q1 (08/01/2026) · Prácticas Composites P1",
+      text: "En el ensayo de flexión a 4 puntos (carga aplicada hacia abajo desde la cara superior), ¿qué esfuerzos actúan sobre las superficies superior e inferior de la probeta?",
+      options: [
+        "Superior: tracción · Inferior: compresión.",
+        "Superior: compresión · Inferior: tracción.",
+        "Ambas superficies están sometidas únicamente a tracción.",
+        "Ambas superficies están sometidas únicamente a cizalladura pura."
+      ],
+      answer: 1,
+      explanation: "Al flexionar la probeta hacia abajo, las fibras de la <strong>superficie superior se acortan (compresión)</strong> y las fibras de la <strong>superficie inferior se alargan (tracción)</strong>, pasando por un eje neutro con tensión normal nula.",
+      optExpl: [
+        "Falsa: invierte la compresión y la tracción respecto al sentido descendente de la carga.",
+        "Correcta: superficie superior a compresión e inferior a tracción.",
+        "Falsa: una viga flectada siempre presenta una cara comprimida y la opuesta traccionada.",
+        "Falsa: las tensiones normales máximas de flexión se dan precisamente en las caras superior e inferior."
+      ],
+      trap: "Por eso la grieta en materiales frágiles (cerámicos o composites) suele iniciarse en la <strong>superficie inferior (tracción)</strong>.",
+      tags: ["flexión 4 puntos", "tracción", "compresión", "composites"]
+    },
+    {
+      id: "prac-2026q1-c2", topic: "p_4", type: "mcq", examId: "2025-26-q1-f", year: 2026, official: true, adapted: true,
+      source: "Final 2025–26 Q1 (08/01/2026) · Prácticas Composites P2",
+      text: "¿Qué parámetros (y en qué unidades) se representan en este gráfico obtenido tras tratar los datos del ensayo de flexión a 4 puntos de un material compuesto?",
+      img: "./img/prac_2026_01_composite_curva.png",
+      imgCaption: "Curva resultante de un ensayo de flexión a 4 puntos sobre composite (eje X: 0 a 0,035; eje Y: 0 a 800).",
+      options: [
+        "Eje X: flecha (mm) · Eje Y: fuerza (N).",
+        "Eje X: deformación (adimensional) · Eje Y: esfuerzo / tensión (MPa).",
+        "Eje X: deformación (%) · Eje Y: módulo de flexión (GPa).",
+        "Eje X: tiempo (s) · Eje Y: esfuerzo (kN)."
+      ],
+      answer: 1,
+      explanation: "Tras transformar la curva bruta fuerza–flecha con la geometría de la probeta ($b, h, L$), el gráfico tratado representa el <strong>esfuerzo/tensión en MPa en el eje Y</strong> (valores hasta ~725 MPa) frente a la <strong>deformación unitaria adimensional en el eje X</strong> (0 a 0,035).",
+      optExpl: [
+        "Falsa: fuerza (N) y flecha (mm) son los datos brutos del equipo; una flecha máxima de 0,03 mm no encaja con la rotura de un composite.",
+        "Correcta: eje X = deformación (adimensional) y eje Y = esfuerzo (MPa).",
+        "Falsa: el módulo de flexión es la pendiente, no la ordenada de la curva.",
+        "Falsa: kN no es unidad de esfuerzo y 0,035 no es una escala de tiempo habitual."
+      ],
+      trap: "Fíjate siempre en el orden de magnitud: <strong>0–0,035 → deformación unitaria (adimensional)</strong>; <strong>0–730 → tensión en MPa</strong>.",
+      tags: ["flexión 4 puntos", "composites", "esfuerzo", "deformación"]
+    },
+    {
+      id: "prac-2025q1-2", topic: "p_4", type: "mcq", examId: "2024-25-q1-f", year: 2025, official: true, adapted: true,
+      source: "Final 2024–25 Q1 (23/01/2025) · Prácticas P2",
+      text: "¿Qué dos parámetros brutos proporciona directamente el equipo en el ensayo de flexión a 3 puntos?",
+      options: [
+        "El módulo de Young (GPa) y la resiliencia (kpm).",
+        "La fuerza (N) y la flecha o deflexión (mm).",
+        "La tensión (MPa) y la deformación unitaria (adimensional).",
+        "La dureza superficial (HRC) y el desplazamiento lateral."
+      ],
+      answer: 1,
+      explanation: "El equipo de ensayo registra directamente la <strong>fuerza aplicada</strong> (célula de carga) y la <strong>flecha o deflexión</strong> (desplazamiento vertical). La tensión $\\sigma_f$, la deformación $\\varepsilon$ y el módulo $E_f$ se calculan después a partir de $L, b, h$.",
+      optExpl: [
+        "Falsa: ni el módulo se lee directamente sin calcular ni la resiliencia pertenece a flexión.",
+        "Correcta: el equipo mide fuerza y flecha/deflexión.",
+        "Falsa: tensión y deformación se obtienen posteriormente aplicando las fórmulas con L, b y h.",
+        "Falsa: la dureza se mide en el durómetro Rockwell."
+      ],
+      trap: "Distingue entre <strong>datos brutos del equipo (fuerza, flecha)</strong> y <strong>magnitudes calculadas ($\\sigma_f$, $\\varepsilon$, $E_f$)</strong>.",
+      tags: ["flexión 3 puntos", "fuerza", "flecha", "composites"]
+    },
+    {
+      id: "prac-2024q2-3", topic: "p_4", type: "mcq", examId: "2023-24-q2-f", year: 2024, official: true, adapted: true,
+      source: "Final 2023–24 Q2 (05/06/2024) · Prácticas P3",
+      text: "<p>Calcula el módulo a flexión $E_f$ de un material compuesto ($L = 45\\text{ mm}$, $b = 15\\text{ mm}$, $h = 2\\text{ mm}$) usando los puntos de deformación $\\varepsilon = 0{,}0005$ ($s_1 = 0{,}108\\text{ mm}$, $F_1 = 20{,}5\\text{ N}$) y $\\varepsilon = 0{,}0025$ ($s_2 = 0{,}538\\text{ mm}$, $F_2 = 122{,}8\\text{ N}$):</p>$$E_f = \\frac{0{,}21\\,L^3}{b\\,h^3}\\left(\\frac{\\Delta F}{\\Delta s}\\right)$$",
+      options: [
+        "12,6 GPa",
+        "28,4 GPa",
+        "37,95 GPa",
+        "75,9 GPa"
+      ],
+      answer: 2,
+      explanation: "Sustituyendo los valores en la fórmula (con $L = 45\\text{ mm}$ luz entre apoyos, no la longitud de la probeta de 60 mm): $$E_f = \\frac{0{,}21 \\cdot 45^3}{15 \\cdot 2^3} \\cdot \\frac{122{,}8 - 20{,}5}{0{,}538 - 0{,}108} = 159{,}47 \\cdot 237{,}91 \\approx 37\\,939\\text{ MPa} \\approx 37{,}95\\text{ GPa}$$ (la solución oficial sin redondeos intermedios da $37{,}95\\text{ GPa}$).",
+      optExpl: [
+        "Falsa: resultado erróneo por confundir L o h.",
+        "Falsa: no coincide con el cociente ΔF/Δs entre ε = 0,0005 y ε = 0,0025.",
+        "Correcta: 37,95 GPa (37 949,7 MPa en la solución oficial).",
+        "Falsa: valor duplicado (error habitual al usar h² en vez de h³ o dividir mal Δs)."
+      ],
+      trap: "¡Cuidado con <strong>$L$</strong>! Usa la <strong>distancia entre apoyos ($45\\text{ mm}$)</strong>, nunca la longitud total de la probeta ($60\\text{ mm}$) ni la de sujeción ($15\\text{ mm}$).",
+      tags: ["composites", "módulo a flexión", "cálculo", "flexión 4 puntos"]
+    },
+    {
+      id: "prac-2023q2-7", topic: "p_4", type: "mcq", examId: "2022-23-q2-f", year: 2023, official: true, adapted: true,
+      source: "Final 2022–23 Q2 (12/06/2023) · Prácticas P7",
+      text: "<p>Determina la tensión a flexión $\\sigma_f$ de un composite de longitud $60\\text{ mm}$, ancho $b = 15\\text{ mm}$, espesor $h = 2\\text{ mm}$, distancia entre apoyos $L = 45\\text{ mm}$, longitud de sujeción $15\\text{ mm}$ y fuerza $F = 570\\text{ N}$:</p>$$\\sigma_f = \\frac{F \\cdot L}{b \\cdot h^2}$$",
+      options: [
+        "285,0 MPa",
+        "427,5 MPa",
+        "570,0 MPa",
+        "855,0 MPa"
+      ],
+      answer: 1,
+      explanation: "Tomando $L = 45\\text{ mm}$ (distancia entre apoyos): $$\\sigma_f = \\frac{570 \\cdot 45}{15 \\cdot 2^2} = \\frac{25\\,650}{60} = 427{,}5\\text{ MPa}$$",
+      optExpl: [
+        "Falsa: correspondería a usar erróneamente $L = 30\\text{ mm}$ en vez de la luz de $45\\text{ mm}$.",
+        "Correcta: $570 \\times 45 / (15 \\times 4) = 427{,}5\\text{ MPa}$.",
+        "Falsa: sale de usar erróneamente la longitud total $60\\text{ mm}$ en vez de la luz $L = 45\\text{ mm}$.",
+        "Falsa: resultado del doble (olvidando elevar el espesor $h = 2\\text{ mm}$ al cuadrado)."
+      ],
+      trap: "Los dos errores clásicos de examen aquí son: meter <strong>$60\\text{ mm}$</strong> (longitud total) en vez de $L = 45\\text{ mm}$, y olvidar el cuadrado en <strong>$h^2$</strong>.",
+      tags: ["composites", "tensión a flexión", "cálculo"]
+    },
+    {
+      id: "prac-2023reav-1", topic: "p_4", type: "mcq", examId: "2022-23-q2-r", year: 2023, official: true, adapted: true,
+      source: "Revaluación 2022–23 Q2 (30/06/2023) · Prácticas P1",
+      text: "<p>A partir de un ensayo de flexión de un compuesto polimérico ($L = 45\\text{ mm}$, $b = 15\\text{ mm}$, $h = 2\\text{ mm}$; en $\\varepsilon = 0{,}0005$: $s = 0{,}11\\text{ mm}$, $F = 20{,}8\\text{ N}$; en $\\varepsilon = 0{,}0025$: $s = 0{,}54\\text{ mm}$, $F = 123{,}6\\text{ N}$), calcula el módulo de flexión:</p>$$E_f = \\frac{0{,}21\\,L^3}{b\\,h^3}\\left(\\frac{\\Delta F}{\\Delta s}\\right)$$",
+      options: [
+        "19,1 GPa",
+        "38,1 GPa",
+        "50,8 GPa",
+        "90,4 GPa"
+      ],
+      answer: 1,
+      explanation: "Aplicando la expresión en el rango elástico ($\\varepsilon \\in [0{,}0005,\\;0{,}0025]$): $$E_f = \\frac{0{,}21 \\cdot 45^3}{15 \\cdot 2^3} \\cdot \\frac{123{,}6 - 20{,}8}{0{,}54 - 0{,}11} = 159{,}46875 \\cdot \\frac{102{,}8}{0{,}43} = 38\\,124\\text{ MPa} \\approx 38{,}1\\text{ GPa}$$",
+      optExpl: [
+        "Falsa: equivale aproximadamente a la mitad del valor real.",
+        "Correcta: 38 124 MPa ≈ 38,1 GPa (coincide con la solución oficial).",
+        "Falsa: valor sobrestimado (no coincide con la pendiente elástica $\\Delta F/\\Delta s$ entre $\\varepsilon = 0{,}0005$ y $0{,}0025$).",
+        "Falsa: sale al usar la longitud total 60 mm en $L^3$ en vez de la luz 45 mm."
+      ],
+      trap: "No incluyas el punto plástico final ($s = 2{,}7\\text{ mm}$, $\\varepsilon = 0{,}0125$): el módulo elástico de flexión $E_f$ se evalúa siempre entre <strong>$\\varepsilon = 0{,}0005$ y $\\varepsilon = 0{,}0025$</strong>.",
+      tags: ["composites", "módulo a flexión", "rango elástico", "cálculo"]
     }
   ];
 
@@ -3840,8 +4832,11 @@
   }
 
   function matchesTopic(q, topicId) {
-    if (topicId === "all") return true;
-    if (topicId === "t5") return TOPICS[q.topic] && TOPICS[q.topic].parent === "t5";
+    var meta = TOPICS[q.topic];
+    var isPrac = meta && meta.parent === "practicas";
+    if (topicId === "all") return !isPrac;
+    if (topicId === "practicas") return isPrac;
+    if (topicId === "t5") return meta && meta.parent === "t5";
     return q.topic === topicId;
   }
 
@@ -3893,16 +4888,17 @@
   // RENDERIZADO DE CABECERA, FILTROS Y TABLA DE FUENTES
   // =========================================================================
   function renderHeroPills() {
-    var total = QUESTIONS.length;
+    var pracCount = QUESTIONS.filter(function (q) { return TOPICS[q.topic] && TOPICS[q.topic].parent === "practicas"; }).length;
+    var theoryCount = QUESTIONS.length - pracCount;
     var mcq = QUESTIONS.filter(function (q) { return q.type === "mcq"; }).length;
-    var vf = total - mcq;
+    var vf = QUESTIONS.length - mcq;
     var off = QUESTIONS.filter(function (q) { return q.official; }).length;
     var el = document.getElementById("hero-summary-pills");
     el.innerHTML =
-      '<span class="hero-pill">' + total + ' preguntas totales</span>' +
+      '<span class="hero-pill">' + theoryCount + ' teoría T4–T6 · ' + pracCount + ' prácticas</span>' +
       '<span class="hero-pill">' + mcq + ' opción múltiple · ' + vf + ' V/F</span>' +
       '<span class="hero-pill">' + off + ' con clave oficial</span>' +
-      '<span class="hero-pill">' + EXAMS_META.length + ' convocatorias (2013–2025)</span>';
+      '<span class="hero-pill">' + EXAMS_META.length + ' convocatorias (2013–2026)</span>';
   }
 
   function renderFilters() {
@@ -3910,11 +4906,13 @@
     topicGrid.innerHTML = MAIN_TOPIC_CARDS.map(function (c) {
       var n = getFilteredPool(c.id).length;
       var active = !state.reviewMode && (
-        state.topic === c.id || (c.id === "t5" && state.topic.indexOf("t5_") === 0)
+        state.topic === c.id ||
+        (c.id === "t5" && state.topic.indexOf("t5_") === 0) ||
+        (c.id === "practicas" && state.topic.indexOf("p_") === 0)
       );
       return (
         '<button type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" ' +
-        'class="topic-btn' + (active ? " is-active" : "") + '" data-topic="' + c.id + '">' +
+        'class="topic-btn' + (c.isPracticas ? " is-practicas" : "") + (active ? " is-active" : "") + '" data-topic="' + c.id + '">' +
         '<div>' +
           '<div class="tb-kicker">' + c.kicker + '</div>' +
           '<div class="tb-title">' + c.title + '</div>' +
@@ -3955,6 +4953,37 @@
         startRound();
       });
     });
+
+    var pracStrip = document.getElementById("practicas-filters");
+    if (pracStrip) {
+      pracStrip.innerHTML =
+        '<span class="subtopic-strip-label">Bloques Prácticas:</span>' +
+        PRAC_CHIPS.map(function (ch) {
+          var n = getFilteredPool(ch.id).length;
+          var active = !state.reviewMode && state.topic === ch.id;
+          return (
+            '<button type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" ' +
+            'class="sub-chip is-prac' + (active ? " is-active" : "") + '" data-topic="' + ch.id + '">' +
+            '<span>' + ch.label + '</span>' +
+            '<span class="chip-n">(' + n + ')</span>' +
+            '</button>'
+          );
+        }).join("");
+
+      pracStrip.querySelectorAll(".sub-chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.reviewMode = false;
+          state.topic = btn.getAttribute("data-topic");
+          startRound();
+        });
+      });
+    }
+
+    var shell = document.querySelector(".quiz-shell");
+    if (shell) {
+      var inPrac = !state.reviewMode && (state.topic === "practicas" || state.topic.indexOf("p_") === 0);
+      shell.classList.toggle("is-practicas", inPrac);
+    }
 
     // Actualizar enlaces del sidebar
     document.querySelectorAll("[data-jump-topic]").forEach(function (a) {
@@ -4004,12 +5033,24 @@
 
   function renderSourcesTable() {
     var tbody = document.querySelector("#sources-table tbody");
-    var counts = {};
+    var tfoot = document.querySelector("#sources-table tfoot");
+    var theoryCounts = {};
+    var pracCounts = {};
+    var totalTheory = 0;
+    var totalPrac = 0;
     QUESTIONS.forEach(function (q) {
-      counts[q.examId] = (counts[q.examId] || 0) + 1;
+      var isPrac = TOPICS[q.topic] && TOPICS[q.topic].parent === "practicas";
+      if (isPrac) {
+        pracCounts[q.examId] = (pracCounts[q.examId] || 0) + 1;
+        totalPrac += 1;
+      } else {
+        theoryCounts[q.examId] = (theoryCounts[q.examId] || 0) + 1;
+        totalTheory += 1;
+      }
     });
     tbody.innerHTML = EXAMS_META.map(function (ex) {
-      var n = counts[ex.id] || 0;
+      var nt = theoryCounts[ex.id] || 0;
+      var np = pracCounts[ex.id] || 0;
       var badge = ex.official
         ? '<span class="pill pill-green">Clave oficial</span>'
         : '<span class="pill pill-amber">Verificada con apuntes</span>';
@@ -4017,11 +5058,21 @@
         "<tr>" +
           "<td><strong>" + ex.label + "</strong></td>" +
           "<td>" + ex.type + "</td>" +
-          '<td class="num">' + n + "</td>" +
+          '<td class="num">' + nt + "</td>" +
+          '<td class="num">' + (np > 0 ? "<strong>" + np + "</strong>" : "0") + "</td>" +
           "<td>" + badge + "</td>" +
         "</tr>"
       );
     }).join("");
+    if (tfoot) {
+      tfoot.innerHTML =
+        '<tr>' +
+          '<td colspan="2"><strong>Total del repositorio</strong></td>' +
+          '<td class="num"><strong>' + totalTheory + '</strong></td>' +
+          '<td class="num"><strong>' + totalPrac + '</strong></td>' +
+          '<td>' + (totalTheory + totalPrac) + ' preguntas únicas</td>' +
+        '</tr>';
+    }
   }
 
   // =========================================================================
@@ -4066,7 +5117,7 @@
       card.innerHTML =
         '<div class="empty-state">' +
           "<p><strong>No hay preguntas para esta combinación de filtros.</strong></p>" +
-          "<p>Prueba a cambiar el formato (Test + V/F) o el origen (Todas 2013–2025).</p>" +
+          "<p>Prueba a cambiar el formato (Test + V/F) o el origen (Todas 2013–2026).</p>" +
           '<button type="button" class="btn-primary" id="btn-empty-reset">Ver todos los temas</button>' +
         "</div>";
       document.getElementById("btn-empty-reset").addEventListener("click", function () {
@@ -4095,13 +5146,15 @@
     var ansRecord = state.answers[q.id] || null;
     var isAnswered = ansRecord !== null;
 
+    var isPracQ = meta && meta.parent === "practicas";
     var badgesHtml =
       (state.reviewMode ? '<span class="q-badge q-badge-review">Repaso de fallos</span>' : "") +
-      '<span class="q-badge q-badge-topic">' + meta.label + "</span>" +
+      '<span class="q-badge ' + (isPracQ ? "q-badge-prac" : "q-badge-topic") + '">' + meta.label + "</span>" +
       '<span class="q-badge">' + (q.type === "vf" ? "V / F" : "Opción múltiple") + "</span>" +
       '<span class="q-badge ' + (q.official ? "q-badge-official" : "q-badge-notes") + '">' +
         (q.official ? "Clave oficial" : "Verificada con apuntes") +
       "</span>" +
+      (q.adapted ? '<span class="q-badge q-badge-adapted" title="Pregunta de respuesta corta o tabla oficial adaptada a formato tipo test">Adaptada</span>' : "") +
       (q.mixed ? '<span class="q-badge" title="Combina T4–T6 con T1/T2/T3">Mixta</span>' : "");
 
     var imgHtml = "";
@@ -4201,7 +5254,7 @@
             (q.trap ? '<div class="trap-box"><strong>Ojo:</strong> ' + q.trap + "</div>" : "") +
             '<div class="source-meta">' +
               "<span><strong>Fuente:</strong> " + q.source + "</span>" +
-              "<span><strong>Base de la respuesta:</strong> " + (q.official ? "Clave oficial del examen (UPCommons / portal)." : "Verificada con los apuntes oficiales ETSEIB (sin solucionario publicado en UPCommons).") + "</span>" +
+              "<span><strong>Base de la respuesta:</strong> " + (q.adapted ? "Adaptada a tipo test a partir de la solución oficial del examen (UPCommons / portal)." : (q.official ? "Clave oficial del examen (UPCommons / portal)." : "Verificada con los apuntes oficiales ETSEIB (sin solucionario publicado en UPCommons).")) + "</span>" +
             "</div>" +
             tagsHtml +
           "</div>" +
@@ -4415,7 +5468,13 @@
     var list = state.deck.length > 0 ? state.deck : getFilteredPool();
     var titleTxt = state.reviewMode
       ? "Repaso de fallos guardados"
-      : (state.topic === "all" ? "Temas 4 a 6 completos" : (state.topic === "t5" ? "Tema 5 completo (5.1–5.5)" : (TOPICS[state.topic] ? TOPICS[state.topic].label : state.topic)));
+      : (state.topic === "all"
+          ? "Temas 4 a 6 completos (sin prácticas)"
+          : (state.topic === "practicas"
+              ? "Prácticas de laboratorio (P1–P4)"
+              : (state.topic === "t5"
+                  ? "Tema 5 completo (5.1–5.5)"
+                  : (TOPICS[state.topic] ? TOPICS[state.topic].label : state.topic))));
 
     var qsHtml = list.map(function (q, i) {
       var opts = q.type === "vf"
@@ -4424,7 +5483,7 @@
       var img = q.img ? '<div class="print-figure"><img src="' + q.img + '" alt="" /></div>' : "";
       return (
         '<div class="print-q">' +
-          '<div class="print-q-meta">P' + (i + 1) + " · " + TOPICS[q.topic].short + " · " + q.source + (q.official ? " · [Clave oficial]" : " · [Verif. apuntes]") + "</div>" +
+          '<div class="print-q-meta">P' + (i + 1) + " · " + TOPICS[q.topic].short + " · " + q.source + (q.official ? " · [Clave oficial]" : " · [Verif. apuntes]") + (q.adapted ? " · [Adaptada]" : "") + "</div>" +
           "<div>" + q.text + "</div>" +
           img +
           opts +
