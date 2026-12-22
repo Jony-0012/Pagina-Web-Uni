@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cas curt 4 · Gràfics multivari i estudis R&amp;R (EINESCAT) | TEQ · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <link rel="stylesheet" href="../../../assets/quiz_interactivo.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+  <script defer src="../../../assets/quiz_interactivo.js"></script>
+</head>
+<body data-asignatura="teq">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TEQ · Cas curt 4</span>
+      <h2>Gràfics multivari<br/>i estudis R&amp;R</h2>
+      <p>EINESCAT · Gage R&amp;R creuat (22 peces × 4 operaris × 3 mesures)</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#context">Context i fitxers del cas</a></li>
+      <li><a href="#minitab-guia">Guia ràpida a Minitab</a></li>
+      <li><a href="#cas-rr">Qüestionari interactiu (Q1–Q6)</a></li>
+      <li><a href="#resum-clau">Conclusions globals del cas</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper" data-quiz-id="teq_cas_curt_4_rr_multivari">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TEQ · Cas curt 4 · Interactiu</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+          <span class="badge badge-green">Solució oficial verificada</span>
+        </div>
+        <h1>Gràfics multivari i estudis R&amp;R — Cargols (EINESCAT)</h1>
+        <p class="doc-subtitle">Avalua la fiabilitat del sistema de mesura de la longitud dels cargols de les claus angleses amb <code>Cas_RR.xlsx</code> i comprova si compleix la normativa interna del $20\%$ de tolerància.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">Principi de Pareto (multi-vari)</span>
+          <span class="hero-pill">Gage R&amp;R creuat (ANOVA)</span>
+          <span class="hero-pill">Repetibilitat vs Reproducibilitat</span>
+          <span class="hero-pill">% Contribució i % Tolerància</span>
+        </div>
+      </header>
+
+      <section id="context">
+        <h2 class="sec-title"><span class="sec-num">0</span> Context industrial i fitxers del cas</h2>
+
+        <div class="case-files-bar">
+          <a class="case-file-card" href="fitxers/cas_curt_4_rr_i_multivari_enunciat.pdf" download>
+            <span class="case-file-ext is-pdf">PDF</span>
+            <span class="case-file-info">
+              <span class="case-file-name">Enunciat oficial del cas</span>
+              <span class="case-file-meta">2 pàgines · Clau anglesa i toleràncies</span>
+            </span>
+          </a>
+          <a class="case-file-card" href="fitxers/Cas_RR.xlsx" download>
+            <span class="case-file-ext is-xlsx">XLSX</span>
+            <span class="case-file-info">
+              <span class="case-file-name">Cas_RR.xlsx</span>
+              <span class="case-file-meta">264 mesures · 22 peces × 4 operaris × 3 rèpliques</span>
+            </span>
+          </a>
+        </div>
+
+        <p><strong>EINESCAT</strong> fabrica eines manuals de ferreteria, especialment claus angleses. Una característica crítica del cargol és la seva <strong>longitud</strong>, amb especificacions <strong>$20.000 \pm 500\ \mu\text{m}$</strong> (amplada total de tolerància $\text{LSE} - \text{LIE} = 1.000\ \mu\text{m}$). Quatre operaris (<em>Lluís, Lourdes, Martí i Sara</em>) han mesurat cadascun <strong>3 vegades</strong> un conjunt de <strong>22 cargols</strong> ($N = 264$ lectures).</p>
+
+        <div class="box box-physics">
+          <div class="box-title">Criteris de decisió per a un sistema de mesura (MSA / normativa interna)</div>
+          <ul>
+            <li><strong>Criteri AIAG clàssic (%R&amp;R en variació/tolerància):</strong> $\lt 10\%$ excel·lent · $10\%$–$30\%$ marginal (pot ser acceptable segons aplicació) · $\gt 30\%$ inacceptable.</li>
+            <li><strong>Normativa interna EINESCAT (Q5):</strong> el sistema de mesura no pot superar el <strong>$20\%$ de l'ample de toleràncies</strong> ($6\hat{\sigma}_{R\&R} / (\text{LSE} - \text{LIE}) \le 0,20$).</li>
+            <li><strong>Nombre de categories distintes (NDC):</strong> s'exigeix $\text{NDC} \ge 5$ per discriminar adequadament les peces.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="minitab-guia">
+        <div class="box box-industry">
+          <div class="box-title">Guia ràpida de Minitab per reproduir el cas</div>
+          <div class="minitab-steps">
+            <div class="minitab-step">
+              <strong>1. Gage R&amp;R creuat (ANOVA)</strong>
+              <code>Stat &gt; Quality Tools &gt; Gage Study &gt; Gage R&amp;R Study (Crossed)</code>. Assigna Part = <code>peces</code>, Operator = <code>operari</code>, Measurement = <code>Longitud</code>.
+            </div>
+            <div class="minitab-step">
+              <strong>2. Tolerància a Options...</strong>
+              Introdueix <code>Upper spec - Lower spec = 1000</code> (ja que $20.000 \pm 500\ \mu\text{m}$). Així obtindràs directament la columna <code>%Tolerance</code>.
+            </div>
+            <div class="minitab-step">
+              <strong>3. Pooling d'interacció</strong>
+              Per defecte Minitab ($\alpha = 0,05$) elimina la interacció <code>peces*operari</code> si el seu $p$-valor és $\gt 0,05$ i recalcula les components de variància.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="iq-toolbar" role="region" aria-label="Controls del qüestionari interactiu">
+        <div class="iq-stats">
+          <span class="iq-score-pill">— / 10,00</span>
+          <span class="iq-progress-text">0 / 6 comprovades</span>
+          <div class="iq-progress-track" aria-hidden="true"><div class="iq-progress-fill"></div></div>
+        </div>
+        <div class="iq-toolbar-actions">
+          <button type="button" class="iq-btn iq-btn-primary" data-iq-action="check-all">Comprovar tot</button>
+          <button type="button" class="iq-btn" data-iq-action="toggle-solutions">Mostrar solucions</button>
+          <button type="button" class="iq-btn" data-iq-action="reset">Reiniciar intent</button>
+        </div>
+      </div>
+
+      <section id="cas-rr" class="problem-card">
+        <div class="problem-header">
+          <h3><span class="problem-badge">Cas curt 4</span> Gràfics multivari i anàlisi de Cas_RR.xlsx</h3>
+          <span class="problem-points">6 qüestions · Q1–Q6</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>La Qüestió 1 avalua el fonament conceptual dels gràfics multi-vari. Per a les Qüestions 2–6, utilitza les dades de l’estudi R&amp;R al fitxer <a href="fitxers/Cas_RR.xlsx" download><code>Cas_RR.xlsx</code></a> (toleràncies $20.000 \pm 500\ \mu\text{m}$).</p>
+        </div>
+
+        <!-- Q1 -->
+        <div class="iq-item" data-qid="c4_q1" data-type="multi" data-points="1"
+             data-answer="poques_causes"
+             data-feedback="Un gràfic multi-vari busca aïllar ràpidament la família de variació dominant (dins la peça, entre peces o temporal), aplicant el principi de Pareto (poques causes expliquen la major part del problema).">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 1</span> Diem que un gràfic multivari es basa en el principi de Pareto perquè:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="poc_imp" /><span>La suma de les causes poc importants expliquen la major part de la variabilitat</span></label>
+            <label class="iq-option"><input type="checkbox" value="no_veritat" /><span>No és veritat que el gràfic multivari es basi en el principi de Pareto</span></label>
+            <label class="iq-option"><input type="checkbox" value="poques_causes" /><span>Unes poques causes aporten la major part de la variabilitat</span></label>
+            <label class="iq-option"><input type="checkbox" value="tol_10_20" /><span>La variabilitat observada ha de superar el 10-20% de l’ample de toleràncies</span></label>
+            <label class="iq-option"><input type="checkbox" value="majoria" /><span>Per explicar el 80-90% de la variabilitat és necessari considerar la majoria de causes</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="iq-item" data-qid="c4_q2" data-type="number" data-points="1"
+             data-answer="41.25" data-tol="0.3" data-answer-label="41.25"
+             data-feedback="Amb interacció eliminada (p = 0,265 &gt; 0,05): Total Gage R&amp;R = 1.242,91 / 3.013,15 = 41,25% de la variància total.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 2</span> El percentatge de la variança total atribuible al sistema de mesura és:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 41,25" aria-label="Qüestió 2" />
+            <span class="iq-unit">% (columna %Contribution)</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="iq-item" data-qid="c4_q3" data-type="number" data-points="1"
+             data-answer="22.03" data-tol="0.3" data-answer-label="22.03"
+             data-feedback="Repetibilitat (variància de l'error residual = 663,94): 663,94 / 3.013,15 = 22,03%.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 3</span> El percentatge de la variança total atribuible a la repetibilitat és:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 22,03" aria-label="Qüestió 3" />
+            <span class="iq-unit">% (columna %Contribution)</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="iq-item" data-qid="c4_q4" data-type="number" data-points="1"
+             data-answer="19.21" data-tol="0.3" data-answer-label="19.21"
+             data-feedback="Reproducibilitat (només operari, 578,96): 578,96 / 3.013,15 = 19,21%. Comprova: 22,03% + 19,21% ≈ 41,25%.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 4</span> El percentatge de la variança total atribuible a la reproducibilitat és:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 19,21" aria-label="Qüestió 4" />
+            <span class="iq-unit">% (columna %Contribution)</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="iq-item" data-qid="c4_q5" data-type="select" data-points="1"
+             data-answer="No" data-answer-label="No"
+             data-feedback="6 · SD(GRR) / 1.000 = 6 × 35,255 / 1.000 = 21,15% &gt; 20% (límit intern). Tampoc compleix %StudyVar = 64,23% ni NDC = 1!">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 5</span> Tenint en compte que segons la normativa interna, el sistema de mesura no pot suposar més d’un 20% de l’ample de toleràncies, és el sistema de mesura actual prou acurat per a complir amb les especificacions demanades per a la longitud dels cargols ($20.000 \pm 500$)?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <select class="iq-select" aria-label="Qüestió 5">
+            <option value="">— Selecciona una resposta —</option>
+            <option value="No">No</option>
+            <option value="Sí">Sí</option>
+          </select>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="iq-item" data-qid="c4_q6" data-type="multi" data-points="1"
+             data-answer="nou_protocol"
+             data-feedback="Quan falla la reproducibilitat (diferències sistemàtiques entre operaris), la mesura correcta és estandarditzar el mètode amb un nou protocol i formar tots els operaris.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 6</span> En general, quan en un sistema de mesura la reproducibilitat és excessivament alta es recomana:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="nou_protocol" /><span>Crear un nou protocol de mesura per ser aplicat per totes les persones que mesurin</span></label>
+            <label class="iq-option"><input type="checkbox" value="canviar_proces" /><span>Canviar el procés sencer per tal que la variabilitat entre peces sigui més petita</span></label>
+            <label class="iq-option"><input type="checkbox" value="pareto_estrat" /><span>Fer un diagrama de Pareto estratificat</span></label>
+            <label class="iq-option"><input type="checkbox" value="no_destructiu" /><span>No utilitzar un procediment destructiu</span></label>
+            <label class="iq-option"><input type="checkbox" value="destructiu" /><span>Utilitzar un procediment de mesura destructiu</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <details class="solution-toggle">
+          <summary>Veure resolució pas a pas (Cas curt 4 · Q1–Q6)</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p><strong>Mètode:</strong> Estudi Gage R&amp;R creuat per ANOVA de dos factors aleatoris ($p = 22$ peces, $o = 4$ operaris, $r = 3$ rèpliques, $N = 264$ mesures). Contrast d'interacció i agrupació (<em>pooling</em>) per $\alpha = 0,05$. Contrastat amb Atenea.</p>
+
+            <h4>1. Taula ANOVA inicial (amb interacció)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Font de variació</th><th class="num">gl</th><th class="num">SS</th><th class="num">MS</th><th class="num">$F$</th><th class="num">$p$-valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>peces</td><td class="num">21</td><td class="num">460.043,22</td><td class="num">21.906,82</td><td class="num">34,13</td><td class="num">&lt; 0,001</td></tr>
+                  <tr><td>operari</td><td class="num">3</td><td class="num">116.626,65</td><td class="num">38.875,55</td><td class="num">60,56</td><td class="num">&lt; 0,001</td></tr>
+                  <tr><td>peces × operari</td><td class="num">63</td><td class="num">45.707,44</td><td class="num">725,51</td><td class="num">1,13</td><td class="num"><strong>0,2654</strong></td></tr>
+                  <tr><td>Repetibilitat (error)</td><td class="num">176</td><td class="num">112.974,67</td><td class="num">641,90</td><td class="num">—</td><td class="num">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Com que la interacció <code>peces × operari</code> no és significativa ($p = 0,2654 \gt 0,05$), s'agrupa amb l'error (nous $gl_{\text{err}} = 63 + 176 = 239$, $\text{MS}_{\text{err,pool}} = \dfrac{45.707,44 + 112.974,67}{239} = \mathbf{663,94}$).</p>
+
+            <h4>2. Components de variància (model sense interacció — sortida equivalent a Minitab)</h4>
+            <div class="eq-card">
+              $$\hat{\sigma}^2_{\text{rep}} = \text{MS}_E = 663,94 \qquad \hat{\sigma}^2_{\text{reprod}} = \frac{\text{MS}_O - \text{MS}_E}{p \cdot r} = \frac{38.875,55 - 663,94}{22 \cdot 3} = 578,96$$
+              $$\hat{\sigma}^2_{\text{peça}} = \frac{\text{MS}_P - \text{MS}_E}{o \cdot r} = \frac{21.906,82 - 663,94}{4 \cdot 3} = 1.770,24 \qquad \hat{\sigma}^2_{\text{total}} = 663,94 + 578,96 + 1.770,24 = 3.013,15$$
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th class="num">Variància $\hat{\sigma}^2$</th>
+                    <th class="num">% Contribució</th>
+                    <th class="num">Desv. tipus $\hat{\sigma}$ ($\mu\text{m}$)</th>
+                    <th class="num">% Var. Estudi ($\hat{\sigma}/\hat{\sigma}_T$)</th>
+                    <th class="num">% Tolerància ($6\hat{\sigma}/1000$)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Total Gage R&amp;R</strong></td><td class="num">1.242,91</td><td class="num"><strong>41,25%</strong></td><td class="num">35,25</td><td class="num">64,23%</td><td class="num"><strong>21,15%</strong></td></tr>
+                  <tr><td>&nbsp;&nbsp;Repetibilitat</td><td class="num">663,94</td><td class="num"><strong>22,03%</strong></td><td class="num">25,77</td><td class="num">46,94%</td><td class="num">15,46%</td></tr>
+                  <tr><td>&nbsp;&nbsp;Reproducibilitat</td><td class="num">578,96</td><td class="num"><strong>19,21%</strong></td><td class="num">24,06</td><td class="num">43,83%</td><td class="num">14,44%</td></tr>
+                  <tr><td>Entre peces (Part-to-Part)</td><td class="num">1.770,24</td><td class="num">58,75%</td><td class="num">42,07</td><td class="num">76,65%</td><td class="num">25,24%</td></tr>
+                  <tr><td><strong>Variació Total</strong></td><td class="num">3.013,15</td><td class="num">100,00%</td><td class="num">54,89</td><td class="num">100,00%</td><td class="num">32,94%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Nombre de categories distintes:</strong> $\text{NDC} = \lfloor 1,41 \cdot (\hat{\sigma}_{\text{peça}} / \hat{\sigma}_{R\&R}) \rfloor = \lfloor 1,41 \cdot (42,07 / 35,25) \rfloor = \mathbf{1}$ (molt per sota de 5!).</p>
+
+            <figure>
+              <img src="img/c4_components_variacio_rr.svg" alt="Gràfic de barres de components de variació de l'estudi R&R" />
+              <figcaption><strong>Figura 1.</strong> El sistema de mesura consumeix un <strong>41,25% de la variància total</strong>, un <strong>64,23% de la variació de l'estudi</strong> i un <strong>21,15% de la tolerància</strong> (superant el límit intern del 20%).</figcaption>
+            </figure>
+
+            <figure>
+              <img src="img/c4_operaris_i_interaccio_rr.svg" alt="Distribució de mesures per operari i perfil peça x operari" />
+              <figcaption><strong>Figura 2.</strong> Esquerra: <em>Martí</em> mesura sistemàticament uns <strong>+56,4 μm</strong> per sobre de <em>Lourdes</em> (20.239,1 vs 20.182,7 μm), origen principal de la reproducibilitat. Dreta: les corbes són paral·leles, confirmant l'absència d'interacció ($p = 0,265$).</figcaption>
+            </figure>
+
+            <div class="final-answer">
+              Respostes oficials: <strong>Q2:</strong> $41,25\%$ · <strong>Q3:</strong> $22,03\%$ · <strong>Q4:</strong> $19,21\%$ · <strong>Q5:</strong> No ($21,15\% \gt 20\%$) · <strong>Q6:</strong> Crear un nou protocol de mesura estandarditzat.
+            </div>
+
+            <div class="explanation-box">
+              <div class="block-label">Explicació e interpretació</div>
+              <p><strong>Dos errors típics a evitar:</strong> (1) Confondre <em>%Contribution</em> (en variàncies, suma 100%: $41,25\% + 58,75\%$) amb <em>%StudyVar</em> (en desviacions tipus, no suma 100%: $64,23\%$) o <em>%Tolerance</em> ($21,15\%$, que es compara amb el 20% intern). (2) A la Q6, un problema de <strong>reproducibilitat</strong> es resol estandarditzant el <strong>protocol i la formació dels operaris</strong> (p. ex. força d'apriete del micròmetre o alineació de la peça); ni un Pareto estratificat ni canviar el caràcter destructiu de l'assaig eliminen el biaix sistemàtic d'en Martí.</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="resum-clau">
+        <div class="box box-error">
+          <div class="box-title">Diagnòstic final EINESCAT: sistema de mesura NO apte</div>
+          <p>Amb $\%R\&R_{\text{Contrib}} = 41,25\%$, $\%R\&R_{\text{Tol}} = 21,15\% \gt 20\%$ i $\text{NDC} = 1$, el sistema de mesura actual és <strong>incapaç</strong> de distingir peces bones de dolentes de forma fiable. Cal actuar primer sobre la <strong>reproducibilitat</strong> (protocol comú + calibratge/formació per corregir el biaix de $+56\ \mu\text{m}$ entre Martí i Lourdes) i posteriorment millorar la <strong>repetibilitat</strong> (precisió de l'instrument o subjecció del cargol).</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cas curt 2 · Disseny d'experiments (DOE) | TEQ · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <link rel="stylesheet" href="../../../assets/quiz_interactivo.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+  <script defer src="../../../assets/quiz_interactivo.js"></script>
+</head>
+<body data-asignatura="teq">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TEQ · Cas curt 2</span>
+      <h2>Disseny d'experiments<br/>(FRICMET)</h2>
+      <p>Factorial fraccional 2^(5−1) Res. V + predicció + seguiment</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#context">Context i fitxers del cas</a></li>
+      <li><a href="#minitab-guia">Guia ràpida a Minitab</a></li>
+      <li><a href="#cas-doe">Qüestionari interactiu (Q1–Q10)</a></li>
+      <li><a href="#resum-clau">Conclusions globals del cas</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper" data-quiz-id="teq_cas_curt_2_disseny_experiments">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TEQ · Cas curt 2 · Interactiu</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+          <span class="badge badge-green">Solució oficial verificada</span>
+        </div>
+        <h1>Disseny d'experiments — Soldadura per fricció (FRICMET)</h1>
+        <p class="doc-subtitle">Analitza el disseny fraccional contingut a <code>DOE.xlsx</code> per identificar factors significatius, factors inerts, condicions òptimes de resistència i l'estratègia de la següent etapa experimental.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">Disseny $2^{5-1}$ Resolució V</span>
+          <span class="hero-pill">Lenth / Pareto d'efectes</span>
+          <span class="hero-pill">Jerarquia de models</span>
+          <span class="hero-pill">IC 95% de la mitjana</span>
+        </div>
+      </header>
+
+      <section id="context">
+        <h2 class="sec-title"><span class="sec-num">0</span> Context industrial i fitxers del cas</h2>
+
+        <div class="case-files-bar">
+          <a class="case-file-card" href="fitxers/cas_curt_2_disseny_experiments_enunciat.pdf" download>
+            <span class="case-file-ext is-pdf">PDF</span>
+            <span class="case-file-info">
+              <span class="case-file-name">Enunciat oficial del cas</span>
+              <span class="case-file-meta">2 pàgines · Esquema soldadura i nivells</span>
+            </span>
+          </a>
+          <a class="case-file-card" href="fitxers/DOE.xlsx" download>
+            <span class="case-file-ext is-xlsx">XLSX</span>
+            <span class="case-file-info">
+              <span class="case-file-name">DOE.xlsx</span>
+              <span class="case-file-meta">16 assaigs · 5 factors + Esforç (MPa)</span>
+            </span>
+          </a>
+        </div>
+
+        <p><strong>FRICMET</strong> és una empresa metal·lúrgica catalana especialitzada en <strong>soldadures per fricció</strong> entre materials dissímils. Com que cada assaig és destructiu i costós, només s'ha permès realitzar <strong>16 experiments</strong>. La resposta mesurada és l'<strong>esforç fins a deformació (MPa)</strong>; l'objectiu és assolir els <strong>900 MPa</strong> (o superar els 950 MPa).</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable (factor)</th>
+                <th>Nivell baix (−1)</th>
+                <th>Nivell alt (+1)</th>
+                <th>Nivell actual de treball</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pressió</strong></td><td>200 psi</td><td>600 psi</td><td>400 psi (codificat: $0$)</td></tr>
+              <tr><td><strong>Velocitat de rotació</strong></td><td>800 rpm</td><td>1200 rpm</td><td>1000 rpm (codificat: $0$)</td></tr>
+              <tr><td><strong>Tipus de metall</strong></td><td>Acer al carboni</td><td>Acer inoxidable</td><td>Acer al carboni (codificat: $-1$)</td></tr>
+              <tr><td><strong>Refredament</strong></td><td>Aire</td><td>Oli</td><td>Aire (codificat: $-1$)</td></tr>
+              <tr><td><strong>Temps d'embranzida</strong></td><td>5 s</td><td>15 s</td><td>10 s (codificat: $0$)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="minitab-guia">
+        <div class="box box-industry">
+          <div class="box-title">Guia ràpida de Minitab per reproduir el cas</div>
+          <div class="minitab-steps">
+            <div class="minitab-step">
+              <strong>1. Analitzar el factorial</strong>
+              <code>Stat &gt; DOE &gt; Factorial &gt; Analyze Factorial Design</code> (fins a interaccions d'ordre 2). Mira el <em>Normal Plot / Pareto of Effects</em> (Lenth).
+            </div>
+            <div class="minitab-step">
+              <strong>2. Model reduït jeràrquic</strong>
+              Elimina factors inerts (<code>Pressió</code>, <code>Refredament</code>) i interaccions no significatives. Deixa <code>Velocitat</code>, <code>Tipus</code>, <code>Temps</code> i <code>Tipus*Temps</code>.
+            </div>
+            <div class="minitab-step">
+              <strong>3. Predicció i IC 95%</strong>
+              <code>Stat &gt; DOE &gt; Factorial &gt; Predict</code> (o <code>Stat &gt; Regression &gt; Predict</code>) en els punts actual $(0,-1,0)$ i òptim $(+1,+1,+1)$.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="iq-toolbar" role="region" aria-label="Controls del qüestionari interactiu">
+        <div class="iq-stats">
+          <span class="iq-score-pill">— / 10,00</span>
+          <span class="iq-progress-text">0 / 10 comprovades</span>
+          <div class="iq-progress-track" aria-hidden="true"><div class="iq-progress-fill"></div></div>
+        </div>
+        <div class="iq-toolbar-actions">
+          <button type="button" class="iq-btn iq-btn-primary" data-iq-action="check-all">Comprovar tot</button>
+          <button type="button" class="iq-btn" data-iq-action="toggle-solutions">Mostrar solucions</button>
+          <button type="button" class="iq-btn" data-iq-action="reset">Reiniciar intent</button>
+        </div>
+      </div>
+
+      <section id="cas-doe" class="problem-card">
+        <div class="problem-header">
+          <h3><span class="problem-badge">Cas curt 2</span> Anàlisi completa de DOE.xlsx</h3>
+          <span class="problem-points">10 qüestions · Q1–Q10</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Al fitxer <a href="fitxers/DOE.xlsx" download><code>DOE.xlsx</code></a> tens disponibles la matriu de disseny i els resultats dels experiments realitzats. Utilitzant aquestes dades, respon a les següents preguntes:</p>
+        </div>
+
+        <!-- Q1 -->
+        <div class="iq-item" data-qid="c2_q1" data-type="multi" data-points="1"
+             data-answer="desfer_conf"
+             data-feedback="És un disseny 2^(5−1) de Resolució V (Temps = V·P·Tp·R): efectes principals confosos amb 4 factors i interaccions de 2 amb interaccions de 3.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 1</span> Respecte al disseny realitzat, indica quina o quines afirmacions són certes:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="pitjor_2_2" /><span>El pitjor nivell de confusió es dóna entre interaccions de 2 factors, entre elles</span></label>
+            <label class="iq-option"><input type="checkbox" value="pitjor_1_3" /><span>El pitjor nivell de confusió es dóna entre efectes principals i interaccions de 3</span></label>
+            <label class="iq-option"><input type="checkbox" value="desfer_conf" /><span>Podem desfer la confusió si considerem no significatives les interaccions de 3 o més factors</span></label>
+            <label class="iq-option"><input type="checkbox" value="menys_conf" /><span>Podríem haver fet un disseny fraccional amb menys nivell de confusió</span></label>
+            <label class="iq-option"><input type="checkbox" value="es_5_2" /><span>Correspon a un $2^{5-2}$ de resolució V</span></label>
+            <label class="iq-option"><input type="checkbox" value="cap_conf" /><span>En aquest disseny no hi ha cap tipus de confusió</span></label>
+            <label class="iq-option"><input type="checkbox" value="es_2_4" /><span>Correspon a un $2^4$ de resolució IV</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="iq-item" data-qid="c2_q2" data-type="multi" data-points="1"
+             data-answer="tipus_temps"
+             data-feedback="Efectes significatius: Tipus (+260,44), Velocitat (+253,37) i Tipus*Temps (+65,49). Temps (+16,07, p = 0,271) no és significatiu per si sol però es manté per jerarquia.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 2</span> Respecte als efectes significatius:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="impossible" /><span>Hi ha efectes principals significatius, però és impossible saber-ho pel nivell de confusió</span></label>
+            <label class="iq-option"><input type="checkbox" value="refred" /><span>L’efecte principal Refredament és significatiu</span></label>
+            <label class="iq-option"><input type="checkbox" value="temps" /><span>L’efecte principal Temps és significatiu</span></label>
+            <label class="iq-option"><input type="checkbox" value="pressio" /><span>L’efecte principal Pressió és significatiu</span></label>
+            <label class="iq-option"><input type="checkbox" value="tipus_temps" /><span>D’entre les interaccions, només considerem significativa la interacció Tipus*Temps</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="iq-item" data-qid="c2_q3" data-type="multi" data-points="1"
+             data-answer="pr_inerts|def_inert"
+             data-feedback="Ni Pressió ni Refredament tenen efecte principal ni interaccions significatives; Velocitat, Tipus i Temps sí participen al model.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 3</span> Respecte als factors inerts:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="vel_inert" /><span>El factor Velocitat és inert</span></label>
+            <label class="iq-option"><input type="checkbox" value="pr_inerts" /><span>Els factors Pressió i Refredament són inerts</span></label>
+            <label class="iq-option"><input type="checkbox" value="temps_inert" /><span>El factor Temps és inert</span></label>
+            <label class="iq-option"><input type="checkbox" value="nomes_princ" /><span>Sempre que el seu efecte principal no sigui significatiu, considerarem aquest factor inert</span></label>
+            <label class="iq-option"><input type="checkbox" value="def_inert" /><span>Un factor és inert quan seu efecte principal i totes les seves interaccions no son significatives</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="iq-item" data-qid="c2_q4" data-type="number" data-points="1"
+             data-answer="260.44" data-tol="0.5" data-answer-label="260.44"
+             data-feedback="Correspon a l'efecte principal Tipus (+260,439 MPa; coeficient de regressió = +130,219).">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 4</span> Dóna el valor de l’efecte més gran (en valor absolut) que sigui significatiu:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 260,44" aria-label="Qüestió 4" />
+            <span class="iq-unit">MPa</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="iq-item" data-qid="c2_q5" data-type="number" data-points="1"
+             data-answer="65.49" data-tol="0.5" data-answer-label="65.49"
+             data-feedback="Correspon a la interacció Tipus*Temps (+65,494 MPa; coeficient = +32,747).">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 5</span> Dóna el valor de l’efecte més petit (en valor absolut) que sigui significatiu:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 65,49" aria-label="Qüestió 5" />
+            <span class="iq-unit">MPa</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="iq-item" data-qid="c2_q6" data-type="multi" data-points="1"
+             data-answer="refred_indif|tipus_alt|pressio_indif"
+             data-feedback="Cal posar Velocitat = +1 (1200 rpm), Tipus = +1 (Acer inoxidable) i Temps = +1 (15 s). Pressió i Refredament són indiferents.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 6</span> Per fer les soldadures més resistents cal:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="refred_indif" /><span>És indiferent el nivell de Refredament</span></label>
+            <label class="iq-option"><input type="checkbox" value="vel_indif" /><span>És indiferent el nivell de Velocitat</span></label>
+            <label class="iq-option"><input type="checkbox" value="tipus_baix" /><span>Triar Tipus a nivell baix</span></label>
+            <label class="iq-option"><input type="checkbox" value="vel_baix" /><span>Triar Velocitat a nivell baix</span></label>
+            <label class="iq-option"><input type="checkbox" value="tipus_indif" /><span>És indiferent el nivell de Tipus</span></label>
+            <label class="iq-option"><input type="checkbox" value="refred_baix" /><span>Triar Refredament a nivell baix</span></label>
+            <label class="iq-option"><input type="checkbox" value="tipus_alt" /><span>Triar Tipus a nivell alt</span></label>
+            <label class="iq-option"><input type="checkbox" value="pressio_indif" /><span>És indiferent el nivell de Pressió</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="iq-item" data-qid="c2_q7" data-type="number" data-points="1"
+             data-answer="524.1" data-tol="1.0" data-answer-label="524.1"
+             data-feedback="A les condicions actuals (V=0, Tipus=−1, Temps=0): 654,32 − 130,22 = 524,10 MPa.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 7</span> El valor de la resposta a les condicions actuals és:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">NOTA: en cas de tenir una interacció significativa, força a que els seus efectes principals apareguin en el model.</p>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 524,1" aria-label="Qüestió 7" />
+            <span class="iq-unit">MPa</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="iq-item" data-qid="c2_q8" data-type="number" data-points="1"
+             data-answer="952" data-tol="1.0" data-answer-label="952"
+             data-feedback="A l'òptim (V=+1, Tipus=+1, Temps=+1): 654,32 + 126,68 + 130,22 + 8,04 + 32,75 = 952,01 MPa.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 8</span> El valor de la resposta a les condicions òptimes és:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">NOTA: en cas de tenir una interacció significativa, força a que els seus efectes principals apareguin en el model.</p>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 952,0" aria-label="Qüestió 8" />
+            <span class="iq-unit">MPa</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="iq-item" data-qid="c2_q9" data-type="number" data-points="1"
+             data-answer="986.2" data-tol="1.0" data-answer-label="986.2"
+             data-feedback="IC 95% de la mitjana a l'òptim = [917,86 ; 986,16] MPa (SE Fit = 15,52 MPa, t(0,975; 11) = 2,201).">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 9</span> El nivell d’inversions per fer els canvis que requereixen les condicions òptimes són elevats. Volem estar segurs que el nivell de la resposta a l’òptim estarà per sobre de 900 MPa. Per valorar-ho obté un interval de confiança al 95% per la mitjana de la resposta en condicions òptimes. Quin és el límit superior de l’interval de confiança al 95%?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">NOTA: pots obtenir-ho fent servir predicció sobre un model de regressió.</p>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 986,2" aria-label="Qüestió 9" />
+            <span class="iq-unit">MPa</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="iq-item" data-qid="c2_q10" data-type="multi" data-points="1"
+             data-answer="dos_dos|fixar_tipus"
+             data-feedback="Trampa freqüent! Amb només 4 assaigs no convé gastar-los replicant l'òptim; és millor fixar el factor qualitatiu Tipus (+1) i fer un 2² amb Velocitat i Temps prop dels seus nivells alts.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 10</span> Si tinguessis 4 experiments més, indica quines de les següents afirmacions són convenients de cara al plantejament d’una segona etapa d’experimentació:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="dos_dos" /><span>Podem fer un $2^2$ amb els factors Velocitat i Temps al voltant dels seus nivells alts</span></label>
+            <label class="iq-option"><input type="checkbox" value="cal_2_3" /><span>No tenim suficients experiments per la següent etapa, cal fer un $2^3$</span></label>
+            <label class="iq-option"><input type="checkbox" value="no_mes" /><span>No podem experimentar més, estem en els nivells límits dels factors</span></label>
+            <label class="iq-option"><input type="checkbox" value="fixar_inter" /><span>Fixaria la interacció Tipus*Temps a nivell alt i experimentaria nivells de Velocitat cap els nivells alts</span></label>
+            <label class="iq-option"><input type="checkbox" value="replicar" /><span>Cal fer servir alguns d’aquests experiments per replicar les condicions òptimes i comprovar que maximitzem la resposta</span></label>
+            <label class="iq-option"><input type="checkbox" value="fixar_tipus" /><span>Podríem fixar el Tipus al nivell alt</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <details class="solution-toggle">
+          <summary>Veure resolució pas a pas (Cas curt 2 · Q1–Q10)</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p><strong>Mètode:</strong> Anàlisi de disseny factorial fraccional $2^{5-1}$ (generador $\text{Temps} = V \cdot P \cdot Tp \cdot R$, paraula generadora $I = V \cdot P \cdot Tp \cdot R \cdot Tm$, <strong>Resolució V</strong>), cribratge d'efectes pel mètode de Lenth, ajust del model jeràrquic reduït per MCO (Minitab: <em>Analyze Factorial Design</em>) i predicció amb IC 95%. Contrastat amb Atenea.</p>
+
+            <h4>1. Efectes estimats i cribratge de Lenth</h4>
+            <p>Amb 16 assaigs i 15 termes (5 principals + 10 interaccions de 2 factors), el disseny està saturat (0 gl d'error). El mètode de Lenth estima $s_0 = 1,5 \cdot \text{mediana}(|E_j|) = 24,11$, $\text{PSE} = 22,36$ i marge d'error $\text{ME} = t_{0,975;5}\cdot\text{PSE} = \mathbf{57,47\ \text{MPa}}$.</p>
+
+            <figure>
+              <img src="img/c2_pareto_efectes_doe.svg" alt="Diagrama de Pareto dels efectes del disseny fraccional 2^(5-1)" />
+              <figcaption><strong>Figura 1.</strong> Només 3 efectes superen el llindar de Lenth ($57,47\ \text{MPa}$): <em>Tipus</em> ($+260,44$), <em>Velocitat</em> ($+253,37$) i la interacció <em>Tipus×Temps</em> ($+65,49$). <em>Temps</em> es manté al model per jerarquia.</figcaption>
+            </figure>
+
+            <h4>2. Model reduït jeràrquic (sortida equivalent a Minitab)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Terme</th>
+                    <th class="num">Efecte</th>
+                    <th class="num">Coef. $\hat{\beta}$</th>
+                    <th class="num">SE Coef.</th>
+                    <th class="num">$t$</th>
+                    <th class="num">$F$ (ANOVA)</th>
+                    <th class="num">$p$-valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Constant</td><td class="num">—</td><td class="num">654,322</td><td class="num">6,939</td><td class="num">94,30</td><td class="num">—</td><td class="num">0,000</td></tr>
+                  <tr><td><strong>Velocitat ($V$)</strong></td><td class="num"><strong>+253,366</strong></td><td class="num">+126,683</td><td class="num">6,939</td><td class="num">18,26</td><td class="num"><strong>333,35</strong></td><td class="num"><strong>&lt; 0,001</strong></td></tr>
+                  <tr><td><strong>Tipus ($Tp$)</strong></td><td class="num"><strong>+260,439</strong></td><td class="num">+130,219</td><td class="num">6,939</td><td class="num">18,77</td><td class="num"><strong>352,22</strong></td><td class="num"><strong>&lt; 0,001</strong></td></tr>
+                  <tr><td>Temps ($Tm$, jerarquia)</td><td class="num">+16,074</td><td class="num">+8,037</td><td class="num">6,939</td><td class="num">1,16</td><td class="num">1,34</td><td class="num">0,271</td></tr>
+                  <tr><td><strong>Tipus × Temps ($Tp \cdot Tm$)</strong></td><td class="num"><strong>+65,494</strong></td><td class="num">+32,747</td><td class="num">6,939</td><td class="num">4,72</td><td class="num"><strong>22,27</strong></td><td class="num"><strong>0,0006</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Bondat d'ajust:</strong> $s = 27,75\ \text{MPa}$ ($gl_{\text{res}} = 11$), $R^2 = 98,47\%$, <strong>$R^2_{\text{aj}} = 97,92\%$</strong>.</p>
+
+            <div class="eq-card">
+              $$\hat{Y} = 654,32 + 126,68\,V + 130,22\,Tp + 8,04\,Tm + 32,75\,Tp\cdot Tm \quad [\text{MPa}]$$
+            </div>
+
+            <h4>3. Prediccions i interval de confiança al 95%</h4>
+            <p>Substituint les variables codificades a l'equació anterior (dades de l'enunciat: actual $V=0, Tp=-1, Tm=0$; òptim $V=+1, Tp=+1, Tm=+1$):</p>
+            <div class="eq-card">
+              $$\hat{Y}_{\text{actual}} = 654,32 + 126,68(0) + 130,22(-1) + 8,04(0) + 32,75(-1)(0) = 524,10\ \text{MPa}$$
+              $$\hat{Y}_{\text{òptim}} = 654,32 + 126,68(1) + 130,22(1) + 8,04(1) + 32,75(1)(1) = 952,01\ \text{MPa}$$
+              $$\text{IC}_{95\%}(\mu_{\text{òptim}}) = 952,01 \pm \underbrace{2,201}_{t_{0,975;\,11}} \cdot \underbrace{15,515}_{\text{SE}_{\text{fit}}} = [917,86\ ;\ 986,16]\ \text{MPa}$$
+            </div>
+
+            <figure>
+              <img src="img/c2_interaccio_i_prediccions.svg" alt="Interacció Tipus x Temps i comparació de prediccions amb IC 95%" />
+              <figcaption><strong>Figura 2.</strong> Esquerra: amb acer inoxidable ($Tp=+1$), augmentar el temps de 5 s a 15 s incrementa la resistència en $+81,6\ \text{MPa}$; amb acer al carboni ($Tp=-1$), l'efecte s'inverteix ($-49,4\ \text{MPa}$). Dreta: fins i tot el límit inferior de l'IC 95% a l'òptim ($917,9\ \text{MPa}$) supera els $900\ \text{MPa}$.</figcaption>
+            </figure>
+
+            <div class="final-answer">
+              Respostes oficials: <strong>Q4:</strong> $260,44\ \text{MPa}$ · <strong>Q5:</strong> $65,49\ \text{MPa}$ · <strong>Q7:</strong> $524,1\ \text{MPa}$ · <strong>Q8:</strong> $952\ \text{MPa}$ · <strong>Q9:</strong> $986,2\ \text{MPa}$ (l'IC 95% queda íntegrament per sobre de 900 MPa!).
+            </div>
+
+            <div class="explanation-box">
+              <div class="block-label">Explicació e interpretació</div>
+              <p><strong>Per què no s'ha de replicar l'òptim a la Q10?</strong> En experimentació seqüencial amb pressupost limitat (només 4 assaigs nous), com que <em>Velocitat</em> ($1200\ \text{rpm}$) i <em>Temps</em> ($15\ \text{s}$) són variables <strong>contínues</strong> i estan al màxim del rang provat, cal <strong>continuar explorant</strong> cap a nivells més alts mitjançant un factorial $2^2$ (4 assaigs exactes!), fixant el factor qualitatiu <em>Tipus</em> en acer inoxidable ($+1$). Recorda també que mai s'han d'interpretar efectes principals (<em>Temps</em>) aïlladament sense comprovar primer la seva interacció significativa (<em>Tipus×Temps</em>).</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="resum-clau">
+        <div class="box box-update">
+          <div class="box-title">Resum executiu del Cas curt 2</div>
+          <p>Passar de les condicions actuals ($\hat{Y} = 524,1\ \text{MPa}$) a <strong>Velocitat = 1200 rpm, Acer inoxidable i Temps = 15 s</strong> incrementa la resistència mitjana en <strong>$+428\ \text{MPa}$</strong> (fins a $952,0\ \text{MPa}$, IC 95% $[917,9\ ;\ 986,2]\ \text{MPa}$). Com que <em>Pressió</em> i <em>Refredament</em> són inerts, es poden fixar en els nivells més econòmics (p. ex. aire i baixa pressió).</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

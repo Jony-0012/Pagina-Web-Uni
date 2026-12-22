@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cas curt 3 · Dissenys robustos (Mesurator) | TEQ · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <link rel="stylesheet" href="../../../assets/quiz_interactivo.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+  <script defer src="../../../assets/quiz_interactivo.js"></script>
+</head>
+<body data-asignatura="teq">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TEQ · Cas curt 3</span>
+      <h2>Dissenys robustos<br/>(Mesurator)</h2>
+      <p>Matriu producte i matriu ampliada (2³ × 2²)</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#context">Context i fitxers del cas</a></li>
+      <li><a href="#minitab-guia">Guia ràpida a Minitab</a></li>
+      <li><a href="#cas-robust">Qüestionari interactiu (Q1–Q8)</a></li>
+      <li><a href="#resum-clau">Conclusions globals del cas</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper" data-quiz-id="teq_cas_curt_3_dissenys_robustos">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TEQ · Cas curt 3 · Interactiu</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+          <span class="badge badge-green">Solució oficial verificada</span>
+        </div>
+        <h1>Dissenys robustos — Robot inseridor d'agulles (Mesurator)</h1>
+        <p class="doc-subtitle">Combina l'enfocament de <strong>matriu producte</strong> i el de <strong>matriu ampliada</strong> sobre <code>DOE_Robust.xlsx</code> per centrar la cota crítica a $0,3\ \text{mm}$ minimitzant la sensibilitat als factors de soroll.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">Disseny creuat $2^3 \times 2^2$</span>
+          <span class="hero-pill">Matriu producte ($\bar{y}, s$)</span>
+          <span class="hero-pill">Matriu ampliada (32 assaigs)</span>
+          <span class="hero-pill">Esmorteïment de soroll</span>
+        </div>
+      </header>
+
+      <section id="context">
+        <h2 class="sec-title"><span class="sec-num">0</span> Context industrial i fitxers del cas</h2>
+
+        <div class="case-files-bar">
+          <a class="case-file-card" href="fitxers/cas_curt_3_dissenys_robustos_enunciat.pdf" download>
+            <span class="case-file-ext is-pdf">PDF</span>
+            <span class="case-file-info">
+              <span class="case-file-name">Enunciat oficial del cas</span>
+              <span class="case-file-meta">3 pàgines · Toleràncies i ordre d'execució</span>
+            </span>
+          </a>
+          <a class="case-file-card" href="fitxers/DOE_Robust.xlsx" download>
+            <span class="case-file-ext is-xlsx">XLSX</span>
+            <span class="case-file-info">
+              <span class="case-file-name">DOE_Robust.xlsx</span>
+              <span class="case-file-meta">8 combinacions × 4 condicions de soroll</span>
+            </span>
+          </a>
+        </div>
+
+        <p><strong>Mesurator</strong> és un indicador on un robot insereix una agulla de plàstic en un eix metàl·lic. La cota crítica (distància escala–agulla) ha d'estar dins de <strong>$[0,1\ ;\ 0,5]\ \text{mm}$</strong> (valor objectiu: <strong>$0,3\ \text{mm}$</strong>). Si és massa petita rasca l'escala; si és massa gran l'agulla cau amb les vibracions.</p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Factors de control ($2^3$)</h4>
+            <ul>
+              <li><strong>A · Pressió [bar]:</strong> $2,0\ (-)$ / $2,4\ (+)$</li>
+              <li><strong>B · Rigidesa braç:</strong> $5\ (-)$ / $7\ (+)$</li>
+              <li><strong>C · Velocitat lineal [m/s]:</strong> $1,6\ (-)$ / $2,4\ (+)$</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Factors de soroll ($2^2$)</h4>
+            <ul>
+              <li><strong>R · Duresa del plàstic:</strong> Alta $(-)$ / Baixa $(+)$</li>
+              <li><strong>T · Antiguitat magatzem:</strong> $\lt 4$ dies $(-)$ / $\ge 4$ dies $(+)$</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>A (bar)</th><th>B (rigidesa)</th><th>C (m/s)</th>
+                <th class="num">R− T− (ordre)</th><th class="num">R+ T− (ordre)</th><th class="num">R− T+ (ordre)</th><th class="num">R+ T+ (ordre)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2,0</td><td>5</td><td>1,6</td><td class="num">(6)</td><td class="num">(13)</td><td class="num">(20)</td><td class="num">(32)</td></tr>
+              <tr><td>2,4</td><td>5</td><td>1,6</td><td class="num">(1)</td><td class="num">(9)</td><td class="num">(22)</td><td class="num">(28)</td></tr>
+              <tr><td>2,0</td><td>7</td><td>1,6</td><td class="num">(4)</td><td class="num">(10)</td><td class="num">(19)</td><td class="num">(25)</td></tr>
+              <tr><td>2,4</td><td>7</td><td>1,6</td><td class="num">(2)</td><td class="num">(15)</td><td class="num">(21)</td><td class="num">(31)</td></tr>
+              <tr><td>2,0</td><td>5</td><td>2,4</td><td class="num">(8)</td><td class="num">(12)</td><td class="num">(24)</td><td class="num">(29)</td></tr>
+              <tr><td>2,4</td><td>5</td><td>2,4</td><td class="num">(7)</td><td class="num">(16)</td><td class="num">(23)</td><td class="num">(26)</td></tr>
+              <tr><td>2,0</td><td>7</td><td>2,4</td><td class="num">(5)</td><td class="num">(14)</td><td class="num">(18)</td><td class="num">(30)</td></tr>
+              <tr><td>2,4</td><td>7</td><td>2,4</td><td class="num">(3)</td><td class="num">(11)</td><td class="num">(17)</td><td class="num">(27)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="minitab-guia">
+        <div class="box box-industry">
+          <div class="box-title">Guia ràpida de Minitab per reproduir el cas</div>
+          <div class="minitab-steps">
+            <div class="minitab-step">
+              <strong>1. Matriu producte (8 files)</strong>
+              <code>Calc &gt; Row Statistics</code> per calcular <code>mean</code> i <code>sd</code> (i $\ln s$) de les 4 columnes de soroll. Després analitza un $2^3$ sobre <code>mean</code> i sobre <code>sd</code>.
+            </div>
+            <div class="minitab-step">
+              <strong>2. Matriu ampliada (32 files)</strong>
+              Apila les 4 columnes (<code>Data &gt; Stack &gt; Columns</code>) creant les columnes <code>R</code> i <code>T</code>. Analitza el $2^5$ complet cercant interaccions Control × Soroll.
+            </div>
+            <div class="minitab-step">
+              <strong>3. Ordre d'aleatorització</strong>
+              Afegeix la columna d'ordre (1–32) de l'enunciat i comprova si els factors de soroll queden correlacionats amb el temps.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="iq-toolbar" role="region" aria-label="Controls del qüestionari interactiu">
+        <div class="iq-stats">
+          <span class="iq-score-pill">— / 10,00</span>
+          <span class="iq-progress-text">0 / 8 comprovades</span>
+          <div class="iq-progress-track" aria-hidden="true"><div class="iq-progress-fill"></div></div>
+        </div>
+        <div class="iq-toolbar-actions">
+          <button type="button" class="iq-btn iq-btn-primary" data-iq-action="check-all">Comprovar tot</button>
+          <button type="button" class="iq-btn" data-iq-action="toggle-solutions">Mostrar solucions</button>
+          <button type="button" class="iq-btn" data-iq-action="reset">Reiniciar intent</button>
+        </div>
+      </div>
+
+      <section id="cas-robust" class="problem-card">
+        <div class="problem-header">
+          <h3><span class="problem-badge">Cas curt 3</span> Anàlisi de DOE_Robust.xlsx</h3>
+          <span class="problem-points">8 qüestions · Q1–Q8</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Al fitxer <a href="fitxers/DOE_Robust.xlsx" download><code>DOE_Robust.xlsx</code></a> tens disponibles la matriu de disseny i els resultats dels experiments realitzats. Utilitzant aquestes dades, respon a les següents preguntes:</p>
+        </div>
+
+        <!-- Q1 -->
+        <div class="iq-item" data-qid="c3_q1" data-type="multi" data-points="1"
+             data-answer="ambdos|ampliada_soroll"
+             data-feedback="La matriu producte agrega els 4 sorolls en mitjana/desv. tipus i perd el detall de quin soroll aporta la variabilitat; la matriu ampliada modela R i T explícitament.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 1</span> Respecte al disseny realitzat i als enfocaments d’anàlisi de matriu producte i matriu ampliada, indica quina o quines afirmacions són certes:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="nomes_var" /><span>Els factors de soroll són aquells que només afecten a la variabilitat de la resposta</span></label>
+            <label class="iq-option"><input type="checkbox" value="tots_dos_soroll" /><span>Tant amb l’enfocament de matriu ampliada com amb el de matriu producte podem dir quin dels dos factors de soroll afecta més a la variabilitat</span></label>
+            <label class="iq-option"><input type="checkbox" value="ambdos" /><span>Aquest disseny es pot analitzar amb ambdós enfocaments, el de matriu producte i el de matriu ampliada</span></label>
+            <label class="iq-option"><input type="checkbox" value="nomes_prod" /><span>Aquest disseny només es pot analitzar amb l’enfocament de matriu producte</span></label>
+            <label class="iq-option"><input type="checkbox" value="ampliada_soroll" /><span>Amb l’enfocament de matriu ampliada pots dir quin dels dos factors de soroll afecta més a la variabilitat</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="iq-item" data-qid="c3_q2" data-type="multi" data-points="1"
+             data-answer="el_b"
+             data-feedback="A la matriu producte, A i C dominen la mitjana (AC = +0,5314) i A domina la desviació tipus (+0,2182). Només B és inert.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 2</span> Quan analitzem el disseny amb la matriu producte, hi ha algun factor de control que sigui inert (és a dir, que no afecti ni a la variabilitat introduïda pels factors de soroll ni al nivell de la resposta)?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="cap" /><span>No hi ha cap que sigui inert</span></label>
+            <label class="iq-option"><input type="checkbox" value="el_c" /><span>El C</span></label>
+            <label class="iq-option"><input type="checkbox" value="brt" /><span>Amb l’enfocament matriu producte surten inerts els factors B, R i T</span></label>
+            <label class="iq-option"><input type="checkbox" value="el_b" /><span>El B</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="iq-item" data-qid="c3_q3" data-type="multi" data-points="1"
+             data-answer="efecte_t|preocupa_r"
+             data-feedback="Efecte de T = −0,2251 mm, però la interacció AT = −0,2919 permet esmorteir T posant A = −1. En canvi R (−0,1789) no té cap interacció significativa amb A, B o C.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 3</span> Un cop analitzades les dades amb la matriu producte i la matriu ampliada, sobre els factors de soroll i com afecten a la resposta, quines d’aquestes afirmacions són certes?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="preocupa_t" /><span>Ens preocupa més el factor T, doncs el seu efecte no es pot esmorteir amb un factor de control</span></label>
+            <label class="iq-option"><input type="checkbox" value="cap_soroll" /><span>Cap dels dos factors de soroll afecta significativament a la resposta</span></label>
+            <label class="iq-option"><input type="checkbox" value="efecte_t" /><span>L’efecte de T sobre la resposta és -0.2251</span></label>
+            <label class="iq-option"><input type="checkbox" value="preocupa_r" /><span>Ens preocupa més el factor R, doncs el seu efecte no es pot esmorteir amb un factor de control</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="iq-item" data-qid="c3_q4" data-type="multi" data-points="1"
+             data-answer="b_indif"
+             data-feedback="La condició òptima robusta és A = −1 (2,0 bar) i C = +1 (2,4 m/s), amb B indiferent. T és un factor de soroll, no de control.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 4</span> Per fer que la resposta tingui el valor objectiu 0,3 mm, amb la minima variabilitat, a quins valors hem de posar els factors de control?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="a_baix_c_alt_t" /><span>A a nivell baix, C a nivell alt i T a nivell baix, on l’estimació puntual de la resposta s’aproxima més a 0,3mm</span></label>
+            <label class="iq-option"><input type="checkbox" value="b_indif" /><span>B és l’únic factor on el seu nivell es indiferent</span></label>
+            <label class="iq-option"><input type="checkbox" value="ac_baix" /><span>Podem triar els nivells que facin que la interacció AC tingui nivell baix</span></label>
+            <label class="iq-option"><input type="checkbox" value="a_alt_t_alt" /><span>A a nivell alt i T a nivell alt</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="iq-item" data-qid="c3_q5" data-type="number" data-points="1"
+             data-answer="0.3265" data-tol="0.025" data-answer-label="0.327"
+             data-feedback="A (A = −1, C = +1, R = 0, T = 0), la mitjana predita és 0,3265 ≈ 0,327 mm.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 5</span> L’estimació puntual pel valor de la mitjana de la resposta en les condicions òptimes anteriors és:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 0,327" aria-label="Qüestió 5" />
+            <span class="iq-unit">mm</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="iq-item" data-qid="c3_q6" data-type="number" data-points="1"
+             data-answer="0.1029" data-tol="0.01" data-answer-label="0.103"
+             data-feedback="Model de desviació tipus (s ~ A): a A = −1, ŝ = 0,21195 − 0,10909 = 0,1029 ≈ 0,103 mm.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 6</span> L’estimació puntual pel valor de la desviació tipus de la resposta en les condicions òptimes anteriors és:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 0,103" aria-label="Qüestió 6" />
+            <span class="iq-unit">mm</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="iq-item" data-qid="c3_q7" data-type="multi" data-points="1"
+             data-answer="controlar_r|segona_etapa|nou_proveidor"
+             data-feedback="Com que R (duresa del plàstic) no s'esmorteix amb A/B/C, cal controlar-lo o garantir un proveïdor amb duresa estable/intermèdia, a més d'explorar localment prop de l'òptim (A−, C+).">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 7</span> En les condicions òptimes triades:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="controlar_r" /><span>Seria una bona mesura controlar la duresa del plàstic</span></label>
+            <label class="iq-option"><input type="checkbox" value="molt_lluny" /><span>Podríem fer una segona etapa d’experimentació amb nivells de pressió molt més baixos i de velocitat molt més alta</span></label>
+            <label class="iq-option"><input type="checkbox" value="segona_etapa" /><span>Podríem fer una segona etapa d’experimentació amb nivells de pressió i de velocitat al voltant dels valors òptims triats</span></label>
+            <label class="iq-option"><input type="checkbox" value="nou_proveidor" /><span>Seria una bona mesura canviar a un nou proveïdor que ens garanteixi un nivell intermedi de duresa del plàstic</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="iq-item" data-qid="c3_q8" data-type="multi" data-points="1"
+             data-answer="deriva_soroll|t_confos|ordre_desconegut"
+             data-feedback="Observa la taula d'ordre: els assaigs 1–16 són tots T− i els 17–32 són tots T+ (r = +0,866)! En canvi A, B i C sí estan aleatoritzats (|r| &lt; 0,08).">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 8</span> Respecte al disseny robust realitzat:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="deriva_control" /><span>Una deriva en el temps en la mesura de la cota crítica podria haver afectat l’estimació de l’efecte dels factors de control</span></label>
+            <label class="iq-option"><input type="checkbox" value="deriva_soroll" /><span>Una deriva en el temps en la mesura de la cota crítica podria haver afectat l’estimació de l’efecte dels factors de soroll</span></label>
+            <label class="iq-option"><input type="checkbox" value="t_confos" /><span>Vista l’aleatorització, el factor T està confós amb l’ordre d’experimentació</span></label>
+            <label class="iq-option"><input type="checkbox" value="no_robust" /><span>Amb aquesta aleatorització no es poden trobar condicions robustes amb els factors de control</span></label>
+            <label class="iq-option"><input type="checkbox" value="ordre_desconegut" /><span>Factors desconeguts relacionats amb l’ordre d’aleatorització poden haver afectat el nostre anàlisi</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <details class="solution-toggle">
+          <summary>Veure resolució pas a pas (Cas curt 3 · Q1–Q8)</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p><strong>Mètode:</strong> Doble anàlisi de disseny robust $2^3 \times 2^2$: (1) <em>matriu producte</em> ($n = 8$ files, analitzant mitjana $\bar{y}$ i desviació tipus $s$), i (2) <em>matriu ampliada</em> ($N = 32$ assaigs apilats, identificant interaccions Control × Soroll). Contrastat amb Atenea.</p>
+
+            <h4>1. Matriu producte (8 combinacions de control)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">A</th><th class="num">B</th><th class="num">C</th>
+                    <th class="num">Mitjana $\bar{y}$ (mm)</th>
+                    <th class="num">Desv. tipus $s$ (mm)</th>
+                    <th class="num">$\ln(s)$</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">0,8735</td><td class="num">0,0961</td><td class="num">−2,343</td></tr>
+                  <tr><td class="num">+1</td><td class="num">−1</td><td class="num">−1</td><td class="num">0,3740</td><td class="num">0,3193</td><td class="num">−1,142</td></tr>
+                  <tr><td class="num">−1</td><td class="num">+1</td><td class="num">−1</td><td class="num">0,9010</td><td class="num">0,0909</td><td class="num">−2,398</td></tr>
+                  <tr><td class="num">+1</td><td class="num">+1</td><td class="num">−1</td><td class="num">0,3565</td><td class="num">0,3055</td><td class="num">−1,186</td></tr>
+                  <tr><td class="num"><strong>−1</strong></td><td class="num">−1</td><td class="num"><strong>+1</strong></td><td class="num"><strong>0,2940</strong></td><td class="num"><strong>0,1127</strong></td><td class="num">−2,183</td></tr>
+                  <tr><td class="num">+1</td><td class="num">−1</td><td class="num">+1</td><td class="num">0,8860</td><td class="num">0,3274</td><td class="num">−1,117</td></tr>
+                  <tr><td class="num"><strong>−1</strong></td><td class="num">+1</td><td class="num"><strong>+1</strong></td><td class="num"><strong>0,3590</strong></td><td class="num"><strong>0,1118</strong></td><td class="num">−2,191</td></tr>
+                  <tr><td class="num">+1</td><td class="num">+1</td><td class="num">+1</td><td class="num">0,8485</td><td class="num">0,3319</td><td class="num">−1,103</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure>
+              <img src="img/c3_efectes_robustos.svg" alt="Pareto d'efectes en matriu producte i matriu ampliada" />
+              <figcaption><strong>Figura 1.</strong> Esquerra: en la desviació tipus $s$, només <em>A</em> té un efecte dominant ($+0,2182\ \text{mm}$). Dreta: en la matriu ampliada apareixen explícitament $A \times C$ ($+0,5314$), $A \times T$ ($-0,2919$), $T$ ($-0,2251$) i $R$ ($-0,1789$).</figcaption>
+            </figure>
+
+            <h4>2. Model codificat (matriu ampliada, $R^2_{\text{aj}} = 98,81\%$)</h4>
+            <div class="eq-card">
+              $$\hat{Y} = 0,6116 + 0,0047\,A - 0,0147\,C - 0,0894\,R - 0,1126\,T + 0,2657\,AC - 0,1459\,AT$$
+            </div>
+            <ul>
+              <li><strong>Esmorteïment de $T$:</strong> si fixem $A = -1$, el coeficient efectiu de $T$ passa a ser $-0,1126 - 0,1459(-1) = \mathbf{+0,0333}$ (pràcticament anul·lat!).</li>
+              <li><strong>Sensibilitat a $R$:</strong> no hi ha interacció significativa $A\cdot R$ (efecte $-0,0231$); per això <strong>$R$ preocupa més</strong> i cal reduir-lo en origen (controlar duresa o canviar a proveïdor consistent).</li>
+              <li><strong>Estimació a l'òptim $(A = -1, C = +1, R = 0, T = 0)$:</strong>
+                $$\hat{\mu}_{\text{òpt}} = 0,6116 - 0,0047 - 0,0147 + 0,2657(-1)(+1) = \mathbf{0,3265 \approx 0,327\ \text{mm}}$$
+                $$\hat{s}_{\text{òpt}}\ (s \sim A) = 0,21195 + 0,10909(-1) = \mathbf{0,1029 \approx 0,103\ \text{mm}}$$
+              </li>
+            </ul>
+
+            <figure>
+              <img src="img/c3_interaccions_robustesa.svg" alt="Interaccions A x C, A x T i A x R" />
+              <figcaption><strong>Figura 2.</strong> Fixar $A = -1$ ($2,0\ \text{bar}$) i $C = +1$ ($2,4\ \text{m/s}$) situa la mitjana dins de la banda $[0,1\ ;\ 0,5]\ \text{mm}$ i anul·la gairebé el soroll $T$, però les rectes de $R$ romanen paral·leles (impossible d'esmorteir amb control).</figcaption>
+            </figure>
+
+            <h4>3. Comprovació de l'ordre d'experimentació (Q8)</h4>
+            <figure>
+              <img src="img/c3_ordre_aleatoritzacio.svg" alt="Correlació dels factors amb l'ordre d'execució dels 32 assaigs" />
+              <figcaption><strong>Figura 3.</strong> Tots els assaigs amb $T^-$ s'han executat els primers (1–16) i tots els de $T^+$ al final (17–32), donant $r(T, \text{ordre}) = +0,866$ i $r(R, \text{ordre}) = +0,433$. Una deriva temporal contaminaria l'efecte dels <em>factors de soroll</em>, no dels de control ($|r| \lt 0,08$).</figcaption>
+            </figure>
+
+            <div class="final-answer">
+              Respostes oficials: <strong>Òptim robust:</strong> $A = -1\ (2,0\ \text{bar})$, $C = +1\ (2,4\ \text{m/s})$, $B$ indiferent · <strong>$\hat{\mu} = 0,327\ \text{mm}$</strong> · <strong>$\hat{s} = 0,103\ \text{mm}$</strong> · <strong>Soroll crític:</strong> $R$ (no esmorteïble).
+            </div>
+
+            <div class="explanation-box">
+              <div class="block-label">Explicació e interpretació</div>
+              <p><strong>Dupla lliçó clau de les Q7 i Q8:</strong> (1) Quan un factor de soroll ($R$, duresa del plàstic) no interacciona amb cap factor de control, el disseny robust només arriba fins on pot: la solució industrial passa per <strong>controlar/estabilitzar la duresa en origen</strong> (p. ex. nou proveïdor amb tolerància més estreta). (2) Abans de refiar-te al 100% dels efectes de $R$ i $T$, revisa sempre la columna d'ordre: com que s'ha fet en blocs no aleatoritzats ($T^-$ abans que $T^+$), qualsevol deriva del robot o del laboratori queda <strong>confosa amb $T$</strong>.</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="resum-clau">
+        <div class="box box-update">
+          <div class="box-title">Resum executiu del Cas curt 3</div>
+          <p>En $(A = 2,0\ \text{bar},\ C = 2,4\ \text{m/s})$ el procés se centra a $0,327\ \text{mm}$ (molt a prop de l'objectiu $0,30\ \text{mm}$) i la desviació tipus baixa d'uns $0,32\ \text{mm}$ (a $A+$) a <strong>$0,103\ \text{mm}$</strong> (factor $3\times$ menor!). Tot i això, $\pm 3s \approx 0,31\ \text{mm}$ encara és massa gran respecte al marge $\pm 0,20\ \text{mm}$: cal controlar la duresa del plàstic ($R$) i repetir l'experiment amb aleatorització completa si es vol validar $T$.</p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

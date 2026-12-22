@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cas curt 5 · Estudis de capacitat i gràfics de control (Superdog) | TEQ · ETSEIB (UPC)</title>
+  <link rel="stylesheet" href="../../../assets/apuntes.css" />
+  <link rel="stylesheet" href="../../../assets/quiz_interactivo.css" />
+  <script defer src="../../../assets/apuntes.js"></script>
+  <script defer src="../../../assets/quiz_interactivo.js"></script>
+</head>
+<body data-asignatura="teq">
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="tag">TEQ · Cas curt 5</span>
+      <h2>Capacitat i gràfics<br/>de control (SPC)</h2>
+      <p>Superdog · Capacitat (Cp/Cpk/Pp/Ppk) + X̄ − R</p>
+    </div>
+
+    <ul class="toc-list">
+      <li><a href="#context">Context i fitxers del cas</a></li>
+      <li><a href="#minitab-guia">Guia ràpida a Minitab</a></li>
+      <li><a href="#part-1">Part 1 · Estudi de capacitat (Q1–Q7)</a></li>
+      <li><a href="#part-2">Part 2 · Gràfic de control SPC (Q8–Q10)</a></li>
+      <li><a href="#resum-clau">Conclusions globals del cas</a></li>
+    </ul>
+
+    <div class="toc-actions">
+      <button class="toc-print-btn" onclick="window.print()">Imprimir / Exportar PDF (A4)</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="paper" data-quiz-id="teq_cas_curt_5_capacitat_spc">
+
+      <header class="doc-header">
+        <div class="doc-kicker">
+          <span class="badge">TEQ · Cas curt 5 · Interactiu</span>
+          <span class="badge badge-slate">ETSEIB — UPC</span>
+          <span class="badge badge-green">Solució oficial verificada</span>
+        </div>
+        <h1>Estudis de capacitat i gràfics de control — Pinso Superdog</h1>
+        <p class="doc-subtitle">Avalua la capacitat de dues màquines productores de pinso respecte a la densitat (<code>Capacitat.xlsx</code>) i construeix el gràfic de control $\bar{X} - R$ per monitoritzar el percentatge de greix (<code>SPC.xlsx</code>).</p>
+        <div class="hero-pills">
+          <span class="hero-pill">Normalitat i estabilitat</span>
+          <span class="hero-pill">$C_p, C_{pk}$ vs $P_p, P_{pk}$</span>
+          <span class="hero-pill">Correlació vs causalitat</span>
+          <span class="hero-pill">Carta de control $\bar{X} - R$ ($n=10$)</span>
+        </div>
+      </header>
+
+      <section id="context">
+        <h2 class="sec-title"><span class="sec-num">0</span> Context industrial i fitxers del cas</h2>
+
+        <div class="case-files-bar">
+          <a class="case-file-card" href="fitxers/cas_curt_5_capacitat_i_spc_enunciat.pdf" download>
+            <span class="case-file-ext is-pdf">PDF</span>
+            <span class="case-file-info">
+              <span class="case-file-name">Enunciat oficial del cas</span>
+              <span class="case-file-meta">2 pàgines · Especificacions Superdog</span>
+            </span>
+          </a>
+          <a class="case-file-card" href="fitxers/Capacitat.xlsx" download>
+            <span class="case-file-ext is-xlsx">XLSX</span>
+            <span class="case-file-info">
+              <span class="case-file-name">Capacitat.xlsx</span>
+              <span class="case-file-meta">100 paquets · 50 Màq. 1 + 50 Màq. 2</span>
+            </span>
+          </a>
+          <a class="case-file-card" href="fitxers/SPC.xlsx" download>
+            <span class="case-file-ext is-xlsx">XLSX</span>
+            <span class="case-file-info">
+              <span class="case-file-name">SPC.xlsx</span>
+              <span class="case-file-meta">500 mesures · 50 dies × 10 valors</span>
+            </span>
+          </a>
+        </div>
+
+        <p>El pinso per a gossos <strong>Superdog</strong> només resulta apetitós pels animals si la seva <strong>densitat</strong> es manté dins de l'interval <strong>$[9\ ;\ 12]\ \text{kg/m}^3$</strong> (valor objectiu: $10,5\ \text{kg/m}^3$). L'empresa produeix en dues màquines diferents i ha recollit <strong>50 paquets consecutius</strong> de cadascuna, anotant la densitat i el percentatge de greix. Posteriorment, monitoritza el percentatge de greix durant <strong>50 dies</strong> prenent <strong>10 mesures diàries</strong>.</p>
+      </section>
+
+      <section id="minitab-guia">
+        <div class="box box-industry">
+          <div class="box-title">Guia ràpida de Minitab per reproduir el cas</div>
+          <div class="minitab-steps">
+            <div class="minitab-step">
+              <strong>1. Validar condicions</strong>
+              <code>Stat &gt; Basic Statistics &gt; Normality Test</code> i <code>Stat &gt; Control Charts &gt; Variables Charts for Individuals &gt; I-MR</code> per cada màquina.
+            </div>
+            <div class="minitab-step">
+              <strong>2. Estudi de capacitat</strong>
+              <code>Stat &gt; Quality Tools &gt; Capability Analysis &gt; Normal</code> (<code>Subgroup size = 1</code>, <code>Lower spec = 9</code>, <code>Upper spec = 12</code>). Compara <em>Within</em> ($C_p/C_{pk}$) i <em>Overall</em> ($P_p/P_{pk}$).
+            </div>
+            <div class="minitab-step">
+              <strong>3. Gràfic SPC</strong>
+              <code>Stat &gt; Control Charts &gt; Variables Charts for Subgroups &gt; Xbar-R</code> amb <code>Subgroup size = 10</code> sobre la columna <code>Greix</code> de <code>SPC.xlsx</code>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="iq-toolbar" role="region" aria-label="Controls del qüestionari interactiu">
+        <div class="iq-stats">
+          <span class="iq-score-pill">— / 10,00</span>
+          <span class="iq-progress-text">0 / 10 comprovades</span>
+          <div class="iq-progress-track" aria-hidden="true"><div class="iq-progress-fill"></div></div>
+        </div>
+        <div class="iq-toolbar-actions">
+          <button type="button" class="iq-btn iq-btn-primary" data-iq-action="check-all">Comprovar tot</button>
+          <button type="button" class="iq-btn" data-iq-action="toggle-solutions">Mostrar solucions</button>
+          <button type="button" class="iq-btn" data-iq-action="reset">Reiniciar intent</button>
+        </div>
+      </div>
+
+      <!-- PART 1 -->
+      <section id="part-1" class="problem-card">
+        <div class="problem-header">
+          <h3><span class="problem-badge">Part 1</span> Estudi de capacitat i correlació (Màquina 1 i Màquina 2)</h3>
+          <span class="problem-points">7 punts · Q1–Q7</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Al fitxer <a href="fitxers/Capacitat.xlsx" download><code>Capacitat.xlsx</code></a> tens disponibles les dades de la densitat i el percentatge de greix. Recorda que s’han agafat les dades de 50 paquets consecutius per la màquina 1, i 50 paquets consecutius per la màquina 2.</p>
+        </div>
+
+        <!-- Q1 -->
+        <div class="iq-item" data-qid="c5_q1" data-type="multi" data-points="1"
+             data-answer="si_condicions"
+             data-feedback="Totes dues màquines són normals (Shapiro–Wilk: p = 0,124 i p = 0,518) i estables en estat de control (0 punts fora dels límits a la carta I-MR).">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 1</span> Les dades de la densitat del pinso per a gossos compleixen amb les condicions necessàries per a que tingui sentit realitzar un estudi de capacitat?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="si_condicions" /><span>Sí. Es pot realitzar perfectament un estudi de capacitat amb aquestes dades</span></label>
+            <label class="iq-option"><input type="checkbox" value="no_estables" /><span>No, ja que no es mantenen estables al llarg del temps</span></label>
+            <label class="iq-option"><input type="checkbox" value="cap_condicio" /><span>No hi ha cap tipus de condicions per a que tingui sentit fer un estudi de capacitat. Per tant, aquestes dades serveixen perfectament</span></label>
+            <label class="iq-option"><input type="checkbox" value="no_normal" /><span>No, ja que no segueixen una distribució normal</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="iq-item" data-qid="c5_q2" data-type="multi" data-points="1"
+             data-answer="reduir_m2|centrar_m1"
+             data-feedback="Màq. 1 té bona capacitat potencial (Cp = 1,34 / Pp = 1,27) però està descentrada (x̄ = 9,56 vs 10,5). Màq. 2 està centrada (10,61) però amb massa variabilitat (Cp = 0,67 / Pp = 0,78).">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 2</span> En relació a les màquines, què s’hauria de fer per produir dins de les especificacions?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="reduir_m1" /><span>Caldria reduir la variabilitat amb la que produeix la màquina 1</span></label>
+            <label class="iq-option"><input type="checkbox" value="reduir_m2" /><span>Caldria reduir la variabilitat amb la que produeix la màquina 2</span></label>
+            <label class="iq-option"><input type="checkbox" value="centrar_m2" /><span>Caldria centrar la màquina 2, l’única capaç de produir dins de les especificacions</span></label>
+            <label class="iq-option"><input type="checkbox" value="seguir_aixi" /><span>Seguir així. Les dues màquines treballen bé, produint pinso dins de les especificacions</span></label>
+            <label class="iq-option"><input type="checkbox" value="centrar_m1" /><span>Caldria centrar la màquina 1, l’única capaç de produir dins de les especificacions</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="iq-item" data-qid="c5_q3" data-type="number" data-points="1"
+             data-answer="1.26" data-tol="0.025" data-answer-label="1.26 (Pp) · alt. 1.34 (Cp I-MR)"
+             data-alt-ranges='[{"min":1.31,"max":1.37,"msg":"Has introduït correctament el Cp Within (estimació MR̄/d₂ = 0,373 → Cp = 1,34)! Nota: la clau numèrica de referència d&#39;Atenea utilitza Pp Overall (s = 0,394 → Pp = 1,27 ≈ 1,26)."}]'>
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 3</span> Mirant només les dades de la màquina 1, quin és el valor de l’índex $C_p$?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 1,27 o 1,34" aria-label="Qüestió 3" />
+            <span class="iq-unit">(s'accepta Within $C_p$ i Overall $P_p$)</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="iq-item" data-qid="c5_q4" data-type="number" data-points="1"
+             data-answer="0.47" data-tol="0.025" data-answer-label="0.47 (Ppk) · alt. 0.50 (Cpk I-MR)"
+             data-alt-ranges='[{"min":0.48,"max":0.52,"msg":"Has introduït correctament el Cpk Within (estimació MR̄/d₂ → Cpk = 0,50)! Nota: la clau numèrica d&#39;Atenea fa servir Ppk Overall (s = 0,394 → Ppk = 0,47)."}]'>
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 4</span> Mirant només les dades de la màquina 1, quin és el valor de l’índex $C_{pk}$?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 0,47 o 0,50" aria-label="Qüestió 4" />
+            <span class="iq-unit">(s'accepta Within $C_{pk}$ i Overall $P_{pk}$)</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="iq-item" data-qid="c5_q5" data-type="number" data-points="1"
+             data-answer="0.77" data-tol="0.025" data-answer-label="0.77 (Pp) · alt. 0.67 (Cp I-MR)"
+             data-alt-ranges='[{"min":0.64,"max":0.70,"msg":"Has introduït correctament el Cp Within (estimació MR̄/d₂ = 0,745 → Cp = 0,67)! Nota: la clau numèrica d&#39;Atenea fa servir Pp Overall (s = 0,644 → Pp = 0,78 ≈ 0,77)."}]'>
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 5</span> Mirant només les dades de la màquina 2, quin és el valor de l’índex $C_p$?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 0,77 o 0,67" aria-label="Qüestió 5" />
+            <span class="iq-unit">(s'accepta Within $C_p$ i Overall $P_p$)</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="iq-item" data-qid="c5_q6" data-type="number" data-points="1"
+             data-answer="0.72" data-tol="0.025" data-answer-label="0.72 (Ppk) · alt. 0.62 (Cpk I-MR)"
+             data-alt-ranges='[{"min":0.59,"max":0.65,"msg":"Has introduït correctament el Cpk Within (estimació MR̄/d₂ → Cpk = 0,62)! Nota: la clau numèrica d&#39;Atenea fa servir Ppk Overall (s = 0,644 → Ppk = 0,72)."}]'>
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 6</span> Mirant només les dades de la màquina 2, quin és el valor de l’índex $C_{pk}$?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 0,72 o 0,62" aria-label="Qüestió 6" />
+            <span class="iq-unit">(s'accepta Within $C_{pk}$ i Overall $P_{pk}$)</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="iq-item" data-qid="c5_q7" data-type="multi" data-points="1"
+             data-answer="corr_pos"
+             data-feedback="Correlació global r = +0,913 (p &lt; 0,001; Màq. 1: r = +0,810, Màq. 2: r = +0,891). Com que són dades observacionals, es pot afirmar correlació positiva però no causalitat directa.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 7</span> Mirant les dades de densitat i percentatge de greix, què podem dir respecte a la relació entre el percentatge de greix i la densitat obtinguda?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="causal" /><span>Si augmenta la quantitat de greix, augmentarà la densitat del pinso</span></label>
+            <label class="iq-option"><input type="checkbox" value="corr_neg" /><span>La quantitat de greix i la densitat del pinso són dues variables correlacionades negativament</span></label>
+            <label class="iq-option"><input type="checkbox" value="cap_efecte" /><span>Segur que el percentatge de greix no afecta de cap manera a la densitat</span></label>
+            <label class="iq-option"><input type="checkbox" value="corr_pos" /><span>La quantitat de greix i la densitat del pinso són dues variables correlacionades positivament</span></label>
+            <label class="iq-option"><input type="checkbox" value="dif_maq" /><span>La relació entre quantitat de greix i densitat del pinso és diferent segons si treballem amb la màquina 1 o amb la màquina 2</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <details class="solution-toggle">
+          <summary>Veure resolució pas a pas (Part 1 · Q1–Q7)</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p><strong>Mètode:</strong> Validació d'estabilitat (carta I-MR) i normalitat (Shapiro–Wilk), càlcul d'índexs de capacitat potencial i real a curt termini ($C_p, C_{pk}$ amb $\hat{\sigma}_W = \overline{MR}/d_2$) i a llarg termini ($P_p, P_{pk}$ amb $s$ mostral), i correlació de Pearson densitat–greix. Contrastat amb Atenea.</p>
+
+            <div class="eq-card">
+              $$C_p = \frac{\text{LSE} - \text{LIE}}{6\,\hat{\sigma}_W} \qquad C_{pk} = \min\!\left(\frac{\text{LSE}-\bar{x}}{3\,\hat{\sigma}_W},\ \frac{\bar{x}-\text{LIE}}{3\,\hat{\sigma}_W}\right)$$
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Màquina</th>
+                    <th class="num">$\bar{x}$</th>
+                    <th class="num">$s$ (Overall)</th>
+                    <th class="num">$\overline{MR}/d_2$ (Within)</th>
+                    <th class="num">Shapiro $p$</th>
+                    <th class="num">$P_p$ / $P_{pk}$</th>
+                    <th class="num">$C_p$ / $C_{pk}$</th>
+                    <th class="num">Punts fora I-MR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Màquina 1</strong></td><td class="num">9,558</td><td class="num">0,3944</td><td class="num">0,3727</td><td class="num">0,124</td><td class="num"><strong>1,27 / 0,47</strong></td><td class="num"><strong>1,34 / 0,50</strong></td><td class="num">0 / 50</td></tr>
+                  <tr><td><strong>Màquina 2</strong></td><td class="num">10,612</td><td class="num">0,6435</td><td class="num">0,7454</td><td class="num">0,518</td><td class="num"><strong>0,78 / 0,72</strong></td><td class="num"><strong>0,67 / 0,62</strong></td><td class="num">0 / 50</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box box-exam">
+              <div class="box-title">Per què Atenea mostra 1,26 / 0,47 / 0,77 / 0,72 però accepta 1,34 / 0,50 / 0,67 / 0,62?</div>
+              <p>Al qüestionari oficial, la clau de referència correspon als índexs <strong>Overall ($P_p, P_{pk}$)</strong> calculats amb la desviació tipus global $s$ (truncats a 2 decimals: $1,26 / 0,47$ i $0,77 / 0,72$). Tanmateix, en el rigor d'enginyeria de TEQ ($C_p/C_{pk}$ = curt termini amb $\overline{MR}/d_2$), Minitab mostra tots dos blocs i Atenea té tolerància suficient per acceptar també <strong>$C_p/C_{pk}$ Within</strong> ($1,34 / 0,50$ i $0,67 / 0,62$). No confonguis mai el significat de tots dos parells!</p>
+            </div>
+
+            <figure>
+              <img src="img/c5_capacitat_maquines.svg" alt="Histogrames de capacitat de les màquines 1 i 2" />
+              <figcaption><strong>Figura 1.</strong> La Màquina 1 té bona amplada però està molt descentrada cap al $\text{LIE} = 9\ \text{kg/m}^3$ ($\bar{x} = 9,56$). La Màquina 2 està ben centrada ($\bar{x} = 10,61$) però presenta una dispersió excessiva.</figcaption>
+            </figure>
+
+            <figure>
+              <img src="img/c5_correlacio_densitat_greix.svg" alt="Dispersió densitat vs percentatge de greix per màquina" />
+              <figcaption><strong>Figura 2.</strong> Correlació lineal positiva molt forta ($r = +0,913$, $p = 7,5 \times 10^{-40}$) amb comportament molt similar en ambdues màquines ($r_1 = +0,810$, $r_2 = +0,891$).</figcaption>
+            </figure>
+
+            <div class="final-answer">
+              Respostes oficials Part 1: <strong>Q1:</strong> Sí · <strong>Q2:</strong> Reduir variabilitat M2 i centrar M1 · <strong>Q3–Q6:</strong> M1 ($1,26 / 0,47$ Overall; $1,34 / 0,50$ Within), M2 ($0,77 / 0,72$ Overall; $0,67 / 0,62$ Within) · <strong>Q7:</strong> Correlacionades positivament.
+            </div>
+
+            <div class="explanation-box">
+              <div class="block-label">Explicació e interpretació</div>
+              <p><strong>Trampa clàssica de la Q7 (correlació vs causalitat):</strong> tot i que el gràfic mostra una associació positiva altíssima ($r = +0,913$), <em>a partir de dades observacionals no es pot garantir una relació causa–efecte</em>. Per demostrar si augmentar el greix <em>fa</em> augmentar la densitat caldria un experiment controlat (DOE).</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PART 2 -->
+      <section id="part-2" class="problem-card">
+        <div class="problem-header">
+          <h3><span class="problem-badge">Part 2</span> Control estadístic del percentatge de greix (SPC)</h3>
+          <span class="problem-points">3 punts · Q8–Q10</span>
+        </div>
+
+        <div class="statement">
+          <div class="block-label">Enunciat</div>
+          <p>Al fitxer <a href="fitxers/SPC.xlsx" download><code>SPC.xlsx</code></a> tens disponibles les dades del percentatge de greix de la massa. Recorda que s’ha agafat una mostra diària de 10 valors, durant 50 dies (500 observacions en total).</p>
+          <p class="iq-q-note">Nota: l'enunciat breu dins del qüestionari d'Atenea indica «10 dies» per una errada tipogràfica, però l'enunciat PDF i el fitxer <code>SPC.xlsx</code> contenen exactament 500 valors (50 dies × 10 mesures).</p>
+        </div>
+
+        <!-- Q8 -->
+        <div class="iq-item" data-qid="c5_q8" data-type="multi" data-points="1"
+             data-answer="xbar_r"
+             data-feedback="Variable contínua amb subgrups racionals de mida n = 10 &gt; 1: la resposta oficial d'Atenea és Xbarra − R (a la pràctica, per a n ≥ 10 també s'utilitza Xbarra − S).">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 8</span> Si volem monitoritzar el percentatge de greix, caldria fer un gràfic de control:</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <p class="iq-q-note">Resposta múltiple: selecciona totes les afirmacions certes.</p>
+          <div class="iq-options">
+            <label class="iq-option"><input type="checkbox" value="u" /><span>U</span></label>
+            <label class="iq-option"><input type="checkbox" value="p" /><span>P</span></label>
+            <label class="iq-option"><input type="checkbox" value="imr" /><span>I-MR</span></label>
+            <label class="iq-option"><input type="checkbox" value="xbar_r" /><span>Xbarra - R</span></label>
+            <label class="iq-option"><input type="checkbox" value="c" /><span>C</span></label>
+            <label class="iq-option"><input type="checkbox" value="np" /><span>NP</span></label>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="iq-item" data-qid="c5_q9" data-type="number" data-points="1"
+             data-answer="42.07" data-tol="0.05" data-answer-label="42.07"
+             data-feedback="LCS = X̿ + A₂·R̄ = 40,0896 + 0,308 × 6,4241 = 42,0682 ≈ 42,07%.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 9</span> Suposem que el procés s’ha mantingut en estat de control durant els 50 dies. Quin és el valor del límit de control superior del gràfic de mitjanes?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 42,07" aria-label="Qüestió 9" />
+            <span class="iq-unit">%</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="iq-item" data-qid="c5_q10" data-type="number" data-points="1"
+             data-answer="38.11" data-tol="0.05" data-answer-label="38.11"
+             data-feedback="LCI = X̿ − A₂·R̄ = 40,0896 − 0,308 × 6,4241 = 38,1110 ≈ 38,11%.">
+          <div class="iq-q-head">
+            <div class="iq-q-title"><span class="iq-q-tag">Qüestió 10</span> Suposem que el procés s’ha mantingut en estat de control durant els 50 dies. Quin és el valor del límit de control inferior del gràfic de mitjanes?</div>
+            <span class="iq-q-status">Pendent</span>
+          </div>
+          <div class="iq-num-row">
+            <input type="text" inputmode="decimal" class="iq-input" placeholder="Ex.: 38,11" aria-label="Qüestió 10" />
+            <span class="iq-unit">%</span>
+          </div>
+          <div class="iq-item-actions"><button type="button" class="iq-check-btn">Comprovar</button></div>
+          <div class="iq-feedback"></div>
+        </div>
+
+        <details class="solution-toggle">
+          <summary>Veure resolució pas a pas (Part 2 · Q8–Q10)</summary>
+          <div class="solution-body">
+            <div class="block-label">Resolució pas a pas</div>
+            <p><strong>Mètode:</strong> Selecció del gràfic de control per a variable contínua amb subgrups racionals de mida $n = 10$ ($\bar{X} - R$, constants tabulades $A_2 = 0,308$, $d_2 = 3,078$, $D_3 = 0,223$, $D_4 = 1,777$). Contrastat amb Atenea.</p>
+
+            <h4>1. Estadístics dels 50 subgrups (files 1–10, 11–20, …, 491–500 de <code>SPC.xlsx</code>)</h4>
+            <div class="eq-card">
+              $$\overline{\overline{X}} = \frac{1}{50}\sum_{i=1}^{50} \bar{x}_i = 40,0896\% \qquad \overline{R} = \frac{1}{50}\sum_{i=1}^{50} R_i = 6,4241\%$$
+              $$\text{LCS}_{\bar{X}} = \overline{\overline{X}} + A_2\,\overline{R} = 40,0896 + 0,308 \cdot 6,4241 = \mathbf{42,068 \approx 42,07\%}$$
+              $$\text{LCI}_{\bar{X}} = \overline{\overline{X}} - A_2\,\overline{R} = 40,0896 - 0,308 \cdot 6,4241 = \mathbf{38,111 \approx 38,11\%}$$
+              $$\text{LCI}_R = D_3\,\overline{R} = 0,223 \cdot 6,4241 = 1,43\% \qquad \text{LCS}_R = D_4\,\overline{R} = 1,777 \cdot 6,4241 = 11,42\%$$
+            </div>
+
+            <figure>
+              <img src="img/c5_grafic_xbarra_r.svg" alt="Gràfic de control Xbarra-R del percentatge de greix" />
+              <figcaption><strong>Figura 3.</strong> Totes les 50 mitjanes diàries (rang $[38,75\ ;\ 41,86]$) i tots els 50 rangs (rang $[3,28\ ;\ 10,85]$) cauen dins dels límits de control: <strong>el procés es troba en estat de control estadístic</strong>.</figcaption>
+            </figure>
+
+            <div class="final-answer">
+              Respostes oficials Part 2: <strong>Q8:</strong> $\bar{X} - R$ · <strong>Q9:</strong> $\text{LCS} = 42,07\%$ · <strong>Q10:</strong> $\text{LCI} = 38,11\%$.
+            </div>
+
+            <div class="explanation-box">
+              <div class="block-label">Explicació e interpretació</div>
+              <p>Els gràfics <strong>P, NP, C i U</strong> són només per a <em>atributs</em> (recomptes o proporcions de defectuosos/defectes), mentre que <strong>I-MR</strong> és per a mesures individuals ($n = 1$). Com que cada dia tenim un subgrup de $n = 10$ mesures contínues, correspon un gràfic de variables per subgrups ($\bar{X} - R$, i opcionalment en indústria $\bar{X} - S$ quan $n \ge 10$, que donaria límits gairebé idèntics: $[38,13\ ;\ 42,05]$).</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="resum-clau">
+        <div class="box box-update">
+          <div class="box-title">Resum executiu del Cas curt 5</div>
+          <ul>
+            <li><strong>Màquina 1:</strong> procés estable i normal amb potencial acceptable ($C_p = 1,34 / P_p = 1,27$), però descentrat ($\bar{x} = 9,56\ \text{kg/m}^3$ massa a prop de $\text{LIE} = 9$). <strong>Acció: centrar la màquina.</strong></li>
+            <li><strong>Màquina 2:</strong> procés estable, normal i ben centrat ($\bar{x} = 10,61\ \text{kg/m}^3$), però amb massa dispersió ($C_p = 0,67 / P_p = 0,78$). <strong>Acció: reduir la variabilitat.</strong></li>
+            <li><strong>Monitorització del greix (SPC):</strong> el procés està en estat de control estadístic amb $\text{LC} = 40,09\%$, $\text{LCI} = 38,11\%$ i $\text{LCS} = 42,07\%$.</li>
+          </ul>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,473 @@
+/* ==========================================================================
+   MODULO INTERACTIVO PARA CUESTIONARIOS / CASOS PRÁCTICOS — ETSEIB (UPC)
+   Se apoya exclusivamente en las variables CSS de assets/apuntes.css.
+   Compatible con modo claro/oscuro, lector embebido e impresión PDF A4.
+   ========================================================================== */
+
+/* ---------- Barra de archivos descargables del caso ---------- */
+.case-files-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.case-file-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-main);
+  text-decoration: none;
+  transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.case-file-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.case-file-ext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.case-file-ext.is-pdf { background: #dc2626; }
+.case-file-ext.is-xlsx { background: #15803d; }
+
+.case-file-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.case-file-name {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.case-file-meta {
+  display: block;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Panel de puntuación y controles globales ---------- */
+.iq-toolbar {
+  position: sticky;
+  top: 10px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 20px 0 24px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-border);
+  background: color-mix(in srgb, var(--bg-surface) 94%, var(--accent-light));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.22);
+}
+
+.iq-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.iq-score-pill {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.iq-progress-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.iq-progress-track {
+  width: 110px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.iq-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.22s ease;
+}
+
+.iq-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.iq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.iq-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+
+.iq-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.iq-btn-primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #ffffff;
+}
+
+/* ---------- Tarjeta interactiva de pregunta ---------- */
+.iq-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--bg-page);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.iq-item.is-correct {
+  border-color: var(--green-border);
+  background: color-mix(in srgb, var(--green-bg) 55%, var(--bg-surface));
+}
+
+.iq-item.is-partial {
+  border-color: var(--amber-border);
+  background: color-mix(in srgb, var(--amber-bg) 55%, var(--bg-surface));
+}
+
+.iq-item.is-wrong {
+  border-color: var(--red-border);
+  background: color-mix(in srgb, var(--red-bg) 45%, var(--bg-surface));
+}
+
+.iq-q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.iq-q-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.45;
+  flex: 1;
+  min-width: 220px;
+}
+
+.iq-q-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  border: 1px solid var(--accent-border);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.iq-q-status {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.iq-item.is-correct .iq-q-status { background: #dcfce7; color: #166534; }
+.iq-item.is-partial .iq-q-status { background: #fef3c7; color: #92400e; }
+.iq-item.is-wrong .iq-q-status { background: #fee2e2; color: #991b1b; }
+
+.iq-q-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: -4px 0 10px;
+  font-style: italic;
+}
+
+/* ---------- Controles de respuesta ---------- */
+.iq-select {
+  width: 100%;
+  max-width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.iq-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.iq-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.iq-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  cursor: pointer;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.iq-option:hover {
+  border-color: var(--accent-mid);
+}
+
+.iq-option input[type="checkbox"],
+.iq-option input[type="radio"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.iq-option.opt-ok {
+  border-color: var(--green-border);
+  background: var(--green-bg);
+  color: var(--green-text);
+  font-weight: 600;
+}
+
+.iq-option.opt-missed {
+  border: 1.5px dashed var(--amber-border);
+  background: var(--amber-bg);
+  color: var(--amber-text);
+}
+
+.iq-option.opt-bad {
+  border-color: var(--red-border);
+  background: var(--red-bg);
+  color: var(--red-text);
+  text-decoration: line-through;
+}
+
+.iq-opt-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.iq-num-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.iq-input {
+  width: 190px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.iq-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.iq-unit {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.iq-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.iq-check-btn {
+  padding: 5px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iq-check-btn:hover {
+  background: var(--accent-dark);
+}
+
+.iq-feedback {
+  display: none;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  border-left: 3.5px solid transparent;
+}
+
+.iq-feedback.is-visible { display: block; }
+.iq-feedback.fb-ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+.iq-feedback.fb-partial { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+.iq-feedback.fb-bad { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+
+/* ---------- Guía rápida de menú Minitab ---------- */
+.minitab-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.minitab-step {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  font-size: 0.82rem;
+}
+
+.minitab-step strong {
+  display: block;
+  color: var(--accent-dark);
+  margin-bottom: 3px;
+}
+
+/* ---------- Ajustes de modo oscuro ---------- */
+html[data-theme="dark"] .iq-toolbar {
+  background: rgba(15, 23, 42, 0.94);
+  border-color: var(--accent-mid);
+}
+
+html[data-theme="dark"] .iq-item {
+  background: #0f172a;
+}
+
+html[data-theme="dark"] .iq-item.is-correct .iq-q-status { background: rgba(20, 83, 45, 0.65); color: #86efac; }
+html[data-theme="dark"] .iq-item.is-partial .iq-q-status { background: rgba(120, 53, 15, 0.65); color: #fcd34d; }
+html[data-theme="dark"] .iq-item.is-wrong .iq-q-status { background: rgba(127, 29, 29, 0.65); color: #fca5a5; }
+html[data-theme="dark"] .iq-q-tag { color: var(--accent-tag-text); background: var(--accent-tag-bg); border-color: var(--accent-mid); }
+html[data-theme="dark"] .iq-btn:hover { color: var(--accent-tag-text); }
+html[data-theme="dark"] .minitab-step strong { color: var(--accent-tag-text); }
+html[data-theme="dark"] figure img[src$=".svg"] {
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+/* ---------- Impresión PDF A4 ---------- */
+@media print {
+  .iq-toolbar,
+  .iq-item-actions {
+    display: none !important;
+  }
+  .iq-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+  }
+  .iq-feedback.is-visible {
+    display: block !important;
+  }
+  .case-file-card {
+    background: #f8fafc !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .iq-toolbar {
+    position: static;
+  }
+  .iq-input {
+    width: 100%;
+  }
+}
